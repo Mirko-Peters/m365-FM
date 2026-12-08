@@ -1,0 +1,676 @@
+WEBVTT
+
+00:00:00.390 --> 00:00:05.590
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avire du travail.
+
+00:00:06.350 --> 00:00:10.490
+Gartner prédisait que 80% des lacs de données échoueraient la faute à des étiquettes et des catalogues manquants.
+
+00:00:10.910 --> 00:00:14.670
+Enfin, ce manque est l'une des raisons pour lesquelles une troisième option est apparue, le Data Lake House,
+
+00:00:14.890 --> 00:00:16.810
+aux côtés du traditionnel Data Warehouse et du Data Lake.
+
+00:00:17.350 --> 00:00:19.950
+Un entrepôt maintient les données propres et organisées avant même leur intégration.
+
+00:00:20.610 --> 00:00:25.070
+Un lac accepte tout un état brut à moindre coût et définit sa structure plus tard, tandis que le Lake House tente de vous offrir les deux.
+
+00:00:25.070 --> 00:00:31.390
+Microsoft propose désormais un entrepôt et un Lake House côte à côte d'en fabriques reposant sur une couche de stockage unique appelée One Lake.
+
+00:00:31.850 --> 00:00:36.410
+À la fin, vous saurez laquelle choisir pour votre situation et pourquoi le modèle importe plus que le nom.
+
+00:00:37.950 --> 00:00:39.970
+D'où viennent toutes ces données ?
+
+00:00:39.970 --> 00:00:46.090
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:46.610 --> 00:00:51.490
+Commençons par le désordre quotidien, car c'est précisément ce que le Data Warehouse, le Data Lake et le Data Lake House sont conçus pour combattre.
+
+00:00:52.050 --> 00:00:53.150
+Imaginez une petite boutique en lit.
+
+00:00:53.150 --> 00:00:57.630
+Les commandes résident dans un système, les emails clients dans un autre et les clics sur le site dans un troisième.
+
+00:00:58.070 --> 00:01:00.130
+Aucun de ces trois systèmes ne communique avec les autres par défaut.
+
+00:01:00.970 --> 00:01:05.290
+Posez maintenant une question simple au propriétaire. Quel produit génère réellement du profit ?
+
+00:01:05.290 --> 00:01:09.670
+Pour y répondre, quelqu'un doit extraire les chiffres des trois sources, les aligner manuellement et espérer que les noms des clients correspondent.
+
+00:01:10.950 --> 00:01:15.690
+Le même client est souvent listé de trois manières légèrement différentes, ce qui suffit à fausser le total.
+
+00:01:16.690 --> 00:01:20.710
+La première mission est donc de rassembler les données en un seul endroit pour pouvoir les comparer et les analyser.
+
+00:01:20.710 --> 00:01:23.750
+L'entrepôt, le lac et le Lake House accomplissent toute cette tâche.
+
+00:01:24.250 --> 00:01:26.750
+De loin, ils ressemblent à des rivaux se disputant la même place.
+
+00:01:27.370 --> 00:01:30.250
+Ce ne sont pas des rivaux et la différence réelle est bien moindre que les noms ne le suggèrent.
+
+00:01:30.870 --> 00:01:32.050
+Chacun répond à la même question.
+
+00:01:33.170 --> 00:01:38.190
+Cette question est, combien de nettoyages et d'organisations sont effectués avant l'enregistrement des données et combien est laissé pour plus tard ?
+
+00:01:38.190 --> 00:01:40.770
+Ce choix unique est ce qui crée trois outils différents.
+
+00:01:41.750 --> 00:01:46.090
+Cela explique aussi pourquoi deux équipes de données experts peuvent observer la même entreprise et débattre sur la solution idéale.
+
+00:01:46.650 --> 00:01:48.970
+Gardez cette idée à l'esprit, car tout le reste en découle.
+
+00:01:49.430 --> 00:01:54.570
+C'est plus important qu'il n'y paraît, car le modèle choisi détermine la vitesse de chargement de vos rapports et votre confiance envers leurs chiffres.
+
+00:01:54.830 --> 00:01:55.730
+Et votre confiance en leurs chiffres.
+
+00:01:55.730 --> 00:01:58.630
+Si vous vous trompez, une équipe peut passer un an à construire quelque chose que personne ne pourra utiliser.
+
+00:01:58.930 --> 00:02:01.470
+Si vous réussissez, l'équipe répond aux questions en quelques secondes.
+
+00:02:01.750 --> 00:02:03.770
+Les entreprises choisissent rarement une solution pour s'y tenir éternel.
+
+00:02:03.970 --> 00:02:08.630
+A mesure qu'une entreprise se développe, elle finit souvent par en utiliser plusieurs en même temps, ce qui explique précisément pourquoi la confusion est si fréquente.
+
+00:02:09.690 --> 00:02:14.050
+L'entrepôt de données, le plus ordonné, fut le premier à apparaître et il se comporte comme un classeur bien tenu.
+
+00:02:14.610 --> 00:02:16.890
+Avant d'y entrer, chaque donnée est nettoyée, vérifiée et mise en forme.
+
+00:02:16.990 --> 00:02:19.210
+Cette règle a un nom, le Dekik Schema On-Write-Fig.
+
+00:02:19.690 --> 00:02:22.410
+Right signifie le moment où les données sont enregistrées désignées la structure.
+
+00:02:22.410 --> 00:02:26.570
+La structure est verrouillée dès l'entrée. Imaginez un entrepôt de données pour une entreprise de vente au détail.
+
+00:02:27.030 --> 00:02:31.210
+Lorsqu'une vente arrive, l'entrepôt s'assure qu'elle possède une date valide, un montant réel et un numéro de transaction.
+
+00:02:31.950 --> 00:02:34.330
+Ensuite, il place chaque valeur dans la bonne colonne de la bonne table.
+
+00:02:34.810 --> 00:02:36.150
+Rien d'approximatif ne passe à travers les mêmes.
+
+00:02:36.590 --> 00:02:40.490
+Puisque la forme est fixée à l'entrée, les requêtes sont rapides et les chiffres sont faciles à valider.
+
+00:02:41.250 --> 00:02:46.630
+C'est pourquoi l'informatique décisionnelle, les tableaux de bord et les rapports sur lesquels repose une entreprise, résident dans des entrepôts depuis des décennies.
+
+00:02:47.010 --> 00:02:49.830
+C'est aussi la raison pour laquelle les compétences en SQL ouvrent encore des portes dans les carrières liées aux deux.
+
+00:02:52.410 --> 00:02:57.250
+Si l'activité change et que vous avez besoin d'une nouvelle colonne ou d'une nouvelle table, quelqu'un doit revenir en arrière et refaire le travail.
+
+00:02:57.750 --> 00:03:00.350
+Dans un grand entrepôt, cela peut prendre des jours de migration minutieuse.
+
+00:03:00.890 --> 00:03:03.050
+Il existe un second inconvénient qui compte davantage aujourd'hui qu'au part.
+
+00:03:03.490 --> 00:03:08.450
+Un entrepôt exige des lignes et des colonnes, les textes libres. Les images et les fichiers audio ne s'y adaptent donc pas bien.
+
+00:03:09.010 --> 00:03:11.910
+Or, c'est précisément le type de données des ordonnées dont les outils dits actuels ont besoin pour apprendre.
+
+00:03:12.210 --> 00:03:13.610
+L'aspect financier ajoute une difficulté supplémentaire.
+
+00:03:13.890 --> 00:03:19.010
+Les entrepôts traditionnels lient le stockage et la puissance de calcul. Vous payez donc pour augmenter les deux à la fois même quand vous n'en avez besoin que d'un seul.
+
+00:03:19.010 --> 00:03:21.710
+Les entrepôts sont également conçus pour un certain type de profit.
+
+00:03:22.970 --> 00:03:26.650
+Ils récompensent ceux qui aiment la structure, qui pensent en tableau, qui sont à l'aise pour écrire du SQL toute la journée.
+
+00:03:27.570 --> 00:03:30.250
+Si c'est votre cas, l'entrepôt est un environnement confortable qui n'est pas près de disparaître.
+
+00:03:30.690 --> 00:03:35.970
+L'entrepôt est donc le choix ordonné et fiable, mais c'est aussi celui qui devient inadapté lorsque les données refusent de se laisser structurer.
+
+00:03:36.330 --> 00:03:37.010
+Ah !
+
+00:03:37.730 --> 00:03:39.670
+Le lac de données, l'option économique est désordonnée.
+
+00:03:40.010 --> 00:03:40.610
+Plus les légers d'arriver.
+
+00:03:40.610 --> 00:03:48.550
+Entre la fin des années 2000 et le début des années 2010, les entreprises se sont retrouvées avec beaucoup plus de données que leurs entrepôts ne pouvaient en contenir, et une grande partie n'était pas organisée en ligne soignée.
+
+00:03:49.110 --> 00:03:54.010
+Photos, journaux de chat, relevé de capteurs et notes libres s'accumulaient sans aucun endroit propre pour les stocker.
+
+00:03:54.590 --> 00:03:56.150
+Un lac de données renverse totalement la règle de l'entrepôt.
+
+00:03:56.570 --> 00:04:01.250
+Ils stockent les données brutes sous la forme où elles arrivent et n'appliquent qu'une structure, qu'au moment de leur lecture, une règle appelée K.
+
+00:04:01.750 --> 00:04:02.950
+Schéma on Reads Unrui.
+
+00:04:03.830 --> 00:04:06.170
+Vous déversez d'abord et organisez plus tard si tant que vous organisez quelque chose.
+
+00:04:06.170 --> 00:04:13.590
+Le nom vient d'un article de blog, écrit le 14 octobre 2010 par James Dixon, alors directeur technique d'une société appelée PentaOrdie.
+
+00:04:14.330 --> 00:04:18.590
+Il comparait un datamart à un magasin d'eau en bouteilles purifiée, conditionnée et prête à boire.
+
+00:04:19.130 --> 00:04:22.590
+Dans sa vision, un datalake est un point d'eau naturel vers lequel vous vous rendez quand vous en avez besoin.
+
+00:04:23.030 --> 00:04:24.950
+La version moderne de cette image est un réservoir.
+
+00:04:25.430 --> 00:04:28.550
+Il accepte tout, quel que soit le format et à tout moment, et ce, à moindre coût.
+
+00:04:29.670 --> 00:04:34.990
+Les premiers lacs fonctionnaient sur Hadoop, tandis que les actuels reposent généralement sur le stockage cloud comme Azure Blob Storage ou Amazon S3.
+
+00:04:34.990 --> 00:04:37.870
+Le grand avantage est que le stockage et la puissance de calcul sont séparés.
+
+00:04:38.190 --> 00:04:41.310
+Vous pouvez conserver des montagnes de données sans payer pour traiter chaque octet.
+
+00:04:41.830 --> 00:04:45.830
+C'est pourquoi les lacs sont devenus le foyer privilégié des expérimentations en apprentissage automatique et des archives à long terme.
+
+00:04:46.130 --> 00:04:48.830
+Une autre idée sous-jacente explique discrètement pourquoi les lacs sont devenus populaires.
+
+00:04:49.290 --> 00:04:53.190
+Dans un entrepôt, vous transformez les données avant de les charger, ce que les ingénieurs appellent ETL-ETL.
+
+00:04:53.910 --> 00:04:57.610
+Dans un lac, vous pouvez charger les données brutes d'abord et les transformer ensuite, ce qu'ils appellent ELT,
+
+00:04:57.750 --> 00:05:00.390
+une séquence qui permet de conserver ce dont vous n'êtes pas encore sûr d'avoir besoin.
+
+00:05:00.390 --> 00:05:07.150
+Pendant un temps, cela a semblé être la réponse à tout, car c'était économique, ouvert, illimité et flexible.
+
+00:05:07.830 --> 00:05:08.970
+L'entrepôt a soudain paru dépassé.
+
+00:05:09.710 --> 00:05:11.390
+Comment un lac se transforme en marécage ?
+
+00:05:12.050 --> 00:05:15.870
+Mais un réservoir sans règle a un côté sombre qui apparaît lentement, ce qui le rend dangereux.
+
+00:05:16.870 --> 00:05:20.510
+Quand personne n'étiquette les fichiers, le lac se remplit de doublons, d'exportations inachevées
+
+00:05:20.510 --> 00:05:24.230
+et de dossiers nommés FinalUge, Final2CG, Final pour de vrai, UgeUge.
+
+00:05:24.910 --> 00:05:26.910
+Le secteur a un surnom pour ce résultat, un décage de données.
+
+00:05:27.850 --> 00:05:32.150
+Gartner prédisait qu'en 2018, 80% des data lakes n'incluraient pas de gestion efficace des métadonnées,
+
+00:05:32.250 --> 00:05:35.430
+c'est-à-dire l'étiquetage et le catalogage qui rendent les données trouvables et fiables.
+
+00:05:36.390 --> 00:05:38.230
+Les métadonnées sont simplement des données sur vos données.
+
+00:05:38.710 --> 00:05:41.490
+Des notes indiquant le contenu d'un fichier, sa provenance et son propriétaire.
+
+00:05:42.170 --> 00:05:45.470
+Sans ces notes, un lac ressemble à un entrepôt dont les étiquettes ont été arrachées sur chaque boîte.
+
+00:05:46.110 --> 00:05:48.510
+Le problème plus profond est que remettre le rangement à plus tard ne le supprime pas,
+
+00:05:48.670 --> 00:05:51.210
+cela transfère simplement la charge à quiconque liera les données plus tard.
+
+00:05:52.130 --> 00:05:54.250
+Telle personne se retrouve alors avec trois versions de la liste client,
+
+00:05:54.610 --> 00:05:56.490
+sans aucun moyen de savoir laquelle est la bonne.
+
+00:05:57.370 --> 00:05:59.810
+Ce problème affecte directement l'IA, et c'est là que ça va devenir coûteux.
+
+00:06:00.490 --> 00:06:04.130
+Un modèle entraîné sur des données dupliquées et non étiquetées tire les mauvaises leçons.
+
+00:06:04.870 --> 00:06:08.650
+Le marécage ralentit les équipes, et pire encore, il apprend silencieusement à vos systèmes à se tromper.
+
+00:06:09.570 --> 00:06:12.450
+Les lacs de données classiques font également l'impasse sur les gardes fous qu'offre un entrepôt.
+
+00:06:12.450 --> 00:06:16.690
+Il n'y a pas de gouvernance intégrée, pas de transaction, ni d'endroit naturel pour contrôler qui peut voir quelle ligne.
+
+00:06:17.370 --> 00:06:19.030
+Ainsi, les lacs sont restés économiques et ouverts.
+
+00:06:19.170 --> 00:06:22.190
+Mais c'est aussi devenu la raison pour laquelle de nombreux rapports ont cessé d'être fiables.
+
+00:06:23.070 --> 00:06:26.190
+La promesse de tout stocker s'est transformée en une pièce remplie de boîtes que personne ne peut retrouver.
+
+00:06:27.270 --> 00:06:30.770
+Dans le cake house, et qui tente de combiner les deux, la solution n'a pas consisté à choisir un camp.
+
+00:06:31.150 --> 00:06:34.270
+Elle a consisté à appliquer la discipline de l'entrepôt directement sur le stockage économique du lac,
+
+00:06:34.350 --> 00:06:36.490
+et cette combinaison constitue le Katada Lake House Rake.
+
+00:06:36.970 --> 00:06:40.870
+L'astuce consiste en une couche ajoutée par-dessus des fichiers ordinaires, apportant les garanties d'une base de données.
+
+00:06:40.870 --> 00:06:46.070
+Delta Lake est le format ouvert utilisé par la plupart des Cows Inger, et il confère trois choses aux fichiers bruts.
+
+00:06:46.550 --> 00:06:50.990
+Ces trois choses sont le tout-rien, des droits et des schémas imposés, et un historique des versions vers lequel revenir.
+
+00:06:51.470 --> 00:06:53.430
+Cette première garantie mérite une explication simple.
+
+00:06:54.130 --> 00:06:58.950
+Dans un lake house key, une mise à jour s'effectue soit complètement, soit pas du tout évitant ainsi les données partiellement intécrites qui faussent les rapports.
+
+00:06:59.850 --> 00:07:04.050
+Les ingénieurs appellent cela ACID, un acronyme désignant un ensemble de promesses qui assure la cohérence des données.
+
+00:07:04.050 --> 00:07:12.050
+La deuxième garantie signifie que le lake house house ne peut rejeter les données erronées à l'entrée, comme le fer d'entrepôt, au lieu d'accepter tout et n'importe quoi.
+
+00:07:13.130 --> 00:07:18.010
+La troisième permet de consulter l'état d'une table, la semaine passée, ce qui est crucial lorsqu'on demande pourquoi, un chiffre a changé.
+
+00:07:18.930 --> 00:07:23.430
+Comme les fichiers sous-jacents restent ouverts et lisibles par n'importe quel outil, vous n'êtes pas limité aux produits d'une seule entreprise.
+
+00:07:23.990 --> 00:07:29.550
+Vous pouvez lire les mêmes tables avec SQL, Python ou un outil de reporting, et chacun d'eux verra les mêmes chiffres.
+
+00:07:29.550 --> 00:07:31.730
+Il est utile de mentionner quelques acronymes ici.
+
+00:07:32.270 --> 00:07:37.650
+Delta Lake et Apache Iceberg sont deux formats de table ouvert remplissant une fonction similaire, et tous deux sont les bienvenus dans un chaos unique moderne.
+
+00:07:38.150 --> 00:07:39.330
+L'intérêt de cette ouverture est simple.
+
+00:07:40.310 --> 00:07:44.110
+Vos données restent dans des fichiers lisibles par tous, donc changer d'outil plus tard ne signifie pas tout recommencer.
+
+00:07:44.870 --> 00:07:47.950
+Un lake house care gère également les flux en direct et les lots stockés au même endroit.
+
+00:07:48.610 --> 00:07:52.330
+C'est quelque chose que l'entrepôt et le lac classique peinent à réaliser, chacun de leur côté.
+
+00:07:52.970 --> 00:07:56.770
+L'image est celle d'un réservoir qui conserve son propre catalogue, avec une salle de lecture intégrée.
+
+00:07:56.770 --> 00:08:01.590
+Vous bénéficiez de la capacité du lac et de l'ordre de l'entrepôt en un seul système, et c'est là toute la promesse.
+
+00:08:02.730 --> 00:08:08.130
+Au sein de Microsoft Fabric, voici exactement la structure que Microsoft a intégrée à sa plateforme d'analyse,
+
+00:08:08.470 --> 00:08:10.510
+devenue disponible pour tous en novembre 2023.
+
+00:08:11.690 --> 00:08:14.630
+Ouvrez Fabric et vous pourrez créer deux éléments distincts dans le même espace de travail.
+
+00:08:15.270 --> 00:08:17.090
+L'un s'appelle warehouse care entrepôt et l'autre warehouse.
+
+00:08:17.730 --> 00:08:19.930
+Leurs noms sont agréablement explicites quant à leurs fonctions.
+
+00:08:20.790 --> 00:08:22.710
+L'élément warehouse est conçu pour ceux qui maîtrisent SQL.
+
+00:08:22.710 --> 00:08:27.970
+Il prend en charge les transactions complètes sur plusieurs tables, ainsi que les vues, les fonctions et les procédures stockées.
+
+00:08:29.070 --> 00:08:31.650
+Cela en fait l'outil idéal pour le reporting métier et les équipes privilégiennes SQL.
+
+00:08:32.230 --> 00:08:34.650
+L'élément warehouse est conçu pour ceux qui travaillent avec du code.
+
+00:08:35.510 --> 00:08:40.830
+Il exécute la page Spark vous permettant d'utiliser Python, Scala, SQL ou R, et il héberge des données structurées côte à côte.
+
+00:08:41.790 --> 00:08:45.690
+C'est donc la solution la plus adaptée à l'ingénierie et à la science des données, où les données sont souvent disparates.
+
+00:08:46.230 --> 00:08:47.310
+La surprise est une bonne nouvelle.
+
+00:08:47.310 --> 00:08:52.190
+Les deux éléments stockent leurs tables au même format Delta et utilisent le même moteur SQL en arrière-plan.
+
+00:08:53.050 --> 00:08:55.690
+Il ne s'agit pas de deux systèmes rivaux assemblés avec les moyens du bord.
+
+00:08:56.730 --> 00:09:01.770
+Chaque lake house bénéficie gratuitement d'un point de terminaison d'analyse SQL, offrant une fenêtre SQL en lecture seule sur ces tables.
+
+00:09:02.350 --> 00:09:07.810
+Un analyste peut interroger les données du lake house et se connecter à Power BI sans créer de warehouse, évitant ainsi toute duplication inutile.
+
+00:09:08.610 --> 00:09:10.550
+Vous trouverez quelques autres outils dans le même espace de travail.
+
+00:09:10.550 --> 00:09:17.050
+Les pipelines déplacent les données, les flux de données permettent de les structurer sans code, et les notebooks offrent un espace pour écrire du code.
+
+00:09:18.190 --> 00:09:22.090
+Aucun ne nécessite de compétences poussées en administration, ce qui rend fabrique particulièrement accessible.
+
+00:09:23.090 --> 00:09:24.810
+Les conseils de Microsoft permettent de faire un choix simple.
+
+00:09:25.610 --> 00:09:31.130
+Choisissez le lake house si vous voulez utiliser Spark, si vous n'avez pas besoin de transactions multitable, ou si vos données sont non structurées ou mixtes.
+
+00:09:32.210 --> 00:09:34.910
+Choisissez le warehouse si vous préférez SQL et que vos données sont déjà structurées.
+
+00:09:35.910 --> 00:09:38.310
+Microsoft suggère également d'organiser un lake house en trois couches.
+
+00:09:38.310 --> 00:09:44.090
+Bronze contient les données brutes, Silver les données nettoyées, et Gold, les tables finales prêtes pour les rapports.
+
+00:09:45.070 --> 00:09:47.450
+C'est la même logique de structuration appliquée directement dans le lake.
+
+00:09:48.310 --> 00:09:49.710
+Un seul lake et une seule copie des données.
+
+00:09:50.430 --> 00:09:53.070
+Ce partage est rendu possible par un élément d'infrastructure centrale qui porte un nom.
+
+00:09:53.510 --> 00:09:57.410
+One Lake est la couche de stockage sous-jacente à chaque partie de fabrique, et chaque client fabrique en possède exactement une.
+
+00:09:57.730 --> 00:09:59.810
+Vous ne pouvez ni la supprimer, ni en créer une seconde.
+
+00:10:00.430 --> 00:10:02.530
+Il s'agit d'un choix de conception délibérée plutôt que d'une limitation.
+
+00:10:02.970 --> 00:10:08.230
+One Lake repose sur Azure Data Lake Storage et conserve les tables dans des formats ouverts comme Delta, Parquet et Iceberg.
+
+00:10:08.970 --> 00:10:12.930
+Il s'agit de standards ouverts, ce qui signifie que les données ne sont pas piégées dans un format lisible uniquement par Microsoft.
+
+00:10:13.610 --> 00:10:14.970
+Vous pouvez repartir avec si vous le souhaitez un lot.
+
+00:10:15.350 --> 00:10:17.410
+L'avantage est d'avoir une seule copie des données alimentant chaque mode.
+
+00:10:18.510 --> 00:10:24.510
+Un ingénieur SQL construit un entrepôt et un data scientist peut y connecter un notebook Spark pour lire ses tables directement sans export ni seconde copie à synchroniser.
+
+00:10:24.510 --> 00:10:27.870
+Les raccourcis tendent cette idée à toute l'entreprise.
+
+00:10:28.490 --> 00:10:37.210
+Un raccourci est un pointeur vers des données situées ailleurs, dans un autre espace de travail, dans Azure Blob Storage, Amazon S3, ou même vos propres serveurs, sans rien copier.
+
+00:10:37.210 --> 00:10:38.070
+Sans rien copier.
+
+00:10:38.410 --> 00:10:42.570
+Dès que la source change, vous voyez le changement immédiatement, ce qui élimine totalement le problème des copies obsolètes.
+
+00:10:43.450 --> 00:10:48.670
+Le mirroring va plus loin et maintient une copie d'une base de données opérationnelle dans le lac sous forme de table prête à être interrogée.
+
+00:10:48.670 --> 00:10:54.990
+Vous pouvez éviter de construire votre pipeline manuellement, car OneLake parle le même langage qu'Azure Data Lake Storage.
+
+00:10:55.650 --> 00:10:59.410
+Des outils comme Azure Synapse Analytics et Azure Databricks peuvent s'y connecter sans reconstruction.
+
+00:11:00.190 --> 00:11:03.290
+Si votre entreprise a déjà investi dans ces outils Azure, ils ne sont pas perdus.
+
+00:11:03.790 --> 00:11:08.590
+Une équipe financière et une équipe commerciale peuvent conserver des espaces de travail séparés tout en partageant des chiffres,
+
+00:11:09.250 --> 00:11:12.510
+via un raccourci qui supprime discrètement les doublons qui divergeaient par le passé.
+
+00:11:13.850 --> 00:11:16.350
+Direct Lake, Power BI et les limites honnêtes.
+
+00:11:16.350 --> 00:11:20.490
+Un autre élément Microsoft mérite d'être connu surtout si vous créez des rapports Power BI.
+
+00:11:20.970 --> 00:11:22.070
+Et nous arrivons à la partie honnête.
+
+00:11:22.830 --> 00:11:26.070
+Direct Lake est un mode de stockage Power BI qui lit directement l'étape Delta dans OneLake.
+
+00:11:26.730 --> 00:11:28.250
+Son actualisation ne copie que les métadonnées.
+
+00:11:28.650 --> 00:11:31.630
+Une étape que Microsoft appelle Framing Lake et qui peut se terminer en quelques secondes.
+
+00:11:32.190 --> 00:11:36.990
+L'ancien mode d'importation est beaucoup plus lourd car il copie l'intégralité du jeu de données dans le rapport avant que quiconque puisse le consulter.
+
+00:11:37.890 --> 00:11:42.830
+Microsoft présente Direct Lake comme le choix idéal pour la couche Gold Gold Key de la configuration Bronze Silver Gold.
+
+00:11:43.070 --> 00:11:46.010
+Il offre une vitesse similaire à celle d'un entrepôt sans créer de copie complète des données.
+
+00:11:46.550 --> 00:11:48.150
+Cela dit, le mode d'importation a toujours sa place.
+
+00:11:48.550 --> 00:11:53.870
+Si vous êtes un analyste en libre-service devant ajouter rapidement vos propres colonnes ou si vos données vivent hors de fabrique, l'importation peut être la voie la plus simple.
+
+00:11:54.450 --> 00:11:55.910
+Direct Lake n'est pas une règle, c'est une option.
+
+00:11:56.610 --> 00:11:59.110
+Passons maintenant aux limites car un débutant a autant droit à celle-ci qu'aux avantages.
+
+00:11:59.710 --> 00:12:01.350
+Les limites commencent par l'égard de fou de capacité.
+
+00:12:01.830 --> 00:12:08.370
+Sur une petite capacité fabrique de F2 à F8, un modèle Direct Lake est limité à 3Go de mémoire et 300 millions de lignes par table.
+
+00:12:08.530 --> 00:12:10.510
+Ces chiffres augmentent à mesure que vous achetez davantage de capacité.
+
+00:12:10.510 --> 00:12:14.210
+Ainsi, une capacité F64 autorise 25Go et 1,5 milliards de lignes.
+
+00:12:14.790 --> 00:12:16.570
+Vous devez les anticiper plutôt que de les découvrir plus tard.
+
+00:12:17.270 --> 00:12:18.450
+Les licences ajoutent une couche supplémentaire.
+
+00:12:19.090 --> 00:12:23.730
+Fabrique nécessite une capacité payante et des licences par utilisateur, avec une limite fixée à F64.
+
+00:12:24.410 --> 00:12:29.330
+Sur des capacités inférieures à F64, chaque personne consultant du contenu Power BI doit avoir une licence payante.
+
+00:12:30.010 --> 00:12:34.010
+C'est seulement à partir de F64 que les personnes avec une licence gratuite et un rôle de lecteur peuvent le voir.
+
+00:12:34.010 --> 00:12:36.670
+Une autre limite surprend presque tous ceux qui s'y essaient.
+
+00:12:37.490 --> 00:12:40.370
+Le point de terminaison d'analyse SQL d'un Lake House est en lecture seul.
+
+00:12:40.550 --> 00:12:45.150
+Il peut interroger et lire des tables Delta, mais ne peut pas gérer l'écriture et la transformation complète d'un véritable entrepôt.
+
+00:12:46.010 --> 00:12:47.250
+Le dernier point concerne l'effort et le coup.
+
+00:12:47.770 --> 00:12:49.330
+Mettre en place un Lake House peut être complexe.
+
+00:12:49.730 --> 00:12:51.330
+Cela implique une réelle courbe d'apprentissage.
+
+00:12:51.430 --> 00:12:54.190
+Et le terme que Gauss-House des Gauss est en partie un argument marketing,
+
+00:12:54.190 --> 00:12:56.190
+donc deux fournisseurs peuvent désigner des choses différentes.
+
+00:12:56.690 --> 00:12:57.810
+Le modèle compte donc plus que le nom.
+
+00:12:58.450 --> 00:13:02.250
+Un entrepôt reste la solution la plus simple pour des rapports structurés, propres et basés sur SQL, propres.
+
+00:13:02.250 --> 00:13:04.550
+Un Lake House se justifie lorsque vous avez besoin d'échelle,
+
+00:13:04.630 --> 00:13:06.870
+de types de données mixtes et de travaux d'IA au sein du même système.
+
+00:13:08.170 --> 00:13:09.370
+Voici la version courte et la question.
+
+00:13:09.710 --> 00:13:12.990
+Résumons tout cela, car trois termes ne devraient pas nécessiter une soirée entière à clarifier.
+
+00:13:13.630 --> 00:13:15.730
+Un Data Warehouse stocke des données structurées et propres,
+
+00:13:15.890 --> 00:13:19.410
+offrant des réponses rapides et fiables, ce qui en fait le foyer du reporting classique.
+
+00:13:19.630 --> 00:13:20.150
+Sam ?
+
+00:13:20.150 --> 00:13:22.870
+Un Data Lake stocke des données brutes à moindre coût sous n'importe quel format,
+
+00:13:22.870 --> 00:13:25.650
+ce qui le rend flexible, facile à remplir, mais facile à gâcher sans étiquetage.
+
+00:13:25.790 --> 00:13:26.870
+Mais facile à gâcher sans étiquetage.
+
+00:13:27.470 --> 00:13:29.770
+Data Lake House réintroduit les règles de l'entrepôt au-dessus du lac,
+
+00:13:29.770 --> 00:13:31.730
+offrant ainsi flexibilité et ordre au même endroit.
+
+00:13:32.470 --> 00:13:35.510
+Dans l'univers Microsoft, un entrepôt et un Lake House sont deux éléments de fabrique
+
+00:13:35.510 --> 00:13:38.770
+partageant un format Delta et une couche de stockage appelée One Lake.
+
+00:13:39.630 --> 00:13:41.390
+One Lake conserve une copie unique des données,
+
+00:13:41.630 --> 00:13:44.070
+et les raccourcis ainsi que la mise en miroir permettent à d'autres équipes,
+
+00:13:44.150 --> 00:13:46.130
+voire d'autres clouds, d'y accéder sans créer de doublons.
+
+00:13:46.630 --> 00:13:50.090
+L'essentiel est qu'il ne s'agit pas du tout de trois produits rivaux,
+
+00:13:50.190 --> 00:13:51.610
+ce sont trois modèles de stockage,
+
+00:13:51.790 --> 00:13:54.190
+et celui qu'il vous faut dépend de vos données et des compétences de votre équipe,
+
+00:13:54.710 --> 00:13:56.030
+pas du fournisseur qui crie le plus fort.
+
+00:13:57.070 --> 00:13:58.330
+Voici donc la question sur laquelle je vous laisse.
+
+00:13:58.330 --> 00:14:01.030
+Si votre entreprise devait commencer avec un seul des trois de main,
+
+00:14:01.110 --> 00:14:03.330
+lequel choisiriez-vous, et quelles données vous poussent vers ce choix ?
+
+00:14:03.890 --> 00:14:05.790
+Si ce sujet vous semble désormais moins intimidant,
+
+00:14:05.890 --> 00:14:08.210
+abonnez-vous à M365FM pour maîtriser les outils
+
+00:14:08.210 --> 00:14:10.490
+et l'état d'esprit qui façonnent l'avenir du travail.

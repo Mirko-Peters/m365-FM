@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.080
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:06.240 --> 00:00:11.480
+Gartner voorspelde dat 80% van de dataleaks niet aan de verwachtingen zou voldoen en de boosdoener was het ontbreken van labels en catalogie.
+
+00:00:11.660 --> 00:00:17.160
+Dat gat is een van de redenen waarom er een derde optie verscheen, het dataleakhouse, naast het oudere datawarehouse en dataleak.
+
+00:00:17.300 --> 00:00:20.540
+Een warehouse houdt data schoon en georganiseerd voordat het erin gaat.
+
+00:00:20.740 --> 00:00:25.720
+Een leek neemt alles ruw en goedkoop aan en bepaalt later de vorm, en een leakhouse probeert je beide te bieden.
+
+00:00:25.720 --> 00:00:31.960
+Microsoft levert nu een warehouse en een leekhouse naast elkaar in fabric, rustend op één opslaglaag genaamd OneLake.
+
+00:00:32.100 --> 00:00:37.020
+Aan het eind weet je welke optie bij jouw situatie past en waarom het patroon belangrijker is dan de naam.
+
+00:00:37.740 --> 00:00:39.500
+Waar al deze data vandaan komt.
+
+00:00:39.780 --> 00:00:46.400
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:46.640 --> 00:00:51.700
+Begin bij de dagelijkse chaos, want dat is waar een datawarehouse, een dataleak en een dataleakhouse tegen strijden.
+
+00:00:51.700 --> 00:00:53.640
+Stel je een kleine online winkel voor.
+
+00:00:53.640 --> 00:00:58.160
+De bestellingen staan in het ene systeem, de klant e-mails in het andere en de website klikken in een derde.
+
+00:00:58.340 --> 00:01:00.700
+Geen van die drie systemen praat standaard met elkaar.
+
+00:01:00.960 --> 00:01:04.760
+Stel de eigenaar nu één simpele vraag, welk product levert daadwerkelijk geld op?
+
+00:01:04.840 --> 00:01:10.960
+Om die te beantwoorden, moet iemand cijfers uit alle drie de bronnen halen, ze handmatig op een rij zetten en hopen dat de klantnamen overeenkomen.
+
+00:01:11.240 --> 00:01:16.320
+Dezelfde klant staat vaak op drie verschillende manieren genoteerd en dat alleen al kan de totale verstoren.
+
+00:01:16.560 --> 00:01:21.040
+De eerste taak is dus om de data op één plek te krijgen waar het vergeleken en geanalyseerd kan worden.
+
+00:01:21.040 --> 00:01:24.180
+Een warehouse, een lake en een lakehouse doen allemaal die taak.
+
+00:01:24.240 --> 00:01:27.100
+Van een afstandje lijken het rivalen die vechten om dezelfde plek.
+
+00:01:27.260 --> 00:01:30.760
+Het zijn geen rivalen en het werkelijke verschil is kleiner dan de naam doet vermoeden.
+
+00:01:30.980 --> 00:01:32.600
+Elk beantwoordt dezelfde vraag.
+
+00:01:32.840 --> 00:01:38.400
+Die vraag is hoeveel opschonen en organiseren gebeurt er voordat de data wordt opgeslagen en hoeveel wordt bewaard voor later.
+
+00:01:38.680 --> 00:01:41.160
+Die ene keuze is wat drie verschillende tools creëert.
+
+00:01:41.340 --> 00:01:46.660
+Het verklaart ook waarom twee slimme data-teams naar hetzelfde bedrijf kunnen kijken en discussiëren over welke de juiste is.
+
+00:01:46.660 --> 00:01:49.440
+Hou dat idee vast, want alles hier hangt ervan af.
+
+00:01:49.600 --> 00:01:55.480
+Dit is belangrijker dan het klinkt, want het patroon dat je kiest bepaalt hoe snel je rapporten laden en hoeveel je de cijfers erin vertrouwt.
+
+00:01:55.660 --> 00:01:58.780
+Doe je het fout, dan kan een team een jaar lang iets bouwen waar niemand iets aan heeft.
+
+00:01:59.000 --> 00:02:01.500
+Doe je het goed, dan beantwoord een team vragen in seconde.
+
+00:02:01.720 --> 00:02:04.140
+Bedrijven kiezen zelden voor één optie om daarvoor altijd te blijven.
+
+00:02:04.340 --> 00:02:09.200
+Naarmate een bedrijf groeit, draait het vaak meer dan één van deze systemen tegelijk en precies daarom komt verwarring zo vaak voor.
+
+00:02:09.360 --> 00:02:11.300
+Het data warehouse, de opgeruimde variant.
+
+00:02:11.460 --> 00:02:14.420
+Het warehouse was er eerst en gedraagt zich als een goed georganiseerde archiefkast.
+
+00:02:14.420 --> 00:02:19.240
+Voordat er iets ingaat, wordt het opgeschoond, gecontroleerd en gevormd en die regel heeft de naam schema onwrite.
+
+00:02:19.440 --> 00:02:22.760
+Write betekent het moment waarop data wordt opgeslagen en schema staat voor de structuur.
+
+00:02:22.900 --> 00:02:24.740
+De structuur wordt al bij de ingang vastgelegd.
+
+00:02:24.920 --> 00:02:26.960
+Stel je een data warehouse voor een retailbedrijf voor.
+
+00:02:27.200 --> 00:02:31.720
+Wanneer er een verkoop binnenkomt, zorgt het warehouse dat er een juiste datum, een reëel bedrag en een transactienummer bij zit.
+
+00:02:31.940 --> 00:02:34.960
+Vervolgens plaatst het elke waarde in de juiste kolom van de juiste tabel.
+
+00:02:35.180 --> 00:02:36.500
+Niets slordigs komt er doorheen.
+
+00:02:36.720 --> 00:02:41.220
+Omdat de vorm bij binnenkomst vaststaat, krijg je snel antwoord op vragen en zijn de cijfers betrouwbaar.
+
+00:02:41.220 --> 00:02:46.460
+Daarom is Business Intelligence, de dashboards en rapportages waar een bedrijf op draait al decennia gevestigd in warehouses.
+
+00:02:46.740 --> 00:02:50.320
+Het is ook de reden waarom SQL-vaardigheden nog steeds deuren openen in een datacarrière.
+
+00:02:50.540 --> 00:02:52.720
+De keerzijde is dat je de vorm vooraf moet bepalen.
+
+00:02:52.960 --> 00:02:57.500
+Als het bedrijf verandert en je een nieuwe kolom of tabel nodig hebt, moet iemand teruggaan en het werk opnieuw doen.
+
+00:02:57.700 --> 00:03:00.800
+In een groot warehouse kan dat dagen aan zorgvuldige migratie kosten.
+
+00:03:01.000 --> 00:03:03.380
+Er is een tweede nadeel dat nu belangrijker is dan voorheen.
+
+00:03:03.380 --> 00:03:08.720
+Een warehouse heeft rijen en kolommen nodig, dus vrije tekst, afbeeldingen en audiobestanden passen er niet goed in.
+
+00:03:08.900 --> 00:03:11.980
+Dat is precies de rommelige data waarvan de AI-tools van nu willen leren.
+
+00:03:12.200 --> 00:03:13.740
+Geld is nog een complicerende factor.
+
+00:03:14.200 --> 00:03:19.500
+Traditionele warehouses koppelen opslag en rekenkracht, waardoor je betaalt voor beide tegelijk, zelfs als je er maar één nodig hebt.
+
+00:03:19.740 --> 00:03:22.160
+Warehouses zijn ook gebouwd voor een bepaald type persoon.
+
+00:03:22.360 --> 00:03:27.300
+Ze belonen iemand die van structuur houdt, in tabellen denkt en het prettig vindt om de hele dag SQL te schrijven.
+
+00:03:27.460 --> 00:03:30.860
+Als dat jou is, is het warehouse een vertrouwde plek en die zal niet snel verdwijnen.
+
+00:03:30.860 --> 00:03:37.080
+Het warehouse is dus de nette, betrouwbare keuze, maar ook degene die ongemakkelijk wordt als de data zich niet laat temmen.
+
+00:03:37.220 --> 00:03:39.700
+Het datameer, de goedkope en rommelige variant.
+
+00:03:40.020 --> 00:03:41.160
+Toen kwam de vloedgolf.
+
+00:03:41.360 --> 00:03:48.820
+Tussen eind jaren 2000 en begin jaren 2010 hadden bedrijven veel meer data dan een warehouse is aankonden en een groot deel daarvan zat helemaal niet in nette rijen.
+
+00:03:49.080 --> 00:03:54.040
+Foto's, chatlugs, sensorgegevens en vrije notices stapelden zich op, zonder dat er een nette plek voor was.
+
+00:03:54.220 --> 00:03:56.900
+Een datameer zet de regel van het warehouse volledig op zijn kop.
+
+00:03:56.900 --> 00:04:01.660
+Het slaat de gegevens ruw op in de vorm waarin ze binnenkomen en brengt pas structuur aan wanneer iemand ze leest.
+
+00:04:01.860 --> 00:04:03.340
+Een regel genaamd schema-unnery.
+
+00:04:03.460 --> 00:04:06.580
+Je dumpt eerst en ordent later, als je het tenminste überhaupt ordent.
+
+00:04:06.760 --> 00:04:13.800
+De naam komt uit een blogpost geschreven op 14 oktober 2010 door James Dixon, destijds CTO bij een bedrijf genaamd Pentaho.
+
+00:04:14.040 --> 00:04:18.880
+Hij vergeleek een datamart met een winkel met flessen water, schoongemaakt, verpakt en klaar om te drinken.
+
+00:04:19.020 --> 00:04:23.000
+In zijn beeld is een datameer een natuurlijk waterreservaar waar je naartoe gaat als je het nodig hebt.
+
+00:04:23.000 --> 00:04:29.340
+De moderne versie van dat beeld is een stuwmeer. Het accepteert alles in elk formaat op elk moment en doet dat goedkoop.
+
+00:04:29.420 --> 00:04:35.080
+Vroege meren draaiden op Hadoop en moderne meren staan meestal in de cloud-opslag zoals Azure Blob Storage of Amazon S3.
+
+00:04:35.260 --> 00:04:38.100
+Het grote voordeel is dat opslag en rekenkracht gescheiden zijn.
+
+00:04:38.300 --> 00:04:41.660
+Je kunt bergen data bewaren zonder te betalen voor het verwerken van elke byte.
+
+00:04:41.900 --> 00:04:45.980
+Daarom werden meren de standaardplek voor machine learning, experimenten en voor lange termijnarchieven.
+
+00:04:46.140 --> 00:04:49.260
+Er zit nog een idee achter en dat is de stille reden waarom meren populair werden.
+
+00:04:49.260 --> 00:04:53.480
+In een warehouse transformeer je de data voordat je deze laat, wat technici ETL noemen.
+
+00:04:53.680 --> 00:04:57.440
+In een meer kun je de ruwe data eerst laden en later transformeren, wat ze ELT noemen,
+
+00:04:57.660 --> 00:05:01.560
+en die volgorde geeft je de vrijheid om dingen te bewaren waarvan je nog niet zeker weet of je ze nodig hebt.
+
+00:05:01.800 --> 00:05:07.000
+Een tijdje leek dit het antwoord op alles omdat het goedkoop, open, onbeperkt en flexibel was.
+
+00:05:07.420 --> 00:05:11.220
+Het warehouse leek plotseling verouderd. Hoe een meer verandert in een moeras.
+
+00:05:11.480 --> 00:05:16.680
+Maar een stuwmeer zonder regels heeft een schaduwzijde en die openbaart zich langzaam, wat het juist zo gevaarlijk maakt.
+
+00:05:16.680 --> 00:05:24.440
+Wanneer niemand de bestanden labelt, raakt het meer vol met duplicaten, half afgemaakte exports en mappen genaamd definitief, definitief 2 en echt definitief.
+
+00:05:24.580 --> 00:05:27.540
+De industrie heeft een bijnaam voor het resultaat, een datamoeras.
+
+00:05:27.780 --> 00:05:32.980
+Bartner voorspelde dat tot en met 2018 80% van de datameren geen effectief metadata beheer zou bevatten,
+
+00:05:33.100 --> 00:05:36.040
+oftewel het labelen en catalogiseren waardoor data vindbaar en betrouwbaar wordt.
+
+00:05:36.240 --> 00:05:41.920
+Metadata is simpelweg data over je data, de aantekeningen die zeggen wat een bestand bevat, waar het vandaan komt en wie de eigenaar is.
+
+00:05:42.140 --> 00:05:45.840
+Zonder die aantekeningen is een merenmagazijn waar alle labels van de dozen zijn afgescheurd.
+
+00:05:45.840 --> 00:05:52.120
+Het diepere probleem is dat het uitstelen van het opruimwerk het niet wegneemt, maar het werk alleen maar verplaatst naar degene die de data later leest.
+
+00:05:52.320 --> 00:05:56.740
+Nu heeft die persoon drie versies van de klantenlijst en geen manier om te zien welke de juiste is.
+
+00:05:57.260 --> 00:06:00.100
+Dit probleem treft AI direct en dat is waar het duur wordt.
+
+00:06:00.300 --> 00:06:04.700
+Een model dat getraind is op dubbele, ongelabelde data leert de verkeerde lessen.
+
+00:06:04.840 --> 00:06:09.440
+Het moeras vertraagt mensen en, erger nog, leert je systemen ongemerkt om fouten te maken.
+
+00:06:09.740 --> 00:06:12.740
+Klassieke data leeks missen ook de vangrails die een warehouse je biedt.
+
+00:06:12.820 --> 00:06:17.380
+Er is geen ingebouwde governance, geen transacties en geen natuurlijke plek om te bepalen wie welke rijen ziet.
+
+00:06:17.600 --> 00:06:22.740
+De leeks bleven dus goedkoop en open, maar dat werd ook de reden dat veel rapporten stilletjes niet meer werden vertrouwd.
+
+00:06:22.920 --> 00:06:26.720
+De belofte om alles op te slaan was veranderd in een kamer vol dozen die niemand kon vinden.
+
+00:06:26.720 --> 00:06:31.000
+Bij het leekhuis, dat beide probeert te combineren, kwam de oplossing niet door een kant te kiezen.
+
+00:06:31.160 --> 00:06:36.940
+Het kwam door de discipline van het warehouse direct bovenop de goedkope opslag van het leek te plaatsen en die combinatie is het data leekhuis.
+
+00:06:36.940 --> 00:06:41.260
+De truc is een laag die over gewone bestanden heen ligt en de garanties van een database toevoegt.
+
+00:06:41.520 --> 00:06:46.160
+Delta Lake is het open formaat dat de meeste leekhouses gebruiken en het geeft ruwe bestanden drie dingen.
+
+00:06:46.360 --> 00:06:51.300
+Die drie dingen zijn alles of niets, rechten en afgedwongen schema's en een versiegeschiedenis waar je naar terug kunt keren.
+
+00:06:51.500 --> 00:06:53.780
+Die eerste garantie verdient een eenvoudige uitleg.
+
+00:06:53.780 --> 00:06:59.920
+In een leekhuis wordt een update volledig verwerkt of helemaal niet, waardoor je nooit met halfgeschreven data zit die het volgende rapport verpest.
+
+00:07:00.240 --> 00:07:04.760
+Ingenieurs noemen dit asset en de letters staan voor een reeks beloften die de data consistent houden.
+
+00:07:04.760 --> 00:07:12.500
+De tweede garantie betekent dat het leekhuis slechte data bij de ingang kan weigeren, net als een warehouse, in plaats van alles te accepteren en op het beste te hopen.
+
+00:07:12.640 --> 00:07:18.700
+De derde betekent dat je kunt terugkijken wat een tabel vorige week bevatte, wat een redder in nood is als iemand vraagt waarom een cijfer is veranderd.
+
+00:07:18.700 --> 00:07:23.980
+Omdat de onderliggende bestanden open en leesbaar blijven voor elk hulpmiddel, zit je niet vast aan het product van één bedrijf.
+
+00:07:24.080 --> 00:07:29.720
+Je kunt dezelfde tabellen lezen met SQL, met Python of met een rapportagetool en ze zien allemaal dezelfde cijfers.
+
+00:07:29.720 --> 00:07:37.940
+Een klein alfabet aan termen is hier het benoemen waard. Delta Lake en Apache Iceberg zijn twee open tabelformaten die vergelijkbaar werk doen en beide zijn welkom in een modern lakehouse.
+
+00:07:38.100 --> 00:07:44.660
+Het doel van deze openheid is simpel. Je data blijft in bestanden die iedereen kan lezen, dus later van tool wisselen betekent niet dat je opnieuw moet beginnen.
+
+00:07:44.660 --> 00:07:52.580
+Een lakehouse verwerkt ook livestreams en opgeslagen badges op dezelfde plek. Dat is iets waar het warehouse en het klassieke lake elk op zichzelf moeite mee hebben.
+
+00:07:52.580 --> 00:08:02.160
+Het beeld is een reserve waar dat zijn eigen catalogus bijhoudt met de leeshouder direct in ingebouwd. Je krijgt de capaciteit van het lake en de orde van het warehouse in één systeem en dat is de hele belofte.
+
+00:08:02.400 --> 00:08:11.080
+Waar dit zich bevindt in Microsoft Fabric is precies de structuur die Microsoft in Fabric heeft gebouwd, hun analyse platform dat in november 2023 algemeen beschikbaar werd.
+
+00:08:11.260 --> 00:08:17.740
+Open Fabric en je kunt twee afzonderlijke items aanmaken in dezelfde werkruimte. De ene heet een warehouse en de andere heet een lakehouse.
+
+00:08:17.740 --> 00:08:28.340
+Hun namen zijn verfrissend eerlijk over wat ze zijn. Het warehouse item is gebouwd voor mensen die SQL kennen. Het ondersteunt volledige transacties over meerdere tabellen, samen met views, functies en stored procedures.
+
+00:08:28.660 --> 00:08:41.500
+Dat maakt het een natuurlijke thuisbasis voor bedrijfsrapportages en SQL georiënteerde teams. Het lakehouse item is gebouwd voor mensen die met code werken. Het draait op Apache Spark, dus je kunt Python, Scala, SQL of R gebruiken en het bevat gestructureerde en ongestructureerde data naast elkaar.
+
+00:08:41.500 --> 00:08:52.740
+Dat maakt het de betere keuze voor data engineering en data science, waar data vaak rommelig is. Het verrassende deel is goed nieuws. Beide items slaan hun tabellen op in hetzelfde deltaformaat en beide gebruiken onderhuids dezelfde SQL engine.
+
+00:08:52.940 --> 00:09:02.100
+Het zijn geen twee concurrerende systemen die met kunst en vliegwerk aan elkaar zijn geknoopt. Elk lakehouse krijgt ook gratis een SQL-analyse eindpunt, wat een alleen lezen SQL-venster is op zijn tabellen.
+
+00:09:02.100 --> 00:09:11.240
+Een analist kan lakehouse data bevragen en Power BI koppelen zonder eerst een warehouse te bouwen, wat een hele kopieerslag bespaart. Er zijn nog een paar andere tools die je in dezelfde werkruimte zult zien.
+
+00:09:11.440 --> 00:09:17.740
+Pipelines verplaatsen data van plek naar plek, data flows geven je een low-code manier om het te vormen en notebooks bieden een plek om code te schrijven.
+
+00:09:17.940 --> 00:09:22.720
+Geen van deze vereist een diepgaande administratieve achtergrond om te proberen wat het vriendelijke deel van Fabric is.
+
+00:09:23.140 --> 00:09:31.760
+Microsoft's eigen richtlijnen houden de keuze simpel. Kies het lakehouse als je Spark wilt, als je geen transacties over veel tabellen nodig hebt, of als je data ongestructureerd is of een mix.
+
+00:09:31.760 --> 00:09:35.300
+Kies het warehouse als je SQL wilt en je data al gestructureerd is.
+
+00:09:35.580 --> 00:09:38.760
+Microsoft stelt ook voor om een lakehouse in drie lagen te organiseren.
+
+00:09:38.980 --> 00:09:44.640
+Bronzen bevat de ruwe aanvoer, zilver bevat opgeschoonde data en gold bevat de gepolijste tabellen waar rapporten uitlezen.
+
+00:09:44.820 --> 00:09:48.220
+Het is hetzelfde idee van eerst ordenen, maar dan toegepast binnen het lake.
+
+00:09:48.340 --> 00:09:53.180
+Eén lake en één kopie van de data. Al dat delen werkt dankzij één stuk infrastructuur en dat heeft een naam.
+
+00:09:53.380 --> 00:09:57.620
+One Lake is de opslaglaag onder elk onderdeel van Fabric en elke Fabric tenant krijgt er precies één.
+
+00:09:57.800 --> 00:10:00.280
+Je kunt het niet verwijderen en je kunt er geen tweede van opstarten.
+
+00:10:00.280 --> 00:10:03.000
+Dat is een bewuste ontwerpkeuze in plaats van een beperking.
+
+00:10:03.180 --> 00:10:08.540
+One Lake is gebouwd op Azure Data Lake Storage en bewaart tabellen in open formaten zoals Delta, Parquet en Iceberg.
+
+00:10:08.740 --> 00:10:12.960
+Dit zijn open standaarden, wat betekent dat de data niet vastzit in een vorm die alleen Microsoft kan lezen.
+
+00:10:13.120 --> 00:10:15.380
+Je kunt er op elk gewenst moment mee weglopen als je dat wilt.
+
+00:10:15.560 --> 00:10:18.220
+Het voordeel is één kopie van de data die elke engine voedt.
+
+00:10:18.260 --> 00:10:25.760
+Een SQL engineer bouwt een warehouse en een data scientist kan een Spark notebook koppelen en diezelfde tabellen direct lezen zonder export of tweede kopie die synchroon moet blijven.
+
+00:10:25.760 --> 00:10:28.480
+Shortcuts trekken dat idee door over het hele bedrijf.
+
+00:10:28.480 --> 00:10:38.160
+Een shortcut is een verwijzing naar data die ergens anders staat in een andere workspace, in Azure Blob Storage, in Amazon S3 of zelfs op je eigen servers en het lijkt lokaal zonder iets te kopiëren.
+
+00:10:38.360 --> 00:10:43.580
+Wanneer de bron verandert, zie je die wijziging direct wat het probleem van verouderde kopieën volledig wegneemt.
+
+00:10:43.740 --> 00:10:49.700
+Mirroring gaat een stap verder en houdt een kopie van een operationele database stromend in één leek als kant een klare query tabellen.
+
+00:10:49.700 --> 00:10:55.400
+Je kunt het handmatig bouwen van je eigen pipeline overslaan omdat One Lake dezelfde taal spreekt als Azure Data Lake Storage.
+
+00:10:55.580 --> 00:10:59.920
+Tools zoals Azure Synapse Analytics en Azure Databricks kunnen ermee verbinden zonder herbouw.
+
+00:11:00.080 --> 00:11:03.860
+Als je bedrijf al in die Azure tools heeft geïnvesteerd, zijn die niet voor niets geweest.
+
+00:11:04.000 --> 00:11:13.200
+Een financieel team en een verkoopteam kunnen aparte workspaces behouden en toch cijfers delen via een shortcut die stilletjes dubbele kopieën verwijderd die voorheen uit elkaar liepen en voor discussies zorgden.
+
+00:11:13.880 --> 00:11:16.460
+Direct Lake, PowerBee en de eerlijke beperkingen.
+
+00:11:16.460 --> 00:11:20.740
+Nog een onderdeel van Microsoft is het waard om te kennen, vooral als je PowerBee rapporten bouwt.
+
+00:11:20.840 --> 00:11:22.580
+En dan komen we bij het eerlijke gedeelte.
+
+00:11:22.800 --> 00:11:26.600
+Direct Lake is een PowerBee-opslagmodus die rechtstreeks uit de Delta-tabellen in One Lake leest.
+
+00:11:26.780 --> 00:11:32.060
+Bij een vernieuwing wordt alleen metadata gekopieerd, een stap die Microsoft, framing, noemt, en die stap kan in seconden klaar zijn.
+
+00:11:32.240 --> 00:11:37.620
+De oudere importmodus doet iets veel zwaarders omdat het de volledige dataset naar het rapport kopieert voordat iemand ernaar kan kijken.
+
+00:11:37.980 --> 00:11:42.720
+Microsoft wijst Direct Lake aan als de juiste keuze voor de gold laag van die bronzen, zilver, gold opzet.
+
+00:11:42.720 --> 00:11:46.180
+Het geeft je warehouse-achtige snelheid zonder een volledige kopie van de data te maken.
+
+00:11:46.180 --> 00:11:48.760
+Dat gezegd hebbende, de importmodus heeft nog steeds een plek.
+
+00:11:48.880 --> 00:11:54.200
+Als je een self-service-analyst bent die snel eigen kolommen moet toevoegen of als je data buiten Fabric leeft, kan import de eenvoudigere weg zijn.
+
+00:11:54.420 --> 00:11:56.380
+Direct Lake is geen regel, het is een optie.
+
+00:11:56.560 --> 00:11:59.520
+Nu de beperkingen, want een beginner verdient die net zo goed als de voordelen.
+
+00:11:59.680 --> 00:12:01.880
+De beperkingen beginnen bij de capaciteitsgrenzen.
+
+00:12:02.060 --> 00:12:08.500
+Op een kleine Fabric-capaciteit van F2 tot F8 is een Direct Lake-model beperkt tot 3 GB geheugen en 300 miljoen rijen per tabel.
+
+00:12:08.500 --> 00:12:10.480
+Die getallen stijgen naarmate je meer koopt.
+
+00:12:10.660 --> 00:12:14.600
+Dus een F64-capaciteit staat 25 GB en 1,5 miljard rijen toe.
+
+00:12:14.760 --> 00:12:17.080
+Je moet ze inplannen in plaats van ze later pas te ontdekken.
+
+00:12:17.320 --> 00:12:18.980
+Licenties voegen daar nog een laag aan toe.
+
+00:12:19.200 --> 00:12:24.040
+Fabric vereist betaalde capaciteit plus licenties per gebruiker en heeft een grens bij F64.
+
+00:12:24.380 --> 00:12:29.780
+Bij capaciteiten kleiner dan F64 heeft iedereen die Power BI inhoud bekijkt een betaalde licentie nodig.
+
+00:12:30.040 --> 00:12:34.500
+Alleen vanaf F64 kunnen mensen met een gratis licentie en een kijkersrol de inhoud zien.
+
+00:12:34.500 --> 00:12:37.080
+Nog een limiet verrast bijna iedereen die het probeert.
+
+00:12:37.260 --> 00:12:40.320
+Het SQL-analyse-eindpunt op een lakehouse is alleen lezen.
+
+00:12:40.500 --> 00:12:45.340
+Het kan dus Delta-tabellen bevragen en lezen, maar niet volledig schrijven en transformeren zoals een echt warehouse.
+
+00:12:45.620 --> 00:12:47.520
+De laatste factor is inspanning en geld.
+
+00:12:47.720 --> 00:12:49.740
+Een lakehouse kan ingewikkeld zijn om op te zetten.
+
+00:12:49.940 --> 00:12:56.220
+Er is sprake van een echte leerkurve en lakehouse is deels een marketingterm, dus twee leveranciers kunnen er iets anders mee bedoelen.
+
+00:12:56.380 --> 00:12:58.200
+Het patroon is dus belangrijker dan de naam.
+
+00:12:58.380 --> 00:13:02.740
+Een warehouse is nog steeds het eenvoudigste juiste antwoord voor schone, gestructureerde, SQL-gestuurde rapportages.
+
+00:13:02.740 --> 00:13:07.840
+Een lakehouse bewijst zijn waarde wanneer je schaalbaarheid, gemengde datatypes en AI-werk in hetzelfde systeem nodig hebt.
+
+00:13:08.000 --> 00:13:13.380
+De korte versie en de vraag, laten we alles nu samenbrengen, want het ontrafelen van drie termen zou geen hele avond moeten duren.
+
+00:13:13.540 --> 00:13:19.740
+Een data warehouse slaat schone, gestructureerde data op en geeft snelle, betrouwbare antwoorden, wat het de thuisbasis maakt voor klassieke rapportages.
+
+00:13:20.520 --> 00:13:26.920
+Een data lake slaat ruwe data goedkoop op in elk formaat, wat het flexibel en makkelijk te vullen maakt, maar ook makkelijk te verpesten als niemand iets labelt.
+
+00:13:27.060 --> 00:13:32.360
+Een data lakehouse voegt de regels van een warehouse toe aan het lake, waardoor je flexibiliteit en structuur op dezelfde plek krijgt.
+
+00:13:32.360 --> 00:13:39.580
+In de wereld van Microsoft zijn een warehouse en een lakehouse twee onderdelen binnen Fabric die één deltaformaat en één opslaglaag delen, genaamd OneLake.
+
+00:13:39.720 --> 00:13:46.420
+OneLake bevat één kopie van de data en via snelkoppelingen en mirroring kunnen andere teams en zelfs andere clouds meedoen zonder duplicaten te maken.
+
+00:13:46.620 --> 00:13:50.140
+Het belangrijkste punt is dat dit helemaal geen drie rivaliserende producten zijn.
+
+00:13:50.360 --> 00:13:56.620
+Het zijn drie opslagpatronen en welke je nodig hebt volgt uit jouw data en de vaardigheden van je team, niet uit welke leverancier het hardst schreeuwt.
+
+00:13:56.620 --> 00:13:58.660
+Dus hierbij de vraag die ik voor je achterlaat.
+
+00:13:58.820 --> 00:14:03.820
+Als je bedrijf morgen met slechts één van de drie zou moeten beginnen, welke zou dat dan zijn en welke data drijft je in die richting?
+
+00:14:03.980 --> 00:14:11.400
+Als dit onderwerp hierdoor minder intimiderend aanvoelt, abonneer je dan op M365FM om de tools en de mindset die de toekomst van werk vormgeven onder de knie te krijgen.

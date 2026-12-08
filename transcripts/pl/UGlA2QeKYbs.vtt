@@ -1,0 +1,943 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.800
+Załóżmy więc, że Twoja firma potrzebuje standardowego obrazu serwera Windows.
+
+00:00:02.980 --> 00:00:05.320
+Tradycyjna metoda zwykle zaczyna się od czystej maszyny wirtualnej.
+
+00:00:05.480 --> 00:00:07.180
+Instalujesz aktualizację systemu Windows.
+
+00:00:07.400 --> 00:00:09.300
+Dodajesz aplikacje, których oczekują użytkownicy.
+
+00:00:09.500 --> 00:00:15.480
+Wgrywasz agenta monitorującego, zmieniasz kilka ustawień, stosujesz reguły zabezpieczeń, testujesz wszystko, uruchamiasz SysPrep, a następnie przechwytujesz maszynę jako obraz.
+
+00:00:15.580 --> 00:00:18.920
+To może zadziałać, ale zależy od tego, czy ktoś pamięta o każdym pojedynczym kroku.
+
+00:00:19.160 --> 00:00:21.540
+Miesiąc później pojawiają się nowe aktualizacje Windows.
+
+00:00:21.820 --> 00:00:23.400
+Zespół prosi o inną aplikację.
+
+00:00:23.400 --> 00:00:33.000
+Dział bezpieczeństwa chce zmiany jednego ustawienia rejestru, więc ktoś zaczyna od nowa, często na podstawie nieaktualnych notatek, skryptu, który działa tylko połowicznie oraz kilku kroków, które istnieją tylko w głowie jednego administratora.
+
+00:00:33.160 --> 00:00:34.260
+Wiesz, jak to się kończy.
+
+00:00:34.480 --> 00:00:38.360
+Dwa obrazy o tej samej nazwie mogą mieć różne aplikacje, różne poprawki i różne ustawienia.
+
+00:00:38.620 --> 00:00:42.020
+Jedna osoba testuje przed przechwyceniem, inna pomija krok, bo goni ją termin.
+
+00:00:42.220 --> 00:00:44.600
+To nie jest problem ludzi, to problem procesu.
+
+00:00:44.800 --> 00:00:50.600
+Nazywam się Mirco Peters z M365FM, a ta porcja wiedzy dotyczy przekształcenia ręcznej rutyny w powtarzalny proces w Azure.
+
+00:00:50.600 --> 00:00:57.040
+Pod koniec będziesz wiedzieć, co robi Azure Image Builder, czego nie robi i dlaczego pomaga za każdym razem tworzyć ten sam, zatwierdzony punkt startowy.
+
+00:00:57.200 --> 00:00:59.300
+Czym więc dokładnie jest Azure Image Builder?
+
+00:00:59.460 --> 00:01:01.500
+Czym tak naprawdę jest Azure Image Builder?
+
+00:01:01.640 --> 00:01:07.380
+Azure Image Builder to usługa Azure, która tworzy dostosowane obrazy maszyn wirtualnych na podstawie zdefiniowanego przez Ciebie zestawu instrukcji.
+
+00:01:07.520 --> 00:01:09.180
+To definicja w prostych słowach.
+
+00:01:09.320 --> 00:01:12.240
+Pomyśl o laptopie firmowym, który dział IT już przygotował.
+
+00:01:12.440 --> 00:01:18.280
+Ma zainstalowany system Windows, odpowiednie ustawienia bezpieczeństwa, dodane zatwierdzone narzędzia i usunięte niechciane oprogramowanie.
+
+00:01:18.280 --> 00:01:22.900
+Zamiast przygotowywać każdy laptop ręcznie, tworzysz jedną główną kopię, której możesz używać wielokrotnie.
+
+00:01:23.080 --> 00:01:25.180
+Obraz maszyny wirtualnej działa w ten sam sposób.
+
+00:01:25.360 --> 00:01:28.080
+To przygotowana kopia startowa dla nowych maszyn wirtualnych.
+
+00:01:28.320 --> 00:01:31.600
+Możesz zacząć od czystego obrazu Windows lub Linux z Azure Marketplace.
+
+00:01:31.840 --> 00:01:36.320
+Może to być Windows Server, Windows 11, Ubuntu lub inny obsługiwany system operacyjny.
+
+00:01:36.520 --> 00:01:42.560
+Możesz również zacząć od obrazu, który Twoja firma już stworzyła, na przykład obrazu zarządzanego lub przechowywanego w Azure Compute Gallery.
+
+00:01:42.560 --> 00:01:44.240
+Więc nie zawsze zaczynasz od zera.
+
+00:01:44.480 --> 00:01:47.740
+Może Twoja organizacja ma już bezpieczny bazowy obraz Windows Server.
+
+00:01:47.980 --> 00:01:53.180
+Azure Image Builder może zacząć od tego miejsca, zastosować kolejny zestaw zatwierdzonych zmian i stworzyć nowszą wersję.
+
+00:01:53.380 --> 00:01:58.620
+Albo może zaczynasz od najnowszego obrazu Windows 11 od Microsoftu i dodajesz standardowe narzędzia oraz ustawienia Twojej firmy.
+
+00:01:58.780 --> 00:02:00.540
+Tak czy inaczej, idea pozostaje taka sama.
+
+00:02:00.720 --> 00:02:01.820
+Zaczynasz od znanego źródła.
+
+00:02:02.100 --> 00:02:03.740
+Definiujesz, co powinno się zmienić.
+
+00:02:03.900 --> 00:02:05.280
+Azure tworzy nowy obraz.
+
+00:02:05.460 --> 00:02:10.240
+Wiele osób słysząc słowo Builder zakłada, że tworzy ono maszyny wirtualne dla użytkowników lub aplikacji.
+
+00:02:10.240 --> 00:02:11.200
+To tak nie działa.
+
+00:02:11.440 --> 00:02:17.240
+Image Builder najpierw tworzy obraz, a dopiero później tworzysz z niego jedną, dziesięć lub znacznie więcej maszyn wirtualnych.
+
+00:02:18.040 --> 00:02:23.300
+Jest to więc wcześniejszy etap procesu, przypominający przygotowanie wzorca, zanim zacznie się rozdawać kopię.
+
+00:02:23.460 --> 00:02:25.240
+To rozróżnienie pozwala uniknąć wielu nieporozumień.
+
+00:02:26.020 --> 00:02:29.200
+Azure Image Builder wykorzystuje również narzędzie Hashicorp Packer w tle.
+
+00:02:29.360 --> 00:02:34.700
+Packer automatyzuje tworzenie obrazów, ale Azure Image Builder nakłada na to warstwę zarządzaną przez Azure.
+
+00:02:34.920 --> 00:02:38.680
+Nie musisz uruchamiać i utrzymywać własnego serwera Packer, aby korzystać z tej usługi.
+
+00:02:38.680 --> 00:02:43.280
+Azure zajmuje się większością tymczasowych prac, podczas gdy Ty skupiasz się na instrukcjach dla swojego obrazu.
+
+00:02:43.480 --> 00:02:45.680
+Nadal musisz jednak zdefiniować swoje oczekiwania.
+
+00:02:45.940 --> 00:02:52.260
+Możesz na przykład potrzebować obrazu z aktualnymi poprawkami Windows, przeglądarką, agentem monitorującym, zabezpieczeniami i ustawieniami firmowymi.
+
+00:02:52.460 --> 00:02:57.680
+Zamiast logować się i wykonywać te prace ręcznie co miesiąc, zapisujesz te wymagania raz jako część procesu tworzenia obrazu.
+
+00:02:57.880 --> 00:03:01.020
+Następnie te same instrukcje są uruchamiane przy każdym kolejnym tworzeniu obrazu.
+
+00:03:01.020 --> 00:03:06.400
+Oznacza to, że każda nowa maszyna wirtualna startuje z tymi samymi aplikacjami, poprawkami, ustawieniami i standardami bezpieczeństwa.
+
+00:03:06.540 --> 00:03:11.740
+Jeśli coś wymaga zmiany, aktualizujesz instrukcję i budujesz nowy obraz, zamiast liczyć na to, że każdy administrator zastosuje tę samą listę.
+
+00:03:11.840 --> 00:03:14.160
+To jest główny powód, dla którego warto automatyzować obrazy.
+
+00:03:14.340 --> 00:03:16.180
+Nie tylko oszczędzasz czas podczas konfiguracji.
+
+00:03:16.420 --> 00:03:19.460
+Zastępujesz pracę pamięciową i ręczną procesem, który możesz powtarzać.
+
+00:03:19.700 --> 00:03:22.960
+Definicja pomaga, ale kolejna część ułatwia zrozumienie całego serwisu.
+
+00:03:23.180 --> 00:03:27.100
+Proces budowania obrazu składa się z kilku prostych bloków, z których każdy ma jasno określone zadanie.
+
+00:03:27.100 --> 00:03:29.540
+5 bloków konstrukcyjnych procesu budowania obrazu.
+
+00:03:29.700 --> 00:03:33.100
+Wyobraźmy sobie tworzenie obrazu jako przygotowanie nowego biura przed wprowadzeniem się zespołu.
+
+00:03:33.300 --> 00:03:36.240
+Najpierw potrzebujesz pustego biura, to jest Twój obraz źródłowy.
+
+00:03:36.460 --> 00:03:39.660
+Źródło to czysty punkt startowy, którego Azure Image Builder używa do budowy.
+
+00:03:39.900 --> 00:03:42.040
+Może to być Windows Server dla serwera aplikacji.
+
+00:03:42.260 --> 00:03:46.000
+Może to być Windows 11 dla środowiska desktopowego lub Ubuntu dla obciążeń Linuxowych.
+
+00:03:46.220 --> 00:03:49.520
+Wybierasz źródło w oparciu o zadania, które przyszłe maszyny wirtualne będą wykonywać.
+
+00:03:49.680 --> 00:03:52.180
+Przykładowo, zespół serwerów www może wybrać Ubuntu.
+
+00:03:52.180 --> 00:03:54.640
+Aplikacje finansowe zazwyczaj wymagają Windows Server,
+
+00:03:54.640 --> 00:03:58.040
+a zespół Azure Virtual Desktop prawdopodobnie wybierze Windows 11.
+
+00:03:58.360 --> 00:04:02.300
+Źródło zapewnia system operacyjny, ale nie zawiera jeszcze konfiguracji Twojej firmy.
+
+00:04:02.460 --> 00:04:06.600
+Pomyśl o tym jak o pustym biurze ze ścianami, drzwiami, prądem i siecią, które są już na miejscu.
+
+00:04:06.760 --> 00:04:08.800
+Kolejnym blokiem konstrukcyjnym jest dostosowanie.
+
+00:04:09.020 --> 00:04:10.800
+W tym momencie wkracza ekipa przygotowawcza.
+
+00:04:11.000 --> 00:04:12.900
+Dostarczasz Azure Image Builder skrypty i instrukcje,
+
+00:04:13.040 --> 00:04:15.400
+które opisują, co powinno znajdować się w biurze, zanim pojawią się ludzie.
+
+00:04:15.640 --> 00:04:18.980
+Jeden skrypt może zainstalować aplikację, inny zastosować aktualizację systemu Windows,
+
+00:04:18.980 --> 00:04:21.640
+a jeszcze inny dodać pakiet językowy dla użytkowników z danego kraju.
+
+00:04:21.780 --> 00:04:25.200
+Możesz również zainstalować agenta monitorującego, aby Twój zespół operacyjny mógł sprawdzić,
+
+00:04:25.300 --> 00:04:26.580
+czy maszyna wirtualna działa poprawnie.
+
+00:04:26.820 --> 00:04:29.020
+Możesz dodać agenta bezpieczeństwa sprawdzającego zagrożenia
+
+00:04:29.020 --> 00:04:32.000
+lub zastosować ustawienia zabezpieczeń, takie jak wyłączenie starego protokołu,
+
+00:04:32.100 --> 00:04:34.920
+ustawienie firmowej strefy czasowej, usunięcie niechcianego oprogramowania
+
+00:04:34.920 --> 00:04:36.440
+lub dodanie wymaganego certyfikatu.
+
+00:04:36.600 --> 00:04:37.700
+Kolejność ma znaczenie.
+
+00:04:37.960 --> 00:04:40.360
+Jeśli aplikacja wymaga określonej funkcji systemu Windows,
+
+00:04:40.500 --> 00:04:41.700
+najpierw zainstaluj te funkcje.
+
+00:04:41.900 --> 00:04:44.040
+Jeśli ustawienie zabezpieczeń blokuje instalator,
+
+00:04:44.040 --> 00:04:46.260
+dodaj aplikację przed zastosowaniem tego ustawienia.
+
+00:04:46.460 --> 00:04:49.720
+Azure Image Builder uruchamia dostosowania w określonej przez Ciebie kolejności,
+
+00:04:49.840 --> 00:04:52.660
+więc instrukcje obrazu powinny brzmieć jak sensowna lista zadań.
+
+00:04:52.780 --> 00:04:55.860
+I tutaj ludzie często próbują umieścić wszystko w jednym gigantycznym skrypcie.
+
+00:04:56.080 --> 00:04:58.800
+Zazwyczaj staje się to trudne do przetestowania i jeszcze trudniejsze do naprawienia.
+
+00:04:59.040 --> 00:05:01.980
+Mniejsze skrypty działają lepiej, ponieważ każdy z nich ma jedno jasne zadanie.
+
+00:05:02.200 --> 00:05:05.180
+Jeden instaluje agenta monitorującego, inny stosuje ustawienia zabezpieczeń,
+
+00:05:05.260 --> 00:05:07.160
+trzeci sprawdza, czy wymagana aplikacja istnieje.
+
+00:05:07.360 --> 00:05:09.580
+Gdy coś zawiedzie, widzisz, która część wymaga uwagi,
+
+00:05:09.580 --> 00:05:12.260
+bez konieczności czytania setek linii niezwiązanego z tym kodu.
+
+00:05:12.420 --> 00:05:15.140
+Po zakończeniu pracy ekipy przygotowawczej potrzebna jest inspekcja.
+
+00:05:15.300 --> 00:05:16.520
+To właśnie jest walidacja.
+
+00:05:16.720 --> 00:05:20.360
+Walidacja oznacza sprawdzenie gotowego obrazu, zanim inne zespoły zaczną go używać.
+
+00:05:20.560 --> 00:05:22.900
+Może przetestujesz, czy aplikacja zainstalowała się pomyślnie,
+
+00:05:22.980 --> 00:05:24.580
+lub potwierdzisz, że usługa się uruchamia.
+
+00:05:24.800 --> 00:05:27.740
+Być może sprawdzisz, czy ustawienie zabezpieczeń ma oczekiwaną wartość.
+
+00:05:27.940 --> 00:05:28.900
+Chodzi o prostą rzecz.
+
+00:05:29.080 --> 00:05:31.940
+Nie publikuj obrazu tylko dlatego, że instalacja nie zgłosiła błędu.
+
+00:05:32.120 --> 00:05:34.860
+Instalator może się zakończyć, podczas gdy aplikacja nadal nie chce się otworzyć.
+
+00:05:34.860 --> 00:05:37.060
+Aktualizacja może wymagać ponownego uruchomienia.
+
+00:05:37.240 --> 00:05:39.600
+Ustawienie może zadziałać inaczej, niż oczekiwałeś.
+
+00:05:39.760 --> 00:05:42.680
+Walidacja pozwala wykryć te problemy, gdy masz jeszcze jedną kompilację,
+
+00:05:42.800 --> 00:05:46.120
+zamiast odkrywać je po uruchomieniu wielu nowych maszyn wirtualnych z tego obrazu.
+
+00:05:46.340 --> 00:05:47.880
+Wyobraź sobie ponownie nowe biuro.
+
+00:05:48.120 --> 00:05:51.140
+Meble są na miejscu, komputery podłączone, a drzwi się zamykają.
+
+00:05:51.380 --> 00:05:55.380
+Zanim pracownicy się wprowadzą, ktoś sprawdza światła ekran w sali konferencyjnej i karty dostępu.
+
+00:05:55.500 --> 00:05:58.360
+Ta kontrola pozwala uniknąć słabego pierwszego dnia dla wszystkich innych.
+
+00:05:58.360 --> 00:06:01.320
+Gdy obraz przejdzie walidację, potrzebuje miejsca docelowego.
+
+00:06:01.520 --> 00:06:02.620
+To jest dystrybucja.
+
+00:06:04.860 --> 00:06:08.720
+Zespołowy obraz w Azure Compute Gallery jako obraz zarządzany lub jako plik VHD.
+
+00:06:08.960 --> 00:06:13.960
+VHD to plik wirtualnego dysku twardego, przydatny, gdy potrzebujesz pliku obrazu do innego obsługiwanego zastosowania.
+
+00:06:14.220 --> 00:06:19.540
+Dla większości zespołów tworzących obrazy do regularnych wdrożeń maszyn wirtualnych Azure, Azure Compute Gallery jest zazwyczaj miejscem docelowym.
+
+00:06:19.700 --> 00:06:22.760
+Potraktuj to jak archiwum, w którym przechowuje się zatwierdzone plany biura.
+
+00:06:23.040 --> 00:06:25.900
+Nikt nie wchodzi tam, żeby wziąć przypadkowy szkic z czyjegoś biurka.
+
+00:06:26.100 --> 00:06:28.180
+Korzystają z zatwierdzonego planu z archiwum.
+
+00:06:28.180 --> 00:06:34.420
+Zarządzany obraz może sprawdzić się w prostszych przypadkach, ale galeria zapewnia bardziej uporządkowane miejsce na rodziny obrazów i ich wersje.
+
+00:06:34.620 --> 00:06:39.080
+Wkrótce poświęcimy temu więcej czasu, ponieważ zmienia to sposób, w jaki zespoły udostępniają obrazy między regionami i obciążeniami.
+
+00:06:39.260 --> 00:06:41.080
+Ostatnim elementem składowym jest wersjonowanie.
+
+00:06:41.320 --> 00:06:43.340
+Każda nowa kompilacja powinna tworzyć nową wersję.
+
+00:06:43.580 --> 00:06:46.000
+Brzmi to niepozornie, ale zmienia sposób zarządzania ryzykiem.
+
+00:06:46.240 --> 00:06:51.640
+Załóżmy, że twój obraz z kwietnia zawiera aktualizację systemu Windows, przeglądarki oraz wersję czwartej dwóch agenta firmowego.
+
+00:06:51.640 --> 00:06:55.540
+Twój majowy obraz zawiera kolejny zestaw poprawek i wersję czwartej trzech tego agenta.
+
+00:06:55.800 --> 00:06:59.520
+Dzięki wersjom wiesz, z którego wydania pochodzi maszyna wirtualna i kiedy weszła do użycia.
+
+00:06:59.760 --> 00:07:01.400
+Zachowujesz też jasną historię zmian.
+
+00:07:01.620 --> 00:07:06.080
+Jeśli nowa aktualizacja aplikacji sprawia problemy, możesz wybrać wcześniejszą zatwierdzoną wersję na czas badania sprawy.
+
+00:07:06.260 --> 00:07:10.640
+Bez wersji zespoły często nadpisują jedyny posiadany obraz, a potem z trudem próbują ustalić, co się zmieniło.
+
+00:07:10.800 --> 00:07:12.180
+Oto jak wygląda cały proces.
+
+00:07:12.480 --> 00:07:17.800
+Wybierz puste biuro, wyślij grupę montażową, sprawdź gotową przestrzeń, zarchiwizuj zatwierdzony plan, aby inni mogli z niego korzystać,
+
+00:07:17.800 --> 00:07:21.280
+a następnie oznacz każdą zatwierdzoną wersję, która jest powtarzalną kompilacją obrazu.
+
+00:07:21.420 --> 00:07:27.700
+Następnie prześledźmy drogę jednego obrazu od czystego punktu wyjścia firmy Microsoft do standardu firmowego, który można wielokrotnie wykorzystywać.
+
+00:07:27.840 --> 00:07:29.020
+Co dzieje się za kulisami?
+
+00:07:29.240 --> 00:07:32.060
+Do tej pory przyjrzeliśmy się częściom składowym kompilacji obrazu.
+
+00:07:32.280 --> 00:07:34.960
+Zobaczmy teraz, co tak naprawdę robi Azure, gdy klikniesz Buduj.
+
+00:07:35.120 --> 00:07:36.760
+Wszystko zaczyna się od szablonu obrazu.
+
+00:07:36.940 --> 00:07:39.720
+Potraktuj szablon jako instrukcję dla jednego powtarzalnego zadania.
+
+00:07:39.720 --> 00:07:46.220
+Mówi ona platformie Azure, od czego zacząć, co należy zrobić, gdzie ma trafić gotowy obraz i kto może uzyskać dostęp do zasobów potrzebnych podczas procesu.
+
+00:07:46.380 --> 00:07:47.820
+Szablon zawiera obraz źródłowy.
+
+00:07:48.080 --> 00:07:52.300
+Wymienia również dostosowania, takie jak skrypty PowerShell dla Windows lub skrypty powłoki dla systemu Linux.
+
+00:07:52.540 --> 00:07:56.940
+Może zawierać ustawienia kompilacji, takie jak lokalizacja i sieć, z których Azure ma korzystać podczas tworzenia obrazu.
+
+00:07:57.160 --> 00:08:00.760
+Następnie określa miejsce docelowe, być może wersję obrazu w galerii obliczeniowej Azure.
+
+00:08:00.980 --> 00:08:03.020
+Do szablonu przypisana jest również tożsamość.
+
+00:08:03.140 --> 00:08:05.680
+Ta część może brzmieć technicznie, ale koncepcja jest prosta.
+
+00:08:05.680 --> 00:08:08.600
+Azure potrzebuje uprawnień, aby wykonać pracę w Twoim środowisku.
+
+00:08:08.820 --> 00:08:15.720
+Musi czytać pliki z pamięci masowej, tworzyć tymczasowe zasoby kompilacji, korzystać z sieci, jeśli ją udostępnisz i zapisać gotowy obraz w miejscu docelowym.
+
+00:08:15.900 --> 00:08:18.080
+Ta tożsamość kontroluje wspomniane uprawnienia.
+
+00:08:18.280 --> 00:08:21.300
+Potraktuj tożsamość zarządzaną jak recepcję dla procesu budowania.
+
+00:08:21.540 --> 00:08:26.560
+Przychodzi osoba i prosi o wejście do budynku, odebranie paczki lub dostęp do pomieszczenia o ograniczonym dostępie.
+
+00:08:26.800 --> 00:08:29.520
+Recepcja sprawdza, kim jest ta osoba i do czego jest uprawniona.
+
+00:08:29.720 --> 00:08:32.960
+Tożsamość zarządzana pełni taką samą funkcję w zasobach platformy Azure.
+
+00:08:32.960 --> 00:08:38.560
+Zamiast umieszczać nazwę użytkownika i hasło w skryptach, przyznajesz tożsamości zarządzanej odpowiedni dostęp poprzez rolę Azure.
+
+00:08:38.820 --> 00:08:44.120
+Może ona odczytywać potrzebne pliki instalatora, tworzyć tymczasowe zasoby do kompilacji i publikować wynik w galerii.
+
+00:08:44.320 --> 00:08:46.760
+Powinna mieć dostęp tylko do tego, czego rzeczywiście potrzebuje.
+
+00:08:46.920 --> 00:08:50.080
+Ogranicza to szkody w przypadku błędów w skrypcie lub niewłaściwego użycia konta.
+
+00:08:50.260 --> 00:08:53.680
+Proces tworzenia obrazu nie potrzebuje uprawnień do kontrolowania wszystkich zasobów w subskrypcji.
+
+00:08:53.880 --> 00:08:56.740
+Potrzebuje jedynie wystarczających uprawnień, aby wykonać przypisane zadanie.
+
+00:08:56.740 --> 00:09:00.340
+Gdy Azure zaakceptuje szablon, tworzy tymczasowe zasoby na potrzeby kompilacji.
+
+00:09:00.580 --> 00:09:02.560
+Jednym z nich jest tymczasowa maszyna wirtualna.
+
+00:09:02.700 --> 00:09:05.920
+Ta maszyna wirtualna nie jest serwerem, z którego później będą korzystać Twoi użytkownicy.
+
+00:09:06.100 --> 00:09:08.380
+To warsztat, w którym Azure przygotowuje obraz.
+
+00:09:08.520 --> 00:09:14.240
+Azure tworzy również zasoby pomocnicze, takie jak dyski, elementy sieciowe i pamięć masową używane podczas kompilacji.
+
+00:09:14.520 --> 00:09:19.680
+Możesz zauważyć, że zasoby te pojawiają się w grupie zasobów tymczasowych, co bywa zaskakujące dla użytkowników za pierwszym razem.
+
+00:09:19.920 --> 00:09:25.140
+Tworzą jeden szablon obrazu, a nagle widzą maszynę wirtualną, dysk, zasoby sieciowe i konto magazynu.
+
+00:09:25.140 --> 00:09:30.540
+Nic nie poszło nie tak. Azure potrzebuje rzeczywistej maszyny wirtualnej, aby zainstalować oprogramowanie, uruchomić aktualizację i zastosować Twoje ustawienia.
+
+00:09:30.680 --> 00:09:34.380
+Tymczasowa maszyna wirtualna daje platformie Azure miejsce na wykonanie tej pracy bez zmiany Twojego obrazu źródłowego.
+
+00:09:34.600 --> 00:09:36.460
+Następnie rozpoczyna się wykonywanie instrukcji.
+
+00:09:36.640 --> 00:09:39.680
+Azure uruchamia Twoje skrypty w kolejności, w jakiej umieściłeś je w szablonie.
+
+00:09:39.840 --> 00:09:45.340
+Pierwszy skrypt może instalować firmową przeglądarkę, kolejny agenta zabezpieczeń, a inny uruchamiać usługę Windows Update.
+
+00:09:45.340 --> 00:09:51.140
+Późniejszy skrypt może usunąć wbudowaną aplikację, której firma nie chce, lub zastosować ustawienie blokujące starszy protokół bezpieczeństwa.
+
+00:09:51.280 --> 00:09:52.840
+Kolejność jest częścią projektu.
+
+00:09:53.000 --> 00:09:56.500
+Załóżmy, że agent zabezpieczeń wymaga najnowszej aktualizacji Windows Update, aby poprawnie się zainstalować.
+
+00:09:56.680 --> 00:10:00.320
+Twój skrypt aktualizacji musi zostać uruchomiony jako pierwszy, albo instalator wymusi ponowne uruchomienie.
+
+00:10:00.500 --> 00:10:04.400
+Twój kolejny skrypt musi poczekać, aż maszyna wróci do działania i potwierdzi zakończenie wcześniejszego kroku.
+
+00:10:04.580 --> 00:10:07.640
+Dlatego skrypty tworzenia obrazów powinny być przewidywalne i w pełni automatyczne.
+
+00:10:07.640 --> 00:10:12.080
+Skrypt, który otwiera okno i czeka na czyjeś kliknięcie, może zatrzymać cały proces kompilacji.
+
+00:10:12.280 --> 00:10:14.500
+Przy tymczasowej maszynie wirtualnej nikt nie siedzi.
+
+00:10:14.660 --> 00:10:18.480
+Używaj opcji cichej instalacji, czekaj na zakończenie poleceń i zwracaj jasne wyniki o powodzeniu lub porażce.
+
+00:10:18.680 --> 00:10:20.660
+Wyobraź sobie prosty miesięczny proces kompilacji.
+
+00:10:20.920 --> 00:10:23.340
+Zaczynasz od aktualnego obrazu źródłowego Windows Server.
+
+00:10:23.540 --> 00:10:29.440
+Kompilacja instaluje comiesięczne aktualizacje systemu Windows, aktualizuje zatwierdzoną przeglądarkę oraz instaluje lub aktualizuje firmowy agent zabezpieczeń.
+
+00:10:29.580 --> 00:10:32.720
+Następnie stosuje ustawienia firmowe, które powinny znajdować się na każdym serwerze.
+
+00:10:32.720 --> 00:10:37.880
+Budujesz to tylko raz. Po tym każda nowa maszyna wirtualna stworzona z tego obrazu posiada już te zmiany.
+
+00:10:38.060 --> 00:10:41.060
+Nie czekasz, aż każda maszyna wirtualna pobierze te same aktualizacje.
+
+00:10:41.260 --> 00:10:44.380
+Nie powtarzasz instalacji agenta zabezpieczeń dziesięciu ani stu razy.
+
+00:10:44.500 --> 00:10:47.200
+Przygotowanie nastąpiło, zanim maszyny wirtualne w ogóle powstały.
+
+00:10:47.400 --> 00:10:51.040
+Gdy skrypty zakończą działanie Azure, przygotowuje gotową maszynę wirtualną, aby stała się obrazem.
+
+00:10:51.260 --> 00:10:54.860
+W przypadku systemu Windows proces ten obejmuje generalizację, często nazywaną sysprep.
+
+00:10:55.120 --> 00:10:58.220
+Generalizacja usuwa szczegóły przypisane do tej jednej, tymczasowej maszyny.
+
+00:10:58.220 --> 00:11:03.240
+Nazwa maszyny wirtualnej, identyfikator sprzętowy i podobne lokalne dane nie powinny być kopiowane do każdej przyszłej maszyny.
+
+00:11:03.420 --> 00:11:04.820
+Chcesz mieć czysty punkt wyjścia.
+
+00:11:05.040 --> 00:11:08.720
+W przeciwnym razie nowe maszyny mogłyby zawierać pozostałości po tymczasowej maszynie budującej.
+
+00:11:08.960 --> 00:11:12.780
+Generalizacja pozwala każdej nowej maszynie wirtualnej na utworzenie własnej tożsamości przy uruchomieniu.
+
+00:11:12.980 --> 00:11:18.160
+Gdy praca ta zakończy się sukcesem, Azure przechwytuje przygotowaną maszynę i publikuje gotową kopię w wybranej lokalizacji.
+
+00:11:18.400 --> 00:11:21.960
+Następnie tymczasowa maszyna budująca oraz większość zasobów pomocniczych są usuwane.
+
+00:11:21.960 --> 00:11:24.980
+Środowisko robocze kompilacji znika, ponieważ nie jest już potrzebne.
+
+00:11:25.100 --> 00:11:25.960
+Obraz pozostaje.
+
+00:11:26.180 --> 00:11:29.620
+Azure przechowuje również informacje o kompilacji, które możesz przejrzeć, w tym logi.
+
+00:11:29.780 --> 00:11:35.720
+Jeśli instalator aplikacji zawiedzie lub krok walidacji zgłosi problem, te logi pokażą, gdzie kompilacja się zatrzymała i co zgłosił skrypt.
+
+00:11:35.920 --> 00:11:41.520
+Dzięki temu badanie błędów budowania obrazu jest łatwiejsze niż w procesie ręcznym, gdzie ktoś tylko pamięta, że w zeszłym miesiącu działało.
+
+00:11:41.680 --> 00:11:43.660
+Zatem szablon opisuje wykonywaną pracę.
+
+00:11:43.820 --> 00:11:45.520
+Azure tworzy tymczasowy warsztat.
+
+00:11:45.700 --> 00:11:48.820
+Zarządzana tożsamość otwiera tylko te drzwi, których kompilacja potrzebuje.
+
+00:11:48.820 --> 00:11:52.820
+Skrypty przygotowują maszynę, Azure ją generalizuje, a gotowy obraz zostaje opublikowany.
+
+00:11:53.540 --> 00:12:01.520
+Ale gotowy obraz jest przydatny tylko wtedy, gdy ludzie mogą znaleźć właściwe wydanie, użyć go w odpowiednim regionie Azure i wrócić do wcześniejszej wersji, gdy nowsza sprawia problemy.
+
+00:12:01.800 --> 00:12:04.220
+Azure Compute Gallery – biblioteka obrazów
+
+00:12:04.220 --> 00:12:08.220
+Gdy Azure Image Builder zakończy swoją pracę, potrzebujesz miejsca na przechowywanie wyników.
+
+00:12:08.340 --> 00:12:10.240
+Tym miejscem jest Azure Compute Gallery.
+
+00:12:10.540 --> 00:12:15.180
+Wiele osób traktuje to jak folder z plikami maszyn wirtualnych, ale w rzeczywistości to coś znacznie więcej.
+
+00:12:15.180 --> 00:12:22.280
+Pomyśl o tym jak o firmowej bibliotece zatwierdzonych obrazów z nazwami, wersjami, kopiami regionalnymi i jasną historią tego, co należy wdrażać.
+
+00:12:22.400 --> 00:12:26.800
+Porozmawiajmy o różnicy między folderem o nazwie obrazy końcowe, a właściwym systemem bibliotecznym.
+
+00:12:26.960 --> 00:12:32.920
+W folderze możesz znaleźć pliki o nazwach Final, Final 2, Final Nowy i Ostateczny, przez co nikt nie ma pewności, który wybrać.
+
+00:12:32.920 --> 00:12:40.140
+Biblioteka nadaje każdemu elementowi wyraźną etykietę i grupuje różne wydania, a Azure Compute Gallery działa w ten sam sposób dla Twoich obrazów maszyn wirtualnych.
+
+00:12:40.260 --> 00:12:43.720
+Pierwszą częścią jest definicja obrazu, która jest jak nazwa rodziny obrazów.
+
+00:12:43.880 --> 00:12:47.120
+Opisuje ona typ zarządzanego obrazu, a nie jedną konkretną kompilację.
+
+00:12:47.340 --> 00:12:54.620
+Na przykład możesz utworzyć definicję obrazu o nazwie Zatwierdzony Pulpit Windows 11, a ta definicja informuje, z jakim rodzajem obrazu mamy do czynienia.
+
+00:12:54.880 --> 00:13:00.480
+Może ona opisywać obraz Windows 11 dla Azure Virtual Desktop lub obraz Windows Server dla wewnętrznych usług aplikacyjnych.
+
+00:13:00.480 --> 00:13:05.040
+Oto w czym rzecz. Definicja pozostaje niezmienna w czasie, nawet gdy wydajesz nowsze kompilacje.
+
+00:13:05.280 --> 00:13:09.460
+W ramach tej definicji tworzysz wersję obrazu, gdzie każda wersja jest jednym konkretnym wydaniem.
+
+00:13:09.660 --> 00:13:16.520
+Twoja kwietniowa kompilacja może zawierać comiesięczne aktualizacje Windows, bieżącą wersję przeglądarki i zatwierdzonego agenta firmowego, co staje się jedną wersją.
+
+00:13:16.740 --> 00:13:20.260
+Twoja majowa kompilacja staje się kolejną wersją w ramach tej samej definicji obrazu.
+
+00:13:20.480 --> 00:13:24.300
+Zatem definicja to nazwa rodziny. Wersja to konkretna kopia, którą wdrażasz.
+
+00:13:24.300 --> 00:13:28.560
+To rozdzielenie zapewnia jasność, gdy ktoś zada proste pytanie, którego obrazu używamy.
+
+00:13:28.560 --> 00:13:35.360
+Możesz odpowiedzieć, podając definicję obrazu i dokładną wersję, co jest znacznie lepsze niż stwierdzenie użyliśmy najnowszej, zwłaszcza gdy później pojawi się problem.
+
+00:13:35.620 --> 00:13:39.700
+Galeria przydaje się również wtedy, gdy Twoje maszyny wirtualne działają w więcej niż jednym regionie Azjur.
+
+00:13:39.860 --> 00:13:45.220
+Wyobraź sobie, że Twój główny zespół wdraża maszyny wirtualne w regionie West Europę, podczas gdy inny zespół wdraża ten sam standardowy obraz w North Europę.
+
+00:13:45.380 --> 00:13:48.460
+Nie chcesz czekać, aż duży obraz zostanie przesłany między regionami w tym samym momencie.
+
+00:13:48.760 --> 00:13:50.500
+Musisz zbudować wiele maszyn wirtualnych.
+
+00:13:50.500 --> 00:13:59.700
+Zamiast tego usługa Compute Gallery może replikować wersję obrazów do regionów, w których planujesz ich użycie, co oznacza, że Azjur umieszcza kopię zatwierdzonej wersji obrazu bliżej obciążeń, które ich potrzebują.
+
+00:13:59.900 --> 00:14:02.080
+Pomaga to w szybkości, ale także w planowaniu.
+
+00:14:02.320 --> 00:14:11.280
+Jeśli wiesz, że w innym regionie planowane jest duże wdrożenie, możesz upewnić się, że wersja obrazu już tam istnieje, dzięki czemu proces wdrażania skorzysta z lokalnej kopii, zamiast polegać na transferze w ostatniej chwili.
+
+00:14:11.500 --> 00:14:13.040
+Liczba replik również ma znaczenie.
+
+00:14:13.300 --> 00:14:16.540
+Replika to kolejna dostępna kopia wersji obrazu wewnątrz regionu.
+
+00:14:16.540 --> 00:14:21.740
+Gdy wdrażasz wiele maszyn wirtualnych jednocześnie, Azjur potrzebuje wystarczającej wydajności obrazu, aby je obsłużyć.
+
+00:14:21.940 --> 00:14:27.800
+Małe wdrożenie może wymagać niewiele, ale duża pula hostów, zdarzenie skalowania lub ćwiczenia odzyskiwania danych mogą wymagać więcej.
+
+00:14:28.040 --> 00:14:32.280
+Dlatego wybierasz liczbę replik w oparciu o to, ile maszyn wirtualnych zamierzasz utworzyć jednocześnie.
+
+00:14:32.440 --> 00:14:35.840
+To jeden z tych szczegółów, na które ludzie nie zwracają uwagi, dopóki wdrożenie nie zwolni.
+
+00:14:36.020 --> 00:14:38.980
+Jest jeszcze jeden powód, dla którego wersje obrazów mają znaczenie wycofywanie zmian.
+
+00:14:39.180 --> 00:14:41.540
+Załóżmy, że publikujesz nową wersję obrazu z aktualizacją przeglądarki.
+
+00:14:41.540 --> 00:14:46.740
+Testy wypadły pomyślnie, ale później użytkownicy odkrywają, że aplikacja biznesowa nie działa z tą wersją przeglądarki.
+
+00:14:46.880 --> 00:14:49.020
+Nie musisz odtwarzać starego obrazu z pamięci.
+
+00:14:49.320 --> 00:14:56.760
+Możesz wybrać poprzednią, sprawdzoną wersję obrazu do następnego wdrożenia podczas badania nowszej, co daje zespołom kontrolowany powrót zamiast pospiesznej naprawy.
+
+00:14:57.380 --> 00:15:09.860
+Zarządzany obraz może być przydatny w prostych przypadkach, ale Azjur Compute Gallery dodaje elementy ważne przy większej skali rodziny obrazów, wersję, replikację regionalną i szersze ponowne wykorzystanie w zespołach.
+
+00:15:09.860 --> 00:15:15.040
+Zmienia gotowy obraz w coś, co można zidentyfikować, udostępnić i używać z pewnością.
+
+00:15:15.820 --> 00:15:24.200
+Proces brzmi przejrzyście na papierze, ale w rzeczywistych środowiskach awarie dotyczą zazwyczaj uprawnień, sieci, zasad i skryptów, a nie samego obrazu.
+
+00:15:24.780 --> 00:15:28.720
+Większość problemów z Azjur Image Builder nie wynika z samej koncepcji obrazu.
+
+00:15:28.720 --> 00:15:30.540
+Wynikają z połączeń wokół niego.
+
+00:15:30.760 --> 00:15:32.900
+Uprawnienia są zazwyczaj pierwsze na liście.
+
+00:15:33.100 --> 00:15:41.860
+Tożsamość zarządzana potrzebuje uprawnień do tworzenia zasobów tymczasowych podczas budowania, czytania niezbędnych plików oraz publikowania gotowego obrazu we wskazanym miejscu.
+
+00:15:42.020 --> 00:15:45.480
+Nie nadawaj jednak szerokiego dostępu tylko dlatego, że kompilacja się nie powiodła.
+
+00:15:45.700 --> 00:15:47.860
+Nadaj dostęp wymagany do pracy i nic więcej.
+
+00:15:48.140 --> 00:15:52.160
+Jeśli obraz ma trafić do Azjur Compute Gallery, nadaj odpowiednie uprawnienia w tym miejscu.
+
+00:15:52.340 --> 00:15:56.740
+Jeśli musi odczytać instalatory z konta magazynu, nadaj mu dostęp do odczytu w tej lokalizacji.
+
+00:15:56.740 --> 00:16:00.780
+Tożsamość kompilacji nie powinna stać się kontem z pełnym dostępem do subskrypcji.
+
+00:16:01.000 --> 00:16:03.020
+Dostęp do sieci to kolejny częsty problem.
+
+00:16:03.260 --> 00:16:13.340
+Tymczasowa maszyna wirtualna musi mieć dostęp do zasobów, od których zależą instrukcje, takich jak skrypty, instalatory, Windows Update, źródła pakietów Linux czy usługi Azjur.
+
+00:16:13.580 --> 00:16:18.420
+Skrypt może wyglądać idealnie na papierze, ale zawieść, bo maszyna nie może połączyć się z adresem.
+
+00:16:18.660 --> 00:16:21.220
+Często zdarza się to w mocno zabezpieczonych środowiskach.
+
+00:16:21.320 --> 00:16:26.660
+Standardowa maszyna firmowa może używać proxy, trasy prywatnej lub reguły zapory, których nie używa maszyna budująca.
+
+00:16:26.860 --> 00:16:28.880
+Dlatego przed rozpoczęciem zadaj proste pytanie.
+
+00:16:29.080 --> 00:16:33.080
+Czy z sieci budowania tymczasowa maszyna może dotrzeć do każdego miejsca, którego potrzebuje obraz?
+
+00:16:33.200 --> 00:16:35.340
+Prywatne magazyny wymagają nieco więcej uwagi.
+
+00:16:35.540 --> 00:16:39.720
+Przechowywanie instalatorów, certyfikatów i skryptów na prywatnym koncie magazynu jest rozsądne.
+
+00:16:39.860 --> 00:16:42.960
+Ale proces budowania nadal musi mieć zatwierdzony sposób na dotarcie do tych plików.
+
+00:16:43.120 --> 00:16:45.520
+Nie rozwiązuj tego problemu poprzez upublicznianie wrażliwych plików.
+
+00:16:45.720 --> 00:16:47.800
+Zamiast tego odpowiednio skonfiguruj ścieżkę dostępu.
+
+00:16:47.800 --> 00:16:53.400
+Tożsamość zarządzana może wymagać uprawnień do odczytu plików, a ustawienia sieci muszą umożliwiać maszynie wirtualnej kompilacji dostęp do konta magazynu.
+
+00:16:53.500 --> 00:16:55.160
+Prywatny nie oznacza nieosiągalny.
+
+00:16:55.340 --> 00:16:58.260
+Oznacza to, że dostęp mają tylko zatwierdzone tożsamości i sieci.
+
+00:16:58.440 --> 00:17:02.260
+Ustawienia zabezpieczeń mogą również powodować niezgodności, zanim jeszcze rozpocznie się dostosowywanie.
+
+00:17:02.460 --> 00:17:07.240
+Na przykład obraz źródłowy może korzystać z określonej generacji lub typu zabezpieczeń, takiego jak obsługa Trusted Launch.
+
+00:17:07.240 --> 00:17:11.360
+Konfiguracja kompilacji i ustawienia obrazu docelowego muszą być zgodne z tym, co obsługuje źródło.
+
+00:17:11.520 --> 00:17:14.980
+Jeśli nie są zgodne, Azure może zatrzymać proces przed uruchomieniem pierwszego skryptu.
+
+00:17:15.140 --> 00:17:19.700
+Dlatego sprawdź szczegóły obrazu źródłowego na wczesnym etapie, sprawdź definicję obrazu i ustawienia maszyny wirtualnej kompilacji.
+
+00:17:19.920 --> 00:17:24.040
+Bezpieczny obraz źródłowy jest nadal użyteczny, ale reszta kompilacji musi przestrzegać tych samych zasad.
+
+00:17:24.260 --> 00:17:32.380
+Istnieją też kontrolki poza szablonem, ponieważ polityka może blokować typ dysku tymczasowego, ustawienia sieci lub wybór magazynu, który Azure Image Builder próbuje utworzyć.
+
+00:17:32.380 --> 00:17:36.540
+A niezarejestrowany dostawca usług może również zatrzymać część procesu budowania.
+
+00:17:36.820 --> 00:17:42.640
+Może to być mylące, ponieważ szablon może być poprawny, ale usługa po prostu nie może utworzyć jednego z wymaganych zasobów.
+
+00:17:42.800 --> 00:17:49.720
+Zanim spędzisz godziny na zmianach w skryptach, sprawdź przypisania zasad i upewnij się, że łajmagani dostawcy zasobów Azure są zarejestrowani w subskrypcji.
+
+00:17:49.960 --> 00:17:51.720
+Skrypty wymagają własnej dyscypliny.
+
+00:17:51.920 --> 00:17:55.500
+Przetestuj każdy skrypt na zwykłej maszynie wirtualnej, zanim dodasz go do budowania obrazu.
+
+00:17:55.660 --> 00:17:59.380
+Upewnij się, że instalacje aplikacji działają w tle i że skrypt czeka na zakończenie pracy instalatorów.
+
+00:17:59.380 --> 00:18:02.920
+Zaplanuj restarty, ponieważ aktualizacje i agenci mogą ich wymagać.
+
+00:18:03.040 --> 00:18:04.380
+Sprawdzaj również kody wyjścia.
+
+00:18:04.620 --> 00:18:08.240
+Skrypt, który zgłasza sukces po niepowodzeniu instalatora, tworzy wadliwy obraz bez ostrzeżenia.
+
+00:18:08.460 --> 00:18:12.060
+Twój skrypt powinien zatrzymać się i zgłosić błąd, gdy wymagany krok nie zostanie ukończony.
+
+00:18:12.280 --> 00:18:16.720
+Gdy kompilacja się nie powiedzie, zacznij od statusu ostatniego uruchomienia, który wskaże, gdzie Azure się zatrzymał.
+
+00:18:16.860 --> 00:18:20.500
+Następnie przejrzyj logi w kontenerze Pack Logs na koncie magazynu tymczasowego.
+
+00:18:20.780 --> 00:18:24.380
+Zacznij od logu dostosowywania, jeśli skrypt zawiódł i sprawdź log weryfikacji,
+
+00:18:24.380 --> 00:18:27.620
+jeśli kompilacja ukończyła zmiany, ale nie przeszła późniejszego sprawdzenia.
+
+00:18:28.060 --> 00:18:31.360
+Te logi zmieniają błąd budowania obrazu w konkretną odpowiedź.
+
+00:18:31.600 --> 00:18:36.780
+Z jednym małym obrazem, jednym obrazem źródłowym, jednym lub dwoma skryptami i jedną lokalizacją wyjściową.
+
+00:18:37.040 --> 00:18:43.540
+Najpierw udowodnij skuteczność procesu, a potem spraw, by aktualizacje obrazów stały się częścią normalnych działań, a nie comiesięcznym projektem awaryjnym.
+
+00:18:43.720 --> 00:18:45.560
+Prosty pierwszy plan dla Image Builder.
+
+00:18:45.760 --> 00:18:49.160
+Jaki jest więc najprostszy sposób, aby rozpocząć pracę z Azure Image Builder?
+
+00:18:49.160 --> 00:18:50.600
+Pomyśl o tym jak o przepisie.
+
+00:18:50.800 --> 00:18:55.760
+Zacznij od jednego popularnego typu maszyny wirtualnej, jednego zatwierdzonego obrazu bazowego i krótkiej listy zmian, które powtarzasz za każdym razem.
+
+00:18:56.000 --> 00:18:57.940
+Zachowaj ten pierwszy szablon w małym rozmiarze.
+
+00:18:58.120 --> 00:19:03.940
+Wystarczy obraz źródłowy, twoje dostosowania, jedna weryfikacja, galeria obliczeniowa jako miejsce docelowe i jasny numer wersji.
+
+00:19:04.120 --> 00:19:09.260
+Przechowuj instalatory i skrypty w kontrolowanej lokalizacji i korzystaj z tożsamości zarządzanej, aby uzyskiwać do nich dostęp, gdy to uzasadnione.
+
+00:19:09.420 --> 00:19:11.980
+Tożsamość zarządzana jest jak bezpieczna karta identyfikacyjna.
+
+00:19:11.980 --> 00:19:15.800
+Pozwala skryptom uzyskiwać dostęp do zasobów bez konieczności wpisywania haseł na sztywno.
+
+00:19:16.000 --> 00:19:23.060
+Wybierz nazwę rodziny zrozumiałą dla zespołu, na przykład Windows 11 Standard i stosuj prosty schemat wersji jak 2026.07.1.
+
+00:19:23.300 --> 00:19:30.080
+Zanim przejdziesz do produkcji, utwórz jedną maszynę testową z nowej wersji i sprawdź aplikację, aktualizację agenta oraz ustawienia w rzeczywistym środowisku.
+
+00:19:30.320 --> 00:19:33.540
+Gdy to zadziała, umieść kompilację w Azure DevOps lub innym potoku.
+
+00:19:33.760 --> 00:19:38.600
+Uruchamiaj go regularnie dla comiesięcznych poprawek i ponownie zawsze, gdy pojawi się pilna aktualizacja zabezpieczeń.
+
+00:19:38.600 --> 00:19:43.760
+Umieść stabilne fundamenty w obrazie, ale dostarczaj szybko zmieniające się aplikacje osobno, gdy ma to więcej sensu.
+
+00:19:43.880 --> 00:19:49.100
+Powtarzalny proces tworzenia obrazu nie tylko zmienia sposób budowania maszyn wirtualnych, ale zmienia całe Twoje podejście.
+
+00:19:49.340 --> 00:19:51.020
+Jak zatem wdrożyć ten proces w życie?
+
+00:19:51.280 --> 00:19:55.500
+Azure Image Builder zastępuje ręcznie tworzone złote obrazy powtarzalnym procesem opartym na kodzie.
+
+00:19:55.660 --> 00:19:57.160
+Twoje kolejne zadanie jest proste.
+
+00:19:57.340 --> 00:20:01.800
+Wypisz każdą aplikację ustawienie aktualizacji i weryfikację, którą zespół powtarza podczas przygotowywania maszyny wirtualnej.
+
+00:20:01.800 --> 00:20:10.960
+Następnie wybierz jeden obraz bazowy, opublikuj jedną przetestowaną wersję w Azure Compute Gallery i zacznij uczyć się, jak galeria obliczeniowa, tożsamości zarządzane i potoki aktualizacji obrazów do siebie pasują.

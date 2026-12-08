@@ -1,0 +1,140 @@
+{
+ "en": {
+  "html": "<p>Most teams don't suffer from a lack of data. Alerts, clicks and device signals arrive all day long, and yet the one change that needed a response still slips through. The data lands, but nobody can ask it a clear question, so it turns into noise.</p>\n<p>KQL, the query language behind KQL databases in Microsoft Fabric, is built to turn that stream of events into answers. Many people find it intimidating because it isn't SQL. The real issue is simpler: event data moves through time, and we keep treating it like an ordinary business table. This article explains where the data lives, when KQL is the right tool, and how to write your first queries.</p>\n\n<h2>Where Fabric Stores Real-Time Data: Eventhouse, KQL Database and Tables</h2>\n<p>The first object you meet in a Fabric workspace is the eventhouse. Think of it as the building where your real-time data work happens. It doesn't hold a giant pile of data itself. Instead it contains KQL databases, and those databases contain the tables where your events land.</p>\n<p>The hierarchy is easy to remember, even when the names sound alike:</p>\n<ul>\n<li>A Fabric workspace can contain multiple eventhouses.</li>\n<li>Each eventhouse can contain multiple KQL databases.</li>\n<li>Each KQL database can contain multiple tables.</li>\n</ul>\n<p>This lets you separate data by team, workload or purpose instead of dumping every log, metric and event in one crowded place. Imagine an organization running a customer app, a warehouse operation and a fleet of connected devices. App events can go into one database, device readings into another and operational events into a third. Each table then holds one type of record, such as application requests, temperature readings, page views or failed sign-ins.</p>\n<p>Every row in a KQL table describes one event. It might carry a timestamp, a device ID, a user ID, a status code, a location or a message. The timestamp is what matters most, because it lets you ask a different kind of question: not only what happened, but when it started, how often it occurred and whether the pattern is getting worse.</p>\n\n<h2>How the KQL Engine Works Under the Hood</h2>\n<p>KQL in Fabric comes from the world of Azure Data Explorer and uses the same Kusto engine properties. The difference is that it now sits inside a SaaS environment, next to the tools your teams already use, rather than standing alone as a separate island.</p>\n<p>The engine stores data by column rather than reading every row the way a transactional system would. That matters when you only need a few fields from a large volume of event records. If your question involves a timestamp, a service name and an error code, the engine focuses on those columns. Compression keeps large volumes manageable, and caching speeds up repeated queries. The system can ingest data continuously and let you investigate it quickly, so you don't wait for a nightly process before looking at an outage pattern that began ten minutes ago.</p>\n<p>Tables are also append-only. New records arrive, and old records normally stay as they were. That suits logs and telemetry, because an event has already happened. You don't edit yesterday's failed request to pretend it succeeded; you add the next event and study the sequence. This isn't a limitation but a design choice that lets the database concentrate on fast ingestion and fast analysis of a large event history.</p>\n\n<h2>When KQL Is the Right Tool and When It Isn't</h2>\n<p>Start with the question, not the product. What changed? When did it change? Is it still happening? And who needs to know before it becomes a customer problem, a security incident or a very long support call?</p>\n<p>KQL fits when the answers are hidden in a steady flow of events: failed sign-ins, application errors, page clicks, device readings, delivery scans, service response times or operational indicators. Any single event looks insignificant. One failed request tells you almost nothing, but 10,000 failed requests from the same service within an hour tell you exactly where to look.</p>\n<h3>Typical scenarios</h3>\n<ul>\n<li><strong>Security:</strong> Your identity system records sign-ins with user, time, location, device and result. You may need to find a sudden spike in failures or check whether failed attempts are followed by successful ones. Order matters as much as the individual record.</li>\n<li><strong>Request telemetry:</strong> Each request has a timestamp, endpoint, duration, status code and service name. If customers say checkout is slow, you don't want a monthly average. You want to see when response times rose, which endpoint caused it and whether errors increased at the same moment.</li>\n</ul>\n<h3>Time series versus logs</h3>\n<p>A time series is simply a measurement tracked over a period: temperatures from a sensor every minute, available bikes at a station every few minutes, requests per second from an app. The timestamp gives each number its place in the story. Logs record actions in more detail: someone signed in, a service restarted, a package failed to scan. You often start with logs to investigate a specific event, then roll them up over time to see the bigger pattern.</p>\n<p>KQL is not meant for every table in Fabric, though. If your workload constantly changes individual records, manages orders, updates account balances or depends on transactional rules, a traditional transactional database is the better choice.</p>\n\n<h2>How Data Flows Through Fabric Real-Time Intelligence</h2>\n<p>In Fabric Real-Time Intelligence, the flow stays simple. A source such as an app, an IoT device or an Azure service produces data. An eventstream connects to that source, applies basic changes like filters or aggregations, and passes the output on. From there you route the data to the eventhouse and its KQL database, where your team queries it.</p>\n<p>This separation keeps the jobs clean: the eventstream handles moving and shaping the data, while KQL answers the questions. A dashboard shows the team what the operation looks like, and Activator reacts when a condition is met.</p>\n<p>Picture a warehouse sensor reporting a temperature above the safe range. A chart shows that the reading rose, but a chart doesn't send a message to the person on duty. Activator can watch for that condition and trigger an email, a Teams message or a Power Automate action as soon as the data crosses the limit you set. Teams don't need every event pushed to them. They need the event pattern that justifies an action, routed to the right person.</p>\n\n<h2>Writing Your First KQL Queries Step by Step</h2>\n<p>KQL feels unfamiliar for about five minutes, then the pattern becomes clear. You start with the table name, with no FROM clause, and add a pipe symbol. Each line takes the result of the line above and filters, reshapes or groups it. Read it from top to bottom: start with all service events, keep only errors, count them by hour, rank the services with the most failures. That is the whole mental model.</p>\n<h3>The core operators</h3>\n<ul>\n<li><strong>take:</strong> When you open an unfamiliar table, don't try to write a clever query. Use <em>take 10</em> to get a small sample. You'll see the real column names, the date format and the status values. It's a quick check, not a report.</li>\n<li><strong>project:</strong> Keeps only the columns that answer your question. It resembles SELECT in SQL but appears later in the flow, where it makes sense. You can also rename a column while projecting, which helps when results go to people outside the data team.</li>\n<li><strong>where:</strong> Filters rows, for example to a status code of 500 or to the last 24 hours. Place filters as early as possible: they reduce the data flowing through later steps and make the question easier to read. Separate where lines often scan better than one long combined condition.</li>\n<li><strong>extend:</strong> Creates a calculated column without changing the source table. It's useful for calculations, text cleanup, extracting a value from a message or building a category.</li>\n<li><strong>summarize:</strong> Turns raw rows into an answer. Instead of thousands of individual requests, you get one row per service with its error count. You can use count, avg, min, max and sum depending on the question.</li>\n<li><strong>sort by and top:</strong> Order the result so the most affected service comes first. Be explicit with asc or desc to avoid the classic moment when the smallest number lands on top.</li>\n</ul>\n<h3>Putting it together</h3>\n<p>Suppose the support team reports that customers can't complete payments. You don't start by reading every request. You filter to failed events from the last few hours, group them by service and look at the services with the most errors. That doesn't fix the payment service by itself, but it gives the team a focused starting point instead of a wall of logs.</p>\n<h3>Tips for SQL users</h3>\n<p>If you already know SQL, use that experience as a bridge. Project is close to SELECT, summarize handles the grouped calculations you would write with GROUP BY, and take gives you a limited sample but promises no particular order unless you sort first. Fabric can also help with your first queries: the explain command takes a SQL statement and returns an equivalent KQL query. Use it to learn the pattern, then read the output line by line instead of pasting it blindly.</p>\n\n<h2>Spotting Patterns Over Time: bin, make-series and Charts</h2>\n<p>Filtering tells you which events deserve attention. The next question is whether they form a pattern over time. A count of 500 errors tells you there is a problem, but not whether the errors built up slowly, started at lunchtime or hit in one burst after a deployment. Time turns a count into a sequence you can investigate.</p>\n<p>KQL uses <em>bin</em> to group timestamps into regular windows. Summarizing the error count by <em>bin(Timestamp, 1h)</em> rounds each event time to an hourly bucket, so all errors between 10:00 and 10:59 land in the same hour. Switch to five minutes when you are examining a short incident, or to a day to follow a longer trend. Bucket size changes the story: a daily view can hide a five-minute outage, and a five-minute view can make a six-month trend look like random noise. Decide first which decision you need to make, then choose a window that makes the signal visible. The same pattern works for page views by hour, delivery scans by day or average temperature every 15 minutes.</p>\n<h3>Why gaps matter</h3>\n<p>A regular summarize skips periods with no events, and those gaps matter. A missing hour can mean nobody visited, a device went silent or your ingestion pipeline stopped working. Each case tells a very different story. Use <em>make-series</em> when you need a continuous time series with every interval present. You decide what a missing interval should mean by setting a default value.</p>\n<p>Be careful with zero. For errors from a reliable source, zero usually means no errors. For temperature readings, filling in zero makes an offline sensor look like a frozen one. Missing data is not just a chart problem; it points to a real question about the business process and the data feed behind it.</p>\n<h3>Charts, anomalies, joins and let</h3>\n<p>Before building a report, test the story by rendering a chart directly in the query set. Did errors spike after a release? Do they appear at the same time every day? Did a fix make them disappear? KQL can also flag unusual values with series decompose anomalies, which is faster than scrolling through a grid of numbers. An anomaly function flags a change but can't tell you whether it was a faulty sensor, a marketing campaign or a real incident. That often needs context from another table. A join lets you combine them, for example to see whether a spike affects a particular customer group. Keep the event data on the left and bring in only the details you need. For longer investigations, <em>let</em> lets you name a piece of query logic once and reuse it, which keeps queries readable and stops two versions of the same filter from drifting apart.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<ul>\n<li><strong>Reaching for KQL before asking the right question.</strong> Start with what changed, when, and who needs to know.</li>\n<li><strong>Using KQL for transactional workloads.</strong> If records are constantly updated, a transactional database fits better.</li>\n<li><strong>Writing a clever query against an unknown table.</strong> Begin with take to see the actual columns and values.</li>\n<li><strong>Forgetting that column names are case-sensitive.</strong> ServiceName and servicename are not the same column. Copy names directly from a sample.</li>\n<li><strong>Sorting carelessly.</strong> Without an explicit asc or desc, the wrong service can end up on top.</li>\n<li><strong>Choosing the wrong time bucket.</strong> Too coarse hides incidents; too fine turns trends into noise.</li>\n<li><strong>Filling gaps with zero by default.</strong> Missing readings can mean a silent device, not a value of zero.</li>\n<li><strong>Insights nobody acts on.</strong> A pattern only becomes valuable when it reaches the team that can investigate, check the device or contact the customer.</li>\n</ul>\n\n<h2>Getting Started in Fabric: Setup and Next Steps</h2>\n<p>To begin, you need a workspace with Fabric capacity; without it, the real-time options won't even appear. In that workspace, create an eventhouse, open the eventhouse explorer and add a KQL database from the KQL databases area.</p>\n<p>Give it a clear name from day one. Fabric allows letters, numbers, underscores, periods and hyphens, but no special characters. A name like operations events says far more than a generic test database, especially six months later when the workspace is full.</p>\n<h3>Choosing a database type</h3>\n<p>Fabric asks which type of database you want. Most teams choose a new database, which receives and stores your own data. A shortcut database is a follower that points to another KQL database in Fabric or Azure Data Explorer. Use it when the data already lives elsewhere and your team only needs access without duplicating it. Fabric also creates an embedded KQL queryset with the database, so you can run queries right away.</p>\n<h3>A simple learning path</h3>\n<p>Load a small, familiar dataset first. CSV and JSON files are ideal for this: they show you the table structure and let you confirm column types before connecting a live source. Later you can bring in data through eventstreams, event hubs or other supported sources. Keep the first path simple: load sample data, use take to look at it, where to focus on one condition, summarize to count, then bin to see the pattern. That short sequence teaches more than a sprawling demo environment.</p>\n<h3>Reporting and sharing</h3>\n<p>You can build Power BI reports from KQL tables or from a saved query, which is ideal when users need to explore numbers, compare periods and share reports beyond the operations team. You aren't tied to KQL either: Fabric offers a SQL analytics endpoint, a notebook or a standalone KQL queryset. A data analyst may need a report, a data engineer a notebook, and an operations manager just a dashboard tile and an alert. If other workloads need this data through OneLake, you can configure OneLake availability to expose KQL database data in Delta format, but enable it only when another Fabric workload actually needs it.</p>\n<p>Before live event volume grows, settle data retention, query permissions, table ownership and alert destinations. An alert that lands in an unattended mailbox protects nobody, and a table without an owner slowly becomes a mystery nobody looks after.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Ask what changed, when and who needs to know before choosing a tool.</li>\n<li>Use KQL for event, log and time-series data; use a transactional database for constantly updated records.</li>\n<li>Structure your data as workspace, eventhouse, KQL database and table, and separate data by team or purpose.</li>\n<li>Read queries top to bottom with pipes: filter early, project the columns you need, summarize, then sort.</li>\n<li>Start every new table with take, and remember that column names are case-sensitive.</li>\n<li>Pick a bin size that matches the decision you need to make, and use make-series when gaps matter.</li>\n<li>Decide deliberately what a missing interval means before filling it with zero.</li>\n<li>Use Activator, dashboards and Power BI so patterns reach the people who can act.</li>\n<li>Define retention, permissions, ownership and alert destinations before data volume grows.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Begin with a question. KQL databases in Fabric let you follow events through time until patterns turn into decisions you can act on. Writing the query is only where the real learning starts: the value comes from asking the right question, choosing the right time window, interpreting gaps correctly and getting the result to the people who can respond.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Events to Answers with KQL in Fabric",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Ask the question",
+     "text": "Start with what changed, when it changed and who needs to know."
+    },
+    {
+     "kopf": "Set up the database",
+     "text": "Create an eventhouse and a KQL database in a Fabric workspace."
+    },
+    {
+     "kopf": "Sample the table",
+     "text": "Use take to see real column names, formats and status values."
+    },
+    {
+     "kopf": "Filter and summarize",
+     "text": "Use where and summarize to turn raw events into counts per service."
+    },
+    {
+     "kopf": "Bin over time",
+     "text": "Group timestamps into buckets to reveal patterns and gaps."
+    },
+    {
+     "kopf": "Act on the pattern",
+     "text": "Use dashboards, Power BI and Activator so the right person responds."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between an eventhouse, a KQL database and a table in Microsoft Fabric?",
+    "a": "An eventhouse is the container for your real-time data work. It holds multiple KQL databases, and each KQL database holds multiple tables. Each table stores one type of event record, such as application requests or temperature readings, with one row per event."
+   },
+   {
+    "q": "When should I use KQL instead of a traditional SQL database?",
+    "a": "Use KQL for steady streams of timestamped events like failed sign-ins, application errors, device readings or response times. For workloads that constantly update individual records, manage orders, change account balances or rely on transactional rules, a traditional transactional database is the better choice."
+   },
+   {
+    "q": "What are the most important operators for writing a first KQL query?",
+    "a": "Start with the table name, then pipe results through operators. Use take to sample rows, project to keep columns, where to filter, extend to create calculated columns, summarize to aggregate, and sort by or top to order results. Read the query top to bottom."
+   },
+   {
+    "q": "Why use make-series instead of summarize when analyzing data over time in KQL?",
+    "a": "A regular summarize skips periods with no events, hiding gaps that may signal a silent device or stopped ingestion. Make-series returns a continuous time series with every interval present, letting you set a default value for missing intervals. Avoid defaulting to zero, since missing readings may not mean zero."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "KQL vs. Transactional Database",
+    "typ": "vergleich",
+    "links": {
+     "titel": "KQL database",
+     "punkte": [
+      "Built for logs, telemetry and other event streams",
+      "Tables are append-only; old records stay as they were",
+      "Columnar storage focuses on only the fields you query",
+      "Continuous ingestion allows investigating an outage within minutes",
+      "Questions center on when, how often and whether it's worsening"
+     ]
+    },
+    "rechts": {
+     "titel": "Transactional database",
+     "punkte": [
+      "Better when individual records change constantly",
+      "Suited to managing orders and account balances",
+      "Fits workloads that depend on transactional rules",
+      "Records are updated rather than only appended"
+     ]
+    }
+   },
+   {
+    "titel": "Common KQL Pitfalls to Avoid",
+    "typ": "checkliste",
+    "punkte": [
+     "Start with what changed, when, and who needs to know",
+     "Use take 10 to see real columns before writing clever queries",
+     "Remember column names are case-sensitive: ServiceName is not servicename",
+     "Set asc or desc explicitly so the wrong service isn't on top",
+     "Choose a time bucket that makes the signal visible for your decision",
+     "Don't fill gaps with zero; missing readings may mean a silent device",
+     "Route insights to the team that can actually act on them"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the correct containment hierarchy for storing real-time data in Fabric?",
+    "opts": [
+     "Eventhouse contains KQL databases, which contain tables",
+     "KQL database contains eventhouses, which contain tables",
+     "Tables contain KQL databases, which contain eventhouses",
+     "Workspace contains tables directly, grouped by eventstreams"
+    ],
+    "a": 0,
+    "why": "A workspace holds eventhouses, each eventhouse holds KQL databases, and each database holds the tables where events land."
+   },
+   {
+    "q": "Why does a KQL table's append-only design suit logs and telemetry?",
+    "opts": [
+     "It lets analysts edit past events to correct mistakes",
+     "It allows frequent updates to individual records and balances",
+     "Events have already happened, so new records are added rather than rewritten",
+     "It removes the need for timestamps in each row"
+    ],
+    "a": 2,
+    "why": "Logs and telemetry describe events that already occurred, so you add the next event and study the sequence instead of editing history."
+   },
+   {
+    "q": "Which operator should you use first to see real column names in an unfamiliar table?",
+    "opts": [
+     "summarize",
+     "take 10",
+     "extend",
+     "make-series"
+    ],
+    "a": 1,
+    "why": "Using take 10 returns a small sample, revealing real column names, date formats and status values before you write anything clever."
+   },
+   {
+    "q": "When should you use make-series instead of a regular summarize?",
+    "opts": [
+     "When you need to rename columns for people outside the data team",
+     "When you want to sort results with an explicit asc or desc",
+     "When you need to join event data with another table",
+     "When you need every time interval present, including those with no events"
+    ],
+    "a": 3,
+    "why": "A regular summarize skips periods without events; make-series gives a continuous time series and lets you set a default for missing intervals."
+   }
+  ],
+  "h": "89f91267dab1613e"
+ }
+}

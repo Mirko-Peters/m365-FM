@@ -1,0 +1,4408 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.020
+Wyobraź sobie zakład działający normalnie, gdy nagle nieoczekiwany ruch uderza w sterownik.
+
+00:00:04.280 --> 00:00:05.120
+Zespół do spraw.
+
+00:00:05.340 --> 00:00:09.800
+Bezpieczeństwa chce to zbadać, ale zerwanie połączenia może przerwać proces, który wciąż przebiega bezpiecznie.
+
+00:00:09.980 --> 00:00:12.200
+Co zatem zespół powinien zrobić w pierwszej kolejności?
+
+00:00:12.400 --> 00:00:16.320
+Omówimy wykrywanie zasobów, bezpieczniejszą izolację oraz rolę narzędzi bezpieczeństwa Microsoft,
+
+00:00:16.480 --> 00:00:21.720
+ponieważ za tym alertem sieciowym kryją się pracujące urządzenia, przetwarzane materiały i ludzie, którzy muszą zachować kontrolę.
+
+00:00:21.900 --> 00:00:25.060
+Zanim przejdziemy do wykrywania, zacząłbym od limitów operacyjnych zakładu.
+
+00:00:25.060 --> 00:00:29.420
+Gdy incydent bezpieczeństwa dotyka produkcji, musisz wiedzieć, które funkcje fizyczne muszą działać,
+
+00:00:30.000 --> 00:00:31.480
+zespół decyduje o sposobie reakcji.
+
+00:00:31.660 --> 00:00:33.580
+To zmienia sposób definiowania problemu.
+
+00:00:33.720 --> 00:00:36.500
+Ochrona zakładu oznacza ochronę zdolności do sterowania urządzeniami,
+
+00:00:36.660 --> 00:00:41.560
+zapewnienie bezpieczeństwa pracownikom i wytwarzanie produktów w warunkach niezbędnych do poprawnego przebiegu procesu.
+
+00:00:41.780 --> 00:00:44.100
+OD kontra IT – granica, która ma znaczenie.
+
+00:00:44.340 --> 00:00:48.440
+Technologia operacyjna, czyli OD, monitoruje i steruje fizycznymi urządzeniami.
+
+00:00:48.680 --> 00:00:52.700
+Obejmuje to systemy odczytujące stan procesu i wysyłające polecenia do sprzętu,
+
+00:00:52.700 --> 00:00:55.940
+gdzie zmiana sygnału cyfrowego może zmienić coś w hali produkcyjnej.
+
+00:00:56.100 --> 00:00:59.820
+Technologia informacyjna, czyli IT, wspiera informacje i usługi biznesowe.
+
+00:01:00.000 --> 00:01:02.440
+Systemy te coraz częściej wymieniają dane z produkcją,
+
+00:01:02.580 --> 00:01:05.460
+więc problem w usłudze biznesowej może wpłynąć na pracę zakładu,
+
+00:01:05.520 --> 00:01:07.620
+nawet jeśli same maszyny pozostają nienaruszone.
+
+00:01:07.880 --> 00:01:10.380
+Granica zależy od procesu, a nie tylko od działu.
+
+00:01:10.520 --> 00:01:12.840
+Komputer może obsługiwać znany system operacyjny,
+
+00:01:12.920 --> 00:01:15.740
+a jednocześnie wspierać operatora, który potrzebuje jego odczytów,
+
+00:01:15.820 --> 00:01:18.760
+by ocenić, czy sprzęt może nadal pracować w dozwolonych granicach.
+
+00:01:18.760 --> 00:01:21.520
+Nie oceniałbym tego komputera wyłącznie po jego sprzęcie.
+
+00:01:21.740 --> 00:01:25.000
+Musisz zadać pytanie, co traci proces, jeśli komputer przestanie odpowiadać
+
+00:01:25.000 --> 00:01:28.420
+i czy ludzie prowadzący ten proces nadal mają potrzebne im informacje i kontrole.
+
+00:01:28.420 --> 00:01:31.440
+Dlaczego schemat postępowania dla laptopa biurowego tutaj nie działa?
+
+00:01:31.700 --> 00:01:34.000
+Weźmy dla porównania zainfekowany laptop biurowy.
+
+00:01:34.220 --> 00:01:35.320
+Twój zespół do spraw.
+
+00:01:35.560 --> 00:01:39.280
+Bezpieczeństwa może szybko odizolować go od sieci zgodnie z zatwierdzonym planem reagowania,
+
+00:01:39.380 --> 00:01:42.740
+ponieważ przewidywane zakłócenia pozostają w znanym i dość ograniczonym zakresie.
+
+00:01:42.900 --> 00:01:46.420
+To samo działanie wymaga innej weryfikacji w przypadku działającego sprzętu.
+
+00:01:46.640 --> 00:01:49.820
+Jeśli komputer zapewnia wgląd w proces lub wspiera funkcję sterowania,
+
+00:01:49.980 --> 00:01:52.600
+jego odłączenie może pozbawić operatora niezbędnych danych,
+
+00:01:52.740 --> 00:01:54.880
+pozostawiając fizyczne urządzenia w stanie pracy.
+
+00:01:54.880 --> 00:01:56.720
+Decyzja nadal wymaga pilności.
+
+00:01:56.940 --> 00:01:59.300
+Podejrzane naruszenie może bezpośrednio zagrażać procesowi,
+
+00:01:59.400 --> 00:02:01.840
+więc zespół musi rozważyć ryzyko zezwolenia na komunikację
+
+00:02:01.840 --> 00:02:03.740
+w zestawieniu z fizycznymi skutkami jej przerwania.
+
+00:02:03.940 --> 00:02:06.060
+W tej decyzji kierują procedury bezpieczeństwa.
+
+00:02:06.280 --> 00:02:09.200
+Reakcja na zagrożenia cybernetyczne musi być zgodna z ustalonymi zasadami
+
+00:02:09.200 --> 00:02:11.840
+bezpiecznej eksploatacji zakładu oraz z ludźmi, którzy rozumieją,
+
+00:02:11.960 --> 00:02:14.980
+jak urządzenie zachowuje się, gdy łączność lub kontrola stają się niedostępne.
+
+00:02:15.240 --> 00:02:18.700
+Jakość produktu, dostawy i to, co faktycznie oznacza dostępność.
+
+00:02:18.920 --> 00:02:21.600
+Jakość produktu generuje kolejny zestaw konsekwencji.
+
+00:02:21.600 --> 00:02:25.040
+Proces może trwać mimo utraty warunków wpływającego na produkt końcowy,
+
+00:02:25.160 --> 00:02:27.540
+co oznacza, że sama ciągłość produkcji nie gwarantuje,
+
+00:02:27.700 --> 00:02:28.600
+że pozostaje ona akceptowalna.
+
+00:02:29.280 --> 00:02:31.900
+Pomyśl o procesie, który wymaga kontrolowanej temperatury.
+
+00:02:32.140 --> 00:02:34.660
+Jeśli operatorzy nie mogą już ufać raportowanej temperaturze,
+
+00:02:34.760 --> 00:02:37.100
+potrzebują sposobu na ocenę materiału będącego w toku,
+
+00:02:37.220 --> 00:02:38.880
+nawet jeśli sprzęt nie został zatrzymany.
+
+00:02:39.080 --> 00:02:41.580
+W grę wchodzą również zobowiązania dotyczące dostaw.
+
+00:02:41.760 --> 00:02:45.080
+Przerwa może wpłynąć na bieżące zlecenie oraz pracę zaplanowaną po nim,
+
+00:02:45.240 --> 00:02:48.580
+zwłaszcza gdy zakład ma ograniczone możliwości odrobienia straconego czasu.
+
+00:02:48.580 --> 00:02:51.240
+Te zobowiązania nie są ważniejsze od bezpieczeństwa.
+
+00:02:51.480 --> 00:02:54.280
+Wyjaśniają one jednak, dlaczego zakład potrzebuje opcji reagowania
+
+00:02:54.280 --> 00:02:55.780
+uwzględniających rzeczywisty proces,
+
+00:02:55.960 --> 00:02:59.280
+zamiast traktować każdą utratę dostępu do sieci jako akceptowalny koszt.
+
+00:02:59.500 --> 00:03:02.180
+Dostępność również wymaga tutaj praktycznej definicji.
+
+00:03:02.380 --> 00:03:04.480
+Urządzenie, które odpowiada na zapytania sieciowe,
+
+00:03:04.620 --> 00:03:07.560
+może nadal nie dostarczać informacji o procesie wymaganych do produkcji,
+
+00:03:07.680 --> 00:03:09.620
+więc sama łączność nie rozwiązuje problemu.
+
+00:03:09.780 --> 00:03:12.080
+Zapytałbym, co ludzie mogą wciąż bezpiecznie zrobić.
+
+00:03:12.240 --> 00:03:14.140
+Czy operator może ocenić stan procesu?
+
+00:03:14.260 --> 00:03:16.680
+Czy sprzęt może pozostać w swoich limitach operacyjnych?
+
+00:03:16.680 --> 00:03:19.800
+I czy zakład może określić, czy produkt spełnia swoje wymagania?
+
+00:03:19.980 --> 00:03:23.180
+Te pytania nadają pracy nad bezpieczeństwem jasny cel operacyjny.
+
+00:03:23.360 --> 00:03:25.480
+Celem jest zachowanie pełnej kontroli nad procesem
+
+00:03:25.480 --> 00:03:27.200
+przy jednoczesnym reagowaniu na zagrożenia,
+
+00:03:27.380 --> 00:03:29.620
+zamiast wybierania między bezpieczeństwem a produkcją,
+
+00:03:29.760 --> 00:03:31.040
+jakby były to odrębne zadania.
+
+00:03:31.220 --> 00:03:34.100
+Porównanie do laptopa biurowego pomaga ukazać te różnice.
+
+00:03:34.340 --> 00:03:36.260
+W jednym przypadku odłączenie urządzenia
+
+00:03:36.260 --> 00:03:38.540
+może powstrzymać problem przy znośnej przerwie.
+
+00:03:38.780 --> 00:03:42.480
+W drugim to samo działanie może zmienić warunki pracy działającego sprzętu.
+
+00:03:42.800 --> 00:03:45.000
+Hipotetyczna fabryka i śledzenie procesu.
+
+00:03:45.000 --> 00:03:48.240
+Dlatego właśnie proces musi stanowić punkt odniesienia w tej dyskusji.
+
+00:03:48.360 --> 00:03:51.660
+Aby przeanalizować te wybory bez popadania w abstrakcyjne porady sieciowe,
+
+00:03:51.800 --> 00:03:53.780
+prześledźmy sytuację w hipotetycznej fabryce,
+
+00:03:53.900 --> 00:03:57.080
+ciągle pytając, co każda decyzja oznacza dla obsługujących ją ludzi.
+
+00:03:57.320 --> 00:04:00.780
+Nasza hipotetyczna fabryka pakuje gotowe towary do kartonów w celu wysyłki.
+
+00:04:00.960 --> 00:04:02.400
+Produkty przemieszczają się przenośnikiem,
+
+00:04:02.480 --> 00:04:05.100
+przechodzą przez maszynę pakującą i trafiają do stacji etykietowania,
+
+00:04:05.200 --> 00:04:07.460
+zanim zapieczętowane kartony ruszą w stronę końca linii.
+
+00:04:07.600 --> 00:04:10.200
+Kilka sterowników zajmuje się różnymi częściami tej pracy.
+
+00:04:10.200 --> 00:04:14.400
+Programowalny sterownik logiczny, czyli PLC, zarządza logiką sterowania maszyną,
+
+00:04:14.520 --> 00:04:16.580
+wykorzystując sygnały z urządzeń do decydowania,
+
+00:04:16.760 --> 00:04:19.900
+kiedy działanie powinno się rozpocząć, trwać lub zatrzymać w cyklu pracy.
+
+00:04:20.120 --> 00:04:23.480
+W tym przykładzie jeden sterownik PLC koordynuje pracę maszyny pakującej.
+
+00:04:23.660 --> 00:04:25.900
+Odbiera on sygnały o położeniu produktu i stanie maszyny,
+
+00:04:25.980 --> 00:04:27.640
+a następnie wykonuje zatwierdzoną logikę,
+
+00:04:27.740 --> 00:04:30.820
+która kontroluje sekwencje ruchów potrzebnych do umieszczenia produktów w kartonach.
+
+00:04:30.980 --> 00:04:34.300
+Operator pracuje za pośrednictwem interfejsu człowiek-maszyna, czyli HMI.
+
+00:04:34.300 --> 00:04:37.300
+To połączenie operatora z procesem, gdzie może on odczytać status maszyny,
+
+00:04:37.300 --> 00:04:40.620
+sprawdzić alarmy i wprowadzać dozwolone polecenia bez otwierania narzędzi inżynierskich
+
+00:04:40.620 --> 00:04:42.200
+służących do zmiany logiki sterownika.
+
+00:04:42.420 --> 00:04:44.900
+HMI i stacja inżynierska mają różne zadania.
+
+00:04:45.140 --> 00:04:49.180
+Interfejs HMI wspiera obsługę maszyny, podczas gdy stacja inżynierska zawiera oprogramowanie,
+
+00:04:49.320 --> 00:04:52.160
+którego wykwalifikowani inżynierowie używają do kontroli, konserwacji
+
+00:04:52.160 --> 00:04:54.900
+i, jeśli to dozwolone, zmiany programu lub ustawień sterownika.
+
+00:04:55.100 --> 00:04:58.240
+W tym zakładzie kilka maszyn korzysta z jednej stacji inżynierskiej.
+
+00:04:58.520 --> 00:05:00.160
+Znajduje się ona w dziale utrzymania ruchu,
+
+00:05:00.160 --> 00:05:02.260
+a inżynierowie używają jej do różnych urządzeń,
+
+00:05:02.260 --> 00:05:06.540
+ponieważ każda maszyna nie ma własnego dedykowanego komputera ze wszystkimi wymaganymi narzędziami.
+
+00:05:07.900 --> 00:05:09.200
+Alert, co wiemy naprawdę.
+
+00:05:09.600 --> 00:05:12.780
+Taki układ nadaje podejrzanemu połączeniu konkretny kontekst.
+
+00:05:12.980 --> 00:05:14.900
+Ruch z tej stacji może dotyczyć kilku maszyn,
+
+00:05:15.000 --> 00:05:16.720
+więc jego obecność w sieci nie mówi nam,
+
+00:05:16.860 --> 00:05:19.800
+jakie zadanie ktoś zamierza wykonać, ani którego sterownika potrzebuje.
+
+00:05:20.020 --> 00:05:23.960
+Wcześniej podczas zmiany dostawca pomagał w rozwiązywaniu problemów ze stacją etykietującą.
+
+00:05:23.960 --> 00:05:26.960
+W tym hipotetycznym przypadku dostawca połączył się zdalnie
+
+00:05:26.960 --> 00:05:32.540
+i użył wspólnej stacji inżynierskiej, aby zbadać sprzęt związany z powracającym problemem naklejania etykiet.
+
+00:05:32.700 --> 00:05:36.040
+Inżynier utrzymania ruchu zgłasza, że praca dostawcy została zakończona.
+
+00:05:36.240 --> 00:05:38.380
+Operatorzy powrócili do rutynowej produkcji.
+
+00:05:38.660 --> 00:05:41.240
+Stacja etykietująca wydaje się działać zgodnie z oczekiwaniami,
+
+00:05:41.360 --> 00:05:44.380
+a kartony przemieszczają się przez maszynę pakującą w stronę końca linii.
+
+00:05:44.560 --> 00:05:48.340
+Wtedy nieoczekiwany ruch inżynierski dociera do sterownika PLC maszyny pakującej.
+
+00:05:48.340 --> 00:05:52.940
+Pochodzi on ze wspólnej stacji inżynierskiej po czasie zgłoszonym przez dostawcę jako koniec pracy,
+
+00:05:53.100 --> 00:05:57.540
+mimo że prace omawiane z serwisem dotyczyły stacji etykietującej, a nie maszyny pakującej.
+
+00:05:57.700 --> 00:05:59.340
+To właśnie to zdarzenie próbujemy zrozumieć.
+
+00:06:00.080 --> 00:06:02.660
+Znamy pozorne źródło i miejsce docelowe połączenia,
+
+00:06:02.880 --> 00:06:05.500
+ale nie wiemy jeszcze, czy należy ono do pracy dostawcy,
+
+00:06:05.660 --> 00:06:09.060
+zadania innego inżyniera, czy działań, których nikt nie autoryzował.
+
+00:06:09.260 --> 00:06:11.340
+Czas zdarzenia rodzi pytania, a nie wyrok.
+
+00:06:11.560 --> 00:06:13.560
+Dostawca mógł zakończyć rozmowę z serwisem,
+
+00:06:13.560 --> 00:06:20.440
+pozostawiając otwartą aplikację inżynierską lub lokalny inżynier mógł rozpocząć inne zadanie na tej samej stacji po zakończeniu tej rozmowy.
+
+00:06:20.700 --> 00:06:23.240
+Może to być również błąd w wyborze miejsca docelowego.
+
+00:06:23.520 --> 00:06:27.060
+Inżynier pracujący z kilkoma projektami sterowników może otworzyć niewłaściwy projekt
+
+00:06:27.060 --> 00:06:29.380
+lub połączyć się z urządzeniem spoza zamierzonego zadania,
+
+00:06:29.500 --> 00:06:31.620
+co nadal wymaga uwagi, nawet bez złych intencji.
+
+00:06:31.840 --> 00:06:34.880
+Naruszenie bezpieczeństwa pozostaje kolejnym możliwym wyjaśnieniem tego ruchu.
+
+00:06:35.040 --> 00:06:39.120
+Ktoś mógł wykorzystać dostęp do stacji, aby dotrzeć do urządzeń wykraczających poza zadanie dostawcy,
+
+00:06:39.120 --> 00:06:43.020
+ale to wyjaśnienie wymaga dowodów, a nie pewności opartej na alarmującej sekwencji zdarzeń.
+
+00:06:43.180 --> 00:06:45.420
+Na razie zachowajmy wąski zakres obserwacji.
+
+00:06:45.640 --> 00:06:50.380
+Ruch inżynierski dotarł do sterownika, z którym stacja ta nie powinna się w tym czasie łączyć,
+
+00:06:50.520 --> 00:06:55.300
+a to połączenie następuje po zdalnej sesji serwisowej dotyczącej innego urządzenia na linii.
+
+00:06:55.900 --> 00:06:57.480
+Problem wykrywania zasobów.
+
+00:06:57.700 --> 00:07:00.040
+Zauważ, jak wiele zależy od nazw urządzeń.
+
+00:07:00.240 --> 00:07:04.200
+Jeśli sterownik pakowania oznacza co innego dla serwisu, a co innego w rejestrze sieci,
+
+00:07:04.340 --> 00:07:07.540
+ludzie mogą omawiać ten sam alert, myśląc o różnych fizycznych maszynach.
+
+00:07:07.540 --> 00:07:10.760
+Wspólna stacja inżynierska tworzy kolejne źródło niepewności.
+
+00:07:10.940 --> 00:07:14.260
+Adres sieciowy wskazuje punkt połączenia, ale sam w sobie nie powie nam,
+
+00:07:14.380 --> 00:07:19.020
+kto korzystał z oprogramowania inżynierskiego, ani jakie zadanie konserwacyjne tłumaczy ten kontakt.
+
+00:07:19.180 --> 00:07:21.820
+Potrzebujemy rejestrów łączących te szczegóły z konkretnym sprzętem,
+
+00:07:21.920 --> 00:07:24.760
+zanim ktokolwiek oceni, czy ten ruch sieciowy jest związany z pracą.
+
+00:07:24.980 --> 00:07:29.580
+Muszą ustalić, który sterownik go odebrał i co współdzielona stacja robocza zazwyczaj obsługuje na tej linii.
+
+00:07:29.700 --> 00:07:32.040
+To przenosi nas od alertu do pytania o zasoby.
+
+00:07:32.040 --> 00:07:36.880
+Czy zakład potrafi powiązać każdą tożsamość sieciową z prawdziwą maszyną i osobą odpowiedzialną?
+
+00:07:37.020 --> 00:07:41.100
+Czy dochodzenie zaczyna się od prób rozszyfrowania nieznanej nazwy urządzenia przez kilka osób?
+
+00:07:41.240 --> 00:07:45.000
+Inwentarz musi pomóc w znalezieniu sprzętu dla sterownika z naszego alertu.
+
+00:07:45.200 --> 00:07:47.660
+Oznacza to rejestr wskazujący właściwą szafę sterowniczą,
+
+00:07:47.780 --> 00:07:51.600
+określający jej rolę produkcyjną i podający osobę, która może zweryfikować te szczegóły.
+
+00:07:51.820 --> 00:07:55.360
+Zacznij od tożsamości urządzenia, która przetrwa rutynowe zmiany w sieci.
+
+00:07:55.360 --> 00:08:02.080
+Adres sieciowy pomaga zlokalizować komunikację, ale rejestr sprzętu potrzebuje też stałego identyfikatora zakładowego
+
+00:08:02.080 --> 00:08:06.220
+oraz jeśli to potwierdzone producenta, modelu i numeru seryjnego urządzenia.
+
+00:08:06.420 --> 00:08:09.700
+Adresy mogą się zmieniać, a stare etykiety mogą pozostać.
+
+00:08:09.840 --> 00:08:13.020
+Jeśli serwis wymieni sterownik, zachowując jego adres sieciowy,
+
+00:08:13.160 --> 00:08:18.560
+niezmieniony wpis w inwentarzu może skłonić analityka do badania modelu i danych właściciela usuniętego urządzenia.
+
+00:08:18.800 --> 00:08:21.680
+Lokalizacja wymaga więcej szczegółów niż tylko nazwa zakładu.
+
+00:08:21.680 --> 00:08:26.340
+Ktoś nieobeznany z zakładem powinien móc na podstawie rejestru znaleźć obszar produkcyjny i szafę
+
+00:08:26.340 --> 00:08:29.280
+bez polegania na osobach, które akurat pamiętają instalację.
+
+00:08:29.540 --> 00:08:32.220
+Rola produkcyjna wyjaśnia, co wspiera dane urządzenie.
+
+00:08:32.440 --> 00:08:36.280
+Użyteczny wpis opisuje jego funkcję w maszynie, zamiast pozostawiać zespół do spraw.
+
+00:08:36.520 --> 00:08:40.080
+Bezpieczeństwa z nazwą produktu, która niewiele mówi o podłączonym do niego sprzęcie.
+
+00:08:40.320 --> 00:08:42.060
+Własność wymaga takiej samej uwagi.
+
+00:08:42.300 --> 00:08:46.100
+Chciałbym wyznaczenia osoby odpowiedzialnej za aktualność rejestru wraz z zespołem,
+
+00:08:46.100 --> 00:08:49.540
+aby wpis pozostał przydatny, gdy ta osoba zmieni rolę lub odejdzie.
+
+00:08:49.540 --> 00:08:53.180
+Godzenie rejestrów sprzętu z obserwacjami sieciowymi.
+
+00:08:53.400 --> 00:08:55.900
+Rejestry sprzętu dają jedną część tego obrazu.
+
+00:08:56.080 --> 00:09:00.640
+Pliki inżynierskie i dokumentacja serwisowa mogą opisywać zainstalowany sprzęt i jego funkcje,
+
+00:09:00.800 --> 00:09:04.660
+ale mogą pominąć urządzenia włączone do sieci poza standardowym procesem zakupowym.
+
+00:09:04.900 --> 00:09:07.420
+Obserwacje sieciowe odpowiadają na inne pytanie.
+
+00:09:07.660 --> 00:09:08.600
+Co się komunikuje?
+
+00:09:08.840 --> 00:09:11.800
+Mogą ujawnić adres lub urządzenie, którego brak w rejestrze sprzętu,
+
+00:09:11.800 --> 00:09:16.420
+pozostawiając kwestie fizycznej lokalizacji i powodu obecności niejasną, dopóki ktoś tego nie sprawdzi.
+
+00:09:16.420 --> 00:09:19.680
+Żadne źródło nie powinno być nadrzędne wobec drugiego bez weryfikacji.
+
+00:09:19.900 --> 00:09:22.720
+Gdy obserwacja sieciowa jest sprzeczna z rejestrem sprzętu,
+
+00:09:22.860 --> 00:09:27.500
+zachowaj tę rozbieżność do wyjaśnienia, dołączając źródło i datę do każdego twierdzenia o urządzeniu.
+
+00:09:27.680 --> 00:09:30.680
+Pomyśl o zapasowym sterowniku gotowym do wymiany w maszynie.
+
+00:09:30.920 --> 00:09:33.560
+Dział utrzymania może zarejestrować sprzęt jako zapasowy,
+
+00:09:33.660 --> 00:09:35.740
+nawet gdy ktoś podłącza go w celu przygotowania,
+
+00:09:35.740 --> 00:09:40.140
+więc jego pojawienie się w sieci wymaga wyjaśnienia, a nie natychmiastowej zmiany przypisanej roli.
+
+00:09:40.280 --> 00:09:42.360
+Oto jak to wygląda ze sprzętem tymczasowym.
+
+00:09:42.360 --> 00:09:44.360
+Musi mieć wbudowaną datę ważności.
+
+00:09:44.620 --> 00:09:48.820
+Kiedy inżynier przynosi laptopa do konkretnego zadania, nie rejestrujesz tylko numeru seryjnego.
+
+00:09:49.080 --> 00:09:51.580
+Zapisujesz, kto go przyniósł, gdzie dokładnie jest podłączony
+
+00:09:51.580 --> 00:09:54.520
+i co najważniejsze, kiedy ktoś powinien potwierdzić, że został zabrany.
+
+00:09:54.760 --> 00:09:58.140
+Bez tego terminu sprzęt tymczasowy ma tendencję do stawania się stałym elementem.
+
+00:09:58.340 --> 00:10:00.740
+Współdzielone stacje robocze tworzą inny rodzaj problemu.
+
+00:10:00.740 --> 00:10:02.980
+Nie można udawać, że korzysta z nich tylko jedna osoba,
+
+00:10:03.100 --> 00:10:05.860
+ale nadal potrzebujesz kogoś odpowiedzialnego za aktualność dokumentacji.
+
+00:10:06.020 --> 00:10:08.280
+Sztuczka polega na oddzieleniu własności od użytkowania.
+
+00:10:08.280 --> 00:10:12.000
+Zespół odpowiedzialny za komputer niekoniecznie jest tożsamy z jego uprawnionymi użytkownikami.
+
+00:10:12.140 --> 00:10:14.720
+To rozróżnienie ma znaczenie, ponieważ współdzielony zasób bez właściciela
+
+00:10:14.720 --> 00:10:16.860
+staje się niczyim problemem, gdy dane tracą aktualność.
+
+00:10:17.060 --> 00:10:20.040
+Zapomniane urządzenia zdalnego dostępu to szczególna kategoria ryzyka.
+
+00:10:20.300 --> 00:10:23.520
+Wyobraź sobie małe pudełko zainstalowane podczas wizyty serwisowej dwa lata temu,
+
+00:10:23.660 --> 00:10:25.100
+wciąż zasilane w szafie i podłączone,
+
+00:10:25.200 --> 00:10:27.400
+podczas gdy nikt nie aktualizuje dokumentacji zakładu,
+
+00:10:27.460 --> 00:10:28.900
+bo nikt nie pamięta, że istnieje.
+
+00:10:29.000 --> 00:10:30.480
+To nie jest luka w dokumentacji.
+
+00:10:30.660 --> 00:10:32.860
+To fizyczny zasób działający poza ewidencją.
+
+00:10:32.860 --> 00:10:37.220
+Kiedy znajdziesz niewyjaśniony wpis, nie oznaczaj go po prostu jako nieznane urządzenie, by przejść dalej.
+
+00:10:37.380 --> 00:10:40.860
+Ta etykieta opisuje twój obecny stan wiedzy, ale nie posuwa cię do przodu.
+
+00:10:41.120 --> 00:10:43.820
+Wyznacz kogoś do jego zlokalizowania i identyfikacji,
+
+00:10:43.980 --> 00:10:48.420
+daj mu termin, a nagle niepewność stanie się konkretnym zadaniem, które zakład może wykonać.
+
+00:10:48.600 --> 00:10:50.600
+Daty weryfikacji wymagają kontekstu.
+
+00:10:50.760 --> 00:10:53.840
+Potwierdzenie etykiety w szafie podczas obchodu wspiera rejestr lokalizacji,
+
+00:10:54.020 --> 00:10:56.900
+ale nie potwierdza numeru modelu ani wersji oprogramowania układowego.
+
+00:10:57.180 --> 00:10:59.960
+Sprawdzenie dokumentu dostawcy potwierdza zupełnie inne szczegóły.
+
+00:10:59.960 --> 00:11:02.860
+Nie traktuj obu sprawdzeń jako dowodu na poprawność całego wpisu.
+
+00:11:03.080 --> 00:11:05.320
+Bądź konkretny w kwestii tego, co faktycznie zweryfikowano.
+
+00:11:05.500 --> 00:11:07.440
+W tym miejscu dyscyplina ma największe znaczenie.
+
+00:11:07.660 --> 00:11:10.140
+Jeśli model wygląda na prawdopodobny, ale nikt go nie potwierdził,
+
+00:11:10.200 --> 00:11:12.080
+oznacz go jako niezweryfikowany i zapisz dlaczego.
+
+00:11:12.320 --> 00:11:15.780
+Wykształcone przypuszczenie powtarzane wystarczająco często staje się przyjętą wiedzą zakładową,
+
+00:11:15.860 --> 00:11:17.240
+a tak rozprzestrzeniają się błędne dane.
+
+00:11:17.460 --> 00:11:20.060
+Utrzymuj niepewność widoczną bezpośrednio w polach wpisów.
+
+00:11:20.240 --> 00:11:23.940
+Rejestr potrzebuje praktycznych wyzwalaczy aktualizacji, a nie przypomnień w kalendarzu.
+
+00:11:23.940 --> 00:11:31.860
+Wymiana sterownika, przeniesienie stacji roboczej lub przybycie urządzenia zastępczego powinno skłonić osobę odpowiedzialną do sprawdzenia danego wpisu, póki praca jest świeża.
+
+00:11:32.020 --> 00:11:35.480
+Czekanie na roczny audyt oznacza, że szczegóły już dawno zatarły się w pamięci.
+
+00:11:35.680 --> 00:11:37.920
+Nie potrzebujesz idealnych zapisów, zanim zaczniesz.
+
+00:11:38.100 --> 00:11:41.300
+Potrzebujesz sposobu na oddzielenie potwierdzonych szczegółów od założeń.
+
+00:11:41.440 --> 00:11:43.540
+Przydziel luki komuś i wróć do nich później.
+
+00:11:43.780 --> 00:11:48.240
+Niedokończona inwentaryzacja, która uczciwie zaznacza swoją niepewność, nadal prowadzi do użytecznej pracy.
+
+00:11:48.240 --> 00:11:52.380
+Skończona inwentaryzacja, która ukrywa swoje domysły, buduje fałszywe poczucie pewności.
+
+00:11:52.600 --> 00:11:55.020
+Znalezienie tych luk rodzi kolejne praktyczne pytanie.
+
+00:11:55.300 --> 00:12:04.400
+Jak odkryć powiązania, nie traktując każdego sterownika jak komputera biurowego i nie wysyłając zapytań, których nikt nie zweryfikował pod kątem ograniczeń sprzętu lub zaleceń dostawcy?
+
+00:12:05.540 --> 00:12:09.300
+Wykrywanie pasywne opiera się na komunikacji, którą sprzęt już przesyła.
+
+00:12:09.300 --> 00:12:17.620
+Zamiast prosić sterownik o identyfikację, czujnik monitorujący analizuje kopię istniejącego ruchu sieciowego i wyciąga wnioski na podstawie jego zawartości.
+
+00:12:17.840 --> 00:12:21.460
+Żadnych dodatkowych żądań, żadnych nieznanych zapytań, tylko obserwacja.
+
+00:12:21.640 --> 00:12:23.740
+To daje mniej inwazyjny punkt wyjścia.
+
+00:12:23.980 --> 00:12:31.800
+Monitorowany sprzęt nie musi odpowiadać na dodatkowe zapytania, ponieważ czujnik uczy się na podstawie wymian danych zachodzących w ramach normalnej pracy zakładu.
+
+00:12:31.920 --> 00:12:33.440
+To wykrywanie bez zakłóceń.
+
+00:12:33.660 --> 00:12:37.760
+W naszym przykładzie z pakowaniem to połączenie inżynieryjne staje się źródłem dowodów.
+
+00:12:37.760 --> 00:12:45.860
+W zależności od przechwyconego ruchu i używanego protokołu może to ujawnić szczegóły dotyczące urządzeń lub funkcje przemysłowe wywoływane w ramach tego połączenia.
+
+00:12:46.080 --> 00:12:49.680
+Kluczowa różnica polega na obserwacji wymiany danych, a jej inicjowaniu.
+
+00:12:49.920 --> 00:12:53.520
+Analiza pasywna sprawdza wiadomości już przesyłane między urządzeniami.
+
+00:12:53.780 --> 00:12:58.460
+Wykrywanie aktywne wysyła zapytania i uczy się na podstawie odpowiedzi lub czasami ich braku.
+
+00:12:58.720 --> 00:13:02.520
+Wykrywanie aktywne może odpowiedzieć na pytania, których obserwacja pasywna nie rozstrzyga.
+
+00:13:02.520 --> 00:13:10.920
+Starannie dobrane zapytanie może pomóc potwierdzić informację o urządzeniu, ale jego przydatność zależy od konkretnego sprzętu, jego stanu i zachowania narzędzia wykrywającego.
+
+00:13:11.100 --> 00:13:13.200
+Nie ma tu jednego uniwersalnego rozwiązania.
+
+00:13:13.440 --> 00:13:16.220
+Chciałbym zatwierdzenia metody, a nie tylko nazwy narzędzia.
+
+00:13:16.540 --> 00:13:24.780
+Skanowanie opisane jako delikatne nadal wymaga weryfikacji pod kątem sprzętu docelowego i zaleceń dostawcy poprzez testy odzwierciedlające faktyczne urządzenia, które zamierzasz odpytać.
+
+00:13:24.780 --> 00:13:30.000
+Etykieta Cię nie chroni, chronią testy. Liczy się częstotliwość zapytań, jak i same zapytania.
+
+00:13:30.240 --> 00:13:39.660
+Sprzęt może niezawodnie obsługiwać zwykłe komunikaty produkcyjne, reagując jednocześnie słabo na nieznane zapytanie, nieobsługiwaną funkcję lub większą liczbę jednoczesnych połączeń niż przewiduje jego oprogramowanie.
+
+00:13:39.820 --> 00:13:42.840
+To nie jest obawa teoretyczna, to realne ryzyko operacyjne.
+
+00:13:43.020 --> 00:13:45.980
+Nie oznacza to, że każda metoda aktywna wymaga całkowitego zakazu.
+
+00:13:45.980 --> 00:13:53.840
+Oznacza to, że zakład powinien zatwierdzić określony zakres i przetestowane ustawienia z osobą zdolną do rozpoznania problemów i przerwania działań, jeśli sprzęt zareaguje nieoczekiwanie.
+
+00:13:54.020 --> 00:13:55.900
+Kontrolowane ryzyko, a nie brak ryzyka.
+
+00:13:56.140 --> 00:14:00.200
+Czujniki Microsoft Defender for IOT odwspierają pasywną analizę sieci.
+
+00:14:00.460 --> 00:14:10.140
+Analizują przechwycony ruch, wykorzystując znajomość protokołów przemysłowych, pomagając identyfikować urządzenia i interpretować wymiany danych bez instalowania agenta na każdym obserwowanym sterowniku.
+
+00:14:10.420 --> 00:14:13.080
+Znajomość protokołów nadaje tej analizie głębszy sens.
+
+00:14:13.080 --> 00:14:21.700
+Jeśli czujnik obsługuje dany protokół i otrzymuje wystarczającą część wymiany danych, może zinterpretować komunikację przemysłową, wykraczając poza zwykłe odnotowanie, że dwa adresy sieciowe wymieniły pakiety.
+
+00:14:21.940 --> 00:14:23.820
+Rozumie, co oznacza ta konwersacja.
+
+00:14:24.000 --> 00:14:27.040
+Pomyśl o różnicy między samym adresem a opisem urządzenia.
+
+00:14:27.240 --> 00:14:35.380
+Pakiet z założenia zawiera informacje o sieci, ale niektóre wymiany danych przemysłowych niosą też szczegóły o urządzeniach, które parser może wyodrębnić i wykorzystać do wykrywania.
+
+00:14:35.600 --> 00:14:39.300
+Na tym polega różnica między świadomością, że coś istnieje, a wiedzą, czym to jest.
+
+00:14:39.300 --> 00:14:41.400
+Poziom szczegółowości bywa bardzo różny.
+
+00:14:41.400 --> 00:14:47.440
+Jedna konwersacja może ujawnić przydatne dane identyfikacyjne, numer modelu, wersję oprogramowania czy producenta.
+
+00:14:47.640 --> 00:14:54.820
+Inna dostarcza jedynie przesłanek pozwalających na ogólną klasyfikację urządzenia, pozostawiając jego precyzyjną tożsamość nieznaną do czasu weryfikacji w innym źródle.
+
+00:14:55.020 --> 00:14:57.860
+Dlatego do wyniku zawsze należy przypisywać stopień pewności.
+
+00:14:58.120 --> 00:15:06.040
+Jeśli czujnik wnioskuje o typie urządzenia na podstawie wzorca komunikacji, należy traktować to inaczej niż identyfikator modelu zwrócony wprost w przechwyconej wymianie.
+
+00:15:06.040 --> 00:15:08.960
+Jedno to wykształcony domysł, drugie to dowód.
+
+00:15:08.960 --> 00:15:10.980
+Cisza stwarza dodatkowe ograniczenie.
+
+00:15:11.200 --> 00:15:20.120
+Podłączone urządzenie, które nie wysyła nic w trakcie obserwacji, może pozostać niewykryte przy analizie pasywnej, ponieważ brak ruchu, z którego czujnik mógłby się o nim dowiedzieć.
+
+00:15:20.400 --> 00:15:22.000
+Brak ruchu oznacza brak wykrycia.
+
+00:15:22.200 --> 00:15:25.240
+Krótki okres obserwacji może sprawić, że ta luka pozostanie ukryta.
+
+00:15:25.460 --> 00:15:31.300
+Sprzęt używany sporadycznie może zacząć komunikację później, więc wynik wykrywania opisuje tylko to, co czujnik zaobserwował do tej pory.
+
+00:15:31.300 --> 00:15:34.140
+Nie każde urządzenie, które mogłoby się komunikować, faktycznie to robi.
+
+00:15:34.300 --> 00:15:35.440
+Czas trwania ma znaczenie.
+
+00:15:35.680 --> 00:15:38.360
+Widoczność zależy również od tego, jaki ruch dociera do czujnika.
+
+00:15:38.560 --> 00:15:45.720
+Urządzenie może komunikować się przez całą zmianę i pozostać niewykryte, jeśli żadna z jego wymian nie przechodzi przez ścieżki sieciowe dostępne dla tego czujnika.
+
+00:15:45.900 --> 00:15:50.180
+Czujnik widzi tylko to, co może zobaczyć, więc pusty wynik wymaga ostrożnego doboru słów.
+
+00:15:50.260 --> 00:15:52.560
+Nic nie zaobserwowano opisuje posiadane dowody.
+
+00:15:52.820 --> 00:15:58.300
+Nic nie podłączono to znacznie silniejsze stwierdzenie, którego pasywne monitorowanie w tej części sieci może nie potwierdzać.
+
+00:15:58.300 --> 00:16:01.160
+Precyzja w języku zapobiega wyciąganiu błędnych wniosków.
+
+00:16:01.300 --> 00:16:04.280
+W przypadku podejrzanego połączenia zachowaj taką samą dyscyplinę.
+
+00:16:04.420 --> 00:16:13.020
+Czujnik może zidentyfikować uczestników i ujawnić przydatne szczegóły protokołu, ale brakujące informacje powinny pozostać znakiem zapytania, a nie pewnym domysłem na temat sprzętu.
+
+00:16:13.340 --> 00:16:17.860
+Pasywne wykrywanie dostarcza dowodów bez konieczności nawiązywania nowych połączeń ze sterownikami.
+
+00:16:18.100 --> 00:16:26.160
+Jego użyteczność zależy od otrzymywania właściwych, już istniejących konwersacji, co oznacza, że kolejnym krokiem projektowym jest zapewnienie czujnikowi dostępu do potrzebnego ruchu.
+
+00:16:26.300 --> 00:16:29.440
+Konfiguracja przełącznika staje się zatem częścią projektu monitorowania.
+
+00:16:29.440 --> 00:16:35.960
+Osoba zarządzająca siecią w zakładzie musi zidentyfikować porty obsługujące wymagane konwersacje i zorganizować przesyłanie kopii tego ruchu do czujnika.
+
+00:16:36.220 --> 00:16:39.860
+Jedną z powszechnych metod jest użycie analizatora portów przełącznika, czyli SPAN.
+
+00:16:40.060 --> 00:16:47.400
+Ta funkcja przełącznika kopiuje ruch z wybranych portów lub grup ruchu do portu monitorującego, gdzie podłączony jest czujnik, który odbiera te kopie do analizy.
+
+00:16:47.600 --> 00:16:49.500
+Wybór portów źródłowych wymaga uwagi.
+
+00:16:49.500 --> 00:16:55.360
+Mirroring portu podłączonego do naszej współdzielonej stacji inżynierskiej pozwoliłby przechwycić jej wymiany danych przechodzące przez ten przełącznik.
+
+00:16:55.520 --> 00:17:00.040
+Mirrorowanie innego łącza nadrzędnego może przechwycić tylko wymianę danych opuszczającą tę część sieci.
+
+00:17:00.220 --> 00:17:02.200
+Ten sam czujnik – zupełnie inny widok.
+
+00:17:02.360 --> 00:17:03.700
+Kierunek również ma znaczenie.
+
+00:17:03.940 --> 00:17:13.020
+Jeśli konfiguracja kopiuje tylko ruch wchodzący do wybranego portu, czujnik może otrzymywać żądania bez odpowiedzi, co oznacza niekompletną wymianę danych, nawet jeśli połączenie monitorujące wydaje się sprawne.
+
+00:17:13.020 --> 00:17:16.500
+Inną opcją jest użycie sieciowego punktu dostępu testowego, czyli TAP-A.
+
+00:17:16.640 --> 00:17:24.080
+TAP zapewnia dedykowany sposób kopiowania ruchu z wybranego łącza sieciowego, którego wyjścia są połączone z czujnikiem za pośrednictwem odpowiedniego układu monitorującego.
+
+00:17:24.240 --> 00:17:26.500
+TAP nadal wymaga przemyślanej instalacji.
+
+00:17:26.780 --> 00:17:36.080
+Jego konstrukcja, kompatybilność łączy i przepustowość wyjściowa wymagają weryfikacji, a włączenie go w istniejące łącze produkcyjne może wymagać zaplanowanej przerwy, a nie tylko szybkiej wizyty w szafie rozdzielczej.
+
+00:17:36.240 --> 00:17:39.140
+Żadna z tych metod nie zwalnia z konieczności wyboru właściwego łącza.
+
+00:17:39.140 --> 00:17:46.140
+Dobrze zainstalowany TAP na niewłaściwym połączeniu może wiernie kopiować ruch, który mówi bardzo niewiele o zasobach produkcyjnych, które zamierzaliśmy monitorować.
+
+00:17:46.920 --> 00:17:50.760
+W przypadku naszej linii pakującej zacznij od prześledzenia rzeczywistej trasy stacji roboczej.
+
+00:17:50.980 --> 00:17:57.360
+Zapytaj inżyniera sieci, które przełączniki obsługują połączenie ze sterownikiem pakowania i czy wymiana danych przekracza granice komórki produkcyjnej, czy pozostaje w jej obrębie.
+
+00:17:57.500 --> 00:18:00.160
+To rozróżnienie zmienia decyzję o lokalizacji punktu monitorowania.
+
+00:18:00.160 --> 00:18:08.960
+Punkt monitorujący na łączu nadrzędnym komórki może przechwytywać komunikację przechodzącą przez to łącze, ale wymiana danych między urządzeniami połączonymi wewnątrz komórki może nigdy nie przechodzić przez ten sam punkt.
+
+00:18:09.120 --> 00:18:15.180
+Usługi współdzielone wprowadzają inne użyteczne punkty obserwacyjne, gdzie kilka komórek produkcyjnych komunikuje się ze wspólnym serwerem.
+
+00:18:15.400 --> 00:18:22.780
+Monitorowanie odpowiedniego połączenia serwera lub punktu agregacji może ujawnić te wymiany danych bez konieczności oddzielnego kopiowania z każdego portu urządzenia.
+
+00:18:22.780 --> 00:18:25.640
+Dostęp zdalny wymaga takiej samej weryfikacji ścieżki.
+
+00:18:25.840 --> 00:18:31.460
+Ruch docierający do bramy dostępu zdalnego może różnić się od dalszych połączeń tworzonych przez stację roboczą pośredniczącą.
+
+00:18:31.700 --> 00:18:35.180
+Dlatego jeden punkt obserwacyjny może nie uchwycić obu części trasy.
+
+00:18:35.660 --> 00:18:38.700
+Zapisz, co każdy punkt monitorowania ma na celu przechwycić.
+
+00:18:38.900 --> 00:18:44.440
+Na przykład odróżnij wymianę danych między stacją roboczą a sterownikiem od połączeń przychodzących przez usługę dostępu zdalnego.
+
+00:18:44.680 --> 00:18:48.040
+Są to odrębne obszary pokrycia, nawet jeśli wspierają to samo dochodzenie.
+
+00:18:48.280 --> 00:18:51.060
+Następnie sprawdź, czy system kopiowania podoła obciążeniu.
+
+00:18:51.060 --> 00:18:56.380
+Port lustrzany odbierający kopie z kilku zajętych portów źródłowych może napotkać większy ruch niż jego własne łącze jest w stanie przesłać,
+
+00:18:56.480 --> 00:19:00.100
+szczególnie podczas krótkich skoków natężenia, których średnie statystyki wykorzystania nie pokazują.
+
+00:19:00.320 --> 00:19:03.560
+Utracone kopie pakietów mogą pozostawić luki bez zakłócania produkcji.
+
+00:19:03.760 --> 00:19:07.960
+Oryginalna wymiana danych może normalnie dotrzeć do celu, podczas gdy ścieżka monitorowania gubi pakiety,
+
+00:19:08.100 --> 00:19:11.980
+więc działająca maszyna nie jest dowodem na to, że czujnik otrzymał pełny zapis komunikacji.
+
+00:19:12.200 --> 00:19:15.060
+Wydajność wymaga sprawdzenia wzdłuż całej ścieżki monitorowania.
+
+00:19:15.060 --> 00:19:22.120
+Funkcja lustrzanego odbicia przełącznika, urządzenia agregujące ruch, interfejs wejściowy czujnika oraz obsługiwana przepustowość przetwarzania czujnika
+
+00:19:22.120 --> 00:19:25.220
+mogą ograniczać ilość użytecznego ruchu docierającego do analizy.
+
+00:19:25.400 --> 00:19:27.840
+Granice routingu wymagają oddzielnej weryfikacji.
+
+00:19:28.040 --> 00:19:31.140
+Kopia pobrana z jednej strony routera ukazuje obecny tam ruch,
+
+00:19:31.360 --> 00:19:37.420
+ale nie obejmuje automatycznie wymian na innych interfejsach ani konwersacji, które pozostają w innym segmencie sieci.
+
+00:19:37.620 --> 00:19:40.380
+Translacja adresów również może skomplikować zapis.
+
+00:19:40.380 --> 00:19:48.380
+Gdy urządzenie zmienia adresy między granicami sieci, zanotuj źródło kopii, aby badacze wiedzieli, jakiej tożsamości spodziewać się w przechwyconym ruchu w danej lokalizacji.
+
+00:19:49.240 --> 00:19:51.720
+Sprawdź konfigurację za pomocą znanej wymiany danych.
+
+00:19:51.940 --> 00:19:56.780
+Podczas zatwierdzonego zadania porównaj oczekiwanych uczestników i kierunek komunikacji z obserwacjami czujnika,
+
+00:19:56.900 --> 00:20:01.720
+a następnie sprawdź wskaźniki stanu monitorowania i utraty pakietów dostępne z urządzeń na tej ścieżce.
+
+00:20:01.920 --> 00:20:04.300
+Powtórz te kontrole, gdy zmieni się ścieżka sieciowa.
+
+00:20:04.300 --> 00:20:11.620
+Przeniesienie połączenia stacji roboczej lub wymiana przełącznika może zmienić to, co dociera do portu monitorującego, nawet jeśli czujnik pozostaje zasilany i nikt nie zgłasza problemu.
+
+00:20:11.780 --> 00:20:14.200
+Liczba czujników nie odpowie na pytanie o zakres pokrycia.
+
+00:20:14.400 --> 00:20:18.320
+Przydatny rejestr wskazuje konwersacje przechwytywane przez każdy punkt monitorowania,
+
+00:20:18.460 --> 00:20:25.180
+pomijane ścieżki oraz testy potwierdzające te twierdzenia, dając następnemu badaniu jasny punkt wyjścia zamiast założonego obrazu zakładu.
+
+00:20:25.360 --> 00:20:28.260
+Dla linii pakującej rozdzieliłbym dwa rodzaje konwersacji.
+
+00:20:28.260 --> 00:20:34.540
+Są te potrzebne do obsługi każdej maszyny oraz te, które opuszczają jej komórkę produkcyjną podczas normalnej zmiany lub zadania serwisowego.
+
+00:20:34.720 --> 00:20:38.220
+Te dwa zestawy mogą dawać zupełnie różne wrażenia na temat tej samej maszyny.
+
+00:20:38.460 --> 00:20:44.560
+Sterownik może wymieniać status ze wspólnym serwerem, podczas gdy jego lokalne wymiany ze stacją operatorską pozostają poza monitorowaną ścieżką.
+
+00:20:44.760 --> 00:20:49.360
+To pozostawia w inwentarzu dowody istnienia sterownika, ale niemal brak dowodów jego lokalnych relacji.
+
+00:20:49.560 --> 00:20:52.400
+Traktuj to jako częściowe pokrycie, a nie brakujący zasób.
+
+00:20:52.400 --> 00:20:59.120
+Gdy ktoś pyta, czy maszyna pakująca jest monitorowana, odpowiedź powinna odróżniać komunikację wewnętrzną od komunikacji przekraczającej jej granice.
+
+00:20:59.300 --> 00:21:02.200
+Każdy z tych widoków z osobna pozostawia pytania bez odpowiedzi.
+
+00:21:02.400 --> 00:21:04.480
+Szyfrowanie tworzy inny rodzaj martwego pola.
+
+00:21:04.680 --> 00:21:09.900
+Nawet gdy punkt monitorowania otrzymuje całą sesję, szyfrowanie może uniemożliwić czujnikowi interpretację jej zawartości.
+
+00:21:10.080 --> 00:21:13.800
+Otrzymanie pakietów nie gwarantuje dostępu do zawartych w nich komunikatów przemysłowych.
+
+00:21:14.040 --> 00:21:16.640
+Szczegóły połączenia mogą jednak nadal pomóc w dochodzeniu.
+
+00:21:16.640 --> 00:21:27.220
+W zależności od protokołu i miejsca obserwacji można ustalić, które systemy połączyły się i kiedy, nie będąc w stanie określić, jakie polecenia, pliki lub działania użytkownika przeszły przez tę zaszyfrowaną sesję.
+
+00:21:27.380 --> 00:21:29.700
+Pomyśl o sesji dostawcy w naszym przykładzie.
+
+00:21:30.140 --> 00:21:39.520
+Zaobserwowane połączenie z usługą zdalnego dostępu może potwierdzić, że sesja trwała po zgłoszonym czasie zakończenia, ale nie ustali samo w sobie, co dostawca faktycznie robił wewnątrz tej sesji.
+
+00:21:39.720 --> 00:21:42.180
+Utrzymuj te stwierdzenia oddzielnie w rejestrze pokrycia.
+
+00:21:42.180 --> 00:21:52.280
+Sesja zaobserwowana, zawartość niedostępna, mówi następnemu badaczowi więcej niż ogólne stwierdzenie, że zdalny dostęp jest monitorowany, zwłaszcza gdy musi on odróżnić sam dostęp od rzeczywistego działania inżynieryjnego.
+
+00:21:52.480 --> 00:21:56.180
+Niektóre urządzenia znajdują się całkowicie poza zasięgiem standardowego monitoringu Ethernet.
+
+00:21:56.360 --> 00:22:01.860
+Maszyna może zawierać instrumenty połączone za pomocą łącza szeregowego, przy czym tylko bramka przesyła informacje do sieci Ethernet.
+
+00:22:02.060 --> 00:22:06.260
+Widoczna bramka nie tworzy indywidualnej tożsamości sieciowej dla każdego instrumentu znajdującego się za nią.
+
+00:22:06.500 --> 00:22:08.900
+Bramka tworzy barierę dla tego, co można wywnioskować.
+
+00:22:08.900 --> 00:22:19.640
+Obsługiwane wymiany protokołów mogą ujawniać pewne szczegóły podrzędne, ale każde twierdzenie dotyczące indywidualnych urządzeń szeregowych wymaga potwierdzenia w tych wymianach lub w innych dokumentach zakładowych i kontrolach fizycznych.
+
+00:22:19.860 --> 00:22:22.900
+Inne zasoby w ogóle nie komunikują się przez monitorowaną sieć.
+
+00:22:23.120 --> 00:22:31.220
+Samodzielna stacja nadal może wpływać na produkcję lub jakość produktu, więc jej brak w wykrywaniu sieci musi pozostać kwestią oddzielną od tego, czy należy ją uwzględnić w inwentarzu zakładu.
+
+00:22:31.340 --> 00:22:34.560
+Teraz należy sprawdzić zakres testów w różnych stanach operacyjnych.
+
+00:22:34.560 --> 00:22:42.920
+Rutynowa produkcja może angażować tylko część sprzętu, podczas gdy przezbrojenie produktu uruchamia inną stację i inicjuje komunikację, która nie występuje podczas reszty zmiany.
+
+00:22:43.080 --> 00:22:45.760
+Przezbrojenie zapewnia określone okno obserwacyjne.
+
+00:22:46.000 --> 00:22:56.620
+Zapytaj inżyniera odpowiedzialnego za te prace, które urządzenia powinny stać się aktywne, a następnie porównaj te oczekiwania z tym, co faktycznie rejestruje system monitorowania podczas zatwierdzonego przezbrojenia.
+
+00:22:56.620 --> 00:23:04.000
+Konserwacja może ujawnić zupełnie inną lukę. Technik może połączyć się przez lokalny port serwisowy zamiast zwykłą drogą stacji roboczej.
+
+00:23:04.180 --> 00:23:08.620
+Twierdzenie o pokryciu oparte na rutynowej pracy może nic nie mówić o tym tymczasowym połączeniu podczas wykonywania zadania.
+
+00:23:08.860 --> 00:23:11.180
+Wykorzystaj zaplanowane prace, aby sprawdzić to założenie.
+
+00:23:11.420 --> 00:23:20.040
+Nie ma potrzeby generowania dodatkowego ruchu kontrolera, aby udowodnić widoczność, gdy zatwierdzone zadanie konserwacyjne już daje szansę na obserwację oczekiwanej wymiany i udokumentowanie wszelkich brakujących dowodów.
+
+00:23:20.040 --> 00:23:32.820
+Wsparcie dostawcy wymaga własnej kontroli zasięgu. Podczas autoryzowanej sesji ustal, które części aktywności generują użyteczne dowody sieciowe, a które pozostają ukryte przez szyfrowanie lub odbywają się przez połączenie poza monitorowanymi ścieżkami.
+
+00:23:33.300 --> 00:23:35.720
+Zarejestruj warunki operacyjne wraz z wynikiem.
+
+00:23:35.900 --> 00:23:44.540
+Pomyślna kontrola podczas produkcji nie rozstrzyga kwestii zasięgu podczas konserwacji, a udana kontrola sesji dostawcy nie dowodzi, że lokalne prace inżynieryjne przebiegają tą samą trasą lub pozostawiają te same dowody.
+
+00:23:44.540 --> 00:23:47.440
+Wynik powinien pozostawiać miejsce na kwalifikowaną odpowiedź.
+
+00:23:47.440 --> 00:23:52.920
+Możesz potwierdzić widoczność kontrolera podczas produkcji, jednocześnie zauważając, że jego połączenie serwisowe pozostaje niesprawdzone.
+
+00:23:53.140 --> 00:23:56.580
+Daje to zakładowi konkretną lukę do zbadania podczas odpowiednich prac zakładowych.
+
+00:23:56.720 --> 00:23:59.920
+To wciąż pozostawia znaczenie aktywności urządzenia nierozstrzygnięte.
+
+00:24:00.120 --> 00:24:07.960
+Nawet po potwierdzeniu, że czujnik odbiera ruch w odpowiednich stanach operacyjnych, potrzebujesz kogoś, kto wyjaśni, jakie prace wspierają te wymiany i czy te prace powinny się tam odbywać.
+
+00:24:08.120 --> 00:24:10.120
+Usłyszenie urządzenia to dopiero początek.
+
+00:24:10.120 --> 00:24:15.360
+Zrozumienie jego pracy oznacza powiązanie zaobserwowanej aktywności z obsługiwanym przez nie sprzętem i procesem.
+
+00:24:15.580 --> 00:24:20.160
+Dzięki temu badacz może zadać bardziej użyteczne pytanie niż to, czy pakiety dotarły pod znany adres.
+
+00:24:20.360 --> 00:24:24.100
+W przypadku sterownika pakowania kolejne pytanie dotyczy jego miejsca w procesie produkcji.
+
+00:24:24.300 --> 00:24:30.620
+Połącz ten sterownik z maszyną pakującą, następnie połącz maszynę z linią pakowania i konkretnym etapem procesu, który zależy od jej pracy.
+
+00:24:30.820 --> 00:24:34.260
+Te relacje muszą opisywać funkcję, a nie tylko fizyczną bliskość.
+
+00:24:34.260 --> 00:24:37.780
+Dwa urządzenia w tej samej szafie mogą obsługiwać różne części procesu.
+
+00:24:37.940 --> 00:24:42.060
+Jedna maszyna może polegać na urządzeniach zainstalowanych w kilku szafach w całym obszarze produkcyjnym.
+
+00:24:42.280 --> 00:24:45.320
+Maszyna może również obsługiwać więcej niż jedną ścieżkę produkcyjną.
+
+00:24:45.540 --> 00:24:52.420
+Jeśli maszyna pakująca obsługuje różne rodziny produktów, jej relacja z każdą ścieżką pomaga wyjaśnić, która praca jest od niej zależna podczas badanej zmiany.
+
+00:24:52.540 --> 00:24:54.880
+To lepsze niż zakładanie, że każde zlecenie z niej korzysta.
+
+00:24:55.060 --> 00:24:57.440
+To nadaje naszemu połączeniu bardziej precyzyjne znaczenie.
+
+00:24:57.440 --> 00:25:06.120
+Zamiast opisywać ruch między dwoma urządzeniami, możemy opisać stację inżynierską kontaktującą się ze sterownikiem odpowiedzialnym za pakowanie produktów przechodzących przez dany etap produkcji na tej linii.
+
+00:25:06.280 --> 00:25:10.200
+Relacje te pomagają również określić, do czego stacja robocza faktycznie musi mieć dostęp.
+
+00:25:10.400 --> 00:25:19.060
+Oprogramowanie inżynierskie może obsługiwać kilka rodzin sterowników, ale ta możliwość nie stanowi produkcyjnego powodu, by kontaktować się z każdym kompatybilnym sterownikiem dostępnym z obszaru konserwacji.
+
+00:25:19.280 --> 00:25:22.000
+Oddzieliłbym zdolność techniczną od zatwierdzonego celu.
+
+00:25:22.000 --> 00:25:28.140
+Dla każdej maszyny obsługiwanej przez stację odpowiedzialny inżynier powinien wyjaśnić, które zadania inżynierskie wymagają tej relacji.
+
+00:25:28.400 --> 00:25:31.380
+Samo udane połączenie nie dowodzi jeszcze, że jest ono uzasadnione.
+
+00:25:31.560 --> 00:25:34.580
+Uprawnienia odpowiadają na inne pytanie niż potrzeba operacyjna.
+
+00:25:34.740 --> 00:25:43.620
+Użytkownik może posiadać szerokie prawa, ponieważ obsługuje kilka maszyn, podczas gdy konkretne zadanie konserwacyjne wymaga dostępu tylko do stacji etykietowania i przypisanego do niej sterownika.
+
+00:25:43.900 --> 00:25:46.400
+Zadanie dostawcy daje nam wąski punkt odniesienia.
+
+00:25:46.400 --> 00:25:52.160
+Jeśli sprawdzanie umiejscowienia etykiety wymaga informacji ze sterownika pakowania, inżynier może wyjaśnić tę zależność.
+
+00:25:52.380 --> 00:25:56.480
+Jeśli nie, kontakt z tym sterownikiem pozostaje poza zakresem obecnie rozumianego zadania.
+
+00:25:56.660 --> 00:25:59.240
+To wyjaśnienie musi opisywać rzeczywistą zależność.
+
+00:25:59.480 --> 00:26:07.560
+Być może stacja etykietowania korzysta z wartości produkcyjnej dostarczanej przez maszynę pakującą, ale odczytanie tej wartości i zmiana programu maszyny pakującej to różne rodzaje prac.
+
+00:26:07.740 --> 00:26:10.400
+Rejestry wykonania produkcji mogą dodać kolejny element kontekstu.
+
+00:26:10.400 --> 00:26:16.260
+System realizacji produkcji MES rejestruje i koordynuje aspekty wykonania zadań na hali produkcyjnej.
+
+00:26:16.460 --> 00:26:20.300
+Dokładne dostępne informacje zależą od tego, jak zakład go wdrożył i połączył.
+
+00:26:20.440 --> 00:26:24.180
+W tym przykładzie rekord MES mógłby zidentyfikować aktywne zlecenie produkcyjne.
+
+00:26:24.400 --> 00:26:32.020
+Jeśli wdrożenie rejestruje przypisania urządzeń i czasy zleceń, szczegóły te mogą pomóc ustalić, co maszyna pakująca powinna była robić w momencie wystąpienia połączenia inżynierskiego.
+
+00:26:32.260 --> 00:26:35.180
+Nie określa to jednak, jakie działanie inżynierskie miało miejsce.
+
+00:26:35.180 --> 00:26:43.620
+Daje to kontekst dochodzenia i realizacji, pozwalając porównać zaobserwowane połączenie z zarejestrowanym w danym momencie zleceniem, przypisaniem maszyny i stanem produkcji.
+
+00:26:43.880 --> 00:26:47.180
+Synchronizacja czasowa wymaga uwagi, gdy rekordy pochodzą z różnych systemów.
+
+00:26:47.360 --> 00:26:51.420
+Zakończenie pracy wprowadzone po fizycznym ukończeniu zadania może stworzyć pozorne nakładanie się terminów.
+
+00:26:51.580 --> 00:26:55.980
+Badacze muszą zrozumieć znaczenie każdego zarejestrowanego zdarzenia, zanim wyciągną z niego wnioski.
+
+00:26:56.220 --> 00:26:59.020
+Dokumentacja biznesowa wyjaśnia inny zestaw zależności.
+
+00:26:59.020 --> 00:27:07.920
+System planowania zasobów przedsiębiorstwa, czyli ERP, przechowuje zamówienia i informacje planistyczne, które pomagają powiązać pracę z badanym w danym momencie zleceniem produkcyjnym.
+
+00:27:08.100 --> 00:27:11.140
+Powiązanie z zamówieniem może zmienić wpływ na maszynę w kwestię planowania.
+
+00:27:11.380 --> 00:27:18.320
+Jeśli dotknięty problemem etap pakowania należy do zamówienia oczekującego na wysyłkę, zakład może sprawdzić zobowiązania zależne od tej pracy, nie oczekując odpowiedzi od rejestru sieciowego.
+
+00:27:18.540 --> 00:27:21.240
+Utrzymywałbym te konsekwencje w oparciu o dokumentację zakładu.
+
+00:27:21.460 --> 00:27:25.000
+Sam termin realizacji z ERP nie dowodzi jeszcze, że wysyłka nie dotrze na czas.
+
+00:27:25.000 --> 00:27:29.620
+Pozostałe operacje, dostępny zapas i faktyczny stan produkcji nadal wpływają na tę ocenę.
+
+00:27:29.740 --> 00:27:32.580
+Powiązania między tymi rejestrami wymagają starannego mapowania.
+
+00:27:32.840 --> 00:27:36.740
+Nazwa maszyny w rejestrach wykonawczych może różnić się od oznaczenia sprzętu używanego w planowaniu.
+
+00:27:36.960 --> 00:27:41.200
+Ktoś musi potwierdzić, czy te same oznaczenia odnoszą się do tego samego zasobu, zanim połączy powiązaną pracę.
+
+00:27:41.320 --> 00:27:43.900
+Pierwszą wersję można utrzymać w dość skoncentrowanej formie.
+
+00:27:43.900 --> 00:27:53.100
+W naszym dochodzeniu potwierdzona relacja między sterownikiem, maszyną pakującą, aktywnym zleceniem i powiązanym zamówieniem daje użyteczny łańcuch bez potrzeby modelowania każdej zależności produkcyjnej.
+
+00:27:53.280 --> 00:27:56.700
+Narzędzia Microsoftu potrzebują wtedy określonego miejsca w tym łańcuchu.
+
+00:27:56.840 --> 00:28:05.640
+Kluczowe staje się pytanie, jakie dowody wnosi każde narzędzie i jakie relacje produkcyjne musi dostarczyć organizacja, aby dowody te wsparły rzetelną decyzję dotyczącą linii pakującej.
+
+00:28:05.800 --> 00:28:09.020
+Przyznałbym Defender for Iod wyraźną odpowiedzialność w tym projekcie.
+
+00:28:09.020 --> 00:28:17.380
+Jego zadaniem jest przekształcanie monitorowanej aktywności sieciowej w informacje o zasobach rejestry komunikacji i alerty bezpieczeństwa, z których zakład może korzystać obok własnych zatwierdzonych rejestrów sprzętu.
+
+00:28:17.580 --> 00:28:20.460
+Zdefiniuj tę odpowiedzialność jako coś, co można zweryfikować.
+
+00:28:20.700 --> 00:28:30.360
+Dla linii pakującej określ, które monitorowane zasoby powinny się pojawić, jakie rejestry komunikacji powinni otrzymać badacze oraz gdzie analitycy znajdą szczegóły, gdy alert wymaga przeglądu.
+
+00:28:30.360 --> 00:28:39.340
+Alert wymaga uzgodnionej interpretacji. W zależności od wykrytego zdarzenia może on zgłaszać nowy wzorzec, komunikacji, podejrzane zagrożenie lub aktywność przemysłową wymagającą uwagi.
+
+00:28:39.540 --> 00:28:42.600
+Każda z nich wymaga innego wyjaśnienia od odpowiedzialnego inżyniera.
+
+00:28:42.860 --> 00:28:45.740
+Opis alertu wyznacza punkt wyjścia dla takiego przeglądu.
+
+00:28:45.960 --> 00:28:54.800
+Analitycy powinni rozumieć, co twierdzi wykrycie, jakie dowody je wspierają i które elementy zdarzenia wymagają jeszcze potwierdzenia, zanim ktokolwiek uzna tę aktywność za kompromitację.
+
+00:28:54.800 --> 00:28:58.380
+W tym miejscu wiedza zakładowa wchodzi do modelu operacyjnego narzędzia.
+
+00:28:58.580 --> 00:29:07.760
+Gdy inżynier potwierdza tożsamość zasobu lub wyjaśnia legalną relację komunikacyjną, wiedza ta musi stać się utrzymywanym kontekstem, a nie pozostawać ukryta w mailu dotyczącym jednego alertu.
+
+00:29:07.940 --> 00:29:09.860
+Dbaj o jasność źródła tego kontekstu.
+
+00:29:10.060 --> 00:29:20.100
+Niezależnie od tego, czy wzbogacone dane znajdują się w obsługiwanych polach produktu, czy w połączonym systemie zasobów, badacze powinni odróżniać to, co zaobserwował czujnik, od tego, co zakład zweryfikował poprzez zatwierdzone rejestry i przegląd techniczny.
+
+00:29:20.100 --> 00:29:26.340
+Te źródła mogą zmieniać się w różnym czasie. Wymieniony sterownik może pojawić się w danych sieciowych, zanim rejestr sprzętu otrzyma aktualizację.
+
+00:29:26.500 --> 00:29:30.380
+Projekt musi umożliwiać sygnalizowanie takiej rozbieżności bez cichego przyjmowania jednego z rekordów za właściwy.
+
+00:29:30.580 --> 00:29:32.680
+Stawiam wyraźną granicę w kwestii egzekwowania zasad.
+
+00:29:32.840 --> 00:29:38.560
+Czujnik monitorujący dostarcza dowodów na to, co dzieje się w sieci, podczas gdy zapora sieciowa stosuje reguły komunikacji na granicy stref.
+
+00:29:38.720 --> 00:29:42.680
+Ma on własny proces zarządzania i własną odpowiedzialność za podejmowane decyzje.
+
+00:29:42.840 --> 00:29:46.340
+Te dwa zadania mogą się wzajemnie wspierać, nie stając się tym samym zadaniem.
+
+00:29:46.340 --> 00:29:54.120
+Obserwacja z czujnika może sugerować przegląd polityki zapory, ale rejestracja niechcianego ruchu nie oznacza, że został on zablokowany lub że stan docelowy jest chroniony.
+
+00:29:54.320 --> 00:29:56.820
+Ochrona punktów końcowych pełni zupełnie inną rolę.
+
+00:29:57.020 --> 00:30:05.580
+W obsługiwanych systemach może ona zajrzeć do wnętrza komputera i dostarczyć dowodów na temat procesów lub plików, których czujnik sieciowy nigdy nie zobaczy, śledząc tylko przesyłany ruch.
+
+00:30:05.780 --> 00:30:07.720
+Żaden z tych widoków nie zastępuje drugiego.
+
+00:30:07.720 --> 00:30:19.720
+W przypadku współdzielonej stacji inżynierskiej dane sieciowe pokazują, co wymieniała ona ze światem zewnętrznym, podczas gdy dane z punktu końcowego pomagają wyjaśnić, co działo się wewnątrz stacji, o ile zainstalowane zabezpieczenia faktycznie zbierają i raportują takie dane.
+
+00:30:19.960 --> 00:30:22.980
+Systemy bezpieczeństwa zachowują swój własny, zaprojektowany cel.
+
+00:30:23.200 --> 00:30:32.580
+Defender for IOT nie jest sterownikiem bezpieczeństwa, a jego alerty nie walidują funkcji ochronnej ani nie informują, czy urządzenie może pracować w granicach określonych przez projekt bezpieczeństwa zakładu.
+
+00:30:32.580 --> 00:30:36.160
+To rozdzielenie musi zostać utrzymane podczas dyskusji o zakupach i wdrożeniach.
+
+00:30:36.340 --> 00:30:47.380
+Jeśli ktoś oczekuje, że jeden produkt monitorujący wykryje wszystko, zablokuje każde zagrożenie, ochroni oprogramowanie stacji roboczych i zagwarantuje bezpieczną pracę, architekturę należy naprawić, zanim zakup stanie się założeniem operacyjnym.
+
+00:30:47.600 --> 00:30:55.300
+Zacznij od architektury obsługiwanej dla Twojej lokalizacji, a następnie sprawdź aktualną dokumentację Microsoft dla czujnika, środowiska zarządzania i usług, od których zależy Twój projekt.
+
+00:30:55.560 --> 00:30:57.780
+Same nazwy produktów nie rozstrzygną tych wyborów.
+
+00:30:57.780 --> 00:31:05.500
+Musisz potwierdzić, które opcje wdrożenia są nadal wspierane, jakie funkcje należą do każdej z nich oraz czy Twoja propozycja jest zgodna z udokumentowanymi wymaganiami.
+
+00:31:05.740 --> 00:31:09.000
+Nie na podstawie starszej prezentacji czy pamięci z poprzednich wdrożeń.
+
+00:31:09.240 --> 00:31:14.860
+Zidentyfikuj, które komponenty muszą się komunikować w kierunki tych połączeń oraz związane z nimi zależności usługowe.
+
+00:31:15.060 --> 00:31:19.340
+Następnie porównaj te wymagania z dozwoloną w zakładzie łącznością przed zatwierdzeniem projektu.
+
+00:31:19.520 --> 00:31:21.880
+Oddziel wymaganą łączność od opcjonalnej.
+
+00:31:21.880 --> 00:31:30.700
+Jeśli dana funkcja zależy od usługi zewnętrznej, opisz tę zależność wprost, aby zakład rozumiał, za jaki wynik płaci i która zatwierdzona ścieżka komunikacji ten wynik wspiera.
+
+00:31:30.960 --> 00:31:34.180
+Zalecam rejestrowanie tych decyzji wraz z datą przeglądu architektury.
+
+00:31:34.420 --> 00:31:43.040
+Wskazówki dotyczące wdrażania wspierane przez Microsoft mogą ulegać zmianom, dlatego w dokumentacji należy uwzględnić sprawdzone źródła oraz założenia wymagające ponownej weryfikacji w przypadku zmian lub rozszerzenia wdrożenia.
+
+00:31:43.040 --> 00:31:45.180
+Czujnik ma teraz ściśle określoną rolę.
+
+00:31:45.340 --> 00:31:49.880
+Dostarcza dowody bezpieczeństwa, korzysta z zatwierdzonych połączeń i zależy od osób utrzymujących jego konfigurację.
+
+00:31:50.080 --> 00:31:53.660
+Oznacza to, że wprowadza również sprzęt i ścieżkę zarządzania, które zakład musi chronić.
+
+00:31:53.880 --> 00:31:57.280
+Zacznij od ustalenia, kto może uzyskać dostęp do interfejsu zarządzania czujnikiem.
+
+00:31:57.480 --> 00:32:05.160
+Dostawca pracujący przy stanowisku etykietowania nie powinien zyskiwać dostępu do administracji monitoringiem tylko dlatego, że jego zatwierdzone połączenie pozwala mu dotrzeć do urządzeń na linii pakowania.
+
+00:32:05.380 --> 00:32:08.220
+Rutynowy dostęp operatora wymaga takiego samego rozdzielenia uprawnień.
+
+00:32:08.220 --> 00:32:16.820
+Operator potrzebujący informacji o produkcji nie powinien posiadać praw administratora czujnika, a konto serwisowe nie powinno dziedziczyć tych praw tylko dlatego, że ktoś użył go podczas instalacji.
+
+00:32:17.220 --> 00:32:21.740
+Jeśli wdrożenie na to pozwala, użyj dedykowanej i kontrolowanej ścieżki administracyjnej.
+
+00:32:21.920 --> 00:32:28.980
+Oddziel łączność zarządczą od zbierania ruchu i ogranicz dostęp administracyjny do zatwierdzonych systemów i osób zamiast do całej sieci zakładowej.
+
+00:32:29.200 --> 00:32:32.300
+Dostęp powinien odpowiadać pracy, którą dana osoba faktycznie wykonuje.
+
+00:32:32.300 --> 00:32:42.540
+Odczytywanie wyników monitorowania, zmiana konfiguracji i administrowanie kontami niosą ze sobą różne konsekwencje, dlatego stosuj odpowiednie mechanizmy kontroli dostępu, aby unikać przyznawania każdemu najszerszych możliwych uprawnień.
+
+00:32:42.880 --> 00:32:45.300
+Współdzielone konta administratora osłabiają rozliczalność.
+
+00:32:46.140 --> 00:32:56.480
+Tam, gdzie to możliwe, przypisuj administratorom imienne tożsamości, chroń ich poświadczenia zgodnie z zatwierdzonym procesem i określ sposób odbierania dostępu, gdy ktoś zmienia obowiązki lub opuszcza organizację.
+
+00:32:56.480 --> 00:33:02.700
+Wyznacz osobę odpowiedzialną za oprogramowanie czujnika, jego hosta, jeśli dotyczy konta zarządzające oraz połączenia pomocnicze.
+
+00:33:02.880 --> 00:33:07.420
+W ten sposób awaria nie zniknie pomiędzy zespołem sieciowym zakładu a centralnym działem bezpieczeństwa.
+
+00:33:07.600 --> 00:33:16.060
+Potwierdź obsługiwaną procedurę aktualizacji dla używanej wersji, sprawdź wymagania dotyczące kompatybilności i ustal, kto analizuje wytyczne wydania przed zaplanowaniem prac, które mogą przerwać monitorowanie.
+
+00:33:16.220 --> 00:33:18.460
+Traktuj aktualizację jako kontrolowaną zmianę.
+
+00:33:18.460 --> 00:33:28.220
+Zarejestruj konfigurację początkową, postępuj zgodnie z instrukcjami tworzenia kopii zapasowych i odzyskiwania oraz określ testy konieczne po zakończeniu prac, aby potwierdzić, że zbieranie danych i administracja działają zgodnie z planem.
+
+00:33:28.420 --> 00:33:36.700
+Zakończona aktualizacja nie informuje, czy czujnik nadal odbiera ruch, utrzymuje zamierzoną konfigurację lub przekazuje informacje przez połączenia wykorzystywane w danym wdrożeniu.
+
+00:33:36.700 --> 00:33:49.900
+Musisz zweryfikować to samodzielnie. Dla wybranego trybu wdrożenia porównaj udokumentowane przez Microsoft miejsca docelowe, porty i wymagania połączeniowe z regułami dostępu wychodzącego, uwzględniając wszelkie wymagania dotyczące serwerów proxy lub inspekcji ruchu na tej trasie.
+
+00:33:50.100 --> 00:33:53.900
+Unikaj rozwiązywania problemów z połączeniem poprzez przyznawanie nieograniczonego dostępu.
+
+00:33:54.080 --> 00:34:04.640
+Jeśli wymagana usługa pozostaje nieosiągalna, zidentyfikuj niedziałającą zależność i rozwiąż ten konkretny problem zgodnie z procesem zatwierdzania w zakładzie, zamiast otwierać szeroki dostęp do internetu z sieci zarządzającej.
+
+00:34:04.640 --> 00:34:12.820
+Przechowuj wszelkie wymagane sekrety w zatwierdzonych lokalizacjach, ogranicz dostęp do ich zmiany i wyznacz osobę odpowiedzialną za odnawianie certyfikatów lub innych wygasających poświadczeń.
+
+00:34:13.000 --> 00:34:15.640
+Następnie zastanów się, co stanie się w przypadku awarii połączenia internetowego.
+
+00:34:16.460 --> 00:34:21.080
+Odróżnij lokalne zbieranie i analizę danych od zarządzania, raportowania lub wysyłania alertów zależnych od chmury.
+
+00:34:21.260 --> 00:34:26.640
+Potwierdź udokumentowane zachowanie dla swojego wdrożenia, zamiast zakładać, że wszystko się zatrzyma lub będzie działać bez zmian.
+
+00:34:26.640 --> 00:34:38.040
+Sprawdź to zachowanie podczas zatwierdzonych ćwiczeń. Ustal, jakie informacje pozostają dostępne lokalnie, co jest opóźnione lub niedostępne centralnie oraz czy buforowanie i retencja spełniają potrzeby zakładu podczas dłuższej przerwy.
+
+00:34:38.240 --> 00:34:41.940
+Potwierdź, jakie informacje docierają do usługi centralnej po przywróceniu łączności.
+
+00:34:41.940 --> 00:34:47.560
+Zidentyfikuj luki i nie traktuj pierwszego udanego połączenia jako dowodu na odzyskanie brakujących danych z okresu awarii.
+
+00:34:47.740 --> 00:34:56.540
+Aby zdefiniować sposób wykrywania braku zasilania awarii sprzętu lub niedostępności usługi zarządzania, upewnij się, że powiadomienie nie zależy wyłącznie od czujnika, który mógł ulec awarii.
+
+00:34:56.540 --> 00:35:07.620
+Cisza wymaga wyjaśnienia. Odpowiedzialny zespół powinien odróżnić planowaną przerwę serwisową od niewyjaśnionej utraty monitoringu, korzystając z drogi kontaktu i oczekiwań co do reakcji, które działają również poza godzinami pracy.
+
+00:35:07.620 --> 00:35:14.200
+Jeśli monitoring musi zostać wstrzymany, odnotuj zakres oczekiwany czas trwania, osobę odpowiedzialną oraz wszelkie tymczasowe ustalenia.
+
+00:35:14.420 --> 00:35:17.620
+Następnie poinformuj osoby polegające na tych alertach, kiedy przerwa się rozpoczyna.
+
+00:35:17.780 --> 00:35:21.060
+Odzyskiwanie powinno opierać się na instrukcjach, które może wykonać ktoś inny.
+
+00:35:21.060 --> 00:35:29.880
+Utrzymuj kopię zapasowe konfiguracji i procedury przywracania w dostępnym miejscu i testuj odzyskiwanie bez zakładania, że pierwotny instalator zawsze odbierze telefon.
+
+00:35:29.880 --> 00:35:39.980
+Zanim uznasz usługę za przywróconą, potwierdź powrót ruchu, zachowanie ograniczeń dostępu i otrzymywanie przez odbiorców centralnych wszystkich wymaganych informacji.
+
+00:35:40.740 --> 00:35:43.340
+To zapewnia lepszy fundament dla kolejnego etapu.
+
+00:35:43.340 --> 00:35:50.520
+Gdy zaczynamy poznawać normalny ruch w zakładzie, musimy wiedzieć, czy okres ciszy wynika z pracy sprzętu, czy z niezarejestrowanej przerwy w monitoringu.
+
+00:35:50.780 --> 00:35:57.240
+Na linii pakującej wymiana danych podczas ruchu kartonów może różnić się od tej, której oczekujemy, gdy linia zatrzymuje się na czyszczenie.
+
+00:35:57.240 --> 00:36:07.880
+W trakcie produkcji powtarzalne wymiany tworzą dość stały wzorzec, ale dotyczy on tylko konkretnego produktu i stanu, więc nie powinien być odniesieniem dla wszystkich działań sprzętu w tygodniu.
+
+00:36:08.060 --> 00:36:11.640
+Czyszczenie może zmienić ten wzorzec bez wskazywania na problem z bezpieczeństwem.
+
+00:36:11.860 --> 00:36:20.820
+Jeśli projekt sprzętu przewiduje tryb czyszczenia, operatorzy mogą wybierać inne sekwencje i niektóre wymiany produkcyjne mogą zostać wstrzymane, podczas gdy inna komunikacja będzie kontynuowana.
+
+00:36:21.360 --> 00:36:24.300
+Zapytaj właściciela procesu, co zmienia się podczas czyszczenia.
+
+00:36:24.300 --> 00:36:33.200
+Ich wyjaśnienie pozwala analitykom zrozumieć różnicę, zamiast zmuszać ich do oceniania niespotykanego ruchu jedynie na podstawie częstotliwości jego występowania.
+
+00:36:34.120 --> 00:36:44.260
+Aplikacja inżynierska, która rzadko komunikuje się podczas produkcji, może wymieniać dane diagnostyczne w trakcie zaplanowanych prac, co czyni nietypowe połączenie zrozumiałym w ramach konkretnego zadania.
+
+00:36:44.260 --> 00:36:47.620
+Zmiany asortymentu również zasługują na osobny wzorzec odniesienia.
+
+00:36:47.880 --> 00:36:55.700
+Wybór innego produktu lub przesłanie zatwierdzonej receptury może wywołać wymianę danych, która nie występuje podczas długiego cyklu pracy, mimo że należy do zamierzonego działania maszyny.
+
+00:36:55.900 --> 00:37:05.340
+Dopasowuje okres uczenia do pracy faktycznie wykonywanej przez linię, a następnie identyfikuje, które działania pozostają niezaobserwowane, zamiast zakładać, że upływ czasu tworzy pełną linię bazową.
+
+00:37:05.340 --> 00:37:14.900
+Jeśli niepotrzebne połączenie istnieje już w momencie rozpoczęcia uczenia, powtarzana obserwacja może sprawić, że stanie się ono znajome, nie dając przy tym żadnego uzasadnionego powodu do jego utrzymania.
+
+00:37:15.240 --> 00:37:17.020
+Częstotliwość nie oznacza przyzwolenia.
+
+00:37:17.220 --> 00:37:25.900
+Połączenie występujące na każdej zmianie nadal wymaga wyjaśnienia celu, a osoba dokonująca przeglądu musi posiadać wystarczającą wiedzę o zakładzie, aby ocenić, czy cel ten jest właściwy dla danego sprzętu.
+
+00:37:26.040 --> 00:37:27.500
+Czy obserwowaliśmy to wcześniej?
+
+00:37:27.800 --> 00:37:29.420
+Dotyczy historii komunikacji.
+
+00:37:29.420 --> 00:37:36.360
+Pytanie, czy powinno tak być, wymaga operacyjnej oceny pracy uczestników oraz okoliczności, w których połączenie występuje.
+
+00:37:36.540 --> 00:37:39.600
+To rozróżnienie wpływa na sposób obsługi uciążliwych alertów.
+
+00:37:39.800 --> 00:37:50.140
+Gdy analitycy wielokrotnie napotykają to samo nieoczekiwane połączenie, przegląd od powinien ustalić jego cel, zanim ktokolwiek zastosuje szerokie wyciszenie, które mogłoby ukryć inne działania z udziałem tego samego sprzętu.
+
+00:37:50.380 --> 00:37:59.400
+Zapytaj, które zadanie wymaga tego połączenia i kto może wyjaśnić to wymaganie, zamiast prosić inżyniera o zatwierdzenie wszystkiego, co wiąże się ze znaną stacją roboczą lub dostawcą.
+
+00:37:59.420 --> 00:38:02.940
+Wąskie wyjaśnienie wspiera precyzyjną decyzję dotyczącą alertu.
+
+00:38:03.080 --> 00:38:12.500
+Jeśli połączenie wynika z zatwierdzonej zmiany produkcyjnej, każda wprowadzona korekta powinna, jeśli to możliwe, odzwierciedlać te okoliczności, zamiast traktować każdy przyszły kontakt między urządzeniami jako oczekiwany.
+
+00:38:12.660 --> 00:38:17.540
+Inżynier może potwierdzić zasadność zadania, pozostawiając jego nietypowo szeroką komunikację bez wyjaśnienia.
+
+00:38:17.760 --> 00:38:23.340
+Oznacza to, że zamknięcie alertu nie powinno automatycznie zamykać osobnego pytania o to, czy to zachowanie wymaga korekty.
+
+00:38:23.340 --> 00:38:32.500
+Gdy serwis wprowadza zatwierdzoną relację komunikacyjną, powiąż wyjaśnienie z rekordem serwisowym i wskaż osobę odpowiedzialną za potwierdzenie, że relacja odpowiada wykonanej pracy.
+
+00:38:32.720 --> 00:38:39.540
+Połączenie zaakceptowane na potrzeby rozwiązywania problemów nie powinno stać się trwałe tylko dlatego, że zadanie zakończono bez ponownej weryfikacji wyjątku.
+
+00:38:39.780 --> 00:38:43.500
+Wyznacz kogoś do potwierdzenia, czy po zakończeniu prac serwisowych pozostaje ono konieczne.
+
+00:38:43.500 --> 00:38:49.560
+Jeśli zatwierdzona modyfikacja zmienia rutynową komunikację, zarejestruj, kiedy nowe zachowanie powinno się rozpocząć i kto je zweryfikował.
+
+00:38:49.700 --> 00:38:53.940
+Pozwala to późniejszym recenzentom odróżnić celową zmianę od niewyjaśnionego odchylenia.
+
+00:38:54.180 --> 00:39:03.140
+Decyzja dotycząca alertu, która zależy od nieudokumentowanej rozmowy, zmusza kolejnego analityka do powtarzania tych samych pytań lub akceptacji wyjątku bez znajomości granic jego zatwierdzenia.
+
+00:39:03.340 --> 00:39:11.940
+Pomaga to ustalić, czy kontakt stacji roboczej ze sterownikiem pakowania różni się od wcześniejszej aktywności, ale to trwająca praca decyduje o tym, czy ta różnica ma uzasadnione wyjaśnienie.
+
+00:39:11.940 --> 00:39:19.780
+Nieznany ruch sieciowy również może należeć do legalnych działań, więc kolejna ocena musi powiązać zaobserwowaną aktywność z tym, co pracownicy byli upoważnieni robić w danym momencie.
+
+00:39:20.020 --> 00:39:29.060
+W naszym hipotetycznym dochodzeniu zapytałbym dział utrzymania ruchu, czy ten czas wyznacza koniec rozmowy, zakończenie zatwierdzonych prac, czy potwierdzone rozłączenie ze stacją inżynierską.
+
+00:39:29.280 --> 00:39:31.400
+Te zdarzenia mogą mieć różne znaczniki czasu.
+
+00:39:31.680 --> 00:39:39.040
+Jeśli rejestr konserwacji odnotowuje tylko moment zakończenia rozmowy telefonicznej, nie pozwala to ustalić, kiedy dostawca przestał korzystać z oprogramowania, ani kiedy zakończyła się sesja zdalna.
+
+00:39:39.040 --> 00:39:43.100
+Sprawdź, czy adres zarejestrowany w czasie zdarzenia należy do współdzielonej stacji inżynierskiej.
+
+00:39:43.320 --> 00:39:47.260
+Wykorzystaj dostępne rejestry sieciowe i potwierdź szczegóły urządzenia, aby wyjaśnić wszelkie rozbieżności.
+
+00:39:47.520 --> 00:39:49.120
+Zrób to samo dla miejsca docelowego.
+
+00:39:49.400 --> 00:39:58.560
+Zanim zapytasz, dlaczego ktoś kontaktował się ze sterownikiem pakowania, upewnij się, że zarejestrowane miejsce docelowe faktycznie identyfikuje ten sterownik w danym czasie, a nie inne urządzenie z nieaktualną etykietą.
+
+00:39:58.560 --> 00:40:08.120
+Rejestr dostępu zdalnego może identyfikować konto dostawcy, podczas gdy rejestry stacji roboczej, jeśli są dostępne, pomagają ustalić, czy sesja ta pokrywała się z pracą lokalnego inżyniera na tym samym komputerze.
+
+00:40:08.280 --> 00:40:11.680
+Takie pokrywanie się sprawiłoby, że przypisanie odpowiedzialności pozostałoby niejasne.
+
+00:40:11.840 --> 00:40:21.080
+Jeśli w istotnym okresie ze stacji roboczej mogły korzystać dwie osoby, śledczy potrzebują dowodów łączących działanie inżynieryjne z konkretną sesją, zamiast przypisywać je osobie, która zalogowała się pierwsza.
+
+00:40:21.080 --> 00:40:30.400
+Wartościowe wyjaśnienie powinno wymieniać aplikację inżynierską, projekt sterownika i zamierzoną czynność. Daje to śledczym szczegóły, które mogą porównać z aktywnością zarejestrowaną w czasie połączenia.
+
+00:40:30.660 --> 00:40:33.100
+Zatwierdzenie wymaga tego samego poziomu szczegółowości.
+
+00:40:33.360 --> 00:40:42.320
+Wniosek o rozwiązanie problemu z etykietowaniem może zezwalać na sprawdzenie wartości sterownika, ale odpowiedzialny inżynier musi potwierdzić, czy to zezwolenie faktycznie obejmowało sterownik pakowania.
+
+00:40:42.320 --> 00:40:51.520
+Jeśli dostawca zgłasza odczyt wartości potrzebnej do diagnozy, porównaj to konto z dostępnymi dowodami, zamiast akceptować ogólne stwierdzenie, że ruch należy do konserwacji.
+
+00:40:51.760 --> 00:40:54.160
+Szczegóły protokołu mogą zmienić postać rzeczy.
+
+00:40:54.440 --> 00:41:05.600
+Gdzie Defender for IOT obsługuje dekodowanie i odbiera odpowiednią wymianę danych, dowody mogą odróżnić żądanie identyfikacji od innej obsługiwanej operacji przemysłowej, zależnie od protokołu i wykrycia.
+
+00:41:05.600 --> 00:41:15.520
+Jeśli dostępny rejestr opisuje połączenie bez zinterpretowanej operacji, utrzymaj dochodzenie na tym poziomie, zamiast interpretować kontakt z portem inżynierskim jako dowód zmiany programu.
+
+00:41:15.680 --> 00:41:18.280
+Niepełne przechwycenie danych wymaga wyraźnej adnotacji.
+
+00:41:18.540 --> 00:41:27.920
+Brakująca odpowiedź lub wymiana danych rozpoczęta przed rozpoczęciem rejestracji może ograniczyć interpretację, nawet jeśli sensor poprawnie identyfikuje uczestników i rozpoznaje protokół komunikacji.
+
+00:41:27.920 --> 00:41:37.760
+Etykieta alertu pomaga ukierunkować przegląd, ale śledczy powinni sprawdzić szczegóły pomocnicze i zrozumieć znaczenie wykrycia, zanim uznają tę etykietę za dowód konkretnej operacji sterownika.
+
+00:41:38.020 --> 00:41:44.600
+Wyjaśnienie dotyczące konserwacji może być wiarygodne, jeśli zatwierdzone zadanie obejmuje miejsce docelowe, a zarejestrowana aktywność pasuje do relacji inżyniera.
+
+00:41:44.760 --> 00:41:49.700
+Połączenie może mieć uzasadnione wyjaśnienie, mimo że początkowo wydaje się wykraczać poza zakres oczekiwanych prac.
+
+00:41:49.700 --> 00:41:58.740
+Na przykład inżynier może potwierdzić, że aplikacja wybrała zapisany adres sterownika z innego projektu, wyjaśniając nawiązanie połączenia, przy czym kwestie jego ewentualnych skutków pozostawia do sprawdzenia.
+
+00:41:58.920 --> 00:42:00.940
+To wyjaśnienie wciąż wymaga potwierdzenia.
+
+00:42:01.200 --> 00:42:10.860
+Wybrany projekt, dostępne zapisy aplikacji oraz zaobserwowane miejsce docelowe powinny do siebie pasować, zanim zespół uzna przypadkowe połączenie za przyczynę aktywności, której nikt początkowo nie oczekiwał.
+
+00:42:11.080 --> 00:42:17.820
+Jeśli nikt nie zgłasza tej aktywności, zatwierdzenie prac wyklucza miejsce docelowe, a dostępne zapisy sesji przeczą zgłoszonemu zakończeniu.
+
+00:42:17.820 --> 00:42:21.080
+Zespół ma konkretne powody, by badać nieautoryzowane użycie.
+
+00:42:21.260 --> 00:42:27.160
+Brakujące zapisy wciąż pozostawiają niepewność, a niedostępny dziennik aktywności nie stanowi dowodu naruszenia ani usprawiedliwienia połączenia.
+
+00:42:27.380 --> 00:42:32.140
+Ogranicza to pole manewru badaczy i powinno pozostać widoczne w ich ocenie konkurencyjnych wyjaśnień.
+
+00:42:32.320 --> 00:42:39.060
+Źródło może zostać potwierdzone, podczas gdy użytkownik pozostaje niepewny lub żądana operacja może być zrozumiała, podczas gdy jej zatwierdzenie pozostaje sporne.
+
+00:42:39.240 --> 00:42:41.640
+Unikaj jednego werdyktu, który maskuje te różnice.
+
+00:42:41.860 --> 00:42:44.660
+Ustalenia definiują również węższą kwestię dostępu.
+
+00:42:44.660 --> 00:42:53.860
+Gdy inżynier ustali, jakich interakcji ze sterownikiem wymaga zadania etykietowania, zakład może porównać te potrzeby z szerszym zasięgiem stacji roboczej i określić, że wymagana jest ściślejsza granica.
+
+00:42:54.060 --> 00:42:59.140
+To Ty decydujesz, które systemy mogą komunikować się przez te granice, w jakim celu i jakimi dozwolonymi ścieżkami.
+
+00:42:59.320 --> 00:43:05.000
+To lepsze niż zezwalanie na dostęp tylko dlatego, że istnieje trasa dla linii pakującej, która zaczyna się od zależności produkcyjnych.
+
+00:43:05.000 --> 00:43:14.160
+Jeśli sterownik pakujący i jego stacja operatorska wymagają bezpośredniej komunikacji do wykonania przypisanej pracy, granica powinna zachować te relacje, ograniczając jednocześnie niezwiązany dostęp z innych miejsc.
+
+00:43:14.340 --> 00:43:22.460
+Urządzenia zamontowane razem mogą mieć różne potrzeby w zakresie dostępu, podczas gdy urządzenia rozmieszczone wzdłuż linii mogą należeć do siebie, ponieważ obsługują tę samą funkcję i wymagają podobnej ochrony.
+
+00:43:22.460 --> 00:43:33.340
+Grupowałbym zasoby według funkcji i konsekwencji, pytał, jaką pracę wykonują razem, na co może wpłynąć naruszenie i które systemy zewnętrzne faktycznie potrzebują dostępu, zanim zdecyduje, gdzie kończy się jedna strefa produkcyjna, a zaczyna kolejna.
+
+00:43:33.520 --> 00:43:41.720
+Współdzielenie przenośnika nie oznacza, że ich sterowniki powinny akceptować połączenia inżynierskie z każdego komputera uprawnionego do obsługi którejkolwiek z maszyn podczas normalnej pracy.
+
+00:43:41.940 --> 00:43:44.740
+Oddzielne grupy nadal mogą wymieniać wymagane informacje.
+
+00:43:44.740 --> 00:43:54.320
+Projekt powinien określać, jaka komunikacja wspiera ich koordynację, a następnie zapewniać kontrolowaną ścieżkę dla tej wymiany, bez otwierania wszystkich innych połączeń między zasobami w tych grupach.
+
+00:43:54.480 --> 00:44:03.880
+Jeśli jedna grupa zawiera sprzęt, którego utrata zaufanej kontroli mogłaby mieć poważniejsze konsekwencje fizyczne, jej wymogi dostępu zasługują na oddzielne rozpatrzenie, nawet jeśli współdzieli ona obszar produkcyjny.
+
+00:44:04.080 --> 00:44:08.620
+Norma IEC 602443 dostarcza nam użytecznych terminów dla tego projektu.
+
+00:44:08.620 --> 00:44:18.260
+Ta seria standardów cyberbezpieczeństwa przemysłowego opisuje strefy jako grupy zasobów o wspólnych wymogach bezpieczeństwa, a kanały jako grupy kanałów komunikacyjnych łączących strefy zgodnie z określonymi wymogami bezpieczeństwa.
+
+00:44:18.480 --> 00:44:25.820
+Jej zasoby należą do siebie, ponieważ ocenione ryzyko i wymagane kontrole uzasadniają takie zgrupowanie, a nie dlatego, że ktoś przypisał im adresy z tego samego zakresu sieci.
+
+00:44:26.000 --> 00:44:29.000
+Kanał definiuje kontrolowaną komunikację między tymi strefami.
+
+00:44:29.200 --> 00:44:34.200
+W praktyce opisujesz dozwolonych uczestników i wymiany danych wraz z wymogami bezpieczeństwa dla danej ścieżki.
+
+00:44:34.200 --> 00:44:36.980
+Dzięki temu połączenie ma określony cel i ograniczenia.
+
+00:44:36.980 --> 00:44:44.980
+Gdy ktoś proponuje umieszczenie obu maszyn w jednej strefie, zapytaj, czy mają one wspólne wymagania dotyczące ochrony, czy też takie grupowanie jedynie pozwala uniknąć definiowania ich potrzeb komunikacyjnych.
+
+00:44:45.740 --> 00:44:48.720
+Żaden z tych terminów nie stanowi certyfikatu dla końcowego projektu.
+
+00:44:48.920 --> 00:44:57.440
+Stosowanie stref i kanałów daje zespołowi strukturę do analizy dostępu, jednak granice nadal muszą odzwierciedlać ocenę ryzyka i faktycznie wdrożone mechanizmy kontrolne.
+
+00:44:57.440 --> 00:45:06.560
+Jego rola polegająca na obsłudze kilku maszyn tworzy wymóg wybiórczego dostępu przez granicę, a nie powód do umieszczania każdego obsługiwanego sterownika w jednej, szeroko dostępnej grupie.
+
+00:45:06.560 --> 00:45:08.700
+Opisz każdą z tych relacji oddzielnie.
+
+00:45:08.920 --> 00:45:17.820
+Dostęp potrzebny do obsługi stacji etykietowania powinien mieć swój własny, określony zakres, aby wymóg ten nie stał się po cichu uprawnieniem do kontaktu z każdym sterownikiem dostępnym z obszaru konserwacji.
+
+00:45:17.820 --> 00:45:27.260
+W ramach monitorowanego zakresu dowody komunikacji pomagają zidentyfikować uczestników wymieniających ruch, dając inżynierom konkretne relacje do zbadania przy definiowaniu ścieżek między proponowanymi strefami.
+
+00:45:27.440 --> 00:45:30.160
+Obserwacja nadal wymaga inżynierskiej interpretacji.
+
+00:45:30.460 --> 00:45:39.220
+Dla każdej proponowanej ścieżki ustal, która funkcja od niej zależy i czy zaobserwowany zakres odpowiada tej funkcji, zanim uznasz wymianę danych za wymóg dla polityki segmentacji.
+
+00:45:39.220 --> 00:45:48.800
+Wpis w polityce powinien łączyć dozwolone źródło i miejsce docelowe z pracą, którą wspierają, pozwalając innemu inżynierowi zrozumieć powód istnienia dostępu bez odtwarzania pierwotnej dyskusji.
+
+00:45:48.980 --> 00:45:52.240
+Egzekwowanie zasad należy do mechanizmów kontrolnych umieszczonych na granicy.
+
+00:45:52.480 --> 00:46:02.880
+W zależności od projektu, zapory przemysłowe lub inne skonfigurowane mechanizmy kontroli dostępu do sieci stosują ograniczenia, podczas gdy Defender for IOD dostarcza obserwacji ułatwiających ocenę, czy komunikacja jest zgodna z zamierzoną polityką.
+
+00:46:02.880 --> 00:46:14.040
+Każda alternatywna trasa omijająca te mechanizmy może podważyć ograniczenie, nawet jeśli zamierzona ścieżka ma dokładnie zdefiniowany i poprawnie egzekwowany zestaw reguł dostępu, co czyni współdzielone usługi kolejnym wyzwaniem.
+
+00:46:14.280 --> 00:46:25.120
+Usługa używana przez kilka stref produkcyjnych może wprowadzać połączenia przez starannie wyznaczone granice, więc projekt musi uwzględniać te relacje, zamiast traktować współdzieloną infrastrukturę jako automatycznie zaufaną.
+
+00:46:25.120 --> 00:46:33.440
+Na naszej linii pakującej może to być serwer zbierający wartości produkcyjne z kilku komórek, przesyłający jednocześnie informacje do aplikacji biznesowych poza siecią zakładu.
+
+00:46:33.560 --> 00:46:38.280
+Przemysłowa strefa zdemilitaryzowana, czyli przemysłowe DMZ, pomaga uporządkować taką wymianę.
+
+00:46:38.420 --> 00:46:49.460
+To kontrolowany obszar sieci między siecią przedsiębiorstwa a siecią zakładu, gdzie wybrane usługi mogą wymieniać informacje poprzez oddzielnie ograniczone połączenia, zamiast dawać systemom korporacyjnym bezpośredni dostęp do urządzeń produkcyjnych.
+
+00:46:49.460 --> 00:46:56.200
+Samo umieszczenie w sieci nie zapewnia takiej kontroli. Projekt wymaga reguł po obu stronach, przy czym każde połączenie musi być ograniczone do swojego określonego celu.
+
+00:46:56.360 --> 00:47:00.440
+W przeciwnym razie serwer w przemysłowym DMZ staje się po prostu kolejnym szeroko dostępnym komputerem.
+
+00:47:00.720 --> 00:47:03.960
+Weźmy na przykład serwer historyzujący, który zbiera wartości procesowe w czasie.
+
+00:47:04.240 --> 00:47:14.900
+Lokalny historyk danych produkcyjnych może przechowywać szczegółowe zapisy, podczas gdy zatwierdzony transfer dostarcza wybrane informacje do oddzielnego historyka lub usługi raportowania w strefie DMZ zakładu.
+
+00:47:14.900 --> 00:47:18.260
+Raportowanie biznesowe może następnie korzystać z tej oddzielnej usługi.
+
+00:47:18.260 --> 00:47:27.780
+Dokładna konfiguracja zależy od architektury obsługiwanej przez historyka, ale celem jest umożliwienie raportowaniu korzystania z informacji produkcyjnych bez dawania użytkownikom raportów bezpośredniego dostępu do sterowników.
+
+00:47:28.460 --> 00:47:31.900
+Kierunek danych i kierunek połączenia wymagają osobnego opisania.
+
+00:47:32.200 --> 00:47:41.560
+Stwierdzenie, że wartości przesyłane są do sfery biznesowej nie określa, który system inicjuje połączenie, jakich odpowiedzi wymaga ani czy to samo połączenie obsługuje dodatkowe funkcje.
+
+00:47:41.560 --> 00:47:44.800
+Aplikacje produkcyjne mogą wymagać innej wymiany danych.
+
+00:47:45.020 --> 00:47:55.880
+Aplikacja dostarczająca instrukcje produkcyjne do linii pakującej może przekazywać zatwierdzone informacje przez usługę pośredniczącą, przy czym połączenie po stronie zakładu pobiera lub odbiera dane wymagane do realizacji.
+
+00:47:56.140 --> 00:47:59.120
+Należy nazwać funkcję aplikacji stojącą za każdym połączeniem.
+
+00:47:59.340 --> 00:48:05.500
+Integracja produkcyjna to zbyt szerokie pojęcie, gdy może oznaczać przesyłanie zamówienia, raportowanie zakończenia lub dystrybucję danych referencyjnych.
+
+00:48:05.500 --> 00:48:08.420
+Te funkcje mogą wymagać różnych uczestników i uprawnień.
+
+00:48:08.560 --> 00:48:10.680
+Pliki również wymagają zarządzanej wymiany.
+
+00:48:10.880 --> 00:48:20.560
+Zamiast współdzielić folder między sieciami korporacyjnymi a produkcyjnymi, zakład może użyć kontrolowanej usługi transferu z określonymi miejscami docelowymi, uprawnieniami dostępu i kontrolami odpowiednimi dla przesyłanych plików.
+
+00:48:20.700 --> 00:48:23.220
+Otrzymanie pliku nie oznacza autoryzacji jego użycia.
+
+00:48:23.400 --> 00:48:32.160
+Plik może dotrzeć do zatwierdzonego punktu transferu, ale przed zaakceptowaniem przez aplikację zakładową może wymagać weryfikacji inżynierskiej, szczególnie gdy jego zawartość wpływa na przebieg produkcji.
+
+00:48:32.160 --> 00:48:34.920
+Mniej widoczne usługi wymagają równie dużej uwagi.
+
+00:48:34.920 --> 00:48:44.040
+Rozpoznawanie nazw tłumaczy nazwę serwera na adres sieciowy, więc aplikacja produkcyjna, która wydaje się samowystarczalna, może nadal zależeć od usługi nazw spoza bezpośredniego obszaru produkcji.
+
+00:48:44.280 --> 00:48:47.520
+Należy odnotować, z której usługi nazw faktycznie korzysta aplikacja.
+
+00:48:47.740 --> 00:48:53.520
+Jeśli ta usługa stanie się niedostępna, należy ustalić, czy istniejące połączenia będą kontynuowane i czy nowe połączenia nadal będą działać.
+
+00:48:53.660 --> 00:48:57.280
+Nie należy zakładać, że obecna aktywność maszyny dowodzi, iż zależność nie ma znaczenia.
+
+00:48:57.520 --> 00:48:59.940
+Usługi czasu tworzą kolejną współdzieloną zależność.
+
+00:48:59.940 --> 00:49:04.220
+Urządzenia mogą opierać się na wspólnym źródle czasu, aby zapewnić spójność rekordów lub zachowania aplikacji.
+
+00:49:04.440 --> 00:49:09.800
+Należy więc określić zatwierdzone źródło i dozwoloną ścieżkę, zamiast pozwalać na dowolny dostęp do serwera, który pierwszy odpowie.
+
+00:49:10.060 --> 00:49:13.420
+Uwierzytelnianie może rozprzestrzeniać zależności między celami produkcyjnymi.
+
+00:49:13.660 --> 00:49:24.780
+Współdzielona usługa tożsamości może obsługiwać kilka aplikacji, ale wymagania uwierzytelniania każdej z nich potrzebują zdefiniowanego połączenia, a nie szerokiego dostępu sieciowego do wszystkiego w tym środowisku.
+
+00:49:24.780 --> 00:49:28.100
+Kopie zapasowe wprowadzają połączenia, które bywają pomijane.
+
+00:49:28.340 --> 00:49:37.920
+Serwer kopii zapasowych może łączyć się z systemami w różnych celach za pomocą uprzywilejowanych danych logowania, co oznacza, że jego zasięg wymaga takiej samej kontroli, jak znane wszystkim aplikacje produkcyjne.
+
+00:49:38.140 --> 00:49:41.260
+Należy oddzielić dostęp do kopii zapasowych od ogólnej administracji.
+
+00:49:41.520 --> 00:49:49.760
+Systemy te wymagają jedynie połączeń i praw niezbędnych do obsługi metody tworzenia kopii, zamiast stałego zezwolenia na niepowiązany ruch między serwerem, a każdą chronioną celą.
+
+00:49:49.760 --> 00:50:02.760
+Dla każdej usługi współdzielonej opisz obie strony wymiany, zarejestruj, które systemy zakładowe od niej zależą, jakiego połączenia wymaga każda funkcja oraz czy to połączenie pozwala jednej komórce produkcyjnej inicjować komunikację z inną za pośrednictwem wspólnej infrastruktury.
+
+00:50:03.560 --> 00:50:06.620
+Wspólne miejsce docelowe nie powinno oznaczać wspólnego dostępu.
+
+00:50:06.820 --> 00:50:13.940
+Dwie komórki mogą korzystać z tej samej usługi, podczas gdy zasady rozdzielają ich połączenia, ograniczając dostęp zarówno w samej usłudze, jak i na granicach sieci.
+
+00:50:13.940 --> 00:50:26.080
+To tworzy bardziej użyteczny rejestr zależności. Wyjaśnia on, które współdzielone funkcje muszą pozostać dostępne bez przyznawania nieograniczonego dostępu między komórkami produkcyjnymi i daje inżynierom zakładowym konkretne założenia, które mogą zweryfikować przed wprowadzeniem zmian.
+
+00:50:26.260 --> 00:50:28.720
+Te założenia nadal wymagają praktycznego sprawdzenia.
+
+00:50:28.980 --> 00:50:36.820
+Przed zastosowaniem ograniczeń na działającym sprzęcie, zespół musi ustalić, czy proponowane restrykcje zachowują wymianę usług niezbędną do rzeczywistej pracy zakładu.
+
+00:50:36.820 --> 00:50:48.800
+Przetestowałbym proponowane zasady w oparciu o pełny cykl produkcyjny. Zacznij od zarejestrowanych wymian, a następnie zapytaj inżyniera automatyka, które wymagane operacje nie wystąpiły podczas monitorowania i jakich dodatkowych połączeń będą one wymagały.
+
+00:50:48.800 --> 00:50:59.540
+Buduj testy wokół funkcji, a nie tylko adresów. Dla każdej proponowanej restrykcji zidentyfikuj operację, na którą może ona wpłynąć oraz dowód, który potwierdzi, że ta operacja nadal działa, w tym wszelkie kontrole wymagane przy maszynie.
+
+00:50:59.540 --> 00:51:10.340
+Restart zasługuje na osobny test. Linia pakująca może kontynuować ustaloną wymianę podczas produkcji, ale wymagać innego połączenia, gdy aplikacja uruchamia się i pobiera informacje potrzebne do wznowienia pracy.
+
+00:51:10.620 --> 00:51:21.860
+Działająca maszyna nie sprawdzi tej zależności za Ciebie. Podczas zatwierdzonego testu restartu sprawdź sekwencję od uruchomienia aplikacji do gotowości produkcyjnej, zamiast kończyć test w momencie, gdy komputer łączy się ponownie z siecią.
+
+00:51:21.860 --> 00:51:33.860
+Pobieranie receptur może ujawnić kolejny brakujący wymóg. W naszym przykładowym zakładzie zmiana produktu może wymagać przeniesienia zatwierdzonego zestawu parametrów maszyny z aplikacji inżynierskiej na urządzenie, które nie otrzymuje takiego transferu podczas rutynowego pakowania.
+
+00:51:34.160 --> 00:51:46.100
+Sprawdź transfer aż do uzyskania zamierzonego rezultatu. Inżynier musi potwierdzić, że właściwa zatwierdzona receptura dotarła do celu oraz, że aplikacja zgłosiła zakończenie procesu, zamiast uznawać próbę połączenia za dowód sukcesu.
+
+00:51:46.100 --> 00:51:53.400
+Przełączanie awaryjne wymaga wyraźnego miejsca w planie testów, jeśli projekt uwzględnia serwer rezerwowy lub alternatywną ścieżkę komunikacji.
+
+00:51:53.640 --> 00:51:59.440
+Zestaw reguł musi uwzględniać zamierzone przejście, nie pozwalając jednocześnie na przepuszczanie niepowiązanego ruchu przez tę samą granicę.
+
+00:51:59.440 --> 00:52:07.460
+Przetestuj obsługiwane przejście w kontrolowanych warunkach. Sprawdź, czy system alternatywny może wykonać wymaganą funkcję oraz czy powrót do normalnego układu nadal działa.
+
+00:52:07.680 --> 00:52:11.560
+Kierunki te mogą angażować innych uczestników lub wymagać innego zachowania połączeń.
+
+00:52:11.660 --> 00:52:14.060
+Konserwacja wprowadza odmienne warunki testowe.
+
+00:52:14.060 --> 00:52:23.060
+Zatwierdzone zadanie diagnostyczne może wymagać połączenia, którego produkcja nigdy nie używa, więc inżynier powinien określić, czy wymóg ten należy do stałych zasad czy do kontrolowanej zmiany tymczasowej.
+
+00:52:23.760 --> 00:52:26.140
+Ogranicz zakres ściśle do wykonywanego zadania.
+
+00:52:26.140 --> 00:52:34.380
+Jeśli test wymaga tymczasowego zezwolenia, zapisz plan jego usunięcia i sprawdź potem, czy ostateczna polityka jest zgodna z zatwierdzonym projektem, a nie z szerszą konfiguracją testową.
+
+00:52:34.580 --> 00:52:36.820
+Plan zmian wymaga wyznaczonych decydentów.
+
+00:52:36.820 --> 00:52:47.140
+Zanim wdrożenie się rozpocznie, ustal, kto zatwierdza przerwanie pracy zakładu, kto stosuje reguły i kto decyduje, czy nieoczekiwana reakcja sprzętu wymaga przerwania testu lub przywrócenia poprzedniej konfiguracji.
+
+00:52:47.400 --> 00:52:49.700
+Zapewnij tym osobom mierzalne punkty decyzyjne.
+
+00:52:49.900 --> 00:52:59.680
+Instrukcja testowa powinna określać, jaka awaria funkcji, brak odpowiedzi lub stan sprzętu skutkuje wstrzymaniem prac, przy czym odpowiedzialny inżynier musi zdefiniować te limity, zanim ktokolwiek zmieni politykę Firewalla.
+
+00:52:59.680 --> 00:53:10.560
+Wycofanie zmian wymaga czegoś więcej niż zapisanej konfiguracji. Potwierdź, kto może ją przywrócić, jak uzyska dostęp do Firewalla, jeśli zmiana zablokuje standardową ścieżkę zarządzania oraz jakie kontrole w zakładzie muszą nastąpić przed zakończeniem testu.
+
+00:53:10.700 --> 00:53:13.920
+Przywrócenie reguł może nie przywrócić przerwanej sesji aplikacji.
+
+00:53:14.120 --> 00:53:23.700
+Procedura wycofywania powinna uwzględniać wszelkie zatwierdzone prace przy ponownym łączeniu lub restartowaniu sprzętu, aby nikt nie zakładał, że wczytanie poprzedniej konfiguracji natychmiast przywraca produkcję do stanu sprzed zmian.
+
+00:53:23.700 --> 00:53:34.780
+Wprowadzaj zmiany w zakresie, który zespół jest w stanie ocenić. Jeśli to praktyczne, przetestuj określony zestaw ograniczeń w wyznaczonym oknie czasowym, dając inżynierom wystarczająco dużo czasu na sprawdzenie dotkniętych funkcji przed przejściem do kolejnej zmiany.
+
+00:53:34.900 --> 00:53:46.940
+Uzyskanie dostępu to tylko połowa testu. Potwierdź, że wymagana wymiana danych działa, a następnie zweryfikuj zatwierdzoną metodą, czy połączenie, które polityka powinna blokować, rzeczywiście napotyka zamierzone ograniczenie, a nie niezauważoną regułę zezwalającą.
+
+00:53:46.940 --> 00:54:00.200
+Separacja logiczna wymaga takiej weryfikacji wdrożenia. Przypisanie systemów do różnych wirtualnych sieci lokalnych VLAN separuje ich lokalny ruch sieciowy, ale routing między tymi sieciami może nadal pozwalać na komunikację, chyba że skonfigurowane kontrole ją ograniczą.
+
+00:54:00.440 --> 00:54:12.320
+Sprawdź reguły na ścieżce, którą faktycznie przesyłany jest ruch. Starannie sprawdzona polityka Firewalla nie ograniczy wymiany danych przekierowanej gdzie indziej, a szerokie zezwolenie w dalszej części sekwencji reguł może zniweczyć węższe ograniczenie, które według zapewnień zostało zastosowane.
+
+00:54:12.320 --> 00:54:24.320
+Zakończ zmiany z zarejestrowaną, przetestowaną konfiguracją. Odnotuj, które warunki produkcyjne przeszły testy, które pozostały nietestowane i kto zaakceptował te limity, aby kolejne okno serwisowe zaczynało się od jasnych dowodów, a nie wspomnień o udanej instalacji.
+
+00:54:25.100 --> 00:54:28.240
+Jedna granica nadal wymaga bardziej szczegółowego modelu operacyjnego.
+
+00:54:28.480 --> 00:54:37.460
+Ścieżka dostępu dostawcy do naszej stacji inżynierskiej musi wspierać zatwierdzone prace serwisowe, ograniczając jednocześnie ten dostęp wyłącznie do sprzętu i sytuacji, na które zakład rzeczywiście chce zezwolić.
+
+00:54:37.460 --> 00:54:49.740
+Dostęp dla dostawcy powinien zaczynać się od wskazania konkretnej osoby i zlecenia pracy. W przypadku pracy przy stacji etykietowania takie zlecenie powinno identyfikować inżyniera dostawcy, zatwierdzony sprzęt, dozwolone prace oraz okres, w którym zakład spodziewa się dostępu.
+
+00:54:49.920 --> 00:54:52.460
+Nazwa firmy nie wystarczy do przypisania odpowiedzialności.
+
+00:54:52.740 --> 00:55:03.340
+Jeśli kilku inżynierów dostawcy korzysta z jednego loginu, zakład nie może rzetelnie rozróżnić ich sesji, cofnąć dostępu jednej osobie ani ustalić, kto się łączył, gdy dostawca zmienia personel wsparcia.
+
+00:55:03.340 --> 00:55:14.420
+Nadaj każdemu zatwierdzonemu inżynierowi indywidualną tożsamość. Zakład potrzebuje również osoby odpowiedzialnej za potwierdzenie, że dana osoba nadal pracuje u dostawcy i nadal potrzebuje dostępu, zamiast polegać na koncie utworzonym przed laty.
+
+00:55:14.580 --> 00:55:17.240
+Zgłoszenie pracy powinno regulować aktywację dostępu.
+
+00:55:17.420 --> 00:55:26.920
+Istniejące konto może pozostać nieaktywne dla połączeń z zakładem, dopóki upoważniona osoba nie zatwierdzi konkretnego zadania z dostępem ograniczonym do punktu wejścia i celów wymaganych do wykonania tej pracy.
+
+00:55:26.920 --> 00:55:30.400
+Zatwierdzenie musi mieć określony czas zakończenia, a także rozpoczęcia.
+
+00:55:30.600 --> 00:55:39.540
+Jeśli rozwiązywanie problemów wykracza poza uzgodniony okres, przedłużenie dostępu powinno wymagać odnotowanej decyzji zamiast pozostawiania sesji otwartej, ponieważ nikt nie wie, czy dostawca skończył pracę.
+
+00:55:39.700 --> 00:55:43.520
+Uwierzytelnianie wieloskładnikowe stanowi dodatkową kontrolę na granicy dostępu zdalnego.
+
+00:55:43.780 --> 00:55:49.900
+Wymaga czegoś więcej niż hasła dowodu z zatwierdzonego uwierzytelniacza, więc samo posiadanie skradzionego hasła nie spełnia wymogów logowania.
+
+00:55:50.180 --> 00:55:53.100
+Wybierz metodę, którą faktycznie obsługuje usługa dostępu.
+
+00:55:53.100 --> 00:56:03.680
+W miarę możliwości preferuj uwierzytelnianie odporne na phishing i ustal, jak zewnętrzni inżynierowie rejestrują się i odzyskują dostęp, nie tworząc drogi na skróty przez helpdesk, która omija ochronę w razie zgubienia telefonu.
+
+00:56:03.780 --> 00:56:07.000
+Pomyślne uwierzytelnienie pozostawia decyzję miejscu docelowemu.
+
+00:56:07.220 --> 00:56:15.160
+Usługa dostępu zdalnego powinna zapewniać inżynierowi dostęp do zatwierdzonej ścieżki wsparcia, zamiast umieszczać jego zewnętrzny komputer bezpośrednio w sieci o szerokim zasięgu produkcyjnym.
+
+00:56:15.360 --> 00:56:18.820
+Zarządzany serwer przesiadkowy, JumpHost, zapewnia ten krok pośredni.
+
+00:56:18.820 --> 00:56:27.780
+Dostawca łączy się z kontrolowanym komputerem, a ten komputer zapewnia dalszy dostęp dozwolony dla danego zadania, oddzielając urządzenie zewnętrzne od bezpośrednich połączeń z zasobami zakładu.
+
+00:56:27.980 --> 00:56:30.380
+Serwer przesiadkowy musi mieć ściśle określony cel.
+
+00:56:30.580 --> 00:56:39.720
+Ogranicz dostępne miejsca docelowe i dozwolone aplikacje za pomocą obsługiwanych mechanizmów kontroli, aby używanie go do obsługi stacji etykietowania nie zapewniało jednocześnie ogólnej drogi do każdej maszyny, którą dostawca może rozpoznać.
+
+00:56:39.720 --> 00:56:42.280
+Zdecyduj również, jak pliki przekraczają te granice.
+
+00:56:42.460 --> 00:56:53.140
+Udostępnianie schowka, przekierowywanie dysków i przesyłanie plików może tworzyć dodatkowe ścieżki dostępu, dlatego włącz tylko te funkcje, które są wymagane do zatwierdzonej pracy i zapisz, jak dostawca powinien wymieniać niezbędne materiały.
+
+00:56:53.660 --> 00:56:57.520
+Rejestry sesji powinny wyjaśniać dostęp bez wyolbrzymiania tego, co potwierdzają.
+
+00:56:57.760 --> 00:57:06.940
+Zarejestruj tożsamość, numer zgłoszenia, czas wejścia, cel i zakończenie sesji, jeśli jest to obsługiwane, a następnie przechowuj te rekordy zgodnie z kontrolowanym procesem, z którego rzeczywiście mogą korzystać audytorzy.
+
+00:57:06.940 --> 00:57:18.660
+Nagrywanie samej sesji może dodać szczegółów. Jeśli platforma dostępu umożliwia nagrywanie, ustal, kto może je przeglądać, jak długo pozostaje dostępne oraz jakie wymogi prywatności lub umowne obowiązują przed włączeniem tej funkcji.
+
+00:57:19.300 --> 00:57:22.400
+Sprawdź, czy dalsza aktywność zachowuje tożsamość dostawcy.
+
+00:57:22.620 --> 00:57:31.300
+Niektóre konfiguracje pokazują tylko serwer przesiadkowy w miejscu docelowym, więc rejestry muszą zachować powiązanie między sesją zewnętrzną a jej dalszymi połączeniami, nie polegając na czyjejś pamięci.
+
+00:57:31.520 --> 00:57:34.680
+Wygaśnięcie musi wpływać na dostęp, a nie tylko na dokument zatwierdzenia.
+
+00:57:34.680 --> 00:57:44.020
+Sprawdź, czy wybrana platforma kończy aktywną sesję po wygaśnięciu uprawnień, czy jedynie uniemożliwia kolejne logowanie, ponieważ te zachowania pozostawiają różny poziom ryzyka po zamknięciu okna serwisowego.
+
+00:57:44.240 --> 00:57:46.640
+Przekaż konserwację, aby potwierdzić jej zakończenie.
+
+00:57:46.900 --> 00:57:54.840
+W przypadku zadań na stanowisku etykietowania odpowiedzialny inżynier powinien móc zweryfikować, czy sesja dostawcy została zakończona i czy tymczasowe uprawnienie nie pozwala już na kolejne połączenie.
+
+00:57:54.840 --> 00:57:57.440
+Niezarządzane połączenia wymagają planu zastępczego.
+
+00:57:57.640 --> 00:58:01.980
+Zlokalizuj routery zainstalowane przez dostawców, połączenia komórkowe i aplikacje do zdalnego sterowania.
+
+00:58:02.220 --> 00:58:08.540
+Ustal, kto od nich zależy, a następnie przenieś uzasadnione wsparcie na zatwierdzoną ścieżkę przed usunięciem starego połączenia poprzez zmianę kontrolną.
+
+00:58:08.720 --> 00:58:11.660
+Usunięcie wymaga weryfikacji na poziomie sprzętu i konta.
+
+00:58:11.820 --> 00:58:18.200
+Odłączenie urządzenia nie usunie osobnego konta oprogramowania, a wyłączenie konta nie rozłączy niezależnej ścieżki komórkowej.
+
+00:58:18.200 --> 00:58:21.740
+Dlatego sprawdź każdy mechanizm dostępu zidentyfikowany podczas pracy.
+
+00:58:21.920 --> 00:58:24.860
+To pozostawia dostawcy zdefiniowaną trasę do stacji roboczej.
+
+00:58:25.100 --> 00:58:34.340
+Gdy autoryzowana sesja do niej dotrze, kolejną troską jest ochrona tej stacji inżynierskiej bez zakłócania narzędzi i dostępu, których inżynier potrzebuje do wykonania zatwierdzonej pracy.
+
+00:58:34.640 --> 00:58:38.080
+Stacja robocza zawiera coś więcej niż tylko zestaw aplikacji inżynierskich.
+
+00:58:38.320 --> 00:58:46.640
+Może również zawierać projekty sterowników, licencjonowane oprogramowanie i zapisane dane uwierzytelniające, które pozwalają inżynierowi przejść od inspekcji sprzętu do zmiany sposobu jego działania.
+
+00:58:46.640 --> 00:58:49.580
+Chroń te zasoby zgodnie z tym, na co pozwalają użytkownikowi.
+
+00:58:49.740 --> 00:58:58.440
+Plik projektu może zawierać ustawienia maszyny i logikę programu, podczas gdy zapisane dane uwierzytelniające mogą przyznać dostęp wykraczający poza komputer, na którym ktoś pierwotnie je wprowadził podczas uruchamiania.
+
+00:58:58.580 --> 00:59:01.620
+Prawa lokalnego administratora wymagają szczególnej weryfikacji.
+
+00:59:01.840 --> 00:59:10.880
+Ustal, które narzędzia faktycznie potrzebują podwyższonych uprawnień i kiedy, zamiast pozwalać, by wymóg jednej instalacji stał się stałym poziomem przywilejów dla każdego korzystającego ze stacji roboczej.
+
+00:59:11.060 --> 00:59:14.820
+Projekty sterowników wymagają kontrolowanego przechowywania i jasnego statusu.
+
+00:59:14.820 --> 00:59:23.660
+Inżynier otwierający lokalny projekt powinien wiedzieć, czy jest on zgodny z zatwierdzoną konfiguracją maszyny, stanowi niedokończoną pracę lub należy do sprzętu, który nie korzysta już z tego programu.
+
+00:59:23.820 --> 00:59:25.860
+Dane uwierzytelniające wymagają podobnej troski.
+
+00:59:26.000 --> 00:59:34.640
+Używane narzędzia powinny korzystać z zatwierdzonego przechowywania danych, oddzielnych tożsamości oraz usuwania zapisanego dostępu, który nie należy już do przypisanych obowiązków inżynierskich na danej stacji.
+
+00:59:34.900 --> 00:59:38.000
+Dostęp z zaufanych urządzeń może również obejmować nośniki wymienne.
+
+00:59:38.000 --> 00:59:48.400
+Jeśli inżynierowie używają przenośnych dysków do przesyłania projektów lub podłączania licencjonowanego sprzętu, zdefiniuj, które urządzenia są dozwolone i w jaki sposób niezbędne transfery są sprawdzane bez zakłócania wspieranego przepływu pracy inżynierskiej.
+
+00:59:48.560 --> 00:59:51.440
+Ochrona punktów końcowych wymaga testów z tymi przepływami pracy.
+
+00:59:51.680 --> 01:00:01.200
+Przed zainstalowaniem czegokolwiek sprawdź wsparcie dla systemu operacyjnego i aplikacji inżynierskich, w tym wytyczne dostawcy dotyczące oprogramowania zabezpieczającego sterowników i wszelkich ograniczeń związanych z zainstalowanymi wersjami.
+
+01:00:01.200 --> 01:00:16.120
+Pomyślna instalacja nie jest dowodem kompatybilności. Test musi obejmować rzeczywistą pracę inżynieryjną, w tym otwieranie istniejących projektów, komunikację przez wymagane adaptery oraz wykonywanie zatwierdzonych zadań diagnostycznych przy użyciu reprezentatywnego sprzętu lub odpowiedniego środowiska testowego.
+
+01:00:16.380 --> 01:00:18.880
+Zwracaj uwagę zarówno na opóźnienia, jak i awarię.
+
+01:00:19.100 --> 01:00:27.580
+Narzędzie może się uruchomić podczas gdy skanowanie inspekcja plików lub inne zabezpieczenia spowalniają operację na tyle, by zmylić inżyniera lub zakłócić oczekiwaną reakcję aplikacji.
+
+01:00:27.580 --> 01:00:39.380
+Wyłączenia wymagają dowodów i ograniczeń. Jeśli dostawca o nie wnioskuje, ustal dokładny komponent i zalecany środek zaradczy, a następnie udokumentuj wąski wyjątek zamiast wykluczać cały katalog oprogramowania inżynieryjnego bez dalszej weryfikacji.
+
+01:00:39.600 --> 01:00:43.900
+Microsoft Defender for Endpoint może zapewnić ochronę tam, gdzie system jest obsługiwany.
+
+01:00:44.040 --> 01:00:54.000
+Potwierdź obsługiwany system operacyjny, dostępne funkcje i licencjonowanie dla danej instalacji, a następnie przetestuj zamierzoną konfigurację z narzędziami inżynieryjnymi przed wdrożeniem produkcyjnym.
+
+01:00:54.000 --> 01:01:07.420
+Dobieraj ustawienia reakcji z rozwagą. Mechanizmy kwarantanny plików, blokowania aplikacji lub ograniczenia połączeń komputera wymagają weryfikacji pod kątem roli stacji roboczej, gdyż działanie zabezpieczające może usunąć coś niezbędnego do pracy.
+
+01:01:07.920 --> 01:01:10.900
+Dane z punktów końcowych wzbogacają dochodzenie o szczegóły.
+
+01:01:11.120 --> 01:01:20.120
+Na przykład, jeśli zbieranie danych na to pozwala, analityk może zbadać proces aplikacji zaangażowany w nieoczekiwane połączenie, zamiast przypisywać każdą wymianę całej stacji roboczej.
+
+01:01:20.120 --> 01:01:33.440
+Zachowaj jasne limity zbierania danych. Dostępne rekordy punktów końcowych zależą od konfiguracji, podczas gdy bezagentowe monitorowanie Defender for IOT stale obserwuje ruch przemysłowy, w tym urządzenia, na których nie można zainstalować oprogramowania.
+
+01:01:33.700 --> 01:01:37.280
+Niektóre starsze stacje robocze nie obsłużą bieżącego agenta punktu końcowego.
+
+01:01:37.540 --> 01:01:46.540
+Instalacja nieobsługiwanego pakietu tworzy kolejny niepewny element, więc udokumentuj to ograniczenie i wybierz zabezpieczenia, które fabryka może obsługiwać, zachowując funkcje inżynieryjne.
+
+01:01:46.540 --> 01:01:58.720
+Ogranicz zasięg i komunikację tych systemów dziedziczonych. Ogranicz dostęp tylko do niezbędnych osób i sprzętu, usuwając niepowiązane użycie, takie jak przeglądanie sieci czy poczta e-mail, jeśli nie są wymagane do pracy inżynieryjnej.
+
+01:01:58.920 --> 01:02:02.000
+Odzyskiwanie wymaga czegoś więcej niż tylko kopii plików projektu.
+
+01:02:02.200 --> 01:02:12.540
+Zachowaj nośniki instalacyjne, sterowniki, licencje i konfigurację potrzebną do odbudowy stacji roboczej, używając zabezpieczonych kopii zapasowych, które nie zależą od dostępności oryginalnego komputera.
+
+01:02:12.540 --> 01:02:24.560
+Udowodnij, że metoda odzyskiwania działa. Na odpowiednim sprzęcie zapasowym lub innym celu odzyskiwania przetestuj, czy przywrócone środowisko otwiera projekty i rozpoznaje adaptery oraz licencje niezbędne do pracy.
+
+01:02:24.840 --> 01:02:37.380
+Wymiana wymaga spisanej ścieżki postępowania. Zapisz, która aplikacja, interfejs sprzętowy lub zależność od dostawcy utrzymuje starszy komputer w eksploatacji, a następnie wyznacz odpowiedzialność za rozwiązanie tych ograniczeń i przetestowanie zamiennika.
+
+01:02:37.380 --> 01:02:49.320
+Taka dokumentacja zmienia stwierdzenie, nie możemy tego zastąpić w konkretne zadanie inżynieryjne. Przypisz każdej nierozwiązanej zależności właściciela i datę przeglądu, aby decyzja podlegała ponownej ocenie, zamiast stawać się trwałym wyjątkiem, którego nikt nie potrafi wyjaśnić.
+
+01:02:49.420 --> 01:03:00.960
+Teraz słabe punkty wymagają ustalenia kolejności działań. Nieobsługiwane oprogramowanie, nadmierne uprawnienia i brakujące elementy odzyskiwania tworzą różne problemy, więc kolejnym krokiem jest decyzja, które naprawy najbardziej ograniczą narażenie zakładu i skutki operacyjne.
+
+01:03:00.960 --> 01:03:10.940
+Lista podatności wymaga kolejności działań specyficznej dla danego zakładu. Uszeregowałbym każde znalezisko pod kątem tego, czy dotyczy zainstalowanego sprzętu, w jaki sposób atakujący mógłby do niego dotrzeć i jaki wpływ na produkcję miałoby jego wykorzystanie.
+
+01:03:11.140 --> 01:03:12.980
+Zacznij od samej opublikowanej słabości.
+
+01:03:13.180 --> 01:03:24.160
+Common Vulnerabilities and Exposures, czyli CVE, to system publikowanych rejestrów, który nadaje znanym podatnościom cyberbezpieczeństwa identyfikatory, dzięki czemu różne zespoły mogą omawiać tę samą słabość bez polegania wyłącznie na opisie produktu.
+
+01:03:24.160 --> 01:03:35.580
+Identyfikator CVE stanowi odniesienie dla znaleziska. Powiązany rejestr i biuletyn dostawcy pomagają ustalić, które produkty i wersje są dotknięte problemem, ale ich obecność w raporcie nie przesądza, że posiadane przez Ciebie urządzenie ma tę słabość.
+
+01:03:35.760 --> 01:03:37.840
+Sprawdź dopasowanie przed nadaniem priorytetu.
+
+01:03:38.080 --> 01:03:47.780
+Znalezisko powiązane z rodziną sterowników może dotyczyć tylko konkretnych wydań oprogramowania układowego, wariantów sprzętowych lub włączonych funkcji, więc dochodzenie wymaga warunków opisanych w biuletynie.
+
+01:03:47.960 --> 01:03:51.260
+Oprogramowanie układowe, firmware, to oprogramowanie działające wewnątrz urządzenia.
+
+01:03:51.260 --> 01:04:00.680
+W przypadku naszego sterownika pakowania porównaj potwierdzoną wersję oprogramowania układowego z zakresem dotkniętym problemem, uwzględniając wszelkie zastrzeżenia dostawcy dotyczące konfiguracji lub funkcji potrzebnych do wykorzystania podatności.
+
+01:04:00.940 --> 01:04:03.840
+Wersja wywnioskowana sprawia, że znalezisko pozostaje tymczasowe.
+
+01:04:04.060 --> 01:04:14.080
+Jeśli Defender for IOD dostarcza informacje identyfikacyjne z obserwowanego ruchu, sprawdź, czy są one wystarczająco precyzyjne, by potwierdzić dopasowanie, zamiast zakładać, że każde pole ma taką samą pewność.
+
+01:04:14.260 --> 01:04:16.900
+Rejestruj niepewność oddzielnie od priorytetu naprawy.
+
+01:04:16.900 --> 01:04:27.480
+Potrzeba potwierdzenia potencjalnie dotkniętej wersji tworzy określone zadanie weryfikacyjne, podczas gdy uznanie sterownika za podatny bez takiej kontroli może skierować inżynierów na zmiany dotyczące niewłaściwego urządzenia.
+
+01:04:27.740 --> 01:04:30.840
+Następnie sprawdź, co faktycznie opisuje wynik dotkliwości.
+
+01:04:31.460 --> 01:04:41.560
+Wynik w systemie CVSS, często nazywany oceną CVSS, wyraża techniczną dotkliwość przy określonych założeniach, zamiast obliczać ryzyko operacyjne dla Twojej konkretnej linii pakującej.
+
+01:04:41.560 --> 01:04:54.820
+Wynik pomaga porównywać słabości, ale wymaga kontekstu. Zapoznaj się z warunkami, które za nim stoją, w tym czy wykorzystanie wymaga dostępu do sieci istniejących uprawnień lub interakcji użytkownika, ponieważ te warunki wpływają na to, które systemy zakładu są realnie zagrożone.
+
+01:04:54.820 --> 01:05:06.500
+Dostępność zmienia te warunki w praktyczne pytania. Ustal, czy atakujący mógłby dotrzeć do dotkniętej usługi ze ścieżki dostępu dostawcy w spółdzielonej stacji roboczej lub innego wiarygodnego punktu początkowego, używając faktycznie wymuszonych reguł dostępu.
+
+01:05:06.500 --> 01:05:18.220
+Dozwolona trasa nie dowodzi wykorzystania podatności. Ustanawia ona narażenie, podczas gdy dowód na to, że ktoś wykorzystał słabość, wymaga dalszego wsparcia, więc oddziel te oceny, wyjaśniając, dlaczego jedno znalezisko zasługuje na uwagę wcześniej niż inne.
+
+01:05:18.220 --> 01:05:30.600
+Dowód wykorzystania zmienia pilność działań. Komunikat dostawcy lub wiarygodny raport o bezpieczeństwie potwierdzający wykorzystanie luki w warunkach rzeczywistych daje zespołowi silniejszy powód do działania, zwłaszcza gdy w zakładzie istnieją wymagane warunki dostępu.
+
+01:05:30.600 --> 01:05:44.040
+Lokalne dowody również wymagają ostrożnego formułowania. Ruch kierowany do dotkniętej usługi może wymagać analizy, ale twierdzenie o udanym ataku wymaga dowodów potwierdzających ten wniosek, a nie tylko dopasowanego rekordu podatności i nietypowego połączenia sieciowego.
+
+01:05:44.040 --> 01:05:49.760
+Sterownik obsługujący funkcję, której awaria mogłaby stworzyć niebezpieczne warunki, zasługuje na baczną uwagę.
+
+01:05:50.000 --> 01:05:57.220
+Inżynierowie sterowania powinni wyjaśnić prawdopodobne skutki i już wdrożone środki ochronne, ale to nie sprawia automatycznie, że każdy sterownik jest priorytetem.
+
+01:05:57.420 --> 01:06:07.160
+Narażony komputer inżynierski z mniej poważnym pojedynczym odkryciem może zapewnić dostęp do kilku systemów produkcyjnych, dając atakującemu możliwości, których nie oferuje pozycja sieciowa samego sterownika.
+
+01:06:07.160 --> 01:06:18.720
+Porównuj ścieżki, a nie tylko urządzenia. W naszym hipotetycznym zakładzie sterownik pakowania może mieć poważniejsze bezpośrednie konsekwencje, podczas gdy wspólna stacja robocza stanowi bardziej dostępną drogę do tego sterownika i innych urządzeń.
+
+01:06:18.880 --> 01:06:30.440
+Oba ustalenia powinny znaleźć się w tej samej ocenie. Zespół powinien wyjaśnić, czy jego priorytet dotyczy bezpośredniego narażenia, słabości o wysokich konsekwencjach, czy ścieżki dostępu łączącej oba te elementy, zamiast pozwalać, by etykiety urządzeń decydowały o kolejności.
+
+01:06:30.440 --> 01:06:42.740
+Udokumentuj, dlaczego pierwszy element jest najważniejszy. Wykonalny priorytet określa dotknięty sprzęt, pewność dopasowania, wiarygodne warunki dostępu oraz konsekwencje produkcyjne, które uzasadniają działanie przed innymi zgłoszeniami w kolejce.
+
+01:06:42.940 --> 01:06:45.280
+Ten ranking wymaga również wyzwalacza przeglądu.
+
+01:06:45.500 --> 01:06:53.680
+Nowo potwierdzona wersja oprogramowania układowego, dowody aktywnego ataku lub zmiana dostępnych usług mogą zmienić kolejność, nawet jeśli opublikowany wynik dotkliwości wcale się nie zmienił.
+
+01:06:53.680 --> 01:07:01.980
+Gdy zespół ustali, dlaczego dany zasób wymaga uwagi, potrzebuje praktycznego sposobu na zmniejszenie zidentyfikowanego narażenia, dopóki zmiana oprogramowania pozostaje niedostępna.
+
+01:07:02.120 --> 01:07:05.400
+Czekanie na poprawkę nie powinno oznaczać czekania na zmniejszenie narażenia.
+
+01:07:05.720 --> 01:07:15.680
+Zakład potrzebuje tymczasowego rozwiązania operacyjnego, które zajmie się zidentyfikowaną słabością z jasnymi warunkami dotyczącymi tego, jak długo rozwiązanie to może być akceptowalne podczas przygotowywania zmiany przez inżynierię.
+
+01:07:15.680 --> 01:07:29.780
+Zgoda dostawcy musi odpowiedzieć na konkretne pytanie techniczne. Zapytaj, czy proponowana aktualizacja obsługuje zainstalowany sprzęt, oprogramowanie inżynierskie i konfigurację aplikacji oraz czy jej zastosowanie zmienia cokolwiek, czego maszyna wymaga do wykonywania swoich zatwierdzonych funkcji.
+
+01:07:30.020 --> 01:07:33.260
+Dostępna aktualizacja nie jest automatycznie gotowa do tej instalacji.
+
+01:07:33.520 --> 01:07:41.320
+Dostawca może wymagać pośredniego wydania oprogramowania układowego odpowiedniej aktualizacji narzędzi inżynierskich lub dodatkowych kontroli, które wpływają na sposób przygotowania i planowania prac przez zakład.
+
+01:07:41.320 --> 01:07:45.400
+Testy kompatybilności powinny rozstrzygnąć te wymagania przed oknem produkcyjnym.
+
+01:07:45.400 --> 01:07:54.280
+Użyj reprezentatywnej konfiguracji testowej, gdzie to praktyczne i udokumentuj wszelkie różnice względem zainstalowanej maszyny, które ograniczają to, co udany test mówi o docelowej zmianie.
+
+01:07:54.480 --> 01:07:57.720
+Wymogi restartu decydują o czymś więcej niż tylko o czasie trwania pobierania.
+
+01:07:57.920 --> 01:08:07.140
+Ustal, czy aktualizacja restartuje sterownik, przerywa działanie podłączonych urządzeń lub wymaga ponownego połączenia aplikacji, a następnie uwzględnij wynikające z tego sprawdzenia sprzętu w czasie wnioskowanym od produkcji.
+
+01:08:07.140 --> 01:08:10.180
+Okno serwisowe musi przewidywać czas na wypadek nieudanej próby.
+
+01:08:10.180 --> 01:08:19.220
+Zarezerwuj czas na wdrożenie zmiany, weryfikację wymaganych funkcji oraz odzyskanie sprawności w razie niepowodzenia tych kontroli, zamiast ograniczać się tylko doszacowanego przez dostawcę czasu instalacji.
+
+01:08:19.540 --> 01:08:28.800
+Mechanizm kompensacyjny ogranicza ryzyko przy utrzymującej się luce, więc jego cel powinien opisywać, w jaki sposób ogranicza warunki konieczne do przeprowadzenia ataku w tym przejściowym okresie.
+
+01:08:28.800 --> 01:08:44.200
+W przypadku sterownika pakowaczki może to oznaczać ograniczenie jednej ścieżki inżynierskiej. Jeśli podatna funkcja jest dostępna przez współdzieloną stację roboczą, zatwierdzona tymczasowa reguła może ograniczyć to połączenie do określonego okresu prac serwisowych, pod warunkiem, że dział inżynierii potwierdzi, iż ograniczenie nie zakłóci wymaganej pracy.
+
+01:08:44.500 --> 01:08:47.820
+Ograniczenia dostępu mogą dodatkowo zawęzić pozostałe pole manewru.
+
+01:08:48.020 --> 01:08:57.100
+Tymczasowe ograniczenie listy uprawnionych inżynierów mogących korzystać z tej ścieżki oraz wymaganie zgody na każde użycie daje zakładowi większą kontrolę nad ekspozycją, gdy aktualizacja czeka na wyznaczone okno.
+
+01:08:57.100 --> 01:09:01.160
+Ściślejszy monitoring wymaga zdefiniowanego pytania i kogoś, kto oczekuje na odpowiedź.
+
+01:09:01.320 --> 01:09:02.560
+Zleć zespołowi do spraw.
+
+01:09:02.780 --> 01:09:11.100
+Bezpieczeństwa przegląd aktywności dotyczącej dotkniętej usługi w ramach dostępnej ochrony z uzgodnioną ścieżką eskalacji, jeśli ruch wykracza poza tymczasowe warunki operacyjne.
+
+01:09:11.300 --> 01:09:22.700
+Monitoring nie usunie słabego punktu, może skrócić czas między zaobserwowaniem podejrzanej aktywności a jej weryfikacją, ale decyzja o akceptacji ryzyka musi uwzględniać aktywność, która nie generuje użytecznych alertów lub występuje poza zakresem ochrony.
+
+01:09:22.700 --> 01:09:36.480
+Zapisz ryzyko w sposób zrozumiały dla właściciela procesu. Określ, które urządzenia pozostają pod wpływem problemu, jakie obowiązują tymczasowe ograniczenia, na jakie warunki produkcyjne one pozwalają oraz jaką nierozwiązaną ekspozycję organizacja akceptuje do czasu przeprowadzenia pełnej naprawy.
+
+01:09:36.640 --> 01:09:39.640
+Akceptacja wymaga osoby posiadającej odpowiednie uprawnienia.
+
+01:09:39.880 --> 01:09:48.860
+Właściciel ten powinien rozumieć konsekwencje operacyjne i pozostałą niepewność, zamiast otrzymywać formularz, który traktuje zatwierdzenie jako formalność po zakończeniu dyskusji technicznej.
+
+01:09:48.860 --> 01:10:01.640
+Wyznacz dla tej decyzji datę przeglądu i jasne granice. Niewykorzystane okno serwisowe, niedostępny mechanizm kompensacyjny lub zmiana wymagań operacyjnych powinny skutkować ponownym rozpatrzeniem decyzji, zamiast milczącego przedłużania zgody na dalsze działanie.
+
+01:10:01.860 --> 01:10:10.880
+Zgromadź wcześniej zatwierdzone instrukcje aktualizacji, wymagane narzędzia i zapisy konfiguracji, przy czym odpowiedzialny inżynier sprawdza, czy każdy element odpowiada urządzeniu przewidzianemu do prac.
+
+01:10:10.880 --> 01:10:26.360
+Kopie zapasowe muszą wspierać faktyczną metodę odzyskiwania. Potwierdź, że zapisany projekt sterownika, konfiguracja urządzenia i inne wymagane materiały pozwolą przywrócić zamierzony stan przy użyciu procedury wspieranej przez dostawcę, zamiast zakładać, że komunikat o udanej kopii zapasowej gwarantuje możliwość odzyskania danych.
+
+01:10:26.600 --> 01:10:29.940
+Sprawdź, czy przywrócenie poprzedniej wersji jest wspierane, zanim je obiecasz.
+
+01:10:29.940 --> 01:10:38.240
+Niektóre aktualizacje ograniczają powrót do wcześniejszej wersji, więc plan odzyskiwania może wymagać innych kroków lub sprzętu zamiennego, który musi być dostępny przed rozpoczęciem prac.
+
+01:10:38.420 --> 01:10:48.900
+Zdefiniuj moment, w którym zespół przerywa próbę aktualizacji. Plan powinien określać nieudane testy lub limity czasowe uruchamiające procedury przywracania, wskazywać osobę upoważnioną do tej decyzji oraz sposób weryfikacji poprawności działania po obu tych scenariuszach.
+
+01:10:49.040 --> 01:10:52.800
+Tymczasowe rozwiązania wymagają również aktualnych informacji, aby można było je uzasadnić.
+
+01:10:52.800 --> 01:10:59.740
+Gdy pojawiają się nowe wytyczne dotyczące bezpieczeństwa, należy zadać pytanie, czy zmieniają one założenia stojące za tymi ograniczeniami lub stopień narażenia danego zakładu.
+
+01:10:59.800 --> 01:11:06.460
+Zanim potraktujesz to jako sytuację awaryjną, ustal, co raport wnosi do wiedzy o Twoim sprzęcie i jego narażeniu w obecnych warunkach operacyjnych.
+
+01:11:06.640 --> 01:11:10.040
+Analiza zagrożeń dostarcza informacji o tym, jak działają atakujący.
+
+01:11:10.260 --> 01:11:19.460
+Może opisywać metody uzyskiwania dostępu, wykorzystywane luki lub infrastrukturę, taką jak domeny i adresy internetowe powiązane z podejrzaną aktywnością w zgłaszanej kampanii.
+
+01:11:19.460 --> 01:11:22.240
+Kategorie te wspierają podejmowanie różnych decyzji.
+
+01:11:22.240 --> 01:11:31.160
+Raport o kradzieży danych logowania dostawcy rodzi inne pytania niż raport o kontrolerze, nawet jeśli oba dotyczą produkcji i zawierają pilne zalecenie przeprowadzenia dochodzenia.
+
+01:11:31.500 --> 01:11:33.880
+Najważniejszy jest związek z Twoim zakładem.
+
+01:11:34.080 --> 01:11:43.940
+Patrz poza wskazany sektor i zidentyfikuj warunki wymagane przez zgłoszoną aktywność, a następnie porównaj je ze sprawdzonym sprzętem i usługami, zamiast polegać tylko na znanej nazwie producenta.
+
+01:11:44.460 --> 01:11:47.700
+Nowy raport dotyczy przemysłowego produktu do zdalnego dostępu.
+
+01:11:47.700 --> 01:11:56.840
+W naszym przykładowym zakładzie pierwszym zadaniem jest ustalenie, czy ten produkt rzeczywiście stanowi drogę wejścia dla dostawcy, w tym sprawdzenie, czy dany komponent jest obecny i włączony.
+
+01:11:57.340 --> 01:12:01.160
+Używanie produktu przez dostawcę w innym miejscu nie oznacza lokalnego narażenia.
+
+01:12:01.420 --> 01:12:10.560
+Połączenie z tym zakładem może wykorzystywać inną usługę, więc osoba odpowiedzialna za zdalny dostęp musi potwierdzić zainstalowaną konfigurację, zanim raport wpłynie na decyzje produkcyjne.
+
+01:12:10.560 --> 01:12:21.380
+Raporty o metodach atakujących wymagają szerszego porównania. Jeśli zgłoszona metoda polega na nadużywaniu legalnego oprogramowania do zdalnego wsparcia, szukanie tylko złośliwego pliku może pominąć kwestię tego, jak wykorzystywany jest zatwierdzony dostęp.
+
+01:12:21.640 --> 01:12:24.220
+Zadaj pytanie, która część tej metody mogłaby zadziałać tutaj.
+
+01:12:24.420 --> 01:12:32.340
+Atakujący może potrzebować konkretnych uprawnień konta lub połączenia z urządzeniami inżynieryjnymi, co daje zespołowi konkretne warunki do sprawdzenia w obecnych zasadach dostępu w zakładzie.
+
+01:12:32.340 --> 01:12:43.980
+Podejrzana infrastruktura również wymaga ostrożnej interpretacji. Adres internetowy powiązany z atakiem może zmienić właściciela lub hostować niezwiązane z nim usługi, dlatego dopasowanie wymaga uwagi co do czasu obserwacji i roli, jaką odegrał.
+
+01:12:44.140 --> 01:12:56.080
+Data obserwacji powinna znajdować się obok wskaźnika. Połączenie z takim adresem na miesiące przed zgłoszoną kampanią nie ma tego samego znaczenia, co połączenie w czasie udokumentowanej aktywności, choć żaden z tych terminów sam w sobie nie potwierdza kompromitacji zakładu.
+
+01:12:56.080 --> 01:13:08.340
+Wiarygodność źródła i lokalna pewność to odrębne oceny. Rzetelny raport może trafnie opisywać atak, pozostawiając niepewność co do tego, czy zakład spełnia jego warunki, więc odnotuj obie oceny zamiast przyjmować pewność wydawcy.
+
+01:13:08.720 --> 01:13:21.720
+Sprawdź, co faktycznie twierdzi źródło. Zaobserwowane wykorzystanie podatności ma inne znaczenie niż demonstracja możliwego ataku przez badacza, a ocena prawdopodobnego celu wymaga innego podejścia niż dowody na to, że konkretna organizacja już ucierpiała.
+
+01:13:21.720 --> 01:13:51.700
+Sprawdzaj pilne zgłoszenia u ich źródła.
+
+01:13:51.720 --> 01:13:53.720
+Sprawdzaj pilne zgłoszenia.
+
+01:13:53.720 --> 01:13:55.720
+Sprawdzaj pilne zgłoszenia, które już istnieją.
+
+01:13:55.720 --> 01:14:03.800
+Zamiast opisywać niepotwierdzone zagrożenie jako potwierdzone włamanie. Zadaj działowi od konkretne, ograniczone pytanie, zamiast przesyłać długi komunikat z prośbą o ocenę.
+
+01:14:03.800 --> 01:14:10.460
+Zidentyfikuj podejrzane urządzenia i poproś odpowiedzialnego inżyniera o sprawdzenie instalacji pod kątem warunków opisanych w raporcie.
+
+01:14:10.720 --> 01:14:16.360
+Następnie zapytaj o bariery, które już istnieją. Czy zgłoszona metoda wymaga dostępu, który obecne zabezpieczenia blokują?
+
+01:14:16.480 --> 01:14:21.160
+Czy może odpowiednia usługa jest dostępna drogą, którą raport zakłada jako możliwą do zdobycia przez atakującego?
+
+01:14:21.160 --> 01:14:31.600
+Zapytaj, kiedy działania mogą zostać przeprowadzone bezpiecznie. Odpowiedź musi uwzględniać bieżący stan operacyjny urządzeń i najbliższą dogodną okazję, a nie tylko następny wolny termin w czyimś kalendarzu podczas zajętej zmiany.
+
+01:14:31.740 --> 01:14:33.900
+Przekaż tę odpowiedź z zachowaniem jej ograniczeń.
+
+01:14:34.140 --> 01:14:42.880
+Dział bezpieczeństwa musi wiedzieć, czy inżynierowie potwierdzili brak wpływu na sprzęt, znaleźli zablokowaną drogę, czy zidentyfikowali lukę wymagającą działań po osiągnięciu uzgodnionego stanu procesu.
+
+01:14:42.880 --> 01:14:57.460
+To tworzy dowody, które może wykorzystać szersze dochodzenie. Zewnętrzny raport dostarcza hipotezę, podczas gdy zakład dostarcza potwierdzone dane o sprzęcie, dostępnych usługach i ograniczeniach operacyjnych, co pomaga śledczym ustalić, czy zaobserwowana aktywność jest częścią większego incydentu.
+
+01:14:58.140 --> 01:15:07.660
+Microsoft Sentinel to platforma klasy S i EM do zarządzania informacjami o bezpieczeństwie i zdarzeniami, która gromadzi rekordy zabezpieczeń i pomaga analitykom łączyć zdarzenia z różnych źródeł wokół wspólnego pytania.
+
+01:15:07.660 --> 01:15:20.880
+Gromadzenie danych to jednak tylko punkt wyjścia. Dla naszej linii pakującej użyteczny wynik łączy alert sterownika z rekordami dostępu i aktywności w innych miejscach, pozwalając analitykowi badać sprawę bez osobnego proszenia właściciela o każdy dziennik pomocniczy.
+
+01:15:21.160 --> 01:15:24.800
+Zacznij od obsługiwanej integracji Defender for IOD dla Twojego wdrożenia.
+
+01:15:25.040 --> 01:15:36.240
+Porównaj aktualną dokumentację konektorów Microsoftu z rzeczywistym układem zarządzania czujnikami i środowiskiem docelowym, uwzględniając wymagania wstępne uprawnienia oraz informacje, które integracja dostarcza do Sentinela.
+
+01:15:36.240 --> 01:15:45.040
+Bądź precyzyjny co do tego, co dociera, ponieważ integracja przesyłająca alerty niekoniecznie dostarcza każdy pakiet, każde pole zasobu, ani każdą obserwację dostępną gdzie indziej.
+
+01:15:45.260 --> 01:15:50.460
+Dlatego ustal, na jakie pytania śledcze mogą odpowiedzieć otrzymane rekordy, zanim zaprojektujesz wokół nich reguły.
+
+01:15:50.680 --> 01:15:54.480
+Zweryfikuj dostarczanie danych, używając zatwierdzonego, identyfikowalnego zdarzenia.
+
+01:15:54.680 --> 01:16:03.640
+Porównaj szczegóły źródłowe z rekordem odebranym w Sentinel, sprawdzając pola i opóźnienie, aby analitycy wiedzieli, co przetrwało transfer, a co wymaga zbadania w systemie źródłowym.
+
+01:16:03.640 --> 01:16:06.100
+Następnie połącz pozostałe istotne rekordy.
+
+01:16:06.280 --> 01:16:17.120
+Logi tożsamości mogą ustalić zdarzenia uwierzytelniania, logi zdalnego dostępu mogą opisać sesję, a logi Firewalla mogą pokazać dozwolone lub odrzucone połączenia, o ile systemy te rejestrują i przesyłają wymagane informacje.
+
+01:16:17.420 --> 01:16:19.800
+Każde źródło odpowiada na inną część pytania.
+
+01:16:20.060 --> 01:16:28.980
+W naszym przykładzie alert sterownika w pobliżu logowania dostawcy staje się bardziej pouczający, gdy rekordy zdalnego dostępu identyfikują przypisaną sesję, a rekordy Firewalla opisują dalsze połączenie.
+
+01:16:28.980 --> 01:16:35.720
+Logi systemu biznesowego mogą również wnieść kolejne zdarzenie z sygnaturą czasową, jeśli aplikacja rejestruje i eksportuje odpowiednie informacje audytowe.
+
+01:16:35.940 --> 01:16:42.740
+Zmiana instrukcji produkcji lub transakcja związana z zadaniem może pomóc wyjaśnić, jaka aktywność biznesowa zbiegła się w czasie zanalizowanym zdarzeniem sieciowym.
+
+01:16:43.000 --> 01:16:44.920
+Zbieżność wymaga jednak interpretacji.
+
+01:16:45.160 --> 01:16:54.440
+Wspólne okno czasowe pomaga zidentyfikować rekordy warte z badania, ale analityk potrzebuje dodatkowych identyfikatorów i szczegółów zdarzenia, zanim stwierdzi, że jedna aktywność spowodowała drugą lub należała do tej samej osoby.
+
+01:16:54.440 --> 01:17:08.060
+Obsługa czasu zasługuje na wyraźny standard gromadzenia danych. Zachowaj czas zdarzenia i informacje o strefie czasowej, odróżnij go od czasu otrzymania rekordu przez Sentinel i dokumentuj źródła, których zegary lub formaty sygnatur czasowych wprowadzają niepewność do porównań.
+
+01:17:08.240 --> 01:17:11.080
+Późne nadejście danych może zniekształcić pozorną sekwencję.
+
+01:17:11.340 --> 01:17:19.680
+Jeśli usługa zdalnego dostępu przesyła rekordy z opóźnieniem, sortowanie tylko według czasu odbioru może umieścić logowanie po alercie sterownika, mimo że logowanie nastąpiło wcześniej.
+
+01:17:19.680 --> 01:17:27.040
+Identyfikatory zasobów wymagają równie starannego mapowania. Jeśli to możliwe, zachowaj identyfikator źródłowy obok potwierdzonego odniesienia do instalacji.
+
+01:17:27.280 --> 01:17:33.680
+Dzięki temu rekordy wymieniające adres, nazwę hosta lub zasób aplikacji mogą być powiązane bez odrzucania sposobu, w jaki każde źródło pierwotnie je zidentyfikowało.
+
+01:17:34.540 --> 01:17:46.100
+Wymaga to wymiaru czasowego. Jeśli adres należał w zeszłym miesiącu do innego urządzenia, dzisiejsze powiązanie z inwentarzem nie powinno automatycznie określać, która maszyna wygenerowała starsze zdarzenie pobrane z przechowywanych logów bezpieczeństwa.
+
+01:17:46.100 --> 01:17:54.260
+Kontroluj, kto może przeszukiwać połączone informacje. Zestawienie tożsamości dostawców łączności z zakładem i aktywności biznesowej tworzy wrażliwy zapis operacji.
+
+01:17:54.500 --> 01:17:59.460
+Skonfiguruj więc wspierane kontrole dostępu wokół obowiązków śledczych i sprawdzaj, kto otrzymuje szerszy wgląd.
+
+01:17:59.660 --> 01:18:06.780
+Sprawdź dostęp poza głównym rekordem incydentu. Zapytania, wyeksportowane wyniki, połączone obszary robocze i udostępnione raporty mogą ujawniać różne części dowodów.
+
+01:18:06.940 --> 01:18:11.060
+Testuj więc, co każda przypisana rola może faktycznie pobrać, zamiast ufać samej nazwie roli.
+
+01:18:11.060 --> 01:18:23.340
+Retencja wymaga uzasadnienia związanego z dochodzeniem. Zdecyduj, jak daleko wstecz analitycy muszą porównywać aktywność, jak łatwo starsze rekordy muszą być przeszukiwalne oraz jakie ograniczenia umowne lub prawne dotyczą informacji o dostawcach i pracownikach.
+
+01:18:23.500 --> 01:18:25.020
+Uwzględnij koszty w tej decyzji.
+
+01:18:25.260 --> 01:18:30.060
+Wolumen gromadzonych danych ustawienia retencji i sposób, w jaki przeszukiwane są starsze dane, mogą wpływać na wydatki.
+
+01:18:30.280 --> 01:18:35.060
+Wybieraj więc dowody potrzebne do zdefiniowanych pytań, zamiast przesyłać każdy dostępny rekord bez weryfikacji.
+
+01:18:35.060 --> 01:18:44.800
+Niedopasowane okresy przechowywania tworzą przewidywalne ograniczenia. Przechowywanie alertów sterownika dłużej niż rekordów sesji zdalnej może sprawić, że stary incydent pozostanie widoczny przy jednoczesnym usunięciu dowodów potrzebnych do przypisania dostępu.
+
+01:18:44.940 --> 01:18:48.220
+Udokumentuj więc te różnice, zanim ktokolwiek będzie potrzebował tej historii.
+
+01:18:48.460 --> 01:18:50.820
+Wynik powinien zmienić sposób pracy analityków.
+
+01:18:51.080 --> 01:19:00.220
+Zamiast otwierać kolejną izolowaną kolejkę alertów od, powinni mieć możliwość śledzenia odpowiednich rekordów w różnych źródłach rozumienia lub i utrzymywania swoich ustaleń w ramach jednego połączonego dochodzenia.
+
+01:19:00.220 --> 01:19:10.700
+Rozszerzone wykrywanie i reagowanie XDR łączy obsługiwane sygnały bezpieczeństwa, dzięki czemu analitycy mogą badać powiązane działania w chronionych systemach, korzystając z dowodów dostępnych w połączonych usługach.
+
+01:19:10.900 --> 01:19:13.380
+Różnica dotyczy dowodów stojących za dochodzeniem.
+
+01:19:13.580 --> 01:19:24.080
+O ile Sentinel potrafi powiązać rekordy zebrane z wielu źródeł, Defender XDR wykorzystuje integrację między obsługiwanymi usługami bezpieczeństwa Microsoft, aby pomóc w badaniu działań w ramach ich odpowiednich obszarów pokrycia.
+
+01:19:24.080 --> 01:19:36.980
+Dla naszej stacji roboczej inżynierskiej może to dodać szerszy wgląd. Jeśli Defender for Endpoint chroni ten komputer i zbiera odpowiednie rekordy, badacze mogą znaleźć proces powiązany z połączeniem wraz z informacjami o jego wykonaniu.
+
+01:19:37.900 --> 01:19:51.160
+Ten szczegół może doprecyzować ogólne pytanie. Zamiast pytać tylko, dlaczego stacja robocza kontaktowała się ze sprzętem, analityk może sprawdzić, czy użyta aplikacja należy do zatwierdzonego środowiska inżynierskiego, czy też reprezentuje coś, co wymaga dalszej analizy.
+
+01:19:51.160 --> 01:20:04.600
+Dowody procesowe mają jednak swoje ograniczenia. Rozpoznana aplikacja inżynierska może wykonywać nieautoryzowaną pracę, więc jej obecność daje badaczowi bardziej konkretny temat do sprawdzenia, bez potwierdzenia, że działanie należy do zatwierdzonego zadania dostawcy.
+
+01:20:05.520 --> 01:20:19.240
+Dowody tożsamości wnoszą inną perspektywę. W zależności od połączonych usług i ich zakresu, Defender XDR może ujawnić wykrycia związane z tożsamością oraz działania pomocnicze, które pomagają analitykom sprawdzić, czy dostęp do chronionego środowiska wymaga dokładniejszej weryfikacji.
+
+01:20:19.240 --> 01:20:32.440
+Zakres ochrony tożsamości wymaga własnych granic. Sygnały dotyczące konta w chmurze nie opiszą automatycznie każdego lokalnego konta lub tożsamości dostawcy używanej w zakładzie, zwłaszcza gdy tożsamości te należą do systemów spoza połączonych usług bezpieczeństwa.
+
+01:20:32.860 --> 01:20:36.060
+Inne połączone obciążenia mogą dostarczyć dodatkowych dowodów.
+
+01:20:36.260 --> 01:20:46.660
+Na przykład obsługiwana usługa bezpieczeństwa poczty e-mail może dostarczyć informacji o podejrzanej wiadomości dotyczącej kogoś zaangażowanego w dochodzenie, jeśli odpowiednia skrzynka pocztowa znajduje się w zakresie tej usługi.
+
+01:20:46.660 --> 01:20:49.260
+Traktuj to jako możliwe powiązanie do zbadania.
+
+01:20:49.440 --> 01:20:58.720
+Istnienie alertu e-mail dotyczącego inżyniera nie potwierdza związku z ruchem sterownika, nawet jeśli czas wystąpienia obu zdarzeń sprawia, że warto rozważyć je w ramach tego samego dochodzenia.
+
+01:20:59.000 --> 01:21:02.020
+Dostępne dowody zależą od tego, co jest faktycznie podłączone.
+
+01:21:02.260 --> 01:21:12.300
+Sprawdź, które usługi bezpieczeństwa dostarczają sygnały, jakie zasoby i tożsamości obejmują oraz czy wymagana kolekcja pozostaje aktywna, zanim oczekujesz, że Defender XDR wyjaśni działania w całym środowisku produkcyjnym.
+
+01:21:12.300 --> 01:21:26.500
+Dowody od wymagają osobnej weryfikacji integracji. Sprawdź aktualną dokumentację firmy Microsoft dotyczącą sposobu udostępniania alertów i incydentów Defender for Iod w ramach obsługiwanego procesu analizy dla wybranego wdrożenia, zamiast zakładać, że każde wdrożenie przebiega identycznie.
+
+01:21:26.700 --> 01:21:29.260
+Wspólny portal nie gwarantuje identycznych dowodów.
+
+01:21:29.420 --> 01:21:39.660
+Ustal, czy analitycy otrzymują alert, powiązany incydent, wybrane szczegóły pomocnicze czy link do innego miejsca analizy i przetestuj to rozwiązanie używając uprawnień, które faktycznie posiadają Twoi analitycy.
+
+01:21:39.660 --> 01:21:52.920
+Obsługa incydentów również wymaga wyraźnego porozumienia. Jeśli obsługiwany układ powiązuje alerty od z szerszymi incydentami, potwierdź, jak zachowują się zmiany właściciela i statusu, w tym to, co badacze muszą zaktualizować w innych miejscach, gdy rekordy nie mają wspólnego cyklu życia.
+
+01:21:53.140 --> 01:21:56.040
+Nie traktuj automatycznego grupowania jako ostatecznego ustalenia.
+
+01:21:56.260 --> 01:22:05.980
+Wygenerowane przez system powiązanie może wskazać analitykom powiązane dowody, ale incydent nadal wymaga przeglądu, zanim ktokolwiek stwierdzi, że aktywność punktu końcowego i zdarzenie od mają tę samą przyczynę.
+
+01:22:05.980 --> 01:22:09.300
+Teraz oddziel uprawnienia do prowadzenia dochodzeń od uprawnień do reagowania.
+
+01:22:09.480 --> 01:22:18.980
+Analityk może potrzebować uprawnień do sprawdzania dowodów ze stacji roboczej, nie mając jednocześnie uprawnień do odizolowania tej stacji, ponieważ wgląd wspiera ocenę, a powstrzymanie zmienia środowisko operacyjne.
+
+01:22:19.760 --> 01:22:22.980
+Uprawnienia te powinny być przemyślane nawet w ramach jednego portalu.
+
+01:22:23.180 --> 01:22:32.280
+Przejrzyj obsługiwane kontrolki ról i zakres urządzeń dla wdrożonych usług, a następnie przetestuj, czy każdy badacz może odczytać wymagane dowody bez otrzymywania zbędnych funkcji reagowania.
+
+01:22:32.280 --> 01:22:45.620
+Dostęp administracyjny wymaga takiej samej analizy. Ktoś zajmujący się integracją może wymagać uprawnień konfiguracyjnych, ale ta odpowiedzialność nie uzasadnia automatycznie uprawnień do wykonywania każdej dostępnej akcji reagowania wobec komputerów wspierających produkcję lub prace inżynieryjne.
+
+01:22:45.780 --> 01:22:48.900
+Utrzymuj uprawnienia operacyjne oddzielone od możliwości technicznych.
+
+01:22:49.080 --> 01:22:56.940
+Dostępność przycisku dla konta nie oznacza, że jego właściciel ma zgodę zakładu na jego użycie, więc projekt dostępu musi odzwierciedlać uzgodnione w organizacji prawa do podejmowania decyzji.
+
+01:22:56.940 --> 01:23:01.640
+To rozróżnienie pozwala badaczom podążać za dowodami bez niezauważonego uzyskiwania uprawnień do kontroli.
+
+01:23:01.840 --> 01:23:10.720
+Dzięki tożsamości punktu końcowego i dowodom oddostępnym poprzez zweryfikowane ścieżki możemy teraz zbadać, jak podejrzane włamanie może przedostać się z dostępu korporacyjnego do zakładu.
+
+01:23:10.920 --> 01:23:13.800
+Rozszerzmy nasz hipotetyczny przypadek o dowody z dochodzenia.
+
+01:23:14.080 --> 01:23:23.340
+Usługa tożsamości oznacza logowanie konta dostawcy do sprawdzenia, a badacze znajdują sesję zdalną powiązaną z tym kontem przed wystąpieniem nieoczekiwanego ruchu sterownika pakującego.
+
+01:23:23.340 --> 01:23:34.740
+To daje nam sekwencję do przetestowania. Robocze wyjaśnienie jest takie, że ktoś wszedł przez dostęp dostawcy, użył stacji inżynierskiej i skontaktował się ze sterownikiem, ale każde połączenie między tymi zdarzeniami nadal wymaga dowodów.
+
+01:23:34.920 --> 01:23:37.540
+Zacznij od tego, co sprawia, że logowanie jest podejrzane.
+
+01:23:37.740 --> 01:23:47.200
+W tym przykładzie rekord tożsamości zgłasza nieznaną lokalizację dostępu, co wymaga weryfikacji, ale może również odzwierciedlać zatwierdzone przez dostawcę rozwiązania sieciowe, a nie użycie skradzionych danych uwierzytelniających.
+
+01:23:47.200 --> 01:23:59.760
+Zarejestruj wynik uwierzytelniania oddzielnie od tej oceny. Pomyślne logowanie potwierdza, że usługa zaakceptowała przedstawione uwierzytelnienie, podczas gdy kwestia tego, kto faktycznie kontrolował sesję, pozostaje otwarta, dopóki badacze nie uzyskają dalszych dowodów.
+
+01:23:59.940 --> 01:24:02.560
+Rejestr zdalnego dostępu zapewnia kolejne połączenie.
+
+01:24:02.840 --> 01:24:12.140
+Załóżmy, że zawiera identyfikator sesji łączący uwierzytelnione konto z dostępem do naszej stacji roboczej inżyniera, co daje śledczym mocniejsze powiązanie niż tylko dwa zdarzenia mające miejsce w pobliżu siebie.
+
+01:24:12.140 --> 01:24:24.420
+Zachowaj ten identyfikator we wspólnym rejestrze incydentów. Pozwala on innemu śledczemu sprawdzić powiązanie bezpośrednio, bez polegania na narracji, która stopniowo zmienia prawdopodobnie tę samą sesję w przyjęty fakt w miarę omawiania sprawy.
+
+01:24:24.620 --> 01:24:34.800
+W tym hipotetycznym przypadku telemetria punktu końcowego pokazuje nieznany plik wykonywalny uruchamiający się w kontekście użytkownika sesji, co dzieje się na krótko przed kontaktem aplikacji inżynierskiej ze sterownikiem pakowania.
+
+01:24:34.800 --> 01:24:49.280
+Ta obserwacja wzmacnia obawy, ale pozostawia lukę. Sam fakt, że coś działa w tym samym kontekście użytkownika nie dowodzi, że plik wykonywalny sterował aplikacją inżynierską lub spowodował wymianę monitoringu sieci przez sterownik, więc szukasz dowodów, które mogłyby zamknąć tę lukę.
+
+01:24:49.480 --> 01:24:58.300
+Relacje procesów, szczegóły poleceń lub rejestry aplikacji mogą wspierać takie połączenie. Jeśli one nie istnieją, proponowany związek pozostaje założeniem, a nie potwierdzoną częścią łańcucha.
+
+01:24:58.300 --> 01:25:11.940
+Alert sieciowy stanowi punkt zaczepienia dla strony sterownika w tym śledztwie. Dokumentacja pomocnicza ustala obserwowaną wymianę danych ze stacji roboczej, a śledczy porównują to zdarzenie z aktywnością punktu końcowego, nie twierdząc, że którekolwiek źródło opisuje wszystko, co dzieje się wewnątrz sterownika.
+
+01:25:12.180 --> 01:25:24.080
+Rejestry konserwacji dają niezależną weryfikację wyjaśnienia. W naszym przypadku załóżmy, że zatwierdzony rejestr prac wymienia tylko diagnostykę stacji etykietującej, a odpowiedzialny inżynier potwierdza, że nieznany plik wykonywalny nie został dostarczony ani zażądany do tego zadania.
+
+01:25:24.080 --> 01:25:36.120
+Utrzymuj te ustalenia oddzielnie od siebie. Rejestr prac określa udokumentowany zakres, podczas gdy oświadczenie inżyniera dodaje fachowe zeznanie na temat zadania od wskazanego źródła, z którym śledczy mogą się skontaktować, jeśli późniejsze dowody podważą ten opis.
+
+01:25:36.280 --> 01:25:46.040
+Potwierdzone zdarzenia powinny znajdować się obok odniesień do ich źródeł. Robocze założenia wymagają przedstawienia stojącego za nimi rozumowania. Brakujące dowody wymagają pytania, za którego rozstrzygnięcie ktoś jest odpowiedzialny.
+
+01:25:46.040 --> 01:25:53.360
+Formułuj te stwierdzenia tak, aby przetrwały przekazanie sprawy. Uwierzytelnienie konta i nawiązanie sesji ze stacją roboczą opisują tutaj wspierane zdarzenia.
+
+01:25:53.620 --> 01:25:59.260
+Stwierdzenie, że atakujący kontrolował sesję, pozostaje oceną, dopóki połączone dowody nie potwierdzą tego mocniejszego wniosku.
+
+01:25:59.460 --> 01:26:03.160
+Brakujące dowody zasługują na coś więcej niż tylko informacje o niedostępności logów.
+
+01:26:03.320 --> 01:26:08.880
+Określ, czy stacja robocza nigdy nie zebrała wymaganej aktywności, czy rejestry wygasły, czy też pobranie danych pozostaje w toku.
+
+01:26:08.880 --> 01:26:15.900
+Każda sytuacja stwarza inne ograniczenie co do tego, co śledztwo może ustalić. Wyznacz jedną osobę, która będzie zarządzać śledztwem od początku do końca.
+
+01:26:16.120 --> 01:26:25.640
+Właściciel ten utrzymuje aktualną ocenę, koordynuje prośby o dowody i dba o to, by sprzeczne ustalenia otrzymały uwagę, zamiast pozwalać oddzielnym zespołom zamykać własne alerty sprzecznymi wyjaśnieniami.
+
+01:26:25.840 --> 01:26:31.380
+Inżynier sterowania powinien przeglądać twierdzenia dotyczące aktywności inżynierskiej i zakresu zadań we wspólnym rejestrze incydentów.
+
+01:26:31.380 --> 01:26:38.980
+W ten sposób analitycy bezpieczeństwa nie zbudują narracji o włamaniu wokół błędnie zrozumianej operacji konserwacyjnej. Rejestr powinien wyjaśniać, dlaczego ocena ulega zmianie.
+
+01:26:39.180 --> 01:26:48.940
+Jeśli dalsze dowody potwierdzą, że plik wykonywalny jest nieautoryzowany i wiążą go z działaniami inżynieryjnymi, właściciel może udokumentować, dlaczego kompromitacja jest teraz bardziej prawdopodobna niż pozostałe wyjaśnienia.
+
+01:26:48.940 --> 01:27:01.980
+W końcu zespół musi przejść od wyjaśnień do decyzji. Gdy dowody wskazują na kompromitację, osoba prowadząca dochodzenie musi przedstawić to, co jest potwierdzone, co pozostaje niepewne oraz które systemy wymagają podjęcia decyzji przez osoby odpowiedzialne za produkcję.
+
+01:27:02.180 --> 01:27:04.660
+Kto musi wziąć udział w podejmowaniu tej decyzji w tej chwili?
+
+01:27:04.920 --> 01:27:13.800
+Dla naszej linii pakującej łączy analityka bezpieczeństwa z inżynierem sterowania i operatorem zmiany, a następnie angażuje wyznaczony personel do spraw bezpieczeństwa i dostawcę, zgodnie z rozważanymi decyzjami.
+
+01:27:13.800 --> 01:27:19.540
+Każda osoba w tej rozmowie musi mieć konkretne zadanie. Analityk wyjaśnia podejrzewane zagrożenie i jego pilność.
+
+01:27:19.740 --> 01:27:25.420
+Inżynier sterowania określa, które funkcje sprzętu mogłyby ulec zmianie, jeśli proponowana reakcja przerwie komunikację lub dostęp.
+
+01:27:25.640 --> 01:27:28.460
+Operator przekazuje informacje o tym, co sprzęt robi w danej chwili.
+
+01:27:28.680 --> 01:27:34.940
+Obejmuje to wszelkie anomalie przy maszynie, materiał aktualnie przez nią przechodzący oraz to, czy wyświetlany status zgadza się z tym, co operator widzi na hali.
+
+01:27:35.120 --> 01:27:39.200
+Personel do spraw. Bezpieczeństwa ocenia kwestie w ramach swoich przypisanych obowiązków.
+
+01:27:39.200 --> 01:27:48.240
+Jeśli proponowane działanie mogłoby wpłynąć na funkcje ochronne lub bezpieczne warunki pracy, pomagają oni ustalić, jakie procedury i ograniczenia regulują decyzję, zanim zespół przystąpi do działania.
+
+01:27:48.480 --> 01:27:53.140
+Dostawca może odpowiedzieć na pytania dotyczące sprzętu, których lokalny personel nie jest w stanie rozwiązać.
+
+01:27:53.360 --> 01:28:01.580
+Należy pytać o oczekiwane zachowanie podczas proponowanej przerwy z wyjaśnieniem opartym na zainstalowanej konfiguracji, a nie na ogólnych zapewnieniach dotyczących danej rodziny produktów.
+
+01:28:01.760 --> 01:28:04.260
+Doradztwo i uprawnienia decyzyjne muszą być rozdzielone.
+
+01:28:04.260 --> 01:28:13.140
+Dostawca może wyjaśnić zachowanie sterownika, ale zakład musi wskazać osobę, która przyjmie konsekwencje operacyjne, zamiast traktować zewnętrzną poradę techniczną jako pozwolenie na działanie.
+
+01:28:13.340 --> 01:28:18.000
+Podczas tej reakcji analitycy dbają o aktualność oceny zagrożeń i komunikują wszelkie zmiany w poziomie pilności.
+
+01:28:18.280 --> 01:28:22.640
+W ten sposób personel zakładu nie podejmuje decyzji w oparciu o ocenę, która została już zrewidowana przez dział bezpieczeństwa.
+
+01:28:22.820 --> 01:28:25.640
+Taka koordynacja wymaga kontaktu z osobą w zakładzie, która jest dostępna.
+
+01:28:25.640 --> 01:28:33.080
+Procedura reagowania powinna identyfikować osobę pełniącą dyżur i jej zastępcę, zamiast polegać na kierowniku inżynierii, który może być nieosiągalny w momencie wystąpienia incydentu.
+
+01:28:33.220 --> 01:28:36.240
+Uprawnienia do podejmowania decyzji muszą być specyficzne dla danego działania.
+
+01:28:36.420 --> 01:28:43.600
+Izolacja sieci, zmiany na kontach oraz zatrzymanie produkcji mogą wymagać zaangażowania różnych organów, nawet jeśli jeden incydent zmusza do rozważenia ich wszystkich.
+
+01:28:43.860 --> 01:28:49.800
+Władza w zakresie sieci wymaga określonych granic operacyjnych, wskazujących, kto może zatwierdzić izolację wpływającą na linię pakującą,
+
+01:28:49.800 --> 01:28:55.460
+kto ocenia jej konsekwencje procesowe i kto przeprowadza zmianę po uzyskaniu wymaganego zatwierdzenia lub w ramach uprawnień awaryjnych.
+
+01:28:55.660 --> 01:28:58.280
+Zmiany na kontach wymagają własnych warunków zatwierdzania.
+
+01:28:58.500 --> 01:29:02.420
+Usunięcie dostępu może wpłynąć na osoby lub usługi wykraczające poza podejrzaną sesję,
+
+01:29:02.560 --> 01:29:07.340
+dlatego upoważniony decydent musi zrozumieć sposób użycia konta przed zatwierdzeniem zmiany o szerszych skutkach.
+
+01:29:07.560 --> 01:29:11.500
+Zatrzymania produkcji odbywają się zgodnie z ustalonymi w zakładzie zasadami i procedurami.
+
+01:29:11.720 --> 01:29:15.540
+Proces incydentów powinien określać, kto może podjąć taką decyzję w danych okolicznościach,
+
+01:29:15.540 --> 01:29:20.800
+przy jednoczesnym zachowaniu istniejących uprawnień awaryjnych, gdy ludzie muszą działać natychmiast, aby zapewnić bezpieczeństwo.
+
+01:29:20.940 --> 01:29:23.720
+Ustal te obowiązki, zanim rozmowa przerodzi się w kłótnie.
+
+01:29:23.920 --> 01:29:28.580
+Użyteczna instrukcja wskazuje rolę, zakres uprawnień i ścieżkę eskalacji, w tym to, co zespół robi,
+
+01:29:28.720 --> 01:29:31.540
+gdy osoba zazwyczaj zatwierdzająca nie odpowie w wymaganym czasie.
+
+01:29:32.000 --> 01:29:34.520
+Pilne decyzje nadal wymagają krótkiego wyjaśnienia.
+
+01:29:34.760 --> 01:29:37.620
+Osoba wnioskująca o działanie powinna określić zaobserwowane zagrożenie,
+
+01:29:37.760 --> 01:29:40.240
+prawdopodobny koszt opóźnienia oraz utrzymującą się niepewność,
+
+01:29:40.240 --> 01:29:44.000
+dając personelowi zakładu konkretne dane do oceny w kontekście konsekwencji operacyjnych.
+
+01:29:44.320 --> 01:29:48.160
+Zanim analityk zażąda przechwycenia pamięci lub innej procedury na aktywnym systemie,
+
+01:29:48.280 --> 01:29:52.580
+inżynier sterowania powinien ocenić, czy zebranie danych może wpłynąć na bieżącą pracę komputera
+
+01:29:52.580 --> 01:29:54.700
+lub zażądać zasobów, od których zależy proces.
+
+01:29:54.980 --> 01:29:57.700
+Niektóre dowody mogą zniknąć podczas trwania tej oceny.
+
+01:29:57.940 --> 01:30:01.460
+Dział bezpieczeństwa powinien wyjaśnić, które rejestry są krótkotrwałe i dlaczego są istotne,
+
+01:30:01.540 --> 01:30:03.520
+pozwalając zakładowi ocenić pilność bez zakładania,
+
+01:30:03.640 --> 01:30:06.920
+że każde żądanie zebrania danych wymaga natychmiastowego dostępu do sprzętu operacyjnego.
+
+01:30:06.920 --> 01:30:10.100
+Gromadzenie danych powinno być dostosowane do warunków, a nie je dyktować.
+
+01:30:10.280 --> 01:30:13.180
+Jeśli przechwytywanie na żywo wiąże się z niedopuszczalnym ryzykiem operacyjnym,
+
+01:30:13.280 --> 01:30:16.920
+należy wykorzystać dostępne dowody z innych źródeł i odnotować wynikające z tego ograniczenia,
+
+01:30:17.040 --> 01:30:20.640
+zamiast wywierać presję na inżyniera, aby zatwierdził procedurę, której nie jest w stanie ocenić.
+
+01:30:20.840 --> 01:30:24.240
+Bezpieczna kontrola procesu ma pierwszeństwo przed kompletnym zestawem dowodów.
+
+01:30:24.420 --> 01:30:27.260
+Jeśli pilne działania uniemożliwiają zbieranie danych, należy udokumentować,
+
+01:30:27.360 --> 01:30:28.960
+czego zespół nie mógł zabezpieczyć i dlaczego,
+
+01:30:28.960 --> 01:30:33.260
+wraz z czasem podjęcia decyzji i odpowiedzialnymi rolami, aby późniejsi recenzenci zrozumieli ten kompromis.
+
+01:30:33.580 --> 01:30:37.260
+Przed wyborem strategii izolacji operator i inżynier sterowania muszą ustalić,
+
+01:30:37.340 --> 01:30:42.180
+co jest zagrożone, co pozostaje pod kontrolą oraz jakie zakłócenia sprzęt może w danej chwili znieść.
+
+01:30:42.440 --> 01:30:45.520
+Izolacja zaczyna się od wyboru, który dostęp należy usunąć.
+
+01:30:45.740 --> 01:30:48.740
+Dla hipotetycznej linii zespół rozważa zakończenie dostępu dostawcy,
+
+01:30:48.860 --> 01:30:53.100
+ograniczenie stacji inżynierskiej lub zablokowanie potwierdzonego połączenia ze sterownikiem pakowania
+
+01:30:53.100 --> 01:30:55.880
+przy jednoczesnym zachowaniu niezbędnej komunikacji maszynowej.
+
+01:30:56.000 --> 01:30:58.760
+Te wybory przerywają różne części podejrzanego włamania.
+
+01:30:59.000 --> 01:31:02.180
+Inżynier musi ocenić każdą z nich w odniesieniu do zainstalowanej konfiguracji,
+
+01:31:02.320 --> 01:31:04.820
+w tym sprawdzić, czy wpływa ona na polecenia odczyty operatora
+
+01:31:04.820 --> 01:31:08.520
+lub jakąkolwiek usługę wymaganą do utrzymania sprzętu w zatwierdzonych warunkach eksploatacji.
+
+01:31:08.740 --> 01:31:11.860
+Zakończenie dostępu dostawcy może usunąć zewnętrzny punkt wejścia.
+
+01:31:12.040 --> 01:31:15.260
+Przed podjęciem działań należy potwierdzić, czy czynność ta kończy istniejącą sesję,
+
+01:31:15.380 --> 01:31:17.420
+zapobiega ponownemu połączeniu, czy oba te działania
+
+01:31:17.420 --> 01:31:19.380
+oraz czy cokolwiek uruchomionego na stacji roboczej
+
+01:31:19.380 --> 01:31:21.160
+będzie kontynuowane po zakończeniu tej sesji.
+
+01:31:21.380 --> 01:31:24.020
+Sterownik może pozostać dostępny z wewnątrz zakładu.
+
+01:31:24.220 --> 01:31:27.420
+Jeśli podejrzana aktywność może być kontynuowana lokalnie na stacji roboczej,
+
+01:31:27.560 --> 01:31:29.620
+zamknięcie sesji dostawcy rozwiązuje jeden problem,
+
+01:31:29.740 --> 01:31:32.760
+niekoniecznie zatrzymując aktywność, która wywołała decyzję o izolacji.
+
+01:31:32.960 --> 01:31:36.100
+Ograniczenie stacji roboczej mogłoby przerwać tę dalszą aktywność.
+
+01:31:36.280 --> 01:31:40.320
+Inżynier musi najpierw ustalić, czy komputer wykonuje obecnie tylko prace inżynieryjne,
+
+01:31:40.420 --> 01:31:43.800
+czy również dostarcza informacje lub usługi wymagane przez działającą linię,
+
+01:31:43.800 --> 01:31:46.320
+wykraczające poza zadania konserwacyjne dostawcy.
+
+01:31:46.500 --> 01:31:50.660
+Ukierunkowane ograniczenie może zachować więcej wymaganych funkcji niż pełna izolacja.
+
+01:31:50.940 --> 01:31:54.880
+Zależy to od tego, czy dostępne środki kontroli pozwolą oddzielić niechciane połączenie
+
+01:31:54.880 --> 01:31:59.020
+od uprawnionej wymiany danych oraz czy inżynierowie mogą zweryfikować wynikowe działanie
+
+01:31:59.020 --> 01:32:01.540
+bez wywoływania kolejnych niekontrolowanych zakłóceń.
+
+01:32:01.760 --> 01:32:05.080
+Zablokowanie potwierdzonej ścieżki jeszcze bardziej zawęża zakres działań.
+
+01:32:05.260 --> 01:32:08.720
+Na przykład zespół sieciowy mógłby zaproponować zablokowanie połączenia stacji roboczej
+
+01:32:08.720 --> 01:32:11.460
+ze sterownikiem pakowania, pozostawiając nienaruszoną wymianę danych
+
+01:32:11.460 --> 01:32:14.980
+między sterownikiem a stacją operatorską oraz innymi zatwierdzonymi systemami.
+
+01:32:15.140 --> 01:32:18.100
+Inżynier nadal musi ocenić wpływ przerwania wymiany danych.
+
+01:32:18.340 --> 01:32:21.540
+Jeśli trwa operacja inżynieryjna, przerwanie komunikacji może sprawić,
+
+01:32:21.700 --> 01:32:24.740
+że narzędzie zgłosi niepewny wynik, dlatego zespół potrzebuje wytycznych
+
+01:32:24.740 --> 01:32:27.840
+dotyczących sprzętu określających znaczenie przerwania w takim stanie.
+
+01:32:28.100 --> 01:32:31.180
+Zachowanie widoczności dla operatora wymaga wyraźnej weryfikacji.
+
+01:32:31.380 --> 01:32:35.060
+Po wprowadzeniu dowolnego ograniczenia operator powinien mieć dostęp do odczytów
+
+01:32:35.060 --> 01:32:38.440
+i kontroli niezbędnych dla bieżącego procesu, przy czym dział inżynieryjny
+
+01:32:38.440 --> 01:32:41.600
+musi określić sposób weryfikacji wiarygodności tych wskazań.
+
+01:32:41.760 --> 01:32:44.480
+Plan reakcji powinien określać oczekiwany rezultat.
+
+01:32:44.640 --> 01:32:47.100
+Zakończenie sesji dostawcy, odmowa połączenia stacji roboczej
+
+01:32:47.100 --> 01:32:50.600
+i ciągła aktualizacja statusu operatora zapewniają zespołowi obserwowalne warunki
+
+01:32:50.600 --> 01:32:53.220
+do sprawdzenia zamiast traktowania udanej zmiany zapory sieciowej
+
+01:32:53.220 --> 01:32:54.740
+jako dowodu skuteczności izolacji.
+
+01:32:54.980 --> 01:32:57.940
+Stosować wyłącznie kroki izolacji zatwierdzone dla danych warunków.
+
+01:32:58.100 --> 01:33:00.200
+Przed wykonaniem należy zapisać dokładny cel i zakres,
+
+01:33:00.300 --> 01:33:02.780
+a następnie zlecić odpowiedzialnemu inżynierowi i operatorowi
+
+01:33:02.780 --> 01:33:05.280
+sprawdzenie uzgodnionych wskaźników procesu w momencie wprowadzania
+
+01:33:05.280 --> 01:33:06.740
+ograniczenia sieciowego lub dostępu.
+
+01:33:06.920 --> 01:33:09.700
+Należy zachować komunikację zapasową poza zasięgiem dotkniętej trasy.
+
+01:33:09.940 --> 01:33:11.760
+Jeśli zmiana może przerwać normalny kanał przesyłania wiadomości
+
+01:33:11.760 --> 01:33:13.820
+lub wsparcia zdalnego, należy uzgodnić zatwierdzoną alternatywę,
+
+01:33:13.880 --> 01:33:15.680
+która pozwoli operatorowi, inżynierowi i kierownikowi do spraw.
+
+01:33:15.860 --> 01:33:18.140
+Bezpieczeństwa pozostać w kontakcie podczas trwania działań.
+
+01:33:18.240 --> 01:33:21.100
+To połączenie zapasowe wymaga szybkiej weryfikacji przed wykonaniem działań.
+
+01:33:21.260 --> 01:33:23.700
+Wszyscy zaangażowani powinni wiedzieć, z kim się kontaktować
+
+01:33:23.700 --> 01:33:26.120
+w razie zmiany zachowania maszyny, jakie informacje zgłaszać
+
+01:33:26.120 --> 01:33:29.560
+i kto może kierować kolejnym krokiem bez polegania na ograniczonej stacji roboczej.
+
+01:33:29.560 --> 01:33:32.620
+Osoba wprowadzająca ograniczenie musi posiadać zatwierdzony sposób
+
+01:33:32.620 --> 01:33:34.180
+na cofnięcie tej konkretnej zmiany.
+
+01:33:34.320 --> 01:33:37.160
+Oznacza to dostęp, który nie zniknie po wprowadzeniu ograniczenia
+
+01:33:37.160 --> 01:33:39.020
+oraz jasny wyzwalacz do jego użycia.
+
+01:33:39.220 --> 01:33:41.340
+Jeśli kontrole procesu zakończą się niepowodzeniem,
+
+01:33:41.460 --> 01:33:42.700
+inżynieria i zespół do spraw.
+
+01:33:42.940 --> 01:33:45.400
+Bezpieczeństwa muszą ocenić, czy cofnięcie ograniczenia ma sens,
+
+01:33:45.560 --> 01:33:48.460
+czy też zakład musi przejść do innego zatwierdzonego stanu operacyjnego.
+
+01:33:48.700 --> 01:33:50.600
+Jego użycie oraz wszelkie kontrolowane wyłączenia
+
+01:33:50.600 --> 01:33:53.300
+muszą być zgodne z ustalonymi procedurami bezpieczeństwa zakładu
+
+01:33:53.300 --> 01:33:54.940
+dla danego zagrożenia i stanu sprzętu.
+
+01:33:54.940 --> 01:33:58.820
+Analityk nie powinien zakładać, że zatrzymany sprzęt zawsze oznacza bezpieczniejszy sprzęt.
+
+01:33:58.900 --> 01:34:01.040
+Osoby upoważnione na mocy tych procedur decydują,
+
+01:34:01.200 --> 01:34:02.540
+które działanie pasuje do warunków.
+
+01:34:02.680 --> 01:34:04.840
+Obejmuje to sposób, w jaki proces osiąga bezpieczny stan
+
+01:34:04.840 --> 01:34:07.700
+oraz to, co musi pozostać zasilane lub kontrolowane w trakcie tych działań.
+
+01:34:07.820 --> 01:34:11.160
+W naszym przykładzie podejrzane połączenie może zniknąć po wprowadzeniu ograniczenia.
+
+01:34:11.380 --> 01:34:13.300
+Jednak zespół powinien zweryfikować tę obserwację
+
+01:34:13.300 --> 01:34:15.960
+w oparciu o stan monitorowania oraz oczekiwaną zablokowaną ścieżkę,
+
+01:34:16.080 --> 01:34:17.760
+zanim ogłosi, że dostęp został ograniczony.
+
+01:34:17.940 --> 01:34:19.860
+Nawet po opanowaniu bezpośredniego zagrożenia
+
+01:34:19.860 --> 01:34:22.440
+i przejęciu kontroli nad linią zakład musi ustalić,
+
+01:34:22.500 --> 01:34:23.920
+co zmieniło się podczas incydentu,
+
+01:34:24.000 --> 01:34:26.420
+zanim ponownie zaufa stanowi operacyjnemu sprzętu.
+
+01:34:26.640 --> 01:34:27.940
+W przypadku maszyny pakującej
+
+01:34:27.940 --> 01:34:30.080
+odpowiedzialny inżynier powinien zidentyfikować
+
+01:34:30.080 --> 01:34:32.180
+zatwierdzoną wersję programu i konfigurację,
+
+01:34:32.360 --> 01:34:34.180
+które reprezentują stan maszyny przewidziany
+
+01:34:34.180 --> 01:34:35.680
+na tym etapie jej eksploatacji.
+
+01:34:35.860 --> 01:34:37.880
+Projekt sterownika zapisany przed incydentem
+
+01:34:37.880 --> 01:34:40.080
+może nadal nie zawierać autoryzowanej modyfikacji.
+
+01:34:40.340 --> 01:34:42.120
+Sam wiek pliku nie wystarczy, aby ustalić,
+
+01:34:42.200 --> 01:34:43.980
+czy przywrócenie tego projektu zapewni maszynie
+
+01:34:43.980 --> 01:34:45.100
+pożądaną konfigurację.
+
+01:34:45.100 --> 01:34:47.000
+Porównaj wersję przeznaczoną do odzyskania
+
+01:34:47.000 --> 01:34:48.580
+z ukończonymi zmianami inżynieryjnymi,
+
+01:34:48.740 --> 01:34:50.140
+w tym wszelkimi korektami maszyny,
+
+01:34:50.240 --> 01:34:52.420
+które powinny pojawić się w programie lub ustawieniach,
+
+01:34:52.520 --> 01:34:54.520
+ale nie trafiły do centralnego archiwum projektów.
+
+01:34:54.660 --> 01:34:56.540
+Za pomocą obsługiwanej metody porównawczej
+
+01:34:56.540 --> 01:34:58.180
+i w odpowiednich warunkach pracy sprzętu
+
+01:34:58.180 --> 01:35:00.120
+inżynier może sprawdzić zainstalowany program
+
+01:35:00.120 --> 01:35:01.560
+względem zatwierdzonego wzorca.
+
+01:35:01.780 --> 01:35:04.000
+Zbadaj różnicę, zanim podejmiesz decyzję o tym,
+
+01:35:04.080 --> 01:35:05.080
+co wymaga przywrócenia.
+
+01:35:05.260 --> 01:35:07.460
+Niektóre różnice mogą wynikać z uzasadnionych zmian
+
+01:35:07.460 --> 01:35:09.260
+lub wartości utrzymywanych w trakcie pracy.
+
+01:35:09.260 --> 01:35:11.520
+Inżynier musi odróżnić je od niewyjaśnionych zmian,
+
+01:35:11.620 --> 01:35:13.480
+korzystając z obsługiwanych narzędzi sterownika
+
+01:35:13.480 --> 01:35:14.600
+i dokumentacji technicznej.
+
+01:35:14.760 --> 01:35:16.620
+Ustawienia komunikacji, przypisania urządzeń
+
+01:35:16.620 --> 01:35:18.920
+i zachowane parametry mogą wpływać na zachowanie maszyny,
+
+01:35:19.000 --> 01:35:21.160
+nawet jeśli główna logika sterowania jest zgodna.
+
+01:35:21.360 --> 01:35:23.320
+Zakres odzyskiwania powinien odzwierciedlać to,
+
+01:35:23.380 --> 01:35:25.280
+co ta instalacja faktycznie przechowuje osobno.
+
+01:35:25.460 --> 01:35:27.360
+Jeśli odbudowa systemu stanowi część odzyskiwania,
+
+01:35:27.500 --> 01:35:29.340
+należy użyć zweryfikowanych nośników instalacyjnych
+
+01:35:29.340 --> 01:35:30.640
+i zatwierdzonych pakietów oprogramowania.
+
+01:35:30.820 --> 01:35:32.800
+Nie traktuj obrazu pobranego z podejrzanej maszyny
+
+01:35:32.800 --> 01:35:34.040
+jako czystego punktu wyjścia.
+
+01:35:34.040 --> 01:35:36.320
+Chroniona pamięć z ograniczonymi uprawnieniami do zapisu
+
+01:35:36.320 --> 01:35:37.500
+oraz w stosownych przypadkach
+
+01:35:37.500 --> 01:35:39.580
+osobna kopia odzyskiwania zmniejszają ryzyko,
+
+01:35:39.680 --> 01:35:41.120
+że te same skompromitowane poświadczenia
+
+01:35:41.120 --> 01:35:42.660
+mogą zmienić zarówno system roboczy,
+
+01:35:42.820 --> 01:35:43.820
+jak i materiały zastępcze.
+
+01:35:44.020 --> 01:35:46.280
+Dostępne kontrole integralności pozwalają ustalić,
+
+01:35:46.360 --> 01:35:48.880
+czy plik odzyskiwania zgadza się z jego zarejestrowaną kopią.
+
+01:35:49.120 --> 01:35:50.500
+Zatwierdzenie inżynieryjne ustala,
+
+01:35:50.620 --> 01:35:52.120
+czy ta kopia reprezentuje konfigurację,
+
+01:35:52.240 --> 01:35:54.000
+z jaką maszyna powinna faktycznie pracować.
+
+01:35:54.200 --> 01:35:56.480
+Plik może pozostać niezmieniony od momentu zapisu,
+
+01:35:56.580 --> 01:35:58.360
+a mimo to zawierać niewłaściwą wersję,
+
+01:35:58.360 --> 01:36:00.980
+szczególnie gdy istnieje wiele podobnie nazwanych projektów
+
+01:36:00.980 --> 01:36:03.260
+dla maszyn o zbliżonym wyposażeniu lub funkcjach.
+
+01:36:03.580 --> 01:36:05.480
+Inżynier i operator powinni przestrzegać
+
+01:36:05.480 --> 01:36:07.280
+ustalonej sekwencji uruchamiania maszyny,
+
+01:36:07.420 --> 01:36:09.960
+sprawdzając warunki gotowości przed wprowadzeniem materiału.
+
+01:36:10.100 --> 01:36:11.640
+Nie zakładaj, że przywrócony sterownik
+
+01:36:11.640 --> 01:36:13.560
+jest natychmiast gotowy do normalnej produkcji.
+
+01:36:13.800 --> 01:36:14.880
+Dla naszej maszyny pakującej
+
+01:36:14.880 --> 01:36:16.760
+mogą one obejmować oczekiwaną sekwencję ruchów
+
+01:36:16.760 --> 01:36:18.840
+oraz reakcję na sygnały dotyczące pozycji produktu.
+
+01:36:19.040 --> 01:36:21.020
+Sprawdź je zgodnie z zatwierdzoną procedurą zakładową,
+
+01:36:21.140 --> 01:36:23.300
+zanim wznowiony zostanie nieograniczony przepływ kartonów.
+
+01:36:23.420 --> 01:36:24.820
+Potwierdź, że stacja operatorska
+
+01:36:24.820 --> 01:36:25.920
+otrzymuje bieżący status,
+
+01:36:26.080 --> 01:36:28.300
+wymagane informacje produkcyjne docierają do maszyny,
+
+01:36:28.380 --> 01:36:31.000
+a informacje o zakończeniu wracają do docelowej aplikacji.
+
+01:36:31.240 --> 01:36:32.100
+Zrób to wszędzie tam,
+
+01:36:32.220 --> 01:36:35.200
+gdzie takie wymiany stanowią część zatwierdzonego trybu pracy tej linii.
+
+01:36:35.340 --> 01:36:36.880
+Usługa może połączyć się poprawnie,
+
+01:36:37.020 --> 01:36:39.320
+dostarczając jednocześnie przestarzały wybór produktu
+
+01:36:39.320 --> 01:36:40.800
+lub niepoprawny zestaw parametrów.
+
+01:36:40.920 --> 01:36:42.760
+Porównaj informacje używane przez sprzęt
+
+01:36:42.760 --> 01:36:45.000
+z zadaniem produkcyjnym autoryzowanym do restartu.
+
+01:36:45.140 --> 01:36:46.040
+Personel do spraw.
+
+01:36:46.280 --> 01:36:47.300
+Jakości powinien określić,
+
+01:36:47.380 --> 01:36:49.280
+jakie kontrole mają zastosowanie do pierwszego produktu
+
+01:36:49.280 --> 01:36:51.320
+po odzyskaniu oraz który materiał z okresu niepewności
+
+01:36:51.320 --> 01:36:54.640
+wymaga wstrzymania lub oceny zgodnie z istniejącymi procedurami jakościowymi zakładu.
+
+01:36:54.760 --> 01:36:57.120
+Potwierdź, czy opakowanie i identyfikacja produktu
+
+01:36:57.120 --> 01:36:58.460
+spełniają odpowiednie wymogi.
+
+01:36:58.660 --> 01:37:01.120
+Odpowiednie zapisy produkcyjne powinny potwierdzać wynik,
+
+01:37:01.240 --> 01:37:03.080
+zamiast polegać wyłącznie na statusie maszyny
+
+01:37:03.080 --> 01:37:04.480
+zgłaszającym poprawną pracę.
+
+01:37:04.680 --> 01:37:05.920
+Wskaż zatwierdzoną konfigurację,
+
+01:37:06.040 --> 01:37:07.220
+wykonane kontrole po restarcie
+
+01:37:07.220 --> 01:37:08.660
+oraz wszelkie pozostałe ograniczenia.
+
+01:37:08.920 --> 01:37:10.780
+Dzięki temu kolejna zmiana będzie dokładnie wiedziała,
+
+01:37:10.880 --> 01:37:13.260
+co działy inżynierii i jakości dopuściły do użytku na linii.
+
+01:37:13.420 --> 01:37:15.220
+Jeśli personel nie był w stanie szybko zidentyfikować
+
+01:37:15.220 --> 01:37:17.360
+odpowiedniego projektu lub zweryfikować wymaganej usługi,
+
+01:37:17.480 --> 01:37:19.120
+przekształć ten brak w konkretne działanie naprawcze.
+
+01:37:19.120 --> 01:37:21.260
+Jego realizacja powinna być możliwa do udowodnienia
+
+01:37:21.260 --> 01:37:22.820
+poprzez późniejszą kontrolę odzyskiwania.
+
+01:37:22.980 --> 01:37:24.380
+Kolejne ćwiczenie powinno wykazać,
+
+01:37:24.500 --> 01:37:26.140
+że ktoś potrafi pobrać zatwierdzony materiał,
+
+01:37:26.280 --> 01:37:27.320
+wykonać wymagane sprawdzenia
+
+01:37:27.320 --> 01:37:29.000
+i podjąć tę samą decyzję o dopuszczeniu,
+
+01:37:29.120 --> 01:37:31.260
+nie polegając na osobie, która rozwiązała to tym razem.
+
+01:37:31.520 --> 01:37:33.840
+Zacząłbym od prac pomagających szybciej ocenić incydent
+
+01:37:33.840 --> 01:37:35.240
+zamiast od prac zmieniających to,
+
+01:37:35.340 --> 01:37:37.860
+do czego sprzęt lub inżynierowie mają dostęp podczas produkcji.
+
+01:37:38.040 --> 01:37:39.560
+Playbooki używają Azure Logic Apps
+
+01:37:39.560 --> 01:37:41.320
+z obsługiwanymi łącznikami i uprawnieniami,
+
+01:37:41.440 --> 01:37:43.040
+które określają, które systemy zewnętrzne
+
+01:37:43.040 --> 01:37:45.120
+mogą być odpytywane, powiadamiane lub aktualizowane
+
+01:37:45.120 --> 01:37:46.200
+w ramach tego przepływu pracy.
+
+01:37:46.420 --> 01:37:48.360
+Gdy pojawi się odpowiedni alert od Playbook,
+
+01:37:48.480 --> 01:37:50.420
+może pobrać powiązanego właściciela zasobu
+
+01:37:50.420 --> 01:37:51.480
+z zatwierdzonego rejestru
+
+01:37:51.480 --> 01:37:53.180
+i dołączyć te informacje do dochodzenia.
+
+01:37:53.460 --> 01:37:54.320
+Działa to pod warunkiem,
+
+01:37:54.480 --> 01:37:56.380
+że wyszukiwanie zwraca wiarygodne dopasowanie.
+
+01:37:56.640 --> 01:37:58.620
+Jeśli rejestr zawiera dwóch możliwych właścicieli
+
+01:37:58.620 --> 01:37:59.940
+lub brak pasującego zasobu,
+
+01:38:00.020 --> 01:38:02.140
+przepływ pracy powinien zasygnalizować tę niepewność
+
+01:38:02.140 --> 01:38:03.440
+zamiast wybierać pierwszy wpis,
+
+01:38:03.440 --> 01:38:04.660
+który pojawi się w odpowiedzi.
+
+01:38:04.840 --> 01:38:05.980
+Dzięki obsługiwanemu połączeniu
+
+01:38:05.980 --> 01:38:07.200
+z systemem zarządzania usługami
+
+01:38:07.200 --> 01:38:08.800
+automatyzacja może utworzyć zgłoszenie
+
+01:38:08.800 --> 01:38:10.280
+zawierające odnośnik do incydentu,
+
+01:38:10.380 --> 01:38:11.920
+dotknięty zasób i nierozwiązane pytania.
+
+01:38:12.140 --> 01:38:14.040
+Nie powinna ona deklarować przyczyny źródłowej,
+
+01:38:14.200 --> 01:38:15.240
+której nikt nie ustalił.
+
+01:38:15.340 --> 01:38:16.740
+Przepływ pracy może powiadomić
+
+01:38:16.740 --> 01:38:18.320
+wyznaczonego pracownika zakładu,
+
+01:38:18.440 --> 01:38:20.060
+ale pomyślne wysłanie nie oznacza,
+
+01:38:20.220 --> 01:38:21.560
+że ktoś przeczytał wiadomość
+
+01:38:21.560 --> 01:38:22.920
+lub przyjął odpowiedzialność
+
+01:38:22.920 --> 01:38:24.820
+za żądany przegląd podczas tej zmiany.
+
+01:38:25.020 --> 01:38:25.840
+Wygasłe poświadczenia,
+
+01:38:26.000 --> 01:38:26.820
+niedostępne łączniki
+
+01:38:26.820 --> 01:38:28.020
+i zmienione formaty rekordów
+
+01:38:28.020 --> 01:38:29.440
+mogą zatrzymać wzbogacanie danych
+
+01:38:29.440 --> 01:38:30.680
+lub aktualizację zgłoszeń.
+
+01:38:30.840 --> 01:38:31.760
+Przypisz odpowiedzialność
+
+01:38:31.760 --> 01:38:32.700
+za te awarie i spraw,
+
+01:38:32.820 --> 01:38:33.420
+by były widoczne
+
+01:38:33.420 --> 01:38:34.720
+poza nieudanym przepływem pracy.
+
+01:38:34.960 --> 01:38:36.220
+Jeśli proponowane działanie
+
+01:38:36.220 --> 01:38:37.340
+może zmienić łączność
+
+01:38:37.340 --> 01:38:38.300
+systemu sterowania
+
+01:38:38.300 --> 01:38:39.520
+lub dostęp do produkcji,
+
+01:38:39.680 --> 01:38:41.120
+wymagaj od upoważnionej osoby
+
+01:38:41.120 --> 01:38:42.700
+weryfikacji dokładnego celu,
+
+01:38:42.820 --> 01:38:44.560
+zakresu i oczekiwanego efektu
+
+01:38:44.560 --> 01:38:45.320
+przed wykonaniem.
+
+01:38:46.100 --> 01:38:47.100
+Jeśli cel zmieni się
+
+01:38:47.100 --> 01:38:48.340
+po zatwierdzeniu przez kogoś
+
+01:38:48.340 --> 01:38:49.980
+lub wniosek pozostanie bez odpowiedzi
+
+01:38:49.980 --> 01:38:50.840
+po dozwolonym czasie,
+
+01:38:51.020 --> 01:38:52.660
+przepływ pracy powinien się zatrzymać
+
+01:38:52.660 --> 01:38:53.800
+i wymagać nowej decyzji,
+
+01:38:53.920 --> 01:38:55.860
+zamiast używać nieaktualnego pozwolenia.
+
+01:38:55.860 --> 01:38:57.780
+Wróć z przypadkiem dostępu
+
+01:38:57.780 --> 01:38:58.560
+dostawcy do grupy
+
+01:38:58.560 --> 01:38:59.740
+Przedstaw dowody etapami
+
+01:38:59.740 --> 01:39:00.700
+i poproś uczestników
+
+01:39:00.700 --> 01:39:02.680
+o przejście przez zautomatyzowane przekazania,
+
+01:39:02.800 --> 01:39:04.320
+korzystając z ich rzeczywistych ról.
+
+01:39:04.480 --> 01:39:05.820
+Załóżmy, że wzbogacenie danych
+
+01:39:05.820 --> 01:39:07.060
+zwraca przestarzały kontakt,
+
+01:39:07.160 --> 01:39:07.900
+a zgłoszenie trafia
+
+01:39:07.900 --> 01:39:08.960
+do nieobsadzonej kolejki.
+
+01:39:09.200 --> 01:39:10.140
+Zapytaj, kto zauważy,
+
+01:39:10.220 --> 01:39:11.200
+w jaki sposób eskalują
+
+01:39:11.200 --> 01:39:12.400
+i czy wniosek o zatwierdzenie
+
+01:39:12.400 --> 01:39:13.320
+nadal dociera do kogoś
+
+01:39:13.320 --> 01:39:14.720
+upoważnionego do podjęcia decyzji.
+
+01:39:14.880 --> 01:39:16.180
+Poproś uczestników o wyjaśnienie,
+
+01:39:16.180 --> 01:39:17.780
+jak ta strata wpływa na ich pewność,
+
+01:39:17.880 --> 01:39:18.960
+które zautomatyzowane kroki
+
+01:39:18.960 --> 01:39:20.540
+mogą nadal korzystać z innych dowodów
+
+01:39:20.540 --> 01:39:22.100
+i z którymi wnioskami trzeba zaczekać,
+
+01:39:22.160 --> 01:39:23.420
+ponieważ oczekiwana obserwacja
+
+01:39:23.420 --> 01:39:24.400
+nie jest już dostępna.
+
+01:39:24.560 --> 01:39:25.340
+Jeśli ktoś zakłada,
+
+01:39:25.480 --> 01:39:26.280
+że brakujący czujnik
+
+01:39:26.280 --> 01:39:27.780
+potwierdziłby skuteczność zabezpieczeń,
+
+01:39:27.860 --> 01:39:28.780
+zatrzymaj się i zapytaj,
+
+01:39:28.840 --> 01:39:30.260
+co zespół może faktycznie ustalić
+
+01:39:30.260 --> 01:39:31.820
+na podstawie dostępnych jeszcze zapisów.
+
+01:39:31.980 --> 01:39:33.240
+Własność zasobów można śledzić
+
+01:39:33.240 --> 01:39:34.180
+poprzez odsetek rekordów
+
+01:39:34.180 --> 01:39:34.840
+objętych zakresem,
+
+01:39:34.960 --> 01:39:36.060
+które mają zweryfikowany zespół
+
+01:39:36.060 --> 01:39:37.480
+odpowiedzialny i użyteczny kontakt.
+
+01:39:37.620 --> 01:39:38.880
+Nie traktuj każdego wypełnionego
+
+01:39:38.880 --> 01:39:40.340
+pola właściciela jako kompletnego.
+
+01:39:40.580 --> 01:39:41.600
+Rejestruj, które wymagane
+
+01:39:41.600 --> 01:39:42.440
+ścieżki komunikacji
+
+01:39:42.440 --> 01:39:43.360
+pozostają niesprawdzone,
+
+01:39:43.480 --> 01:39:44.940
+jak długo te luki pozostają otwarte
+
+01:39:44.940 --> 01:39:46.600
+i czy planowane kontrole je rozwiązują.
+
+01:39:46.800 --> 01:39:48.200
+Nie przyznawaj postępu tylko dlatego,
+
+01:39:48.380 --> 01:39:49.080
+że kolejny czujnik
+
+01:39:49.080 --> 01:39:49.980
+zaczął przesyłać dane.
+
+01:39:50.220 --> 01:39:51.020
+Mierz czas od wystąpienia
+
+01:39:51.020 --> 01:39:52.360
+możliwego do podjęcia działań alertu
+
+01:39:52.360 --> 01:39:53.280
+do udokumentowanej oceny
+
+01:39:53.280 --> 01:39:54.100
+przez odpowiednie osoby.
+
+01:39:54.380 --> 01:39:55.440
+Sprawdź, czy szybsza obsługa
+
+01:39:55.440 --> 01:39:57.000
+pozostawia więcej niepotwierdzonych założeń
+
+01:39:57.000 --> 01:39:58.640
+lub skutkuje odsyłaniem pracy do poprawki.
+
+01:39:58.840 --> 01:40:00.040
+Śledź, czy wyznaczony zespół
+
+01:40:00.040 --> 01:40:01.400
+jest w stanie skutecznie przeprowadzić
+
+01:40:01.400 --> 01:40:02.840
+uzgodnioną kontrolę odzyskiwania.
+
+01:40:03.060 --> 01:40:04.220
+Wady wykryte podczas testu
+
+01:40:04.220 --> 01:40:05.360
+powinny zostać naprawione
+
+01:40:05.360 --> 01:40:06.440
+i ponownie przetestowane
+
+01:40:06.440 --> 01:40:07.320
+zamiast znikać
+
+01:40:07.320 --> 01:40:08.640
+w zamkniętym raporcie z ćwiczeń.
+
+01:40:08.840 --> 01:40:09.740
+Większa liczba alertów
+
+01:40:09.740 --> 01:40:11.380
+może odzwierciedlać lepszą widoczność,
+
+01:40:11.540 --> 01:40:12.540
+bardziej hałaśliwe reguły
+
+01:40:12.540 --> 01:40:14.080
+lub nowo zaobserwowaną aktywność.
+
+01:40:14.220 --> 01:40:15.180
+Oceniaj rozszerzenie działań
+
+01:40:15.180 --> 01:40:15.780
+na podstawie tego,
+
+01:40:15.860 --> 01:40:16.720
+czy ludzie mogą podejmować
+
+01:40:16.720 --> 01:40:18.100
+i weryfikować bezpieczniejsze decyzje
+
+01:40:18.100 --> 01:40:19.240
+przy użyciu dostępnych dowodów.
+
+01:40:19.360 --> 01:40:20.520
+Jeśli automatyzacja dostarcza
+
+01:40:20.520 --> 01:40:21.180
+więcej powiadomień,
+
+01:40:21.260 --> 01:40:22.200
+ale nikt nie może zatwierdzić
+
+01:40:22.200 --> 01:40:23.220
+wynikającego z nich działania,
+
+01:40:23.360 --> 01:40:24.660
+zakład zyskał jedynie szybszy sposób
+
+01:40:24.660 --> 01:40:25.980
+na wysyłanie pytań bez odpowiedzi.
+
+01:40:25.980 --> 01:40:26.980
+Może to być zakład,
+
+01:40:27.100 --> 01:40:28.200
+w którym wsparcie dostawcy
+
+01:40:28.200 --> 01:40:29.700
+obejmuje kilka obszarów produkcji
+
+01:40:29.700 --> 01:40:30.780
+i gdzie kierownik zakładu
+
+01:40:30.780 --> 01:40:31.760
+oraz główny inżynier
+
+01:40:31.760 --> 01:40:32.320
+zgadzają się,
+
+01:40:32.460 --> 01:40:33.640
+że ograniczenie tego zakresu
+
+01:40:33.640 --> 01:40:34.720
+wymaga zaplanowanych prac.
+
+01:40:34.960 --> 01:40:35.860
+Najłatwiejszy obiekt
+
+01:40:35.860 --> 01:40:37.720
+nie zawsze jest najlepszym miejscem na start.
+
+01:40:37.960 --> 01:40:39.380
+Zakład z fabrycznie nowym sprzętem,
+
+01:40:39.500 --> 01:40:41.100
+ale bez dostępnego czasu inżynieryjnego
+
+01:40:41.100 --> 01:40:41.700
+może sprawić,
+
+01:40:41.840 --> 01:40:43.500
+że projekt utknie w oczekiwaniu na decyzję,
+
+01:40:43.620 --> 01:40:44.380
+podczas gdy placówka
+
+01:40:44.380 --> 01:40:45.220
+z mieszanym sprzętem
+
+01:40:45.220 --> 01:40:46.440
+i zaangażowanymi właścicielami
+
+01:40:46.440 --> 01:40:47.780
+zapewni wykonalny zakres prac.
+
+01:40:47.920 --> 01:40:49.680
+Utrzymuj początkowy zakres na tyle mały,
+
+01:40:49.680 --> 01:40:51.420
+aby można go było faktycznie ukończyć.
+
+01:40:51.660 --> 01:40:52.760
+Wybierz obszar produkcji,
+
+01:40:52.920 --> 01:40:55.140
+w którym zespół może wspólnie przejrzeć sprzęt,
+
+01:40:55.240 --> 01:40:56.080
+połączenia sieciowe
+
+01:40:56.080 --> 01:40:57.740
+i ustalenia dotyczące wsparcia
+
+01:40:57.740 --> 01:40:59.260
+oraz wyznacz wyraźne granice,
+
+01:40:59.460 --> 01:41:00.560
+które systemy pozostaną
+
+01:41:00.560 --> 01:41:01.740
+poza pierwszym wdrożeniem.
+
+01:41:01.980 --> 01:41:03.020
+Daj kierownikowi zakładu
+
+01:41:03.020 --> 01:41:03.840
+realne uprawnienia
+
+01:41:03.840 --> 01:41:05.540
+do zapewnienia zaangażowania personelu.
+
+01:41:05.740 --> 01:41:07.160
+Centralny zespół bezpieczeństwa
+
+01:41:07.160 --> 01:41:08.700
+może zapewnić wytyczne techniczne,
+
+01:41:08.820 --> 01:41:09.660
+ale ktoś w zakładzie
+
+01:41:09.660 --> 01:41:11.260
+musi koordynować udział inżynierów,
+
+01:41:11.380 --> 01:41:12.680
+okna operacyjne i decyzje,
+
+01:41:12.820 --> 01:41:13.680
+które w przeciwnym razie
+
+01:41:13.680 --> 01:41:14.880
+konkurowałyby z bieżącymi
+
+01:41:14.880 --> 01:41:16.080
+wymaganiami produkcyjnymi.
+
+01:41:16.080 --> 01:41:17.440
+Uzgodnij warunki wejścia,
+
+01:41:17.560 --> 01:41:18.360
+zanim rozpoczną się
+
+01:41:18.360 --> 01:41:19.820
+jakiekolwiek prace instalacyjne.
+
+01:41:19.940 --> 01:41:20.800
+Projekt musi wiedzieć,
+
+01:41:20.940 --> 01:41:21.780
+które rekordy zasobów
+
+01:41:21.780 --> 01:41:22.720
+wymagają weryfikacji,
+
+01:41:22.840 --> 01:41:24.160
+które punkty obserwacji pasywnej
+
+01:41:24.160 --> 01:41:25.020
+wymagają sprawdzenia
+
+01:41:25.020 --> 01:41:26.120
+i który kontakt w zakładzie
+
+01:41:26.120 --> 01:41:27.300
+przyjmie zgłoszenie incydentu
+
+01:41:27.300 --> 01:41:28.760
+podczas każdej zmiany operacyjnej.
+
+01:41:28.900 --> 01:41:29.820
+Przekształć te warunki
+
+01:41:29.820 --> 01:41:31.380
+w rzeczywiste dowody akceptacji.
+
+01:41:31.660 --> 01:41:32.420
+Zamiast akceptować
+
+01:41:32.420 --> 01:41:33.680
+kompletność inwentaryzacji,
+
+01:41:33.820 --> 01:41:34.860
+poproś zespół na miejscu
+
+01:41:34.860 --> 01:41:35.700
+o zademonstrowanie,
+
+01:41:35.860 --> 01:41:37.380
+że wybrany alert może połączyć się
+
+01:41:37.380 --> 01:41:38.740
+z właściwym rekordem sprzętu
+
+01:41:38.740 --> 01:41:39.620
+i zostać skierowany
+
+01:41:39.620 --> 01:41:41.420
+do osoby odpowiedzialnej za ten sprzęt.
+
+01:41:46.080 --> 01:41:47.080
+Pokazać nierozwiązany przykład
+
+01:41:47.080 --> 01:41:48.060
+przyjmującemu kontakt
+
+01:41:48.060 --> 01:41:49.420
+zgodnie z uzgodnionym procesem,
+
+01:41:49.500 --> 01:41:50.880
+pozwalając projektowi wykryć luki,
+
+01:41:51.020 --> 01:41:52.080
+zanim faktyczny incydent
+
+01:41:52.080 --> 01:41:53.500
+będzie zależał od tego przekazania.
+
+01:41:53.700 --> 01:41:54.980
+Akceptacja zasięgu powinna
+
+01:41:54.980 --> 01:41:56.780
+angażować lokalnego właściciela sieci.
+
+01:41:57.000 --> 01:41:58.000
+Niech ta osoba potwierdzi
+
+01:41:58.000 --> 01:41:59.500
+uzgodnione ścieżki monitorowania
+
+01:41:59.500 --> 01:42:00.780
+wraz z inżynierem sterowania
+
+01:42:00.780 --> 01:42:02.620
+i odnotuje wszelki wyłączony sprzęt
+
+01:42:02.620 --> 01:42:03.380
+lub warunki pracy
+
+01:42:03.380 --> 01:42:04.140
+jako ograniczenia
+
+01:42:04.140 --> 01:42:05.400
+przyjętego zakresu wdrożenia.
+
+01:42:06.460 --> 01:42:07.900
+Oddziel gotowość do obserwacji
+
+01:42:07.900 --> 01:42:09.540
+od uprawnień do zmiany dostępu.
+
+01:42:09.700 --> 01:42:10.640
+Obiekt może zakończyć
+
+01:42:10.640 --> 01:42:11.500
+testy monitorowania,
+
+01:42:11.500 --> 01:42:13.160
+nadal wymagając prac inżynieryjnych
+
+01:42:13.160 --> 01:42:14.400
+przed zmianami w segmentacji,
+
+01:42:14.520 --> 01:42:15.580
+więc harmonogram wdrażania
+
+01:42:15.580 --> 01:42:16.440
+nie powinien traktować
+
+01:42:16.440 --> 01:42:17.400
+akceptacji czujników
+
+01:42:17.400 --> 01:42:19.240
+jako zgody na natychmiastowe egzekwowanie.
+
+01:42:19.720 --> 01:42:20.920
+Wprowadzaj egzekwowanie
+
+01:42:20.920 --> 01:42:22.460
+do planu utrzymania etapami.
+
+01:42:22.740 --> 01:42:24.240
+Zacznij od zdefiniowanej granicy
+
+01:42:24.240 --> 01:42:25.380
+lub relacji dostępu,
+
+01:42:25.500 --> 01:42:26.920
+której skutki lokalny zespół
+
+01:42:26.920 --> 01:42:27.680
+może ocenić
+
+01:42:27.680 --> 01:42:29.180
+i zarezerwuj testy sprzętu
+
+01:42:29.180 --> 01:42:30.420
+oraz testy odzyskiwania
+
+01:42:30.420 --> 01:42:32.260
+potrzebne przed rozszerzeniem ograniczenia.
+
+01:42:32.480 --> 01:42:33.260
+Ukończona zmiana
+
+01:42:33.260 --> 01:42:34.900
+powinna uruchamiać kolejny etap
+
+01:42:34.900 --> 01:42:35.920
+dopiero po przeglądzie.
+
+01:42:36.140 --> 01:42:37.100
+Jeśli okno serwisowe
+
+01:42:37.100 --> 01:42:38.540
+kończy się nierozwiązanym zachowaniem
+
+01:42:38.540 --> 01:42:40.120
+lub niepotwierdzonym krokiem odzyskiwania
+
+01:42:40.120 --> 01:42:41.420
+utrzymaj ten etap otwartym
+
+01:42:41.420 --> 01:42:42.660
+zamiast przenosić niepewność
+
+01:42:42.660 --> 01:42:43.940
+na kolejny obszar produkcyjny.
+
+01:42:44.080 --> 01:42:45.260
+Planuj testy odzyskiwania
+
+01:42:45.260 --> 01:42:46.720
+jako rzeczywiste prace w zakładzie.
+
+01:42:46.960 --> 01:42:48.240
+Wymagają one wyznaczonych osób
+
+01:42:48.240 --> 01:42:49.320
+uzgodnionego środowiska
+
+01:42:49.320 --> 01:42:50.640
+i wystarczającej ilości czasu
+
+01:42:50.640 --> 01:42:51.440
+na zademonstrowanie
+
+01:42:51.440 --> 01:42:52.980
+odpowiedniej procedury odzyskiwania,
+
+01:42:53.160 --> 01:42:53.700
+a nie założenia,
+
+01:42:53.900 --> 01:42:55.060
+że inżynieria wpasuje test
+
+01:42:55.060 --> 01:42:56.020
+w inne wyłączenie.
+
+01:42:56.260 --> 01:42:57.460
+Rozszerzenie powinno ponownie
+
+01:42:57.460 --> 01:42:58.480
+wykorzystywać decyzje,
+
+01:42:58.620 --> 01:42:59.640
+które przeszły te testy.
+
+01:42:59.820 --> 01:43:00.620
+Zespoły centralne
+
+01:43:00.620 --> 01:43:02.080
+mogą dostarczać szablony polityk,
+
+01:43:02.180 --> 01:43:03.060
+kryteria akceptacji
+
+01:43:03.060 --> 01:43:04.520
+i opisy ról z pierwszego obiektu,
+
+01:43:04.600 --> 01:43:05.600
+ograniczając powtarzanie
+
+01:43:05.600 --> 01:43:06.360
+prac projektowych,
+
+01:43:06.460 --> 01:43:06.920
+nie udając,
+
+01:43:07.120 --> 01:43:07.800
+że inny zakład
+
+01:43:07.800 --> 01:43:09.420
+ma identyczne wymagania operacyjne.
+
+01:43:09.560 --> 01:43:10.580
+Traktuj każdy szablon
+
+01:43:10.580 --> 01:43:11.360
+jako propozycję
+
+01:43:11.360 --> 01:43:12.340
+w kolejnym obiekcie.
+
+01:43:12.580 --> 01:43:13.400
+Reguła zezwalająca
+
+01:43:13.400 --> 01:43:14.480
+na usługę inżynieryjną
+
+01:43:14.480 --> 01:43:15.420
+może pasować do jednej
+
+01:43:15.420 --> 01:43:16.400
+instalacji sterownika,
+
+01:43:16.560 --> 01:43:17.340
+ale zawieść w innej,
+
+01:43:17.460 --> 01:43:18.480
+gdzie zainstalowany sprzęt
+
+01:43:18.480 --> 01:43:19.700
+wymaga innego obsługiwanego
+
+01:43:19.700 --> 01:43:21.240
+połączenia lub metody konserwacji.
+
+01:43:21.480 --> 01:43:22.460
+Różnice w procesach
+
+01:43:22.460 --> 01:43:23.740
+mogą zmienić konsekwencje
+
+01:43:23.740 --> 01:43:24.840
+tego samego ograniczenia.
+
+01:43:25.060 --> 01:43:25.860
+Połączenie przerwane
+
+01:43:25.860 --> 01:43:26.520
+między partiami
+
+01:43:26.520 --> 01:43:27.720
+może stworzyć inny problem
+
+01:43:27.720 --> 01:43:28.760
+niż to samo połączenie
+
+01:43:28.760 --> 01:43:30.360
+znikające podczas pracy ciągłej,
+
+01:43:30.420 --> 01:43:31.860
+więc lokalny właściciel procesu
+
+01:43:31.860 --> 01:43:33.260
+musi ocenić jego harmonogram.
+
+01:43:33.460 --> 01:43:34.680
+Ustalenia dotyczące dostaw
+
+01:43:34.680 --> 01:43:36.300
+również wymagają ponownego sprawdzenia.
+
+01:43:36.540 --> 01:43:37.660
+Jeden obiekt może otrzymywać
+
+01:43:37.660 --> 01:43:38.540
+wsparcie przez firmową
+
+01:43:38.540 --> 01:43:39.320
+ścieżkę serwisową,
+
+01:43:39.420 --> 01:43:40.140
+podczas gdy inny ma
+
+01:43:40.140 --> 01:43:41.260
+oddzielną umowę na sprzęt,
+
+01:43:41.340 --> 01:43:42.260
+która wymaga negocjacji,
+
+01:43:42.360 --> 01:43:43.220
+zanim ta sama polityka
+
+01:43:43.220 --> 01:43:44.100
+dostępu wejdzie w życie.
+
+01:43:44.300 --> 01:43:45.480
+Utrzymuj lokalne odstępstwa
+
+01:43:45.480 --> 01:43:46.040
+jako widoczne
+
+01:43:46.040 --> 01:43:47.180
+i przypisane do właściciela.
+
+01:43:47.340 --> 01:43:48.640
+Zapisz, dlaczego obiekt się różni,
+
+01:43:48.720 --> 01:43:49.720
+kto zatwierdza te różnice
+
+01:43:49.720 --> 01:43:50.580
+i co pozwoliłoby mu
+
+01:43:50.580 --> 01:43:51.680
+przyjąć wspólną politykę,
+
+01:43:51.800 --> 01:43:52.700
+aby wyjątki pozostały
+
+01:43:52.700 --> 01:43:53.740
+decyzjami inżynieryjnymi,
+
+01:43:53.880 --> 01:43:55.240
+a nie nieudokumentowanymi nawykami.
+
+01:43:55.400 --> 01:43:56.120
+Uczyń gotowość
+
+01:43:56.120 --> 01:43:57.220
+wspólnym zatwierdzeniem.
+
+01:43:57.400 --> 01:43:58.700
+Centralne bezpieczeństwo potwierdza,
+
+01:43:58.820 --> 01:43:59.580
+że uzgodnione dowody
+
+01:43:59.580 --> 01:44:00.420
+i kontrolki działają,
+
+01:44:00.540 --> 01:44:01.760
+podczas gdy przedstawiciele zakładu
+
+01:44:01.760 --> 01:44:02.940
+potwierdzają testy operacyjne
+
+01:44:02.940 --> 01:44:03.780
+i dostępne ustalenia
+
+01:44:03.780 --> 01:44:04.680
+dotyczące odzyskiwania
+
+01:44:04.680 --> 01:44:05.160
+dla zakresu,
+
+01:44:05.240 --> 01:44:05.900
+który jest wdrażany.
+
+01:44:06.060 --> 01:44:07.080
+To zatwierdzenie powinno
+
+01:44:07.080 --> 01:44:07.820
+wymieniać osoby,
+
+01:44:08.020 --> 01:44:08.940
+które przejmują system.
+
+01:44:09.200 --> 01:44:09.860
+Przed przeniesieniem
+
+01:44:09.860 --> 01:44:10.700
+zespołu projektowego
+
+01:44:10.700 --> 01:44:11.360
+w inne miejsce
+
+01:44:11.360 --> 01:44:12.780
+poproś przyjmujących właścicieli
+
+01:44:12.780 --> 01:44:13.400
+o wyjaśnienie,
+
+01:44:13.540 --> 01:44:14.360
+kto może autoryzować
+
+01:44:14.360 --> 01:44:15.120
+kolejną reakcję
+
+01:44:15.120 --> 01:44:16.440
+i w jakich warunkach operacyjnych
+
+01:44:16.440 --> 01:44:17.680
+mogą bezpiecznie postępować.
+
+01:44:17.900 --> 01:44:19.080
+Samo znalezienie sterownika
+
+01:44:19.080 --> 01:44:20.640
+pozostawia decyzję niedokończoną.
+
+01:44:20.860 --> 01:44:22.160
+Widoczność staje się użyteczna,
+
+01:44:22.280 --> 01:44:23.100
+gdy jej zapis prowadzi
+
+01:44:23.100 --> 01:44:24.180
+do wskazanego właściciela
+
+01:44:24.180 --> 01:44:25.240
+i zatwierdzonej odpowiedzi,
+
+01:44:25.360 --> 01:44:26.320
+którą zakład przetestował
+
+01:44:26.320 --> 01:44:26.820
+w warunkach,
+
+01:44:26.920 --> 01:44:27.480
+w jakich może być
+
+01:44:27.480 --> 01:44:28.320
+faktycznie potrzebna.
+
+01:44:28.520 --> 01:44:29.500
+Zidentyfikowany kontroler
+
+01:44:29.500 --> 01:44:30.560
+bez przetestowanej ścieżki
+
+01:44:30.560 --> 01:44:31.140
+powstrzymywania
+
+01:44:31.140 --> 01:44:32.600
+pozostawia odpowiedź nierozwiązaną.
+
+01:44:32.780 --> 01:44:33.640
+Jak dzielisz uprawnienia
+
+01:44:33.640 --> 01:44:34.380
+do powstrzymywania
+
+01:44:34.380 --> 01:44:35.340
+między zespół do spraw?
+
+01:44:35.340 --> 01:44:36.520
+Bezpieczeństwa a osoby
+
+01:44:36.520 --> 01:44:37.500
+zarządzające zakładem,
+
+01:44:37.600 --> 01:44:38.620
+zwłaszcza gdy nie zgadzają się
+
+01:44:38.620 --> 01:44:39.380
+co do czasu trwania?

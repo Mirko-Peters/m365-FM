@@ -1,0 +1,4753 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.500
+Su infraestructura en la nube no fue diseñada para escalar, fue diseñada para la velocidad.
+
+00:00:03.720 --> 00:00:07.960
+El clic en el portal se sentía rápido, inmediato y seguro, pero la velocidad y la seguridad no son lo mismo.
+
+00:00:08.040 --> 00:00:11.980
+La desviación de la configuración causa hoy el 97% de los incidentes de seguridad a las organizaciones.
+
+00:00:12.660 --> 00:00:17.320
+Eso no es solo el 97% de los problemas de infraestructura, es el 97% de todo el panorama de seguridad.
+
+00:00:17.880 --> 00:00:20.200
+Ya no es un problema técnico, es una crisis de gobernanza.
+
+00:00:20.740 --> 00:00:22.920
+La infraestructura como código no ganó por ser tendencia,
+
+00:00:23.340 --> 00:00:26.820
+o porque a los ingenieros les gusta el control de versiones ganó porque resolvió un problema fundamental.
+
+00:00:26.820 --> 00:00:31.020
+Trasladó la fuente de la verdad de la memoria humana a un archivo versionado.
+
+00:00:31.460 --> 00:00:32.220
+Ese cambio lo cambió todo.
+
+00:00:32.840 --> 00:00:36.220
+A muerte de ClickOps, ¿por qué los despliegues manuales se convirtieron en una responsabilidad?
+
+00:00:36.600 --> 00:00:39.460
+La interfaz del portal fue construida para la transparencia, no para escalar.
+
+00:00:40.840 --> 00:00:42.580
+Cada clic se sentía deliberado y rastreable,
+
+00:00:43.040 --> 00:00:45.360
+pero los rastros se desvanecen cuando los humanos son el único registro.
+
+00:00:45.580 --> 00:00:49.180
+Lo que suele ocurrir es que un ingeniero de seguridad abre el portal de Azure a las 11 pm
+
+00:00:49.180 --> 00:00:50.680
+para solucionar un problema de rendimiento.
+
+00:00:51.080 --> 00:00:53.100
+Hay latencia de red en la región este de U.
+
+00:00:53.100 --> 00:00:57.400
+Así que agregan una excepción al grupo de seguridad de red solo para una subred y probar la teoría.
+
+00:00:57.720 --> 00:00:59.080
+Se dicen a sí mismos que la eliminarán mañana.
+
+00:00:59.800 --> 00:01:03.460
+Llega el mañana, el tiquete es reasignado, el problema se resuelve solo, el ingeniero sigue adelante.
+
+00:01:04.080 --> 00:01:07.160
+Dos semanas después, una auditoría de cumplimiento hace una pregunta simple.
+
+00:01:07.260 --> 00:01:08.100
+¿Por qué está abierta esta regla?
+
+00:01:08.440 --> 00:01:08.920
+Nadie lo sabe.
+
+00:01:09.460 --> 00:01:12.560
+El cambio no se registró en ninguna parte, excepto en el registro de actividad de Azure,
+
+00:01:12.940 --> 00:01:14.560
+que nadie lee a menos que algo se rompa.
+
+00:01:14.940 --> 00:01:18.260
+La plantilla de ISC no lo refleja, la documentación de arquitectura no lo menciona.
+
+00:01:18.720 --> 00:01:20.240
+Solo existe en el entorno en la ejecución.
+
+00:01:20.580 --> 00:01:21.440
+Esta es la realidad de ClickOps.
+
+00:01:21.440 --> 00:01:25.380
+El 90% de los despliegues en la nube experimentan cambios de configuración
+
+00:01:25.380 --> 00:01:27.940
+después de la configuración inicial por parte de usuarios con privilegios.
+
+00:01:28.020 --> 00:01:30.740
+El 90% no los casos aislados ni las organizaciones mal gobernadas.
+
+00:01:31.260 --> 00:01:32.420
+Esta es la expectativa básica.
+
+00:01:32.820 --> 00:01:35.980
+Estas soluciones rápidas se acumulan en lo que los equipos de gobernanza llaman desviación de post.
+
+00:01:36.360 --> 00:01:37.800
+El modelo detrás de ClickOps es simple.
+
+00:01:38.600 --> 00:01:41.800
+Asumir que los humanos recuerdan qué cambiaron, por qué lo cambiaron y cuándo sucedió.
+
+00:01:42.180 --> 00:01:43.180
+Asumir que lo documentarán.
+
+00:01:43.620 --> 00:01:46.200
+Asumir que la documentación se mantiene sincronizada con el entorno real.
+
+00:01:46.200 --> 00:01:47.780
+Ese modelo está roto.
+
+00:01:48.820 --> 00:01:52.520
+En un despliegue pequeño con 5 recursos y 2 entornos, podrías salirte con la tuya.
+
+00:01:53.480 --> 00:01:56.080
+Los humanos tienen una memoria de trabajo decente para sistemas pequeños.
+
+00:01:56.380 --> 00:01:57.640
+Pero escala esto a 100 recursos.
+
+00:01:57.760 --> 00:01:59.940
+A 5 entornos agrega 5 personas haciendo cambios.
+
+00:02:00.140 --> 00:02:04.080
+Agrega un requisito de cumplimiento de que tu infraestructura debe coincidir con tu base documentada.
+
+00:02:05.080 --> 00:02:06.780
+De repente el modelo no solo falla, colapsa.
+
+00:02:08.040 --> 00:02:09.600
+El costo real emerge cuando intentas escalar.
+
+00:02:10.180 --> 00:02:17.120
+Una empresa de servicios financieros con 500 recursos en 10 regiones ya no puede depender de que los ingenieros individuales recuerden el estado de la configuración.
+
+00:02:18.080 --> 00:02:23.720
+Una empresa de tecnología sanitaria con estrictos requisitos de IPA no puede permitirse cambios en documental en la configuración de cifrado o en las políticas de acceso.
+
+00:02:23.720 --> 00:02:33.240
+Una organización minorista con escalado estacional no puede rastrear qué reglas de NSX son permanentes, cuáles son temporales y cuáles simplemente se olvidaron, y cuáles simplemente se olvidaron, y dónde las organizaciones se topan como muro.
+
+00:02:33.600 --> 00:02:38.400
+Llegan a un punto en el que la brecha entre la arquitectura documentada y la implementación real es demasiado grande para salvarla manualmente.
+
+00:02:38.960 --> 00:02:40.300
+Cuando esto sucede, tienen dos opciones.
+
+00:02:40.780 --> 00:02:45.440
+Pueden invertir agresivamente en infraestructura de gobernanza y automatización, o pueden aceptar un riesgo de seguridad creciente.
+
+00:02:46.320 --> 00:02:51.020
+La mayoría de las organizaciones eligen el primer camino, no porque amen la automatización, sino porque no tienen otra opción.
+
+00:02:51.020 --> 00:02:55.720
+Hacer clic en el portal parecía seguro, pero la seguridad requiere saber qué cambiaste y por qué lo cambiaste.
+
+00:02:56.140 --> 00:02:57.620
+La seguridad requiere reproducibilidad.
+
+00:02:58.260 --> 00:03:02.500
+La seguridad requiere la capacidad de auditar, rastrear y, si es necesario, revertir cada modificación.
+
+00:03:02.940 --> 00:03:04.120
+El ClickOps no proporciona nada de esto.
+
+00:03:04.620 --> 00:03:05.320
+Proporciona la velocidad.
+
+00:03:05.760 --> 00:03:07.340
+Puedes implementar un recurso en 30 segundos.
+
+00:03:07.860 --> 00:03:09.240
+Puedes modificar una política en 10 segundos.
+
+00:03:09.780 --> 00:03:10.740
+La interfaz intuitiva.
+
+00:03:11.060 --> 00:03:15.720
+La respuesta es inmediata, pero el costo de esa velocidad se vuelve visible solo cuando intentas operar a escala.
+
+00:03:16.080 --> 00:03:18.640
+Cuando necesitas saber si cada recurso está cifrado correctamente.
+
+00:03:18.640 --> 00:03:22.160
+Cuando necesitas demostrar que tus controles de acceso coinciden con tus políticas de seguridad.
+
+00:03:22.660 --> 00:03:26.560
+Cuando un regulador pregunta si estás seguro de que cada respaldo de base de datos está cifrado con la clave correcta.
+
+00:03:27.280 --> 00:03:30.900
+En ese momento, el portal se convierte en una responsabilidad porque la fuente de la verdad no es el portal.
+
+00:03:31.680 --> 00:03:35.540
+La fuente de la verdad se fragmenta entre la memoria humana, la documentación que cambia,
+
+00:03:35.820 --> 00:03:39.600
+los archivos de configuración que no se actualizan y el estado real del entorno.
+
+00:03:40.480 --> 00:03:42.980
+Es donde la industria se dio cuenta de que algo fundamental debía cambiar.
+
+00:03:43.420 --> 00:03:44.640
+La gobernanza humana no podía escalar.
+
+00:03:45.260 --> 00:03:47.420
+Seguimiento manual no podía seguir el ritmo de la complejidad.
+
+00:03:47.420 --> 00:03:52.140
+Es suposición de que la velocidad y la seguridad pudieran coexistir en un flujo de trabajo basado en el portal hasta el principio.
+
+00:03:52.560 --> 00:03:54.020
+Simplemente no nos dimos cuenta hasta que nos costó.
+
+00:03:54.640 --> 00:03:56.620
+La desviación de la configuración es un colapso de la gobernanza.
+
+00:03:56.700 --> 00:03:58.640
+La desviación no es una falla técnica, no es un error.
+
+00:03:59.160 --> 00:04:02.460
+No es una mala configuración que un parche o una actualización de política resolverá.
+
+00:04:02.780 --> 00:04:05.420
+Si lo tratas como un problema técnico, pasarás por alto lo que realmente está sucediendo.
+
+00:04:05.900 --> 00:04:10.280
+Gastarás dinero en herramientas y pasarás por alto el fallo estructural subyacente porque la desviación es un fallo de gobernanza.
+
+00:04:10.700 --> 00:04:13.480
+Es un fallo en la forma en que las organizaciones piensan sobre la propiedad de la infraestructura.
+
+00:04:13.480 --> 00:04:14.600
+Esta es la distinción.
+
+00:04:15.040 --> 00:04:19.980
+Cuando un humano realiza un cambio manual en el portal de Azure, ese cambio no existe en ninguna parte excepto en un entorno en ejecución.
+
+00:04:20.660 --> 00:04:21.840
+Se salta tu canal de IAC.
+
+00:04:22.540 --> 00:04:24.060
+Se salta tu proceso de revisión de código.
+
+00:04:24.380 --> 00:04:26.680
+Se salta tu sistema de auditoría diseñado para confirmaciones.
+
+00:04:27.240 --> 00:04:30.720
+Los sistemas de auditoría están creados para detectar cambios que fluyen a través de tu control de fuente.
+
+00:04:30.960 --> 00:04:33.120
+Los clics en el portal son invisibles para esa infraestructura.
+
+00:04:33.540 --> 00:04:34.720
+Un ingeniero, un cambio, un clic.
+
+00:04:34.720 --> 00:04:38.620
+Y ahora, tu infraestructura real ya no coincide con tu línea base documentada.
+
+00:04:38.980 --> 00:04:39.640
+Pero no es solo un cambio.
+
+00:04:40.220 --> 00:04:43.100
+Son cientos de ellos, en decenas de equipos durante meses y años.
+
+00:04:44.100 --> 00:04:47.540
+Un administrador de red abre una regla de firewall para depurar un problema de conectividad.
+
+00:04:47.960 --> 00:04:48.940
+Planean cerrarla el día siguiente.
+
+00:04:49.720 --> 00:04:50.500
+Ese día nunca llega.
+
+00:04:51.860 --> 00:04:55.200
+Un ingeniero de seguridad exima un recurso de una política durante la respuesta a un incidente.
+
+00:04:55.640 --> 00:04:56.880
+La extensión está destinada a ser temporal.
+
+00:04:57.260 --> 00:04:59.300
+Seis meses después, el recurso todavía tiene la extensión.
+
+00:04:59.960 --> 00:05:02.480
+Un equipo de plataforma añade una cuenta de almacenamiento para pruebas temporales.
+
+00:05:02.900 --> 00:05:03.500
+Las pruebas terminan.
+
+00:05:03.500 --> 00:05:06.120
+La cuenta de almacenamiento permanece ahora conteniendo datos.
+
+00:05:06.440 --> 00:05:07.840
+Esto no es sabotaje intencional.
+
+00:05:08.500 --> 00:05:11.400
+Son operaciones normales, correcciones de emergencia, soluciones temporales.
+
+00:05:11.740 --> 00:05:12.940
+Cada una razonable en su momento.
+
+00:05:13.460 --> 00:05:16.780
+Cada una invisible para los sistemas de gobierno diseñados para monitorear repositorios de código.
+
+00:05:17.660 --> 00:05:18.780
+Este es el problema de acumulación.
+
+00:05:19.240 --> 00:05:20.100
+Un cambio es manejable.
+
+00:05:20.600 --> 00:05:22.100
+Cien cambios son visibles y se han registrado.
+
+00:05:22.600 --> 00:05:24.600
+Con diez mil cambios, el registro se convierte en ruido.
+
+00:05:25.140 --> 00:05:26.840
+La desviación se convierte en el estado predeterminado.
+
+00:05:27.500 --> 00:05:28.160
+¿Creo que llega la auditoría?
+
+00:05:29.180 --> 00:05:31.080
+¿Cuál es tu postura de seguridad real en este momento?
+
+00:05:31.080 --> 00:05:33.980
+Y la respuesta honesta es que no lo sabemos.
+
+00:05:34.600 --> 00:05:40.360
+Porque tu línea base documentada, la infraestructura que quieres haber desplegado, solo se parece superficialmente a lo que realmente se está ejecutando.
+
+00:05:41.160 --> 00:05:42.600
+Cada recurso tiene un historial de ajustes.
+
+00:05:42.960 --> 00:05:45.220
+Cada configuración ha sido modificada por alguien en algún lugar.
+
+00:05:45.220 --> 00:05:47.340
+Por una razón que tenía sentido en ese momento.
+
+00:05:48.140 --> 00:05:51.640
+Y ahora todo eso está integrado en tu entorno de producción sin registro de por qué está ahí.
+
+00:05:52.300 --> 00:05:56.080
+Esto es a lo que me refiero con que la desviación desplaza la gobernanza de la política documentada al control vivo.
+
+00:05:56.560 --> 00:06:02.560
+La política documentada es el repositorio Git que dice, despliega esta topología de red, aplica esta línea base de seguridad, impone este control de acceso.
+
+00:06:02.820 --> 00:06:03.840
+Impone este control de acceso.
+
+00:06:03.840 --> 00:06:06.660
+Tu control vivo es el entorno real.
+
+00:06:06.800 --> 00:06:09.840
+Y dice, sí, intentamos eso, pero también añadimos estas tres excepciones.
+
+00:06:10.660 --> 00:06:17.600
+Abrimos más el grupo de seguridad, deshabilitamos este registro porque generaba demasiado ruido y eximimos este recurso de esa política porque el proyecto estaba en crisis.
+
+00:06:18.740 --> 00:06:21.040
+Estas dos versiones de la verdad no pueden coexistir por mucho tiempo.
+
+00:06:21.620 --> 00:06:25.080
+La interrupción de Azure Front Door de octubre de 2025 es el ejemplo reciente más claro.
+
+00:06:25.780 --> 00:06:27.740
+Un cambio de configuración, no malintencionado.
+
+00:06:27.940 --> 00:06:31.380
+Probablemente hecho por alguien intentando arreglar o optimizar algo, pero inválido.
+
+00:06:31.380 --> 00:06:37.860
+Y ese único cambio se propagó a través de la infraestructura global de Microsoft, causando una interrupción de nueve horas que afectó a millones de clientes.
+
+00:06:38.580 --> 00:06:39.380
+Esto no fue un error de software.
+
+00:06:39.840 --> 00:06:40.780
+Esto no fue un problema de capacidad.
+
+00:06:41.380 --> 00:06:46.300
+Esto fue una persona haciendo un cambio en una configuración que no fue validado antes de que se extendiera por todo el sistema.
+
+00:06:47.740 --> 00:06:53.360
+Ahora multiplica ese riesgo en toda su organización, en cientos de recursos, en docenas de equipos, en múltiples entornos de nube.
+
+00:06:53.360 --> 00:07:07.540
+Y verá por qué el 55% de las brechas en la nube se deben a una desviación de la configuración o a un descuido, no a una mala configuración, en la fase de diseño, sino a la deriva de la configuración, el lento avance de los cambios realizados en producción, nunca capturados en código, nunca validados con políticas.
+
+00:07:08.100 --> 00:07:11.080
+Acumulándose hasta que el entorno es irreconocible respecto a su estado previsto.
+
+00:07:12.420 --> 00:07:15.220
+Cuando los equipos de gobernanza observan la situación, se enfrentan a una pregunta imposible.
+
+00:07:15.460 --> 00:07:16.940
+¿Cómo se gobierna algo que no se puede ver?
+
+00:07:17.640 --> 00:07:21.200
+Puede redactar políticas, crear procesos de aprobación e implementar controles de acceso.
+
+00:07:21.200 --> 00:07:30.440
+Pero si cada ingeniero puede abrir el portal y cambiar cualquier cosa con sus permisos de usuario, si esos cambios no fluyen a través de su canalización de gobernanza, entonces sus políticas son solo guías, no reglas.
+
+00:07:30.800 --> 00:07:33.300
+Esta es una falla estructural no técnica, sino organizacional.
+
+00:07:34.160 --> 00:07:39.180
+El modelo de gobernanza debe dejar de suponer que los humanos recordarán de esperar que la documentación se mantenga sincronizada,
+
+00:07:39.680 --> 00:07:43.260
+de creer que las auditorías periódicas detectarán la deriva antes de que se convierta en una responsabilidad.
+
+00:07:43.720 --> 00:07:48.920
+Debe cambiar a un modelo donde la fuente de verdad de la infraestructura sea inmutable, centralizada y aplicada automáticamente.
+
+00:07:49.720 --> 00:07:51.040
+Y eso requiere pasar al código.
+
+00:07:52.100 --> 00:07:57.560
+El paso de lo imperativo a lo declarativo, una revolución conceptual, aquí es donde ocurre el cambio fundamental.
+
+00:07:58.040 --> 00:08:01.480
+No en las herramientas, no en el proceso, sino en cómo se piensa sobre la infraestructura misma.
+
+00:08:02.140 --> 00:08:04.600
+Durante décadas, la infraestructura se construyó de forma imperativa.
+
+00:08:04.980 --> 00:08:06.760
+El modelo consistía en hacer esto, luego aquello.
+
+00:08:07.500 --> 00:08:08.180
+Y después otra cosa.
+
+00:08:09.020 --> 00:08:12.700
+Tira los pasos, haga clic en el botón, eje útil script, corre el comando.
+
+00:08:13.240 --> 00:08:16.000
+Cada acción era una instrucción, un verbo, un imperativo.
+
+00:08:16.600 --> 00:08:17.960
+Esto tiene un sentido intuitivo para los humanos.
+
+00:08:18.440 --> 00:08:19.160
+Somos criaturas prácticamente.
+
+00:08:19.660 --> 00:08:20.340
+Empecemos en pasos.
+
+00:08:21.020 --> 00:08:22.520
+Paso 1. Aprovisionar una máquina abierta.
+
+00:08:23.260 --> 00:08:24.960
+Paso 2. Adjuntar una cuenta de almacenamiento.
+
+00:08:25.540 --> 00:08:26.860
+Paso 3. Configurar la red.
+
+00:08:28.020 --> 00:08:29.520
+Paso 4. Aplicar las reglas de seguridad.
+
+00:08:30.160 --> 00:08:32.040
+Siga la lista de verificación. Marque la casilla cuando termine.
+
+00:08:32.040 --> 00:08:33.280
+Los scripts funcionan de esta manera.
+
+00:08:33.540 --> 00:08:35.040
+Los comandos de PowerShell funcionan de esta manera.
+
+00:08:35.300 --> 00:08:36.740
+Los clics en el portal son exoimperativas.
+
+00:08:37.260 --> 00:08:42.120
+Le está diciendo al sistema que haga algo para pasar del estado A al estado B mediante una serie de pasos explícitos.
+
+00:08:42.720 --> 00:08:44.720
+Pero aquí está el problema con la infraestructura imperativa.
+
+00:08:45.620 --> 00:08:47.820
+Cada paso depende de que el paso anterior sea correcto.
+
+00:08:48.400 --> 00:08:53.100
+Si el paso 2 asume un estado específico del paso 1 y alguien modifica manualmente ese estado fuera del script,
+
+00:08:53.620 --> 00:08:55.060
+entonces el paso 2 podría fallar.
+
+00:08:55.320 --> 00:08:57.560
+O tener éxito, pero producir un resultado inesperado.
+
+00:08:57.560 --> 00:09:01.600
+Tiene que conocer el historial de todos los pasos anteriores para entender cuál es el estado actual.
+
+00:09:02.020 --> 00:09:05.160
+Y tiene que realizar esos pasos cada vez que quiera recrear la infraestructura.
+
+00:09:05.780 --> 00:09:08.040
+Infraestructura declarativa propone algo radicalmente diferente.
+
+00:09:08.740 --> 00:09:12.800
+En lugar de describir pasos, describes el resultado y dices, este es el estado final deseado.
+
+00:09:13.540 --> 00:09:13.900
+Hazlo así.
+
+00:09:14.440 --> 00:09:15.820
+No le dices al sistema cómo llegar allí.
+
+00:09:16.400 --> 00:09:19.620
+Describes a dónde quieres llegar y dejas que el sistema encuentre el camino.
+
+00:09:20.180 --> 00:09:21.480
+Este es un cambio profundo de mentalidad.
+
+00:09:21.820 --> 00:09:24.840
+Traslada la carga de la precisión del operador humano al sistema mismo.
+
+00:09:25.300 --> 00:09:26.160
+Equipo en que esto importa.
+
+00:09:26.160 --> 00:09:32.400
+Si despliego tu infraestructura usando un modelo declarativo y luego alguien cambia manualmente una regla de grupo de seguridad de red en el portal,
+
+00:09:32.540 --> 00:09:34.820
+puedo ver a desplegar usando el mismo código exacto.
+
+00:09:35.720 --> 00:09:39.880
+El sistema compara el estado deseado, lo que el código dice que debe existir, con el estado actual, lo que está realmente desplegado.
+
+00:09:40.240 --> 00:09:41.480
+Detecta la diferencia y la corrige.
+
+00:09:42.900 --> 00:09:44.000
+Ejecuta el mismo código 2B.
+
+00:09:44.360 --> 00:09:45.700
+La primera vez los cambios se aplican.
+
+00:09:46.400 --> 00:09:50.200
+La segunda vez nada cambia, porque el estado deseado ya coincide con el estado actual.
+
+00:09:50.780 --> 00:09:51.920
+Esta propiedad se llama de potencia.
+
+00:09:52.380 --> 00:09:54.260
+Es una piedra angular de la infraestructura declarativa.
+
+00:09:54.260 --> 00:09:56.500
+La reproducibilidad surge de la impotencia.
+
+00:09:57.200 --> 00:10:02.740
+Si puedo ejecutar el mismo código 100 veces y obtener el mismo resultado, entonces puedo recrear toda una infraestructura desde un solo archivo de código.
+
+00:10:03.140 --> 00:10:04.580
+No necesito recordar la secuencia de paso.
+
+00:10:05.020 --> 00:10:06.340
+No necesito mantener una lista de verificación.
+
+00:10:06.780 --> 00:10:07.740
+No necesito la memoria 1B.
+
+00:10:07.740 --> 00:10:16.020
+El código se convierte en la fuente de verdad, no el último despliegue exitoso, no la documentación que describe que debe desplegarse, sino el código real que define el estado deseado.
+
+00:10:16.620 --> 00:10:19.620
+Es por esto que la desviación de la configuración se vuelve visible en un modelo declarativo.
+
+00:10:20.160 --> 00:10:24.420
+La desviación es la brecha entre el estado deseado en el código y el estado real en el entorno en ejecución.
+
+00:10:24.760 --> 00:10:27.620
+Y detectar esa brecha es trivial cuando tienes un sistema declarativo.
+
+00:10:28.220 --> 00:10:28.700
+Compara ambos.
+
+00:10:29.140 --> 00:10:30.160
+Cualquier diferencia es desviación.
+
+00:10:30.160 --> 00:10:31.060
+Corrígelo automáticamente.
+
+00:10:31.680 --> 00:10:33.680
+La infraestructura imperativa no puede hacer esto.
+
+00:10:34.100 --> 00:10:35.840
+Lo imperativo trata fundamentalmente sobre secuencia.
+
+00:10:36.260 --> 00:10:39.580
+Si eliminas un paso de un script, no has descrito cómo debería verse el entorno.
+
+00:10:40.060 --> 00:10:40.980
+Solo has cambiado el procedimiento.
+
+00:10:41.560 --> 00:10:45.120
+El entorno podría estar en 100 estados diferentes dependiendo de lo que se haya desplegado antes.
+
+00:10:45.600 --> 00:10:47.600
+Lo declarativo separa la intención de la implementación.
+
+00:10:47.960 --> 00:10:51.760
+La intención es, quiero una red segura con estas tres subredes y estas reglas de acceso.
+
+00:10:52.700 --> 00:10:55.120
+La implementación es, ejecuta este código para que eso suceda.
+
+00:10:55.700 --> 00:10:57.080
+El sistema se encarga de la implementación.
+
+00:10:57.080 --> 00:11:02.420
+Tú te encargas de la intención, pero declarar la intención requiere un lenguaje, una forma de expresar el estado deseado en código.
+
+00:11:03.320 --> 00:11:04.980
+Es donde las plantillas ARM entraron en el centro.
+
+00:11:05.500 --> 00:11:08.340
+Sección 4. Plantillas ARM. El error necesario.
+
+00:11:09.620 --> 00:11:11.420
+Las plantillas ARM fueron un momento decisivo.
+
+00:11:11.860 --> 00:11:16.580
+Llevaron a Azure de una interfaz de clics algo que podías versionar, revisar y desplegar mediante automatización.
+
+00:11:17.520 --> 00:11:19.620
+Finalmente podías expresar la infraestructura como texto.
+
+00:11:19.960 --> 00:11:20.640
+Podías ponerla en Git.
+
+00:11:21.060 --> 00:11:24.220
+Podías tratar un despliegue como un cambio de código en lugar de una serie de operaciones manuales.
+
+00:11:24.220 --> 00:11:26.960
+El formato elegido fue JSON y la lógica era sólida.
+
+00:11:27.380 --> 00:11:29.380
+JSON universal. Cada sistema puede lograr.
+
+00:11:29.720 --> 00:11:31.240
+Cada lenguaje de programación tiene un analizador.
+
+00:11:31.500 --> 00:11:34.420
+Si buscas la máxima interoperabilidad, JSON es la opción obvia.
+
+00:11:34.760 --> 00:11:35.380
+Pero aquí está el problema.
+
+00:11:35.760 --> 00:11:37.420
+JSON fue diseñado para el intercambio de datos.
+
+00:11:37.840 --> 00:11:42.520
+Fue diseñado para mover información entre sistemas, datos estructurados, objetos anidados, arreglos.
+
+00:11:43.000 --> 00:11:46.900
+Es perfecto para enviar un registro de clientes de un servicio a otro o para que las APIs se comuniquen.
+
+00:11:47.740 --> 00:11:51.360
+Pero JSON nunca fue diseñado para que los humanos expresen su intención sobre sistemas complejos.
+
+00:11:51.980 --> 00:11:56.060
+Cuando las plantillas ARM e incrustar un lenguaje específico de dominio dentro de JSON, crear un híbrido.
+
+00:11:57.440 --> 00:12:01.460
+Funciones, expresiones, concatenación de cadenas, sustitución de variables, todo esto estaba oculto.
+
+00:12:01.560 --> 00:12:02.780
+Dentro de la sintaxis JSON.
+
+00:12:03.560 --> 00:12:08.380
+Tenías que pensar como un analizador JSON mientras entendías las funciones personalizadas que Microsoft añadió encima.
+
+00:12:08.820 --> 00:12:09.520
+Toma algo sencillo.
+
+00:12:09.680 --> 00:12:10.980
+Una aplicación web de tres niveles.
+
+00:12:11.420 --> 00:12:13.940
+Tienes la topología de red, el cómputo y la capa de base de datos.
+
+00:12:14.700 --> 00:12:18.240
+Necesitas un aislamiento adecuado, grupos de seguridad, balanceo de carga e identidades administradas.
+
+00:12:18.880 --> 00:12:22.700
+Luego agregas cuentas de almacenamiento o bóvedas de claves para secretos e infraestructura de monitoreo.
+
+00:12:23.080 --> 00:12:25.120
+En JSON de ARM, esos son cientos de líneas.
+
+00:12:25.320 --> 00:12:26.500
+Objetos profundamente anidados.
+
+00:12:26.840 --> 00:12:27.700
+Recursos en un arreglo.
+
+00:12:28.660 --> 00:12:31.280
+Cada recurso tiene un objeto de propiedad de sanidad con docenas de campos.
+
+00:12:31.780 --> 00:12:40.080
+Algunos campos hacen referencia a otros recursos mediante concatenación de cadenas y una función llamada ID de recurso que construye el identificador completo de Azure según la suscripción, el grupo de recursos y el nombre.
+
+00:12:40.580 --> 00:12:41.800
+La fricción cognitiva es inmediata.
+
+00:12:42.260 --> 00:12:43.400
+No estás escribiendo infraestructura.
+
+00:12:44.240 --> 00:12:48.000
+Estás luchando con sintaxis, corchetes, comillas, comas, caracteres de escape.
+
+00:12:49.160 --> 00:12:52.040
+La traducción mental de lo que quiero construir es el JSON que lo describe.
+
+00:12:52.420 --> 00:12:55.440
+Consume tu memoria de trabajo antes incluso de que pienses en arquitectura.
+
+00:12:55.440 --> 00:12:59.360
+Y los mensajes de error llegan al momento del despliegue, no al escribir el código.
+
+00:13:00.140 --> 00:13:02.780
+Escribes un archivo JSON de 300 líneas, lo envías a Azure.
+
+00:13:03.400 --> 00:13:07.160
+El sistema lo lee, lo procesa, lo valida contra el esquema y luego intenta desplegar.
+
+00:13:07.660 --> 00:13:09.100
+30 segundos después recibes un mensaje.
+
+00:13:09.700 --> 00:13:11.040
+Tóquen inesperado en la línea 207.
+
+00:13:11.800 --> 00:13:14.120
+Hay una coma en el lugar equivocado o un corchete no está cerrado.
+
+00:13:14.400 --> 00:13:15.480
+Y ahora has perdido 30 segundos.
+
+00:13:15.920 --> 00:13:16.300
+Encuentras.
+
+00:13:16.680 --> 00:13:17.220
+Lo corriges.
+
+00:13:17.540 --> 00:13:18.140
+Lo vuelves a enviar.
+
+00:13:18.480 --> 00:13:19.400
+Verás otros 30 segundos.
+
+00:13:19.740 --> 00:13:20.040
+Repites.
+
+00:13:20.040 --> 00:13:24.660
+Los equipos que trabajan con JSON de ARM reportan mayores tasas de error que los que usan formatos más simples.
+
+00:13:25.080 --> 00:13:30.140
+Reportan ciclos de revisión de código más largos porque analizar una diferencia de 100 líneas en JSON requiere mucha atención a la sintaxis.
+
+00:13:30.720 --> 00:13:33.120
+Reportan curvas de aprendizaje más pronunciadas para los nuevos ingenieros.
+
+00:13:33.440 --> 00:13:39.240
+Les estás pidiendo que aprendan el modelo de recursos de Azure mientras aprendan las peculiaridades de cómo ese modelo se mapea la estructura JSON.
+
+00:13:40.000 --> 00:13:41.580
+El modelo detrás de las plantillas es sencillo.
+
+00:13:42.420 --> 00:13:44.340
+JSON es universal, así que usémoslo para todo.
+
+00:13:44.940 --> 00:13:45.620
+Ese modelo funciona.
+
+00:13:45.620 --> 00:13:54.240
+Las plantillas ARM desplegaron infraestructura real, con éxito durante años, pero crearon un problema secundario, un costo oculto que solo se hizo visible a escala, la crisis de elegibilidad.
+
+00:13:56.300 --> 00:14:03.900
+A medida que los entornos se volvían más complejos y los equipos mantenían bibliotecas de plantillas más grandes, la brecha entre la intención humana y la expresión en JSON en JSON se convirtió en un cuello de botella productividad.
+
+00:14:04.580 --> 00:14:04.940
+El corre, corre.
+
+00:14:05.380 --> 00:14:08.520
+El despliegue tuvo éxito, pero el costo humano de mantenerlo seguía aumentando.
+
+00:14:09.160 --> 00:14:14.200
+Para 2020, Microsoft estaba recibiendo comentarios constantes de organizaciones que usaban plantillas ARM de escala.
+
+00:14:14.200 --> 00:14:16.360
+No eran quejas sobre la capacidad.
+
+00:14:16.940 --> 00:14:18.080
+ARM podía hacer todo lo necesario.
+
+00:14:18.440 --> 00:14:19.440
+La queja era sobre la fricción.
+
+00:14:20.080 --> 00:14:23.180
+Se trataba del esfuerzo necesario para leer, escribir y modificar las plantillas.
+
+00:14:23.760 --> 00:14:25.860
+Este es el momento en que Microsoft tomó una decisión estratégica.
+
+00:14:26.720 --> 00:14:27.860
+La crisis de carga cognitiva.
+
+00:14:28.300 --> 00:14:29.280
+¿Por qué ARM falló a escala?
+
+00:14:29.760 --> 00:14:33.600
+La teoría de la carga cognitiva proviene de la investigación sobre cómo los humanos procesan información.
+
+00:14:33.900 --> 00:14:37.640
+Existen tres tipos distintos de esfuerzo mental al trabajar con sistemas complejos.
+
+00:14:38.220 --> 00:14:40.580
+La carga intrínseca es la demanda cognitiva del problema en sí.
+
+00:14:41.140 --> 00:14:43.460
+Entender el modelo de recursos de Azure es intrínsecamente complejo.
+
+00:14:43.460 --> 00:14:46.920
+Hay cientos de tipos de recursos con propiedades, dependencias y restricciones.
+
+00:14:47.880 --> 00:14:53.080
+Comprender cómo una identidad administrada otorga permisos a una cuenta de almacenamiento es un trabajo difícil y ninguna elección de formato cambia eso.
+
+00:14:53.900 --> 00:14:57.140
+La carga germana es el esfuerzo mental que inviertes en construir modelos mentales útiles.
+
+00:14:57.500 --> 00:15:02.880
+Tienes que entender cómo las zonas de aterrizaje organizan las suscripciones y cómo las asignaciones de política se propagan a través de grupos de gestión.
+
+00:15:03.580 --> 00:15:06.680
+Construir esos marcos conceptuales requiere trabajo, pero es trabajo productivo.
+
+00:15:07.100 --> 00:15:07.840
+Desarrolla experiencia.
+
+00:15:07.840 --> 00:15:15.880
+La carga extraña es la fricción cognitiva introducida por cómo expresa ese conocimiento, el diseño de las herramientas, la sintaxis y la traducción mental requerida.
+
+00:15:16.580 --> 00:15:22.440
+Las plantillas ARM maximizan la carga extraña, el ruido de la sintaxis, los corchetes, las comillas, las comas y los objetos profundamente anidados.
+
+00:15:22.560 --> 00:15:25.440
+Consumen la memoria de trabajo antes de que tu mente siquiera se comprometa con la arquitectura.
+
+00:15:25.440 --> 00:15:29.600
+Estás analizando JSON mientras intenta simultáneamente entender lo que describe el código.
+
+00:15:30.280 --> 00:15:31.640
+Tu cerebro está dividido entre dos tareas.
+
+00:15:32.200 --> 00:15:33.020
+Ese tema sintaxis va.
+
+00:15:33.620 --> 00:15:35.460
+¿Y entiendo lo que esta infraestructura debería ser?
+
+00:15:36.340 --> 00:15:39.120
+Cuando ocurre esa división, ninguna de las dos tareas recibe toda tu atención.
+
+00:15:39.960 --> 00:15:43.540
+Un archivo Bicep que describe la misma infraestructura es entre un 30 y un 50% post corto.
+
+00:15:43.660 --> 00:15:46.560
+No porque Bicep sea una abreviatura o porque haga algo ingenioso con la compresión.
+
+00:15:47.200 --> 00:15:48.880
+Es más corto porque elimina el ruido estructural.
+
+00:15:49.380 --> 00:15:51.000
+Elimina la sintaxis que no aporta significado.
+
+00:15:51.440 --> 00:15:53.720
+Cuando escribes en Bicep, la intención queda clara de inmediato.
+
+00:15:53.720 --> 00:15:57.780
+Defines una cuenta de almacenamiento, el servicio de Microsoft y la versión actual de la API.
+
+00:15:58.180 --> 00:15:59.560
+Estas son las características definitorias.
+
+00:16:00.200 --> 00:16:02.940
+En el JSON de Artem, ese mismo recurso vive dentro de una matriz llamada recurso.
+
+00:16:03.780 --> 00:16:07.540
+Su tipo se especifica en un campo Type-P y sus propiedades están anidadas en un objeto Properties.
+
+00:16:07.940 --> 00:16:10.780
+La versión de la API es parte de una cadena con una estructura diferente.
+
+00:16:11.420 --> 00:16:12.680
+No estás leyendo sobre el recurso.
+
+00:16:13.480 --> 00:16:16.060
+Estás decodificando la estructura que contiene información sobre el recurso.
+
+00:16:16.680 --> 00:16:18.560
+La revisión de código se vuelve dolorosa con una gran escala.
+
+00:16:19.020 --> 00:16:21.540
+Una diferencia de 100 líneas de JSON es agotadora de analizar.
+
+00:16:21.540 --> 00:16:25.080
+Buscas cambios con significado mientras intentas ignorar la sintaxis.
+
+00:16:25.760 --> 00:16:31.220
+Un ingeniero de revés que revise un cambio en una plantilla ARM podría pasar por alto una modificación del grupo de seguridad entre las renes de sangría.
+
+00:16:31.760 --> 00:16:33.380
+El mismo cambio en Bicep son tres líneas.
+
+00:16:33.800 --> 00:16:37.680
+El grupo de seguridad tiene un nombre explícito, las reglas son legibles y el cambio es evidente.
+
+00:16:37.680 --> 00:16:41.500
+Los nuevos ingenieros que empiezan con plantillas ARM enfrentan una doble curva de aprendizaje.
+
+00:16:42.180 --> 00:16:47.240
+Necesitan entender el modelo de recursos de Azure y las peculiaridades de JSON específicas del uso de ARM.
+
+00:16:47.780 --> 00:16:53.140
+Las convenciones de anidación, la sintaxis de funciones y la concatenación de cadenas para crear ID de recursos se suman.
+
+00:16:53.700 --> 00:16:55.520
+Les estás pidiendo que aprendan dos lenguajes a la vez.
+
+00:16:56.180 --> 00:17:01.780
+Los propios equipos de ingeniería de Microsoft reportaron algo sorprendente cuando comenzaron la transición interna de R&J a Bicep.
+
+00:17:01.780 --> 00:17:07.540
+Dijeron que el cambio revolucionó su experiencia de despliegue, creación más rápida, menos errores y revisiones más fáciles.
+
+00:17:07.900 --> 00:17:09.600
+Estas no eran métricas extraídas de un estudio.
+
+00:17:09.980 --> 00:17:11.520
+Eran equipos de producto que viven con las herramientas.
+
+00:17:11.960 --> 00:17:16.340
+Eran equipos que habían pasado años dominando R&J a Bicep y entendían sus peculiaridades al revés y al derecho.
+
+00:17:17.060 --> 00:17:19.240
+Y cuando recibieron Bicep, dijeron que se sentía revolucionario.
+
+00:17:19.680 --> 00:17:21.640
+Esa palabra revolucionario no se refiere a la capacidad.
+
+00:17:22.000 --> 00:17:23.440
+ARM podía hacer todo lo que hace Bicep.
+
+00:17:23.760 --> 00:17:25.000
+Lo revolucionario tenía que ver con la ficción.
+
+00:17:25.400 --> 00:17:28.440
+Se trataba de poder expresar finalmente la intención sin el costo de la sintaxis.
+
+00:17:28.440 --> 00:17:30.140
+La señal de la empresa era inequívo.
+
+00:17:30.140 --> 00:17:34.420
+Los equipos permanecían en ARM no porque fuera superior, sino porque los costos cambiaran altos.
+
+00:17:35.120 --> 00:17:39.680
+Una vez que has creado una biblioteca de plantillas, ARM y todo tu pipeline de CACED ya está construido alrededor de ellas.
+
+00:17:39.860 --> 00:17:42.100
+El costo de la migración supera el beneficio de una mejor herramienta.
+
+00:17:42.620 --> 00:17:44.920
+Esa es la adherencia organizacional de las herramientas de infraestructura.
+
+00:17:45.540 --> 00:17:48.500
+Las decisiones estratégicas tomadas hace 10 años todavía limitan las opciones de hoy.
+
+00:17:49.000 --> 00:17:52.080
+Pero el hecho de que los equipos permanecieran en ARM a pesar de su fricción
+
+00:17:52.080 --> 00:17:55.620
+y que cada equipo que cambiaba Bicep reportara una mejora decía algo claro.
+
+00:17:56.160 --> 00:17:58.680
+El problema no era si ARM podía desplegar infraestructura.
+
+00:17:58.680 --> 00:18:00.580
+El problema era el costo humano de mantenerla.
+
+00:18:01.660 --> 00:18:07.640
+Y ese costo crecía con cada despliegue, con cada revisión de código y con cada nuevo ingeniero forzado a una curva de aprendizaje empinada.
+
+00:18:08.460 --> 00:18:10.660
+Este es el momento en que Microsoft entendió algo fundamental.
+
+00:18:11.160 --> 00:18:15.160
+No puedes establecer una gobernanza a escala si la herramienta subyacente crea fricción en cada interacción.
+
+00:18:15.660 --> 00:18:18.320
+Bicep es la respuesta, diseñado para humanos, compilado para máquinas.
+
+00:18:18.800 --> 00:18:20.520
+Bicep es un lenguaje creado para una sola cosa.
+
+00:18:20.520 --> 00:18:25.000
+No es un reemplazo de ARM y no intenta competir con él.
+
+00:18:25.440 --> 00:18:26.440
+Piénsalo como una capa de traducción.
+
+00:18:26.900 --> 00:18:28.140
+Escribes tu código en Bicep.
+
+00:18:28.560 --> 00:18:32.260
+La herramienta lo compila en JSON estándar de ARM y luego Azure despliega ese JSON.
+
+00:18:33.020 --> 00:18:36.160
+Cada capacidad que soportan las plantillas de ARM está disponible en Bicep.
+
+00:18:36.760 --> 00:18:41.440
+Nada se pierde en el proceso de traducción, pero la experiencia real de escribir el código cambia por completo.
+
+00:18:42.100 --> 00:18:42.960
+La filosofía aquí es simple.
+
+00:18:43.540 --> 00:18:44.320
+Eliminar el ruido del camino.
+
+00:18:44.840 --> 00:18:45.880
+Las palabras clave hacen que esto funciona.
+
+00:18:45.880 --> 00:18:49.220
+Usas resource para declarar lo que construyes y perm para configurar tu central.
+
+00:18:49.400 --> 00:18:54.320
+Usas var para variables, módulo para partes reutilizables y output para lo que devuelve la plantilla.
+
+00:18:54.840 --> 00:18:57.120
+Estas palabras coinciden con la forma en que piensas sobre Infraestube.
+
+00:18:57.480 --> 00:19:00.160
+No hay objetos anidados ni arreglos de propiedades confusos con los que lidiar.
+
+00:19:00.480 --> 00:19:02.100
+Solo haces declaraciones claras y directas.
+
+00:19:02.540 --> 00:19:05.360
+En el modelo anterior debías usar concatenación de cadenas para vincular recursos.
+
+00:19:06.260 --> 00:19:09.800
+Para referenciar una cosa desde otra en Azure en JSON debías construir un ID de recurso masivo.
+
+00:19:10.460 --> 00:19:15.040
+Unías manualmente el ID de suscripción, el grupo de recursos, el tipo y el nombre usando funciones complejas.
+
+00:19:15.880 --> 00:19:18.280
+Funcionaba, pero tenías que decodificar la cadena solo para leerlo.
+
+00:19:18.740 --> 00:19:20.100
+En bicep simplemente escribes este eje.
+
+00:19:20.180 --> 00:19:23.520
+La parte de ese tejido es el nombre que le diste a tu cuenta de almacenamiento antes de ir al archivo.
+
+00:19:24.140 --> 00:19:25.840
+Quieres la propiedad del nombre, así que solo la pides.
+
+00:19:26.240 --> 00:19:29.580
+El compilador maneja toda esa traducción confusa a la referencia completa de Azure en segundo plano.
+
+00:19:30.580 --> 00:19:33.360
+Lees el código e inmediatamente ves cómo están conectadas las cosas.
+
+00:19:33.960 --> 00:19:36.320
+También obtienes comentarios en tiempo real mediante tipado fuerte.
+
+00:19:36.680 --> 00:19:40.560
+Mientras trabajas en Visual Studio Code, el servidor de lenguaje revisa tu trabajo sobre la marcha.
+
+00:19:40.940 --> 00:19:44.260
+No esperas hasta que comience el despliegue para descubrir que cometiste un error tipográfico.
+
+00:19:44.260 --> 00:19:48.960
+No envías un archivo de 300 líneas a la nube solo para que el analizador falle en la línea 287.
+
+00:19:49.300 --> 00:19:50.900
+Los errores aparecen mientras sigues escribiendo.
+
+00:19:51.420 --> 00:19:54.260
+La extensión conoce cada tipo de recurso y cada propiedad que Azure permite.
+
+00:19:55.080 --> 00:19:56.600
+Sabe que es obligatorio y que es opcional.
+
+00:19:57.220 --> 00:20:00.180
+Cuando inicias un nuevo recurso, el autocompletado sugiere las propiedades correctas.
+
+00:20:00.180 --> 00:20:04.400
+Si usas un nombre que no existe, el editor te marca un subrayador rojo inmediatamente.
+
+00:20:05.020 --> 00:20:06.660
+Ves el error, lo corriges y sigues avanzando.
+
+00:20:07.140 --> 00:20:09.120
+Los módulos son una parte central de la experiencia en Bicep.
+
+00:20:09.840 --> 00:20:12.760
+Dividir tu configuración en piezas más pequeñas no es un rodeo ni algo secundario.
+
+00:20:13.380 --> 00:20:17.780
+En el antiguo modelo ARM, anidar plantillas era una pesadilla, pero Bicep lo convierte en el estándar.
+
+00:20:18.620 --> 00:20:21.020
+Pones tu red en archivo y tus máquinas virtuales en otro.
+
+00:20:21.580 --> 00:20:25.040
+Luego, llamas a esos archivos desde tu plantilla principal usando la palabra clave mod.
+
+00:20:25.040 --> 00:20:26.840
+Ingresas tus datos y obtienes los resultados.
+
+00:20:27.240 --> 00:20:27.940
+La intención es open.
+
+00:20:28.440 --> 00:20:29.240
+Así es como manejas CAD.
+
+00:20:29.760 --> 00:20:34.000
+Si necesitas desplegar la misma configuración en 10 regiones distintas, no copias el código 10 veces.
+
+00:20:34.440 --> 00:20:37.160
+Tomas un módulo, le indicas qué región usar y lo ejecutas 10 veces.
+
+00:20:38.120 --> 00:20:41.120
+Bicep hace que esto se sienta natural, mientras que ARM lo hace sentir como una tarea pesada.
+
+00:20:41.380 --> 00:20:43.960
+La forma en que las empresas están adoptando esto sigue un camino muy claro.
+
+00:20:44.340 --> 00:20:46.000
+Los nuevos proyectos en Azure están usando Bicep.
+
+00:20:46.360 --> 00:20:48.540
+Los equipos que empiezan desde cero lo eligen porque es más fácil.
+
+00:20:48.880 --> 00:20:52.080
+Las configuraciones antiguas de ARM permanecen donde están porque es costoso,
+
+00:20:52.180 --> 00:20:53.760
+pero las nuevas plataformas están construyendo en vivo.
+
+00:20:53.760 --> 00:20:57.800
+Para 2026, cerca del 20% de las empresas usarán Bicep como su estándar principal.
+
+00:20:58.600 --> 00:21:02.760
+Otro 30% mantendrá sus plantillas ARM y el resto usará herramientas como Terraform.
+
+00:21:03.060 --> 00:21:03.780
+La dirección es clara.
+
+00:21:04.320 --> 00:21:07.380
+Bicep no está ganando por una campaña de marketing o porque sea la última moda.
+
+00:21:07.680 --> 00:21:11.200
+Está ganando porque cierra la brecha entre cómo piensas y cómo debes hablarle a la máquina.
+
+00:21:11.680 --> 00:21:11.780
+G.
+
+00:21:12.920 --> 00:21:13.860
+El patrón de adopción.
+
+00:21:14.100 --> 00:21:15.420
+Porque persisten los sistemas heredados.
+
+00:21:16.040 --> 00:21:18.720
+Bicep sea mejor no significa que todos cambien de la noche a la mañana.
+
+00:21:19.240 --> 00:21:22.200
+Es donde la tecnología choca con la realidad de cómo funcionan realmente las empresas.
+
+00:21:22.200 --> 00:21:26.660
+Las grandes organizaciones no cambian su código de infraestructura como podrían actualizar una base de datos.
+
+00:21:27.140 --> 00:21:28.900
+Normalmente las grandes decisiones vienen de cero.
+
+00:21:29.260 --> 00:21:31.660
+Se establece un presupuesto, se hace un plan y el equipo mueve los datos.
+
+00:21:32.120 --> 00:21:35.140
+Siempre hay algo de fricción, pero la empresa suele poder manejar la transición.
+
+00:21:35.820 --> 00:21:38.360
+Las herramientas de infraestructura son diferentes porque el costo de cambiar es enorme.
+
+00:21:38.720 --> 00:21:39.960
+Tomemos un gran banco con género.
+
+00:21:39.960 --> 00:21:43.520
+Podrían tener 300 plantillas ARM ejecutando todo su entorno de Azure.
+
+00:21:44.020 --> 00:21:47.420
+Estas plantillas manejan todo, desde la red hasta el plan de recuperación ante desastres.
+
+00:21:47.920 --> 00:21:49.060
+Han pasado años a usar Cibus.
+
+00:21:49.560 --> 00:21:52.000
+Sus canales de despliegue están construidos específicamente para él.
+
+00:21:52.260 --> 00:21:54.880
+Tienen pruebas automatizadas y registros de auditoría vinculados a ARM.
+
+00:21:55.280 --> 00:21:57.360
+Todo el sistema está conectado permanentemente a ese formato.
+
+00:21:57.820 --> 00:21:59.200
+Entonces llega alguien y dice que Bicep es mejor.
+
+00:21:59.680 --> 00:22:00.760
+Las cuentas simplemente en un squad.
+
+00:22:00.760 --> 00:22:07.000
+Si tienes 300 plantillas y toma 30 minutos reescribir y probar cada una, son 150 horas de trabajo.
+
+00:22:07.600 --> 00:22:08.740
+Pero en realidad es mucho peor que eso.
+
+00:22:09.240 --> 00:22:11.620
+Tienes que ejecutar ambos sistemas al mismo tiempo durante la migración.
+
+00:22:12.180 --> 00:22:13.260
+Tu documentación se divide en doble.
+
+00:22:13.940 --> 00:22:15.120
+Tu equipo tiene que aprender doble lenguaje.
+
+00:22:15.460 --> 00:22:17.380
+Tus revisiones de código se vuelven el doble complicado.
+
+00:22:17.720 --> 00:22:18.840
+¿Y qué obtienes por todo ese esfuerzo?
+
+00:22:19.360 --> 00:22:20.260
+Sistema antiguo funciona.
+
+00:22:20.560 --> 00:22:22.920
+Es molesta mantener, pero es un dolor que el equipo ya conoce.
+
+00:22:23.760 --> 00:22:27.740
+Bicep promete facilitar las cosas en el futuro, pero no les otorga nuevas capacidades hoy.
+
+00:22:27.920 --> 00:22:30.440
+En esa situación, la mayoría de las empresas se quedan exactamente donde.
+
+00:22:30.760 --> 00:22:35.000
+No es porque no les guste la nueva herramienta, es porque el esfuerzo de cambiar supera el beneficio de la mejor tecnología.
+
+00:22:35.580 --> 00:22:37.240
+Por esto que vemos un patrón tan específico.
+
+00:22:37.600 --> 00:22:38.700
+Los nuevos proyectos usan Bicep.
+
+00:22:39.040 --> 00:22:41.880
+Cuando un equipo construye una plataforma nueva desde cero, no tiene ninguna cara.
+
+00:22:42.280 --> 00:22:44.580
+No tienen plantillas antiguas que arreglar, ni tuberías viejas que cambiar.
+
+00:22:45.600 --> 00:22:47.660
+Eligen Bicep porque es el camino de menor resistencia.
+
+00:22:48.460 --> 00:22:51.060
+Pero los equipos que gestionan lo que ya está en marcha permanecen en RM.
+
+00:22:51.680 --> 00:22:53.760
+Para 2026, el mercado mostrará esta división.
+
+00:22:54.240 --> 00:22:57.020
+El 20% de las organizaciones se habrá mudado a Bicep para sus nuevos trabajos.
+
+00:22:57.500 --> 00:22:59.420
+El 30% seguirá gestionando sus antiguas plantillas.
+
+00:22:59.420 --> 00:23:01.760
+El resto estará en Terraform u otras herramientas.
+
+00:23:02.320 --> 00:23:04.940
+La mayoría de las empresas estarán en realidad en dos o tres de estos grupos a la vez.
+
+00:23:05.320 --> 00:23:07.780
+Tendrán una nueva aplicación en Bicep y su red principal en AR.
+
+00:23:08.380 --> 00:23:11.100
+Las herramientas que usamos para infraestructura son increíblemente adherentes.
+
+00:23:12.300 --> 00:23:16.020
+Una decisión que una empresa tomó en 2015 sigue afectando lo que pueden hacer en 2026.
+
+00:23:16.780 --> 00:23:20.240
+No usan AR porque sea mejor, sino porque el costo de abandonarlo es demasiado alto.
+
+00:23:20.240 --> 00:23:23.640
+Esto no es una falla de Bicep, es simplemente cómo funciona la tecnología empresaria.
+
+00:23:24.080 --> 00:23:26.140
+Una vez que un sistema está instalado, tiene su propia gravedad.
+
+00:23:26.780 --> 00:23:30.640
+Atrae todo hacia sí y hace que sea difícil dejarlo, incluso cuando aparece algo mejor.
+
+00:23:31.480 --> 00:23:34.660
+Si quieres entender cómo cambia la tecnología, debes mirar más allá de las funciones.
+
+00:23:35.620 --> 00:23:38.640
+Debes observar los sistemas heredados y la capacidad de cambio que tiene una empresa.
+
+00:23:38.640 --> 00:23:41.180
+La verdadera historia no es sobre qué herramienta es la mejor,
+
+00:23:41.300 --> 00:23:43.840
+sino sobre cómo los modelos viejos mantienen su control sobre los nuevos.
+
+00:23:44.640 --> 00:23:46.420
+La desviación de configuración como epidemia goberna.
+
+00:23:46.900 --> 00:23:48.920
+La desviación de configuración solía ser una molestia operativa.
+
+00:23:49.260 --> 00:23:53.720
+Ahora es una crisis de gobernanza sistémica, pero si llamar la crisis en realidad subestima lo que está sucediendo.
+
+00:23:54.380 --> 00:23:55.160
+Una epidemia se propaga.
+
+00:23:55.720 --> 00:23:56.980
+No está aislada ni contenida.
+
+00:23:57.480 --> 00:23:59.720
+Se mueve a través de una población con patrones que puedes predecir.
+
+00:24:00.160 --> 00:24:01.740
+Sus organizaciones ven la desviación de la misma manera.
+
+00:24:02.140 --> 00:24:03.580
+No es solo un ingeniero cometiendo un error.
+
+00:24:03.580 --> 00:24:05.720
+Son cientos de pequeños cambios en docenas de equipos.
+
+00:24:05.720 --> 00:24:10.040
+Estos cambios se acumulan invisiblemente hasta que la organización se da cuenta de que ha sido infectada.
+
+00:24:11.220 --> 00:24:12.600
+En Azure la desviación afecta a todo.
+
+00:24:12.980 --> 00:24:16.600
+Afecta a las configuraciones de recursos, los servicios de plataforma, los ajustes de identidad.
+
+00:24:17.240 --> 00:24:19.920
+Podrías encontrar una base de datos con el cifrado modificado a través del porte.
+
+00:24:20.420 --> 00:24:23.500
+Una asignación de política podría tener un alcance diferente al que indica la documentación.
+
+00:24:23.860 --> 00:24:26.860
+Una identidad administrada podría tener permisos más amplios de lo que alguien pretendía.
+
+00:24:27.340 --> 00:24:30.560
+Incluso podría encontrar un grupo de seguridad de red con reglas que nadie recuerda haber añadido.
+
+00:24:30.880 --> 00:24:32.740
+Estos no son fallos de ingenieros individuales.
+
+00:24:32.840 --> 00:24:34.940
+Son síntomas de un sistema de control de cambios roto.
+
+00:24:34.940 --> 00:24:36.560
+El factor principal es obvio.
+
+00:24:36.960 --> 00:24:38.000
+Los cambios manuales en el portal.
+
+00:24:38.420 --> 00:24:40.640
+Un ingeniero necesita depurar un problema de red a las dos a.
+
+00:24:41.300 --> 00:24:43.220
+Modifica una regla de NSG como solución rápida.
+
+00:24:43.660 --> 00:24:45.540
+Planea revertirla una vez que entienda el problema.
+
+00:24:46.120 --> 00:24:47.440
+Pasan tres semanas y la regla sigue abierta.
+
+00:24:47.760 --> 00:24:48.380
+Nadie la revirtió.
+
+00:24:48.960 --> 00:24:50.340
+Técnicamente sigue siendo un cambio temporal.
+
+00:24:50.620 --> 00:24:51.660
+En realidad es permanente.
+
+00:24:52.040 --> 00:24:54.600
+La respuesta a incidentes de emergencia sigue el mismo patrón a gran velocidad.
+
+00:24:55.380 --> 00:24:59.380
+Durante una interrupción en producción, un equipo deshabilita una restricción de política para desbloquear un despliegue.
+
+00:24:59.700 --> 00:25:02.760
+Hacen bien en hacerlo porque la velocidad importa más que la gobernanza durante un incidente.
+
+00:25:02.760 --> 00:25:06.280
+Pero cuando las cosas vuelven a la normalidad, esa excepción de política persiste.
+
+00:25:06.720 --> 00:25:08.460
+Se queda en un ticket en algún lugar esperándose reactivado.
+
+00:25:09.100 --> 00:25:11.460
+Ese ticket pierde prioridad a medida que surge otro trabajo.
+
+00:25:11.960 --> 00:25:13.720
+La excepción se convierte en parte de su infraestructura.
+
+00:25:14.200 --> 00:25:15.280
+La acumulación es exponencial.
+
+00:25:15.820 --> 00:25:16.840
+Diez cambios podrían ser visibles.
+
+00:25:17.600 --> 00:25:19.860
+Sin cambio se vuelve un ruido imposible de auditar manualmente.
+
+00:25:20.560 --> 00:25:22.140
+Mil cambios se convierten en su estado base.
+
+00:25:22.960 --> 00:25:25.400
+A esa escala las organizaciones dejan de preguntar si se han desviado.
+
+00:25:25.840 --> 00:25:27.320
+Empiezan a preguntar qué tan grande es la desviación.
+
+00:25:27.320 --> 00:25:29.200
+El momento de descubrimiento suele ser brutal.
+
+00:25:29.720 --> 00:25:30.640
+Llega una auditoría de cumplimiento.
+
+00:25:31.160 --> 00:25:35.100
+Sus requisitos normativos establecen que la infraestructura debe coincidir con su arquitectura documental.
+
+00:25:35.760 --> 00:25:38.600
+Un auditor compara su diseño aprobado con lo que realmente está desplegado.
+
+00:25:39.020 --> 00:25:40.080
+La brecha es catastrófica.
+
+00:25:40.780 --> 00:25:42.540
+No está en un solo recurso, sino en el conjunto.
+
+00:25:43.460 --> 00:25:46.160
+El 50% de sus reglas de red no coinciden con el diagrama de topología.
+
+00:25:46.700 --> 00:25:49.720
+Las políticas de acceso tienen excepciones que contradicen su estándar de privilegio mínimo.
+
+00:25:50.160 --> 00:25:53.220
+Los grupos de seguridad tienen reglas que abren superficies de ataque que ni sabía existían.
+
+00:25:53.220 --> 00:25:55.500
+La auditoría descubre lo único que usted no quería saber.
+
+00:25:56.220 --> 00:25:58.560
+Su infraestructura real no se parece en nada a su infraestructura prevista.
+
+00:25:59.080 --> 00:26:00.600
+Lo que convierte esto en una epidemia es el mecanismo.
+
+00:26:01.120 --> 00:26:03.400
+Los mismos impulsores producen la desviación en cada organización.
+
+00:26:03.700 --> 00:26:04.960
+Los mismos puntos ciegos ocultos.
+
+00:26:05.120 --> 00:26:06.600
+El mismo momento de descubrimiento la se acalera.
+
+00:26:07.100 --> 00:26:09.800
+Este patrón se repite en todas las industrias y plataformas de nube,
+
+00:26:10.100 --> 00:26:11.880
+independientemente del tamaño de la organización.
+
+00:26:12.380 --> 00:26:14.420
+La respuesta regulatoria está cambiando debido a este patrón.
+
+00:26:14.960 --> 00:26:19.440
+Las agencias nacionales de ciberseguridad ahora exigen explícitamente el monitoreo y la remediación continua de la desviación.
+
+00:26:19.720 --> 00:26:21.660
+Entiende lo que las organizaciones están aprendiendo por las malas.
+
+00:26:21.660 --> 00:26:25.240
+Los estándares estáticos no tienen sentido si no puede aplicarlos cada día.
+
+00:26:25.900 --> 00:26:29.780
+El cumplimiento de IPA no importa si una configuración de cifrado se desvió hace tres meses y nadie lo notó.
+
+00:26:30.260 --> 00:26:34.920
+El aislamiento de red de PCI DSS no importa si una regla de NSG fue modificada y olvidada.
+
+00:26:35.520 --> 00:26:40.440
+Los controles SOC 2 no importan si las excepciones de políticas de identidad se han acumulado más allá de lo que cualquiera recuerda.
+
+00:26:40.860 --> 00:26:42.020
+El modo de gobernanza tiene que cambiar.
+
+00:26:42.400 --> 00:26:45.820
+Debemos alejarnos de los estándares estáticos y los documentos que describen cómo deberían ser las cosas.
+
+00:26:46.280 --> 00:26:48.180
+Necesitamos una aplicación continua y variación en tiempo.
+
+00:26:48.780 --> 00:26:51.640
+Necesitamos remediación automatizada que detecte la desviación del momento en que ocurre.
+
+00:26:51.820 --> 00:26:53.120
+No meses después durante una auditoría.
+
+00:26:53.620 --> 00:26:54.760
+Este cambio ya no es opcional.
+
+00:26:55.620 --> 00:26:58.060
+Es el precio de operar infraestructura en la nube a gran escala.
+
+00:26:58.800 --> 00:27:04.860
+La alternativa es una organización donde la gobernanza es teórica y el cumplimiento es solo una sorpresa incómoda esperando ser descubierta.
+
+00:27:06.260 --> 00:27:08.920
+Aquí es donde el modelo de infraestructura como código se vuelve innegociable.
+
+00:27:09.580 --> 00:27:11.240
+IAC como el plano de control de gobernanza.
+
+00:27:11.700 --> 00:27:14.580
+La infraestructura como código no es solo una forma más rápida de implementar recursos.
+
+00:27:14.920 --> 00:27:16.420
+Eso es lo que piensa la gente cuando se encuentra con ella.
+
+00:27:16.880 --> 00:27:21.080
+Venir control de versiones y los pipelines de CISEL piensan que se trata de implementar cambios más rápido.
+
+00:27:21.620 --> 00:27:23.080
+Es cierto, pero no es por eso que el modelo gana.
+
+00:27:23.580 --> 00:27:27.080
+Ya se gana porque es el único mecanismo que hace posible la gobernanza a escala.
+
+00:27:27.560 --> 00:27:28.920
+Piensa en lo que es realmente la gobernanza.
+
+00:27:29.460 --> 00:27:30.340
+No es una persona en un comité.
+
+00:27:30.800 --> 00:27:33.760
+La gobernanza es un sistema que traduce la intención de la política en comportamiento real.
+
+00:27:33.760 --> 00:27:42.740
+Si una política dice que todas las bases de datos deben estar cifradas, la gobernanza es el mecanismo que asegura que así sea funciona hoy, funciona mañana y funciona cuando un nuevo ingeniero se une al equipo.
+
+00:27:43.180 --> 00:27:45.000
+Es la automatización la que hace que la política se mantenga.
+
+00:27:45.460 --> 00:27:47.320
+Sin IAC, la gobernanza es solo aspiracional.
+
+00:27:47.860 --> 00:27:49.300
+Escribe una política y espera que la gente la siga.
+
+00:27:49.760 --> 00:27:52.720
+Te audita trimestralmente y descubre violaciones que tiene que corregir manualmente.
+
+00:27:53.240 --> 00:27:54.240
+Usted espera que no va a suceder.
+
+00:27:54.640 --> 00:27:55.800
+¿Esto es la gobernanza como una puerta?
+
+00:27:56.100 --> 00:28:00.540
+Es un punto de control que ralentice el cambio con la esperanza de detectar violaciones antes de que lleguen a producción.
+
+00:28:00.540 --> 00:28:03.700
+Con IAC, la gobernanza se convierte en una propiedad del código mismo.
+
+00:28:04.580 --> 00:28:09.200
+Azure Policy puede evaluar su código antes de la implementación y rechazar cambios que violen su base de seguridad.
+
+00:28:09.780 --> 00:28:14.280
+La detección de desviaciones puede escanear su entorno continuamente para mostrar cualquier desviación de su estado declarado.
+
+00:28:14.980 --> 00:28:19.220
+La remediación automatizada puede entonces corregir esas desviaciones sin esperar a que un humano actúe.
+
+00:28:19.340 --> 00:28:21.400
+Esto requiere tres capas distintas trabajando juntas.
+
+00:28:21.860 --> 00:28:23.380
+Los controles estructurales forman la base.
+
+00:28:23.900 --> 00:28:26.260
+Estas son zonas de aterrizaje en la NISONS y grupos de NISONS.
+
+00:28:26.260 --> 00:28:26.920
+No son políticas.
+
+00:28:27.400 --> 00:28:28.520
+Son barandías arquitectónicas.
+
+00:28:28.520 --> 00:28:31.880
+Hacen que ciertas configuraciones sean estructuralmente imposibles.
+
+00:28:32.340 --> 00:28:35.240
+Si configura grupos de administración para reflejar sus unidades de negocio,
+
+00:28:35.320 --> 00:28:37.960
+se vuelve técnicamente más difícil que la configuración es insegura.
+
+00:28:38.360 --> 00:28:41.400
+Una cuenta de almacenamiento en la suscripción incorrecta chocará con un límite de permiso.
+
+00:28:41.940 --> 00:28:45.000
+Un grupo de recursos fuera de la zona de aterrizaje aprobada simplemente no puede ser creado.
+
+00:28:45.220 --> 00:28:46.900
+La arquitectura misma hace cumplir su intención.
+
+00:28:47.460 --> 00:28:49.060
+La política como código la capa activa.
+
+00:28:49.460 --> 00:28:52.540
+Las definiciones de Azure Policy codifican lo que está permitido y lo que está prohibido.
+
+00:28:52.540 --> 00:28:55.400
+Estas son reglas que se ejecutan durante y después de la migración.
+
+00:28:56.280 --> 00:28:59.420
+Una política puede exigir que todas las cuentas de almacenamiento tengan deshabilitado al acceso público.
+
+00:28:59.940 --> 00:29:03.820
+Cuando alguien intente implementar una cuenta de almacenamiento con acceso público, la política lo bloquea.
+
+00:29:04.600 --> 00:29:07.640
+Si alguien lo habilita manualmente después, la detección lo nota y lo revierte.
+
+00:29:08.120 --> 00:29:09.680
+La aplicación operativa cierra el ciclo.
+
+00:29:10.080 --> 00:29:13.340
+Esto incluye filtros de CICD que escanean el código antes de que esté activo.
+
+00:29:13.840 --> 00:29:16.840
+Implica integrar herramientas de revisión de código que marcan infracciones pronto.
+
+00:29:16.840 --> 00:29:21.140
+Necesitas escaneo continuo del entorno activo y paneles que muestren desviaciones.
+
+00:29:21.940 --> 00:29:24.580
+Necesitas un sistema de tickets automático que envíe las infracciones al equipo correcto.
+
+00:29:25.120 --> 00:29:26.280
+El sistema no solo aplica norma.
+
+00:29:26.840 --> 00:29:28.400
+Hace que esa aplicación sea visible y rastreable.
+
+00:29:29.460 --> 00:29:32.060
+Cuando la infraestructura es código, todo el proceso se transforma.
+
+00:29:32.520 --> 00:29:34.060
+La gestión de cambios se convierte en una revisión de código.
+
+00:29:34.500 --> 00:29:35.580
+No esperas un comité de aprobación.
+
+00:29:36.320 --> 00:29:38.340
+Envías una solicitud de integración para que tu colega la revise.
+
+00:29:38.940 --> 00:29:42.160
+Ellos buscan implicaciones de seguridad y validan el cambio según la política.
+
+00:29:42.160 --> 00:29:47.760
+Esto es mucho más rápido que la gestión tradicional y cada decisión queda en el historial de Git de Git.
+
+00:29:47.980 --> 00:29:49.740
+Las pistas de auditoría se vuelven tu historial de confirmación.
+
+00:29:50.060 --> 00:29:52.500
+Si necesitas saber quién cambió algo, la respuesta está en los comentarios.
+
+00:29:52.900 --> 00:29:56.020
+Cada combinación incluye un mensaje y cada cambio se atribuye a una persona.
+
+00:29:56.900 --> 00:29:58.940
+Revertir ya no es un proceso de recuperación complejo.
+
+00:29:59.200 --> 00:30:00.000
+Es un Revert de Git.
+
+00:30:00.500 --> 00:30:02.180
+Despliegas la versión anterior y listo.
+
+00:30:02.500 --> 00:30:03.640
+El modelo de gobernanza directo.
+
+00:30:04.000 --> 00:30:05.160
+Declaras tu intención en el código.
+
+00:30:05.600 --> 00:30:06.960
+Lo ejecutas a través de tu motor de política.
+
+00:30:07.240 --> 00:30:08.540
+Lo despliegas mediante tu canalización.
+
+00:30:08.920 --> 00:30:11.100
+Monitoreas desviaciones y corriges infracciones automáticamente.
+
+00:30:11.100 --> 00:30:14.620
+Este modelo solo funciona si el código base es legible y mantenible.
+
+00:30:15.140 --> 00:30:16.400
+Por eso Bicep es tan importante.
+
+00:30:16.860 --> 00:30:19.880
+La gobernanza escala requiere código que la gente pueda entender y revisar.
+
+00:30:20.660 --> 00:30:23.500
+El código de infraestructura complejo y verboso se vuelve invisible para la gobernanza.
+
+00:30:24.460 --> 00:30:27.720
+Nadie lee un div JSON masivo de ARM para hallar una falla de seguridad,
+
+00:30:27.880 --> 00:30:30.160
+pero una plantilla clara de Bicep sí puede revisarse.
+
+00:30:31.160 --> 00:30:33.160
+Lo entienden, lo que hace que la gobernanza sea real.
+
+00:30:34.000 --> 00:30:37.100
+Y eso no lleva al futuro, porque la infraestructura como código será transformada por la IA.
+
+00:30:37.100 --> 00:30:39.320
+Problema de los agentes de IA.
+
+00:30:39.480 --> 00:30:41.120
+¿Por qué el código escrito por humanos podría desaparecer?
+
+00:30:41.420 --> 00:30:42.320
+Hemos construido cimiento.
+
+00:30:42.800 --> 00:30:45.060
+La infraestructura como código es en plan Bicep es elegible.
+
+00:30:45.440 --> 00:30:47.480
+La gobernanza es posible cuando la infraestructura es código.
+
+00:30:47.880 --> 00:30:48.400
+Es el sistema de función.
+
+00:30:48.860 --> 00:30:49.920
+Pero ahora llega la disrupción.
+
+00:30:50.440 --> 00:30:54.140
+Los agentes de IA generan código de infraestructura a partir de descripciones naturales.
+
+00:30:54.800 --> 00:30:57.700
+Describes lo que quieres y el agente sintetiza una plantilla completa.
+
+00:30:57.700 --> 00:31:02.080
+Crear un clúster de Kubernetes de alta disponibilidad con redes privadas,
+
+00:31:02.440 --> 00:31:05.620
+identidad gestionada y monitoreo se vuelve un archivo Bicep en segundos.
+
+00:31:06.540 --> 00:31:07.240
+No es un esqueleto.
+
+00:31:07.580 --> 00:31:09.200
+Es un punto de partida que requiere completar manuente.
+
+00:31:09.640 --> 00:31:11.180
+Es una plantilla funcional y desplegable.
+
+00:31:11.720 --> 00:31:12.300
+Esto es potente.
+
+00:31:12.720 --> 00:31:14.220
+Una velocidad así cambia lo que es posible.
+
+00:31:14.960 --> 00:31:18.180
+El ingeniero deja de cambiar de contexto entre documentación, el portal y editores.
+
+00:31:18.900 --> 00:31:19.700
+Describen su intención.
+
+00:31:19.940 --> 00:31:21.420
+El agente genera la implementación.
+
+00:31:21.840 --> 00:31:22.440
+Ellos la revisan.
+
+00:31:22.820 --> 00:31:23.360
+Ellos la desplegan.
+
+00:31:23.960 --> 00:31:24.960
+La fricción desaparece.
+
+00:31:24.960 --> 00:31:27.900
+Pero el poder sin límites genera nuevos problemas.
+
+00:31:28.440 --> 00:31:29.460
+La investigación es clara.
+
+00:31:30.080 --> 00:31:35.000
+Los LLM no generan código de infraestructura seguro en más del 40% de las tareas del mundo real.
+
+00:31:35.520 --> 00:31:36.480
+No son errores de síntesis.
+
+00:31:36.920 --> 00:31:38.740
+No son fallos que detecten las herramientas nativas.
+
+00:31:39.240 --> 00:31:40.140
+Son fallos de seguridad.
+
+00:31:40.680 --> 00:31:43.220
+Brechas donde el código es técnicamente válido y desplegable.
+
+00:31:43.620 --> 00:31:45.100
+Pero deja la infraestructura expuesta.
+
+00:31:45.540 --> 00:31:46.420
+Los patrones son constantes.
+
+00:31:47.320 --> 00:31:48.760
+Valores predeterminados permisivos.
+
+00:31:48.900 --> 00:31:52.160
+Una cuenta de almacenamiento desplegada con acceso público cuando lo ideal es privado.
+
+00:31:52.160 --> 00:31:56.860
+Una política IAM que otorga permisos amplios cuando se requiere el mínimo privilegio.
+
+00:31:56.980 --> 00:32:00.320
+Una base de datos encifrado porque el agente asumió que los ajustes por defecto bastaban.
+
+00:32:00.680 --> 00:32:03.400
+Un grupo de seguridad con reglas abiertas para pruebas que nunca se restringieron.
+
+00:32:04.080 --> 00:32:04.800
+Son errores cerratores.
+
+00:32:05.240 --> 00:32:08.980
+Son fallos sistemáticos en cómo los modelos de IA razonan sobre las restricciones de seguridad.
+
+00:32:09.220 --> 00:32:10.900
+El problema es más profundo que la simple falta de completar.
+
+00:32:11.320 --> 00:32:13.160
+Las herramientas de validación no detectan estos fallos.
+
+00:32:13.680 --> 00:32:16.100
+Cuando ejecutas una validación en código generado por IA, esta pasa.
+
+00:32:16.720 --> 00:32:18.620
+Cuando ejecutas un plan, muestran los cambios propuestos.
+
+00:32:19.260 --> 00:32:20.280
+Ambas operaciones sin táxis.
+
+00:32:20.280 --> 00:32:23.320
+Ambas verifican que el código sea estructuralmente correcto.
+
+00:32:23.640 --> 00:32:25.580
+Ninguna comprueba si la infraestructura resultante es segura.
+
+00:32:26.280 --> 00:32:27.840
+La validación confirma la validez del JSON.
+
+00:32:28.500 --> 00:32:31.080
+Un plan te muestra el estado deseado y lo compara con el actual.
+
+00:32:31.760 --> 00:32:34.920
+Pero ninguna herramienta evalúa si ese estado implementa tu base de seguridad,
+
+00:32:35.100 --> 00:32:39.260
+si cumple con los requisitos de cumplimiento o si deja superficies de ataque expuestas.
+
+00:32:40.140 --> 00:32:41.360
+El agente da una cuenta de almacenamiento.
+
+00:32:41.780 --> 00:32:43.160
+El código es sintácticamente correcto.
+
+00:32:43.160 --> 00:32:48.780
+El plan muestra que el recurso se creará, la validación pasa y la cuenta resultante permite acceso público a blobs
+
+00:32:48.780 --> 00:32:52.460
+porque el modelo de la gente no codificó una preferencia fuerte por el acceso privado por defecto.
+
+00:32:53.520 --> 00:32:54.220
+Esto es peligroso, ¿no?
+
+00:32:54.220 --> 00:32:55.800
+Porque los humanos sean inmunes a los errores.
+
+00:32:56.520 --> 00:32:57.800
+Los humanos cometen los mismos errores.
+
+00:32:58.000 --> 00:33:00.280
+Pero si entienden lo que hacen, aplican su criterio.
+
+00:33:00.280 --> 00:33:04.400
+Un ingeniero de infraestructura experimentado lee una plantilla y pregunta ¿por qué está esto abierto?
+
+00:33:04.900 --> 00:33:05.420
+Debería estar.
+
+00:33:06.260 --> 00:33:10.460
+Un agente de IA genera códigos siguiendo patrones estadísticos en los datos de entrenamiento,
+
+00:33:11.000 --> 00:33:13.320
+no razonando sobre tus requisitos de seguridad específicos.
+
+00:33:13.880 --> 00:33:16.020
+El riesgo se agrava a medida que los agentes son más capaces.
+
+00:33:16.860 --> 00:33:21.520
+A medida que escriben más código, manejan escenarios complejos y se integran más en tu flujo de despliegue,
+
+00:33:21.680 --> 00:33:24.680
+los humanos se alejan más de entender qué hace realmente el código.
+
+00:33:25.980 --> 00:33:29.960
+Confías en el agente, revisas el código, pero tu revisión busca arquitectura y funcionalidad,
+
+00:33:29.960 --> 00:33:31.500
+no cada brecha de seguridad oculta.
+
+00:33:32.140 --> 00:33:34.660
+Lo despliegas, la plantilla funciona y la infraestructura opera.
+
+00:33:35.820 --> 00:33:38.980
+Meses después, un análisis de seguridad señala la superficie de acceso expuesta.
+
+00:33:39.240 --> 00:33:41.180
+Aquí es donde la gobernanza se vuelve absolutamente crítica.
+
+00:33:41.640 --> 00:33:44.220
+La premisa que hemos estado construyendo, que el código es la fuente de la verdad,
+
+00:33:44.340 --> 00:33:46.740
+que las políticas pueden validarlo y que la gobernanza se vuelve posible,
+
+00:33:47.160 --> 00:33:48.440
+todo eso depende de una sola cosa.
+
+00:33:49.300 --> 00:33:51.620
+El humano retiene la autoridad final sobre lo que se implementa.
+
+00:33:52.140 --> 00:33:53.360
+El humano entiende la intención.
+
+00:33:53.580 --> 00:33:56.440
+El humano es dueño de la decisión de aceptar el código generado o rechazarlo.
+
+00:33:57.420 --> 00:33:59.860
+Los agentes de IA deben operar dentro de las barras de políticas.
+
+00:34:00.480 --> 00:34:02.440
+No de forma autónoma, no con permisos amplios
+
+00:34:02.440 --> 00:34:05.060
+y con la confianza de tomar decisiones de seguridad sin supervisión.
+
+00:34:05.700 --> 00:34:06.680
+Ellos generan propuestas.
+
+00:34:06.940 --> 00:34:09.980
+Las políticas validan esas propuestas y los humanos revisan el resultado validado.
+
+00:34:10.560 --> 00:34:12.340
+El CICD aplica solo lo que ha sido aprobado.
+
+00:34:12.580 --> 00:34:15.500
+Esto no es pesimismo sobre la IA, es claridad sobre lo que requiere la gobernanza.
+
+00:34:15.900 --> 00:34:17.460
+El futuro no es la IA reemplazando a los humanos.
+
+00:34:18.060 --> 00:34:20.960
+El futuro es la IA generando intención y los humanos gobernando las políticas.
+
+00:34:21.620 --> 00:34:22.680
+El modelo de barreras.
+
+00:34:22.960 --> 00:34:24.520
+¿Cómo deben ser limitados los agentes de IA?
+
+00:34:24.520 --> 00:34:28.600
+La brecha entre la capacidad de la IA y el control de gobernanza se reduce al aplicar
+
+00:34:28.600 --> 00:34:29.980
+un patrón arquitectónico específico.
+
+00:34:30.160 --> 00:34:32.480
+No una herramienta, ni un parche, sino un modelo operativo.
+
+00:34:33.340 --> 00:34:34.460
+El patrón es sencillo en teoría.
+
+00:34:35.080 --> 00:34:36.660
+Un agente genera código de infraestructura.
+
+00:34:36.940 --> 00:34:38.420
+Ese código fluye a través de la validación.
+
+00:34:38.560 --> 00:34:42.000
+Un humano lo revisa y los motores de política lo evalúan contra las restricciones organizacionales.
+
+00:34:42.300 --> 00:34:44.100
+Si pasa todos los filtros, el CICD lo aplica.
+
+00:34:44.600 --> 00:34:45.940
+Si falla en cualquier punto, se detiene.
+
+00:34:46.300 --> 00:34:49.840
+Esto crea una cadena de decisión, donde la automatización amplifica la intención humana
+
+00:34:49.840 --> 00:34:50.760
+en lugar de reemplazarla.
+
+00:34:51.260 --> 00:34:53.400
+La política como código es la capa de cumplimiento crítico.
+
+00:34:53.900 --> 00:34:57.440
+Azure Policy, Open Policy Agent, Sentinel, reglas personalizadas y escritas en cualquier
+
+00:34:57.440 --> 00:34:58.800
+lenguaje que prefiera su organización.
+
+00:34:59.620 --> 00:35:01.340
+Estas no son directrices aspiracionales.
+
+00:35:01.420 --> 00:35:03.380
+Son reglas ejecutables que se ejecutan automáticamente.
+
+00:35:03.940 --> 00:35:06.140
+Un agente propone una configuración de cuenta de almacenamiento.
+
+00:35:06.460 --> 00:35:07.540
+El motor de políticas le evalúa.
+
+00:35:07.540 --> 00:35:10.380
+La política dice que el acceso público a blobs debe estar deshabilitado.
+
+00:35:11.000 --> 00:35:13.340
+La configuración propuesta tiene el acceso público habilita.
+
+00:35:13.700 --> 00:35:14.600
+La política la rechaza.
+
+00:35:14.600 --> 00:35:16.880
+La propuesta del agente nunca llega al revisor humano.
+
+00:35:17.740 --> 00:35:19.200
+El sistema detectó la violación automáticamente.
+
+00:35:19.860 --> 00:35:21.920
+Esto funciona porque las políticas operan a velocidad del man.
+
+00:35:22.120 --> 00:35:23.600
+No requieren atención humana.
+
+00:35:23.820 --> 00:35:24.840
+No ralentizan el flujo de trabajo.
+
+00:35:25.260 --> 00:35:27.840
+Simplemente filtran las propuestas antes que lleguen al punto de decisión humana.
+
+00:35:29.060 --> 00:35:31.240
+Un agente genera 500 configuraciones potenciales.
+
+00:35:31.940 --> 00:35:34.720
+La validación de políticas elimina a las 300 que violan su línea base.
+
+00:35:35.120 --> 00:35:37.500
+El humano revisa a las 200 que pasaron la validación.
+
+00:35:38.180 --> 00:35:41.180
+Su capacidad de revisión se preserva mientras la salida del agente es restringida.
+
+00:35:41.480 --> 00:35:42.620
+Los agentes pueden proponer cambios.
+
+00:35:43.080 --> 00:35:44.420
+Las políticas determinan lo que está permitido.
+
+00:35:44.780 --> 00:35:45.780
+Esa es la división de responsabilidades.
+
+00:35:46.320 --> 00:35:48.300
+El agente no necesita entender toda su postura de seguridad.
+
+00:35:48.700 --> 00:35:50.540
+El agente no necesita conocer cada requisito de cumplimiento.
+
+00:35:51.020 --> 00:35:52.360
+El agente genera infraestructura plausible.
+
+00:35:52.960 --> 00:35:54.420
+Las políticas codifican su restricción.
+
+00:35:54.720 --> 00:35:58.020
+El sistema impone la alineación sin requerir que el agente sea un experto en gobernanza.
+
+00:35:58.800 --> 00:36:02.380
+Este diseño mantiene al humano en control mientras captura las ganancias de productividad de la IA.
+
+00:36:02.380 --> 00:36:04.780
+Este no está confiando el agente en la toma de decisiones de seguridad.
+
+00:36:05.380 --> 00:36:09.400
+Utilizas el agente para la velocidad de síntesis mientras las políticas protegen contra configuraciones incorrectas.
+
+00:36:09.940 --> 00:36:11.360
+Obtienes el beneficio sin el riesgo.
+
+00:36:11.860 --> 00:36:14.100
+El acceso de privilegio mínimo para los agentes no es negociable.
+
+00:36:14.520 --> 00:36:15.820
+Nunca deben tener permisos amplios.
+
+00:36:16.340 --> 00:36:18.880
+Nunca deben tener credenciales de larga duración que persistan entre sesión.
+
+00:36:19.540 --> 00:36:23.360
+Cada ejecución del agente opera con un acceso específico limitado para esa tarea concreta.
+
+00:36:24.280 --> 00:36:30.000
+Un agente que genera una cuenta de almacenamiento obtiene credenciales que permiten crear cuentas y una suscripción específica.
+
+00:36:30.000 --> 00:36:36.340
+No permisos de nube más amplios, ni para modificar políticas de acceso o reglas de red solo el acceso necesario para hacer lo que le pediste.
+
+00:36:37.300 --> 00:36:40.800
+Cada acción que toma el agente debe registrarse, rastrearse y auditarse.
+
+00:36:41.020 --> 00:36:44.300
+No solo el código final desplegado, sino toda la cadena de decisiones.
+
+00:36:44.400 --> 00:36:45.340
+¿Qué herramientas invocó?
+
+00:36:45.940 --> 00:36:47.060
+¿Qué parámetros se pasaron?
+
+00:36:47.380 --> 00:36:48.920
+¿Qué reglas de validación se aplicaron?
+
+00:36:49.220 --> 00:36:50.220
+¿Qué produjo cada paso?
+
+00:36:50.500 --> 00:36:52.840
+¿Y qué revisó o decidió el humano?
+
+00:36:53.420 --> 00:36:54.320
+Esto genera visibilidad.
+
+00:36:55.060 --> 00:36:59.160
+Si algo sale mal, puedes rastrear el razonamiento del agente y encontrar dónde ocurrió el fallo.
+
+00:36:59.160 --> 00:37:02.820
+Las organizaciones comienzan a implementar lo que equivalen a firewalls para agentes,
+
+00:37:02.980 --> 00:37:05.500
+proxys de modelos que se sitúan entre el agente y tu entorno en la nube.
+
+00:37:05.740 --> 00:37:07.700
+Los proxys interceptan las llamadas herramientas.
+
+00:37:07.960 --> 00:37:10.200
+Verifican que el agente solo utilice herramientas aprobadas.
+
+00:37:10.640 --> 00:37:13.140
+Aseguran que los comandos permanezcan dentro del alcance asignado al agente.
+
+00:37:13.460 --> 00:37:19.540
+Inyectan registros, aplican límites de velocidad y pueden detectar si un agente se comporta de forma anómala para detenerlo antes de que cause daños.
+
+00:37:21.040 --> 00:37:22.040
+Este es el patrón emergente.
+
+00:37:22.660 --> 00:37:27.020
+Aislamiento por defecto, permisos minimizados, cada acción registrada, políticas aplicadas y supervisión humana preservada.
+
+00:37:27.240 --> 00:37:28.960
+El principio de gobernanza es fundamental.
+
+00:37:29.540 --> 00:37:32.320
+La automatización aumenta el riesgo a menos que incremente el control proporcional.
+
+00:37:32.760 --> 00:37:35.760
+Cuando automatizas un proceso, amplificas el impacto de los errores.
+
+00:37:36.280 --> 00:37:38.220
+Una persona que comete un error afecta un despliegue.
+
+00:37:38.780 --> 00:37:40.820
+Un agente que comete un error a escala afecta a cientos.
+
+00:37:41.460 --> 00:37:45.620
+La única forma de aceptar esa amplificación es crear un control proporcional a la automatización.
+
+00:37:46.500 --> 00:37:50.920
+Más visibilidad, restricciones más estrictas, detección más rápida y remediación automática estamos a salvo.
+
+00:37:51.880 --> 00:37:54.940
+Este modelo transforma la idea de un problema de confianza a un problema de gobernanza.
+
+00:37:54.940 --> 00:37:58.440
+No tienes que confiar en el agente, tienes que diseñar una gobernanza que haga irrelevante la confianza.
+
+00:37:58.860 --> 00:38:00.880
+El agente no puede causar daño porque el sistema no se lo permite.
+
+00:38:01.360 --> 00:38:02.620
+De ahí proviene la verdadera seguridad.
+
+00:38:03.160 --> 00:38:06.220
+La elección estratégica Bicep frente a Terraform en un mundo nativo de IA.
+
+00:38:06.740 --> 00:38:11.060
+Para 2026, el mundo de infraestructura como código finalmente se ha asentado en un ritmo predecible.
+
+00:38:11.500 --> 00:38:12.780
+No es una lucha en la que el ganador se lleva.
+
+00:38:13.120 --> 00:38:14.340
+En cambio, vemos una división clara.
+
+00:38:14.800 --> 00:38:15.860
+Terraform domina la multinube.
+
+00:38:16.200 --> 00:38:17.540
+Bicep domina el entorno nativo de ASCO.
+
+00:38:17.820 --> 00:38:21.940
+Estas herramientas ya no compiten realmente por el mismo título porque ocupan posiciones estratégicas diferentes.
+
+00:38:22.500 --> 00:38:24.600
+La elección que haces no se trata de qué sintaxis prefieres.
+
+00:38:25.100 --> 00:38:28.220
+Es una decisión comercial sobre lo que su organización realmente intenta gestionar.
+
+00:38:29.020 --> 00:38:32.100
+Terraform es el estándar para empresas con una verdadera estrategia multinube.
+
+00:38:32.100 --> 00:38:36.440
+Se trata de organizaciones que ejecutan cargas de trabajo en AWS, GCP y Azure simultáneamente.
+
+00:38:36.440 --> 00:38:41.340
+Necesitan gestionar infraestructura de terceros como GitHub o Datadoc junto con sus recursos en la nube.
+
+00:38:42.360 --> 00:38:48.400
+Cuando aprovisionas clústeres de Kubernetes en tres plataformas diferentes u orquestas servicios que no encajan en un solo ecosistema,
+
+00:38:48.720 --> 00:38:50.140
+Terraform es la única opción lógica.
+
+00:38:50.780 --> 00:38:52.840
+Te ofrece una capa unificada única para todo.
+
+00:38:53.740 --> 00:38:57.300
+Obtienes un lenguaje, un flujo de trabajo y un conjunto de controles para todo el mapa.
+
+00:38:57.520 --> 00:39:01.400
+Eso es increíblemente valioso cuando tu infraestructura abarca diferentes continentes y proveedores.
+
+00:39:02.040 --> 00:39:05.080
+Bicep es la opción para las organizaciones que han apostado todo por Azure.
+
+00:39:06.440 --> 00:39:11.560
+No es necesariamente mejor a nivel técnico, pero ofrece algo que Terraform no puede, una profunda integración nativa.
+
+00:39:13.180 --> 00:39:15.340
+Obtienes soporte desde el primer día para cada nuevo servicio de Azure.
+
+00:39:15.940 --> 00:39:19.380
+Existe una línea directa entre el portal de Azure, la CLI y el propio lenguaje Bicep.
+
+00:39:20.020 --> 00:39:23.100
+Cuando Azure lanza una nueva función, esta aparece inmediatamente en Bicep,
+
+00:39:23.180 --> 00:39:25.340
+mientras que el proveedor de Terraform suele tener que ponerse al día.
+
+00:39:25.780 --> 00:39:27.820
+Ese retraso importa cuando estás construyendo la vanguardia.
+
+00:39:28.360 --> 00:39:30.880
+Bicep también encaja perfectamente en el modelo de gobernanza de Azure.
+
+00:39:30.880 --> 00:39:36.280
+Tus zonas de aterrizaje se construyen en Bicep y tu política como código fluye naturalmente a través de la política de Azure.
+
+00:39:36.760 --> 00:39:39.880
+La elección depende menos de lo que pueden hacer las herramientas y más de hacia dónde te dirigen.
+
+00:39:40.480 --> 00:39:42.980
+Para los comercios exclusivos de Azure, Bicep ofrece simplicidad operativa.
+
+00:39:43.360 --> 00:39:44.600
+No estás pagando un impuesto por la multinú.
+
+00:39:44.900 --> 00:39:49.020
+No tienes que mantener un modelo de proveedor que intente traducir conceptos de Azure a un lenguaje genérico.
+
+00:39:49.700 --> 00:39:54.380
+Escribes directamente sobre el modelo de recursos de Azure y esa simplicidad compensa cuando observas tu gobernanza.
+
+00:39:55.200 --> 00:39:58.540
+Tus marcos de políticas y controles de acceso se alinean perfectamente con la plataforma.
+
+00:39:59.320 --> 00:40:01.800
+No hay capa de traducción ni falta de coincidencia en cómo funcionan las cosas.
+
+00:40:02.480 --> 00:40:04.040
+Para los equipos multinúbe, el equilibrio es diferente.
+
+00:40:04.580 --> 00:40:08.060
+Aceptas un poco de fricción en una sola nube para poder tener consistencia en todas ellas.
+
+00:40:08.860 --> 00:40:11.860
+El modelo unificado es más importante que estar perfectamente alineado con un solo proveedor.
+
+00:40:12.440 --> 00:40:13.800
+Estás optimizando para la obesidad de Azure.
+
+00:40:14.260 --> 00:40:16.120
+Estás optimizando para la consistencia organizacional.
+
+00:40:16.780 --> 00:40:18.200
+Cambiar entre estas herramientas es costoso.
+
+00:40:18.800 --> 00:40:20.280
+La mayoría de las empresas realmente no cambian.
+
+00:40:20.280 --> 00:40:24.440
+Simplemente se estandarizan una herramienta para lo que ya tienen y luego toman nuevas decisiones para nuevos proyectos.
+
+00:40:25.060 --> 00:40:29.140
+Si una empresa ejecuta plantillas ARM y Terraform al mismo tiempo, normalmente no consolidan todo.
+
+00:40:29.760 --> 00:40:34.120
+Simplemente deciden que los nuevos servicios nativos de la nube vayan en BSEP, mientras que los componentes entre nubes vayan en Terraform.
+
+00:40:34.420 --> 00:40:38.120
+Prefieren vivir con dos cadenas de herramientas antes que pagar el costo masivo de una migración completa.
+
+00:40:38.680 --> 00:40:40.480
+La llegada de OpenTofu también cambió los cálculos.
+
+00:40:40.640 --> 00:40:44.920
+Aquí es una bifurcación de Terraform gobernada por la comunidad y totalmente de código abierto.
+
+00:40:44.920 --> 00:40:50.660
+Cuando HashiCorp cambió la licencia de Terraform en 2023, puso a muchos nerviosos sobre la dependencia de un proveedor.
+
+00:40:51.520 --> 00:40:54.480
+No querían depender de una licencia propietaria para toda su infraestructura.
+
+00:40:55.800 --> 00:40:56.760
+OpenTofu solucionó.
+
+00:40:57.160 --> 00:41:00.860
+Demostró que el modelo de Terraform podía existir sin ser rehén de las decisiones de una empresa.
+
+00:41:01.520 --> 00:41:04.660
+Esto facilitó que las organizaciones se comprometieran con el modelo a largo plazo.
+
+00:41:05.500 --> 00:41:07.780
+Suas estrategias híbridas son ahora el estándar para las grandes empresas.
+
+00:41:08.280 --> 00:41:09.460
+Terraform se encarga de los cimientos.
+
+00:41:09.920 --> 00:41:12.740
+Gestiona las redes, los servicios compartidos y los componentes entre nubes.
+
+00:41:12.740 --> 00:41:16.680
+VCEP maneja los módulos específicos de Azure como cómputo y servicios de datos.
+
+00:41:17.260 --> 00:41:19.420
+Esta división tiene mucho sentido para las personas involucradas.
+
+00:41:19.820 --> 00:41:23.180
+Su equipo de plataforma puede usar Terraform para gestionar el panorama general en toda la empresa.
+
+00:41:23.740 --> 00:41:26.980
+Sus equipos de producto que solo se preocupan por Azure pueden usar VCEP para avanzar rápido.
+
+00:41:27.440 --> 00:41:30.400
+Ambos equipos pueden hablar su lenguaje nativo y avanzar a su propio ritmo.
+
+00:41:31.000 --> 00:41:34.220
+Los agentes de IA generarán código en cualquier lenguaje que les pidas usar.
+
+00:41:35.080 --> 00:41:39.580
+Un agente no le importa si quiere ir en Terraform o en VCEP, simplemente produce co-válido basado en sus estándares.
+
+00:41:39.860 --> 00:41:41.700
+La gobernanza subyacente no cambia.
+
+00:41:41.700 --> 00:41:43.360
+Las políticas siguen validando el trabajo.
+
+00:41:43.780 --> 00:41:45.040
+Sus humanos siguen aprobando los cambios.
+
+00:41:45.280 --> 00:41:47.420
+El plano de control sigue aplicando lo que usted pretendía construir.
+
+00:41:47.780 --> 00:41:51.680
+Esta elección estratégica es vital porque establece la base de su gobernanza para los próximos cinco años.
+
+00:41:52.700 --> 00:41:55.720
+La arquitectura de gobernanza cambió de controles estrictos a modelos operativos.
+
+00:41:56.040 --> 00:41:58.180
+Durante décadas hemos tratado la gobernanza como un filtro restrictivo.
+
+00:41:58.540 --> 00:42:04.680
+Creas un servicio, pasa un comité, revisan una lista, hacen muchas preguntas y luego te dejan pasar o te detienen.
+
+00:42:05.200 --> 00:42:06.620
+Este filtro está diseñado para garantizar.
+
+00:42:06.620 --> 00:42:11.380
+La teoría es que las decisiones lentas llevan a revisiones cuidadosas y las revisiones cuidadosas evitan errores costosos.
+
+00:42:11.840 --> 00:42:14.080
+En ese mundo la fricción se ve como una característica, no como una.
+
+00:42:14.620 --> 00:42:16.300
+Pero ese modelo se rompe cuando intentas escalar.
+
+00:42:16.680 --> 00:42:18.580
+Si gestionas 10 despliegues, un comité está bien.
+
+00:42:18.920 --> 00:42:20.500
+Si gestionas 100 es un cuello de botella.
+
+00:42:20.820 --> 00:42:25.760
+Cuando llegas a miles de despliegues en diferentes unidades de negocio, la gobernanza basada en filtros es imposible de gestionar.
+
+00:42:25.760 --> 00:42:29.020
+Necesitarías tantos comités que toda la empresa dejaría de avanzar.
+
+00:42:29.380 --> 00:42:30.160
+Entonces, ¿qué ocurre, Rerén?
+
+00:42:31.640 --> 00:42:34.840
+El filtro se convierte en un sello automático donde la gente aprueba sin mirar.
+
+00:42:34.920 --> 00:42:37.320
+O peor, los equipos se saltan en el filtro por completo.
+
+00:42:38.280 --> 00:42:43.360
+Dejan de pedir permiso y empiezan a pedir perdón, creando soluciones que ignoran las reglas porque estas son demasiado lentas.
+
+00:42:44.020 --> 00:42:45.040
+El nuevo modelo es diferente.
+
+00:42:45.580 --> 00:42:48.740
+Trata la gobernanza como un modelo operativo integrado en el trabajo mismo.
+
+00:42:48.740 --> 00:42:50.760
+No es un filtro, es un entorno.
+
+00:42:51.320 --> 00:42:54.200
+Es un sistema de restricciones que hace que el camino correcto sea más fácil.
+
+00:42:54.660 --> 00:42:55.660
+Espera, hace un punto de controversia.
+
+00:42:56.120 --> 00:42:58.480
+Integras la gobernanza en cada paso del flujo de trabajo.
+
+00:42:58.920 --> 00:43:02.100
+Es continuo, automatizado, y en su mayor parte invisible para el desarrollador.
+
+00:43:02.660 --> 00:43:06.940
+Solo ven cuando infringen una política y es ahí cuando el sistema los detiene y explica exactamente por qué.
+
+00:43:07.360 --> 00:43:09.820
+Este es un cambio fundamental en lo que realmente significa la gobernanza.
+
+00:43:10.360 --> 00:43:13.660
+La vieja forma asume que puedes evitar problemas siendo cuidadoso durante una reunión de aprobación.
+
+00:43:14.080 --> 00:43:16.020
+Intentas detectar errores antes de que lleguen a producción.
+
+00:43:16.260 --> 00:43:21.020
+La nueva forma asume que los problemas ocurrirán, por lo que se centra en la detección y corrección.
+
+00:43:21.580 --> 00:43:23.200
+Hace que ciertas cosas sean estructuralmente imposibles.
+
+00:43:23.200 --> 00:43:27.060
+Facilitas el camino correcto y detectas cualquier desviación en el segundo en que ocurre.
+
+00:43:27.480 --> 00:43:29.380
+Este nuevo modelo necesita tres capas funcionales.
+
+00:43:29.460 --> 00:43:30.680
+Primero, tienes control estructural.
+
+00:43:31.200 --> 00:43:33.020
+Esto no se trata de política, se trata de arquitectura.
+
+00:43:33.260 --> 00:43:35.380
+Es como configuras tus grupos de administración y tu suscripción.
+
+00:43:35.380 --> 00:43:38.700
+Si diseña la jerarquía correctamente, algunas infracciones no ni siquiera pueden ocurrir.
+
+00:43:38.940 --> 00:43:42.400
+Una clave de trabajo sensible no puede terminar en el lugar equivocado porque no tendrá las conexiones de red.
+
+00:43:42.660 --> 00:43:46.300
+Una base de datos no puede colocarse en la región incorrecta porque la suscripción no tiene la cuota para ello.
+
+00:43:46.700 --> 00:43:49.480
+La arquitectura en sí detiene el error antes de que alguien siquiera intente cometerlo.
+
+00:43:50.140 --> 00:43:51.160
+Lo siguiente es la política como juego.
+
+00:43:51.540 --> 00:43:54.060
+Esta es la capa de cumplimiento que utiliza herramientas como Azure Policy.
+
+00:43:54.420 --> 00:43:57.160
+Estas reglas se ejecutan automáticamente cada vez que alguien intente implementar algo.
+
+00:43:57.440 --> 00:43:59.560
+Tienen versiones, son comprobables y son definitivas.
+
+00:43:59.560 --> 00:44:04.860
+Si un ingeniero intenta implementar un recurso que infringe una regla, la implementación falla ahí mismo.
+
+00:44:05.400 --> 00:44:07.060
+No falla una semana después durante una auditoría.
+
+00:44:07.580 --> 00:44:09.140
+Falla en el momento en que presionan enviar.
+
+00:44:09.780 --> 00:44:13.420
+Esto convierte a la política de un documento aburrido en un sistema vivo con el que la gente realmente interactúa.
+
+00:44:13.960 --> 00:44:16.440
+Finalmente, tienes el cumplimiento operativo para cerrar el ciclo.
+
+00:44:16.880 --> 00:44:21.720
+Esto significa ejecutar escaneos en tus canales de C y C y D y usar detección de desviación en tu infraestructura en vivo.
+
+00:44:22.200 --> 00:44:26.620
+Si algo cambia y no debería haberlo hecho, el sistema lo corrige automáticamente o alerta al equipo correspondiente.
+
+00:44:26.900 --> 00:44:29.300
+El cumplimiento no espera que un humano note un problema.
+
+00:44:29.840 --> 00:44:32.880
+Siempre está funcionando, siempre observando y siempre verificando la alineación.
+
+00:44:33.440 --> 00:44:36.800
+Cuando juntas estas tres capas, toda la naturaleza de la gobernanza cambia.
+
+00:44:37.220 --> 00:44:40.720
+El equipo de gobernanza ya no es el departamento del no, sino que se convierten en arquitectos.
+
+00:44:41.360 --> 00:44:44.140
+Diseñan sistemas donde el cumplimiento es el camino de menor resistencia.
+
+00:44:44.740 --> 00:44:50.740
+No revisan cada cambio manualmente porque han construido una plataforma donde los cambios inseguros fallan rápido y los seguros avanzan sin problemas.
+
+00:44:51.520 --> 00:44:53.980
+Esto requiere una comprensión profunda tanto de la tecnología como de la persona.
+
+00:44:53.980 --> 00:44:56.860
+Tienes que entender por qué la gente busca excepciones en primer lugar.
+
+00:44:57.460 --> 00:44:59.920
+¿Cuál es la razón de negocio que hace que alguien quiera romper una política?
+
+00:45:00.680 --> 00:45:05.380
+Una vez que lo sabes, puedes rediseñar el entorno para que el objetivo comercial y el de la política apunten hacia el mismo lado.
+
+00:45:06.020 --> 00:45:08.480
+Aquí es donde vemos aparecer un nuevo rol, el arquitecto de poder.
+
+00:45:08.940 --> 00:45:10.300
+Algunos lo llaman arquitecto de gobernanza.
+
+00:45:10.300 --> 00:45:12.680
+Su trabajo es diseñar cómo se toman las decisiones.
+
+00:45:12.940 --> 00:45:15.120
+Ellos mapean la autoridad y construyen las estructuras de control.
+
+00:45:15.580 --> 00:45:18.520
+No es un trabajo puramente técnico, pero tampoco es puramente organizacional.
+
+00:45:19.020 --> 00:45:19.840
+Es el puente entre ambos.
+
+00:45:20.640 --> 00:45:23.920
+Entienden que la mayoría de las transformaciones fallan porque las estructuras de poder nunca cambiaron.
+
+00:45:24.740 --> 00:45:28.600
+Analizan quién es la autoridad para decir que sí a quién hay que consultar y cómo se resuelven los conflictos.
+
+00:45:29.080 --> 00:45:29.440
+Conflictos.
+
+00:45:29.800 --> 00:45:33.720
+Si no respondes a esas preguntas, tu gobernanza fallará sin importar qué tan buena sea tu tecnología.
+
+00:45:34.740 --> 00:45:35.780
+El arquitecto de poder.
+
+00:45:35.980 --> 00:45:36.960
+Un nuevo rol para un nuevo modelo.
+
+00:45:37.580 --> 00:45:40.220
+El arquitecto de poder no es la típica persona de infraestructura.
+
+00:45:40.760 --> 00:45:44.080
+No son quienes dibujan diagramas de red o eligen qué SKUs de Azure comprar.
+
+00:45:44.700 --> 00:45:45.500
+Respondan a una pregunta y fe.
+
+00:45:45.920 --> 00:45:47.540
+¿Quién tiene realmente la capacidad de tomar las decisiones?
+
+00:45:47.840 --> 00:45:49.500
+¿Quién tiene la autoridad para elegir esos SKUs?
+
+00:45:49.800 --> 00:45:50.940
+¿Quién puede anular un cambio en la red?
+
+00:45:51.300 --> 00:45:53.200
+¿Ante quién responden esas personas cuando algo es alemán?
+
+00:45:53.780 --> 00:45:59.960
+Este rol se sitúa justo en la intersección de equipos que normalmente no hablan, operaciones de TI, seguridad, cumplimiento y finanzas.
+
+00:46:00.800 --> 00:46:03.400
+En la mayoría de las organizaciones, estos grupos trabajan en silos.
+
+00:46:03.680 --> 00:46:07.540
+Pero el arquitecto de poder sabe que una decisión en un área repercute en todas las demás.
+
+00:46:07.540 --> 00:46:10.780
+Cuando seguridad bloquea una red, la velocidad del desarrollador disminuye.
+
+00:46:11.320 --> 00:46:13.780
+Cuando finanzas reduce costos, el sistema se vuelve menos resiliente.
+
+00:46:14.320 --> 00:46:17.560
+Cuando una unidad de negocio exige un acceso más rápido, el registro de auditoría desaparece.
+
+00:46:18.020 --> 00:46:20.660
+Nadie gana cuando optimizas una pieza del rompecabezas de forma aislada.
+
+00:46:21.540 --> 00:46:25.940
+El arquitecto de poder diseña la estructura de autoridad para que estos intereses se alineen en lugar de pelear entre sí.
+
+00:46:26.500 --> 00:46:27.760
+Luego comienza con una pregunta sencilla.
+
+00:46:28.020 --> 00:46:28.980
+¿Quién decide qué pasa producción?
+
+00:46:28.980 --> 00:46:30.640
+No hablo de los pasos técnicos.
+
+00:46:31.280 --> 00:46:32.140
+Hablo de la autoridad.
+
+00:46:32.620 --> 00:46:36.580
+Un arquitecto puede sugerir un plan y un ingeniero puede construirlo, pero ¿quién toma la decisión final?
+
+00:46:36.980 --> 00:46:39.700
+Es el equipo de la aplicación, el equipo de plataforma o un comité de seguridad.
+
+00:46:40.340 --> 00:46:41.660
+La respuesta cambia según el tema.
+
+00:46:42.300 --> 00:46:46.560
+Un comité de costos podría decidir sobre el dimensionamiento de recursos, mientras que seguridad maneja los estándares de sí.
+
+00:46:46.940 --> 00:46:52.040
+Un comité de riesgos podría decidir si usas un servicio gestionado o lo construyes tú mismo para evitar la dependencia de un proveedor.
+
+00:46:52.800 --> 00:46:55.640
+El arquitecto de poder mapea estas decisiones humanas en tu configuración técnica.
+
+00:46:55.640 --> 00:46:59.380
+Las zonas de aterrizaje de Azure son básicamente tu organigrama convertido en código.
+
+00:47:00.020 --> 00:47:02.800
+La suscripción donde reside la carga de trabajo define un límite de autoridad.
+
+00:47:03.340 --> 00:47:06.520
+La estructura del grupo de administración muestra cómo fluyen las decisiones desde arriba hacia abajo.
+
+00:47:06.980 --> 00:47:10.260
+Los roles de rebaquia asignas determinan quién puede realmente activar un cambio.
+
+00:47:11.040 --> 00:47:13.140
+La estructura técnica debe coincidir con la estructura de decisión.
+
+00:47:13.600 --> 00:47:15.300
+Cuando no lo hace, la gobernanza se rompe.
+
+00:47:16.260 --> 00:47:18.760
+Convierte en estas cuestiones de autoridad en barreras de protección técnicas.
+
+00:47:19.600 --> 00:47:22.100
+¿Quién puede desplegarse convierte en una asignación de rol en un pipeline?
+
+00:47:22.100 --> 00:47:26.260
+¿Qué cifrado está permitido se convierte en una política que bloquea configuraciones erróneas, erróneas?
+
+00:47:26.740 --> 00:47:27.860
+¿Cuánto tiempo de una excepción?
+
+00:47:28.560 --> 00:47:30.400
+Se convierte en un temporizado automatizado en un permiso.
+
+00:47:31.080 --> 00:47:34.080
+La política como código no es solo una teoría, es la autoridad hecha ejecutable.
+
+00:47:34.580 --> 00:47:37.720
+Este rol requiere una habilidad que la mayoría de los ingenieros nunca aprenden en la psicología inicial.
+
+00:47:39.260 --> 00:47:41.700
+Los equipos no omiten los controles porque sean difíciles.
+
+00:47:42.380 --> 00:47:46.060
+Lo hacen porque el control es demasiado lento o interfiere con su trabajo real.
+
+00:47:46.060 --> 00:47:48.620
+El arquitecto de poder no solo exige más reglas a grito.
+
+00:47:49.340 --> 00:47:52.680
+Rediseñan el sistema para que ser rápido y cumplir las normas sea lo mismo.
+
+00:47:53.600 --> 00:47:56.140
+Si un despliegue necesita tres firmas, la gente encontrará una forma de evitar.
+
+00:47:56.960 --> 00:48:01.040
+Pero si el sistema aprueba automáticamente los cambios de bajo riesgo y solo marca los peligrosos,
+
+00:48:01.120 --> 00:48:02.720
+la gente realmente usará el proceso.
+
+00:48:03.440 --> 00:48:06.180
+Esto requiere un nivel de gestión del cambio que a la mayoría de los expertos eran uvelefato.
+
+00:48:06.660 --> 00:48:08.460
+Puedes dibujar un modelo perfecto en una pizarra,
+
+00:48:08.820 --> 00:48:11.360
+pero mover una empresa real con hábitos arraigados es otra historia.
+
+00:48:11.860 --> 00:48:15.200
+El arquitecto de poder sabe cómo implementar gradualmente y cuándo presionar para lograr conceso.
+
+00:48:15.200 --> 00:48:19.060
+Se dan cuenta de que todo cambio técnico es en realidad un cambio humano disfrazado.
+
+00:48:19.520 --> 00:48:22.460
+Los mejores arquitectos tratan la infraestructura como un espejo de la organización.
+
+00:48:22.740 --> 00:48:24.200
+No solo preguntan cómo asegurar la nube.
+
+00:48:24.640 --> 00:48:28.860
+Preguntan cómo toma decisiones la organización y si las herramientas ayudan o perjudican ese proceso.
+
+00:48:29.520 --> 00:48:33.160
+Una startup necesita velocidad, mientras que una gran empresa necesita una pista auditoría.
+
+00:48:33.500 --> 00:48:36.040
+Estas no son aspectos técnicos, son requisitos organizacionales.
+
+00:48:36.320 --> 00:48:37.500
+Esto no es solo un nuevo puesto de trabajo,
+
+00:48:37.940 --> 00:48:40.260
+es un cambio en cómo pensamos sobre lo que realmente hace la gobernación.
+
+00:48:40.960 --> 00:48:42.240
+El modelo de cumplimiento operativo.
+
+00:48:42.700 --> 00:48:43.640
+Continuo sobre periódico.
+
+00:48:43.640 --> 00:48:48.120
+Pasar de auditorías de la vieja escuela a la validación continua cambia todo sobre cómo mantenerse al día.
+
+00:48:49.020 --> 00:48:51.760
+Durante mucho tiempo, las empresas trataron el cumplimiento como un evento probado.
+
+00:48:52.560 --> 00:48:53.440
+Auditorías anuales.
+
+00:48:53.600 --> 00:48:54.440
+Revisiones trimestrales.
+
+00:48:55.060 --> 00:48:58.460
+Un oficial de cumplimiento marcaba la casilla cada pocos meses y luego todos volvían al trabajo.
+
+00:48:58.900 --> 00:49:02.700
+Suposición era que si cumplíamos el martes, probablemente seguiríamos igual hasta la próxima revisión.
+
+00:49:03.020 --> 00:49:04.340
+Pero en realidad ocurre lo contrario.
+
+00:49:04.920 --> 00:49:06.060
+El trabajo cambia cada día.
+
+00:49:06.640 --> 00:49:08.560
+Las configuraciones se desvían las semanas entre auditorías.
+
+00:49:08.560 --> 00:49:13.000
+Una regla de seguridad se relaja o una extensión expira y nadie lo nota porque nadie está mirando.
+
+00:49:13.940 --> 00:49:15.220
+El cumplimiento operativo continuó.
+
+00:49:15.400 --> 00:49:16.200
+Le da la vuelta a ese modelo.
+
+00:49:16.880 --> 00:49:18.220
+La pregunta no es estamos en cumplimiento.
+
+00:49:18.860 --> 00:49:20.420
+La pregunta es estamos en cumplimiento ahora mismo.
+
+00:49:21.000 --> 00:49:23.220
+No ahora mismo en un calendario, sino en este segundo y en el siguiente.
+
+00:49:23.900 --> 00:49:27.620
+En cada momento que el sistema está funcionando, esto requiere una forma de pensar completamente diferente.
+
+00:49:27.620 --> 00:49:31.080
+Necesitas que Azure Policy ejecute evaluaciones en tiempo real, no por temporizador.
+
+00:49:31.460 --> 00:49:34.520
+Cuando alguien crea un recurso, la política lo compara con la línea base de inmediato.
+
+00:49:35.180 --> 00:49:37.720
+Si infringe una regla, el sistema lo marca o lo bloquea justo en ese momento.
+
+00:49:38.160 --> 00:49:42.480
+Tienes a Defender for Cloud observando el entorno en vivo registros de actividad alimentando los sistemas de detección.
+
+00:49:43.100 --> 00:49:43.540
+De modo simple.
+
+00:49:44.100 --> 00:49:44.920
+Define la línea base.
+
+00:49:45.180 --> 00:49:46.560
+Despliega políticas para hacerla cumplir.
+
+00:49:46.780 --> 00:49:47.520
+Monitorea desviaciones.
+
+00:49:47.760 --> 00:49:48.960
+Corrige lo que puedas automáticamente.
+
+00:49:49.320 --> 00:49:50.380
+Y envía lo complejo a un humano.
+
+00:49:50.720 --> 00:49:51.900
+Todo comienza con esa línea base.
+
+00:49:51.900 --> 00:49:53.860
+¿Cómo es el cumplimiento realmente para ti?
+
+00:49:54.180 --> 00:49:56.400
+No puedes simplemente decir que las bases de datos deben estar cifradas.
+
+00:49:56.400 --> 00:49:58.520
+Eso es demasiado vago para que una computadora entienda.
+
+00:49:59.100 --> 00:50:01.080
+La política necesita conocer el algoritmo específico.
+
+00:50:01.460 --> 00:50:02.420
+¿Cómo se administran las claves?
+
+00:50:02.480 --> 00:50:03.480
+¿Y con qué frecuencia rotan?
+
+00:50:04.380 --> 00:50:08.780
+El tráfico restringido debe convertirse en protocolos específicos, bloques, IDR y números de puerto.
+
+00:50:09.560 --> 00:50:11.080
+Estas líneas base deben mantenerse actualizadas.
+
+00:50:11.360 --> 00:50:14.020
+Azure añade nuevas funciones y las amenazas de seguridad cambian cada semana.
+
+00:50:14.340 --> 00:50:16.140
+Lo que funcionaba el año pasado probablemente esté desactualizado.
+
+00:50:16.440 --> 00:50:17.600
+Es donde fallan la mayoría de las empresas.
+
+00:50:18.000 --> 00:50:20.940
+Configuran sus políticas, las despliegan y luego nunca las vuelven a tocar.
+
+00:50:21.500 --> 00:50:25.180
+La línea base se vuelve obsoleta y el entorno se desvía porque las reglas no siguieron el ritmo de la realidad.
+
+00:50:25.180 --> 00:50:27.640
+Las excepciones también necesitan su propio conjunto de reglas.
+
+00:50:28.240 --> 00:50:32.120
+A veces realmente necesitas romper una regla por una razón de negocio o emergencia, pero debes rastrearla.
+
+00:50:32.520 --> 00:50:33.020
+¿Quién la aprobó?
+
+00:50:33.240 --> 00:50:33.820
+¿Cuándo expira?
+
+00:50:34.260 --> 00:50:34.840
+¿Por qué lo hicimos?
+
+00:50:35.160 --> 00:50:38.580
+El peligro es cuando una solución temporal se vuelve permanente porque alguien olvidó desactivarla.
+
+00:50:39.140 --> 00:50:42.820
+Debes tratar las excepciones como partes oficiales del sistema, no solo como soluciones improvisadas.
+
+00:50:43.460 --> 00:50:45.820
+Tu panel de gobernanza debería mostrarte la verdad en tiempo real.
+
+00:50:46.160 --> 00:50:47.560
+¿Cuántos recursos están fuera de sincronización?
+
+00:50:47.940 --> 00:50:49.180
+¿Cuántas excepciones han expirado?
+
+00:50:49.500 --> 00:50:50.680
+¿Quién tiene demasiado poder en su cuenta?
+
+00:50:51.280 --> 00:50:52.720
+Estos no son solo números para un informe.
+
+00:50:53.140 --> 00:50:55.700
+Son las señales que te indican si tu gobernanza realmente está funcionando.
+
+00:50:56.180 --> 00:50:57.600
+Este cambio requiere un cambio real a la cultura.
+
+00:50:58.560 --> 00:51:01.860
+Los equipos deben aceptar que el cumplimiento no es un obstáculo que se supera una sola vez.
+
+00:51:02.320 --> 00:51:03.000
+Es un hábito diario.
+
+00:51:03.440 --> 00:51:04.560
+La recompensa puede ser su norma.
+
+00:51:04.900 --> 00:51:06.600
+Detectas problemas en minutos en lugar de meses.
+
+00:51:06.820 --> 00:51:08.820
+Detienes violaciones antes de que se convierta en un desastre.
+
+00:51:08.820 --> 00:51:12.160
+Reduces la brecha entre lo que quieres tener y lo que realmente está ejecutándose.
+
+00:51:12.860 --> 00:51:15.340
+Esto solo funciona si tu infraestructura está definida como código.
+
+00:51:15.340 --> 00:51:18.480
+Y es exactamente por eso que la infraestructura como código ya no es opcional.
+
+00:51:19.340 --> 00:51:21.800
+¿Por qué IA sea innegociable en una empresa nativa de IA?
+
+00:51:22.440 --> 00:51:23.420
+La verdad es contraintuitiva.
+
+00:51:25.080 --> 00:51:27.980
+A medida que los agentes IA mejoran generando y cambiando su infraestructura,
+
+00:51:28.040 --> 00:51:29.700
+la infraestructura como código se vuelve más crítica.
+
+00:51:29.840 --> 00:51:30.040
+No menos.
+
+00:51:32.500 --> 00:51:34.100
+La mayoría de las organizaciones es un locundo.
+
+00:51:34.500 --> 00:51:36.100
+Piensan que si la IA puede escribir el código,
+
+00:51:36.100 --> 00:51:38.400
+pueden dejar de preocuparse por la disciplina de IA.
+
+00:51:38.960 --> 00:51:42.760
+Imaginan que la herramienta manejará los detalles dándoles más velocidad con menos fricción.
+
+00:51:43.440 --> 00:51:44.660
+Ese pensamiento es al revés.
+
+00:51:44.660 --> 00:51:48.860
+Ignora lo que realmente sucede cuando pone sistemas autónomos en un entorno gobernado.
+
+00:51:49.400 --> 00:51:52.260
+Cuando los humanos escriben código, su gobernanza puede permitirse ser un poco flexible.
+
+00:51:52.520 --> 00:51:54.080
+Un ingeniero humano lleva el contexto en su cabeza.
+
+00:51:54.580 --> 00:51:56.060
+Ellos entienden los estándares de la organización,
+
+00:51:56.500 --> 00:51:59.080
+saben dónde están los límites y toman decisiones basadas en su criterio.
+
+00:51:59.320 --> 00:52:02.540
+Si se desvían de una regla, generalmente tienen una razón que pueden explicar.
+
+00:52:02.740 --> 00:52:05.040
+Ese juicio humano es una capa de gobernanza en la sombra
+
+00:52:05.040 --> 00:52:07.020
+y opera justo debajo de sus políticas formales.
+
+00:52:07.500 --> 00:52:10.640
+Pero cuando los agentes de IA generan código, esa capa de juicio desaparece.
+
+00:52:11.100 --> 00:52:12.200
+El agente no conoce su empresa.
+
+00:52:12.720 --> 00:52:13.440
+No tiene contexto.
+
+00:52:13.440 --> 00:52:16.880
+No entiende por qué existen sus estándares específicos en primer lugar.
+
+00:52:17.300 --> 00:52:18.620
+Solo sigue patrones estadísticos.
+
+00:52:19.020 --> 00:52:21.720
+Si sus datos de entrenamiento incluyen configuraciones permisivas,
+
+00:52:22.120 --> 00:52:23.760
+generará configuraciones permisivas.
+
+00:52:24.140 --> 00:52:26.340
+Si los datos muestran valores codificados, los codifican.
+
+00:52:26.780 --> 00:52:27.780
+La agente no tiene criterio.
+
+00:52:28.240 --> 00:52:28.660
+Tiene patrón.
+
+00:52:29.220 --> 00:52:31.420
+Esta es exactamente la razón por la que IA es innegociable.
+
+00:52:31.760 --> 00:52:35.240
+IA se proporciona la capa determinista que la IA no puede proporcionar por sí sola.
+
+00:52:35.740 --> 00:52:37.740
+Es el plano de control donde realmente ocurre la gobernanza.
+
+00:52:37.740 --> 00:52:41.160
+Cuando un agente genera código de infraestructura, ese resultado es solo texto.
+
+00:52:41.720 --> 00:52:44.820
+Podría ser correcto o podría ser inseguro y violar todas sus políticas.
+
+00:52:45.760 --> 00:52:47.440
+Sin una capa de gobernanza simplemente no lo sabe.
+
+00:52:47.920 --> 00:52:49.480
+Con IAC como su plano de control sí lo sabe.
+
+00:52:50.080 --> 00:52:50.820
+Modelo es explícito.
+
+00:52:51.180 --> 00:52:52.280
+Su agente es de IA generar intención.
+
+00:52:52.560 --> 00:52:53.700
+IAC captura esa intención.
+
+00:52:54.180 --> 00:52:54.740
+La política vale.
+
+00:52:55.360 --> 00:52:58.200
+Y luego su canal de 6D aplica solo lo que pasa a esa validación.
+
+00:52:59.080 --> 00:53:02.400
+Esta cadena solo funciona si IAC es la única fuente de verdad para lo que despliega.
+
+00:53:03.180 --> 00:53:05.520
+Si comienza a aceptar llamadas directas al API de los agentes
+
+00:53:05.520 --> 00:53:08.820
+o les permite modificar recursos a través de APIs de portal, ha roto la cadena.
+
+00:53:09.440 --> 00:53:10.600
+Ha creado múltiples fuentes de verdad.
+
+00:53:10.920 --> 00:53:11.920
+Y es donde falla la gobernanza.
+
+00:53:12.920 --> 00:53:15.260
+Cuando la infraestructura es código, el versionado se vuelve posible.
+
+00:53:15.700 --> 00:53:16.920
+Puede ver quién cambió qué y cuándo,
+
+00:53:17.060 --> 00:53:19.340
+lo que hace de su historial de Git una pista de auditoría perfecta.
+
+00:53:19.880 --> 00:53:23.260
+Si un cambio generado por el agente causa un problema, puede revertirlo al instante.
+
+00:53:23.260 --> 00:53:25.660
+Puede comparar versiones para ver exactamente qué es diferente.
+
+00:53:26.080 --> 00:53:28.280
+No está confiando en el agente, está auditando lo que produjo.
+
+00:53:28.780 --> 00:53:29.840
+Las pruebas también se vuelven imposibles.
+
+00:53:30.360 --> 00:53:33.100
+Puedes escribir pruebas para validar el código antes de que toque tu entorno.
+
+00:53:33.600 --> 00:53:35.980
+Puedes verificar si una plantilla cumple con tu base de seguridad.
+
+00:53:36.160 --> 00:53:37.100
+Usa el cifrado correcto.
+
+00:53:37.260 --> 00:53:38.360
+Sigue tus estándares de nomenclatura.
+
+00:53:39.020 --> 00:53:41.120
+Estas pruebas detectan errores antes de que lleguen a producción.
+
+00:53:41.480 --> 00:53:43.420
+Sin ellas, solo esperas que la gente lo haya hecho bien.
+
+00:53:44.180 --> 00:53:45.600
+Revertir cambios se convierte en un solo comando.
+
+00:53:46.100 --> 00:53:49.400
+Si un despliegue falla, simplemente regresas a la versión anterior para una recuperación instantánea.
+
+00:53:50.000 --> 00:53:52.520
+Sin IAC, si un agente modifica un recurso en la nube directamente,
+
+00:53:52.520 --> 00:53:54.560
+tienes que encontrar el cambio y corregirlo manualmente.
+
+00:53:55.260 --> 00:53:55.720
+Es frágil.
+
+00:53:57.220 --> 00:54:00.580
+Sin IAC, los cambios realizados por agentes son invisibles para tus sistemas de auditoría.
+
+00:54:01.240 --> 00:54:04.800
+No tendrás un registro del código porque no podrás probar que el cambio pasó por una validación de política.
+
+00:54:05.340 --> 00:54:07.300
+Ni siquiera podrás responder a la pregunta más simple.
+
+00:54:08.020 --> 00:54:09.080
+¿Es este recurso compatible?
+
+00:54:09.740 --> 00:54:12.120
+IAC es la base para el cumplimiento cuando la IAC está involucrada.
+
+00:54:12.860 --> 00:54:13.820
+Los auditores pueden leer el código.
+
+00:54:14.320 --> 00:54:18.040
+Pueden verificar que tus controles fueron implementados y rastrear cada decisión a través de la capa de políticas.
+
+00:54:18.040 --> 00:54:23.400
+El futuro no es la IA reemplazando ingenieros, es la IA amplificándolos mientras IA se mantiene la gobernanza intacta.
+
+00:54:24.400 --> 00:54:28.260
+Las organizaciones que construyen esta disciplina, ahora con código limpio y pruebas rigurosas,
+
+00:54:28.500 --> 00:54:29.980
+son las que escalarán de forma segura después.
+
+00:54:30.700 --> 00:54:31.560
+Han construido los cimientos.
+
+00:54:32.020 --> 00:54:34.640
+Cuando los agentes se unen al equipo, el modelo de gobernanza se mantiene.
+
+00:54:34.980 --> 00:54:36.960
+Cuando el agente falla, el plano de control lo detecta.
+
+00:54:37.260 --> 00:54:39.040
+Si omites esta disciplina, apuestas a que no la necesitarás.
+
+00:54:39.880 --> 00:54:41.440
+Y así es como generas riesgos catastróficos.
+
+00:54:42.280 --> 00:54:44.120
+El estado futuro, infraestructura como intención.
+
+00:54:44.820 --> 00:54:46.000
+La trayectoria es inconfundible.
+
+00:54:46.620 --> 00:54:47.980
+La infraestructura está yendo a más allá del código.
+
+00:54:48.520 --> 00:54:49.440
+Esto no es solo una predicción.
+
+00:54:49.880 --> 00:54:53.720
+Los primeros usuarios ya están operando de esta manera en sus plataformas más nuevas y proyectos desde cero.
+
+00:54:54.040 --> 00:54:57.440
+Se está moviendo hacia un modelo donde los ingenieros dejan de escribir código y empiezan a escribir intenciones.
+
+00:54:57.920 --> 00:55:01.840
+En este mundo, la IA sintetiza la implementación, la política valida la alineación,
+
+00:55:01.840 --> 00:55:04.840
+y el humano gobierna las restricciones en lugar de redactar las plantillas.
+
+00:55:05.400 --> 00:55:06.580
+Hoy en día el flujo de trabajo es familiar.
+
+00:55:06.880 --> 00:55:10.240
+Un ingeniero piensa en lo que necesita y escribe Bicep o Terraform para declarar ese estado,
+
+00:55:10.240 --> 00:55:14.340
+lo envía a revisión, pasa por la política y el CACD lo aplica.
+
+00:55:15.040 --> 00:55:16.240
+El código es el artefacto.
+
+00:55:16.520 --> 00:55:17.680
+El código es la fuente de verdad.
+
+00:55:18.160 --> 00:55:19.720
+Mañana ese flujo de trabajo es invertido.
+
+00:55:20.720 --> 00:55:22.260
+El ingeniero comienza con el resultado que desee.
+
+00:55:22.680 --> 00:55:25.600
+Quizás sea una aplicación de alta disponibilidad que sirve a clientes en tres regiones,
+
+00:55:25.900 --> 00:55:28.660
+o un flujo de datos que maneja terabytes en tiempo real, en tiempo red.
+
+00:55:28.980 --> 00:55:32.600
+Describan esta intención en lenguaje natural usando un chatbot o un formulario estructurado.
+
+00:55:32.980 --> 00:55:34.760
+El mecanismo no importa, la intención sí.
+
+00:55:35.900 --> 00:55:38.940
+Un agente de IA toma esa descripción y sintetiza un plano completo.
+
+00:55:38.940 --> 00:55:41.440
+IA podría ser Bicep, Terraform o CloudFormation.
+
+00:55:42.060 --> 00:55:43.240
+El lenguaje específico es irrelevante.
+
+00:55:43.860 --> 00:55:47.120
+El agente genera el código para implementar la intención, pero aún no lo despliega.
+
+00:55:47.740 --> 00:55:49.940
+En cambio, el código fluye a través de su canalización de gobernanza.
+
+00:55:50.260 --> 00:55:52.940
+Los motores de políticas como código lo verifican contra sus restricciones organizacionales.
+
+00:55:53.780 --> 00:55:56.900
+Evalúan las bases de seguridad, los controles de costos y los estándares de arquitectura.
+
+00:55:57.140 --> 00:56:00.880
+Las políticas validan la síntesis, así que un humano no tiene que revisar cada línea.
+
+00:56:01.880 --> 00:56:04.260
+El humano aprueba el trabajo a nivel de intención, no a nivel de código.
+
+00:56:04.920 --> 00:56:07.300
+Esto requiere un cambio fundamental en cómo piensa sobre su rol.
+
+00:56:07.300 --> 00:56:08.780
+El modelo mental cambia.
+
+00:56:09.400 --> 00:56:12.720
+Deja de preguntar cómo escribir una plantilla y empieza a preguntar qué resultado desea realmente.
+
+00:56:13.200 --> 00:56:14.680
+Esa distinción importa más de lo que parece.
+
+00:56:15.260 --> 00:56:17.560
+Cuando su trabajo es escribir código, se enfoca en la sintaxis de struct.
+
+00:56:17.940 --> 00:56:22.900
+Cuando su trabajo es describir la intención, se enfoca en los requisitos del negocio y en qué define el éxito para el cliente.
+
+00:56:23.260 --> 00:56:24.680
+El agente de IA es solo el intermediario.
+
+00:56:25.380 --> 00:56:28.860
+Traduce su resultado en código ejecutable, pero la traducción nunca es neutral.
+
+00:56:29.480 --> 00:56:31.760
+El agente toma cientos de pequeñas decisiones mientras trabaja.
+
+00:56:31.760 --> 00:56:35.460
+Elige qué servicios usar, cómo configurarlos y qué registro habilitar.
+
+00:56:36.280 --> 00:56:39.700
+Esas decisiones reflejan las preferencias técnicas y la tolerancia al riesgo de su organización.
+
+00:56:40.280 --> 00:56:41.800
+La agente necesita orientación a través de todo.
+
+00:56:42.060 --> 00:56:44.320
+El modelo de gobernanza subyacente en realidad no cambia.
+
+00:56:44.900 --> 00:56:49.320
+La política sigue validando, el control de versiones sigue rastreando y 6C sigue aplicando los cambios.
+
+00:56:49.880 --> 00:56:53.680
+Pero como el rol humano en la escritura de código desaparece, lo que usted controla debe cambiar.
+
+00:56:53.680 --> 00:56:57.200
+Cuando los humanos escriben código, usan su juicio para detectar problemas útiles.
+
+00:56:57.520 --> 00:56:59.200
+Esa capa de gobernanza invisible ahora ha desaparecido.
+
+00:56:59.500 --> 00:57:02.760
+Como el agente de IA solo tiene patrones, su gobernanza debe ser explícita.
+
+00:57:03.300 --> 00:57:03.960
+Tiene que ser hermética.
+
+00:57:04.400 --> 00:57:08.140
+Cada restricción que un humano solía detectar en una revisión ahora debe codificarse como política.
+
+00:57:08.500 --> 00:57:11.760
+Cada estándar que su equipo seguía por sentido común ahora de aplicarse mediante automatización.
+
+00:57:12.940 --> 00:57:14.640
+Es por esto que debe definir la intención con precisión.
+
+00:57:15.220 --> 00:57:16.840
+Una intención vaga conduce a un código A.
+
+00:57:17.560 --> 00:57:20.680
+Si le dice a un agente que cree una aplicación segura, eso no significa nada.
+
+00:57:20.680 --> 00:57:23.940
+El agente simplemente hará mil conjeturas sobre lo que significa seguro para usted.
+
+00:57:24.380 --> 00:57:31.380
+Pero si solicita una aplicación con cifrado AES 256, TLS 1.3 y autenticación de identidad gestionada, eso es preciso.
+
+00:57:32.360 --> 00:57:34.680
+El agente puede sintetizar código que se ajuste exactamente a esa especificación.
+
+00:57:35.720 --> 00:57:37.340
+Su capa de política tiene que ser igual de precisa.
+
+00:57:37.820 --> 00:57:39.120
+No puede simplemente decir que usa la maverca.
+
+00:57:39.800 --> 00:57:40.900
+Tiene que definir cuáles.
+
+00:57:41.480 --> 00:57:42.920
+No puede simplemente decir qué hora de dinero.
+
+00:57:43.640 --> 00:57:47.060
+Tiene que especificar qué secos están permitidos y qué regiones pueden alojar sus cargas de trabajo.
+
+00:57:47.740 --> 00:57:49.900
+Cuando las políticas son vagas, el resultado del agente es vago.
+
+00:57:49.900 --> 00:57:52.400
+Cuando las políticas son precisas, la gobernanza realmente funciona.
+
+00:57:52.660 --> 00:57:54.900
+El cambio va de cómo lo construimos a cómo gobernamos.
+
+00:57:55.040 --> 00:57:56.400
+La intención, la intención.
+
+00:57:56.800 --> 00:57:59.200
+No es solo una herramienta nueva, es una disciplina completamente diferente.
+
+00:57:59.700 --> 00:58:03.100
+Las lecciones de ARM a Bicep, lo que sabemos sobre las transiciones exitosas.
+
+00:58:03.900 --> 00:58:07.740
+El paso de ARM a Bicep enseña algo fundamental sobre cómo se adopta la tecnología.
+
+00:58:08.700 --> 00:58:11.960
+Va mucho más allá de comparar JSON con un lenguaje específico de dominio.
+
+00:58:12.480 --> 00:58:14.500
+La primera lección es casi obvia cuando echas la vista atrás.
+
+00:58:14.860 --> 00:58:15.820
+La fricción cognitiva es real.
+
+00:58:16.300 --> 00:58:17.740
+Importa más que la superioridad técnica.
+
+00:58:17.740 --> 00:58:20.640
+Los equipos no se quedaron con ARM JSON porque fueron la mejor herramienta.
+
+00:58:20.900 --> 00:58:25.080
+Se quedaron porque el costo de cambiar era alto y la inercia de lo que ya sabían se sentía cómoda.
+
+00:58:25.580 --> 00:58:29.320
+Pero ocurre algo interesante cuando introduces una herramienta que parece mucho más fácil de usar.
+
+00:58:29.980 --> 00:58:31.300
+Los desarrolladores empiezan a optar por...
+
+00:58:31.300 --> 00:58:33.480
+No lo hacen porque la dirección envía un mandato.
+
+00:58:33.960 --> 00:58:35.300
+Lo hacen porque la fricción desaparece.
+
+00:58:35.800 --> 00:58:39.660
+Cuando escribir en Bicep se siente natural y escribir en ARM JSON se siente como pelear con la sintaxis.
+
+00:58:40.000 --> 00:58:41.600
+La gente gravita hacia Bicep.
+
+00:58:42.000 --> 00:58:43.300
+Esto no tiene nada que ver con la paridad de función.
+
+00:58:43.300 --> 00:58:47.140
+Tiene todo que ver con cuánta energía mental exige la herramienta quien la usa.
+
+00:58:47.740 --> 00:58:49.360
+Si eliminas la fricción, la adopción se acelera.
+
+00:58:49.860 --> 00:58:52.280
+Esta lección se extiende mucho más allá de las herramientas de infraestructura.
+
+00:58:52.820 --> 00:58:57.640
+Cualquier migración técnica que ignore la fricción humana tendrá problemas sin importar lo perfecto que parezca el reemplazo en papel.
+
+00:58:58.460 --> 00:59:00.860
+Segunda lección trata sobre la persistencia de decisiones heredad.
+
+00:59:01.380 --> 00:59:02.520
+Los costos de cambio son brutales.
+
+00:59:02.520 --> 00:59:08.060
+Una organización con 300 plantillas ARM y flujos de trabajo establecidos no va a migrar solo por una mejora incremental.
+
+00:59:08.920 --> 00:59:15.320
+Reescribir esas plantillas, reentrenar los equipos y reconstruir los flujos es un proyecto de varios trimestres que no aporta valor de negocio.
+
+00:59:15.860 --> 00:59:17.040
+Por eso las organizaciones se mantienen.
+
+00:59:17.480 --> 00:59:18.280
+Mantienen lo que funciona.
+
+00:59:18.820 --> 00:59:21.780
+Solo invierten en la nueva herramienta cuando los impulsores del negocio fuerzan un cambio.
+
+00:59:22.140 --> 00:59:23.260
+No es porque la herramienta nueva sea mejor.
+
+00:59:23.780 --> 00:59:26.520
+Es porque el costo de quedarse donde están finalmente supera el costo de cambiar.
+
+00:59:27.300 --> 00:59:29.220
+Entender esto cambia la forma en que abordas la adopción.
+
+00:59:29.940 --> 00:59:32.000
+No intentas convencer a los equipos heredados de que se muevan.
+
+00:59:32.000 --> 00:59:37.060
+Haces que la nueva herramienta sea la predeterminada para proyectos nuevos y dejas que el código antiguo envejezca naturalmente.
+
+00:59:37.740 --> 00:59:40.240
+Ves cómo ocurre la adopción por desgaste, no por mandato.
+
+00:59:40.780 --> 00:59:43.800
+La tercera lección trata sobre los proyectos desde cero como los verdaderos impulsores.
+
+00:59:44.080 --> 00:59:46.300
+Cuando empiezas algo nuevo, eliges por defecto la herramienta.
+
+00:59:46.580 --> 00:59:49.900
+Los equipos que crean servicios nuevos no caigan con el peso de decisiones heredadas,
+
+00:59:50.040 --> 00:59:51.920
+sin que eligen la herramienta que los hace más productivos.
+
+00:59:52.860 --> 00:59:54.080
+Y es donde ocurre la verdadera adopción.
+
+00:59:54.560 --> 00:59:58.260
+No ocurren proyectos de migración donde los costos de cambio paralizan cada decisión.
+
+00:59:58.720 --> 01:00:00.740
+Ocurren trabajos nuevos donde no hay legado que defender.
+
+01:00:00.740 --> 01:00:02.820
+Esto debería cambiar donde inviertes tu tiempo.
+
+01:00:03.240 --> 01:00:06.200
+Si quieres aumentar la adopción de Bicep, estandarízalo para nuevos proyectos
+
+01:00:06.200 --> 01:00:08.100
+y capacita a los nuevos equipos en Bicep en lugar de M.
+
+01:00:08.580 --> 01:00:10.800
+Deja que los equipos antiguos mantengan su código existente.
+
+01:00:11.280 --> 01:00:14.020
+En un plazo de 3 a 5 años, toda la cartera de infraestructura cambia
+
+01:00:14.020 --> 01:00:16.360
+porque el trabajo nuevo se acumula en la herramienta moderna.
+
+01:00:17.020 --> 01:00:20.660
+La lección 4 nos muestra que la gobernanza debe integrarse en las herramientas, no añadirse después.
+
+01:00:20.660 --> 01:00:24.200
+La elegibilidad y modularidad de Bicep hacen posibles las revisiones de código.
+
+01:00:24.500 --> 01:00:25.680
+La aplicación de políticas se siente en dot.
+
+01:00:26.020 --> 01:00:28.620
+El análisis de seguridad realmente funciona porque el código es fácil de entender.
+
+01:00:29.180 --> 01:00:31.480
+Compara eso con intentar aplicar esos mismos estándares en JSON.
+
+01:00:32.240 --> 01:00:35.480
+La verbosidad hace que las revisiones sean dolorosas y los módulos son difíciles de manejar.
+
+01:00:35.920 --> 01:00:38.360
+La herramienta misma lucha contra la gobernanza en lugar de ayudar.
+
+01:00:38.880 --> 01:00:40.020
+Esto enseña un principio fundamental.
+
+01:00:40.620 --> 01:00:42.720
+La gobernanza es una propiedad de cómo se diseñan las herramientas.
+
+01:00:43.240 --> 01:00:46.180
+Cuando evalúes herramientas, no pregunte solo si soportan políticas.
+
+01:00:46.180 --> 01:00:49.900
+Pregunta si su estructura hace que la gobernanza sea más fácil o más difícil para quienes las usen.
+
+01:00:50.860 --> 01:00:52.000
+La lección 5 organizacional.
+
+01:00:52.780 --> 01:00:58.300
+El cambio de ARM a Bicep refleja un paso más profundo de infraestructura como configuración e infraestructura como código.
+
+01:00:58.920 --> 01:00:59.760
+Ese no es un cambio técnico.
+
+01:01:00.200 --> 01:01:01.020
+Es un cambio de gobernanza.
+
+01:01:01.540 --> 01:01:02.800
+Significa que la responsabilidad cambia.
+
+01:01:03.160 --> 01:01:05.700
+Tienes que preguntar quién es el dueño de la infraestructura y a quién se le permite cambiar.
+
+01:01:06.060 --> 01:01:08.640
+La herramienta que eliges encarna las respuestas a esas preguntas.
+
+01:01:09.280 --> 01:01:11.080
+Elegir una herramienta no es solo elegir una sintaxis.
+
+01:01:11.520 --> 01:01:12.720
+Estás eligiendo un modelo organizacional.
+
+01:01:13.140 --> 01:01:14.280
+La lección 6 es la más importante.
+
+01:01:14.280 --> 01:01:17.260
+La gestión del cambio importa más que la tecnología en sí misma.
+
+01:01:17.580 --> 01:01:20.540
+La mejor herramienta del mundo fracasará si la organización no está lista para ello.
+
+01:01:20.960 --> 01:01:24.420
+Si los equipos carecen de capacitación y los procesos no se han adaptado, la herramienta no te salvará.
+
+01:01:24.740 --> 01:01:25.680
+La herramienta es solo el mecanismo.
+
+01:01:26.080 --> 01:01:28.100
+La organización debe estar lista para usarla de manera diferente.
+
+01:01:28.360 --> 01:01:30.620
+Estas lecciones se aplican directamente a lo que viene a continuación.
+
+01:01:30.880 --> 01:01:34.320
+El cambio de IAS a infraestructura como intención seguirá exactamente este mismo patrón.
+
+01:01:34.560 --> 01:01:36.320
+La fricción cognitiva determinará quién adopta.
+
+01:01:36.800 --> 01:01:38.580
+Los sistemas heredados persistirán debido a la inercia.
+
+01:01:38.920 --> 01:01:40.680
+Los proyectos nuevos impulsarán la transición.
+
+01:01:41.180 --> 01:01:43.200
+La gobernanza debe estar integrada en las herramientas.
+
+01:01:43.200 --> 01:01:47.120
+Así, la preparación organizacional determinará tu éxito mucho más que la capacidad técnica.
+
+01:01:47.820 --> 01:01:52.440
+Las organizaciones que aprendieron estas lecciones de RMBCEP están posicionadas para liderar la próxima transición sin problemas.
+
+01:01:53.100 --> 01:01:57.840
+Aquellas que no lo hicieron navegarán torpemente mientras intentan adaptar la gobernanza a sistemas que no fueron diseñados para ellos.
+
+01:01:58.180 --> 01:02:00.240
+Entonces, ¿qué deberías hacer realmente en este momento?
+
+01:02:01.300 --> 01:02:03.460
+Las acciones inmediatas que los líderes deberían tomar hoy.
+
+01:02:03.460 --> 01:02:08.000
+La teoría es clara y la dirección es inconfundible, pero la claridad no resuelve el problema inmediato.
+
+01:02:08.520 --> 01:02:13.200
+Tienes código de infraestructura, tienes equipos y tienes procesos creados en torno a herramientas específicas.
+
+01:02:13.640 --> 01:02:15.980
+Necesitas moverte en la dirección correcta sin paralizar el negocio.
+
+01:02:16.520 --> 01:02:17.560
+Comienza con tu inventario de herramientas.
+
+01:02:17.560 --> 01:02:21.100
+Si las plantillas RM son tu base, no anuncies una migración masiva.
+
+01:02:22.000 --> 01:02:25.200
+En su lugar, toma la decisión deliberada de que todos los proyectos nuevos se evalúen BCEP.
+
+01:02:25.900 --> 01:02:29.100
+Las plantillas existentes permanecen en el RM hasta que requieran cambio significativo.
+
+01:02:29.580 --> 01:02:33.500
+Cuando un equipo necesita reescribir una plantilla para nuevas funcionalidades, la reconstruyen en BCEP.
+
+01:02:34.000 --> 01:02:35.820
+Este enfoque elimina la trampa de los costos de cambio.
+
+01:02:36.220 --> 01:02:38.460
+No estás forzando una reescritura que no aporta valor al negocio.
+
+01:02:39.000 --> 01:02:41.720
+Estás permitiendo que las herramientas modernas se conviertan en el estándar para algo.
+
+01:02:41.720 --> 01:02:46.420
+En 18 meses, tu portafolio cambia naturalmente mediante elecciones acumuladas en lugar de mandatos.
+
+01:02:47.040 --> 01:02:49.680
+Si Terraform es tu estándar actual, necesitas hacerte una pregunta más difícil.
+
+01:02:50.600 --> 01:02:55.520
+¿Operas realmente en múltiples nubes o estás pagando un impuesto multinube por una infraestructura de nube única?
+
+01:02:56.120 --> 01:03:00.340
+Muchas organizaciones se estandarizan en Terraform para tener consistencia en AWS, GCP y Azure,
+
+01:03:00.500 --> 01:03:05.060
+pero luego descubren que el 85% de sus cargas de trabajo corren exclusivamente en Azure.
+
+01:03:05.940 --> 01:03:09.060
+El modelo unificado suena ideal hasta que mides la carga operativa real.
+
+01:03:09.060 --> 01:03:12.600
+Tienes que lidiar con la gestión de estados, dependencias de versiones de proveedores
+
+01:03:12.600 --> 01:03:16.420
+y la carga mental de mantener abstracciones para tres nubes cuando solo usas una o cuando usas una.
+
+01:03:16.980 --> 01:03:19.080
+Si predominas en Azure, el cálculo cambia.
+
+01:03:19.560 --> 01:03:22.980
+Servicios nativos de Azure ofrecen un gobierno más estricto en modelos operativos más simples.
+
+01:03:23.420 --> 01:03:26.840
+Quizás te convenga más usar BCEP para tu infraestructura central y mantener Terraform
+
+01:03:26.840 --> 01:03:28.980
+solo para los componentes excepcionales entre nubes.
+
+01:03:29.520 --> 01:03:32.100
+A continuación, implementa la detección continua de desviaciones de inmediato.
+
+01:03:32.500 --> 01:03:33.740
+Esto no requiere cambios de herramientas.
+
+01:03:34.480 --> 01:03:38.440
+Azure Policy funciona en tu infraestructura existente y Defender for Cloud la escanea continuamente.
+
+01:03:39.220 --> 01:03:42.060
+Puedes integrar herramientas de escaneo de IASA en tus canales de despliegue ahora mismo
+
+01:03:42.060 --> 01:03:43.460
+sin esperar una transformación total.
+
+01:03:44.320 --> 01:03:46.700
+Empieza a exponer la brecha entre el estado previsto y el estado real.
+
+01:03:47.260 --> 01:03:49.440
+Empieza a ver la desviación que actualmente es invisible para ti.
+
+01:03:49.800 --> 01:03:51.920
+Esto crea la visibilidad que impulsa todo lo demás.
+
+01:03:52.940 --> 01:03:55.620
+Una vez que el liderazgo ve el alcance de la desviación de configuración,
+
+01:03:55.960 --> 01:03:58.560
+la urgencia de gobierno pasa de una idea abstracta a un problema concreto.
+
+01:03:59.520 --> 01:04:01.440
+Identifica tu gobierno mediante políticas como código policial.
+
+01:04:01.440 --> 01:04:05.280
+Escribe definiciones de Azure Policy que expresen tus requisitos de cumplimiento,
+
+01:04:05.600 --> 01:04:07.260
+líneas base de seguridad y controles de costos.
+
+01:04:07.600 --> 01:04:09.880
+Estos no deberían ser documentos que la gente lea una vez y olvida.
+
+01:04:10.360 --> 01:04:12.580
+Necesitan ser reglas ejecutables que el sistema haga cumplir.
+
+01:04:13.240 --> 01:04:16.960
+Comienza con tus restricciones más críticas, las que generan el mayor riesgo si se violan.
+
+01:04:17.580 --> 01:04:20.020
+Despliegue esas políticas y deja que el sistema detecte las violaciones.
+
+01:04:20.280 --> 01:04:21.320
+Puedes construir el resto a partir de ahí.
+
+01:04:21.780 --> 01:04:23.060
+Establece una función de propiedad del gobierno.
+
+01:04:23.720 --> 01:04:25.760
+Puedes llamarlo arquitecto de poder o ingeniero de gobierno.
+
+01:04:26.160 --> 01:04:27.100
+Título realmente no importa.
+
+01:04:27.100 --> 01:04:29.480
+Lo que importa es que alguien sea dueño de la estructura de autoridad.
+
+01:04:30.200 --> 01:04:32.820
+Esta persona mapea los derechos de decisión de tu arquitectura técnica
+
+01:04:32.820 --> 01:04:36.860
+y asegura que el sistema de gobierno refleje cómo toma decisiones tu organización realmente.
+
+01:04:37.840 --> 01:04:41.200
+Este es un rol arquitectónico estratégico no solo en la tarea de contribuidor individual.
+
+01:04:41.920 --> 01:04:44.080
+Moldea cómo opera toda tu organización de infraestructura.
+
+01:04:44.860 --> 01:04:46.820
+Invierte en capacitación de equipos sobre disciplina de él.
+
+01:04:47.340 --> 01:04:50.840
+Las revisiones de código, el control de versiones y los pipelines ISD no son opcionales.
+
+01:04:51.700 --> 01:04:53.420
+Son la base de la que depende todo lo demás.
+
+01:04:53.420 --> 01:04:58.160
+Los equipos que dominan Git y se sienten cómodos con revisiones de código adoptan herramientas rápidamente.
+
+01:04:59.080 --> 01:05:02.800
+Los equipos que omiten esta base tendrán dificultades con cualquier herramienta de ISD, por más moderna que sea.
+
+01:05:03.320 --> 01:05:06.420
+Comience a probar la generación de código asistida por IA en entornos que no sean de producción.
+
+01:05:06.940 --> 01:05:08.100
+Mántelo en el entorno de pruebas por ahora.
+
+01:05:08.500 --> 01:05:12.320
+Deja que los equipos generen plantillas para entender dónde destacan los agentes y dónde fallan.
+
+01:05:13.120 --> 01:05:17.080
+Necesitas familiarizarte y desarrollar protecciones antes de que los agentes toquen algo importante.
+
+01:05:17.940 --> 01:05:20.320
+Implementa controles de acceso para los agentes desde el principio.
+
+01:05:20.320 --> 01:05:23.620
+Usa credenciales de privilegio mínimo y validación de políticas para los de los agentes.
+
+01:05:24.080 --> 01:05:26.560
+Necesitas un registro exhaustivo de cada acción que realice un agente.
+
+01:05:27.080 --> 01:05:28.200
+Estas no son restricciones que se agregan.
+
+01:05:28.600 --> 01:05:30.000
+Debes integrarlas en la prueba inicial.
+
+01:05:30.360 --> 01:05:32.000
+Haz que la medida de seguridad sea la nueva predeterminación.
+
+01:05:32.320 --> 01:05:36.360
+Integra observabilidad en tu infraestructura ahora, porque no puedes gobernar lo que no puedes ver.
+
+01:05:36.880 --> 01:05:41.400
+Invierta en tableros que muestren el estado de los recursos, el cumplimiento de la configuración y la asignación de costo.
+
+01:05:41.760 --> 01:05:44.540
+Estas son inversiones fundamentales que permiten que todo lo demás funcione.
+
+01:05:44.540 --> 01:05:49.480
+Finalmente, comienza a planificar el cambio de IAC a infraestructura como intención.
+
+01:05:50.000 --> 01:05:53.280
+Comprende qué políticas deberán ser integrales y cómo cambiarán las estructuras de autoridad.
+
+01:05:53.860 --> 01:05:55.180
+Piensa en las habilidades del equipo que necesita.
+
+01:05:55.740 --> 01:05:59.800
+Este no es un proyecto para mañana por la mañana, pero es una transformación para la que debes prepararte hoy.
+
+01:06:00.800 --> 01:06:01.960
+El riesgo de no hacer nada.
+
+01:06:02.380 --> 01:06:03.140
+¿Por qué la demora es costosa?
+
+01:06:03.140 --> 01:06:08.100
+Las organizaciones que se resisten a modernizar su infraestructura no enfrentan un futuro donde todo permanece igual.
+
+01:06:08.560 --> 01:06:10.080
+Enfrentan un futuro donde las brechas se agarran.
+
+01:06:10.660 --> 01:06:12.260
+La deriva de la configuración no se soluciona solo.
+
+01:06:12.700 --> 01:06:16.680
+Sin disciplina de IAC y gobernanza continua, el problema no se estabiliza, se acelera.
+
+01:06:17.820 --> 01:06:22.620
+A medida que crece tu entorno en la nube, los equipos se multiplican y la frecuencia de despliegue aumenta.
+
+01:06:22.620 --> 01:06:28.440
+La brecha entre el estado deseado y el real se expande más rápido de lo que cualquier proceso manual puede manejar.
+
+01:06:29.260 --> 01:06:30.940
+No estás gestionando la deriva, te estás ahogando en él.
+
+01:06:30.940 --> 01:06:35.900
+Los incidentes de seguridad causados por la deriva no disminuyen porque ignoraste las advertencias.
+
+01:06:36.340 --> 01:06:39.220
+Aumentan porque la superficie de ataque creció mientras tu control permaneció estático.
+
+01:06:39.920 --> 01:06:41.600
+La gobernanza manual deja de funcionar a gran escala.
+
+01:06:41.960 --> 01:06:43.960
+A cierto tamaño, las listas de verificación se vuelven inútiles.
+
+01:06:44.400 --> 01:06:46.540
+Las hojas de cálculo que rastrean excepciones pierden la sincronización.
+
+01:06:46.920 --> 01:06:48.520
+Las revisiones manuales ralentizan cada campo.
+
+01:06:48.980 --> 01:06:50.780
+Las organizaciones a escala deben tomar un ejercicio.
+
+01:06:51.100 --> 01:06:54.440
+Vertir en gobernanza automatizada o aceptar que la gobernanza deja de funcionar.
+
+01:06:55.060 --> 01:06:58.100
+Los equipos que aceptan la segunda opción no son más rápidos, se vuelven caóticos.
+
+01:06:58.900 --> 01:07:00.840
+Los cambios comienzan a omitir los procesos de aprobación.
+
+01:07:01.480 --> 01:07:02.820
+Las revisiones de seguridad se convierten en eso.
+
+01:07:03.180 --> 01:07:05.300
+Se excepcionan y se vuelven permanentes porque ya nadie las rastrea.
+
+01:07:05.900 --> 01:07:09.420
+La organización pierde la capacidad de responder preguntas básicas sobre su propia infraestructura.
+
+01:07:10.020 --> 01:07:13.040
+Los costos de cumplimiento aumentan cuando no gestionas tu postura de forma continua.
+
+01:07:13.560 --> 01:07:16.960
+Una auditoría trimestral descubre que tu configuración se ha alejado de tu línea base de cumplimiento.
+
+01:07:17.920 --> 01:07:19.620
+La remediación requiere semanas de esfuerzo.
+
+01:07:20.060 --> 01:07:21.240
+Tu organización paga sanciones.
+
+01:07:22.180 --> 01:07:25.080
+El próximo año ocurre lo mismo porque nada cambió fundamentalmente.
+
+01:07:25.080 --> 01:07:27.120
+No estás construyendo una validación continua.
+
+01:07:27.560 --> 01:07:31.900
+Solo estás creando un ciclo de reparaciones y cada ciclo cuesta más que el anterior porque el alcance del problema crece.
+
+01:07:32.520 --> 01:07:35.500
+La brecha de talento se amplía en las organizaciones que se aferran a práctica seriedad.
+
+01:07:36.260 --> 01:07:38.500
+Los nuevos ingenieros esperan herramientas de infraestructura moderna.
+
+01:07:38.960 --> 01:07:40.440
+Esperan trabajar con código, no con portales.
+
+01:07:40.440 --> 01:07:44.340
+Esperan canales de C y C de no comités de aprobación.
+
+01:07:45.820 --> 01:07:49.260
+Cuando se unen a un equipo que aún realiza trabajo de infraestructura manual, se sorprende.
+
+01:07:49.560 --> 01:07:50.020
+Muchos se van.
+
+01:07:50.680 --> 01:07:51.780
+Los que se quedan se frustran.
+
+01:07:52.220 --> 01:07:53.860
+La organización desarrolla una reputación.
+
+01:07:54.260 --> 01:07:56.400
+Te conviertes en el lugar donde la infraestructura se hace al antiguo.
+
+01:07:56.720 --> 01:07:57.540
+Recrutar se vuelve a difícil.
+
+01:07:58.740 --> 01:07:59.800
+La retención en peor.
+
+01:08:00.880 --> 01:08:05.380
+El equipo responsable de tus sistemas más críticos se vacía lentamente porque no invertiste en modernización.
+
+01:08:05.380 --> 01:08:11.680
+Cuando los agentes de IAC se vuelvan comunes, las organizaciones sin una disciplina sólida y así enfrentarán un caos de gobernanza.
+
+01:08:12.240 --> 01:08:13.060
+Los agentes existirán.
+
+01:08:13.600 --> 01:08:17.220
+Tus competidores los usarán para generar código de infraestructura en minutos en lugar de días.
+
+01:08:17.220 --> 01:08:19.860
+Si tu organización no ha construido una disciplina rigurosa de IAC.
+
+01:08:20.560 --> 01:08:25.360
+Si no tienes políticas como código y tus canales de C y C D no están diseñados para validar automáticamente,
+
+01:08:25.620 --> 01:08:29.000
+entonces los agentes que tocan tu infraestructura se vuelven una pesadilla de seguridad.
+
+01:08:29.840 --> 01:08:31.220
+Un agente genera código inseguro.
+
+01:08:31.600 --> 01:08:32.020
+Se aplica.
+
+01:08:32.460 --> 01:08:33.720
+Permanece aplicado hasta que alguien lo nota.
+
+01:08:34.160 --> 01:08:35.180
+Esa es una brecha esperando ocurrir.
+
+01:08:35.720 --> 01:08:40.040
+Las organizaciones que emitieron la invasión en IAC lucharán por construir gobernanza después de que el daño esté hecho,
+
+01:08:40.260 --> 01:08:43.200
+intentando adaptar controles en sistemas que no fueron diseñados para ellos.
+
+01:08:44.440 --> 01:08:45.880
+La desventaja competitiva es concreta.
+
+01:08:46.620 --> 01:08:50.980
+Las organizaciones que realizan cambios de infraestructura en horas mientras tú lo haces en semanas te están superando.
+
+01:08:51.400 --> 01:08:53.540
+Están experimentando, iterando y escalando.
+
+01:08:54.200 --> 01:08:55.520
+Tú te atascas en la fricción de los pros.
+
+01:08:55.900 --> 01:08:56.900
+Eso no es solo un problema de velocidad.
+
+01:08:57.400 --> 01:08:58.220
+Es un problema de estrategia.
+
+01:08:58.760 --> 01:09:00.300
+No puedes moverte tan rápido como el mercado existe.
+
+01:09:00.800 --> 01:09:02.520
+Los competidores te ganan con nuevas capacidades.
+
+01:09:02.520 --> 01:09:07.660
+Tus costos de nube explotan porque no puedes optimizar la infraestructura tan rápido como cambia los precios de la nube.
+
+01:09:08.400 --> 01:09:12.160
+Tu postura de seguridad se retrasa porque no puedes responder a las amenazas tan rápido como surgen.
+
+01:09:12.780 --> 01:09:16.200
+La postura de seguridad se degrada silenciosamente ante la ausencia de una gobernanza continua.
+
+01:09:16.200 --> 01:09:18.120
+La desviación se acumula de forma invísima.
+
+01:09:18.900 --> 01:09:20.740
+Las excepciones se vuelven permanentes sin que nadie lo note.
+
+01:09:21.380 --> 01:09:24.540
+Un ingeniero abre un grupo de seguridad para depurar y olvida cerrarlo.
+
+01:09:25.000 --> 01:09:27.480
+Una extensión de política temporal se convierte en parte de la línea base.
+
+01:09:27.800 --> 01:09:30.320
+Una configuración de registro se desactiva y nunca se vuelve a activar.
+
+01:09:30.780 --> 01:09:33.360
+Cada cambio individual es lo suficientemente pequeño como para que nadie lo note.
+
+01:09:33.920 --> 01:09:35.580
+Colectivamente erosionan tu superficie de seguridad.
+
+01:09:36.380 --> 01:09:38.600
+Entonces, una auditoría de seguridad saca a la luz el daño.
+
+01:09:38.680 --> 01:09:41.320
+O peor aún, un atacante encuentra la superficie expuesta antes que tú.
+
+01:09:41.900 --> 01:09:43.600
+El costo de la remediación crece exponencialmente.
+
+01:09:44.220 --> 01:09:45.980
+Corregir la desviación en un entorno pequeño es manejable.
+
+01:09:46.580 --> 01:09:51.000
+Corregir la desviación en un entorno grande y complejo es un proyecto de meses que aparta a los ingenieros del trabajo productivo.
+
+01:09:51.680 --> 01:09:53.800
+Cuanto mayor es el entorno, peor se vuelve el problema.
+
+01:09:54.400 --> 01:09:58.240
+Un año de desviación acumulada en una implementación de 500 recursos es costoso de deshacer.
+
+01:09:58.680 --> 01:10:00.240
+Tres años de desviación acumulada es una crisis.
+
+01:10:00.780 --> 01:10:01.920
+No solo estás limpiando la configuración.
+
+01:10:02.360 --> 01:10:06.640
+Estás reconstruyendo la gobernanza desde cero mientras ejecutas cargas de trabajo de producción sobre cimiento roto.
+
+01:10:06.640 --> 01:10:11.100
+La credibilidad organizacional de su equipo de infraestructura se erosiona cuando la gobernanza falla visiblemente.
+
+01:10:11.540 --> 01:10:13.020
+Cuando las implementaciones fallan repetidamente.
+
+01:10:13.020 --> 01:10:14.760
+Cuando la desviación causa interrupciones.
+
+01:10:15.040 --> 01:10:18.460
+Cuando las auditorías de cumplimiento encuentran violaciones que la organización desconocía o desconocía.
+
+01:10:19.120 --> 01:10:20.220
+Liderazgo pierde la confianza.
+
+01:10:20.480 --> 01:10:21.920
+Las solicitudes de presupuestos son rechazadas.
+
+01:10:22.560 --> 01:10:23.320
+Ocurren contrataciones.
+
+01:10:24.360 --> 01:10:26.400
+El equipo empieza a ser visto como un obstáculo muy facilitado.
+
+01:10:26.720 --> 01:10:27.660
+La recuperación lleva años.
+
+01:10:28.200 --> 01:10:30.700
+Hay un camino a seguir, pero requiere comenzar ahora.
+
+01:10:32.400 --> 01:10:34.300
+El modelo detrás de la infraestructura moderna.
+
+01:10:34.500 --> 01:10:35.240
+Entender el cambio.
+
+01:10:35.900 --> 01:10:38.160
+Todo depende de dónde almacenas la fuente de la verdad.
+
+01:10:38.700 --> 01:10:43.280
+Esa es la verdadera distinción entre los tres modelos de infraestructura, no las herramientas, no la pila tecnológica.
+
+01:10:44.160 --> 01:10:45.100
+Pero la pregunta fundamental.
+
+01:10:45.600 --> 01:10:48.500
+Cuando algo sobre tu infraestructura importa, ¿a dónde miras para encontrar la respuesta?
+
+01:10:48.500 --> 01:10:54.680
+El modelo más antiguo trataba al entorno en ejecución como la fuente de la verdad, la infraestructura como configuración.
+
+01:10:55.100 --> 01:10:58.320
+Una serie de pasos manuales, documentados en manuales y conocimiento tribal.
+
+01:10:59.440 --> 01:11:00.380
+Alguien construyó la red.
+
+01:11:00.940 --> 01:11:02.800
+Alguien más implementó los servidores de aplicaciones.
+
+01:11:03.220 --> 01:11:04.760
+Otra persona configuró el balanceador de carga.
+
+01:11:05.360 --> 01:11:06.880
+Cada persona llevaba el conocimiento en su cabeza.
+
+01:11:07.380 --> 01:11:10.960
+La documentación vivía en wikis que quedaban desactualizadas en el momento en que el entorno cambiaba.
+
+01:11:10.960 --> 01:11:15.140
+Si querías saber cómo era realmente la infraestructura, iniciabas sesión en el portal y mirabas.
+
+01:11:15.620 --> 01:11:17.820
+Sistema en ejecución era la única fuente confiable.
+
+01:11:18.320 --> 01:11:19.520
+El único lugar donde vivía la verdad.
+
+01:11:20.000 --> 01:11:21.900
+Este modelo funcionaba cuando la infraestructura era simple.
+
+01:11:22.120 --> 01:11:23.020
+Los equipos eran pequeños.
+
+01:11:23.360 --> 01:11:24.480
+Los cambios eran poco frecuentes.
+
+01:11:25.780 --> 01:11:29.360
+En el momento en que la complejidad creció, el equipo escaló y el cambio se aceleró.
+
+01:11:29.440 --> 01:11:30.420
+Este modelo se rompió.
+
+01:11:30.920 --> 01:11:32.740
+No podías documentarlo suficientemente rápido.
+
+01:11:32.800 --> 01:11:34.500
+El conocimiento no podía transfierirse lo suficientemente rápido.
+
+01:11:34.740 --> 01:11:37.580
+En el momento en que una persona clave se iba, su comprensión de la infraestructura se iba con ella.
+
+01:11:37.580 --> 01:11:43.140
+Si algo salía mal, depurabas por ensayo y error porque nadie tenía un registro definitivo de cómo se construyó.
+
+01:11:43.760 --> 01:11:45.720
+El siguiente cambio movió la fuente de la verdad al código.
+
+01:11:46.460 --> 01:11:47.400
+Infraestructura como código.
+
+01:11:47.760 --> 01:11:50.220
+Archivos controlados por versiones que declaraban el estado deseado.
+
+01:11:50.340 --> 01:11:51.640
+Revisados como código de aplicación.
+
+01:11:52.120 --> 01:11:53.760
+Implementados a través de tuberías CICD.
+
+01:11:54.520 --> 01:11:55.940
+Git se convirtió en la única fuente de la verdad.
+
+01:11:56.400 --> 01:11:59.680
+Si querías saber cómo era la infraestructura, leías el código, no el entorno en ejecución.
+
+01:11:59.760 --> 01:12:00.400
+El código.
+
+01:12:00.940 --> 01:12:01.220
+Código.
+
+01:12:02.340 --> 01:12:03.480
+La diferencia es profunda.
+
+01:12:04.180 --> 01:12:06.220
+El código puede revisarse antes de implementarse.
+
+01:12:06.220 --> 01:12:11.100
+Puede probarse, puede revertirse, crea una pista de auditoría y permite la reproducibilidad.
+
+01:12:11.960 --> 01:12:13.580
+Pero este modelo requiere un conjunto de habilidades CICD.
+
+01:12:13.980 --> 01:12:15.460
+Los equipos agentes hacían clic en portales.
+
+01:12:15.580 --> 01:12:17.320
+De repente necesitaban entender el control de versiones.
+
+01:12:17.900 --> 01:12:19.000
+Necesitaban escribir código.
+
+01:12:19.140 --> 01:12:21.680
+Necesitaban pensar en el estado deseado, no en secuencias de paso.
+
+01:12:22.260 --> 01:12:25.360
+Necesitaban nuevas herramientas, nuevos procesos y nuevas normas culturales.
+
+01:12:25.360 --> 01:12:32.080
+El cambio de la configuración del código fue traumático para muchas organizaciones porque exigía no solo un cambio de herramientas, sino repensar.
+
+01:12:32.080 --> 01:12:34.520
+Fundamentalmente, ¿cómo se trabajaba en la infraestructura?
+
+01:12:35.180 --> 01:12:38.180
+El modelo que surge ahora mueve la fuente de verdad a un nivel más arriba.
+
+01:12:38.960 --> 01:12:39.940
+Infraestructura como intención.
+
+01:12:40.740 --> 01:12:41.740
+El código sigue existiendo.
+
+01:12:42.080 --> 01:12:42.840
+El código sigue importante.
+
+01:12:44.060 --> 01:12:46.320
+Pero la fuente de verdad ya no es el código, sino la política.
+
+01:12:46.400 --> 01:12:48.860
+Las restricciones que gobiernan, ¿qué código está permitido?
+
+01:12:49.500 --> 01:12:51.500
+Es la intención que el código pretende expresar.
+
+01:12:52.200 --> 01:12:55.040
+Si quieres saber cómo debería ser la infraestructura, lees la capa de políticas.
+
+01:12:55.460 --> 01:12:57.600
+Entiendes los requisitos de negocio y las restricciones de seguridad.
+
+01:12:58.060 --> 01:12:59.220
+Y lee la descripción de la intención.
+
+01:12:59.780 --> 01:13:02.380
+El código es el detalle de implementación que el sistema genera y gestiona.
+
+01:13:03.260 --> 01:13:06.240
+Esto crea otro cambio más en las habilidades y en la estructura de organización.
+
+01:13:06.900 --> 01:13:08.080
+Los equipos ya no escriben código.
+
+01:13:08.220 --> 01:13:08.920
+Escriben políticas.
+
+01:13:09.120 --> 01:13:09.980
+Describen las intenciones.
+
+01:13:10.360 --> 01:13:11.200
+Y gobiernan la restricción.
+
+01:13:11.720 --> 01:13:14.680
+La creación de códigos se vuelve algo que hacen los agentes de sistemas automatizados,
+
+01:13:14.680 --> 01:13:16.440
+no algo en lo que los humanos invierten su tiempo.
+
+01:13:16.900 --> 01:13:20.180
+El rol del ingeniero de infraestructura se transforma de la codificación al diseño de gobernanza.
+
+01:13:20.180 --> 01:13:22.340
+De la implementación a la articulación de la intención.
+
+01:13:23.600 --> 01:13:26.760
+Cada cambio representa una transformación real en quien asume la responsabilidad.
+
+01:13:27.580 --> 01:13:30.240
+En el modelo de configuración, la responsabilidad es difusa.
+
+01:13:30.700 --> 01:13:33.220
+Quien hizo el último cambio manual es dueño de esa parte de la infraestructura,
+
+01:13:33.320 --> 01:13:36.180
+pero no hay rendición de cuentas porque los cambios no se rastrean.
+
+01:13:37.000 --> 01:13:37.840
+La responsabilidad es trivada.
+
+01:13:38.720 --> 01:13:40.820
+En el modelo de código, la responsabilidad es explícita.
+
+01:13:41.240 --> 01:13:42.060
+Alguien escribió este código.
+
+01:13:42.400 --> 01:13:43.340
+Esa persona es responsable de él.
+
+01:13:43.520 --> 01:13:45.860
+La revisión de código significa que alguien mal lo verificó antes de la inventación.
+
+01:13:46.140 --> 01:13:46.940
+La responsabilidad es crea.
+
+01:13:47.940 --> 01:13:50.100
+En el modelo de intención, la responsabilidad se invierte.
+
+01:13:50.600 --> 01:13:52.220
+El dueño de la intención es responsable del resultado.
+
+01:13:52.620 --> 01:13:54.380
+El agente que sintetizó el código no es responsable.
+
+01:13:54.780 --> 01:13:56.180
+Está ejecutándose dentro del límite de establecimiento.
+
+01:13:56.380 --> 01:13:58.300
+El diseñador de políticas es responsable de la restricción.
+
+01:13:58.860 --> 01:14:01.240
+La responsabilidad se vuelve estructural en lugar de individual.
+
+01:14:01.920 --> 01:14:03.880
+El cambio de configuración a código fue traumático.
+
+01:14:04.520 --> 01:14:06.940
+El cambio de código a intención será igualmente desafiante,
+
+01:14:07.080 --> 01:14:09.180
+pero las organizaciones que entienden en qué modelo están operando
+
+01:14:09.180 --> 01:14:12.180
+pueden anticipar lo que sigue y prepararse para ello en consecuencia.
+
+01:14:12.900 --> 01:14:14.360
+Ese entendimiento moldea todo lo demás.
+
+01:14:14.360 --> 01:14:18.840
+La convergencia IAC, gobernanza IA, uniéndose, está en un punto de convergencia.
+
+01:14:19.160 --> 01:14:21.120
+No es una elección entre tres tecnologías separadas.
+
+01:14:21.640 --> 01:14:24.900
+Son tres tendencias interconectadas y solo funcionan cuando trabajan juntas.
+
+01:14:25.260 --> 01:14:27.300
+La infraestructura como código proporciona su base.
+
+01:14:27.900 --> 01:14:31.900
+La capa determinista, el artefacto versionado sobre el que la gobernanza realmente puede operar.
+
+01:14:32.440 --> 01:14:36.080
+Sin ella, no tiene una fuente de verdad ni reproducibilidad, ni un plano de control.
+
+01:14:37.320 --> 01:14:39.300
+IAC es el mecanismo que hace posible todo lo demás,
+
+01:14:39.480 --> 01:14:43.160
+pero IAC por sí solo no es suficiente porque el código sin gobernanza es solo un caos más rápido.
+
+01:14:44.120 --> 01:14:47.420
+Puede generar infraestructura insegura más rápidamente sin controles significativos.
+
+01:14:48.020 --> 01:14:50.780
+Puede desplegar violaciones de políticas a producción en segundos en lugar de días.
+
+01:14:51.220 --> 01:14:53.800
+La velocidad sin restricciones es un riesgo, no una ventaja.
+
+01:14:54.660 --> 01:14:56.340
+Ahí es donde la capa de gobernanza se vuelve esencial.
+
+01:14:56.340 --> 01:14:58.260
+La gobernanza proporciona la restricción.
+
+01:14:58.660 --> 01:15:02.140
+El marco de política como código que evalúa si el código se alinea con lo que la organización necesita
+
+01:15:02.140 --> 01:15:06.900
+es el monitoreo continuo que detecta violaciones, la remediación automatizada que corrige desviaciones
+
+01:15:06.900 --> 01:15:10.740
+y las estructuras de autoridad que aseguran que las decisiones fluyan por los canales correctos.
+
+01:15:11.880 --> 01:15:14.420
+La gobernanza convierte a IAC de una herramienta en un sistema controlado,
+
+01:15:14.680 --> 01:15:15.740
+pero la gobernanza tiene límites.
+
+01:15:16.180 --> 01:15:19.100
+Las partes impulsadas por humanos, es que puede escribir políticas completas,
+
+01:15:19.440 --> 01:15:20.940
+pero mantenerlas requiere atención constante.
+
+01:15:21.660 --> 01:15:23.040
+Puede diseñar estructuras de autoridad,
+
+01:15:23.040 --> 01:15:25.900
+pero mantenerlas alineadas con la realidad requiere ajustes continuos.
+
+01:15:26.340 --> 01:15:27.920
+Puede realizar revisiones de código,
+
+01:15:28.120 --> 01:15:31.100
+pero la carga cognitiva de revisar miles de despliegues es insostenible.
+
+01:15:31.720 --> 01:15:33.180
+Ahí es donde los agentes de IAC crean apalancamiento.
+
+01:15:33.740 --> 01:15:36.600
+Los agentes de IAC amplifican lo que es posible dentro del modelo de gobernanza.
+
+01:15:37.080 --> 01:15:39.660
+Generan código a escala y analizan grandes cantidades de telemetría.
+
+01:15:40.240 --> 01:15:41.780
+Coordinan flujos de trabajo entre servicios.
+
+01:15:42.400 --> 01:15:43.760
+Hacen lo que los humanos no pueden hacer de manera eficiente.
+
+01:15:44.160 --> 01:15:47.680
+Procesan volumen, pero los agentes solo son útiles cuando operan dentro de restricciones.
+
+01:15:48.260 --> 01:15:49.660
+Sin las barreras de protección de gobernanza,
+
+01:15:49.660 --> 01:15:52.060
+los agentes se convierten en un vector de riesgo, no en una herramienta reproductiva.
+
+01:15:52.060 --> 01:15:53.180
+La convergencia es esta.
+
+01:15:53.580 --> 01:15:54.860
+IAC crea el plano de control.
+
+01:15:55.180 --> 01:15:56.540
+La gobernanza define las restricciones.
+
+01:15:56.960 --> 01:15:58.720
+Los agentes de IAC operan dentro de esa restricción.
+
+01:15:59.100 --> 01:16:01.440
+Esto amplifica la capacidad humana sin eliminar el control humano.
+
+01:16:01.840 --> 01:16:04.060
+Las organizaciones que prosperan en los próximos cinco años
+
+01:16:04.060 --> 01:16:06.660
+son las que entienden que esto no es una elección tecnológica.
+
+01:16:07.040 --> 01:16:07.740
+Es un modelo operativo.
+
+01:16:08.240 --> 01:16:10.940
+No está eligiendo entre IAC, gobernanza o IA.
+
+01:16:11.440 --> 01:16:14.540
+Está diseñando un sistema donde los tres funcionan juntos como un solo conjunto.
+
+01:16:15.100 --> 01:16:16.360
+Piensen lo que esto significa operativamente.
+
+01:16:16.680 --> 01:16:18.760
+Un ingeniero describe lo que quiere que haga la infraestructura.
+
+01:16:18.760 --> 01:16:21.320
+Una interfaz de lenguaje natural captura esa descripción.
+
+01:16:21.960 --> 01:16:24.460
+Un agente de IA genera código en su lenguaje estandarizado,
+
+01:16:24.620 --> 01:16:26.900
+como Vizet Terraform o CloudFormation.
+
+01:16:28.960 --> 01:16:30.800
+El código fluye inmediatamente a un motor de políticas.
+
+01:16:31.460 --> 01:16:34.720
+Cumple con su base de seguridad, sus controles de costos y sus estándares arquitectónicos.
+
+01:16:35.760 --> 01:16:38.640
+Las políticas validan sin intervención humana para despliegue rutinario.
+
+01:16:39.280 --> 01:16:41.940
+Los cambios complejos o de alto riesgo escalan para revisión humana,
+
+01:16:42.040 --> 01:16:43.720
+pero el humano no revisa código bruto.
+
+01:16:44.280 --> 01:16:46.640
+Revisan una diferencia, un resumen y un análisis de impacto.
+
+01:16:46.640 --> 01:16:50.640
+El agente sintetizó todos los detalles y el humano gobierna el resultado.
+
+01:16:51.380 --> 01:16:53.620
+Si la verificación de políticas es exitosa, el código pasa,
+
+01:16:53.760 --> 01:16:56.900
+se instestea el flujo de despliegue estándar, control de versiones y registro de auditoría.
+
+01:16:58.000 --> 01:16:59.240
+El despliegue ocurre.
+
+01:16:59.480 --> 01:17:02.700
+Se ejecuta el monitoreo continuo y la detección de desviaciones en tiempo real
+
+01:17:02.700 --> 01:17:04.200
+compara el estado actual con el deseado.
+
+01:17:04.840 --> 01:17:07.480
+Si ocurre una desviación, el sistema la detecta de inmediato.
+
+01:17:08.000 --> 01:17:09.240
+Lo notifica el equipo de gobernanza.
+
+01:17:09.600 --> 01:17:11.700
+Para desviaciones de bajo riesgo, se corrige a sí mismo.
+
+01:17:12.060 --> 01:17:13.600
+Para cambios de alto riesgo, lo escala.
+
+01:17:13.600 --> 01:17:18.200
+Todo se registra, todo es auditable, todo es rastreable hasta la intención original.
+
+01:17:18.640 --> 01:17:21.360
+Este modelo operativo solo funciona si los tres componentes operan correctamente.
+
+01:17:21.740 --> 01:17:23.660
+Si eliminas la IAC, pierdes el plano de control.
+
+01:17:24.140 --> 01:17:27.220
+La gobernanza y los agentes operando sin un artefacto determinista son un caos.
+
+01:17:27.900 --> 01:17:31.780
+Si eliminas la gobernanza, la IAC convierte en una forma más rápida de desplegar infraestructura insegura.
+
+01:17:32.100 --> 01:17:33.660
+Los agentes generan códigos sin restricciones.
+
+01:17:34.080 --> 01:17:38.440
+Si eliminas los agentes, tu equipo de gobernanza revisará manualmente miles de cambios cada mes.
+
+01:17:38.980 --> 01:17:40.160
+La labor humana se convierte botella.
+
+01:17:40.160 --> 01:17:43.860
+El cambio de ARMA a BICEF es un adelanto de este sistema más amplio.
+
+01:17:43.980 --> 01:17:47.520
+Muestra que la industria puede evolucionar sus herramientas cuando el modelo exige evolución.
+
+01:17:48.220 --> 01:17:49.940
+Demuestra que la fricción cognitiva importa.
+
+01:17:50.780 --> 01:17:54.280
+Serramientas difíciles de usar no escalan, sin importar lo capaces que sean técnicamente.
+
+01:17:54.700 --> 01:17:59.300
+Prueba que la gobernanza es más efectiva cuando está integrada en las herramientas que cuando se añade después y cuando después.
+
+01:17:59.820 --> 01:18:01.620
+La elegibilidad de BICEF permite la aplicación de políticas.
+
+01:18:01.980 --> 01:18:03.520
+Su modularidad permite la revisión de código.
+
+01:18:03.920 --> 01:18:05.120
+Su estructura permite la gobernanza.
+
+01:18:05.120 --> 01:18:08.040
+Las lecciones de esa transición se aplican directamente a lo que viene.
+
+01:18:08.400 --> 01:18:10.660
+Las organizaciones que las aprendieron están posicionadas para liderar.
+
+01:18:11.040 --> 01:18:12.760
+Que ellas que no estarán tratando de alcanzar el ritmo.
+
+01:18:13.240 --> 01:18:16.120
+Intentarán adaptar la gobernanza a sistemas que no fueron diseñados para ella.
+
+01:18:16.760 --> 01:18:19.540
+Intentarán controlar agentes que operan sin restricciones significativas.
+
+01:18:20.220 --> 01:18:22.900
+Intentarán escalar malmente cuando la automatización debería manejar la carga.
+
+01:18:23.440 --> 01:18:25.520
+El momento de prepararse no es cuando los agentes sean masivos.
+
+01:18:25.940 --> 01:18:28.780
+Es ahora cuando aún puedes construir los cimientos metódicamente.
+
+01:18:28.780 --> 01:18:31.000
+Establecer la disciplina de AC sin prisas.
+
+01:18:31.560 --> 01:18:33.500
+Diseñar sistemas de gobernanza cuidadosamente.
+
+01:18:33.840 --> 01:18:35.700
+Y pilotar la integración de agentes con precaución.
+
+01:18:36.060 --> 01:18:39.160
+Las organizaciones que hagan este trabajo ahora no tienen que esforzarse para ponerse el día después.
+
+01:18:40.360 --> 01:18:41.140
+El futuro ya está aquí.
+
+01:18:41.720 --> 01:18:43.300
+Simplemente no está distribuido en un uniforme.
+
+01:18:43.780 --> 01:18:46.620
+El cambio de infraestructura manual a código y a intención no es una predicción.
+
+01:18:47.100 --> 01:18:49.360
+Las organizaciones pioneras ya están operando de esta manera.
+
+01:18:49.960 --> 01:18:51.620
+La pregunta no es si este cambio sucederá.
+
+01:18:52.040 --> 01:18:54.140
+Es si tu organización lo liderará o lo seguirá.
+
+01:18:55.240 --> 01:18:57.440
+Las plantillas ARM fueron un error.
+
+01:18:57.440 --> 01:19:00.120
+No porque la tecnología fuera mala, sino porque revelaron algo fundamental.
+
+01:19:00.600 --> 01:19:02.740
+Las herramientas que usamos moldean como pensamos sobre los problemas.
+
+01:19:03.740 --> 01:19:07.820
+Bicep ganó porque alineó la herramienta con la forma en que los humanos realmente piensan sobre la infraestructura.
+
+01:19:08.320 --> 01:19:10.060
+La próxima herramienta ganará por la misma razón.
+
+01:19:10.400 --> 01:19:12.860
+Se alineará con nuestra forma de pensar sobre la intención y la gobernanza.
+
+01:19:13.540 --> 01:19:17.280
+Su estrategia de infraestructura actual determina si usted lidera o sigue esa transición.
+
+01:19:18.000 --> 01:19:18.540
+La elección sur.

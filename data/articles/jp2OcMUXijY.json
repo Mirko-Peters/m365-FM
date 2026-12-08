@@ -1,0 +1,134 @@
+{
+ "en": {
+  "html": "<p>You have probably heard the word \"Docker\" so often that it feels like common knowledge everyone else already has. It is, by a wide margin, the most widely used tool in cloud development, and it solves one very specific, very annoying problem. Once you understand that problem, the whole picture falls into place.</p>\n<p>This article explains containers, images and Dockerfiles in plain language, without writing a single line of code. It also clears up the comparison that confuses almost every beginner: containers versus virtual machines.</p>\n\n<h2>The Problem Docker Solves: \"It Works on My Machine\"</h2>\n<p>Imagine downloading a project a colleague shared with you. You follow the setup instructions line by line and install everything that is required, and the app still won't start. A library has the wrong version, or a setting is missing. Or the whole thing only ever ran on the machine of the person who built it. Developers gave this experience a nickname that stuck: \"It works on my machine.\"</p>\n<p>The reason is simple. A program is never just code. It relies on a specific version of one tool, a library from another, and a set of settings that all have to be right at the same time. Change a single piece on a different computer and the whole app can fall over.</p>\n<p>The details are always small and always irritating:</p>\n<ul>\n<li>The app needs an older language version than the one you installed.</li>\n<li>It expects a database that is already running.</li>\n<li>It depends on a hidden setting in a file the instructions never mentioned.</li>\n</ul>\n<p>None of this is exotic, yet any of it can break a project that worked five minutes earlier in a different folder.</p>\n\n<h3>Why This Gets Expensive for Teams</h3>\n<p>When the same software behaves differently on every machine, teams waste hours on setup instead of being productive. A new developer spends the first days fighting the environment instead of doing the job they were hired for. Code that runs perfectly in testing can behave differently the moment it reaches a real server.</p>\n<p>Now multiply that by a team of ten developers, each with a slightly different machine and their own mix of versions and settings. Add a test server and a production server, and the same app suddenly has to run in a dozen slightly different places at once. The fix is not better documentation or more careful setup notes. It is a way of packaging an app so that the underlying machine stops mattering.</p>\n\n<h2>What a Container Really Is</h2>\n<p>A container is a package that holds your app together with everything it needs to run. Think of a sealed lunchbox: the meal is inside, the cutlery is inside, and it doesn't matter what kind of kitchen the person opening it has.</p>\n<p>The word \"container\" makes people think of something heavy and technical, but a container is just your app plus its dependencies, packed into one compact unit. It is not a computer, and it does not bring its own operating system. Instead, it uses the operating system of the machine it runs on and packages only the app and its dependencies. That keeps every container small and quick to start, so you can run many of them on a single laptop without slowing the system to a crawl.</p>\n\n<h3>Isolation Keeps Containers From Colliding</h3>\n<p>What stops a container from clashing with everything else on the machine is isolation. Inside, the app sees a small world that looks as if it had the whole computer to itself. In reality, that computer is shared with other containers and software. This isolation lets many containers run side by side on one machine without interfering with each other.</p>\n<p>The result is what makes containers so valuable: the same container behaves identically on your laptop, on a colleague's machine and on a server in a data center. You package it once, and it doesn't care where it ends up.</p>\n\n<h2>Images, Dockerfiles and Layers Explained</h2>\n<p>Two terms come up constantly, and beginners often mix them up. An <strong>image</strong> is the blueprint, and a <strong>container</strong> is the running copy of that blueprint. Put another way, the image is the recipe and the container is the dish you serve from it.</p>\n<p>An image is read-only: once it is built, nothing inside it changes. It contains your app, the files it needs and the instructions for starting it. Because it never changes, an image is safe to share. A thousand users can run the same image and get identical results. It also means one image can spawn as many containers as you need. You build the blueprint once and can start five copies for five customers, or a hundred copies during a traffic spike, without building anything twice.</p>\n\n<h3>Why Layers Make Images Efficient</h3>\n<p>Images are built in layers, each one a set of changes on top of the previous one. Picture a stack of transparent sheets, each adding something new. One sheet brings the base operating system components, the next adds your app code, and the one after that adds your settings. Stack them all and you have a complete image.</p>\n<p>The reason for layers instead of one giant file is efficiency. When you change something, Docker rebuilds only the changed layer and those above it, while everything below stays untouched. That is why a rebuild can finish in seconds instead of minutes, and why images stay small. Images also build on one another. A base image that already contains a Linux system and a web server can serve as the foundation for a hundred different projects, each adding only its own layers.</p>\n\n<h3>The Dockerfile: Your Recipe in Plain Text</h3>\n<p>The layers come from a file called a Dockerfile. It is plain text that lists the steps for building an image, one instruction per line. One instruction might start from a base image, the next copies your code in, another installs a dependency, and the last defines how the app starts. Read it from top to bottom and you are reading the recipe for the entire system.</p>\n<p>The order of those lines matters more than beginners expect. If you change your app code, Docker reuses the earlier layers and repeats only the final steps, which is fast. If you change the very first line, everything above it has to be rebuilt from scratch, which is slow. That is why experienced developers put the parts that rarely change at the top and the parts that are edited constantly at the bottom.</p>\n<p>The Dockerfile is also the source of truth. Anyone who has that file and the related code can rebuild exactly the same image, with no guesswork about which versions to use.</p>\n<p>One more layer is worth knowing about, because it trips up many people. When you start a container from an image, Docker adds a thin writable layer on top, where the running container can store new files. That layer is temporary. When you remove the container, everything in it disappears with it.</p>\n\n<h2>Registries, Docker Hub and Tags</h2>\n<p>Images have to be stored somewhere, and that somewhere is called a registry. A registry stores images so they can be shared and downloaded. If an image is a recipe, a registry is the shelf of published cookbooks from which anyone with access can pull a copy.</p>\n<p>The default registry is Docker Hub, a public registry anyone can use. Docker checks there first when you request an image, which is why so many commands simply work without you specifying anything. If you prefer to keep your images private, you can run your own registry behind your own walls, as many companies do.</p>\n\n<h3>Tags, Pull and Push</h3>\n<p>Images carry tags, which are simply labels for versions. The same image can have a tag for version 3, another for version 4, and a third called \"latest\" that points to the newest one. That \"latest\" tag is convenient, but it is also a trap, as we'll see below.</p>\n<p>Two commands do most of the work here. Pull downloads an image from a registry to your machine, and push sends an image you built to your registry so others can use it. That is the whole cycle: you build your image, upload it, and someone else downloads it. The first time you pull an image, Docker stores a copy on your machine, so the next time you ask for it, it is already there and a container starts in a moment.</p>\n<p>This is where portability becomes real. A teammate needs neither your laptop nor your exact setup. They pull the same image and get the same app. Some images are official and maintained by the companies behind the software, so pulling a well-known image is usually safer than building everything yourself. By Docker's own figures, Docker Hub sees billions of image downloads every month, and the platform counts millions of registered developers.</p>\n\n<h2>Containers vs. Virtual Machines</h2>\n<p>This is the question that trips up almost every beginner, and it deserves a careful answer. Before containers, you used a virtual machine when you wanted to run software in isolation. The confusion is understandable: both tools separate software from its environment. They simply draw the line in different places.</p>\n<p>A virtual machine is a complete computer simulated inside your computer. It has its own operating system, its own memory and its own storage, and behaves like a separate machine running inside a bigger one. Containers take the opposite approach. They use the operating system of the machine they run on, so they don't need to carry their own.</p>\n<p>That single difference explains almost every practical contrast between them:</p>\n<ul>\n<li>Containers are measured in megabytes, virtual machines in gigabytes.</li>\n<li>A container starts in seconds, while a virtual machine needs noticeably longer to boot.</li>\n<li>On the same hardware, you can run far more containers than virtual machines, because each container does much less work in the background.</li>\n</ul>\n\n<h3>The Trade-Off</h3>\n<p>A virtual machine offers stronger separation but pays for it in size and speed. A container offers speed and a small footprint but relies more heavily on the underlying system. Neither side is cheating; they solve the same problem in two different ways.</p>\n<p>Virtual machines still win on a few important points. They provide stronger isolation, since they are walled off at the hardware level rather than the process level. They can also run an entirely different operating system than the host machine, which containers cannot. The two are not rivals, either: a very common setup runs containers inside virtual machines, combining the portability of containers with the stronger isolation of a virtual machine.</p>\n\n<h2>Where Docker Is Used in the Real World</h2>\n<p>Docker shows up in almost every modern software team, and the reasons are practical rather than academic.</p>\n<ul>\n<li><strong>Consistent development environments:</strong> A new developer doesn't spend three days installing the right versions of everything. They pull the project's container, start it and work from day one.</li>\n<li><strong>Automated testing and deployment:</strong> Modern teams build and test their code automatically on every change. Containers make this reliable because the test runs in the same environment every time, on every developer machine and on the build server.</li>\n<li><strong>Splitting large applications into smaller services:</strong> Instead of one giant program, teams build small services that each do one job. Each service gets its own container, so it can be updated or scaled without affecting the rest. In an online shop, checkout and user profiles could each live in their own container, and a fix for checkout means updating only that one.</li>\n<li><strong>Portability across environments:</strong> The same container runs on a laptop, on a server, in a data center or in the cloud, so a team can move or grow without changing how it packages its software.</li>\n<li><strong>Everyday tooling:</strong> Developers run databases, message queues and other tools as containers on their own laptops without ever installing or configuring them manually. When they're done, they delete the container and the system is clean again.</li>\n</ul>\n<p>None of this is a niche use case. In the Stack Overflow developer survey, Docker is the most-used tool in the cloud development category, ahead of Kubernetes and every cloud provider.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n<p>Almost everyone makes a few of the same mistakes in their first week. None is hard to avoid once you see it coming.</p>\n<ul>\n<li><strong>Relying on the \"latest\" tag.</strong> It sounds current, but \"latest\" changes over time, so the same image can look different next month. A fixed version keeps your builds predictable.</li>\n<li><strong>Storing data inside the container.</strong> The writable layer disappears when the container is removed. Anything you need to keep must live in a volume, which is storage that exists outside the container's short lifespan. Lose sight of that and you'll watch important data vanish during your first cleanup.</li>\n<li><strong>Bloated images.</strong> It is easy to copy in unnecessary files or start from an oversized base image, and every such decision makes the image slower to transfer and start. A short ignore file tells Docker which folders to leave out, keeping large files out of the image.</li>\n<li><strong>Running everything as root.</strong> Root can do anything on the machine, so a problem inside a root container has far more room to cause damage. A restricted user inside the container keeps the blast radius small.</li>\n<li><strong>Fixing a running container by hand.</strong> Any change to a running container disappears on the next start. The image is the source of truth, so the fix belongs there.</li>\n<li><strong>Confusing image and container.</strong> The image is the immutable blueprint you build and share, and the container is the running instance you throw away again. Treating a disposable container like something permanent often leads to unnecessary work.</li>\n</ul>\n\n<h2>When Not to Use Containers</h2>\n<p>Containers are powerful, which is exactly why it pays to be honest about when they are the wrong tool.</p>\n<ul>\n<li>If your workload needs strong isolation at the hardware level, a virtual machine is the safer choice.</li>\n<li>If your software requires an entirely different operating system than the underlying machine, containers can't help, since they share the operating system beneath them.</li>\n<li>For a small, one-off task, a container can be too much effort. Sometimes it is simply faster to run a script or a normal app, and you could spend an afternoon learning the tool for a job that would have taken ten minutes without it.</li>\n<li>Heavy workloads with large amounts of data often work better with other approaches, because containers are designed as disposable instances, not long-term storage.</li>\n</ul>\n<p>There is also a learning curve to weigh. Containers pay off once you run many of them on many machines. For a single small project on one computer, the benefit can be hard to see at first.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>A container is your app packed with everything it needs, so it runs the same everywhere.</li>\n<li>The image is the read-only recipe; the container is the dish served from it.</li>\n<li>Write your Dockerfile with rarely changing steps at the top and frequently edited steps at the bottom to keep rebuilds fast.</li>\n<li>Use registries like Docker Hub to share images with pull and push, and prefer official images where possible.</li>\n<li>Pin a fixed version instead of relying on the \"latest\" tag.</li>\n<li>Keep data you need in volumes, never in the container's temporary writable layer.</li>\n<li>Keep images small, run as a restricted user, and fix problems in the image rather than in a running container.</li>\n<li>Choose virtual machines when you need hardware-level isolation or a different operating system, and remember that the two can be combined.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Strip away the jargon and a container is simply your app packed with everything it needs, so it runs the same way anywhere. That idea is why Docker appears in so much modern software, from onboarding new developers to automated testing and deployment. Understanding images, Dockerfiles, registries and the difference from virtual machines gives you the foundation to use containers well, and the judgment to know when another tool is the better choice.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Docker in Five Steps",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Spot the problem",
+     "text": "Apps break on other machines because versions and settings differ from the original environment."
+    },
+    {
+     "kopf": "Write a Dockerfile",
+     "text": "A plain-text recipe lists the build steps, with rarely changing layers at the top."
+    },
+    {
+     "kopf": "Build an image",
+     "text": "The read-only blueprint is built in layers, so rebuilds only touch what changed."
+    },
+    {
+     "kopf": "Share via registry",
+     "text": "Push the image to a registry like Docker Hub; others pull the same image."
+    },
+    {
+     "kopf": "Run containers",
+     "text": "Start as many isolated containers from one image as needed; they behave identically everywhere."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between a Docker image and a container?",
+    "a": "An image is a read-only blueprint containing your app, its files and startup instructions. A container is the running copy created from that image. Think of the image as the recipe and the container as the dish. One image can spawn many containers."
+   },
+   {
+    "q": "What is the difference between containers and virtual machines?",
+    "a": "A virtual machine simulates a complete computer with its own operating system, so it is large and slow to boot. A container shares the host's operating system and packages only the app and its dependencies, making it small, fast to start and lighter on resources."
+   },
+   {
+    "q": "What is a Dockerfile and why does the order of its lines matter?",
+    "a": "A Dockerfile is a plain-text file listing the steps to build an image, one instruction per line. Each step creates a layer. Changing an early line forces a rebuild of everything above it, so rarely changing parts go first and frequently edited parts last."
+   },
+   {
+    "q": "Why should you avoid the \"latest\" tag and storing data inside a container?",
+    "a": "The \"latest\" tag changes over time, so the same image can differ next month; a fixed version keeps builds predictable. Data in a container's writable layer disappears when the container is removed, so important data belongs in a volume stored outside the container."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Containers vs. Virtual Machines",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Containers",
+     "punkte": [
+      "Share the host machine's operating system",
+      "Measured in megabytes and start in seconds",
+      "Far more of them fit on the same hardware",
+      "Isolation happens at the process level"
+     ]
+    },
+    "rechts": {
+     "titel": "Virtual Machines",
+     "punkte": [
+      "Simulate a complete computer with their own operating system",
+      "Measured in gigabytes and take longer to boot",
+      "Stronger isolation, walled off at the hardware level",
+      "Can run a different operating system than the host"
+     ]
+    }
+   },
+   {
+    "titel": "Common Docker Pitfalls to Avoid",
+    "typ": "checkliste",
+    "punkte": [
+     "Pin a fixed version instead of relying on the \"latest\" tag",
+     "Keep important data in volumes, not the container's writable layer",
+     "Keep images small with a lean base image and an ignore file",
+     "Run as a restricted user instead of root",
+     "Fix problems in the image, not in a running container",
+     "Treat containers as disposable and images as the blueprint"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main reason containers start faster and stay smaller than virtual machines?",
+    "opts": [
+     "They compress all files into a single archive before running",
+     "They use the host machine's operating system instead of bringing their own",
+     "They run only on cloud servers that have faster hardware",
+     "They skip isolation, so nothing needs to be set up"
+    ],
+    "a": 1,
+    "why": "Containers share the host's operating system and package only the app and dependencies, which keeps them small and quick to start."
+   },
+   {
+    "q": "Which statement correctly describes the relationship between an image and a container?",
+    "opts": [
+     "A container is the blueprint, and an image is a running copy",
+     "An image and a container are two names for the same thing",
+     "An image is the read-only blueprint, and a container is a running copy",
+     "An image is a running copy that can be edited freely"
+    ],
+    "a": 2,
+    "why": "The image is the read-only recipe; the container is the dish served from it, and one image can spawn many containers."
+   },
+   {
+    "q": "Why do experienced developers put rarely changing instructions at the top of a Dockerfile?",
+    "opts": [
+     "Docker reuses earlier layers, so changes near the bottom rebuild quickly",
+     "Docker executes the top lines last, so they have priority",
+     "Instructions at the top are automatically stored in a registry",
+     "The top of the file is the only part allowed to be changed"
+    ],
+    "a": 0,
+    "why": "If an early line changes, everything above it must be rebuilt. Stable steps first lets Docker reuse layers and rebuild fast."
+   },
+   {
+    "q": "What happens to files written in a container's writable layer when the container is removed?",
+    "opts": [
+     "They are saved automatically to Docker Hub",
+     "They are copied back into the original image",
+     "They remain on the host machine permanently",
+     "They disappear, so lasting data belongs in a volume"
+    ],
+    "a": 3,
+    "why": "The writable layer is temporary and vanishes with the container. Data you need to keep must live in a volume outside it."
+   }
+  ],
+  "h": "a1f1be0a693c7ae5"
+ }
+}

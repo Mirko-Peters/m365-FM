@@ -1,0 +1,135 @@
+{
+ "en": {
+  "html": "<p>Imagine unboxing a brand-new work laptop and watching it configure itself for your company, with no IT person in the room. That is the promise of Windows Autopilot, and it is the reason a new hire can be productive on day one instead of day five. This guide explains what Autopilot actually is, how a device is claimed by your organization before anyone opens the box, and the one idea that makes the whole thing work.</p>\n<p>If terms like hardware hash and deployment profile have ever sounded like a foreign language, read on. By the end you will understand the full chain, from registration to deployment modes to the pitfalls that trip up beginners.</p>\n\n<h2>What Windows Autopilot Is</h2>\n<p>For about 20 years, handing out a new laptop was mostly slow, manual work. Someone on the IT team built a master copy of Windows, loaded it with the company's apps and settings, and copied that exact setup onto every machine leaving the building. That worked well as long as every laptop was the same model. Once there were five models from three vendors, the master image started to fall apart and someone had to rebuild it from scratch.</p>\n<p>Windows Autopilot ends that routine. It does not wipe a device and push down a custom copy of Windows. Instead, it uses the version of Windows already installed at the factory and configures it through the cloud. Microsoft describes Autopilot as a collection of technologies used to set up and pre-configure new devices and get them ready for productive use. The goal is to turn the factory version of Windows into a business-ready version of itself.</p>\n<p>\"Business-ready\" means the device can apply your company's settings and policies, install the apps employees need, and even step up the Windows edition, for example from Windows Pro to Windows Enterprise, so the company gets the features it already pays for.</p>\n<p>Autopilot is not only for day one. The same idea applies across a device's entire life. A used device can be reset and repurposed for a new person, or restored when something goes wrong. The technology also works with HoloLens 2 headsets, not just laptops and desktops. It covers the whole lifecycle, from first boot to retirement.</p>\n<p>What surprises most people is how little the end user has to do. They connect the device to a network and sign in with their work account. That is all. Everything else happens on its own, which is why first-time setup feels less like installing software and more like the laptop already knew what it was supposed to become.</p>\n\n<h2>Why IT Teams Adopted Autopilot</h2>\n<p>Microsoft positions Autopilot as a way to reduce the time IT spends deploying, managing and retiring devices. It also reduces the infrastructure needed to run those devices and simplifies life for every kind of end user. Read together, those three points make the entire argument.</p>\n<p>The infrastructure piece is often underestimated. Traditionally there was a server, a set of images and a driver package for every supported model, and all of it had to be kept alive, patched and updated. With Autopilot, the device ships with Windows already installed and setup happens in the cloud, so far fewer machines sit in a closet waiting to break.</p>\n<p>There is a human benefit too, and it is the one colleagues notice first. When a company hires someone, that person's laptop can be ready immediately. Setup comes down to a single sign-in instead of a trip to the IT desk. Scale that to a hundred new hires a year and the math speaks for itself.</p>\n<p>That does not mean IT has less to do. The work shifts from standing over devices with a USB stick to defining the settings and apps every device should receive. The effort moves upstream: you do it once, and it applies to every device that follows. It is a different kind of work.</p>\n\n<h2>How a Device Is Claimed: The Hardware Hash</h2>\n<p>Before a device can be deployed with Autopilot, it has to be registered, and registration is the step that makes everything else possible. Two things must happen. The device's unique hardware identity, called the hardware hash, is captured and uploaded to the Autopilot service. Then the device is tied to your company's space in the Microsoft cloud, usually called your tenant.</p>\n<p>A hardware hash sounds technical, but it is essentially a fingerprint. It is built from details such as the manufacturer, the model, the device's serial number and the disk's serial number, along with a handful of other characteristics that together make the device recognizable.</p>\n<p>Here is a detail that surprises almost everyone: the hash changes every time it is generated, because it contains the moment of its creation. The service can still match the device afterwards, even after a disk swap. Only replacing the motherboard breaks the match, and then someone has to generate and upload a new hash.</p>\n<h3>Who Does the Registration?</h3>\n<p>What makes Autopilot feel magical is who does this work. In the ideal case, the company you bought the device from, the manufacturer or reseller, registers it before it ships. The laptop leaves the factory already connected to your organization. Nobody at your company opened the box or touched the device, yet it already knows where it belongs.</p>\n<p>If your vendor does not offer this, an administrator can register devices manually. That usually means collecting the hardware hashes and uploading them in a file. It is slower, but it works fine for a handful of machines.</p>\n<p>Registration also has a side effect: it creates an object in your cloud directory. The device uses that object to prove its identity before any person signs in. That object is why a brand-new device can show your company's name and logo on the very first screen.</p>\n\n<h2>Deployment Profiles: The Device's Instructions</h2>\n<p>Knowing who owns a device is not the same as knowing what it should become. That is the job of the deployment profile, the set of instructions the device follows. Think of it as a short list of decisions about the first-run experience. It answers questions such as whether the device is meant for one person or several, and whether the sign-in screen should show the organization's name and logo. It also decides whether certain setup screens are skipped, the ones nobody ever needs to see.</p>\n<p>The profile is assigned to the device. In most setups this happens automatically through a device group, so nobody has to place every device by hand. When the device starts for the first time and connects to the network, it pulls its profile from the cloud and follows it step by step. A device that does not get a profile for some reason does not simply break; it falls back to a default profile, which is worth remembering when a device behaves differently from its neighbors.</p>\n<p>There is a second screen you should know about, because it is the one users actually see during setup. It is called the enrollment status page, and it is essentially a setup progress screen. While the device applies settings and installs apps, it shows the user how far along it is. Nobody lands on a half-finished desktop and starts clicking around before the device is ready. The profile is the recipe, and the progress screen is the kitchen timer that stops you from opening the oven too early.</p>\n\n<h2>Entra Join and Intune: Identity Plus Management</h2>\n<p>Here is a stumbling block for beginners: two products with unhelpful names that do two very different jobs. A device needs two things from your organization: a place in the directory and a manager.</p>\n<p>The directory is Microsoft Entra ID, which you can picture as the address book of every person and device your company trusts. The manager is Microsoft Intune, the tool IT uses to look after devices once they are set up, delivering settings, apps and security rules over time.</p>\n<p>Joining the directory is called Entra join, and it is simpler than it sounds. The device stops being a stranger and becomes a known, trusted member of that address book. Once it joins, that join automatically triggers enrollment in Intune. That is the handover that gives the device its apps and settings, and you do not have to flip a second switch because the join itself is the trigger.</p>\n<p>This boundary confuses most people, so it helps to state it clearly: Autopilot handles the first-run setup, and Intune takes care of everything after that. They work together, but they are not the same thing. Autopilot brings the device to the starting line, and Intune runs the race from there.</p>\n<h3>What About Hybrid Join?</h3>\n<p>You may come across another option, Entra hybrid join. It keeps a connection to the older on-premises servers some organizations still run. Not every company has moved fully to the cloud, and for some this is the only workable path. Microsoft's own recommendation, however, is to set up new devices as cloud-native with a simple Entra join, because it gives the smoothest experience. Hybrid join remains mainly for devices that already depend on it.</p>\n\n<h2>Autopilot Deployment Modes Explained</h2>\n<p>The deployment modes are not different products. They are different ways of running the same setup, and you pick one based on the situation.</p>\n<h3>User-Driven Mode</h3>\n<p>This is the default most people will follow. The device is meant for one person who performs the setup themselves. It is the right choice when a laptop is shipped straight to an employee's home, and it even works on virtual machines. The trade-off is time: the user has to set up both the device and their own account, which can take a while.</p>\n<h3>Pre-Provisioned Mode</h3>\n<p>This mode splits the work and used to be called white glove. A technician or the vendor performs the slow first half of the setup, then seals the device and ships it on. When the user finally opens it, they only need to complete a short process, so their setup time drops to a few minutes. The catch: it requires a security chip called a TPM, short for Trusted Platform Module, a small chip in the device that can prove the device is genuine. That means only physical devices are allowed, not virtual machines.</p>\n<h3>Self-Deploying Mode</h3>\n<p>Here the user is taken out of the picture entirely. The device sets itself up with little to no interaction, which makes it ideal for a kiosk, a digital signage screen or a shared device used by many people. It also needs the TPM chip, so virtual machines are out. Because no user is involved, the device cannot be assigned to a specific person.</p>\n<h3>Two Names to Remember</h3>\n<p>Autopilot for existing devices is not really a separate mode. It is a way to load a fresh copy of Windows onto a computer that needs one and then hand that machine over to a normal Autopilot run. It relies on Microsoft's older device management tool to do the heavy lifting. Autopilot Reset is the reset button that returns an already registered device to a ready-to-use state, which is handy when a laptop changes hands or needs a fresh start.</p>\n<p>One practical detail of pre-provisioning surprises people: Microsoft recommends waiting at least 90 minutes between the technician's part and the user's part so the security tokens can refresh. The user's part should also happen within six months of the technician's work. Miss that second window and certificates can expire, which causes setup problems later.</p>\n\n<h2>Autopilot Device Preparation: The Newer, Simpler Variant</h2>\n<p>Autopilot now comes in two flavors. What we have described so far is the classic version. The newer one is called Windows Autopilot device preparation. The idea behind it is to keep the good parts and remove the complicated ones.</p>\n<p>The biggest change is that you no longer pre-register devices. Instead of registering every computer in advance, the device is grouped at enrollment and configured right away, which removes a whole preparation step that used to cause trouble. There is no hardware hash to hunt down first.</p>\n<p>You do give up some flexibility. Device preparation supports only a simple Entra join, so no hybrid join, and it runs only on Windows 11. It can deliver fewer apps and scripts during setup than the classic version, and it offers neither pre-provisioning nor self-deploying.</p>\n<p>In return you gain simplicity and speed. There is a single policy to configure instead of several moving parts, and the setup experience is more consistent. Reporting is also close to real time, so when something goes wrong you can see right away where it stalls.</p>\n<p>The honest summary for beginners: classic Autopilot gives you more options and more control, while device preparation offers fewer knobs, a faster setup and better visibility. Both are Autopilot, and many companies run them side by side.</p>\n\n<h2>Common Pitfalls and Limitations</h2>\n<p>Before assuming it always just works, know where things can go wrong.</p>\n<ul>\n<li><strong>Internet access is mandatory.</strong> Autopilot needs a connection during setup. A brand-new laptop sitting in a warehouse without Wi-Fi stays stuck until it can connect, because the device talks to Microsoft's cloud services throughout the process.</li>\n<li><strong>The TPM requirement narrows your options.</strong> Both pre-provisioning and self-deploying need this security chip, so virtual machines will not work for either, even if the virtual machine has a virtual TPM. If your team does a lot of testing in virtual machines, this is a real limitation.</li>\n<li><strong>Hybrid join adds its own difficulty.</strong> A device that must join both the cloud and an older on-premises domain also needs a connection to a domain controller during setup. For a fully remote employee that is often a dealbreaker, and another reason Microsoft steers new devices toward a simple cloud join.</li>\n<li><strong>Licensing is real.</strong> Autopilot builds on directory and device management features included in subscriptions such as Microsoft 365 Business Premium or the E3 and E5 plans. Those licenses must be assigned to actual people before their devices can enroll. An unused license in a spreadsheet does nothing for the laptop on the desk.</li>\n<li><strong>Registration has catches.</strong> If someone deletes the device object in the directory, registration can fail. And a device that went through pre-provisioning cannot simply re-register itself after the first deployment; to run the process again, an administrator has to delete the device record and start over.</li>\n</ul>\n<p>None of this is a reason to avoid Autopilot. It is the difference between a setup that just works and a laptop frozen on a progress screen at 9 a.m.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Autopilot configures the Windows version already on the device through the cloud instead of replacing it with a custom image.</li>\n<li>Registration comes first: capture the hardware hash, upload it, and tie the device to your tenant. Ideally the manufacturer or reseller does this before shipping.</li>\n<li>A deployment profile tells the device what to become, and it is usually assigned automatically through a device group.</li>\n<li>Entra ID gives the device its identity, and the Entra join automatically hands it over to Intune for long-term management.</li>\n<li>Choose the mode by situation: user-driven for most employees, pre-provisioned to cut the user's setup time to minutes, self-deploying for kiosks and shared devices.</li>\n<li>Pre-provisioning and self-deploying require a TPM, so virtual machines are excluded.</li>\n<li>Prefer a cloud-native Entra join for new devices, as Microsoft recommends, and keep hybrid join for devices that already depend on it.</li>\n<li>Device preparation trades flexibility for speed and simplicity, and works only on Windows 11 with a simple Entra join.</li>\n<li>Plan for a stable network connection and make sure licenses are assigned to users before enrollment.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Windows Autopilot is a cloud-based setup for new Windows devices. A device is claimed through its hardware hash, told what to become by a deployment profile, given an identity through Entra ID and then managed by Intune. The deployment modes only change who performs the setup, and the newer device preparation variant trades some flexibility for speed and simplicity. The one idea behind it all is this: the laptop belongs to your company before anyone opens the packaging, and that is the only reason it can set itself up. Once your devices are trusted and ready from the moment they are made, it is worth asking how that changes the way your team thinks about onboarding a new person.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How Windows Autopilot Sets Up a Device",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Register the device",
+     "text": "Capture the hardware hash and tie the device to your company's tenant, ideally before it ships."
+    },
+    {
+     "kopf": "Assign a profile",
+     "text": "A deployment profile defines the first-run experience and is usually assigned through a device group."
+    },
+    {
+     "kopf": "Connect and sign in",
+     "text": "The user connects to a network and signs in with their work account."
+    },
+    {
+     "kopf": "Join Entra ID",
+     "text": "The device joins the directory, which automatically triggers enrollment in Intune."
+    },
+    {
+     "kopf": "Intune takes over",
+     "text": "Settings, apps and security rules are delivered and managed over the device's lifetime."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Windows Autopilot and how does it work?",
+    "a": "Windows Autopilot is a collection of technologies that set up and pre-configure new devices without IT touching them. Instead of wiping a device and pushing a custom image, it uses the Windows version installed at the factory and configures it through the cloud, turning it into a business-ready device."
+   },
+   {
+    "q": "What is a hardware hash in Windows Autopilot?",
+    "a": "A hardware hash is a device's unique fingerprint, built from details like manufacturer, model, device serial number and disk serial number. It is uploaded to the Autopilot service to register the device and tie it to your company's tenant. Only replacing the motherboard breaks the match."
+   },
+   {
+    "q": "What are the Windows Autopilot deployment modes?",
+    "a": "There are three: user-driven, where the user performs setup themselves; pre-provisioned, where a technician or vendor completes the slow first half so users finish in minutes; and self-deploying, which needs no user and suits kiosks or shared devices. The last two require a TPM chip."
+   },
+   {
+    "q": "What is the difference between Autopilot and Intune?",
+    "a": "Autopilot handles the first-run setup of a device, while Intune manages it afterwards. Once a device joins Microsoft Entra ID, that join automatically triggers Intune enrollment, which delivers apps, settings and security rules over time. Autopilot brings the device to the starting line, Intune runs the race."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Classic Autopilot vs. Device Preparation",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Classic Autopilot",
+     "punkte": [
+      "Devices are pre-registered via hardware hash",
+      "Supports Entra join and hybrid join",
+      "Offers pre-provisioning and self-deploying modes",
+      "Delivers more apps and scripts during setup"
+     ]
+    },
+    "rechts": {
+     "titel": "Device Preparation",
+     "punkte": [
+      "No pre-registration; device is grouped at enrollment",
+      "Simple Entra join only, Windows 11 only",
+      "A single policy instead of several moving parts",
+      "Near real-time reporting shows where setup stalls"
+     ]
+    }
+   },
+   {
+    "titel": "Autopilot Pitfalls to Check Before Rollout",
+    "typ": "checkliste",
+    "punkte": [
+     "Ensure internet access is available during setup",
+     "Use physical devices with a TPM for pre-provisioning or self-deploying",
+     "Avoid hybrid join for fully remote employees where possible",
+     "Assign licenses (e.g. Microsoft 365 Business Premium, E3, E5) to actual users",
+     "Don't delete device objects in the directory, or registration can fail",
+     "Wait 90 minutes between technician and user phases in pre-provisioning",
+     "Finish the user phase within six months to avoid expired certificates"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does the hardware hash capture when a device is registered with Autopilot?",
+    "opts": [
+     "The user's password and sign-in history",
+     "A device fingerprint built from manufacturer, model and serial numbers",
+     "The list of apps installed at the factory",
+     "The company's tenant name and logo"
+    ],
+    "a": 1,
+    "why": "The hardware hash is a fingerprint built from details such as manufacturer, model, device serial number and disk serial number."
+   },
+   {
+    "q": "Which Autopilot deployment mode requires a TPM and cannot be assigned to a specific user?",
+    "opts": [
+     "User-driven mode",
+     "Autopilot Reset",
+     "Pre-provisioned mode",
+     "Self-deploying mode"
+    ],
+    "a": 3,
+    "why": "Self-deploying mode needs no user interaction, suits kiosks and shared devices, requires a TPM, and cannot be tied to one person."
+   },
+   {
+    "q": "What triggers a device's enrollment in Intune during Autopilot setup?",
+    "opts": [
+     "The Entra join itself",
+     "A second switch flipped manually by an administrator",
+     "The user installing the Intune app",
+     "The enrollment status page finishing"
+    ],
+    "a": 0,
+    "why": "Joining the device to Microsoft Entra ID automatically triggers Intune enrollment, so no separate step is needed."
+   },
+   {
+    "q": "What is a key difference of Autopilot device preparation compared to classic Autopilot?",
+    "opts": [
+     "It supports hybrid join and pre-provisioning",
+     "It runs on Windows 10 and Windows 11",
+     "Devices do not need to be pre-registered in advance",
+     "It requires a hardware hash for every device"
+    ],
+    "a": 2,
+    "why": "Device preparation groups devices at enrollment instead of pre-registering them, so no hardware hash needs to be collected first."
+   }
+  ],
+  "h": "84f530fa510c803c"
+ }
+}

@@ -1,0 +1,931 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:02.020
+Sai già come funziona il tuo account di lavoro.
+
+00:00:02.620 --> 00:00:05.960
+Accedi con un password, magari con Windows Hello, approvi una richiesta MFA e si dimentichi
+
+00:00:05.960 --> 00:00:07.120
+la password e la rimposti.
+
+00:00:07.580 --> 00:00:10.640
+Ma anche il software ha bisogno di accedere, nessuno siede davanti a una tastiera per approvare
+
+00:00:10.640 --> 00:00:11.840
+una richiesta per un'app in esecuzione.
+
+00:00:12.080 --> 00:00:15.380
+Quindi un'app logica potrebbe dover leggere una casella di posta alle 2 del mattino, un'app
+
+00:00:15.380 --> 00:00:18.460
+potrebbe dover aggiungere un database, o un processo di backup potrebbe dover salvare
+
+00:00:18.460 --> 00:00:19.460
+file mentre tutti dormono.
+
+00:00:19.620 --> 00:00:20.620
+Allora, chi sta effettuando l'accesso?
+
+00:00:20.960 --> 00:00:23.360
+E questo ci porta all'identità dei carichi di lavoro di Microsoft Entra.
+
+00:00:23.820 --> 00:00:27.860
+Alla fine di questo episodio avrai una panoramica chiara dell'identità utente, dell'identità
+
+00:00:27.860 --> 00:00:31.040
+dei carichi di lavoro, delle registrazioni delle app, delle entità servizio e delle
+
+00:00:31.040 --> 00:00:31.740
+entità gestite.
+
+00:00:32.580 --> 00:00:35.500
+È importante perché le vecchie app spesso nascondono password nel codice, nei file di
+
+00:00:35.500 --> 00:00:36.900
+configurazione, nei pipeline di compilazione.
+
+00:00:37.220 --> 00:00:40.400
+Alcune hanno un accesso ampio, altre non hanno un proprietario chiaro e la scelta più
+
+00:00:40.400 --> 00:00:43.360
+sicura spesso significa che lo sviluppatore non gestisce mai la password fin dall'inizio.
+
+00:00:43.820 --> 00:00:47.100
+Iniziamo con l'identità che usi già ogni giorno, poi confrontiamola con quella usata
+
+00:00:47.100 --> 00:00:47.720
+dal software.
+
+00:00:48.600 --> 00:00:50.320
+Identità utente e identità dei carichi di lavoro.
+
+00:00:50.940 --> 00:00:54.140
+Sia le persone che il software hanno bisogno di accesso, ma dimostrano che sono in modi molto
+
+00:00:54.140 --> 00:00:54.660
+diversi.
+
+00:00:55.140 --> 00:00:56.860
+La tua identità utente è il tuo badge digitale.
+
+00:00:56.860 --> 00:01:00.060
+È collegata il tuo nome, al tuo account di lavoro, ai tuoi gruppi e al lavoro che svolgi.
+
+00:01:00.840 --> 00:01:04.280
+Quando accedi a Outlook, Teams, SharePoint o un'altra app di lavoro, Microsoft entra e
+
+00:01:04.280 --> 00:01:05.080
+controlla quel badge.
+
+00:01:05.580 --> 00:01:08.580
+Potresti usare una password, il tuo telefono, una chiave di sicurezza o Windows Hello.
+
+00:01:08.980 --> 00:01:10.080
+Poi l'MFA aggiunge un ulteriore.
+
+00:01:10.480 --> 00:01:11.040
+Entra e chiede.
+
+00:01:11.200 --> 00:01:13.040
+È davvero Mirko o qualcuno che finge di essere Mirko?
+
+00:01:13.800 --> 00:01:16.880
+Funziona perché c'è una persona dall'altra parte che può digitare un codice, toccare a
+
+00:01:16.880 --> 00:01:18.500
+prova o usare un impronte digitale o il volto.
+
+00:01:18.940 --> 00:01:19.900
+Un'identità di carico di lavoro.
+
+00:01:20.460 --> 00:01:21.740
+È un badge digitale per il software.
+
+00:01:21.740 --> 00:01:25.660
+Quel software potrebbe essere un'app creata dal tuo team, un'automazione che viene eseguita
+
+00:01:25.660 --> 00:01:29.200
+a programma, un servizio in background o persino un agente AI che necessita di accedere ai
+
+00:01:29.200 --> 00:01:30.440
+dati aziendali per un lavoro definito.
+
+00:01:30.660 --> 00:01:31.020
+Ecco il punto.
+
+00:01:31.340 --> 00:01:34.800
+Pensa a Microsoft Enter ID come alla reception di un moderno edificio per uffici.
+
+00:01:35.440 --> 00:01:38.600
+Quando entri nell'edificio, mostri il tuo badge personale affinché la reception possa
+
+00:01:38.600 --> 00:01:41.900
+vedere chi sei, a quali team appartieni e in quali stanze puoi entrare.
+
+00:01:41.900 --> 00:01:45.580
+Un carico di lavoro entra con un badge assegnato al suo lavoro, non a una persona.
+
+00:01:47.000 --> 00:01:50.580
+Badge dell'app Logica potrebbe dire invio un avviso quando arriva una richiesta di supporto.
+
+00:01:51.280 --> 00:01:54.360
+Badge di una macchina virtuale potrebbe dire posso leggere un segreto dal volto aziendale.
+
+00:01:55.200 --> 00:01:58.400
+Badge di un servizio di backup potrebbe dire posso scrivere file di backup in questa posizione.
+
+00:01:58.760 --> 00:02:02.360
+E il badge di una pipeline GitHub potrebbe dire posso distribuire questo codice approvato
+
+00:02:02.360 --> 00:02:03.540
+in questo gruppo di risorse ASU.
+
+00:02:04.100 --> 00:02:06.180
+Ogni carico di lavoro necessita di accesso per un motivo specifico.
+
+00:02:06.880 --> 00:02:10.180
+Assegnare a ognuno la propria identità ci permette di verificare quel motivo, registrare
+
+00:02:10.180 --> 00:02:11.820
+gli accessi e controllare cosa vuoi raggiungere.
+
+00:02:12.220 --> 00:02:13.640
+Probabilmente avrei già visto l'approccio più totale.
+
+00:02:14.000 --> 00:02:17.420
+Qualcuno crea un normale account utente come service account at company com, gli dà
+
+00:02:17.420 --> 00:02:21.060
+una password, magari una casella di poste, permessi ampi, poi diverse app lo condividono.
+
+00:02:21.480 --> 00:02:22.300
+Questo crea un grande risorio.
+
+00:02:22.520 --> 00:02:23.780
+Quale app ha usato l'account ieri sia?
+
+00:02:24.100 --> 00:02:24.860
+Chi possiede la password?
+
+00:02:25.260 --> 00:02:26.580
+Cosa smette di funzionare se lo disegno?
+
+00:02:26.880 --> 00:02:29.720
+Se qualcuno copia quella password può agire come ogni app che la condivide.
+
+00:02:30.000 --> 00:02:31.700
+Un'identità del carico di lavoro risolve questo modo.
+
+00:02:31.960 --> 00:02:32.940
+Non finge di essere una persona.
+
+00:02:33.360 --> 00:02:35.420
+Ottieni i propri permessi e i propri registri di accesso.
+
+00:02:36.040 --> 00:02:38.900
+Tale separazione ti offre una risposta molto più chiara quando qualcosa la stoppa.
+
+00:02:40.180 --> 00:02:40.820
+itineramente.
+
+00:02:41.360 --> 00:02:44.480
+Un'identità del carico di lavoro non può completare una richiesta MFA perché un'app
+
+00:02:44.480 --> 00:02:45.880
+non può estrarre un telefono e toccare a pro.
+
+00:02:46.080 --> 00:02:49.920
+Quindi la proteggi in altri modi, controllando cosa può accedere, come prova la sua identità
+
+00:02:49.920 --> 00:02:51.500
+e da dove provengono i suoi accessi.
+
+00:02:51.920 --> 00:02:54.660
+Le persone usano badge personali perché lavorano in molti luoghi e compiono scelte.
+
+00:02:55.180 --> 00:02:58.640
+Il software usa badge lavorativi perché dovrebbe eseguire un compito limitato ripetutamente
+
+00:02:58.640 --> 00:03:00.240
+senza prendere in prestito un account umano.
+
+00:03:01.120 --> 00:03:04.780
+Tuttavia, una volta assegnato al software il suo badge, entra e inizia a usare nomi quasi identici
+
+00:03:04.780 --> 00:03:06.980
+ed è qui che la maggior parte dei principianti si blocca.
+
+00:03:08.500 --> 00:03:10.060
+I tre nomi che confondono tutti.
+
+00:03:10.680 --> 00:03:12.440
+Vedrai i tre nomi in entra ripetutamente.
+
+00:03:13.300 --> 00:03:16.380
+Registrazione dell'applicazione, entità servizio ed entità gestita.
+
+00:03:16.960 --> 00:03:18.580
+Sono tutti collegati ma non sono la stessa cosa.
+
+00:03:18.960 --> 00:03:20.240
+Iniziamo con la registrazione dell'applicazione.
+
+00:03:20.740 --> 00:03:23.920
+Pensa alla registrazione di un'applicazione come registro principale per un'app.
+
+00:03:24.300 --> 00:03:26.720
+È come la scheda tecnica creata prima che l'app entri in un'azienda.
+
+00:03:27.660 --> 00:03:31.420
+Descrive il nome dell'app, dove invia gli utenti dopo l'accesso e che tipo di token può
+
+00:03:31.420 --> 00:03:32.520
+chiedere a entra di emettere.
+
+00:03:32.920 --> 00:03:37.260
+Un token è un pass digitale a breve durata che permette al software di chiedere l'accesso a un altro servizio.
+
+00:03:37.260 --> 00:03:41.300
+La registrazione dell'applicazione elenca anche le autorizzazioni che l'app potrebbe richiedere.
+
+00:03:41.360 --> 00:03:46.100
+Ad esempio, un'app può chiedere di leggere dati dal calendario, chiamare Microsoft Graph o accedere a un'app aziendale.
+
+00:03:46.800 --> 00:03:51.380
+Microsoft Graph è il portale principale di Microsoft per le app che devono lavorare con dati e servizi di Microsoft A5.
+
+00:03:51.840 --> 00:03:52.520
+Ecco il punto fondamento.
+
+00:03:52.520 --> 00:03:56.200
+La registrazione non significa che l'app ottenga automaticamente ogni permesso richiesto.
+
+00:03:57.160 --> 00:03:59.160
+Descrive solo l'app e le sue potenziali richieste.
+
+00:03:59.960 --> 00:04:02.080
+Immagina una società di software che crea un'app per un'unica.
+
+00:04:02.320 --> 00:04:09.460
+Crea una registrazione dell'applicazione per quell'app, poi molte organizzazioni clienti possono scegliere se fidarsi e consentirne l'accesso alla propria directory intra.
+
+00:04:09.860 --> 00:04:14.720
+Il design di un'app può raggiungere molte aziende, ma ogni azienda decide cosa può fare quell'app all'interno delle proprie mura.
+
+00:04:15.080 --> 00:04:16.920
+Quella decisione locale avviene tramite il service principal.
+
+00:04:16.920 --> 00:04:20.580
+Un service principal è l'identità locale dell'app all'interno di una directory intra.
+
+00:04:21.320 --> 00:04:25.420
+È il record che riceve l'autorizzazione nella tua azienda e accede come app quando l'app lavora autonomamente.
+
+00:04:26.220 --> 00:04:27.700
+Paragone con lo schedario aiuta in questo caso.
+
+00:04:28.140 --> 00:04:30.280
+La registrazione dell'applicazione è il modello di modulo vuoto.
+
+00:04:30.940 --> 00:04:32.840
+Elenca i campi e ti dice a cosa serve il modulo.
+
+00:04:33.740 --> 00:04:36.800
+Il service principal è la cartella completata all'interno dello schedario della tua azienda.
+
+00:04:37.480 --> 00:04:39.300
+I dettagli della tua azienda si trovano in quella cartella.
+
+00:04:39.580 --> 00:04:43.580
+Se l'app è consentita, quale autorizzazione ha ricevuto e quali ruoli può utilizzare.
+
+00:04:43.580 --> 00:04:47.220
+Quindi un fornitore può creare una registrazione dell'applicazione per il suo software,
+
+00:04:47.360 --> 00:04:50.200
+mentre la tua azienda ottiene il proprio service principal per quel software.
+
+00:04:50.660 --> 00:04:52.540
+Un'altra azienda ottiene un service principal diverso.
+
+00:04:53.200 --> 00:04:55.900
+La tua decisione non dà all'app l'accesso in ogni azienda che la utilizza.
+
+00:04:56.480 --> 00:04:58.380
+Ogni organizzazione controlla la propria copia locale.
+
+00:04:58.740 --> 00:04:59.940
+Questa è la parte che spesso sfuggere persone.
+
+00:05:00.400 --> 00:05:04.420
+Supponiamo che un'app debba leggere una casella di posta condivisa nella tua directory intra,
+
+00:05:04.420 --> 00:05:07.560
+il suo service principal può ricevere l'autorizzazione per quel compito.
+
+00:05:07.680 --> 00:05:10.260
+Oppure potrebbe dover chiamare Microsoft Graph per leggere un set di dati
+
+00:05:10.260 --> 00:05:13.040
+o forse ha bisogno di un ruolo edger che le permetta di leggere da un account di archiviazione.
+
+00:05:13.040 --> 00:05:16.060
+Quelle autorizzazioni sono collegate al service principal nella tua organizzazione.
+
+00:05:16.420 --> 00:05:17.720
+La registrazione dell'app descrive l'app.
+
+00:05:18.100 --> 00:05:19.760
+Il service principal svolge il lavoro localmente.
+
+00:05:20.160 --> 00:05:22.020
+Ora aggiungiamo il terzo termine, manage identity.
+
+00:05:22.500 --> 00:05:25.400
+Una managed identity è un tipo speciale di service principal
+
+00:05:25.400 --> 00:05:28.080
+creato e gestito da Azure per una risorsa Azure.
+
+00:05:28.980 --> 00:05:30.900
+Quella risorsa potrebbe essere una macchina virtuale,
+
+00:05:30.900 --> 00:05:32.840
+un servizio app, una funzione Azure o una logica.
+
+00:05:33.200 --> 00:05:35.820
+Invece di far creare al tuo team una registrazione dell'app,
+
+00:05:35.920 --> 00:05:38.300
+creare un segreto, memorizzarlo, ruotarlo in seguito
+
+00:05:38.300 --> 00:05:40.440
+e sperare che nessuno lo copi nel posto sbagliato,
+
+00:05:40.440 --> 00:05:43.200
+Azure gestisce le credenziali di identità dietro le quinte.
+
+00:05:43.900 --> 00:05:45.900
+La tua risorsa Azure ottiene comunque un'identità in intro.
+
+00:05:46.200 --> 00:05:47.460
+Può comunque ricevere autorizzazioni,
+
+00:05:47.560 --> 00:05:49.840
+ma i tuoi sviluppatori non devono portarsi dietro una password per essa.
+
+00:05:50.300 --> 00:05:51.900
+Esistono due modelli comuni di manage identity.
+
+00:05:52.500 --> 00:05:55.480
+Una manage identity assegnata dal sistema appartiene a una singola risorsa Azure.
+
+00:05:56.220 --> 00:05:57.740
+Attivala per una logic app, ad esempio,
+
+00:05:57.740 --> 00:06:00.360
+e Azure crea un'identità legata a quella logic app.
+
+00:06:00.720 --> 00:06:03.300
+Elimina la logic app e Azure rimuove quell'identità insieme ad essa.
+
+00:06:03.840 --> 00:06:06.040
+Funziona bene quando una risorsa ha bisogno di un'identità.
+
+00:06:06.040 --> 00:06:10.640
+Una manage identity assegnata dall'utente avvita proprio al di fuori di una singola risorsa.
+
+00:06:11.100 --> 00:06:14.540
+La crei e poi la colleghi e le risorse Azure che devono utilizzarla.
+
+00:06:15.500 --> 00:06:18.440
+Ad esempio, i diversi servizi app potrebbero necessitare dello stesso accesso provato.
+
+00:06:18.880 --> 00:06:21.040
+Invece di configurare un'identità separata per ognuno,
+
+00:06:21.040 --> 00:06:24.700
+puoi collegare la stessa identità gestita dall'utente a quei servizi selezionati.
+
+00:06:25.420 --> 00:06:26.320
+La differenza è semplice.
+
+00:06:26.900 --> 00:06:30.200
+Assegnata dal sistema significa una risorsa e un'identità collegate insieme.
+
+00:06:30.940 --> 00:06:34.420
+Assegnata dall'utente significa un'identità che puoi collegare a più risorse Azure selezionate.
+
+00:06:34.420 --> 00:06:36.660
+Quindi, quando senti questi nomi, ti in mente questo schema.
+
+00:06:37.140 --> 00:06:39.280
+La registrazione dell'applicazione è il progetto principale dell'app.
+
+00:06:39.840 --> 00:06:42.240
+L'entità servizio è la sua identità operativa all'interno della tua azienda.
+
+00:06:42.880 --> 00:06:46.920
+Un'identità gestita è un'entità servizio che Azure crea e gestisce per una risorsa Azure.
+
+00:06:47.380 --> 00:06:51.280
+Può sembrare un dettaglio di nomenclatura innocuo finché un'app non ha bisogno di una password o di database.
+
+00:06:51.800 --> 00:06:55.180
+A quel punto queste differenze decidono se la password finirà in un file di codice,
+
+00:06:55.260 --> 00:06:57.160
+in un'impostazione di pipeline o da nessuna parte.
+
+00:06:57.700 --> 00:07:01.980
+Seguiamo una normale richiesta da un carico di lavoro a Azure che chiede accesso al servizio di cui ha bisogno.
+
+00:07:01.980 --> 00:07:05.300
+Cosa fa un'identità di carico di lavoro durante una richiesta?
+
+00:07:05.660 --> 00:07:09.540
+Immagina la Logic App che viene seguita ogni mattina e necessita di una password archiviata in Azure che vuole.
+
+00:07:10.000 --> 00:07:14.300
+Quella password potrebbe appartenere a un database, a un sistema partner o a un servizio più vecchio che richiede ancora una password.
+
+00:07:14.600 --> 00:07:16.700
+La Logic App ha bisogno della password per svolgere il proprio lavoro.
+
+00:07:16.880 --> 00:07:18.220
+Il vecchio metodo crea un problema sconto.
+
+00:07:18.640 --> 00:07:22.820
+Inserisci la password del database nel flusso di lavoro della Logic App o in un'impostazione di connessione.
+
+00:07:22.820 --> 00:07:25.320
+Ma ora il flusso di lavoro deve proteggere il proprio segreto.
+
+00:07:25.640 --> 00:07:30.980
+Qualcuno deve crearlo, copiarlo, archiviarlo, ruotarlo e assicurarsi che non finisca mai in un repository di codice o in uno screenshot.
+
+00:07:31.780 --> 00:07:33.660
+Finisci per proteggere una password con un'altra password.
+
+00:07:34.200 --> 00:07:35.680
+Un'identità gestita cambia questo percorso.
+
+00:07:36.280 --> 00:07:39.500
+La Logic App si avvia e chiede a EntraID un token di accesso a breve termine.
+
+00:07:40.100 --> 00:07:40.940
+Non digita alcuna password.
+
+00:07:41.340 --> 00:07:42.460
+Non cerca alcun segreto cliente.
+
+00:07:43.000 --> 00:07:46.960
+Azure riconosce l'identità gestita collegata a quella Logic App e gestisce la prova dietro le quinte.
+
+00:07:47.660 --> 00:07:48.880
+EntraID controlla quindi due cose.
+
+00:07:49.260 --> 00:07:50.220
+Primo, verifica l'identità.
+
+00:07:50.220 --> 00:07:54.040
+Questa richiesta proviene davvero dall'identità gestita collegata a questa Logic App.
+
+00:07:55.200 --> 00:07:57.300
+Secondo, verifica cosa può richiedere tale identità.
+
+00:07:57.820 --> 00:07:59.840
+La Logic App ha ricevuto l'accesso a Key Vault.
+
+00:08:00.380 --> 00:08:04.160
+Se la richiesta è superata ai controlli, entra e mette un token di accesso per Key Vault.
+
+00:08:04.860 --> 00:08:10.140
+Pensa a quel token come un pass di accesso temporaneo, creato per una destinazione specifica anziché un pass generale che apre tutto.
+
+00:08:10.640 --> 00:08:12.280
+La Logic App invia quel token a Key Vault.
+
+00:08:12.740 --> 00:08:15.120
+Key Vault legge il token e controlla le proprie regole di accesso.
+
+00:08:15.720 --> 00:08:16.800
+Pone una domanda più specifica.
+
+00:08:17.200 --> 00:08:19.040
+Questa identità può leggere questo specifico segreto.
+
+00:08:19.040 --> 00:08:22.120
+Se la risposta è sì, Key Vault restituisce il segreto.
+
+00:08:22.780 --> 00:08:24.520
+Se la risposta è no, Key Vault blocca la richiesta.
+
+00:08:25.020 --> 00:08:28.140
+Ciò ci dà due termini che suonano tecnici, ma sono semplici una volta separati.
+
+00:08:29.360 --> 00:08:30.660
+L'autenticazione risponde a chi è.
+
+00:08:31.520 --> 00:08:35.480
+Nel nostro esempio, l'autenticazione prova che la richiesta proviene dall'identità gestita della Logic App.
+
+00:08:35.940 --> 00:08:37.420
+L'autorizzazione risponde a cosa può fare.
+
+00:08:38.060 --> 00:08:41.700
+L'autorizzazione decide se quella Logic App può leggere quel particolare segreto da Key Vault.
+
+00:08:41.700 --> 00:08:44.260
+Si tratta di controlli separati che devono rimanere tali.
+
+00:08:44.540 --> 00:08:48.200
+Un carico di lavoro può provare perfettamente la sua identità e vedersi comunque negare l'accesso.
+
+00:08:48.380 --> 00:08:49.140
+Non è un errore.
+
+00:08:49.480 --> 00:08:50.620
+Significa che i confini funzionano.
+
+00:08:50.860 --> 00:08:52.560
+È qui che i principianti spesso si bloccano.
+
+00:08:53.060 --> 00:08:57.940
+Attivano l'identità gestita, vedono che Azure l'ha creata e si aspettano che l'app raggiunga ogni servizio immediatamente.
+
+00:08:58.420 --> 00:09:00.100
+Ma un'identità da sola non garantisce l'accesso.
+
+00:09:00.440 --> 00:09:02.320
+La Logic App necessita comunque di un ruolo di un'autorizzazione.
+
+00:09:02.320 --> 00:09:07.700
+Qualcuno deve consentire a quell'identità di leggere il segreto richiesto, usare l'api o raggiungere la risorsa necessaria.
+
+00:09:08.580 --> 00:09:11.360
+Azure crea il badge, ma sei tu a decidere quali porte quel badge può aprire.
+
+00:09:11.840 --> 00:09:13.220
+Confrontalo con la configurazione precedente.
+
+00:09:13.580 --> 00:09:17.500
+Potresti avere una stringa di connessione che contiene nome server, nome database, nome utente, password.
+
+00:09:18.100 --> 00:09:20.220
+Potresti avere un segreto client copiato nelle impostazioni di un'app.
+
+00:09:20.620 --> 00:09:23.400
+Potresti avere un certificato archiviato in un punto accessibile a una build pipeline.
+
+00:09:23.880 --> 00:09:28.000
+Potresti avere la stessa password copiata in diversi file di configurazione perché le app comunicano tra loro.
+
+00:09:28.400 --> 00:09:30.740
+Ogni copia diventa un altro punto in cui perdere il controllo.
+
+00:09:30.740 --> 00:09:34.380
+Qualcuno cambia la password e un processo notturno smette di funzionare.
+
+00:09:34.720 --> 00:09:37.620
+Qualcuno lascia un segreto in un file di test e questo finisce nel controllo sorgente.
+
+00:09:38.120 --> 00:09:41.540
+Qualcuno trova una credenziale in una vecchia pipeline e nessuno sa se funziona ancora.
+
+00:09:42.140 --> 00:09:45.200
+Con un'identità gestita la Logic App richiede un token quando ne ha bisogno.
+
+00:09:45.940 --> 00:09:47.280
+Il token scad dopo poco tempo.
+
+00:09:47.960 --> 00:09:52.720
+La Logic App non deve fingersi un utente e lo sviluppatore non deve conservare una password a lungo termine vicino al flusso di lavoro.
+
+00:09:53.280 --> 00:09:55.360
+Ciò non significa che il token abbia un potere limitato.
+
+00:09:55.880 --> 00:10:00.220
+Il token aiuta solo il carico di lavoro a raggiungere il servizio per cui è stato emesso e il servizio verifica.
+
+00:10:00.220 --> 00:10:02.000
+Comunque i permessi assegnati a quell'identità.
+
+00:10:02.820 --> 00:10:07.200
+Un pass temporaneo con uno scopo limitato è ben diverso dal distribuire una master password permanente.
+
+00:10:07.740 --> 00:10:09.900
+Quindi il flusso moderno risolve un problema molto pratico.
+
+00:10:10.620 --> 00:10:15.820
+Il software può accedere al servizio giusto senza prendere in prestito un account umano o tenere una password nei propri file.
+
+00:10:15.980 --> 00:10:19.860
+Ma lo stesso percorso di accesso può diventare pericoloso se l'identità ha troppi permessi
+
+00:10:19.860 --> 00:10:22.040
+o se qualcuno ruba il metodo con cui prova chi è.
+
+00:10:23.600 --> 00:10:26.040
+Ecco perché l'identità dei carichi di lavoro necessitano delle proprie cose.
+
+00:10:26.040 --> 00:10:30.980
+I token sono più sicuri della condivisione delle password ma l'identità di un workload richiede comunque una protezione seria.
+
+00:10:31.620 --> 00:10:33.340
+Immaginalo come un robot che lavora nel tuo ufficio.
+
+00:10:33.720 --> 00:10:35.720
+Non può toccare a prova su un telefono né digitare un codice.
+
+00:10:36.600 --> 00:10:42.680
+Alcuni workload funzionano tutto il giorno richiamando servizi, spostando file, leggendo dati, distribuendo codice mentre nessuno guarda lo schermo.
+
+00:10:43.420 --> 00:10:46.720
+In alcuni casi un'app ha accesso a più sistemi di quanti ne servono a un singolo dipendente.
+
+00:10:47.720 --> 00:10:48.900
+Ciò crea un diverso tipo di rischi.
+
+00:10:49.240 --> 00:10:52.540
+Puoi chiedere a una persona di approvare una richiesta MFE o di usare una chiave di sicurezza.
+
+00:10:52.540 --> 00:10:56.740
+Un'app può fare nessuna delle due cose, quindi un attaccante non cerca di ingannare l'app per farle toccare a prova.
+
+00:10:57.180 --> 00:10:58.460
+Cerca invece ciò che l'app utilizza.
+
+00:10:58.860 --> 00:11:04.400
+Potrebbe essere un client secret, un certificato, un certificato, un token rubato o autorizzazioni troppo ampie fin dall'inizio.
+
+00:11:05.280 --> 00:11:08.580
+Immagina uno sviluppatore che configura una nuova registrazione di un'app con un piccolo strumento interno.
+
+00:11:08.940 --> 00:11:15.500
+Crea un client secret, lo incolla in un file di configurazione e aggiunge lo stesso secret a una pipeline di build affinché l'app possa essere distribuita automaticamente.
+
+00:11:15.840 --> 00:11:17.400
+Lo strumento funziona e tutti vanno avanti.
+
+00:11:17.400 --> 00:11:23.740
+Mesi dopo, quel file di configurazione finisce in un repository di codice sorgente e qualcuno copia le impostazioni della pipeline in un altro progetto.
+
+00:11:24.440 --> 00:11:31.760
+Chiunque ottenga quel secret può accedere come l'app, non come se stesso finché il secret non scade o un amministratore non lo rimuove e intravede la richiesta comproveniente dall'app.
+
+00:11:32.100 --> 00:11:38.500
+Ecco perché un client secret merita la stessa cura di una password potente e perché dovrebbe essere l'ultima scelta quando esiste un metodo di accesso migliore.
+
+00:11:38.500 --> 00:11:43.580
+Per un workload che viene eseguito in Azure inizia con identità gestita quando il servizio la supporta.
+
+00:11:44.300 --> 00:11:49.220
+Per il codice eseguito al di fuori di Azure come una pipeline di GitHub Actions considera la federazione delle identità dei workload.
+
+00:11:49.860 --> 00:11:51.960
+Questa espressione sembra complicata ma l'idea è semplice.
+
+00:11:52.720 --> 00:11:57.500
+GitHub può dimostrare quale workflow è in esecuzione, da quale reposito riproviene e a quali condizioni è stato avviato.
+
+00:11:58.200 --> 00:12:02.260
+Entra si fida di tale prova per una configurazione definita quindi emette un token a breve durata per la pipeline.
+
+00:12:02.260 --> 00:12:06.440
+Nessun secret di Entra a lunga durata deve rimanere in GitHub in attesa di essere copiato.
+
+00:12:07.120 --> 00:12:12.800
+Se nell'identità gestita, nella federazione funzionano per la tua app, un certificato è solitamente una scelta migliore rispetto a un client secret.
+
+00:12:13.140 --> 00:12:19.540
+I certificati richiedono comunque una memorizzazione sicura e un rinnovo programmato ma sono più difficili da copiare e utilizzare casualmente rispetto a un secret semplice.
+
+00:12:19.760 --> 00:12:22.000
+I client secret esistono ancora perché alcune app meno recenti no.
+
+00:12:22.480 --> 00:12:24.240
+Trattali come un'eccezione e non come una scelta predile.
+
+00:12:24.580 --> 00:12:25.740
+Controllo successivo è l'autorizzazione.
+
+00:12:26.060 --> 00:12:28.560
+Un'identità dovrebbe ricevere solo ciò che il suo lavoro richiede.
+
+00:12:28.560 --> 00:12:32.440
+Se un'app di reporting ha bisogno di una sola cartella SharePoint, non darle l'accesso ogni sito.
+
+00:12:32.860 --> 00:12:36.720
+Se un carico di lavoro necessita di un segreto da Key Vault, non concedere il permesso di leggere tutti i segreti.
+
+00:12:37.360 --> 00:12:41.580
+Se una pipeline distribuisce su un gruppo di risorse Azure, non fornire l'accesso proprietario sotto scrizione.
+
+00:12:42.440 --> 00:12:46.980
+Un accesso ampio sembra comodo durante la configurazione ma trasforma un'identità rubata in un incidente molto più grande.
+
+00:12:47.640 --> 00:12:50.940
+Microsoft Entra può applicare l'accesso condizionale anche all'identità dei carichi di lavoro.
+
+00:12:51.440 --> 00:12:53.440
+Si tratta di regole che Entra verifica quando emette un token.
+
+00:12:53.540 --> 00:12:58.220
+Ad esempio, una policy può limitare un carico di lavoro a posizioni previste o rispondere a segnali di rischio.
+
+00:12:58.800 --> 00:13:03.880
+L'app non riceverà una richiesta MFA, ma Entra può comunque decidere se le condizioni di cui la richiesta appaiono accettabili.
+
+00:13:04.520 --> 00:13:05.440
+Anche i log sono fondamentali.
+
+00:13:06.060 --> 00:13:10.460
+Controlla gli accessi dei carichi di lavoro, monitora fallimenti ripetuti, accessi da posizioni impreviste,
+
+00:13:10.980 --> 00:13:14.660
+attività improvvise in orari strani o app che chiamano servizi mai utilizzati prima.
+
+00:13:16.060 --> 00:13:19.040
+Microsoft Entra di Protection può aiutare a far emergere attività rischiose,
+
+00:13:19.140 --> 00:13:22.020
+ma uno strumento non può decidere se una vecchia app abbia ancora uno scopo aziendale.
+
+00:13:22.220 --> 00:13:23.720
+Deve essere una persona a dare questa risposta.
+
+00:13:24.000 --> 00:13:26.060
+Ogni identità di carico di lavoro deve avere un proprietario aziendale.
+
+00:13:26.060 --> 00:13:30.900
+Il proprietario dovrebbe sapere perché esiste, cosa può accedere, come sia autentica, quando qualcuno la rivedrà.
+
+00:13:31.600 --> 00:13:34.620
+Quando l'app viene eliminata, anche la sua identità e i suoi permessi dovrebbero sparire.
+
+00:13:35.040 --> 00:13:37.780
+Molte aziende considerano la sicurezza delle app come un'attività di configurazione.
+
+00:13:38.000 --> 00:13:42.460
+Si crea l'entità servizio, si concede l'accesso, si verifica che l'app funzioni e poi ce ne si dimentica.
+
+00:13:42.800 --> 00:13:47.040
+Tuttavia, i vecchi progetti non si eliminano da soli e un'entità servizio inutilizzata può mantenere i permessi per anni.
+
+00:13:47.480 --> 00:13:49.240
+Un certificato dimenticato può rimanere valido.
+
+00:13:49.240 --> 00:13:54.500
+Un vecchio team potrebbe aver lasciato un'automazione che nessuno sa spiegare ma che nessuno vuole disabilitare per paura che qualcosa si rovi.
+
+00:13:54.940 --> 00:13:58.060
+Quell'incertezza è a rischio, quindi non serve memorizzare ogni impostazione di Entra.
+
+00:13:58.460 --> 00:14:02.780
+Ti serve un modo semplice per scegliere il modello giusto e verificare gli accessi prima che il carico di lavoro diventi operativo.
+
+00:14:03.560 --> 00:14:05.360
+Scegliere il modello giusto senza complicare troppo il corpo.
+
+00:14:05.700 --> 00:14:08.100
+Non c'è bisogno di trasformare tutto in un grande progetto di Ergit.
+
+00:14:08.100 --> 00:14:09.100
+Inizia con una domanda.
+
+00:14:09.580 --> 00:14:10.580
+Dove viene eseguito il carico di log?
+
+00:14:10.860 --> 00:14:16.660
+Se viene eseguito in Azure, su una macchina virtuale, un servizio app, una funzione, una logic app, inizia verificando l'identità gestita.
+
+00:14:17.580 --> 00:14:21.300
+Attivala, quindi assegna quell'identità al ruolo o il permesso minimo di cui il carico di lavoro ha bisogno.
+
+00:14:22.140 --> 00:14:28.480
+Una funzione che legge solo blob da un account di archiviazione dovrebbe avere accesso solo a quell'account, non a tutti quelli della sottoscrizione.
+
+00:14:29.840 --> 00:14:34.480
+Una logic app che necessita di un segreto di chi volte dovrebbe avere accesso solo a quel segreto, non all'intero volto.
+
+00:14:35.040 --> 00:14:36.460
+La posizione del codice dice molto.
+
+00:14:36.460 --> 00:14:42.900
+Se il codice viene eseguito fuori da Azure, ad esempio in GitHub Actions o un'altra piattaforma cloud, cerca la federazione dell'identità dei carichi di lavoro.
+
+00:14:43.080 --> 00:14:46.060
+La piattaforma esterna dimostra la propria identità usando il suo token attendibile.
+
+00:14:46.300 --> 00:14:48.900
+Entra verificata l'attendibilità, quindi fornisce al carico di lavoro un token.
+
+00:14:49.200 --> 00:14:53.940
+Entra breve durata che consente alla pipeline di eseguire deployment e eseguire deployments senza conservare segrete lunga durata nelle impostazioni.
+
+00:14:54.460 --> 00:14:56.060
+La terza domanda si applica alle app personalità.
+
+00:14:56.520 --> 00:15:04.060
+L'app deve accedere come se stessa, operare in più di un'organizzazione o richiedere autorizzazioni per Microsoft 365 o un altro servizio protetto da Entra.
+
+00:15:04.060 --> 00:15:08.220
+In tal caso, di solito si utilizza una registrazione dell'applicazione e l'entità servizio.
+
+00:15:08.800 --> 00:15:10.380
+La registrazione dell'applicazione descrive l'app.
+
+00:15:10.880 --> 00:15:14.460
+L'entità servizio riceve l'accesso all'interno di ogni organizzazione in cui l'app viene eseguita.
+
+00:15:15.060 --> 00:15:18.620
+Quando l'app necessita di una credenziale, preferisci un certificato o un segreto client se possibile.
+
+00:15:19.620 --> 00:15:25.320
+Un certificato richiede comunque una gestione attenta, ma offre un'opzione più solida rispetto a un segreto in testo normale copiato tra persone e sistemi.
+
+00:15:26.060 --> 00:15:27.360
+Pensa a un semplice scenario attivo ai file.
+
+00:15:27.700 --> 00:15:29.840
+I tuoi file di lavoro personali solitamente iniziano in OneDrive.
+
+00:15:30.320 --> 00:15:31.740
+Ai file del team solitamente vi siedono in scirope.
+
+00:15:32.080 --> 00:15:35.380
+Questo indica dove si trovano i file, ma non fornisce a un'app l'accesso a nessuno dei due.
+
+00:15:36.060 --> 00:15:37.740
+L'app necessita comunque di una propria identità Entra.
+
+00:15:38.420 --> 00:15:41.480
+Dopodiché decidi se puoi leggere una cartella, caricare un file o non fare nulla.
+
+00:15:41.880 --> 00:15:44.200
+La posizione del file e l'accesso dell'app sono decisioni separate.
+
+00:15:44.540 --> 00:15:47.220
+Prima che qualsiasi carico di lavoro diventi operativo, poni 5 domande simili.
+
+00:15:47.320 --> 00:15:48.420
+Chi è il proprietario di questa identità?
+
+00:15:48.660 --> 00:15:49.360
+A cosa può accedere?
+
+00:15:49.660 --> 00:15:50.240
+Infatti accesso.
+
+00:15:50.240 --> 00:15:51.720
+Dove verranno esaminati i relativi lock?
+
+00:15:51.960 --> 00:15:53.280
+E quando verrà rimosso il suo accesso?
+
+00:15:53.620 --> 00:15:57.680
+Queste domande sono valide per una nuova app, ma espongono anche i rischi nelle app già presenti nella directory.
+
+00:15:58.400 --> 00:16:00.300
+Una vecchia entità servizio senza proprietario.
+
+00:16:00.400 --> 00:16:01.920
+Un segreto client che nessuno ricorda.
+
+00:16:02.160 --> 00:16:06.060
+E autorizzazioni ampie che nessuno sa spiegare e non dovrebbero restare invisibili solo perché l'app esiste ancora.
+
+00:16:06.280 --> 00:16:08.080
+Non serve un'analisi approfondita da amministratore per il.
+
+00:16:08.580 --> 00:16:12.160
+Serve un inventario e la volontà di chiedere cosa sta facendo ogni carico di lavoro.
+
+00:16:12.900 --> 00:16:15.320
+Quindi come si effettua un controllo dell'identità del carico di lavoro?
+
+00:16:15.660 --> 00:16:19.140
+Inizia elencando tutte le applicazioni, le entità servizio e le identità gestite.
+
+00:16:19.140 --> 00:16:21.340
+Quindi assegna un proprietario reale a ognuna di esse.
+
+00:16:21.800 --> 00:16:22.440
+Questo è il primo passo.
+
+00:16:22.960 --> 00:16:26.440
+Successivamente cerca i segreti clienti nascosti nel codice e nei file di configurazione e nei pipeline di Bill.
+
+00:16:26.780 --> 00:16:30.100
+Se un carico di lavoro Azure può usare un'identità gestita, spostalo in quella direzione.
+
+00:16:30.740 --> 00:16:36.460
+Quindi rivedi le autorizzazioni, rimuovi le identità inutilizzate e monitora i log di accesso per attività non coerenti con il ruolo.
+
+00:16:37.100 --> 00:16:39.620
+Un'app non presidiata può comunque aprire porti in tutta l'azienda.
+
+00:16:40.120 --> 00:16:42.700
+Fatala con la stessa cura che riservereste un account altamente privilegiato.

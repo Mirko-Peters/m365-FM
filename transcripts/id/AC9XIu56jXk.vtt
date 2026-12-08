@@ -1,0 +1,1315 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:06.010
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang-orang, ide, dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:06.610 --> 00:00:07.990
+Kesenjangan engkripsi data dan menggunakan.
+
+00:00:08.390 --> 00:00:12.390
+Halo semuanya, dan selamat datang di episode Microsoft Knowledge Nuggets lainnya di M365FM.
+
+00:00:12.850 --> 00:00:14.150
+Saya pembawa acara Demir Kopit.
+
+00:00:14.450 --> 00:00:18.910
+Anda dapat mengunci file saat berada di penyimpanan dan melindunginya saat file tersebut berpindah melalui jaringan,
+
+00:00:18.990 --> 00:00:21.650
+tetapi saat komputer mulai bekerja dengan file yang sama, perlindungannya berubah.
+
+00:00:21.830 --> 00:00:22.590
+Bayangkan dokumen bank.
+
+00:00:23.250 --> 00:00:24.590
+Dokumen tersebut terkunci lima rearsip.
+
+00:00:24.970 --> 00:00:26.910
+Seorang gurir membawanya dalam kotak tertutup,
+
+00:00:26.910 --> 00:00:30.650
+lalu seseorang membukanya di meja untuk membacanya, memeriksanya, atau memasukkan angka ke dalam sistem.
+
+00:00:31.230 --> 00:00:32.010
+Meja itu adalah celah.
+
+00:00:32.530 --> 00:00:36.210
+Bagi sebuah bisnis, dokumen tersebut mungkin berupa catatan pasien, data pembayaran,
+
+00:00:36.330 --> 00:00:39.910
+perintah pribadi yang dikirim kalat AI, atau rencana yang harus tetap berada di dalam perusahaan.
+
+00:00:40.670 --> 00:00:45.490
+Engkripsi normal, melindungi banyak hal, tetapi tidak dapat melindungi data saat prosesor sedang aktif membacanya di memori.
+
+00:00:46.230 --> 00:00:48.210
+Saat itulah Azure Confidential Computing hadir.
+
+00:00:48.730 --> 00:00:51.570
+Selama beberapa menit ke depan, saya akan menjelaskannya dengan bahasa sederhana.
+
+00:00:51.990 --> 00:00:52.950
+Apa saja yang dilindunginya?
+
+00:00:52.950 --> 00:00:56.850
+Apa sebenarnya Trusted Execution Environment atau TII, dan di mana Azure berperan?
+
+00:00:56.910 --> 00:01:03.050
+Namun sebelum kita membahasnya, mari kita lihat mengapa keamanan cloud biasa tidak dapat menutup celah ini dengan sendirinya.
+
+00:01:04.230 --> 00:01:05.550
+Mengapa cloud memerlukan beruang pribadi?
+
+00:01:05.970 --> 00:01:08.350
+Bayangkan perusahaan Anda menjalankan semuanya dari ruang servernya sendiri.
+
+00:01:08.830 --> 00:01:12.570
+Tim Anda membeli server, memasangnya dirak, mengontrol siapa yang memasuki ruangan,
+
+00:01:12.770 --> 00:01:16.350
+dan menangani setiap pembaruan yang memberi Anda hubungan langsung dengan mesin yang menyimpan data Anda,
+
+00:01:16.550 --> 00:01:19.730
+meskipun itu juga berarti membeli lebih banyak perangkat keras setiap kali bisnis berkembang.
+
+00:01:20.310 --> 00:01:21.210
+Cloud mengubah pengatur edit.
+
+00:01:21.210 --> 00:01:26.290
+Alih-alih memiliki setiap server fisik, Anda menyingkik daya komputasi dari penyedia seperti Microsoft Azure,
+
+00:01:26.430 --> 00:01:31.490
+sementara Azure menjalankan pusat data, perangkat keras fisik, perawatan jaringan, dan sistem host yang mendukung beban kerja Anda.
+
+00:01:32.230 --> 00:01:36.670
+Itu memberi Anda skala tanpa memenuhi gedung dengan server, tetapi juga mengubah pertanyaan tentang kepercayaan.
+
+00:01:37.090 --> 00:01:41.230
+Anda tetap memerlukan perlindungan dari peretas, pemisahan dari pelanggan lain yang menggunakan pusat data yang sama,
+
+00:01:41.230 --> 00:01:46.190
+dan Anda harus memikirkan orang dan perangkat lunak dengan akses mendalam ke platform seperti admin system dan operator cloud.
+
+00:01:46.190 --> 00:01:50.450
+Untuk sebagian besar beban kerja, Azure telah membatkan banyak lapisan keamanan di sekitar risiko tersebut.
+
+00:01:50.890 --> 00:01:54.190
+Anda memilih siapa yang dapat masuk, Anda menetapkan izin Anda melindungi jaringan,
+
+00:01:54.290 --> 00:01:57.190
+dan Azure melindungi pusat data fisik dan sistem di bawah mesin virtual Anda.
+
+00:01:58.170 --> 00:02:00.210
+Lapisan-lapisan tersebut penting dan harus tetap ada.
+
+00:02:00.730 --> 00:02:03.310
+Namun, beban kerja yang sensitif menimbulkan pertanyaan yang lebih spesifik.
+
+00:02:03.890 --> 00:02:07.110
+Ketika aplikasi Anda membaca data pribadi dalam memori dan prosesor mengerjakannya,
+
+00:02:07.190 --> 00:02:08.890
+siapa yang dapat melihat informasi tersebut pada saat itu?
+
+00:02:09.250 --> 00:02:11.730
+Cara sederhana untuk memahami hal ini adalah segitiga perlindungan data.
+
+00:02:12.250 --> 00:02:13.470
+Mari kita mulai dengan data yang tidak aktif.
+
+00:02:13.470 --> 00:02:18.630
+Itu adalah data yang tidak aktif di penyimpanan seperti file di OneDrive, catatan basis data, atau cadangan yang disimpan di Azure.
+
+00:02:19.530 --> 00:02:22.430
+Enkripsi mengunci data tersebut saat menunggu jadi seseorang yang mengambil disk
+
+00:02:22.430 --> 00:02:25.250
+atau mencapai sistem penyimpanan tanpa izin tidak dapat begitu saja membacanya.
+
+00:02:25.690 --> 00:02:26.870
+Maka Anda memiliki data yang sedang lah.
+
+00:02:27.170 --> 00:02:30.450
+Data tersebut berpindah antar tempat seperti saat peramban Anda terhubung ke situs web
+
+00:02:30.450 --> 00:02:32.330
+atau aplikasi mengirimkan informasi ke basis data.
+
+00:02:32.550 --> 00:02:37.910
+Enkripsi melindungi koneksi, sehingga seseorang yang mengawasi lalu lintas jaringan melihat informasi yang diacak bukan data asli.
+
+00:02:38.530 --> 00:02:40.290
+Kebanyakan orang sudah mengetahui kedua bagian ini.
+
+00:02:40.290 --> 00:02:43.050
+Bagian yang tidak dipikirkan kebanyakan orang adalah data yang sedang.
+
+00:02:43.550 --> 00:02:47.950
+Ini terjadi saat aplikasi memuat data dan kode ke dalam memori dan CPU mulai melakukan pekerjaan dengannya.
+
+00:02:48.870 --> 00:02:50.070
+CPU dapat menghitung gaji,
+
+00:02:50.310 --> 00:02:53.130
+memeriksa pembayaran, mencari catatan hukum, atau menjawab pertanyaan air pribadi.
+
+00:02:53.910 --> 00:02:55.770
+Agar CPU dapat bekerja dalam pengaturan normal,
+
+00:02:55.970 --> 00:02:58.450
+data harus muncul dalam bentuk yang dapat digunakan oleh beban kerja.
+
+00:02:58.670 --> 00:03:02.470
+Itu tidak berarti setiap orang di Microsoft atau setiap admin Azure dapat menelusuri data Anda.
+
+00:03:03.190 --> 00:03:05.810
+Azure menerapkan kontrol dan memiliki proses akses yang ketat.
+
+00:03:05.930 --> 00:03:09.630
+Tetapi pengaturan normal masih menyertakan lapisan perangkat lunak dan platform di bawah mesin virtual Anda.
+
+00:03:09.630 --> 00:03:12.450
+Dan beban kerja yang sangat sensitif mungkin memerlukan batasan yang lebih kuat
+
+00:03:12.450 --> 00:03:14.210
+daripada yang dapat disediakan oleh kontrol perangkat saja.
+
+00:03:15.010 --> 00:03:16.070
+Ini adalah kesalahan umum.
+
+00:03:16.150 --> 00:03:18.830
+Mengira enkripsi melindungi setiap detik beban kerja secara otomatis,
+
+00:03:19.290 --> 00:03:20.270
+itu tidak bekerja seperti itu.
+
+00:03:20.630 --> 00:03:22.730
+Enkripsi saat tidak digunakan melindungi lemari arsit.
+
+00:03:23.050 --> 00:03:25.410
+Enkripsi dalam transit melindungi kotak pengiriman yang disegel.
+
+00:03:25.610 --> 00:03:27.950
+Tetapi setelah data mencapai prosesor untuk pekerjaan aktif,
+
+00:03:28.290 --> 00:03:30.510
+Anda memerlukan bentuk perlindungan lain jika risiko mengharuskannya.
+
+00:03:31.630 --> 00:03:33.590
+Lingkungan eksekusi terpercaya bahasa sederhan.
+
+00:03:34.130 --> 00:03:35.930
+Apa sebenarnya lingkungan eksekusi terpercaya?
+
+00:03:35.930 --> 00:03:37.850
+Ya, izinkan saya memberi Anda definisi yang paling sedar.
+
+00:03:38.590 --> 00:03:40.830
+TEE adalah area kerja yang dilindungi perangkat keras
+
+00:03:40.830 --> 00:03:42.590
+di dalam prosesor tempat kode yang disetujui
+
+00:03:42.590 --> 00:03:44.990
+dapat menangani data sensitif tanpa perangkat lunak luar mengintip.
+
+00:03:46.090 --> 00:03:48.130
+Bayangkan pusat data Azure sebagai gedung perkantoran besar.
+
+00:03:48.730 --> 00:03:49.990
+Mesin virtual atau VM Anda,
+
+00:03:50.210 --> 00:03:52.450
+seperti kantor yang disewa perusahaan Anda di dalam gedung itu.
+
+00:03:53.070 --> 00:03:54.990
+Ia memiliki pekerjaan, aplikasi, dan file sendiri
+
+00:03:54.990 --> 00:03:56.570
+karena Azure Anda masih menjalankan gedung di sekitar.
+
+00:03:56.570 --> 00:04:01.190
+Daya, pendinginan, keamanan fisik, dan sistem yang menjaga banyak kantor tetap berjalan.
+
+00:04:01.450 --> 00:04:04.030
+Sekarang TEE menambahkan ruangan terkunci di dalam kantor sewaan Anda.
+
+00:04:04.630 --> 00:04:06.390
+Hanya pekerjaan yang Anda setuju yang termasuk dalam ruang.
+
+00:04:06.650 --> 00:04:09.610
+Kode aplikasi Anda masuk, data sensitif masuk dalam bentuk terenkripsi.
+
+00:04:09.930 --> 00:04:12.310
+Kemudian prosesor menangani pekerjaan itu di dalam ruangan
+
+00:04:12.310 --> 00:04:14.850
+yang dilindungi tempat data tetap terlindungi dari lapisan luar.
+
+00:04:15.410 --> 00:04:17.550
+Batasan itu berasal dari perangkat keras prosesor itu sendiri.
+
+00:04:18.030 --> 00:04:19.670
+Ini penting karena perangkat lunak dapat berisi bug
+
+00:04:19.670 --> 00:04:22.890
+dan perangkat lunak dengan akses yang cukup seringkali dapat meriksa perangkat lunak.
+
+00:04:22.890 --> 00:04:26.770
+Namun TEE mengubah aturannya, prosesor merlakukan siapa yang dapat membaca memori
+
+00:04:26.770 --> 00:04:29.710
+yang dilindungi alih-alih meminta sistem host untuk berperilaku dengan benar.
+
+00:04:30.350 --> 00:04:32.570
+Memori yang dilindungi adalah bagian dari area kerja komputer
+
+00:04:32.570 --> 00:04:34.490
+tempat aplikasi menyimpan data saat dijalankan.
+
+00:04:35.470 --> 00:04:38.930
+Dalam pengaturan mesin virtual normal, beberapa lapisan berada di bawah aplikasi Anda.
+
+00:04:39.370 --> 00:04:40.930
+Salah satunya adalah sistem operasi host.
+
+00:04:41.290 --> 00:04:42.830
+Anggap saja sebagai sistem manajemen gedung,
+
+00:04:42.970 --> 00:04:45.570
+untuk server fisik bukan sistem operasi di dalam VM Anda sendiri.
+
+00:04:46.050 --> 00:04:47.110
+Lapisan lainnya adalah hypervisor.
+
+00:04:47.490 --> 00:04:49.310
+Nama itu terdengar lebih rumit daripada kenyataannya.
+
+00:04:49.950 --> 00:04:52.690
+Hypervisor hanyalah perangkat lunak yang memungkinkan satu server fisik
+
+00:04:52.690 --> 00:04:54.210
+untuk menjalankan banyak mesin virtual terpisah.
+
+00:04:55.030 --> 00:04:57.170
+Hypervisor membagi server menjadi kantor-kantor sewaan,
+
+00:04:57.430 --> 00:04:58.850
+memberikan setiap VM sumber daya komputasi,
+
+00:04:59.150 --> 00:05:01.050
+dan menjaga VM-VM tersebut terpisah satu sama lain.
+
+00:05:01.450 --> 00:05:03.790
+Azure membutuhkan lapisan itu untuk menjalankan komputasi awan dalam skala.
+
+00:05:04.130 --> 00:05:07.710
+Dengan komputasi rahasia, hypervisor tetap berada di luar ruang TE yang dilindungi.
+
+00:05:08.210 --> 00:05:09.970
+Hypervisor dapat membantu menjalankan VM,
+
+00:05:10.110 --> 00:05:12.270
+tetapi tidak dapat begitu saja membuka memori yang dilindungi
+
+00:05:12.270 --> 00:05:13.830
+dan membaca apapun yang sedang dikejarkan aplikasi.
+
+00:05:14.350 --> 00:05:16.410
+Batasan yang sama berlaku untuk sistem operasi host.
+
+00:05:16.970 --> 00:05:18.990
+Ini membatasi akses pada tingkat yang sangat dalam.
+
+00:05:19.270 --> 00:05:21.890
+Pelanggan Azure lainnya tidak dapat memeriksa memori yang dilindungi Anda.
+
+00:05:22.690 --> 00:05:24.650
+Perangkat lunak tingkat host juga tidak dapat memeriksanya.
+
+00:05:25.070 --> 00:05:28.090
+Dan staff Azure yang mengelola platform cloud tidak memperoleh cara mudah
+
+00:05:28.090 --> 00:05:30.510
+untuk melihat data di dalam area perangkat keras yang dilindungi
+
+00:05:30.510 --> 00:05:32.810
+hanya karena mereka mengelola gedung di sekitarnya, hanya.
+
+00:05:33.590 --> 00:05:34.790
+Jadi itu model kepercaya yang berbeda.
+
+00:05:35.190 --> 00:05:37.250
+Anda tidak hanya mempercayai kebijakan kontrol akses
+
+00:05:37.250 --> 00:05:39.110
+dan lapisan perangkat lunak di sekitar beban kerja.
+
+00:05:39.670 --> 00:05:42.010
+Anda meminta prosesor untuk memperlakukan batasan tegas
+
+00:05:42.010 --> 00:05:45.090
+di sekitar bagian beban kerja yang menangani informasi paling sensitif.
+
+00:05:45.870 --> 00:05:47.570
+Bayangkan sistem penggajian yang berjalan VM rahasia.
+
+00:05:48.630 --> 00:05:50.930
+Aplikasi tersebut memerlukan nama, gaji, detail pajak,
+
+00:05:50.930 --> 00:05:52.350
+dan informasi bank untuk menghitung gaji.
+
+00:05:52.350 --> 00:05:54.910
+Di dalam area yang lindungi, aplikasi tersebut dapat melakukan pekerjaan itu.
+
+00:05:55.290 --> 00:05:57.690
+Namun lapisan platform di sekitarnya tidak dapat begitu saja
+
+00:05:57.690 --> 00:06:00.670
+memeriksa memori kerja dan mengambil detail tersebut saat penghitungan berjalan.
+
+00:06:01.070 --> 00:06:02.330
+Perlindungan mencakup kode dan juga data.
+
+00:06:03.010 --> 00:06:05.950
+Itu dapat menjadi masalah ketika aplikasi Anda berisi logika bisnis pribadi
+
+00:06:05.950 --> 00:06:08.530
+seperti aturan pemeriksaan penipuan, model penetapan harga,
+
+00:06:08.710 --> 00:06:09.650
+atau proses AI internal.
+
+00:06:10.750 --> 00:06:14.190
+TE membantu menjaga data dan kode yang disetujui di dalam ruangan dalam itu.
+
+00:06:14.650 --> 00:06:15.730
+Dan melakukan TE seperti sulap.
+
+00:06:15.730 --> 00:06:17.770
+Jika aplikasi Anda berisi kelaman keamanan,
+
+00:06:17.870 --> 00:06:19.810
+komputasi rahasia tidak akan memperbaiki kode tersebut.
+
+00:06:20.730 --> 00:06:22.390
+Jika penyerang mencuri kata sandi pengguna,
+
+00:06:22.450 --> 00:06:24.390
+dan pengguna tersebut memiliki izin untuk melihat data,
+
+00:06:24.550 --> 00:06:26.270
+TE tidak akan membatalkan izin tersebut.
+
+00:06:26.990 --> 00:06:29.110
+Jika tim Anda memberikan akses luas kepada orang yang salah,
+
+00:06:29.250 --> 00:06:31.110
+prosesor tidak dapat memperbaiki keputusan tersebut.
+
+00:06:31.550 --> 00:06:33.110
+Anda tetap memerlukan kontrol identitas,
+
+00:06:33.210 --> 00:06:34.670
+izin yang cermat, dan desain aplikasi yang ap.
+
+00:06:34.910 --> 00:06:37.910
+Ruangan yang terkunci melindungi dari orang dan sistem tertentu di luar ruangan.
+
+00:06:38.190 --> 00:06:40.330
+Itu tidak menghentikan seseorang yang Anda undang masuk
+
+00:06:40.330 --> 00:06:41.970
+untuk mengambil foto dokumen di atas meja.
+
+00:06:42.630 --> 00:06:43.590
+Namun ada satu pertanyaan lagi.
+
+00:06:43.990 --> 00:06:46.410
+Bagaimana Anda tahu bahwa ruangan tempat Anda mengirim data sensitif
+
+00:06:46.410 --> 00:06:48.350
+benar-benar merupakan ruangan terlindungi yang Anda harapkan
+
+00:06:48.350 --> 00:06:50.730
+yang menjalankan kode yang Anda setujui pada perangkat keras yang Anda percaya?
+
+00:06:51.230 --> 00:06:52.350
+Isolasi melindungi ruangan,
+
+00:06:52.710 --> 00:06:54.070
+tetapi sebelum data sensitif masuk,
+
+00:06:54.190 --> 00:06:56.230
+beban kerja memerlukan cara untuk memeriksa kuncinya.
+
+00:06:56.910 --> 00:06:58.850
+Pengesahan, memeriksa ruangan sebelum Anda mempercayai.
+
+00:06:59.550 --> 00:07:00.690
+Area yang dilindungi hanya membantu
+
+00:07:00.690 --> 00:07:02.330
+jika Anda dapat membuktikan keberadaannya
+
+00:07:02.330 --> 00:07:03.730
+sebelum Anda menyerahkan materi sensitif.
+
+00:07:04.170 --> 00:07:06.890
+Bayangkan Anda perlu mengirim kasus terkunci ke pusat pemrosesan yang ap.
+
+00:07:07.350 --> 00:07:09.030
+Anda tidak akan menyerahkannya kepada seseorang
+
+00:07:09.030 --> 00:07:10.450
+hanya karena mereka mengaku bekerja di sana.
+
+00:07:10.650 --> 00:07:11.910
+Anda akan memeriksa nomor ruangan,
+
+00:07:12.130 --> 00:07:13.650
+mengonfirmasi kunci memenuhi aturan Anda,
+
+00:07:13.750 --> 00:07:15.910
+dan memastikan orang yang menerimanya adalah pekerja yang disetujui.
+
+00:07:16.610 --> 00:07:18.310
+Pengesahan melakukan pekerjaan itu di Azure Computing,
+
+00:07:18.310 --> 00:07:20.390
+dalam bahasa Inggris yang sederhana,
+
+00:07:20.510 --> 00:07:22.050
+pengesahan adalah bukti dari perangkat keras
+
+00:07:22.050 --> 00:07:23.110
+tentang lingkungan yang dilindungi.
+
+00:07:23.450 --> 00:07:24.930
+Pengesahan memberikan informasi sistem
+
+00:07:24.930 --> 00:07:26.370
+yang dapat diperiksa sebelum merilis rahasia
+
+00:07:26.370 --> 00:07:28.690
+seperti kunci inkripsi kata sandi atau detail koneksi.
+
+00:07:29.750 --> 00:07:30.610
+Beban kerja bertanya,
+
+00:07:30.750 --> 00:07:32.650
+apa yang Anda jalankan dan apa tepatnya yang dimulai?
+
+00:07:33.230 --> 00:07:34.490
+Perangkat keras menjawab dengan laporan di Tengli.
+
+00:07:34.490 --> 00:07:36.250
+Laporan itu dapat menunjukkan bahwa
+
+00:07:36.250 --> 00:07:38.810
+beban kerja dimulai pada perangkat keras rahasia yang diharapkan,
+
+00:07:38.910 --> 00:07:40.410
+bahwa pengaturan keamanan yang tepat aktif,
+
+00:07:40.670 --> 00:07:42.890
+dan bahwa kode tersebut cocok dengan versi yang disetujui tim Anda.
+
+00:07:42.890 --> 00:07:45.250
+Pengesahan juga memeriksa perubahan yang seharusnya tidak ada.
+
+00:07:45.690 --> 00:07:47.650
+Misalnya perusahaan Anda menyiapkan aplikasi rahasia
+
+00:07:47.650 --> 00:07:48.770
+yang memproses detail pembayaran.
+
+00:07:49.210 --> 00:07:51.070
+Sebelum aplikasi itu dapat membaca data pembayaran,
+
+00:07:51.190 --> 00:07:52.490
+aplikasi itu meminta kunci inkripsi.
+
+00:07:53.270 --> 00:07:54.310
+Alih-alih langsung merilis kunci,
+
+00:07:54.430 --> 00:07:56.490
+sistem kunci terlebih dahulu meriksa laporan pengesahan.
+
+00:07:57.430 --> 00:07:59.730
+Apakah laporan ini berasal dari lingkungan yang dilindungi yang tepat?
+
+00:07:59.730 --> 00:08:02.490
+Apakah laporan tersebut mengidentifikasi kode aplikasi yang diharapkan?
+
+00:08:02.810 --> 00:08:05.190
+Apakah beban kerja dimulai dengan aturan keamanan yang dibutuhkan timan?
+
+00:08:05.570 --> 00:08:06.830
+Jika pemeriksaan tersebut lolos,
+
+00:08:06.930 --> 00:08:08.830
+sistem akan melepaskan kunci ke beban kerja yang disetujui.
+
+00:08:09.190 --> 00:08:10.670
+Jika tidak, kunci tersebut tetap terkunci.
+
+00:08:11.110 --> 00:08:12.610
+Sekarang mari kita bahas kunci yang dikelola pelanggan.
+
+00:08:13.050 --> 00:08:14.910
+Kunci yang dikelola pelanggan berarti perusahaan Anda
+
+00:08:14.910 --> 00:08:16.990
+mengendalikan materi yang membuka kunci data terenkripsi.
+
+00:08:17.610 --> 00:08:19.310
+Microsoft dapat menjalankan platform Azure
+
+00:08:19.310 --> 00:08:21.090
+dan menyediakan perangkat keras yang dilindungi,
+
+00:08:21.170 --> 00:08:23.010
+tetapi perusahaan Anda memutuskan aturan kapan kunci
+
+00:08:23.010 --> 00:08:24.210
+dapat meninggalkan penyimpanan amat.
+
+00:08:24.210 --> 00:08:27.710
+Anggap kunci sebagai kombinasi untuk kasus yang hanya Anda kendalikan.
+
+00:08:28.130 --> 00:08:30.410
+Anda dapat menyimpan kombinasi tersebut di Azure Key Vault
+
+00:08:30.410 --> 00:08:32.150
+atau modul keamanan perangkat keras terkelola
+
+00:08:32.150 --> 00:08:33.410
+yang sering disingkat menjadi HSM.
+
+00:08:33.950 --> 00:08:35.710
+HSM adalah perangkat keras khusus yang dibuat
+
+00:08:35.710 --> 00:08:37.030
+untuk melindungi kunci enkripsi
+
+00:08:37.030 --> 00:08:39.650
+daripada membiarkannya terekspos di dalam aplikasi atau server biasa.
+
+00:08:40.850 --> 00:08:41.750
+Alurnya cukup sederhana,
+
+00:08:41.970 --> 00:08:43.650
+meskipun pekerjaan di balik layar bersifat teknis.
+
+00:08:44.350 --> 00:08:46.130
+Pertama, Azure memulai beban kerja rahasia.
+
+00:08:46.710 --> 00:08:49.430
+Selanjutnya, beban kerja tersebut meminta laporan pengesahan dari perangkat keras.
+
+00:08:49.670 --> 00:08:51.570
+Laporan tersebut masuk ke layanan yang dapat meriksanya
+
+00:08:51.570 --> 00:08:52.650
+terhadap aturan yang Anda tetap.
+
+00:08:53.050 --> 00:08:54.830
+Jika buktinya cocok dengan aturan tersebut,
+
+00:08:54.970 --> 00:08:57.630
+sistem kunci Anda melepaskan rahasia ke beban kerja yang dilindungi.
+
+00:08:58.170 --> 00:09:00.470
+Baru setelah aplikasi dapat membuka kunci data dan mulai memprosesnya,
+
+00:09:01.390 --> 00:09:04.310
+rahasianya tidak perlu berada di platform yang lebih luas saat aplikasi dimulai.
+
+00:09:04.710 --> 00:09:07.430
+Rahasia tersebut tiba setelah lingkungan yang dilindungi membuktikan identitasnya
+
+00:09:07.430 --> 00:09:09.950
+dan rahasia tersebut masuk ke tempat yang dapat digunakan oleh kode yang disetujui.
+
+00:09:10.170 --> 00:09:11.510
+Itu memberi Anda titik kontrol yang lebih kuat.
+
+00:09:12.030 --> 00:09:14.430
+Anda tidak lagi hanya mempercayai bahwa nama VM tampak familiar
+
+00:09:14.430 --> 00:09:16.390
+atau bahwa permintaan datang dari jaringan yang tepat.
+
+00:09:16.390 --> 00:09:20.510
+Sistem Anda meminta bukti dari perangkat keras sebelum menyerahkan hal yang membuka data.
+
+00:09:20.950 --> 00:09:22.450
+Tidak ada bukti yang valid berarti tidak ada kunci.
+
+00:09:22.810 --> 00:09:25.210
+Tidak ada kunci berarti data terengkursi tetap tidak dapat dibaca
+
+00:09:25.210 --> 00:09:28.370
+bahkan jika seseorang memulai beban kerja yang tampak serupa tetapi tidak memenuhi aturan.
+
+00:09:28.650 --> 00:09:31.930
+Jadi komputasi rahasia bukan hanya tentang ruang pemprosesan yang terkunci.
+
+00:09:32.630 --> 00:09:36.150
+Pengesan memungkinkan Anda memverifikasi ruang tersebut sebelum Anda mempercayainya dengan rahasia.
+
+00:09:36.670 --> 00:09:39.770
+Dengan pemprosesan yang dilindungi dan pembuktian perangkat keras yang bekerjasama,
+
+00:09:39.870 --> 00:09:42.450
+Azure memberi Anda beberapa cara praktis untuk menerapkan model ini.
+
+00:09:43.190 --> 00:09:45.250
+Blok penyusun Azure, VM, Container, dan Layanan
+
+00:09:45.250 --> 00:09:48.250
+Jadi ketika Anda benar-benar membangun sesuatu di Azure, seperti apa bentuknya?
+
+00:09:48.650 --> 00:09:50.890
+Detik awal yang paling langsung adalah VM Rahasia Azure.
+
+00:09:51.690 --> 00:09:54.950
+Mesin virtual adalah komputer lengkap yang Anda sewa di cloud dengan sistem operasi,
+
+00:09:55.150 --> 00:09:57.210
+memori, penyimpanan, dan aplikasinya sendiri.
+
+00:09:58.230 --> 00:10:00.510
+Jika Anda sudah menjalankan aplikasi pada Azure VM normal,
+
+00:10:00.630 --> 00:10:03.550
+VM Rahasia dapat memberikan perlindungan yang lebih kuat bagi beban kerja tersebut
+
+00:10:03.550 --> 00:10:05.110
+saat memproses informasi sensitif.
+
+00:10:05.950 --> 00:10:09.010
+Hal ini menjadikannya jalur yang praktis untuk aplikasi bisnis yang sudah ada
+
+00:10:09.010 --> 00:10:11.250
+karena Anda tidak perlu membangun ulang setiap aplikasi dari awal
+
+00:10:11.250 --> 00:10:12.890
+hanya karena data memerlukan batasan yang lebih kuat.
+
+00:10:12.890 --> 00:10:15.690
+Aplikasi pengajian, alat keuangan internal, atau sistem bisnis pribadi
+
+00:10:15.690 --> 00:10:17.690
+dapat berpindah ke VM Rahasia saat perangkat lunak tersebut
+
+00:10:17.690 --> 00:10:20.030
+berfungsi dengan pengaturan tersebut, berfungsi dengan pengaturan yang didukung.
+
+00:10:20.130 --> 00:10:23.870
+Azure menyediakan opsi VM Rahasia yang dibangun pada prosesor dari AMD dan Intel.
+
+00:10:24.270 --> 00:10:27.510
+Anda mungkin mendengar nama seperti AMD, SF, SNP, dan Intel TDX,
+
+00:10:27.610 --> 00:10:29.090
+tetapi Anda tidak perlu menghafalnya.
+
+00:10:29.630 --> 00:10:31.690
+Keduanya bertujuan untuk melindungi memori mesin virtual
+
+00:10:31.690 --> 00:10:33.370
+melalui isolasi yang diperlakukan prosesor
+
+00:10:33.370 --> 00:10:35.490
+sehingga platform di bawahnya tidak dapat begitu saja
+
+00:10:35.490 --> 00:10:36.970
+memeriksa data kerja pribadi ban kerja.
+
+00:10:37.170 --> 00:10:39.310
+Pilihan Anda biasanya bergantung pada ukuran VM,
+
+00:10:39.310 --> 00:10:41.510
+wilayah sistem operasi, dan fitur yang dibutuhkan aplikasi Anda.
+
+00:10:42.010 --> 00:10:44.930
+Bagi banyak tim, percakapan pertama bukanlah chip mana yang harus saya pilih.
+
+00:10:45.630 --> 00:10:48.250
+Melainkan, dapatkah aplikasi ini berjalan pada VM Rahasia
+
+00:10:48.250 --> 00:10:50.990
+dan apakah datanya memerlukan perlindungan ekstra ini saat berjalan?
+
+00:10:52.050 --> 00:10:54.490
+Beberapa aplikasi modern tidak berjalan sebagai satu mesin virtual.
+
+00:10:54.830 --> 00:10:57.550
+Aplikasi itu berjalan sebagai kontainer adalah bagian aplikasi yang dikemas
+
+00:10:57.550 --> 00:10:59.310
+beserta berkas dan pengaturan yang dibutuhkannya
+
+00:10:59.310 --> 00:11:01.390
+agar dapat berjalan dengan cara yang sama di tempat yang berbeda.
+
+00:11:01.630 --> 00:11:03.250
+Satu kontainer dapat menangani proses masuk,
+
+00:11:03.370 --> 00:11:04.730
+kontainer lain dapat memproses pembayaran,
+
+00:11:04.910 --> 00:11:06.310
+dan kontainer ketiga dapat menjalankan laporan.
+
+00:11:06.310 --> 00:11:09.430
+Ketiganya terpisah tetapi bersama-sama untuk aplikasi yang lengkap.
+
+00:11:09.730 --> 00:11:11.750
+Kontainer Rahasia Azure menerapkan pemprosesan
+
+00:11:11.750 --> 00:11:13.530
+yang dilindungi pada gaya aplikasi tersebut.
+
+00:11:14.230 --> 00:11:15.790
+Jika Anda menggunakan Azure Kubernetes Service
+
+00:11:15.790 --> 00:11:16.770
+yang juga disebut AKS,
+
+00:11:16.870 --> 00:11:19.130
+kontainer tersebut dapat menjalankan beban kerja kontainer di banyak mesin.
+
+00:11:19.630 --> 00:11:21.270
+Node Rahasia memberi kontainer tersebut
+
+00:11:21.270 --> 00:11:24.110
+tempat yang terlindungi untuk dijalankan saat menangani data sensitif
+
+00:11:24.110 --> 00:11:26.110
+tanpa memaksa Anda meninggalkan model kontainer
+
+00:11:26.110 --> 00:11:27.350
+yang sudah digunakan pengembang Anda.
+
+00:11:28.050 --> 00:11:30.390
+Hal itu penting untuk aplikasi yang dibuat dari banyak layanan yang lebih kecil.
+
+00:11:30.850 --> 00:11:33.010
+Sebuah tim dapat melindungi bagian yang menangani data pribadi
+
+00:11:33.010 --> 00:11:35.550
+sementara bagian lain dari aplikasi tetap berjalan dengan cara normal
+
+00:11:35.550 --> 00:11:37.790
+di mana batasan perangkat keras yang lebih kuat tidak diperlukan.
+
+00:11:38.570 --> 00:11:39.930
+Desainnya bergantung pada aliran data
+
+00:11:39.930 --> 00:11:42.090
+bukan aturan bahwa setiap kontainer harus berjalan secara rahasia.
+
+00:11:42.950 --> 00:11:44.190
+Proses pembuktian masih dalam penyiapan.
+
+00:11:44.850 --> 00:11:47.230
+Pengesahan Azure membantu memeriksa apakah VM rahasia
+
+00:11:47.230 --> 00:11:49.210
+atau lingkungan kontainer memenuhi persyaratan Anda
+
+00:11:49.210 --> 00:11:50.390
+sebelum rahasia mencapainya.
+
+00:11:50.650 --> 00:11:52.610
+Ini adalah layanan yang bekerja dengan laporan perangkat keras
+
+00:11:52.610 --> 00:11:53.490
+yang telah kita bahas sebelumnya.
+
+00:11:53.630 --> 00:11:55.330
+Sehingga aplikasi atau sistem kunci Anda dapat memeriksa
+
+00:11:55.330 --> 00:11:57.810
+beban kerja yang dilindungi sebelum menerima kunci.
+
+00:11:57.990 --> 00:11:59.830
+Lalu ada Azure Key Vault Managed HSM.
+
+00:11:59.830 --> 00:12:02.090
+Nama panjang itu menggambarkan tempat yang aman
+
+00:12:02.090 --> 00:12:03.950
+untuk kunci enkripsi yang dikripsi yang dikembelangkan.
+
+00:12:05.090 --> 00:12:07.650
+HSM terkelola berarti Azure menyediakan perangkat keras khusus
+
+00:12:07.650 --> 00:12:09.550
+untuk menjaga kunci sementara perusahaan Anda mengontrol
+
+00:12:09.550 --> 00:12:12.310
+siapa yang dapat menggunakannya dan dalam kondisi apa Anda dapat menghubungkannya.
+
+00:12:13.170 --> 00:12:14.270
+Beban kerja rahasia dimulai.
+
+00:12:14.390 --> 00:12:16.270
+Pengesahan Azure meriksa lingkungan yang dilindungi
+
+00:12:16.270 --> 00:12:17.770
+dan setelah pemeriksaan lolos,
+
+00:12:17.890 --> 00:12:20.050
+HSM terkelola Key Vault dapat merilis kunci enkripsi
+
+00:12:20.050 --> 00:12:21.330
+yang dibutuhkan beban kerja tersebut.
+
+00:12:22.190 --> 00:12:24.470
+Aplikasi tersebut kemudian dapat bekerja dengan data sensitifnya
+
+00:12:24.470 --> 00:12:25.450
+di dalam pengaturan yang dilindungi.
+
+00:12:25.450 --> 00:12:27.770
+Azure juga menghadirkan komputasi rahasia ke dalam layanan
+
+00:12:27.770 --> 00:12:28.790
+yang mungkin sudah Anda ketahui.
+
+00:12:29.310 --> 00:12:31.010
+SQL yang selalu dienkripsi dengan enclave
+
+00:12:31.010 --> 00:12:33.490
+yang aman membantu basis data bekerja dengan data yang dilindungi
+
+00:12:33.490 --> 00:12:35.970
+dengan cerah yang seharusnya memerlukan data yang diekspos untuk pemrosesan.
+
+00:12:36.610 --> 00:12:38.470
+Basis data dapat melakukan operasi yang disetujui
+
+00:12:38.470 --> 00:12:40.970
+di area yang dilindungi sambil menjaga nilai sensitif tetap terjaga.
+
+00:12:41.770 --> 00:12:43.870
+Inferensi AI rahasia berfokus pada momen saat
+
+00:12:43.870 --> 00:12:46.070
+modal AI menangani perintah dan data bisnis Anda
+
+00:12:46.070 --> 00:12:47.430
+untuk menghasilkan jawaban yang penting
+
+00:12:47.430 --> 00:12:49.470
+saat perusahaan mengirimkan dokumen internal,
+
+00:12:49.630 --> 00:12:51.890
+detail pelanggan, atau pertanyaan pribadi ke layanan AI
+
+00:12:51.890 --> 00:12:54.970
+dan menginginkan isolasi yang lebih kuat di sekitar langkah pemrosesan.
+
+00:12:56.550 --> 00:12:58.510
+Azure Virtual Desktop dan Azure Databricks
+
+00:12:58.510 --> 00:13:00.350
+juga menyertakan komponen komputasi rahasia
+
+00:13:00.350 --> 00:13:02.210
+untuk kasus-kasus saat desktop yang dilindungi
+
+00:13:02.210 --> 00:13:03.430
+atau pekerjaan data berskala besar
+
+00:13:03.430 --> 00:13:04.870
+memerlukan kontrol yang lebih ketat.
+
+00:13:05.610 --> 00:13:06.970
+Di balik layar, Azure Boost membantu
+
+00:13:06.970 --> 00:13:08.290
+dengan batasan platform yang lebih luas.
+
+00:13:08.650 --> 00:13:10.550
+Azure Boost memindahkan pekerjaan seperti penyimpanan,
+
+00:13:10.630 --> 00:13:12.710
+jaringan, dan manajemen host ke perangkat kelas terpisah
+
+00:13:12.710 --> 00:13:14.290
+sehingga menghasilkan pemisahan yang lebih jelas
+
+00:13:14.290 --> 00:13:15.970
+antara pekerjaan platform tersebut dan beban kerjaan,
+
+00:13:16.070 --> 00:13:17.370
+platform tersebut dan beban kerja pelanggan
+
+00:13:17.370 --> 00:13:18.830
+yang berjalan pada perangkat kelas komputer utama.
+
+00:13:18.830 --> 00:13:20.730
+Anda tidak perlu mengelola Azure Boost sendiri.
+
+00:13:21.210 --> 00:13:23.130
+Azure Boost menjadi bagian dari fondasi yang membantu Azure
+
+00:13:23.130 --> 00:13:25.470
+menjaga aktivitas platform tetap terpisah dari beban kerja rahasia
+
+00:13:25.470 --> 00:13:27.330
+sambil tetap memungkinkan beban kerja tersebut
+
+00:13:27.330 --> 00:13:28.290
+menggunakan beban kerja tersebut
+
+00:13:28.290 --> 00:13:30.150
+menggunakan layan penyimpanan dan jaringan yang mereka butuhkan.
+
+00:13:30.930 --> 00:13:32.190
+Pada titik ini, Anda mungkin berpikir
+
+00:13:32.190 --> 00:13:34.190
+sebeban kerja Azure harus menggunakan komputasi rahasia.
+
+00:13:34.630 --> 00:13:35.070
+Tidak harus.
+
+00:13:35.930 --> 00:13:36.730
+Pertanyaan B berguna.
+
+00:13:37.430 --> 00:13:39.190
+Beban kerja manaik membawa data yang memerlukan
+
+00:13:39.190 --> 00:13:40.490
+perlindungan selama pemrosesan
+
+00:13:40.490 --> 00:13:42.210
+dan kapan kontrol keamanan Azure normal
+
+00:13:42.210 --> 00:13:43.310
+sudah sesuai dengan risikonya.
+
+00:13:43.830 --> 00:13:44.750
+Pilih yang tepat dimulai di Siko,
+
+00:13:44.750 --> 00:13:45.890
+bukan dengan nama perangkat keras.
+
+00:13:47.050 --> 00:13:48.970
+Di mana komputasi rahasia cocok dan di mana tidak.
+
+00:13:49.530 --> 00:13:51.670
+Komputasi rahasia cocok ketika data cukup sensitif
+
+00:13:51.670 --> 00:13:53.850
+sehingga Anda perlu peduli tentang siapa yang dapat mengaksesnya
+
+00:13:53.850 --> 00:13:55.430
+saat aplikasi sedang aktif menggunakannya.
+
+00:13:56.470 --> 00:13:57.510
+Penggajian ada contoh yang jelas.
+
+00:13:58.250 --> 00:14:01.070
+Sistem penggajian menangani nama, gaji, detail pajak,
+
+00:14:01.310 --> 00:14:03.890
+rekening bank, dan terkadang informasi medis atau pensiun.
+
+00:14:04.650 --> 00:14:06.810
+Pemrosesan pembayaran menciptakan situasi yang serupa
+
+00:14:06.810 --> 00:14:09.090
+karena data kartu dan detail transaksi melewati memori
+
+00:14:09.090 --> 00:14:11.130
+saat sistem memeriksa dan menyetujui pembayaran.
+
+00:14:11.750 --> 00:14:13.310
+Catatan hukum juga dapat termasuk dalam kelompok.
+
+00:14:13.310 --> 00:14:15.810
+Firma hukum mungkin memproses berkas kasus, kontrak,
+
+00:14:15.890 --> 00:14:17.510
+atau bukti yang harus tetap dikontrol dengan ketat.
+
+00:14:17.950 --> 00:14:20.070
+Sistem identitas juga membawa informasi sensitif
+
+00:14:20.070 --> 00:14:22.590
+karena membantu memutuskan siapa yang dapat memasuki sistem lain
+
+00:14:22.590 --> 00:14:23.770
+dan apa yang boleh mereka lakukan.
+
+00:14:24.370 --> 00:14:26.610
+Pekerjaan yang diatur seringkali mendorong pertanyaan di ke depan.
+
+00:14:27.090 --> 00:14:29.370
+Tim perawatan kesehatan mungkin perlu menganalisis informasi pasien.
+
+00:14:29.750 --> 00:14:31.790
+Bank mungkin perlu meriksa transaksi untuk penipuan.
+
+00:14:31.950 --> 00:14:33.870
+Atau Departemen Pemerintah mungkin menangani catatan
+
+00:14:33.870 --> 00:14:35.710
+dengan aturan ketat tentang privasi, lokasi,
+
+00:14:35.710 --> 00:14:37.210
+dan siapa yang dapat mengakses data.
+
+00:14:37.590 --> 00:14:39.590
+Dalam kasus ini, enkripsi dalam penyimpanan
+
+00:14:39.590 --> 00:14:40.970
+dan di seluruh jaringan tetap penting.
+
+00:14:40.970 --> 00:14:43.710
+Tetapi organisasi mungkin juga memerlukan jawaban yang jelas
+
+00:14:43.710 --> 00:14:44.570
+untuk pertanyaan lebih sulit.
+
+00:14:45.130 --> 00:14:47.390
+Apa yang melindungi data saat sedang diproses di cloud?
+
+00:14:48.030 --> 00:14:49.770
+Ada juga kasus di mana beberapa organisasi
+
+00:14:49.770 --> 00:14:50.870
+perlu bekerja sama dengan data.
+
+00:14:51.570 --> 00:14:53.490
+Bayangkan dua bank mencoba menemukan pola penipuan
+
+00:14:53.490 --> 00:14:55.230
+di seluruh catatan transaksi gabungan mereka.
+
+00:14:55.850 --> 00:14:57.930
+Tidak ada bank yang ingin menyerahkan data nasabah mentahnya
+
+00:14:57.930 --> 00:14:58.450
+kepada bank lain.
+
+00:14:59.150 --> 00:15:01.810
+Atau bayangkan beberapa rumah sakit mempelajari suatu penyakit
+
+00:15:01.810 --> 00:15:04.010
+di mana setiap rumah sakit perlu melindungi catatan pasien
+
+00:15:04.010 --> 00:15:05.690
+sambil tetap berkontribusi pada analisis.
+
+00:15:06.290 --> 00:15:08.410
+Beban kerja rahasia dapat menciptakan tempat yang terlindungi
+
+00:15:08.410 --> 00:15:09.770
+untuk memproses masukannya yang disetujui.
+
+00:15:09.770 --> 00:15:12.530
+Sasarannya bukanlah untuk membuat semua data menjadi publik big group.
+
+00:15:12.850 --> 00:15:15.270
+Sasarannya adalah membiarkan perhitungan yang disetujui berjalan
+
+00:15:15.270 --> 00:15:17.430
+sementara setiap organisasi menjaga kontrol yang lebih ketat
+
+00:15:17.430 --> 00:15:18.670
+atas catatan mentah yang berkontribusi.
+
+00:15:19.190 --> 00:15:21.590
+AI membawa masalah yang sama ke dalam pekerjaan bisnis sehari-hari.
+
+00:15:22.110 --> 00:15:24.310
+Seseorang dapat mengirim perintah pribadi ke sistem AI
+
+00:15:24.310 --> 00:15:26.690
+beserta laporan penjualan catatan hukum, detail pelanggan,
+
+00:15:26.810 --> 00:15:27.430
+atau rencana internal.
+
+00:15:27.750 --> 00:15:30.250
+Model perlu memproses informasi tersebut untuk menjawab pertanyaan.
+
+00:15:30.750 --> 00:15:32.830
+Komputasi rahasia menambahkan perlindungan yang lebih kuat
+
+00:15:32.830 --> 00:15:34.190
+di sekitar batas pemprosesan tersebut.
+
+00:15:34.510 --> 00:15:35.830
+Microsoft masih menjalankan platform Azure.
+
+00:15:35.830 --> 00:15:39.750
+Staff Azure mengoperasikan pusat data dan layanan di bawah beban kerja Anda.
+
+00:15:40.350 --> 00:15:43.470
+Komputasi rahasia mengubah apa yang dapat diungkapkan oleh akses platform tersebut
+
+00:15:43.470 --> 00:15:45.450
+karena beban kerja yang dilindungi menjaga data aktifnya
+
+00:15:45.450 --> 00:15:46.850
+di luar tampilan tingkat host normal.
+
+00:15:47.650 --> 00:15:49.870
+Itu dapat membantu organisasi yang perlu mengurangi kepercayaan
+
+00:15:49.870 --> 00:15:52.110
+pada operator cloud tidak hanya bertahan melawan penyerang luar.
+
+00:15:52.750 --> 00:15:56.130
+Namun, jangan menjadikan komputasi rahasia sebagai pengganti keamanan lainnya.
+
+00:15:56.790 --> 00:15:59.870
+Itu tidak menggantikan Entra ID yang mengontrol proses masuk dan identitas.
+
+00:15:59.870 --> 00:16:03.010
+Itu tidak menggantikan aturan jaringan yang membatasi siapa yang dapat mengakses aplikasi Anda.
+
+00:16:03.010 --> 00:16:05.970
+Anda tetap memerlukan cadangan, log, pemberan perangkat lunak,
+
+00:16:06.170 --> 00:16:08.470
+dan aplikasi aman yang meriksa masukan dan izin dengan benar.
+
+00:16:09.070 --> 00:16:11.650
+Area pemprosesan yang dilindungi tidak dapat memperbaiki pengaturan yang cerok.
+
+00:16:12.350 --> 00:16:14.590
+Sebelum memilihnya, ajukan beberapa pertanyaan langsung.
+
+00:16:15.090 --> 00:16:17.710
+Apakah beban kerja ini menyimpan data yang sangat sensitif dalam memori saat berjalan?
+
+00:16:18.210 --> 00:16:22.050
+Apakah Anda memerlukan aturan yang lebih ketat tentang apa yang dapat diakses oleh operator cloud atau sistem tingkat?
+
+00:16:22.210 --> 00:16:25.190
+Apakah Anda memerlukan pembuktian perangkat keras sebelum kunci aturasi yang mencapai beban?
+
+00:16:25.190 --> 00:16:29.010
+Dan dapatkah aplikasi Anda berjalan pada VM rahasia atau pengaturan kontainer yang sedang Anda peribangan?
+
+00:16:29.010 --> 00:16:31.650
+Bayangkan sebuah perusahaan yang menangani catatan keuangan pribadi.
+
+00:16:32.410 --> 00:16:34.510
+Perusahaan tersebut menginginkan kecepatan dan skala Azure,
+
+00:16:34.710 --> 00:16:38.510
+tetapi tim keamanannya tidak dapat menerima model yang hanya bergantung pada kepercayaan tingkat host normal.
+
+00:16:39.190 --> 00:16:42.130
+Perusahaan tersebut memindahkan bagian pemrosesan aplikasinya ke VM rahasia,
+
+00:16:42.470 --> 00:16:44.410
+tetap mengontrol kunci enkripsi, dan menutupkan aturan.
+
+00:16:45.290 --> 00:16:48.850
+Lepaskan kunci hanya setelah pengesan membuktikan beban kerja yang disetujui dimulai dengan benar.
+
+00:16:48.850 --> 00:16:51.570
+Aplikasi yang disalin di lingkuan yang salah tidak mendapatkan.
+
+00:16:52.010 --> 00:16:54.410
+Data terbukunci dan aplikasi tidak dapat memprosesnya.
+
+00:16:55.070 --> 00:16:55.870
+Itulah yang paling praktis.
+
+00:16:56.450 --> 00:16:58.490
+Tidak semua beban kerja memperlukan komputasi rahasia,
+
+00:16:58.630 --> 00:17:01.550
+tetapi beban kerja yang memiliki alasan yang jelas seringkali memiliki alasan.
+
+00:17:01.810 --> 00:17:03.410
+Risiko muncul saat data sedang digunakan.
+
+00:17:04.430 --> 00:17:05.210
+Terapkan kunci ketiga.
+
+00:17:05.770 --> 00:17:07.410
+Mari kita ikuti perjalanan lengkap versensitif lagi.
+
+00:17:08.450 --> 00:17:11.550
+Anda menguncinya saat berada di penyimpanan dan melindunginya saat berpindah antar sistem.
+
+00:17:12.350 --> 00:17:14.890
+Namun bagaimana dengan saat CPU benar-benar mengerjakan data tersebut?
+
+00:17:15.450 --> 00:17:16.530
+Disinilah kunci ketiga berperan.
+
+00:17:16.530 --> 00:17:20.890
+Saat komputasi rahasia, Anda menciptakan enklave yang terlindungi di dalam prosesor,
+
+00:17:21.030 --> 00:17:23.890
+terkunci di ruangan yang tidak dapat dilihat oleh platform lainnya.
+
+00:17:24.570 --> 00:17:27.090
+Bahkan sistem operasi host pun terkunci saat pekerjaan berlangsung.
+
+00:17:27.970 --> 00:17:28.750
+Begini cara memulainya.
+
+00:17:29.090 --> 00:17:31.930
+Pilih satu beban kerja, aplikasi yang menyimpan informasi pribadi di memori.
+
+00:17:32.130 --> 00:17:35.930
+Lalu putuskan apakah VM rahasia atau kontener rahasia sesuai dengan cara aplikasi tersebut berjalan.
+
+00:17:36.550 --> 00:17:40.130
+Hubungkan pengesahan dan kunci enkripsi Anda sehingga beban kerja membuktikan identitasnya
+
+00:17:40.130 --> 00:17:42.010
+sebelum menerima kunci untuk membuka kunci data.
+
+00:17:42.770 --> 00:17:43.970
+Pertahankan keamanan Anda yang lain.
+
+00:17:43.970 --> 00:17:46.930
+Anda tetap memerlukan ID Entra, izin yang cermat,
+
+00:17:47.030 --> 00:17:49.210
+mantauan penambalan pencadangan, dan kode yang aman.
+
+00:17:49.950 --> 00:17:51.910
+Lingkungan eksekusi terpercaya melindungi satu bagian sistem,
+
+00:17:52.070 --> 00:17:53.230
+bukan setiap keputusan di sekitarnya.
+
+00:17:54.230 --> 00:17:56.670
+Untuk tinjauan Anda berikutnya, ajukan satu pertanyaan sederhana.
+
+00:17:57.410 --> 00:17:59.250
+Sementara beban kerja ini memproses data sensitif,
+
+00:17:59.330 --> 00:18:01.270
+siapa yang sebenarnya dapat melihatnya di dalam memori.
+
+00:18:01.810 --> 00:18:04.870
+Setelah Anda menjawabnya, Anda siap untuk melanjutkan dengan perangkas kunci azur
+
+00:18:04.870 --> 00:18:06.010
+dan kunci yang dikelola pelanggan,
+
+00:18:06.150 --> 00:18:08.910
+karena kontrol kunci enkripsi menentukan siapa yang dapat membuka kunci data.
+
+00:18:08.910 --> 00:18:13.870
+Terima kasih telah menonton!

@@ -1,0 +1,150 @@
+{
+ "en": {
+  "html": "<p>Few ideas in modern software work are as widely used and as poorly understood as CI/CD. The four letters get thrown around in meetings, yet many people could not say what each stage of a pipeline actually checks. Even fewer can explain the difference between continuous delivery and continuous deployment, two terms that sit one letter apart and are constantly blurred together.</p>\n<p>This article walks through the whole picture: what a pipeline is, why continuous integration exists, how delivery differs from deployment, what the stages do, and how teams keep releases safe and reversible. One theme runs through all of it: a pipeline is never really about speed. The teams that ship fastest are also the ones that can take a bad change back fastest.</p>\n\n<h2>What Is a CI/CD Pipeline?</h2>\n<p>The simplest definition is also the most useful: a pipeline is a fixed list of steps that a computer runs the same way every time someone changes the software. A helpful picture is a factory floor. Raw material comes in at one end, and a tested, packaged product comes out the other. A unit that fails inspection is pulled off the line instead of being quietly packed. The line does not care who built the unit.</p>\n<p>The reason this matters is human. People forget steps, and they forget the boring ones, usually late on a Friday, which is exactly when mistakes are most expensive. A pipeline forgets nothing, because the steps are written down once and then run identically for every later change. Nobody has to memorise a checklist, and nobody has to guess at the end of the day whether the last change was safe.</p>\n<p>A pipeline is also not something you buy off the shelf. It is a habit connected to a machine. The teams that get the most from one have usually changed how they work, not just which software is installed.</p>\n\n<h2>The Problem Pipelines Were Built to Solve</h2>\n<p>To understand why pipelines exist, look back at the 1980s. Martin Fowler, then a young summer intern at a large electronics company, was shown a huge windowless warehouse full of programmers working in cubicles. Their work had been written over several years, and only at the end were the pieces being merged together. That merge took months, and nobody could say how long it would take to finish.</p>\n<p>This situation has a name: integration hell. It is the point where joining the work together takes longer than writing it. The everyday version is smaller and far more familiar. Two people edit the same thing, one changes lines first, and the other spends an afternoon untangling work that was perfectly fine that morning.</p>\n<h3>Why Timing Is the Real Cost</h3>\n<p>The true cost is not the merge itself but the timing. When a conflict surfaces weeks after it was created, the person who caused it has already forgotten what they were thinking. The surrounding work has moved on, and the fix means rebuilding something nobody can picture anymore. A conflict found within hours costs almost nothing, because the person still remembers why they wrote the line in question.</p>\n<p>The same applies if you build Power Apps or flows instead of writing code. Every time you edit a workbook that someone else is also editing, you live in the same story, just with a tidier interface. The related excuse, \"it worked on my machine,\" points to the same weakness: a manual process that quietly fools you.</p>\n<p>The fix was never a clever merge tool. It was integrating small pieces continuously instead of one giant piece at the end, with a machine checking the result every time.</p>\n\n<h2>What Continuous Integration Really Means</h2>\n<p>Continuous integration is the first of the three words and the oldest. It means that everyone merges their work into the shared main copy at least once a day, and an automated build with tests checks it every time. Each half of the term does a job: \"continuous\" means all the time, not once at the very end, and \"integration\" means combining your work with everyone else's.</p>\n<p>Fowler, who wrote the canonical description, is firm about what counts. If a test fails, the build is red, and the team stops to fix it, because almost green is still red. That strictness is not perfectionism for its own sake. A red build that stays red is a pipeline nobody trusts, and a pipeline nobody trusts is one people quietly work around.</p>\n<p>The daily rhythm matters too. A change that sits unnoticed for a week is a change nobody else has seen, and surprises are exactly what make a release fail on the night it matters most. The build also has to be fast. A check that takes an hour is a check people stop waiting for, and a check nobody waits for might as well not exist.</p>\n<p>The history is short: the term was proposed by Grady Booch in 1991, Extreme Programming turned it into a practice in 1997, and the first well-known open-source tool, CruiseControl, appeared in 2001. You do not need a fancy product for any of this. The core is a shared main copy, a build that tests itself, and the discipline to fix it immediately when it breaks.</p>\n\n<h2>Continuous Delivery vs. Continuous Deployment</h2>\n<p>These two terms are one word apart, and most explanations smear them together. They are not the same, and the difference decides what your pipeline is allowed to do on its own.</p>\n<ul>\n<li><strong>Continuous delivery</strong> means the software is always in a state where it can be released whenever the team wants. The button is available, and you press it when the business is ready, which might be today or next month.</li>\n<li><strong>Continuous deployment</strong> goes one step further: every change that passes through the pipeline goes live automatically. Nobody pushes anything, because the pipeline already did.</li>\n</ul>\n<p>Put simply, delivery means you <em>can</em> deploy at any time, and deployment means you actually <em>do</em>. A team practising continuous delivery could ship immediately but waits for the go-ahead. A team practising continuous deployment has a merged change live before lunch without anyone having to approve it.</p>\n<h3>A Simple Test</h3>\n<p>Fowler offers a test that ends most arguments over labels: ask whether a business sponsor could request that the current version go live right now, with nobody panicking. If the answer is yes, you are doing continuous delivery.</p>\n<p>The order only runs one way. You cannot automate a release that is not ready, so continuous deployment requires continuous delivery first, and delivery requires the daily integration habit underneath. Delivery also does not force you to deploy constantly. Many teams are excellent at delivery while releasing on a schedule the business chooses.</p>\n<p>The reason to bother is that smaller, more frequent releases mean less goes wrong at once, and what does go wrong is easier to undo. Fowler describes a retailer that rolled out a new online system in careful steps: first to its own staff, then to a group of invited customers, and only then to everyone.</p>\n\n<h2>The Stages of a CI/CD Pipeline</h2>\n<p>A pipeline is essentially a sequence, and each stage has one job. That is why even beginners without tool knowledge can follow it.</p>\n<ol>\n<li><strong>Trigger:</strong> something starts the run. Usually it is a saved change, but it can also be a schedule or a person pressing a button.</li>\n<li><strong>Build:</strong> the machine turns the code into something runnable, handling the compiling and packaging a human used to do by hand, identically every time.</li>\n<li><strong>Test:</strong> checks run, from tiny unit tests that verify a single function to security scans that look for known problems in the libraries you pull in. The goal is not perfection but catching the cheap mistakes before a customer does.</li>\n<li><strong>Artifact:</strong> the run produces the finished, versioned package that everything downstream uses.</li>\n<li><strong>Deploy:</strong> the package goes to a test environment first, then to production, with the pipeline repeating the same steps and reporting the same results each time.</li>\n</ol>\n<p>The most important rule in the whole pipeline lives at the artifact stage: build the package once, then pass it along. Rebuilding for every environment is a quiet disaster, because you end up testing one thing and shipping a slightly different one. The version that passed the test environment must be exactly the version that reaches production, or the tests proved nothing.</p>\n<p>The order is deliberate. You cannot test a package you have not built, and you cannot deploy one that failed its tests. The names change from tool to tool, but the shape does not. Azure Pipelines organises this into stages, jobs and steps, GitHub Actions keeps the same idea in workflow files, and the Power Platform has its own pipeline feature that lets a maker deploy a solution in a few clicks.</p>\n\n<h2>Environments and the Human Approval Gate</h2>\n<p>A pipeline can build and test flawlessly and still stop on purpose. That pause is a design decision, not a limitation, and it happens at the environment boundary.</p>\n<p>An environment is simply a copy of the world your software runs in, and most teams run a ladder of them: development first, then a test environment that looks like production, then production itself. The ladder exists so that surprises happen anywhere except the live system. A bug in a test environment costs a bug report; a bug in production costs customers.</p>\n<p>In tools like Azure Pipelines, you can attach a manual approval to a production stage, and the run simply waits until a person says yes. This is the honest deal: the machine handles the repetitive work and the remembering, while the human makes the call on the last door. Microsoft's own documentation describes manual approval as a common check for controlling production deployments, a sign that even highly automated systems expect a person at that step.</p>\n<p>The same pattern appears in the Power Platform world with a simpler surface. A developer deploys a solution from development to a test environment, the deployment is validated against the target, and then someone approves the move to production.</p>\n\n<h2>Rollback and Deployment Strategies</h2>\n<p>That gate exists because, despite all the checks, something will eventually get through. The real question is therefore not whether a release will break something. It is how quickly the team can restore the last working version.</p>\n<h3>Rollback First</h3>\n<p>The simplest answer is rollback: when a change misbehaves, the safest response is usually to restore the previous version and buy people time to breathe. That is why keeping the last working package matters so much. Everything else in this area is an answer to one question: how fast can you undo this if it goes wrong?</p>\n<h3>Four Strategies, Four Trade-offs</h3>\n<p>The strategies differ mainly in how much safety you buy and how much complexity you pay for it.</p>\n<ul>\n<li><strong>Basic deployment</strong> swaps everything at once. It is simple and cheap, and the riskiest option, because there is no safe half to fall back on.</li>\n<li><strong>Rolling deployment</strong> replaces machines in batches, so some keep serving the old version. It is easy to reverse and gentler on users, though it takes longer and the old and new versions must tolerate each other.</li>\n<li><strong>Blue-green deployment</strong> keeps two identical environments and switches traffic from one to the other, so rollback is almost instant. The catch is cost: you pay for a second environment that sits waiting.</li>\n<li><strong>Canary deployment</strong> sends the change to a small slice of users first, watches the numbers, and expands only if things stay healthy. It is the safest of the group and cheaper than blue-green, but the hardest to build, since it watches real traffic rather than test traffic.</li>\n</ul>\n<p>This is where the story from 2009 pays off. One company was averaging around 50 deployments a day. Its release script pushed each new version to a small group of machines serving the first few customers, checked health data a minute later, and rolled back automatically on errors. That is a canary deployment with automatic undo, running long before any vendor offered it in a menu. Azure Pipelines now provides the same strategies out of the box under the names run once, rolling and canary. The recovery playbook is real, and it is old.</p>\n\n<h2>Common Mistakes That Break Pipelines</h2>\n<p>If recovery is the hero of this story, the villain is usually a habit rather than a tool. Most broken pipelines fail in a handful of predictable ways, and each one is avoidable.</p>\n<ul>\n<li><strong>The giant batch.</strong> Research from the DORA programme, which has studied software delivery for over a decade, keeps returning to the same advice: make every change as small as possible. Small changes are easier to reason about, faster to ship and easier to undo.</li>\n<li><strong>Flaky tests.</strong> A test that fails randomly and passes on rerun teaches the whole team to ignore red, and once people ignore red, the pipeline is decoration. One company set the bar almost absurdly high: a test should not fail more than once in a million runs. Treat intermittent failures as bugs to hunt, not something to fix by clicking rerun.</li>\n<li><strong>Rebuilding instead of promoting.</strong> If the package you tested is not the package you shipped, you tested nothing. Build the artifact once and carry it forward.</li>\n<li><strong>Secrets in scripts.</strong> Passwords and keys belong in a secure store, such as a variable group in Azure Pipelines. Put them in a script and everyone on the team can read them.</li>\n<li><strong>No ownership.</strong> If the build goes red and nobody feels responsible, the habit collapses, because continuous integration works as a team promise, not as a plugin you install.</li>\n<li><strong>The measurement trap.</strong> DORA warns that turning a metric into a target tempts people to game the numbers. Demand a set number of deployments per day and you will get that number, not better work.</li>\n</ul>\n<p>The newest trend is AI, and the research is more interesting than the headlines. DORA found that increased AI adoption went along with better individual work, including a 3.4% improvement in code quality. The same study linked it to a small drop in delivery throughput and a larger drop in delivery stability. The lesson: writing code faster does not fix a slow pipeline.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Treat a pipeline as a habit connected to a machine, not as a product you install.</li>\n<li>Integrate small pieces of work at least once a day, with an automated build and tests checking each one.</li>\n<li>When a build goes red, stop and fix it immediately; almost green is still red.</li>\n<li>Keep the build fast, because a check nobody waits for might as well not exist.</li>\n<li>Use the sponsor test to tell the terms apart: if the business could ask for the current version to go live right now without anyone panicking, you are doing continuous delivery.</li>\n<li>Build the package once and promote that same artifact through every environment.</li>\n<li>Keep a human approval gate before production, and always keep the last working package for rollback.</li>\n<li>Choose a deployment strategy by weighing how much safety you want against how much complexity you will accept.</li>\n<li>Treat flaky tests as bugs, keep secrets in a secure store, and give the build a clear owner.</li>\n<li>Do not turn metrics into targets.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Integration means constantly merging your work while a machine checks the door. Delivery means being ready to release at any time, and deployment means letting the pipeline release for you. The stages are simply a checklist worked through in order. The reason all of this exists is simpler than the acronym suggests: the teams that ship the most are the teams that can roll back the fastest. Speed and safety turn out to be one capability, not opposing forces. A good question to take away is which manual step in your own work you would happily hand over to a machine.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How a CI/CD Pipeline Works",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Integrate daily",
+     "text": "Merge small pieces into the shared main copy at least once a day."
+    },
+    {
+     "kopf": "Build and test",
+     "text": "A machine builds the code and runs tests; a red build gets fixed immediately."
+    },
+    {
+     "kopf": "Create one artifact",
+     "text": "Build the package once and pass the same version through every environment."
+    },
+    {
+     "kopf": "Deliver or deploy",
+     "text": "Delivery means ready to release any time; deployment means releasing automatically."
+    },
+    {
+     "kopf": "Approve before production",
+     "text": "A person approves the final step into production after the test environment."
+    },
+    {
+     "kopf": "Roll back fast",
+     "text": "Keep the last working version so a bad release can be undone quickly."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between continuous delivery and continuous deployment?",
+    "a": "Continuous delivery means software is always in a releasable state, and the team presses the release button when the business is ready. Continuous deployment goes further: every change that passes the pipeline goes live automatically, with no human approval. Delivery means you can deploy; deployment means you do."
+   },
+   {
+    "q": "What is a CI/CD pipeline and why do teams use one?",
+    "a": "A CI/CD pipeline is a fixed list of steps a computer runs identically every time someone changes the software. Teams use it because people forget boring steps, especially under pressure. A pipeline forgets nothing, so every change is built, tested and packaged the same way."
+   },
+   {
+    "q": "What are the main stages of a CI/CD pipeline?",
+    "a": "A typical pipeline has five stages: trigger (a saved change, schedule or button press), build (compile and package the code), test (unit tests, security scans), artifact (a finished, versioned package), and deploy (to a test environment first, then production)."
+   },
+   {
+    "q": "What is the safest way to roll back a bad release?",
+    "a": "The simplest and usually safest response is rollback: restore the previous working version, which is why you keep the last working package. Strategies like blue-green and canary deployment make this faster. Blue-green offers almost instant rollback, while canary limits damage by exposing only a small slice of users first."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Continuous Delivery vs. Continuous Deployment",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Continuous Delivery",
+     "punkte": [
+      "Software is always in a releasable state",
+      "You can deploy at any time",
+      "A person presses the release button",
+      "Business decides when to go live",
+      "Release may be today or next month"
+     ]
+    },
+    "rechts": {
+     "titel": "Continuous Deployment",
+     "punkte": [
+      "Every change passing the pipeline goes live",
+      "You actually do deploy",
+      "No human pushes anything",
+      "A merged change can be live before lunch",
+      "Requires continuous delivery first"
+     ]
+    }
+   },
+   {
+    "titel": "Four Deployment Strategies and Their Trade-offs",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Basic",
+      "text": "Swaps everything at once; simple and cheap, but the riskiest option."
+     },
+     {
+      "wert": "Rolling",
+      "text": "Replaces machines in batches; easy to reverse, but slower and needs compatible versions."
+     },
+     {
+      "wert": "Blue-green",
+      "text": "Switches traffic between two identical environments; near-instant rollback, but costs a second environment."
+     },
+     {
+      "wert": "Canary",
+      "text": "Sends changes to a small user slice first; safest, but hardest to build."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what is the key difference between continuous delivery and continuous deployment?",
+    "opts": [
+     "Delivery skips automated testing, while deployment runs a full test suite.",
+     "Delivery means software can be released anytime; deployment releases every passing change automatically.",
+     "Delivery applies to code teams, while deployment applies only to Power Platform makers.",
+     "Delivery requires manual builds, while deployment requires manual approvals at every stage."
+    ],
+    "a": 1,
+    "why": "Delivery keeps software always releasable with a human choosing when; deployment pushes every change that passes the pipeline live automatically."
+   },
+   {
+    "q": "Why does the article say the build-once-then-promote rule at the artifact stage is so important?",
+    "opts": [
+     "It makes the build run faster in every environment.",
+     "It removes the need for any test environment.",
+     "It ensures the tested package is exactly the one that reaches production.",
+     "It allows secrets to be stored directly inside the package."
+    ],
+    "a": 2,
+    "why": "Rebuilding per environment means you test one thing and ship a slightly different one, so the tests prove nothing."
+   },
+   {
+    "q": "Which deployment strategy keeps two identical environments and switches traffic between them for near-instant rollback?",
+    "opts": [
+     "Blue-green deployment",
+     "Canary deployment",
+     "Rolling deployment",
+     "Basic deployment"
+    ],
+    "a": 0,
+    "why": "Blue-green switches traffic between two identical environments, making rollback almost instant, though you pay for the idle second environment."
+   },
+   {
+    "q": "Why is a flaky test described as harmful to a pipeline?",
+    "opts": [
+     "It teaches the team to ignore red builds, making the pipeline mere decoration.",
+     "It causes the artifact to be rebuilt for each environment.",
+     "It forces every deployment to use a canary strategy.",
+     "It prevents small changes from being merged daily."
+    ],
+    "a": 0,
+    "why": "Randomly failing tests train people to ignore red, and once red is ignored, the pipeline no longer protects anything."
+   }
+  ],
+  "h": "87c54a12c3367641"
+ }
+}
