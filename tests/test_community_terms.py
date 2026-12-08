@@ -3,6 +3,7 @@ Kontoloeschung: sie sagen genau, was der Worker tut (worker/src/privacy.js). Lau
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,8 +54,35 @@ class Terms(unittest.TestCase):
         js = (ROOT / "assets" / "blog.js").read_text("utf-8")
         self.assertIn("Nutzungsrecht an deinem Beitrag", js); self.assertIn("non-exclusive, perpetual and irrevocable licence", js)
         self.assertIn("Q.rights", js)
+        self.assertIn('if (X.terms) f.appendChild(h("p", { class: "mut" }, [Q.rights', js)   # Hinweis nur, wenn die Bedingungen gelten
         en = json.loads((ROOT / "data" / "ui_js_en.json").read_text("utf-8"))["blog.Q"]
         self.assertIn("rights", en); self.assertIn("terms", en)
+
+    def _page(self):
+        import site_community_page as CPG
+        body, _ = CPG.build("de", "Community", base="https://www.m365.fm", api="https://api-dub.m365.fm", cv=lambda n: "1",
+                            header="", footer="", community_tags="")
+        return body
+
+    def test_terms_gated_by_terms_in_force(self):
+        # Entscheidung Mirko 8.12.: Rechtstext bleibt aus, solange TERMS_IN_FORCE leer ist. Dann kein Hinweis im Blog-Editor (kein X.terms),
+        # Seite und Verweise als Entwurf; erst mit Datum Hinweis an und "gueltig ab".
+        with mock.patch.object(SL, "TERMS_IN_FORCE", ""):
+            self.assertNotIn("terms:1", self._page())
+            self.assertIn("Entwurf, noch nicht in Kraft", SL.terms_de()); self.assertIn("draft, not yet in force", SL.terms_en())
+            self.assertIn('Community-Bedingungen</a> (Entwurf)', SL.privacy_de()); self.assertIn('community terms</a> (draft)', SL.privacy_en())
+            self.assertNotIn("gültig ab", SL.terms_de()); self.assertNotIn("in force since", SL.terms_en())
+        with mock.patch.object(SL, "TERMS_IN_FORCE", "1.1.2027"):
+            self.assertIn('lang:"de",terms:1}', self._page())
+            self.assertIn("gültig ab 1.1.2027", SL.terms_de()); self.assertIn("in force since 1.1.2027", SL.terms_en())
+            self.assertNotIn("(Entwurf)", SL.privacy_de()); self.assertNotIn("(draft)", SL.privacy_en())
+        self.assertEqual(SL.TERMS_IN_FORCE, "", "Rechtstext bleibt aus (Entscheidung Mirko 8.12.)")
+
+    def test_delete_dialog_link_marked_draft(self):
+        js = (ROOT / "assets" / "community.js").read_text("utf-8")
+        self.assertIn('(C.terms ? "" : ((document.documentElement.lang || "en").slice(0, 2) === "de" ? " (Entwurf)" : " (draft)"))', js)
+        gen = (ROOT / "generate_site.py").read_text("utf-8")
+        self.assertIn('if SL.TERMS_IN_FORCE: cfg["terms"] = 1', gen)
 
 
 if __name__ == "__main__":

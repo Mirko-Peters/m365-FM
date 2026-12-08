@@ -37,7 +37,9 @@ Object.assign(Q, de ? { e_bad_image: "Ein Bild braucht eine https-Adresse auf .j
       });
     }
     var row = h("p", {}, [h("button", { type: "button", class: "btn", text: Q.draft, onclick: function () { save(false); } }), " ", h("button", { type: "button", class: "btn main", text: Q.submit, onclick: function () { save(true); } }), " ", h("button", { type: "button", class: "btn", text: Q.cancel, onclick: function () { load(); } })]);
-    f.appendChild(row); f.appendChild(h("p", { class: "mut" }, [Q.rights + " ", h("a", { href: de ? "/nutzungsbedingungen/" : "/terms/", text: Q.terms })]));   // Nutzungsrecht (site_legal.terms_de/en)
+    f.appendChild(row);
+    // Nutzungsrecht (site_legal.terms_de/en): Hinweis nur, wenn die Bedingungen gelten (X.terms kommt aus site_legal.TERMS_IN_FORCE, Entscheidung Mirko 8.12.)
+    if (X.terms) f.appendChild(h("p", { class: "mut" }, [Q.rights + " ", h("a", { href: de ? "/nutzungsbedingungen/" : "/terms/", text: Q.terms })]));
     f.addEventListener("submit", function (e) { e.preventDefault(); }); return f;
   }
   var seoMap = {};

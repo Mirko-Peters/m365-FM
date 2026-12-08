@@ -28,6 +28,8 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
+import site_legal as SL
+
 ROOT = Path(__file__).resolve().parent
 _CI = json.loads((ROOT / "data" / "community_i18n.json").read_text("utf-8")) if (ROOT / "data" / "community_i18n.json").exists() else {}
 
@@ -137,7 +139,7 @@ def build(lang, title_html, *, base, api, cv, header, footer, community_tags):
     cfg = json.dumps(lazy_config(base, cv), separators=(",", ":")).replace("</", "<\\/")
     eager = "".join(f'<script defer src="{asset(base, cv, n)}"></script>' for n in EAGER)
     body = (f'{header}<main class="wrap" style="max-width:48em;min-height:100vh"><h1 id="c-h1">{title_html}</h1>{tab_bar(lang)}{divs}</main>{footer}{community_tags}'
-            f'<script>window.M365X={{api:"{api}",base:"{base}",lang:"{lang}"}}</script>{eager}'
+            f'<script>window.M365X={{api:"{api}",base:"{base}",lang:"{lang}"{",terms:1" if SL.TERMS_IN_FORCE else ""}}}</script>{eager}'
             f'<script>window.M365LZ={cfg}</script><script defer src="{asset(base, cv, LOADER)}"></script>')
     # community.js fragt beim Laden /api/me (Anmeldung, LCP-Inhalt): Verbindung zur API frueh aufbauen. Ohne crossorigin, weil die
     # Abfragen mit credentials:"include" laufen (der Browser nutzt dafuer die Verbindung ohne crossorigin-Kennzeichen).
