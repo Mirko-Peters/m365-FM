@@ -1,6 +1,6 @@
 ---
 title: "OWASP Top 10 2025 for .NET: 3 Risks and ASP.NET Core Fixes"
-summary: "The OWASP Top 10 2025 for .NET developers: what changed since 2021, and concrete ASP.NET Core fixes for broken access control, software supply chain failures and security misconfiguration."
+summary: "OWASP Top 10 2025 for .NET developers: what changed since 2021, and ASP.NET Core fixes for broken access control, supply chain failures and misconfiguration."
 status: approved
 publish: true
 author: mirko-p
@@ -18,8 +18,8 @@ keypoints:
   - "NuGet Audit runs on restore. For projects that target net10.0 or later it checks transitive packages by default; set NuGetAuditMode to all for net8.0 and net9.0."
   - "Never enable the Developer Exception Page outside the Development environment."
 faq:
-  - q: "What is new in the OWASP Top 10 2025?"
-    a: "Two categories are new: A03 Software Supply Chain Failures, which expands the 2021 category Vulnerable and Outdated Components, and A10 Mishandling of Exceptional Conditions. SSRF was rolled into A01 Broken Access Control, and Security Misconfiguration moved from #5 to #2."
+  - q: "Which OWASP Top 10 2025 risk should .NET teams fix first?"
+    a: "Broken Access Control, which stays at #1. OWASP reports that 100% of tested applications had some form of it. If you add only one control this week, write an integration test that checks user A can't read user B's record."
   - q: "Is injection still in the OWASP Top 10 2025?"
     a: "Yes. Injection fell from #3 to #5, but it is still on the list. A lower rank reflects the data, not a solved problem, so keep using parameterized queries."
   - q: "Does [Authorize] protect against IDOR in ASP.NET Core?"
@@ -32,7 +32,9 @@ faq:
 
 The OWASP Top 10 2025 is the successor to the 2021 list, and it shifts weight from single lines of code toward architecture and ecosystem. For .NET teams, three entries stand out: Broken Access Control stays at #1, Security Misconfiguration jumps to #2, and Software Supply Chain Failures is new at #3. Below: what changed, then the ASP.NET Core controls for each of the three.
 
-## What changed in the OWASP Top 10 2025
+## What changed in the OWASP Top 10 2025?
+
+Two categories are new, A03 Software Supply Chain Failures and A10 Mishandling of Exceptional Conditions. SSRF was rolled into Broken Access Control, and Security Misconfiguration moved from #5 to #2.
 
 | # | 2025 category | Change vs 2021 |
 |---|---|---|
@@ -49,7 +51,9 @@ The OWASP Top 10 2025 is the successor to the 2021 list, and it shifts weight fr
 
 A lower rank does not mean a solved problem. Injection fell two places but is still listed.
 
-## Risk 1: Broken Access Control and IDOR in ASP.NET Core
+## Risk 1: How do you prevent broken access control in ASP.NET Core?
+
+Check ownership per record with `IAuthorizationService.AuthorizeAsync`, set a fallback policy, rate limit and log failed checks. `[Authorize]` alone is not enough.
 
 OWASP reports that 100% of tested applications had some form of broken access control. The classic case is an insecure direct object reference: a signed-in user changes an ID in the URL and gets someone else's record.
 
@@ -77,7 +81,9 @@ Three more steps match OWASP's "deny by default" advice:
 
 My rule of thumb: for records the caller may not see, return `NotFound()` instead of `Forbid()`. A 403 confirms the ID exists, which helps an attacker enumerate valid IDs.
 
-## Risk 2: Software Supply Chain Failures and NuGet
+## Risk 2: How do you handle software supply chain failures in .NET?
+
+Turn on NuGet Audit for transitive packages, fail the build on high and critical findings, and generate an SBOM for every release.
 
 A03 covers compromises in how software is built, distributed and updated. It was the top concern in the OWASP community survey, with 50% of respondents ranking it first. OWASP explicitly calls out transitive dependencies, SBOMs, signed packages and trusted sources.
 
@@ -100,7 +106,9 @@ Things to know before you rely on it:
 
 My recommendation: generate an SBOM for every release and keep it with the build artifact. Microsoft's open-source [SBOM Tool](https://github.com/microsoft/sbom-tool) (`dotnet tool install --global Microsoft.Sbom.DotNetTool`) creates SPDX files. Knowing what you shipped is the inside view; [Microsoft Defender EASM](https://www.m365.fm/community/u/mirko-p/blog/what-is-microsoft-defender-easm-external-attack-surface/) shows what is exposed from the outside.
 
-## Risk 3: Security Misconfiguration and error handling
+## Risk 3: How do you avoid security misconfiguration in ASP.NET Core?
+
+Keep the Developer Exception Page and debug endpoints in Development only, and use `UseExceptionHandler` with problem details in production.
 
 Security Misconfiguration moved from #5 to #2. OWASP lists unnecessary features left on, default accounts, sample apps in production and stack traces returned to users.
 

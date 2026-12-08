@@ -1,6 +1,6 @@
 ---
 title: "What Is Teams Premium? Features, Licensing and Price Explained"
-summary: "What is Teams Premium? The add-on license explained: what it adds to Teams meetings, which features follow the organizer, the attendee or the admin, what it costs, what changed in April 2026 and how it differs from Microsoft 365 Copilot."
+summary: "Teams Premium is an add-on license for Microsoft Teams that adds AI recap, translated captions, meeting protection and branding. Features, licensing and price."
 status: approved
 publish: true
 author: mirko-p
@@ -17,10 +17,10 @@ keypoints:
   - "End-to-end encrypted meetings need a Premium license for the organizer and support up to 200 participants."
   - "Since April 1, 2026, some former Premium features are included in Teams Enterprise, so check the current feature list before you buy."
 faq:
-  - q: "What is Microsoft Teams Premium?"
-    a: "Teams Premium is an add-on license for Microsoft Teams. It adds intelligent meeting recap, live translated captions, advanced meeting protection such as watermarks and end-to-end encryption, company branding for meetings, advanced virtual appointments and admin tools. It doesn't replace the Teams license users already have."
-  - q: "How much does Teams Premium cost?"
-    a: "Microsoft's US product page lists Teams Premium at $10.00 per user per month, paid yearly as an annual subscription. Prices can differ by region and agreement. The product page also offers a one-month free trial."
+  - q: "Why doesn't intelligent recap appear for a Teams Premium user?"
+    a: "Recap depends on the transcript. Microsoft Learn notes that if transcription is turned off in a user's meeting policy, intelligent meeting recap isn't available for that user, so check the meeting policy first."
+  - q: "How long does a Teams Premium license take to work?"
+    a: "Microsoft Learn notes that a license assignment in the Microsoft 365 admin center can take up to 24 hours to take effect. Several features also need an admin to enable them in policies first."
   - q: "Does everyone in a meeting need a Teams Premium license?"
     a: "No. Organizer-based features such as live translated captions are shared with everyone in the meeting when the organizer has Premium. Attendee-based features such as AI-generated notes, chapters and personalized timeline markers only work for users who have their own Premium license."
   - q: "Is Teams Premium the same as Microsoft 365 Copilot?"
@@ -33,9 +33,9 @@ What is Teams Premium? It's an add-on license for Microsoft Teams, not a bigger 
 
 This article explains what Teams Premium adds, which features depend on whose license, what it costs and when it's worth buying. Facts come from Microsoft Learn and the Teams Premium product page, linked at the end.
 
-## What Teams Premium adds to Teams
+## What does Teams Premium add to Teams?
 
-Microsoft groups the Premium features into a few areas. These are the ones most organizations look at first:
+Intelligent meetings, meeting protection, branding, advanced virtual appointments and admin tools. Microsoft groups the Premium features into a few areas. These are the ones most organizations look at first:
 
 | Area | Examples of Premium features |
 |---|---|
@@ -48,9 +48,9 @@ Microsoft groups the Premium features into a few areas. These are the ones most 
 
 Some of these need extra pieces. The Queues app requires a Teams Phone license, and sensitivity labels for meetings are only available to Premium users who also have Microsoft 365 E5, E5 Compliance, F5 Compliance or F5 Security + Compliance.
 
-## Which features follow whose license
+## Does everyone need a Teams Premium license?
 
-This is the part that decides how many licenses you need. Microsoft Learn sorts Premium features into three license models:
+No. This is the part that decides how many licenses you need. Microsoft Learn sorts Premium features into three license models:
 
 | License model | How it works | Examples |
 |---|---|---|
@@ -86,13 +86,13 @@ Microsoft Learn states that as of April 1, 2026, some features that were previou
 
 Older articles that list webinars or town halls as a main reason to buy Premium may be out of date. Check the current licensing page for the feature you need. For the event formats themselves, see [Teams webinar vs town hall vs meeting](https://www.m365.fm/community/u/mirko-p/blog/teams-webinar-vs-town-hall-vs-meeting-which-to-use/).
 
-## Price, prerequisites and trials
+## How much does Teams Premium cost?
 
 Microsoft's US product page lists Teams Premium at **$10.00 per user per month, paid yearly**, with a one-month free trial. To buy Teams Premium, you need an Office 365 or Microsoft 365 subscription, and each user needs a Teams license. You assign Premium per user in the Microsoft 365 admin center, and Microsoft Learn notes that an assignment can take up to 24 hours to take effect. Several features also need an admin to enable them in policies first.
 
 Microsoft Learn also describes a 30-day admin trial with 25 licenses and a 60-day self-service trial that users can start from Teams. The product page's one-month trial requires a credit card and converts into a paid 12-month subscription unless cancelled. When a trial ends, there's no grace period: Premium features stop, and custom templates and backgrounds stay in the tenant but are grayed out.
 
-## Teams Premium or Copilot
+## Teams Premium or Copilot: which do you need?
 
 The two licenses solve different problems. Teams Premium improves the meeting itself. Microsoft 365 Copilot works across Word, Excel, Outlook, PowerPoint and Teams and uses your organization's data. There is overlap: Microsoft Learn states that intelligent call recap for Teams calls works with either a Teams Premium or a Microsoft Copilot license. For what Copilot does in meetings, read [Copilot in Teams meetings](https://www.m365.fm/community/u/mirko-p/blog/copilot-in-teams-meetings-notes-summaries-recap-setup/).
 
