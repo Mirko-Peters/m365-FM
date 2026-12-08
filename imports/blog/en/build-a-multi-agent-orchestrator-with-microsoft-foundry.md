@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-27
 topics: [microsoft-foundry, ai-agent, microsoft-agent-framework, agent-orchestrator]
+video: PU1lAGC6A3Y
+video_title: "Azure AI Foundry Multi-Agent Systems: Planning, Collaboration, Tooling That Don't Nuke Prod"
+video_date: 2026-10-21
 keypoints:
   - "Foundry workflows, a visual builder for orchestrating agents, are in preview and scheduled to lose the visual designer and in-portal execution on December 1, 2026."
   - "Microsoft recommends Microsoft Agent Framework for new workflows, with five built-in patterns: sequential, concurrent, handoff, group chat and magentic."

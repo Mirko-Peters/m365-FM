@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-16
 topics: [teams-phone, pstn, teams-calling-plans, teams-admin-center]
+video: 6fIbyK_YRfE
+video_title: "Teams Telephony Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "Teams Phone is the cloud telephony solution in Teams. Making and receiving external calls needs Teams Phone licensing for users plus a PSTN connection for the tenant."
   - "A PSTN solution is separate from a Teams Phone license. It provides phone numbers and access to domestic, international and emergency calling."

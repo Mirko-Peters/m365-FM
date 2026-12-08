@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-22
 topics: [teams, sharepoint, exchange-online, onedrive]
+video: KuXlBqu0pbQ
+video_title: "Microsoft Teams Hidden Layer: What Happens When You Click Create"
+video_date: 2026-12-05
 keypoints:
   - "Teams is built on Microsoft 365 groups and Microsoft Graph, and uses identities in Microsoft Entra ID."
   - "Creating a team creates a Microsoft 365 group, a SharePoint site and document library, an Exchange Online shared mailbox and calendar, and a OneNote notebook."
