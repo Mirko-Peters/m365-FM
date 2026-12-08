@@ -65,7 +65,8 @@ class Run(unittest.TestCase):
             self.assertFalse((d / "o.json").exists())
             groups = pub["courses"][c["id"]]["groups"]
             want = {}
-            for _, gid, _, _, keep in Q.sources(c): want[gid] = want.get(gid, 0) + keep   # Videos + Lernartikel der Einheit
+            for _, gid, txt, _, keep in Q.sources(c):   # Videos + Lernartikel der Einheit; Quellen ohne Text (neue Videos ohne Transkript) laesst der Lauf aus
+                if txt: want[gid] = want.get(gid, 0) + keep
             for i, m in enumerate(c["modules"]):
                 g = groups[f"{c['id']}-m{i + 1}"]
                 self.assertEqual(len(g["en"]), want[f"{c['id']}-m{i + 1}"])
