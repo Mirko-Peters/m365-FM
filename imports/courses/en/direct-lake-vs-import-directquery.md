@@ -9,7 +9,7 @@
 | Search intent | Decision and how-to: "I build reports in Power BI Desktop. Should my tables use Import or DirectQuery, and when is Direct Lake or a live connection the better choice?" Audience: report authors and self-service analysts who own a semantic model in Power BI Desktop |
 | Secondary keywords | Power BI storage mode, Power BI Dual storage mode, Power BI composite model, DirectQuery limitations, DirectQuery 1 million rows, Power BI live connection vs DirectQuery, Direct Lake for report authors, automatic page refresh DirectQuery, hybrid table incremental refresh |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,563 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,581 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -57,7 +57,7 @@ The video for this unit, "Power BI Direct Lake: The End of Import vs DirectQuery
 
 ## Import vs DirectQuery: what changes in your daily work
 
-Most comparisons list engine features. The table below lists what you notice while you build and maintain a report in Power BI Desktop. Values as of December 2026.
+The table below lists what you notice while you build and maintain a report in Power BI Desktop. Values as of December 2026.
 
 | Topic | Import | DirectQuery | Direct Lake |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Most comparisons list engine features. The table below lists what you notice whi
 | Intermediate result limit | none in this sense | 1 million rows per query step [3] | guardrails per SKU [5] |
 | Query timeout | n/a | 4 minutes in the service [3] | n/a |
 | Model size limit | 1 GB in a Pro workspace [8] | no import size limit [2] | per Fabric SKU [5][9] |
-| Automatic page refresh | not supported [6] | yes, minimum 30 minutes in shared capacity [6] | yes, minimum 30 minutes in shared capacity [6] |
+| Automatic page refresh | not supported [6] | yes, minimum 30 minutes in shared capacity [6] | yes, capacity minimum set by the admin (default 5 minutes) [6] |
 | License to use | any Power BI license [5] | any Power BI license [5] | Fabric capacity only [5] |
 
 Three rows cause most surprises.
@@ -105,7 +105,7 @@ DirectQuery moves the work to the source. Before you commit, check four things w
 
 ### Freshness in DirectQuery is not automatic
 
-A DirectQuery page does not update on its own. It queries the source when it loads and when a reader interacts. To refresh an open page without clicks, turn on automatic page refresh: select the page, open the **Format** pane in the **Visualizations** pane, and switch on **Page refresh** [6]. The card only appears when the model has a DirectQuery source [6]. In a Pro (shared) workspace the shortest interval is 30 minutes. On a Premium or Fabric capacity the capacity admin sets the minimum, which defaults to five minutes, and the change detection option is only available there [6]. Dashboard tiles based on DirectQuery refresh hourly by default and as often as every 15 minutes [3].
+A DirectQuery page does not update on its own. It queries the source when it loads and when a reader interacts. To refresh an open page without clicks, turn on automatic page refresh: select the page, open the **Format** pane in the **Visualizations** pane, and switch on **Page refresh** [6]. The card only appears when the model has a DirectQuery source [6]. In a Pro (shared) workspace the shortest interval is 30 minutes. On a Premium or Fabric capacity, and in PPU workspaces, which follow the same rules, the capacity admin sets the minimum, which defaults to five minutes, and change detection for DirectQuery is only available there [6]. Dashboard tiles based on DirectQuery refresh hourly by default and as often as every 15 minutes [3].
 
 ## Setting the storage mode in Power BI Desktop
 
@@ -230,7 +230,7 @@ The last point is easy to forget: a license change often solves a size problem w
 
 - **Import:** works with any Power BI license [5]. Pro workspaces: 1 GB model size limit and up to 8 scheduled refreshes per day [8]. PPU: 100 GB model size and 48 refreshes per day [12]. Capacities: memory per model depends on the SKU, for example 10 GB on F32 and 25 GB on F64 [9].
 - **DirectQuery:** works with any Power BI license [5]. 1 million rows per intermediate result, 4-minute timeout per query in the service, 10 active connections per source in Pro [3].
-- **Automatic page refresh:** DirectQuery and Direct Lake only; minimum 30 minutes in shared capacity; change detection only on capacity [6].
+- **Automatic page refresh:** DirectQuery and Direct Lake only; minimum 30 minutes in shared capacity; change detection only for DirectQuery on capacity or PPU [6].
 - **Incremental refresh:** Pro, PPU, Premium and Embedded; real-time DirectQuery partition only for PPU, Premium and Embedded [7].
 - **Direct Lake:** Fabric capacity only; on capacities below F64 every reader needs Pro or PPU [5][11].
 
@@ -258,7 +258,7 @@ A live connection uses an existing published semantic model as it is; you cannot
 
 ### Do I need Fabric for Direct Lake?
 
-Yes. Direct Lake needs a Fabric capacity subscription; Import and DirectQuery work with any Power BI license, including the free Fabric license [5]. On capacities below F64, readers also need Pro or PPU, as of December 2026 [11].
+Yes. Direct Lake needs a Fabric capacity subscription; Import and DirectQuery work with any Power BI license [5], although publishing and sharing still need Pro or PPU (see unit 14). On capacities below F64, readers also need Pro or PPU, as of December 2026 [11].
 
 ## Conclusion and next steps
 
@@ -316,3 +316,21 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - No exam codes, no certification names, no em dashes, no YouTube links.
 - Word count (`wc -w`, H1 to end of conclusion): 4,563.
 - Open: video content not checked (no transcript or summary available).
+
+### Round A: fact check 2026-12-08
+
+- Rechecked with WebFetch and fabric-docs source files on 2026-12-08: DirectQuery page [3] (1 million row intermediate limit, Premium can raise it; "4-minute timeout per query" in the service; 10 connections default; under 5 seconds target; tiles hourly, minimum 15 minutes; five "most beneficial" cases), storage mode [1], semantic model modes [2] (calculated tables not supported in DirectQuery, 10 GB to 1 GB), composite models [4], Direct Lake overview [5] (license, calculated columns preview, fallback only on SQL, F64 1,500 million rows), Desktop live editing [10]. All confirmed.
+- Corrected: automatic page refresh [6] says PPU workspaces behave like dedicated capacity, and change detection is supported only for DirectQuery, mixed and composite models (not Direct Lake). Freshness paragraph and limits bullet adjusted.
+- Consistent with Fabric unit power-bi-direct-lake and unit 14 (refresh counts, prices, F64 rule).
+- Word count (`wc -w`, H1 to end of conclusion): 4,576.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert fix: comparison table said automatic page refresh for Direct Lake has a 30-minute shared capacity minimum; Direct Lake never runs on shared capacity, so the cell now says capacity minimum set by the admin (default 5 minutes) [6].
+- Expert fix: FAQ "Do I need Fabric for Direct Lake?" no longer implies a free license is enough for Import or DirectQuery reports others read; it now says publishing and sharing still need Pro or PPU (unit 14).
+- Trimmed one filler sentence before the daily-work table.
+- Overlap and SEO: main keyword "Import vs DirectQuery Power BI" is distinct from Fabric unit power-bi-direct-lake ("Direct Lake vs Import vs DirectQuery"); Direct Lake internals stay linked, not repeated. Fabric unit secondary keywords overlap only on generic Direct Lake terms; no change needed here.
+- Near the cap (4,600); further additions need matching cuts.
+- Checked: short answer answers the main keyword before the first H2; meta title and description lengths; keyword in H1, intro and H2s; FAQ phrased as real searches; course page linked 2 times; previous and next unit links correct per artikel-slugs.txt; no em dashes, exam codes, certification names or YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,581.

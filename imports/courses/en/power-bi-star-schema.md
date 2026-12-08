@@ -9,7 +9,7 @@
 | Search intent | How-to: "I have one big flat table. How do I split it into a star schema in Power BI Desktop, with the clicks?" Audience: report authors who load Excel, CSV or database exports into Power BI Desktop themselves |
 | Secondary keywords | flat table to star schema Power BI, Power Query dimension table, Power BI fact table, surrogate key Power Query index column, merge queries Power BI, Power BI date table, mark as date table, disable load Power Query, reference query Power BI, hide columns in Power BI model |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,597 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,595 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -36,7 +36,7 @@ Checked on December 8, 2026 with a web search for "how to create a star schema i
 > - Dimensions "describe business entities"; facts "store observations or events" [1]. Every column of your flat table goes into one of the two, or out.
 > - Staging queries that only feed other queries should not load into the model. Disable their load [8].
 > - Referenced queries run their source again. Three dimensions from one CSV can mean the CSV is read several times per refresh [2].
-> - **Remove duplicates** in Power Query is case-sensitive. Normalize text before you deduplicate, or the refresh of the model can fail on duplicate keys [4][10].
+> - Power Query is case-sensitive, the model engine is not. Normalize key text before **Remove duplicates**, or the refresh can fail on duplicate keys [4][10][13].
 > - A date table must have unique, contiguous dates with no blanks across full years [6]. Turn off Auto date/time once you have one [8][11].
 > - Hide keys and raw numeric columns; report authors should see attributes and measures [1].
 
@@ -50,12 +50,12 @@ Most report authors start with one wide table, such as an ERP export, where ever
 
 - "Add the budget." The budget is by month and product category, not by order line. It doesn't fit into the flat table.
 - "Show customers without orders." They are not in an order export at all.
-- "Why does the category slicer show 'Bikes' and 'bikes'?" Typing differences in the source become two categories.
+- "Why does the category slicer show 'Mountain Bikes' and 'Mountain-Bikes'?" Typing differences in the source become two categories.
 - "Why is the file so big?" Every customer name is repeated on every order line.
 
-A star schema answers all four. Microsoft's guidance puts it this way: a well-designed model "provides tables for filtering and grouping, and tables for summarizing" [1]. The tables for filtering and grouping are the dimensions. The tables for summarizing are the facts. The budget becomes a second fact sharing the dimensions, customers without orders live in the Customer dimension, and "Bikes" gets cleaned once.
+A star schema answers all four. Microsoft's guidance puts it this way: a well-designed model "provides tables for filtering and grouping, and tables for summarizing" [1]. The tables for filtering and grouping are the dimensions. The tables for summarizing are the facts. The budget becomes a second fact sharing the dimensions, customers without orders live in the Customer dimension, and the category spelling gets cleaned once.
 
-Microsoft defines the two table types clearly. "Dimension tables describe business entities, the things you model", and "Fact tables store observations or events, and can be sales orders, stock balances, exchange rates, temperatures, and more" [1]. The design theory behind this, including grain, fact table types and history tracking, is covered in the sister course article [Star schema in Power BI and Fabric](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-star-schema-modeling/). Here we build.
+Microsoft defines the two table types clearly. "Dimension tables describe business entities, the things you model", and "Fact tables store observations or events, and can be sales orders, stock balances, exchange rates, temperatures, and more" [1]. The design theory behind this, including grain, fact table types and history tracking, is covered in the sister course article [Star schema in Power BI and Fabric](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-star-schema-modeling/).
 
 ## Before you click: sort the columns
 
@@ -71,8 +71,6 @@ Before you open Power Query, decide for each column where it goes. This workshee
 | Number you don't add up | Unit price, discount percent | Fact table, but summarize only with measures |
 | Nobody uses it | Internal flags, created-by user | Remove |
 
-Three of these need a word.
-
 **Degenerate dimension.** "A degenerate dimension refers to an attribute of the fact table that's required for filtering" [1]. The order number is the classic case. It stays in the fact table; no Order dimension needed.
 
 **Numbers you don't add up.** A sum of unit prices is meaningless. Microsoft's example is exactly this: the modeler "can hide the Unit Price column, and create measures for all appropriate aggregation functions" [1].
@@ -87,7 +85,7 @@ Open Power BI Desktop, select **Get data**, connect to your file or database and
 
 1. Promote headers and set data types for every column.
 2. Trim and clean text columns (**Transform > Format > Trim** and **Clean**).
-3. Make casing consistent on columns that will become dimension attributes, for example **Format > Capitalize Each Word** on category. Power Query "is case-sensitive when comparing values", so "Bikes" and "bikes" stay two values unless you normalize them [4].
+3. Fix variant spellings with **Replace values**, and make casing consistent on key columns, for example **Format > UPPERCASE** on product codes. "Power Query is case-sensitive" [4], but the engine that stores the model "is *case insensitive*" [13]. So "BK-100" and "bk-100" survive **Remove duplicates** as two rows, and the model then sees one key twice.
 4. Remove columns nobody uses [8].
 5. Filter out rows that are not facts, such as subtotal rows some exports contain.
 
@@ -156,7 +154,7 @@ Two details decide whether the merge works:
 - **Data types must match.** "The columns must be of the same data type, otherwise the merge operation might not yield correct results" [3]. A product code that is text in one query and a whole number in the other silently matches nothing.
 - **Multi-column keys.** "When you select multiple columns for a join, the order you select the columns in each table must match" [3].
 
-After the merge, filter the new key column for null. Every null is a fact row whose code was not found in the dimension. Since both come from the same staging data, nulls point to casing or whitespace differences.
+After the merge, filter the new key column for null. Every null is a fact row whose code was not found in the dimension. Since both come from the same staging data, a null usually means the code itself is empty in the export. Map those rows to the "Unknown" member.
 
 ### Check the result
 
@@ -204,7 +202,7 @@ Month names sort alphabetically in visuals (April, August, December). Fix it wit
 
 ### Mark it, or not
 
-Whether you mark the table as a date table depends on which time intelligence you use. Microsoft's current guidance: "If using Classic time intelligence, the date table must be marked as a date table. This is not necessary if you use the recommended Calendar-based time intelligence, except in specific circumstances" [6]. You also need to mark it when the relationship uses a non-date key such as a whole number, or when Excel users need advanced date filters in PivotTables [7].
+Whether you mark the table as a date table depends on which time intelligence you use. Microsoft's current guidance: "If using Classic time intelligence, the date table must be marked as a date table. This is not necessary if you use the recommended Calendar-based time intelligence, except in specific circumstances" [6]. The calendar-based option is still a preview as of December 2026 [12]. You also need to mark it when the relationship uses a non-date key such as a whole number, or when Excel users need advanced date filters in PivotTables [7].
 
 To mark it, right-click the table in the **Data** pane and select **Mark as date table > Mark as date table**, or use **Table tools** [7]. Power BI then validates that the column "contains unique values", "contains no null values" and "contains contiguous date values" [7]. Marking removes the built-in automatic date tables, and "any visuals or DAX expressions you previously created based on those built-in tables no longer work properly" [7]. Mark the table early, before you build visuals.
 
@@ -212,7 +210,7 @@ To mark it, right-click the table in the **Data** pane and select **Mark as date
 
 ### Turn off Auto date/time
 
-Auto date/time "creates hidden auto date/time tables for each date column in the model", and these "hidden tables are in fact calculated tables that increase the size of the model" [8]. Worse for a star: "you can't apply a time filter to one table and have it propagate to multiple model tables" [11]. With a date table that filters Sales and Budget, that is exactly what you need. Microsoft's advice is to disable the global Auto date/time option if it isn't relevant to your projects, so new files start without it [11]. Turn it off for the current file too, in the Desktop options under the current file's data load settings.
+Auto date/time "creates hidden auto date/time tables for each date column in the model", and these "hidden tables are in fact calculated tables that increase the size of the model" [8]. Worse for a star: "you can't apply a time filter to one table and have it propagate to multiple model tables" [11]. With a date table that filters Sales and Budget, that is exactly what you need. Microsoft's advice is to disable the global Auto date/time option if it isn't relevant to your projects, so new files start without it [11]. Turn it off for the current file too: **File > Options and settings > Options > Current File > Data Load > Time intelligence**.
 
 ### Two dates in one fact
 
@@ -227,7 +225,7 @@ Select **Close & Apply** in Power Query. Open **Model view**. Power BI might hav
 - Single filter direction, from dimension to fact.
 - The date table relates to the fact's date column. Each role-playing date table relates to its own date column.
 
-To create a missing relationship, drag the key from the dimension onto the matching column in the fact table, then open it and check the settings. The line itself tells you what you built: "you can interpret a relationship's cardinality type by looking at the indicators (1 or *) on either side of the relationship line", a single arrowhead means a single-direction filter, and "a solid line represents an active relationship, and a dashed line represents an inactive relationship" [10].
+To create a missing relationship, drag the key from the dimension onto the matching column in the fact table, then open it and check the settings: one-to-many, single direction [10].
 
 Two failure modes come straight from the steps above:
 
@@ -256,15 +254,15 @@ Whether a calculation should be a measure or a calculated column is unit 9, [cal
 
 **Column sort.** He marks 9 columns as unused (internal IDs, export timestamp), 7 as product attributes, 5 as customer attributes, 2 dates, the order number and 2 numbers (quantity, net amount). Unit price and VAT rate stay as non-additive columns.
 
-**Staging.** `stg_Orders` loads the CSV, sets types, trims text, capitalizes category and subcategory and removes the 9 columns. Load disabled [8].
+**Staging.** `stg_Orders` loads the CSV, sets types, trims text, replaces two variant spellings in category and removes the 9 columns. Load disabled [8].
 
 **Dimensions.** `Product` by Reference, 7 columns, **Remove duplicates** on the SKU. The **Keep duplicates** check finds 14 SKUs with two names, caused by a product rename in March. Tom fixes the names in the shop export. `Customer` gets 5 columns, deduplicated on customer number. Both get an index key from 1 [5].
 
-**Fact.** `Sales` by Reference, two left outer merges to bring in `ProductKey` and `CustomerKey`, then 12 descriptive columns removed [3]. A null filter on `ProductKey` finds 230 rows from deleted test products. Tom adds an "Unknown" product row and maps them to it.
+**Fact.** `Sales` by Reference, two left outer merges to bring in `ProductKey` and `CustomerKey`, then 12 descriptive columns removed [3]. A null filter on `ProductKey` finds 230 rows with an empty SKU, all manual corrections. Tom adds an "Unknown" product row and maps them to it.
 
 **Date.** A DAX `CALENDAR` table from 2022 through 2027, marked as date table because his DAX uses classic time intelligence functions [6][7]. Auto date/time off. Month sorted by Month Number [9].
 
-**Budget.** A second fact table, `Budget`, from an Excel file at month and category grain, related to `Date` on a first-of-month date. Because Budget is at category grain, it can't relate to `Product` on SKU. Tom adds a small `Category` table for that relationship and lets Product keep its category column for drill-down. Relating facts at different grains is a topic for [unit 7](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-relationships/).
+**Budget.** A second fact table, `Budget`, from an Excel file at month and category grain, related to `Date` on a first-of-month date. Because Budget is at category grain, it can't relate to `Product` on SKU. Tom relates it on category with a many-to-many relationship that filters from Product to Budget, the pattern explained in [unit 7](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-relationships/).
 
 **Result.** The duplicate categories disappear, because category is cleaned once in staging. Budget versus actual works by month and category. The file shrinks, because names are stored once per customer and product, not once per order line. The CSV is read several times per refresh because of the referenced queries [2]; at this size the refresh still takes under a minute, so Tom keeps it in Desktop. If the export grows tenfold, the staging logic moves into a dataflow, as Microsoft recommends [2].
 
@@ -287,7 +285,7 @@ The star schema stays the same in all cases. Only the place where the transforma
 |---|---|---|
 | Staging query left with load enabled | The full flat table is in the model next to the star | Disable load on staging queries [8] |
 | Deduplicating on all columns | Same code appears twice, refresh fails on the relationship [4][10] | Deduplicate on the key, check conflicts with **Keep duplicates** |
-| Not normalizing case before deduplication | "Bikes" and "bikes" are two rows [4] | Trim, clean and fix case in staging |
+| Not normalizing case before deduplication | "BK-100" and "bk-100" stay two rows, the refresh fails on the key [4][13] | Trim, clean and fix case in staging |
 | Merge keys with different data types | No matches, all keys null [3] | Same type on both sides |
 | Category and Subcategory as separate tables | No cross-table hierarchy [1] | Flatten into Product |
 | Text months without a sort column | April, August, December [9] | **Sort by column** on Month Number |
@@ -310,7 +308,7 @@ In Power Query, after removing duplicates in the dimension, select **Add column 
 
 ### Why does my relationship refresh fail with duplicate values?
 
-The dimension side of a one-to-many relationship must be unique. "If a data refresh operation attempts to load duplicate values into a 'one' side column, the entire data refresh will fail" [10]. Check for case or whitespace differences; Power Query's **Remove duplicates** is case-sensitive [4].
+The dimension side of a one-to-many relationship must be unique. "If a data refresh operation attempts to load duplicate values into a 'one' side column, the entire data refresh will fail" [10]. Check for case or whitespace differences: Power Query's **Remove duplicates** is case-sensitive [4], the model is not [13].
 
 ### Do I need to mark my table as a date table in Power BI?
 
@@ -348,6 +346,8 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 9. Sort one column by another column in Power BI (last updated July 14, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-sort-by-column (S)
 10. Model relationships in Power BI Desktop (last updated September 5, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand (S)
 11. Auto date/time guidance in Power BI Desktop (last updated December 12, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/guidance/auto-date-time (S)
+12. Time intelligence in Power BI Desktop (last updated September 16, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence (S)
+13. Data types in Power BI (last updated October 7, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): w3schools "Power BI Star Schema", Fabric Community threads "Data Modelling Flat file to Star Schema" and "Creating Dimensions from a flat file", Packt/O'Reilly "Star Schema Preparation in Power Query Editor", Towards Data Science "Converting a flat table to a good data model in Power Query", DataCamp "Data Modeling in Power BI".
 
@@ -368,4 +368,23 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the unit video titles, the English summary of Pka1unKvGvw and 11 Microsoft Learn sources opened today with WebFetch. No big source article existed for this course. Read the sister article fabric-star-schema-modeling first; facts kept consistent, theory not repeated.
 - Internal links: course page (2x), units 5 (previous), 7 (next), 2, 3, 8, 9 (slugs from `artikel-slugs.txt`; written in parallel); Fabric Analytics Professional fabric-star-schema-modeling (2x in the article); entities star-schema, power-query, dax-time-intelligence, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,597.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked [2], [4], [6], [7], [11] with WebFetch, plus the time intelligence page (new source [12]).
+- Corrected: the Power Query case quote. [4] says "Power Query is case-sensitive"; the earlier wording "is case-sensitive when comparing values" is not on that page.
+- Writer note confirmed: [6] and [7] call calendar-based time intelligence "recommended" and say marking is generally not needed with it, except for non-date keys and Excel advanced date filters. Added: it is still labeled preview as of December 2026 (section heading "Calendar-based time intelligence (preview)" and preview switch "Enhanced DAX Time Intelligence" on [12]); no GA announcement found. Same sentence added to the Fabric article fabric-star-schema-modeling (with source).
+- Trimmed two filler phrases to stay within the word limit.
+- Word count (`wc -w`, H1 to end of conclusion): 4,597.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent (how to split a flat table) answered in the short answer; meta 47/143 characters; 5 FAQ; course page 2x; prev/next links correct.
+- Expert fix: the article implied that "Bikes" and "bikes" show up as two slicer items. The model engine is case-insensitive and stores one variant, so that example was wrong. The casing problem is now framed correctly for keys ("BK-100" vs "bk-100" survive Power Query Remove duplicates and break the one side), with new source [13] (Data types in Power BI, quote checked). Slicer example changed to a spelling variant fixed with Replace values; worked example and common mistakes adjusted.
+- Expert fix: after merging dimensions built from the same staging query, null keys mean empty codes, not casing differences; text and worked example corrected.
+- Expert fix: the worked example's separate Category table for the budget would not filter Sales (and Product[Category] would not filter Budget). Replaced with the many-to-many Product-to-Budget pattern that unit 7 explains, keeping both articles consistent.
+- Removed the Model view line-reading quote (covered in unit 7) to avoid repetition; added the current-file Auto date/time path.
+- Word count (`wc -w`, H1 to end of conclusion): 4,595.
 - No exam codes, no certification names, no em dashes, no YouTube links.

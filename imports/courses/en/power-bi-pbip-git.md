@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Power BI PBIP and Git: Version Control for Reports (50 characters) |
-| Meta description | Save Power BI reports as PBIP, read TMDL and PBIR files, track changes in Git with VS Code and clean up hundreds of measures safely in TMDL view. (146 characters) |
+| Meta description | Save Power BI reports as PBIP, read TMDL and PBIR files, track changes in Git with VS Code and clean up hundreds of measures safely in TMDL view. (145 characters) |
 | Slug | `https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-pbip-git/` |
 | Main keyword | Power BI PBIP Git |
 | Search intent | Practical how-to: "I build reports in Power BI Desktop. How do I save them as a project, put them under Git, read the diffs and bulk-edit my model without breaking visuals?" Audience: report authors and model owners who work in Power BI Desktop, alone or in small teams |
 | Secondary keywords | Power BI project file, PBIP vs PBIX, TMDL view, PBIR format, Power BI version control, Power BI Git VS Code, rename measures Power BI, Power BI measure descriptions, apply external changes |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4296 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,298 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -256,7 +256,7 @@ The video also shows a global replace of a color hex code "in the model definiti
 
 ## Worked example: a three-person reporting team moves to PBIP
 
-**Situation.** A controlling team of three maintains a finance model with 480 measures and two reports. Today one PBIX sits on a SharePoint site. Twice last quarter, one person's save overwrote another's measure changes, the "file roulette" the video describes.
+*Illustrative example.* **Situation.** A controlling team of three maintains a finance model with 480 measures and two reports. Today one PBIX sits on a SharePoint site. Twice last quarter, one person's save overwrote another's measure changes, the "file roulette" the video describes.
 
 **Week 1: convert and baseline.**
 
@@ -411,3 +411,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 15 (previous), 17 (next), 8, 11, 14 (slugs from `artikel-slugs.txt`, written in parallel); Fabric course article fabric-git-integration-pbip; entities power-bi-project-pbip, tmdl, git, vs-code, tabular-editor, power-bi-desktop, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4296.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked on 2026-12-08: PBIR page [3] (GA and default, silent conversion, 30-day Desktop and 28-day service backup, Desktop before September 2026 to keep PBIR-Legacy, 1,000 pages, 1,000 visuals, 300 MB, byPath/byConnection), external editing page [4] ("Detecting and reloading external PBIP changes in Power BI Desktop is currently in preview", option name "Detect and reload external PBIP changes", four non-editable files, unappliedChanges rule, title bar shortcut). All confirmed; no text changes.
+- Deployment pipelines: the fabric-docs source file (main branch, ms.date 09/24/2026) still lists "PBIR reports aren't supported" today. The open point stays, consistent with fabric-git-integration-pbip.
+- Word count (`wc -w`, H1 to end of conclusion): 4,296.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Added "Illustrative example." label to the worked example.
+- Expert check: licensing line for workspace Git integration (Fabric capacity, Premium capacity also works) confirmed against the Fabric Git prerequisites include file; consistent with fabric-git-integration-pbip.
+- Content: no factual changes needed; the article stays on the single-author and small-team Desktop workflow and links the Fabric unit for workspace sync, pull requests and pipelines.
+- Keyword cannibalization (open, other file): fabric-git-integration-pbip lists "PBIP Git", "Power BI project", "TMDL" and "PBIR" as secondary keywords; suggest leaving those to this unit.
+- Checked: short answer answers the main keyword before the first H2; meta title and description lengths; keyword in H1, intro and H2s; FAQ phrased as real searches; course page linked 2 times; previous and next unit links correct per artikel-slugs.txt; no em dashes, exam codes, certification names or YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,298.

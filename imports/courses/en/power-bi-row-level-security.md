@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Power BI Row-Level Security: Roles, DAX and Testing (51 characters) |
-| Meta description | Set up row-level security in Power BI Desktop: roles, static and dynamic DAX filters, member assignment, testing, and what RLS changes in your reports. (152 characters) |
+| Meta description | Set up row-level security in Power BI Desktop: roles, static and dynamic DAX filters, member assignment, testing, and what RLS changes in your reports. (151 characters) |
 | Slug | `https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-row-level-security/` |
 | Main keyword | Power BI row-level security |
 | Search intent | Practical how-to: "I build reports in Power BI Desktop. How do I set up row-level security so each person sees only their rows, how do I test it, and what does it change in my report?" Audience: report authors and semantic model owners who publish to the Power BI service |
 | Secondary keywords | Power BI RLS, dynamic RLS USERPRINCIPALNAME, Power BI manage roles, Power BI view as role, test as role Power BI, RLS workspace viewer, RLS user mapping table, RLS subscriptions, RLS publish to web |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4541 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,543 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -253,7 +253,7 @@ Put it on a hidden test page. When someone reports an empty report, compare that
 
 ## Worked example: one sales report for 40 regional managers
 
-**Situation.** A wholesaler has one sales report on a star-schema model with `Sales`, `Region`, `Product` and `Date`. Forty regional managers must see only their regions. Four sales directors see everything. The finance team wants each manager's share of company revenue on the overview page. The BI team of three builds and maintains the model.
+*Illustrative example.* **Situation.** A wholesaler has one sales report on a star-schema model with `Sales`, `Region`, `Product` and `Date`. Forty regional managers must see only their regions. Four sales directors see everything. The finance team wants each manager's share of company revenue on the overview page. The BI team of three builds and maintains the model.
 
 **Design decisions.**
 
@@ -383,7 +383,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Course: Power BI Reporting Professional (`power-bi-reporting-professional`), unit 15 "Row-level security" ("Roles and DAX filters that limit what users see"). Videos: dVrVQc5KUg8 "Power BI Row-Level Security: How to Protect Your Data" (14:09; German transcript read in full) and oa4q2dfdQaU "Row Level Security in Power BI and Fabric: DAX and Roles" (22:38; English summary and chapters read; the transcript was already reviewed for the Fabric course article).
 - Video statements checked: workspace roles override RLS (confirmed [1]); no member assignment in Desktop (confirmed [1]); Microsoft 365 groups not supported (confirmed [1]); roles additive with the payroll example (confirmed [2]); RLS can't show a summary while hiding details (confirmed [1]); missing rows look like a broken field (confirmed [1]); live connection security lives in the external model (confirmed [1]); separate models as an alternative (confirmed [2]). Corrected in text: "Publish to web removes security completely" (Power BI blocks Publish to web for RLS reports [6]); "Test as role doesn't work for live connection with SSO" (documentation says DirectQuery with SSO [1]). The second video says "Azure AD"; the article uses Microsoft Entra ID. The opening ad for an M365 conference in January 2027 is not used.
 - Boundaries: warehouse RLS, OneLake security and Direct Lake fallback are in the Fabric article fabric-row-level-security (linked once in limits, not repeated). Licensing in unit 14, relationships in unit 7, star schema in unit 6, calculated columns in unit 9, PBIP and TMDL roles in unit 16 (linked).
-- Facts kept consistent with fabric-row-level-security: same source page and date for [1] (May 13, 2026); the OLS page now shows July 1, 2026 (the Fabric article lists June 30, 2026).
+- Facts kept consistent with fabric-row-level-security: same source page and date for [1] (May 13, 2026) and for the OLS page [5] (July 1, 2026; corrected in the Fabric article in Round A).
 - Our recommendations, not from a source: the worked example (illustrative), the "All Regions" role design, the review table and frequencies, the landing page note, self-subscriptions instead of group subscriptions, lowercase and trim in Power Query.
 - Volatile: Test as role limits, web modeling role editor, subscription behavior. Recheck quarterly.
 
@@ -395,3 +395,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 14 (previous), 16 (next), 6, 7, 9 (slugs from `artikel-slugs.txt`, written in parallel); Fabric course article fabric-row-level-security; entities row-level-security, object-level-security, semantic-model, power-bi-org-apps, power-bi-performance-analyzer, entra-id, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4541.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked on 2026-12-08: RLS page [1] (Viewer-only filtering, empty results without a role, Contributor sees Security, member types, Test as role limits, USERELATIONSHIP, FAQ on service roles, USERNAME vs USERPRINCIPALNAME, last updated May 13, 2026), OLS page [5] (TMDL view or Tabular Editor, Quick insights, Smart narrative, Excel Data Types gallery). All confirmed; no text changes.
+- OLS date: the page footer shows "Last updated on 2026-07-01"; June 30, 2026 is only its ms.date. Source [5] stays July 1, 2026. The Fabric article fabric-row-level-security was corrected to July 1, 2026 (source 15) and copied to einheiten/.
+- Word count (`wc -w`, H1 to end of conclusion): 4,541.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Added "Illustrative example." label to the worked example (consistent with other units).
+- Content: no factual changes needed; report-design side effects (filtered totals, partial RLS, subscriptions, Publish to web) and the access matrix answer the intent and are not in fabric-row-level-security.
+- Keyword cannibalization (open, other file): fabric-row-level-security lists "Power BI RLS roles", "dynamic RLS USERPRINCIPALNAME", "Test as role" and "RLS workspace Viewer" as secondary keywords. These Power BI author queries belong to this unit; suggest removing them from the Fabric article.
+- Checked: short answer answers the main keyword before the first H2; meta title and description lengths; keyword in H1, intro and H2s; FAQ phrased as real searches; course page linked 2 times; previous and next unit links correct per artikel-slugs.txt; no em dashes, exam codes, certification names or YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,543.

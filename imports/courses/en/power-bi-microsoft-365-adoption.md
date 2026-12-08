@@ -9,7 +9,7 @@
 | Search intent | Informational and practical: "Where can I put my Power BI reports inside Microsoft 365 so people actually use them, what do viewers need, and how do I know it worked?" Audience: report authors and BI leads who publish to the Power BI service and want reports used in Teams, SharePoint and Office |
 | Secondary keywords | Power BI in Teams, Power BI tab Teams, embed Power BI in SharePoint, Power BI web part, Power BI PowerPoint add-in, Analyze in Excel, Power BI in Outlook, Power BI adoption, Power BI usage metrics, Power BI org apps, Power BI endorsement |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,452 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,459 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -92,13 +92,13 @@ Practical tips: embed the app, not the workspace report, for wide audiences, so 
 Check these before you promise a feature, as of December 2026 [1][2]:
 
 - No dashboards in the Power BI tab. Reports and apps only.
-- No URL filters, query string parameters or personal bookmarks in tab links. A link with `?filter=` opens unfiltered.
+- No URL filters in the tab and no personal bookmarks in links. A link with `?filter=` opens unfiltered.
 - No cross-tenant links, and no new Power BI tab in national and regional clouds.
 - Link previews do not work in meeting chat or private channels.
 - Fabric items open in the browser and cannot be embedded in the tab.
 - Users without a license or permission see "Content isn't available".
 
-One conflict: the Teams page (June 2026) says org apps are not supported in the Power BI personal app for Teams [1]; the newer org apps page (September 2026) says they are [8]. Trust the newer page, but test it in your tenant. On phones, Microsoft recommends opening tabs in the Power BI mobile app through **More options (...)** > **Open in browser** [2].
+One conflict: the Teams page (June 2026) says org apps are not supported in the Power BI personal app for Teams [1]; the newer org apps page (September 2026) says they are [8]. Trust the newer page, but test it in your tenant. On phones, Microsoft suggests opening a tab from the Teams mobile tabs list with **More options (...)** > **Open in browser** [2].
 
 ## Power BI in SharePoint Online
 
@@ -146,7 +146,7 @@ The Power BI app also runs inside Outlook for the web, Outlook for Windows and t
 
 ## The permission rule that breaks most embedding projects
 
-Every surface above has the same rule. Microsoft writes it for Teams: "Embedding a report in Microsoft Teams or sending a link to an item doesn't automatically give users permission to view the report" [1]. And for SharePoint: "Embedding the app doesn't grant access to it. Viewers need access to both the SharePoint Online page and the workspace app in Power BI" [3].
+Every surface above has the same rule. For Teams, Microsoft writes that embedding a report or sending a link "doesn't automatically give users permission to view the report" [1]. For SharePoint and apps, viewers "need access to both the SharePoint Online page and the workspace app in Power BI" [3]. Excel and PowerPoint follow the same logic: they show only what Power BI already lets the user see [5][6].
 
 So the order of work is: decide the audience, grant access in Power BI (workspace role, app audience or direct sharing), check licenses, and only then embed.
 
@@ -335,3 +335,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 2, 5, 14, 15, 17, 18 (slugs from `pbi-writer-common.md`, written in parallel); Fabric Analytics Professional article power-bi-premium-vs-fabric (exists in `imports/courses/en/`); entities power-bi, power-bi-service, power-bi-org-apps, power-bi-workspace-app, content-endorsement, bi-center-of-excellence, champions-network, mirko-peters (all in `data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,452.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked against current Microsoft Learn pages [1][2][3][5][6][8][10]: license rules per surface (SharePoint EM/P or F64, PowerPoint Pro unless Premium or F64, Analyze in Excel Build or Contributor and Fabric Free only on P or F64), org app 25 audiences and immediate visibility, usage metrics 90 days, 24 hours, private links and Publish to web, all confirmed.
+- Org apps in the Teams personal app: the conflict is real and still on the pages ([1], June 8, 2026: not supported, opens in browser; [8], September 24, 2026: supported). Kept the "trust the newer page, test it" wording.
+- Usage metrics license: [10] still says "Fabric or PPU license" in the prerequisites and "Power BI Pro feature" in the FAQ. Kept the "assume Pro or PPU for authors" advice (viewing metrics needs edit access, which needs Pro or PPU on shared capacity).
+- Corrected: Teams tab limit reworded to what [2] states (URL filters and personal bookmarks; "query string parameters" is not on the page). Mobile tip corrected: [2] describes the Teams mobile tabs list with More options (...) > Open in browser, not the Power BI mobile app.
+- Word count (`wc -w`, H1 to end of conclusion): 4,453.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent ("Power BI in Microsoft 365": where reports live, what viewers need, how to measure use) is answered in the short answer before the first H2; keyword in H1, intro and four H2s. Meta title 57, description 143 characters. FAQ 6 real-search questions. Course page linked 2x; next unit (power-query-explained) correct; unit 1 has no previous unit.
+- Tightened the permission-rule section: it repeated the SharePoint quote word for word; now a shorter restatement that also covers Excel and PowerPoint [5][6].
+- No overlap with units 2 to 4 or with the Fabric article power-bi-premium-vs-fabric (licensing only summarized and linked).
+- Open: none.
+- Word count (`wc -w`, H1 to end of conclusion): 4,459.

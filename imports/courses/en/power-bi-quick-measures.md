@@ -9,7 +9,7 @@
 | Search intent | How-to with a check step: "How do I let Power BI write common DAX for me, which calculations can it do, and how do I know the result is right?" Audience: report authors in Power BI Desktop who know basic measures but don't want to write every time intelligence or percentage formula by hand |
 | Secondary keywords | quick measures Power BI, new quick measure, quick measure suggestions, quick measures time intelligence, quick measure running total, Copilot write DAX measure, DAX query view Copilot, quick measures not working |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,570 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,580 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -49,7 +49,7 @@ Microsoft's definition is short: "A quick measure runs a set of Data Analysis Ex
 Three points follow from that definition and matter in daily work:
 
 1. **The result is an ordinary measure.** Once created, a quick measure lives in the Data pane like any measure you typed yourself. It "is available to any visual in the report, not just the visual you created it for" [1]. There is no hidden link back to the template. If you change the formula, it simply becomes your formula.
-2. **You can see the DAX.** "A great advantage of quick measures is that they show you the DAX formula that implements the measure" [1]. Microsoft's measures page calls them "a good way to quickly create measures, and also a good way to learn DAX syntax, because their automatically created DAX formulas are available to review" [6].
+2. **You can see the DAX.** "A great advantage of quick measures is that they show you the DAX formula that implements the measure" [1]. Microsoft's measures page calls them "a good way to learn DAX syntax" for that reason [6].
 3. **Templates, not intelligence.** A quick measure fills fields into a fixed pattern. Drop the wrong date column into the slot and you get a valid formula that answers the wrong question.
 
 This unit's video is titled "Stop Writing DAX: Use Quick Measure Suggestions in Power BI". Be careful with the title. **Quick measure suggestions**, the preview where you typed a request in plain language and Copilot proposed a measure, is gone in that form. Microsoft's October 2024 feature summary says the feature "is no longer available in public preview" and is replaced by Microsoft Fabric Copilot in DAX query view; the tenant setting was removed at the same time [2]. Microsoft's Learn page now says natural-language help for measures "is available in DAX query view using Microsoft Fabric Copilot" [3]. If the video or an older blog shows a **Suggestions with Copilot** tab in the quick measures pane, your current Desktop will not show it. This article covers the template-based quick measures, which are still there, and the Copilot route that replaced the suggestions.
@@ -90,8 +90,8 @@ Microsoft groups the templates into six categories [1]. The "Typical use" and "W
 | Time intelligence | Year-over-year change, Quarter-over-quarter change, Month-over-month change | Growth vs last year | Blank or misleading values for the first period |
 | Time intelligence | Rolling average | 3-month moving average | Edges of the date range |
 | Totals | Running total | Cumulative revenue across months | Field order and sort |
-| Totals | Total for category (filters applied) | Category total for a share calculation | Respects slicers |
-| Totals | Total for category (filters not applied) | Category total that ignores report filters | Ignores slicers on purpose |
+| Totals | Total for category (filters applied) | Category total for a share calculation | Removes the filter on the slot column only; slicer selections on that column still count |
+| Totals | Total for category (filters not applied) | Total over all items of the slot column | Also ignores slicers on that column; other slicers still apply |
 | Mathematical operations | Addition, Subtraction, Multiplication, Division | Margin = revenue minus cost | Prefer DIVIDE for division (check the generated code) |
 | Mathematical operations | Percentage difference | Actual vs budget % | Sign and base direction |
 | Mathematical operations | Correlation coefficient | Ad spend vs sales | Correlation, not cause |
@@ -100,7 +100,7 @@ Microsoft groups the templates into six categories [1]. The "Typical use" and "W
 
 Two of these deserve a second look because they cause the most confusion.
 
-**Total for category (filters applied vs not applied).** "Filters applied" keeps the slicers and page filters and removes only the category grouping. "Filters not applied" also ignores outside filters. Use the first for "share of the selected total" and the second for "share of the company total". Pick the wrong one and your percentages add up to 100% when they should not, or the other way round.
+**Total for category (filters applied vs not applied).** Both variants remove the filter on the column you put in the slot, and only on that column. In the generated DAX you typically see ALLSELECTED for "filters applied" and ALL for "filters not applied"; read the formula to confirm. The difference shows up when a slicer or filter selects some values of that same column: "filters applied" totals the selected values, "filters not applied" totals all values. Slicers on other columns, such as Year or Region, filter both variants. Neither variant gives you a "share of the company total" that ignores every slicer.
 
 **Filtered value.** The template bakes a literal value such as "Bikes" into the formula. That is fine for a fixed KPI. It is the wrong tool when users should choose the product; a slicer and a plain measure do that better.
 
@@ -122,11 +122,11 @@ TOTALYTD ( [Total Sales], 'Date'[Date] )
 
 When you use a date column that relies on Power BI's automatic date hierarchy instead of a marked date table, the generated formula typically references the hierarchy level (for example `'Sales'[Order Date].[Date]`) and may add an ISFILTERED check that returns an error message when the visual is grouped by a different date field. That guard is a signal: the measure is tied to one date column and breaks if the report later uses another date field. [Unit 8, DAX for beginners](https://www.m365.fm/learn/course/power-bi-reporting-professional/dax-for-beginners/) covers the basic functions you will see in these formulas.
 
-A good habit: after creating a quick measure, open **DAX query view**, right-click the measure and choose **Quick queries** > **Define and evaluate**. Power BI writes a query with the formula in a DEFINE block and evaluates it, so you can read it formatted and test it by year or category [5]. **Define with references and evaluate** also pulls in the measures it depends on [5].
+A good habit: in **DAX query view**, right-click the new measure and choose **Quick queries** > **Define with references and evaluate**. You get the formula and every measure it depends on in one readable query that you can run by year or category [5]. The general test loop in DAX query view is in unit 8.
 
 ## Before you trust it: a seven-point check
 
-The course page promises "let Power BI write common DAX and check the result". The check is the part that most tutorials skip. Run these seven steps on every quick measure before you publish.
+The check is the part most tutorials skip. Run these seven steps on every quick measure before you publish.
 
 | # | Check | How | Fix if it fails |
 |---|---|---|---|
@@ -170,7 +170,7 @@ A sales manager wants three numbers in a matrix by month: sales, sales year to d
 
 A product manager wants each product's share of its category, and the share must respect the Year slicer.
 
-1. New quick measure > **Total for category (filters applied)**. Base value: `Total Sales`. Category: `Product[Category]`. Add. Rename it "Category Sales".
+1. New quick measure > **Total for category (filters applied)**. Base value: `Total Sales`. Category: `Product[Product Name]`, the column of the rows you divide, because that is the filter the measure removes. Add. Rename it "Category Sales". On each product row it now returns the total of all products in that row's category.
 2. Create the share as your own measure so that you control blanks:
 
 ```dax
@@ -179,7 +179,7 @@ DIVIDE ( [Total Sales], [Category Sales] )
 ```
 
 3. Put Category and Product on the rows of a matrix with `Total Sales`, `Category Sales` and `Share of Category %`.
-4. Check: within each category the shares add up to 100%. Change the Year slicer; the shares stay at 100% per category because filters are applied. If you used the "filters not applied" variant by mistake, the category total ignores the slicer and the shares no longer add up for a single year.
+4. Check: within each category the shares add up to 100%. Change the Year slicer; they still do, because the Year filter is never removed. The classic slip is putting `Product[Category]` in the slot. The measure then removes the category filter but keeps the product filter, so every product shows 100%. A second check: select three products in a product slicer. With "filters applied" those three share 100%; with "filters not applied" they are divided by all products in the category.
 
 You could use the **Division** quick measure for step 2. Check its code first: with the `/` operator instead of DIVIDE, a category with no sales returns an error or infinity instead of a blank.
 
@@ -189,7 +189,7 @@ Pattern worth adopting: use quick measures for the tedious parts (the category t
 
 Since quick measure suggestions were retired, the natural-language route is **Copilot in DAX query view** [2][3]. It writes DAX *queries*, which can contain query-scoped measures that you then add to the model.
 
-**Requirements as of December 2026.** Copilot in Power BI needs "Paid Fabric capacity (F2 or higher) or Power BI Premium (P1 or higher). Trial capacities and free SKUs aren't supported" [4]. "A Power BI Pro or Premium Per User (PPU) license alone isn't sufficient" [4]. In Power BI Desktop you also need write access to a workspace on such a capacity [4]. The DAX Copilot page names a Fabric capacity workspace and, in older wording, a Desktop preview switch called **DAX query view with Copilot** under **Options** > **Preview features** [8]. If you do not see the Copilot button, check that switch and your workspace. The licensing side is covered in [unit 14](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-licensing-premium-fabric/), and Copilot for report authors in [unit 18](https://www.m365.fm/learn/course/power-bi-reporting-professional/copilot-in-power-bi/).
+**Requirements as of December 2026.** Copilot in Power BI needs "Paid Fabric capacity (F2 or higher) or Power BI Premium (P1 or higher). Trial capacities and free SKUs aren't supported" [4]. "A Power BI Pro or Premium Per User (PPU) license alone isn't sufficient" [4]. In Power BI Desktop you also need write access to a workspace on such a capacity [4]. The DAX Copilot page (last updated December 2024) names a Fabric capacity workspace and still lists a Desktop preview switch called **DAX query view with Copilot** under **Options** > **Preview features** [8]. If you do not see the Copilot button, check that switch and your workspace. The licensing side is covered in [unit 14](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-licensing-premium-fabric/), and Copilot for report authors in [unit 18](https://www.m365.fm/learn/course/power-bi-reporting-professional/copilot-in-power-bi/).
 
 **Steps:**
 
@@ -201,10 +201,8 @@ Since quick measure suggestions were retired, the natural-language route is **Co
 
 **Know Copilot's limits.** Microsoft lists several [8]:
 
-- It answers only from the current model's metadata: "Copilot uses the model metadata (tables, columns, measures)".
-- It may read min and max values in Import mode but cannot use other data in your tables.
-- Large models get a reduced view: limits apply above 500 tables, 1,000 columns or 3,000 measures in a table, 10,000 total columns, 5,000 total measures and other thresholds.
-- It reads only the first 200 characters of description properties.
+- It works from the model's metadata (tables, columns, measures), plus min and max values in Import mode, not from the rest of your data.
+- Very large models get a reduced view (for example above 500 tables or 5,000 total measures), and only the first 200 characters of descriptions are read.
 - "DAX functions added recently may not be known to the Copilot, and explanations may be incorrect."
 
 Treat Copilot's output exactly like a quick measure: read it, run it, test it, then add it.
@@ -217,9 +215,8 @@ Treat Copilot's output exactly like a quick measure: read it, run it, test it, t
 | A calculation that no template covers, and you can describe it in words | Copilot in DAX query view | Natural language, runs as a query first [8] |
 | A running sum or "versus previous" that only one visual needs | Visual calculation | Runs on the visual, has templates such as running sum and versus previous [9] |
 | The same pattern for many base measures | Calculation group | One definition instead of many copies (unit 11) |
-| You want to learn DAX | Quick measure, then read and rewrite it | The generated formula is a worked example [1][6] |
 
-Microsoft itself points to visual calculations for "a DAX calculation such as running totals directly in a visual" [3]. They are stored on the visual, not in the model, and cannot be reused across visuals [9].
+Visual calculations are stored on the visual, not in the model, and cannot be reused across visuals [9]; [unit 9](https://www.m365.fm/learn/course/power-bi-reporting-professional/calculated-columns-vs-measures/) compares them with measures.
 
 ## Troubleshooting quick measures
 
@@ -232,7 +229,7 @@ Microsoft itself points to visual calculations for "a DAX calculation such as ru
 | Error text in the visual saying the measure can only be grouped by a specific date field | Measure built on an automatic date hierarchy, visual uses another date field | Mark a date table [7] and recreate the measure on it |
 | "Suggestions with Copilot" tab missing | Feature retired in October 2024 [2] | Use Copilot in DAX query view [3][8] |
 | Copilot button missing in DAX query view | No paid capacity workspace, Copilot disabled by admin or preview switch off [4][8] | Check workspace capacity and tenant settings with your admin |
-| Percentages add up to more than 100% | Wrong total for category variant (filters applied vs not applied) | Recreate with the other variant |
+| Every row shows 100%, or shares do not add up | Wrong column in the Category slot, or the wrong variant (filters applied vs not applied) | Put the column of the rows you divide in the slot; check the variant |
 
 ## Common mistakes
 
@@ -254,7 +251,7 @@ Microsoft itself points to visual calculations for "a DAX calculation such as ru
 - **Locale:** comma argument separators only; languages with comma decimal separators cause problems [1].
 - **Date tables:** imported date tables must be marked as date tables for time intelligence on custom date tables [1][7].
 - **Copilot route:** paid Fabric capacity F2 or higher or Premium P1 or higher, not trial; Pro or PPU alone is not enough [4]. Model size limits apply to the metadata Copilot can read [8].
-- **Documentation status:** Microsoft's quick measures page was last updated in September 2025 and calls the dialog a "window"; current Desktop builds show it as a pane [1][2]. The admin page for the old quick measure suggestions tenant setting is still online but describes a setting Microsoft says was removed in October 2024 [2].
+- **Documentation status:** Microsoft's quick measures page (September 2025) still calls the pane a "window", and an admin page for the removed suggestions tenant setting is still online [1][2].
 
 ## FAQ
 
@@ -340,3 +337,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 8, 9, 11, 12, 13, 14, 18, 19 (slugs from `artikel-slugs.txt`; written in parallel); entities dax, date-table, dax-time-intelligence, power-bi-desktop, copilot-in-power-bi, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,570.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Checked against [1] (27 calculations in six groups, DirectQuery, SSAS live connection, locale and date table limits), [2] (suggestions retired October 2024, tenant setting removed, Add button in pane), [4] (F2 or P1, no trial, Pro/PPU alone not sufficient, Copilot page updated November 17, 2026) and [8] (Ctrl+I, Run, Keep query, metadata limits): all confirmed.
+- Correction: [8] still lists the Desktop preview switch **DAX query view with Copilot** as a requirement; wording changed from "older wording" to "still lists" with the page date.
+- Open: whether current Desktop builds still show that preview switch (docs not updated since December 2024).
+- Word count (`wc -w`, H1 to end of conclusion): 4,573. No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert correction: worked example 2 put `Product[Category]` in the Total for category slot, which returns each product's own sales (every share 100%). Now uses the product column, with the slip explained as a check step.
+- Expert correction: "filters not applied" was described as ignoring all report filters (company total). Both variants only remove filters on the slot column (typically ALLSELECTED vs ALL); other slicers still apply. Calculation table, explanation paragraph and troubleshooting row rewritten. Generated DAX is from experience, not from [1] (formulas only in screenshots); recheck in a current Desktop build.
+- Overlap: DAX query view habit shortened to Define with references and evaluate, general test loop left to unit 8.
+- Cuts: course-page promise sentence, Copilot limits list (5 to 3 bullets), tool table row on learning DAX, duplicate visual calculations paragraph, documentation status bullet.
+- Open: Desktop preview switch for Copilot in DAX query view (from Round A).
+- Word count (`wc -w`, H1 to end of conclusion): 4,580. No exam codes, no certification names, no em dashes, no YouTube links.

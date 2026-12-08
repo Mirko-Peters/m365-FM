@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Calculated Columns vs Measures in Power BI: When to Use Which (60 characters) |
+| Meta title | Calculated Columns vs Measures in Power BI: Which to Use (56 characters) |
 | Meta description | Calculated column or measure? Learn row context vs filter context, storage and refresh cost, Power Query columns and a decision test with DAX examples. (151 characters) |
 | Slug | `https://www.m365.fm/learn/course/power-bi-reporting-professional/calculated-columns-vs-measures/` |
 | Main keyword | calculated columns vs measures |
 | Search intent | Decision and how-to: "I need a new number in my Power BI report. Should I build a calculated column or a measure, and why does my result look wrong when I pick the wrong one?" Audience: report authors in Power BI Desktop who already wrote their first measures |
 | Secondary keywords | calculated column vs measure Power BI, row context vs filter context, when to use calculated column, Power Query custom column vs DAX calculated column, calculated column memory, average of percentages wrong total, SUMX vs calculated column, context transition calculated column |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,522 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,510 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -42,13 +42,13 @@ Checked on December 8, 2026 with a web search for "calculated columns vs measure
 
 > **About this unit:** This is unit 9 of 20 in **[Power BI Reporting Professional](https://www.m365.fm/learn/course/power-bi-reporting-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit, [DAX for beginners](https://www.m365.fm/learn/course/power-bi-reporting-professional/dax-for-beginners/), introduced measures, filter context and the first functions. This unit is about one decision you make in every report: column or measure. The next unit shows how [quick measures](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-quick-measures/) write common measures for you.
 
-## Two tools, one formula language
+## Calculated columns and measures: two tools, one language
 
 Power BI gives you two ways to add a calculation with DAX. Both appear in the **Data** pane. Both use the same functions. They behave very differently.
 
 A **calculated column** is "a column that you add to an existing table (in the model designer) and then create a DAX formula that defines the column's values" [1]. Microsoft's Power BI page adds that the formula "calculates a result for every row in the table" and that the new column shows up in the field list with a special icon [2]. Values are computed when you enter the formula and stored in the in-memory model. They are only recalculated when the table or a related table is refreshed, or when the model is reloaded [1].
 
-A **measure** is a "dynamic calculation formula where the results change depending on context" [1]. Its values "are dynamically evaluated whenever a user adds the measure to a PivotTable or open a report" [1]. Microsoft also notes that "a separate query is run for each cell in the results" [1]. A measure has a *home table*, but that is only where it appears in the field list. You can move it to another table without changing the result [3].
+A **measure** is a "dynamic calculation formula where the results change depending on context" [1]. Only the formula is stored. The result is computed when a visual or query asks for it, for each cell under that cell's own filters [1]. A measure has a *home table*, but that is only where it appears in the field list. You can move it to another table without changing the result [3].
 
 The unit's video, "Power BI: Calculated Columns vs. Measures Explained", sums it up: one value belongs to a row, the other belongs to a view.
 
@@ -90,7 +90,7 @@ Two consequences follow, and they are the source of most wrong numbers.
 
 The video also stresses that filters flow between tables through relationships, while a row context does not. A column on Sales cannot "see" a Product slicer; a measure can.
 
-## The decision test
+## Calculated column or measure: the decision test
 
 Ask these questions in order. The first "yes" wins.
 
@@ -104,7 +104,7 @@ Ask these questions in order. The first "yes" wins.
 | 6 | Does the column need a measure, a related table aggregate or a DAX-only function? | DAX calculated column | Customer lifetime sales band, parent-child path |
 | 7 | Does only one visual need it, based on what the visual shows (running sum, versus previous)? | Visual calculation | Running total in one matrix |
 
-Questions 5 and 6 split "column" into two places. That split is the part most comparison pages skip.
+Questions 5 and 6 split "column" into two places, a split most comparison pages skip.
 
 ## Power Query column or DAX calculated column?
 
@@ -139,8 +139,7 @@ One more DirectQuery detail: CALCULATE "is not supported for use in DirectQuery 
 
 ### How much memory are we talking about?
 
-Microsoft's guidance gives the scale of compression: "it's reasonable to expect that 10 GB of source data can compress to about 1 GB in size", with another 20% reduction on disk [4]. The same page says shared capacity "can host models up to 1 GB in size", while Premium capacities host larger models depending on the SKU [4]. The video quotes both numbers correctly.
-
+Microsoft's guidance gives the scale of compression: "it's reasonable to expect that 10 GB of source data can compress to about 1 GB in size", with another 20% reduction on disk [4]. The same page says shared capacity "can host models up to 1 GB in size", while Premium capacities host larger models depending on the SKU [4].
 In a 100,000-row model one extra column will not matter. On a 50-million-row fact table, three poorly compressing helper columns can push a model over a size limit. Microsoft also recommends designing models "with exactly the right number of columns" and notes that "it's easier to add columns later than it is to remove them later" [4]. Every calculated column you add today is a column someone has to justify later.
 
 ## Worked example 1: the margin percentage that lies
@@ -262,9 +261,9 @@ Revenue = SUMX ( Sales, Sales[Quantity] * Sales[Unit Price] )
 
 SQLBI's advice matches: intermediate calculation columns waste memory, and a single measure with SUMX or variables can usually replace them [8]. When is the column still better? When the line amount comes from the source or Power Query anyway, or when many measures reuse it and the model is small. If the source already has a line amount, import it and skip both.
 
-## A fourth option: visual calculations
+## Visual calculations: the option for one visual
 
-Since 2024 Power BI has a third kind of DAX calculation that sits between the two classics. "A visual calculation is a Data Analysis Expressions (DAX) calculation that runs directly on a visual instead of in the semantic model" [6]. Microsoft describes it as combining "the simplicity of context from calculated columns with the on-demand calculation flexibility from measures" [6].
+Since 2024 Power BI has a third kind of DAX calculation, next to columns and measures. "A visual calculation is a Data Analysis Expressions (DAX) calculation that runs directly on a visual instead of in the semantic model" [6]. Microsoft describes it as combining "the simplicity of context from calculated columns with the on-demand calculation flexibility from measures" [6].
 
 Templates include running sum, moving average, percent of parent, percent of grand total and versus previous, next, first and last [6]. Because they "operate on aggregated data instead of detail-level data", they "often perform better than equivalent measures" [6].
 
@@ -282,9 +281,9 @@ Do not trust a calculation because it looks right in one table. Three checks cat
 
 1. **The filter test.** Put the new field in a matrix with a slicer next to it. Change the slicer. A measure should change; a calculated column should not. If a value you expected to move stays frozen, you built a column where you needed a measure.
 2. **The total test.** Check the total row against a manual calculation. If the total of a percentage is the average or the sum of the rows, it is a column with an implicit aggregation. Rebuild it as a measure.
-3. **The DAX query test.** Open **DAX query view**, right-click the measure in the Data pane and choose **Quick queries** > **Evaluate**. Power BI writes a SUMMARIZECOLUMNS query that you can extend with group-by columns [7]. For columns, **Show column statistics** shows distinct values and blanks [7]. You can also draft a measure as a query-scoped `DEFINE MEASURE` and only add it to the model with **Update model: Add new measure** once it returns the right numbers [7].
+3. **The DAX query test.** Draft the measure in **DAX query view** and add it to the model only when the numbers are right, the loop shown in [unit 8](https://www.m365.fm/learn/course/power-bi-reporting-professional/dax-for-beginners/). For a new column, right-click it and choose **Quick queries** > **Show column statistics**: the distinct count tells you how well it will compress, and blanks show rows your formula did not handle [7].
 
-For memory, check the model size after adding columns. The [report performance unit](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-report-performance/) shows how to find the columns and visuals that cost the most.
+For memory, compare the file size before and after you add columns. The [report performance unit](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-report-performance/) shows how to find the visuals, measures and columns that cost the most.
 
 ## Common mistakes
 
@@ -305,7 +304,7 @@ The video adds an honest note that also belongs here: calculated columns are not
 
 - **No license difference.** Calculated columns and measures work the same in Power BI Desktop (free), with Power BI Pro and in Premium or Fabric capacities. What differs is model size: shared capacity hosts models up to 1 GB [4]. The [licensing unit](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-licensing-premium-fabric/) covers capacities.
 - **DirectQuery:** calculated columns are computed at query time [2], and CALCULATE is not supported in DirectQuery calculated columns [5].
-- **Direct Lake on OneLake:** calculated columns are unmaterialized and in preview, with limits listed on Microsoft's calculated column page [2]. Check that page before you rely on them.
+- **Direct Lake on OneLake:** calculated columns are in preview, support only the **User Context** expression context, are evaluated at query time and can't be used in relationships [2]. Check that page before you rely on them.
 - **Visual calculations:** no RELATED or USERELATIONSHIP, no reuse across visuals, results excluded from exports [6].
 - **Refresh:** calculated columns are built after all Power Query tables are loaded, which extends refresh [4].
 
@@ -389,3 +388,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 2, 3, 7, 8, 10, 11, 12, 13, 14 (slugs from `artikel-slugs.txt`; written in parallel); sister course article dax-vs-excel-formulas (live in repo); entities calculated-column, filter-context, dax-context-transition, dax-calculate-function, vertipaq, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,522.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Checked against [1], [2] (storage mode table and Direct Lake note, updated August 25, 2026), [4], [5], [6], [7]: definitions, compression numbers, 1 GB shared capacity, CALCULATE in DirectQuery columns and visual calculation limits confirmed.
+- Correction: Direct Lake on OneLake limits bullet now states what [2] says: preview, only the User Context expression context, evaluated at query time, not usable in relationships.
+- No open issues.
+- Word count (`wc -w`, H1 to end of conclusion): 4,530. No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Meta title was 61 characters; shortened to "Calculated Columns vs Measures in Power BI: Which to Use" (56).
+- Main keyword added to two H2s (definitions section, decision test); visual calculations heading made consistent ("third kind of DAX calculation" vs "fourth option").
+- Expert: removed the Excel-era quote "a separate query is run for each cell" (misleading for Power BI's engine) and the PivotTable quote; replaced with a plain description of per-cell evaluation [1].
+- Overlap: DAX query test no longer repeats unit 8's DEFINE MEASURE / Update model loop; links unit 8 and keeps only column statistics for new columns. Fixed the claim that unit 12 shows how to find costly columns (it now does, via VertiPaq Analyzer).
+- Cut filler ("The video quotes both numbers correctly"). No open issues.
+- Word count (`wc -w`, H1 to end of conclusion): 4,510. No exam codes, no certification names, no em dashes, no YouTube links.

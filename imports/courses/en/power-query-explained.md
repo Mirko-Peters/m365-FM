@@ -9,7 +9,7 @@
 | Search intent | Informational and how-to: "What is Power Query in Power BI, how do applied steps work, and how do I build queries that refresh fast and do not break?" Audience: report authors in Power BI Desktop, from first report to first production model |
 | Secondary keywords | what is Power Query, Power Query Editor, applied steps, Power Query M, query folding, merge vs append, Power Query parameters, Power Query data types, privacy levels Power Query, Power Query best practices |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,493 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,538 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -68,7 +68,7 @@ To open the editor, "select **Transform data** from the **Home** tab of Power BI
 | Queries pane | See all queries, organize them in groups, create parameters |
 | Current view | See a preview of the data after the selected step |
 | Query settings | Rename the query and work with the **Applied steps** list |
-| Status bar | See column and row counts and when the preview was taken |
+| Status bar | See column and row counts, execution time and processing status |
 
 Two facts to keep in mind from the start:
 
@@ -116,7 +116,7 @@ in
     #"Set types"
 ```
 
-Each line names a step and refers to the step before it. The `in` part names the step whose result is loaded. You don't need to write M from scratch to be a good report author. But you should be able to read it, because it shows you exactly which column names and values are hard-coded. That is where most refresh errors start. M is evaluated by dependencies, like a spreadsheet, and partly lazily [13], so Power Query may skip work the final result does not need.
+Each line names a step and refers to the step before it. The `in` part names the step whose result is loaded. You don't need to write M from scratch to be a good report author. But you should be able to read it, because it shows you exactly which column names and values are hard-coded. That is where most refresh errors start.
 
 ## Order matters: a practical sequence for every query
 
@@ -129,7 +129,7 @@ Microsoft's Power Query best practices list 12 recommendations [5]. For report a
 5. **Combine.** Merge (join) and append (stack) queries.
 6. **Do expensive operations last.** Sorts and similar operations that need all rows should come at the end: "perform such streaming operations first, and do any more expensive operations last" [5].
 7. **Remove development shortcuts.** If you used **Keep First Rows** to work on a subset, remove that step so the query "processes the full data set" [5].
-8. **Document and organize.** Name steps, add descriptions, group queries into folders in the Queries pane [5].
+8. **Document and organize.** Name steps, add descriptions, group queries into folders in the Queries pane [5]. For helper and staging queries that only feed a merge or append, right-click the query and clear **Enable load**, so they don't end up as extra tables in the model. Prefer **Reference** over **Duplicate** when a second query builds on the first: a reference reuses the steps, a duplicate copies them and drifts.
 
 Once a report grows, **split large queries into modules** with **Extract Previous** [5] and **future-proof** your queries: "Design queries to handle expected changes in the source data so future refreshes continue to succeed" [5]. A query that selects columns by name will survive a new column in the source. A query that removes "Column7" by position will not.
 
@@ -283,7 +283,7 @@ When the report is published, the SQL source and possibly the SharePoint source 
 | Keeping the automatic **Changed type** step on every column | Refresh fails when a source column is renamed or removed | One deliberate type step for the columns you keep [7] |
 | Selecting or removing columns by position | Wrong column after the source changes | Select by name; future-proof the query [5] |
 | Forgetting **Keep First Rows** | Report shows only part of the data | Remove development shortcuts before **Close & Apply** [5] |
-| Sorting early | Slow queries, folding lost | Expensive operations last [5] |
+| Sorting early | Slow previews and refresh on sources that don't fold; the model doesn't keep row order anyway | Expensive operations last, or no sort at all [5] |
 | Profiling only the first 1,000 rows | Errors in later rows go unnoticed | Switch to the entire data set before you finish [6] |
 | Setting dates without a locale | Days and months swapped | **Change type** > **Using locale** [7] |
 | Ignoring privacy levels to make a merge work | Possible exposure of confidential data | Set correct levels in **Data source settings** [10] |
@@ -377,3 +377,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 1, 3, 4, 5, 6, 12 (slugs from `pbi-writer-common.md`, written in parallel); Fabric Analytics Professional article fabric-dataflows-gen2 (exists in `imports/courses/en/`); entities power-query, power-query-m, query-folding, query-diagnostics, power-bi-desktop, mirko-peters (all in `data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,493.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- New Power Query experience in Desktop: [2] (September 29, 2026) still labels it "(Preview)", enabled under Options > Preview features, legacy editor still available. No GA announcement found. Confirmed.
+- Folding indicators and query plan "available only in Power Query Online", View Native Query availability "depends on the connector" [4]: confirmed. Incremental refresh licenses, 2-hour and 5-hour limits, RangeStart/RangeEnd and Custom Filter note [12]: confirmed.
+- Corrected: status bar row now matches [2] (execution time, column and row counts, processing status).
+- Word count (`wc -w`, H1 to end of conclusion): 4,492.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent ("Power Query in Power BI": what it is, applied steps, M, folding) is answered in the short answer before the first H2; keyword in H1, intro and the conclusion. Meta title 53, description 152 characters. FAQ 6. Course page 2x; prev (power-bi-microsoft-365-adoption) and next (power-bi-dataflows) correct.
+- Expert fixes: the "Sorting early" mistake said folding is lost; a sort folds on SQL sources, so the row now says slow on non-folding sources and that the model does not keep row order. Added the practitioner rules for helper queries (clear **Enable load**) and **Reference** vs **Duplicate**.
+- Removed a filler sentence on lazy evaluation of M.
+- Privacy levels are explained here in full; the gateway unit now links here instead of repeating the table.
+- Open: none.
+- Word count (`wc -w`, H1 to end of conclusion): 4,538.

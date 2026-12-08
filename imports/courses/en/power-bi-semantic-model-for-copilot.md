@@ -9,7 +9,7 @@
 | Search intent | Practical how-to for report authors: "I build reports in Power BI Desktop. What exactly do I change in my model, field by field, so that Copilot picks the right numbers, and how do I prove it works before I publish?" |
 | Secondary keywords | Power BI semantic model for Copilot, Copilot measure descriptions, Power BI Copilot descriptions 200 characters, Copilot wrong answers Power BI, test Copilot in Power BI Desktop, Copilot diagnostics Power BI, Q&A synonyms to AI instructions, calculation groups Copilot |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,562 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,594 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -66,11 +66,11 @@ Microsoft warns that without preparation, "Copilot mainly produces low-quality a
 
 "Copilot in Microsoft Fabric: Clean, Transform and Model Data" shows Copilot suggesting DAX measures and visuals and closes with a feedback loop that "trains Copilot". Treat that framing with care. Microsoft's documentation describes Copilot output as nondeterministic and says the model "isn't guaranteed to produce a correct answer, or the same answer with the same prompt, model, and data" [2]. What reliably changes answers in your tenant is the metadata you edit: names, measures, descriptions and the Prep data for AI settings [1][4].
 
-"Copilot for Microsoft Fabric: What It Is and How to Use It" is a good orientation and gets the capacity requirement right: a paid Fabric capacity of F2 or higher. For Desktop authors the detail matters: Desktop has to consume Copilot from a workspace on a paid Fabric capacity (F2 or higher) or a Power BI Premium capacity (P1 or higher), while the model you work on can still live in a Pro or Premium Per User workspace [2]. Trial SKUs are not supported [1].
+"Copilot for Microsoft Fabric: What It Is and How to Use It" gets the capacity requirement right: paid F2 or higher. For Desktop authors: Desktop has to consume Copilot from a workspace on a paid Fabric capacity (F2 or higher) or a Power BI Premium capacity (P1 or higher), while the model you work on can still live in a Pro or Premium Per User workspace [2]. Trial SKUs are not supported [1].
 
 ## Step 1: Write the questions before you fix anything
 
-Start one step before renaming anything. Microsoft recommends choosing a focused scenario and listing the common questions, and for each one defining "the expected measure, grouping, date basis, filters, and validated result" [1]. Include vague questions like "How are sales performing?" and decide whether Copilot should use a default measure or ask back [1]. Start with totals, comparisons, rankings and trends [1].
+Microsoft recommends choosing a focused scenario and listing the common questions, and for each one defining "the expected measure, grouping, date basis, filters, and validated result" [1]. Include vague questions like "How are sales performing?" and decide whether Copilot should use a default measure or ask back [1]. Start with totals, comparisons, rankings and trends [1].
 
 A practical format is a small table you keep next to the PBIP project:
 
@@ -135,7 +135,7 @@ Two consequences. Measures built only for report tricks (bookmark toggles, dynam
 
 ### Hide what users should not ask about
 
-Microsoft's page on Copilot with semantic models states that hidden fields, hidden pages and private tables are excluded from grounding in the experience where users ask data questions [2]. That makes hiding a real control. Hide surrogate keys, sort-order columns, technical flags, staging tables and helper measures.
+Hidden fields, hidden pages and private tables are excluded from grounding when users ask data questions [2]. That makes hiding a real control. Hide surrogate keys, sort-order columns, technical flags, staging tables and helper measures.
 
 There is one exception to remember. In DAX query view, hidden objects are included unless you use a live connection to a shared model [2]. So hiding protects your end users' Copilot answers, not the author's DAX query experience.
 
@@ -192,7 +192,7 @@ A Copilot draft describes what the DAX does, not the business rule or the exclus
 
 Many older models carry Q&A work: synonyms on fields, linguistic relationships, phrasings taught to Q&A. Microsoft's page on Copilot with semantic models still says Copilot uses the linguistic schema and field synonyms as grounding, and that "there's no way to validate which synonyms are available for a given field" [2].
 
-The direction, however, is clear. Microsoft announced in December 2025 that Q&A experiences and Q&A Setup are fully retired from Power BI Desktop and the service in December 2026, and it lists synonyms and linguistic relationships among the retired Q&A Setup tools [7]. The replacement for Q&A Setup is Prep data for AI [7]. The FAQ shows the new pattern: an alternative name goes into AI instructions, with the example "Set *sellers* to also be known as *closers*" [6]. The exact retirement date differs between Microsoft pages (the Fabric sister article lists both dates), so check your message center, as of December 2026.
+The direction, however, is clear. Microsoft announced in December 2025 that Q&A experiences and Q&A Setup are fully retired from Power BI Desktop and the service in December 2026, and it lists synonyms and linguistic relationships among the retired Q&A Setup tools [7]. The replacement for Q&A Setup is Prep data for AI [7]. The FAQ shows the new pattern: an alternative name goes into AI instructions, with the example "Set *sellers* to also be known as *closers*" [6]. Microsoft pages give end of December 2026 or February 2027 (the [previous unit](https://www.m365.fm/learn/course/power-bi-reporting-professional/copilot-in-power-bi/) lists both). If the earlier date holds, the setup tools are gone within weeks, so export your synonyms now.
 
 What to do as a report author:
 
@@ -277,9 +277,9 @@ When the question list passes, publish.
 ## Limits, licensing and status (as of December 2026)
 
 - **Capacity:** Copilot in Desktop needs a workspace on a paid Fabric capacity (F2 or higher) or Premium capacity (P1 or higher). Trial SKUs are not supported [1][2]. Licensing options are compared in [unit 14 on Power BI licensing](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-licensing-premium-fabric/).
-- **Tenant:** an admin must enable Copilot in Fabric. Microsoft says you cannot turn Copilot on or off for single workloads or single Copilot experiences [2]. Outside the US and EU data boundary, Copilot is off by default unless the cross-geo processing setting is on [1].
+- **Tenant:** Copilot must be enabled in the tenant; it is on by default, but an admin can turn it off. You can control Copilot only per workload (for example Power BI), not for single experiences such as Copilot in DAX query view [2]. Outside the US and EU data boundary, Copilot is off by default unless the cross-geo processing setting is on [1].
 - **Prep data for AI:** preview label on Microsoft's page; Desktop supports Import, DirectQuery and local composite models [4].
-- **Q&A:** Q&A Setup (synonyms, linguistic relationships) is being retired; see the dates in the Fabric sister article [7].
+- **Q&A:** Q&A Setup (synonyms, linguistic relationships) is being retired, end of December 2026 or February 2027 depending on the Microsoft page [7].
 - **Nondeterminism:** the same prompt on the same model can give different answers [2].
 
 ## FAQ
@@ -299,6 +299,10 @@ Not when users ask data questions: hidden fields, hidden pages and private table
 ### Can Copilot write descriptions for my measures?
 
 Yes. In Model view, select a measure and choose **Create with Copilot** under the Description box [3]. Review the text, because it describes the DAX, and regenerate it after every change to the measure [3].
+
+### Does Copilot still use Q&A synonyms?
+
+For now, yes: field synonyms are part of its grounding [2]. But they belong to the Q&A Setup tooling Microsoft is retiring [7]. Put important alternative names into AI instructions instead [6].
 
 ### Why does Copilot ignore my calculation group?
 
@@ -339,7 +343,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Course: Power BI Reporting Professional (`power-bi-reporting-professional`), unit 19 "Prepare models for Copilot". Videos: YPOug_TJlSs "Fabric Semantic Model for Copilot: Stop AI Hallucinations", fGsHFWHEDOU "Copilot in Microsoft Fabric: Clean, Transform and Model Data", I83-TMb1Dbw "Copilot for Microsoft Fabric: What It Is and How to Use It" (English summaries and chapters read; German transcripts exist).
 - Overlap: Fabric Analytics Professional unit 19 `fabric-semantic-model-for-copilot` covers Prep data for AI (schema, verified answers, AI instructions), Approved for Copilot, timing, value index, data agents, Fabric IQ and the Q&A date conflict. This article links to it three times and keeps those topics to one-line references. Facts kept identical: Q&A announced December 2025, Prep data for AI preview, F2 or P capacity, 10,000-character AI instruction limit not repeated, Approved for Copilot in the service.
 - Flagged video statements: synonyms as main lever (Q&A Setup retiring [7]); "feedback loop trains Copilot" (not described in Microsoft's documentation; answers are nondeterministic [2]); data agent instructions (covered and corrected in the Fabric sister article).
-- Small wording difference: [4] names the Desktop visual menu item "Set verified answer", the Fabric article says "Set up a verified answer" for Desktop and service. Not used in this article.
+- Small wording difference: [4] (May 2026) names the Desktop visual menu item "Set verified answer"; the newer verified answers page (September 2026), cited by the Fabric article, says "Set up a verified answer" for Desktop and service. The Fabric article follows the newer page and needs no fix. Not used in this article.
 - Our recommendation, not from a source: the who-does-what table, the question list format, the 200-character template, the failure-to-fix table (based on [1][2]), the worked example (illustrative), the common mistakes table, the synonym export steps.
 - Volatile: Q&A retirement date, preview labels, capacity requirements, description handling by Copilot skills.
 
@@ -353,3 +357,20 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Word count (`wc -w`, H1 to end of conclusion): 4,562. Trimmed from 5,030 in the draft.
 - Parser check passed.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Re-opened [1] to [7]. Confirmed: 200-character rule for measures, tables, columns and calculation group columns, calculation items not in metadata, question list, trial not supported, cross-geo default [1]; hidden fields and pages, DAX query view exception, synonyms, nondeterminism, access default, report metadata warning, known failures [2]; Create with Copilot steps and limits [3]; three default Desktop skills, HCAAT, diagnostics, Q&A requirement, preview label [4]; skill picker [5]; descriptions only in DAX queries and search, AgentSchemaReduced, closers example [6]; Q&A blog tools list and new file format note [7].
+- Verified answer menu name: [4] (May 2026) says "Set verified answer" in Desktop; the newer verified answers page (September 2026) says "Set up a verified answer" for Desktop and service. The Fabric article follows the newer page; no fix needed there.
+- Corrected the tenant line: Copilot is on by default; admins can turn it off (was "an admin must enable").
+- Note: the FAQ [6] gives "busy season" as June to September in one place and June to August in another; the article uses only the FAQ's June to September example.
+- Word count: 4,573. Parser check passed.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Q&A dates now stated in the text (end of December 2026 or February 2027) and linked to unit 18 instead of the Fabric article; added the advice to export synonyms now.
+- Added FAQ "Does Copilot still use Q&A synonyms?" (6 FAQs).
+- Trimmed the video and hiding paragraphs.
+- Editor fix 2026-12-08: the Fabric enable page says "You can only control whether Copilot is enabled at the workload level"; tenant line now says per workload, not per experience, consistent with copilot-in-microsoft-fabric.
+- Prev (18) and next (20) links correct; course page twice.
+- Word count (`wc -w`, H1 to end of conclusion): 4,594. Parser check passed. No em dashes, exam codes, certification names or YouTube links.

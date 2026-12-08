@@ -9,7 +9,7 @@
 | Search intent | Practical and troubleshooting: "When does my Power BI report need a gateway, how do I connect my published semantic model to it, why does scheduled refresh keep failing, and how do we run the gateway in production?" Audience: report authors who publish to the Power BI service, plus the people who own the gateway for them |
 | Secondary keywords | on-premises data gateway Power BI, Power BI personal gateway, gateway connection semantic model, Power BI scheduled refresh failed, manage connections and gateways, gateway data source not found, privacy levels gateway, gateway cluster, gateway monitoring |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,439 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,471 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -58,7 +58,7 @@ Microsoft's rule is simple: "If your semantic model uses a data source that Powe
 | SQL Server, Oracle, SAP or files on a server in your network | Yes [1] |
 | Excel or CSV on a mapped drive or file share | Yes |
 | Azure SQL Database or other cloud sources Power BI can reach | No [1] |
-| Files in OneDrive or SharePoint Online | No; Power BI checks about every hour for changes [1] |
+| Files in OneDrive or SharePoint Online | No [1] |
 | Cloud source and on-premises source combined in one query | Yes, for the whole query [1] |
 | Source inside an Azure virtual network | A VNet data gateway or an on-premises gateway in that network [11] |
 | Web page read with the `Web.Page` function | Yes [6] |
@@ -105,14 +105,16 @@ Two habits help here. Use the fully qualified server name (for example `sql01.co
 6. Under **General** > **Privacy level**, set the same level you use in Desktop. It "doesn't apply to DirectQuery" [3].
 7. Select **Create**.
 
+For DirectQuery models, the connection can also use single sign-on under **Single sign-on**: Kerberos for several sources, or Microsoft Entra ID for SQL Server, Azure Data Explorer, Snowflake and Denodo if the tenant admin allows it [3]. The source then sees each viewer's identity instead of the service account, so its own security applies. Your gateway admin and the database team set this up together.
+
 Access is granted per connection with three roles: **User**, **User with resharing** and **Owner** [3][9]. "A user who just needs to use the gateway to connect to a data source doesn't need to belong to a gateway role" [9]. Your account must be in the connection's **Users** list, or the gateway does not appear for your model [2][5].
 
 ### Step 3: Map the semantic model to the gateway
 
 1. Publish the report from Desktop.
 2. In the workspace, open the semantic model's settings.
-3. Under **Gateway and cloud connections**, select the gateway cluster. You only see a standard gateway "if your account is listed in the **Users** tab of the data source configured for a given gateway" [2].
-4. For each source, pick the matching connection under **Maps to**.
+3. Under **Gateway and cloud connections**, select the gateway cluster [2][13]. You only see a standard gateway "if your account is listed in the **Users** tab of the data source configured for a given gateway" [2].
+4. For each source, pick the matching connection in the **Maps to** list and select **Apply** [13].
 5. For cloud sources in the same model, either add a cloud connection or let the gateway handle them (see privacy levels below).
 
 "A semantic model can only use a single gateway connection" [1]. If your model reads two on-premises servers, both must be defined on the same gateway cluster.
@@ -157,16 +159,7 @@ Password rotations cause a second common pattern. If the credentials were cached
 
 Privacy levels decide whether Power Query may send data from one source to another while it combines them [8]. In Desktop you may have set them once, or ticked "always ignore privacy level settings". The service does not inherit that.
 
-Microsoft states it twice. The refresh guide says: "Keep in mind that Power BI Desktop does not publish privacy settings. You must manually reapply the settings in the data source definitions after publishing your semantic model" [1]. And the privacy levels page says reports built with the ignore option "don't adhere to that setting" in the service [8].
-
-The four levels [8]:
-
-| Level | Meaning |
-|---|---|
-| Private | Sensitive data. "Data from a private data source can't fold into other data sources, including other private data sources." |
-| Organizational | Can fold into private and other organizational sources, not into public ones |
-| Public | Files, internet sources and workbook data that anyone may see |
-| None | No privacy settings |
+Microsoft states it twice. The refresh guide says: "Keep in mind that Power BI Desktop does not publish privacy settings. You must manually reapply the settings in the data source definitions after publishing your semantic model" [1]. And the privacy levels page says reports built with the ignore option "don't adhere to that setting" in the service [8]. The four levels (Private, Organizational, Public, None) and how to set them in Desktop are explained in the [Power Query unit](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-query-explained/). Here the point is the gap between Desktop and the service.
 
 A typical case: a query merges an Excel price list set to Private with a SQL Server table set to Organizational. Desktop refreshes because you ignored privacy levels there. In the service the combination is blocked and the refresh fails [8]. The fix is to set honest levels in Desktop, test refresh there without the ignore option, and set the same levels on each gateway connection [1][3].
 
@@ -271,7 +264,7 @@ A later improvement: if three other reports use the same SQL tables, put them in
 - **Schedule behavior:** disabled after four consecutive failures; paused after two months without visits [2].
 - **Personal mode:** Power BI only, Import only, one per user, no clustering [4].
 - **VNet data gateway:** P, F or A4 and higher SKUs; not for Power BI dataflows [11].
-- **OAuth sources:** token expires after about one hour; multitenant OAuth2 not supported [3][6].
+- **OAuth sources:** token expires after about one hour; cross-tenant Microsoft Entra accounts are not supported for OAuth2 connections [3][6].
 
 ## FAQ
 
@@ -336,6 +329,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 10. Monitor and optimize on-premises data gateway performance (last updated June 12, 2025). Microsoft Learn. https://learn.microsoft.com/data-integration/gateway/service-gateway-performance (S)
 11. What is a virtual network (VNet) data gateway? (last updated November 10, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/data-integration/vnet/overview (S)
 12. Power BI usage scenarios: Self-service data preparation (legacy; gateway requirements for dataflows) (last updated December 30, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-usage-scenario-self-service-data-preparation (S)
+13. Create and share cloud data sources in the Power BI service (last updated August 13, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/connect-data/service-create-share-cloud-data-sources (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): microsoft.com Power BI gateway product page, Microsoft Learn "Install an on-premises data gateway", Fabric Community threads "Scheduled refresh fail" and "Gateway Scheduled refreshing Problem".
 
@@ -343,7 +337,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 
 - Course: Power BI Reporting Professional (`power-bi-reporting-professional`), unit 4 "On-premises data gateway" ("Why refreshes fail and how to run gateways in production."). Videos: ZpCI8sbTO9E "Power BI Gateway Explained: Why Your Reports Stop Updating" (13:52) and fNsaThLAgSA "Power BI Gateway: Why Your Production Rollout Will Fail" (18:43). No English summaries and no German transcripts were available; only titles and durations were used, so no statements in the videos could be checked.
 - Boundaries: server requirements, install steps, cluster setup and recovery keys are in the Power Platform Advanced article `power-platform-on-premises-data-gateway` (linked once; facts kept consistent: 10 members, 1,000 data sources, last six releases, Windows account, outbound via Azure Relay). Dataflows are unit 3, semantic models unit 5, performance unit 12, licensing unit 14.
-- Not every page states the "Gateway and cloud connections" and "Maps to" labels; [2] names "Gateway connection" and the Users-tab rule. The UI labels follow the current service; recheck if Microsoft renames them.
+- UI labels: [2] uses "Gateway and cloud connections" and "Gateway connection"; [13] (added in Round A) uses "Gateway and cloud connections" and the "Maps to" list. [3] uses neither. Recheck if Microsoft renames them.
 - The `GatewayNotReachable` error is from [6] (outdated gateway when setting credentials); [5] covers "local gateway unreachable" with a service restart.
 - Our recommendation, not from a source: FQDN habit as a team rule, UNC paths instead of mapped drives, the worked example (illustrative), the common mistakes table, shared mailbox for failure emails.
 - Volatile: refresh limits per license, VNet SKU support, gateway UI labels. Recheck quarterly.
@@ -357,3 +351,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 3 (previous), 5 (next), 12, 14 (slugs from `artikel-slugs.txt`; written in parallel), Power Platform Advanced `power-platform-on-premises-data-gateway` (live); entities on-premises-data-gateway, azure-relay, virtual-network-data-gateway, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,439.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- UI labels: "Gateway and cloud connections" confirmed in [2]; "Maps to" confirmed in the Microsoft Learn page on shareable cloud connections (August 13, 2026), added as source [13] and cited in step 3 and 4.
+- Confirmed against current pages: 8 and 48 scheduled refreshes, four consecutive failures, two months inactivity [2]; single gateway per model, REST API counts toward 8, privacy settings not published, separate Import and DirectQuery gateways, 2h/5h and XMLA [1]; personal mode limits and Fast Combine quote [4]; cluster 10 members, 1,000 data sources, last six releases, PBIEgwService [7]; VNet SKUs and no Power BI dataflows [11]; troubleshooting details [6].
+- Corrected: "multitenant OAuth2 not supported" replaced with what [3] says ("cross-tenant Microsoft Entra accounts aren't supported" for OAuth2).
+- Word count (`wc -w`, H1 to end of conclusion): 4,452.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent ("Power BI gateway": when needed, mapping, why refresh fails, production setup) answered before the first H2. Meta title 56, description 154 characters. FAQ 7. Course page 2x; prev (power-bi-dataflows) and next (power-bi-semantic-models) correct; install and cluster details stay in the Power Platform article (linked).
+- Removed the four-level privacy table, which repeated unit 2 almost word for word; now one sentence with a link to power-query-explained, keeping the Desktop vs service gap.
+- Expert fixes: "Power BI checks about every hour" in the OneDrive/SharePoint row applies to OneDrive refresh of the file itself, not to gateway need; reduced to "No". Added gateway SSO for DirectQuery (Kerberos, Microsoft Entra ID for SQL Server, Azure Data Explorer, Snowflake, Denodo), checked on [3] today.
+- Open: none.
+- Word count (`wc -w`, H1 to end of conclusion): 4,471.

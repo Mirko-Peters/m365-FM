@@ -9,7 +9,7 @@
 | Search intent | Practical: "How do I get Power BI to tell people when a number changes, which alert option should I use, and what are the limits?" Audience: Power BI report authors and power users who publish reports in the Power BI service |
 | Secondary keywords | Power BI dashboard alerts, Power BI set alert, Power BI alerts on reports, Power BI alert Power Automate, Power BI email subscriptions, dynamic per recipient subscriptions, Power BI alert limitations, proactive reporting Power BI |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,595 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,592 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -48,7 +48,7 @@ The video in this unit, "Stop Building Dashboards: The Proactive Notification Bl
 
 That is the right frame for a report author. Your report is good for exploring trends. It is weak at interrupting someone when a number crosses a line. [Power BI data alerts](https://www.m365.fm/entity/power-bi-data-alerts/), subscriptions and flows close that gap.
 
-Two notes on the video. It quotes studies, such as dashboard usage falling to about 20 percent after six months. The video does not name them and we could not verify the numbers, so treat them as illustration. It also describes a six-layer architecture (sources, event detection, AI reasoning, orchestration with Power Automate, delivery, feedback) with [Dataverse](https://www.m365.fm/entity/dataverse/) storing alert history. That is a sound target for larger teams. This article starts with the four features a report author can set up today.
+Two notes on the video. It quotes studies, such as dashboard usage falling to about 20 percent after six months; it does not name them and we could not verify the numbers. It also sketches a six-layer architecture with [Dataverse](https://www.m365.fm/entity/dataverse/) storing alert history. This article starts with the four features a report author can set up today.
 
 ## The four ways Power BI can notify people
 
@@ -104,7 +104,7 @@ When the data crosses the threshold, Power BI checks the time since the last ale
 - **250 per user.** You can create up to 250 alerts across all your models [1].
 - **No co-ownership.** To move an alert to another user, that user creates a new alert. A flow built on it must be rebuilt as well [1].
 
-You manage all your alerts in one place under **Settings > Settings > Alerts**, where you can turn them off or delete them [1].
+You manage all your alerts in one place under the gear icon > **Settings** > **Alerts**, where you can turn them off or delete them [1].
 
 ## Report alerts with Set alert (Fabric Activator)
 
@@ -130,24 +130,24 @@ This is where report alerts differ most from dashboard alerts, and where your re
 
 - **Per series.** If the visual shows sales per store, the rule applies to each store separately.
 - **Time axis.** If the visual has a time axis, Activator checks each point once. If the value for a past day changes later, Activator ignores the update.
-- **Tables and matrices.** The Set alert article says the condition applies to each row of a table or each cell of a matrix. Note that the list of supported visuals on the Activator limitations page does not include table or matrix [4]. Test before you promise it to users.
+- **Tables and matrices.** The Set alert article says the condition applies to each row of a table or each cell of a matrix. The list of supported visuals on the Activator limitations page does not include table or matrix, also in its October 2026 version [4]. Test it before you promise it.
 - **Frozen filters.** Activator uses the filters in place when you create the alert. Changing them later "has no effect on the alert logic" [3]. Use **Show applied filters** to check.
 
 Supported visuals on the limitations page include column, bar, line, area, ribbon, combo, pie, donut, gauge, card and KPI, plus map visuals that use the Location field [4]. Reports that use Dynamic M parameters are not supported [4].
 
-### Open in Activator is a one-way door
+### Decide who maintains each alert
 
-At the bottom of the Alerts pane you can open the rule in Activator to add finer conditions or Power Automate actions. Once you edit the rule there, you can no longer update it in the report [3]. Decide early who maintains each alert: the report author in the report, or a Fabric developer in Activator.
+The Alerts pane can hand a rule over to the Activator editor for finer conditions or Power Automate actions. After an edit there, the report can no longer change that rule [3]. So agree up front whether the report author keeps the alert simple in the report, or a Fabric developer owns it in Activator.
 
 ### Three report-author traps
 
-1. **Owner-bound ingestion.** The metric that Activator creates during Power BI setup belongs to the user who created the alert, and only that user can query it. If that person loses access, alerts may stop [4].
+1. **Owner-bound ingestion.** Activator reads the visual with the identity of the person who set the alert. Only that user can query the metric; if the account loses access, alerts may stop [4]. Our advice: set team alerts from an account that will outlive the project.
 2. **Recipients.** Email goes only to internal addresses or verified domains, not to guests or external addresses. Teams group chats must be recently active, and the limitations page says Teams channels are not currently supported [4].
 3. **Cost.** Report alerts run on your Fabric capacity. Each active rule costs 0.02222 CU hours per hour, as of December 2026, and stopping a rule does not stop that charge. Only deleting it does [5]. Delete test alerts.
 
 ## Build alert-ready measures and visuals
 
-Most broken alerts are modeling problems, not alerting problems. As a report author you control the source of every alert, so design it on purpose.
+Most broken alerts are modeling problems. As a report author you control the source of every alert.
 
 **Use an explicit measure.** A measure such as `Open Orders = COUNTROWS(FILTER(Orders, Orders[Status] = "Open"))` gives a stable, named number. An implicit sum depends on how someone dragged a column into the visual. See [calculated columns vs measures](https://www.m365.fm/learn/course/power-bi-reporting-professional/calculated-columns-vs-measures/).
 
@@ -196,12 +196,12 @@ A notification that nobody acts on is noise. Power Automate turns a dashboard da
 
 ### Flow from a dashboard data alert
 
-Microsoft documents two ways [6]:
+Two ways [6]:
 
 1. **Template.** In Power Automate, go to **Templates**, search for Power BI, and pick **Send an e-mail to any audience when a Power BI data alert is triggered**. Select your alert in **Alert ID**, enter the recipients and adjust the subject and body.
 2. **From scratch.** Create an **Automated flow**, choose the trigger **Power BI - When a data driven alert is triggered**, select the alert in **Alert ID**, then add actions, for example an Outlook event, a Teams message or a Planner task [6].
 
-The template includes the tile value and URL in the message body [6]. This gets around the "only you" limit of dashboard alerts: you set the alert, the flow notifies the team. If the alert owner changes, both the alert and the flow must be recreated [1].
+The template includes the tile value and URL in the message body [6]. This gets around the "only you" limit: you set the alert, the flow notifies the team. If the owner changes, both must be recreated [1].
 
 ### The Power Automate visual
 
@@ -227,7 +227,7 @@ The video's best advice is a design rule: every notification should answer four 
 | Who owns it? | A named owner or role | "Owner: Regional controller North" |
 | What happens next? | The expected action and a link | "Review the discount report and confirm by Friday: link" |
 
-Built-in alert messages give you a title, the value and a link. For the rest, use a clear alert title, a well-named measure or a flow that builds the message [1][3][6]. The video adds that alert fatigue comes from ambiguity, not just volume: if six of ten alerts need no action, the seventh is ignored. Four practices help:
+Built-in messages give you a title, the value and a link; a clear title, a well-named measure or a flow fills in the rest [1][3][6]. The video adds that alert fatigue comes from ambiguity: if six of ten alerts need no action, the seventh is ignored. Four practices help:
 
 1. **Start with one decision that hurts when it is late,** such as budget variance or an SLA at risk.
 2. **Use change conditions where you can.** Activator's **Becomes** fires when a value enters a new state, not on every refresh [3]. Dashboard alerts send nothing if the value does not change [1].
@@ -237,7 +237,7 @@ Built-in alert messages give you a title, the value and a link. For the rest, us
 ### Two claims in the video to check
 
 - **Teams payload size.** The video says Adaptive Cards in Teams have a 28 KB limit. Microsoft's Teams documentation gives 28 KB for Incoming Webhooks and 100 KB for bot messages [11]. Check which method your flow uses.
-- **AI credits.** The video says AI Builder credits move to Copilot Credits in 2026. Correct: AI Builder add-ons and seeded credits reached end of life on November 1, 2026, existing seeded credits are honored to the end of the contract term, and there is no automatic conversion [12]. Check what your AI Builder steps in alert flows now consume.
+- **AI credits.** The video says AI Builder credits move to Copilot Credits in 2026. Microsoft calls them Copilot Studio Credits; AI Builder credits reached end of life on November 1, 2026, with no automatic conversion [12]. Check what AI steps in your alert flows now consume.
 
 ## Worked example: budget variance alerts for 40 cost centers
 
@@ -308,6 +308,10 @@ Dashboard data alerts notify only you [1]. To notify others, connect the alert t
 
 The most common causes: the data did not refresh, the value did not change, the threshold was already crossed within the last hour or 24 hours, or the measure returns a date or non-numeric value [1].
 
+### Can Power BI send alerts to a Teams channel?
+
+Not directly from Set alert: it posts to Teams chats, and the Activator limitations page says Teams channels are not currently supported [4]. For a channel, trigger a Power Automate flow from a dashboard data alert and post the message there [6].
+
 ### What is the difference between Power BI alerts and subscriptions?
 
 An alert fires when a value crosses a threshold. A subscription sends a report or dashboard on a schedule or after refresh, whatever the values are [1][7].
@@ -334,7 +338,7 @@ Continue with the next unit, [Copilot in Power BI](https://www.m365.fm/learn/cou
 1. Data alerts in the Power BI service (last updated August 31, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts (S)
 2. Set data alerts in the Power BI mobile apps (last updated February 24, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/explore-reports/mobile/mobile-set-data-alerts-in-the-mobile-apps (S)
 3. Create an alert in Power BI report (last updated February 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-activator/activator-get-data-power-bi (S)
-4. Activator limitations (last updated April 17, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-activator/activator-limitations (S)
+4. Activator limitations (last updated October 13, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-activator/activator-limitations (S)
 5. Understand Activator capacity consumption, usage reporting, and billing (last updated January 27, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/real-time-intelligence/data-activator/activator-capacity-usage (S)
 6. Integrate Power BI data alerts with Power Automate (last updated April 1, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-flow-integration (S)
 7. Email subscriptions for reports and dashboards in the Power BI service (last updated October 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe (S)
@@ -367,3 +371,20 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - No exam codes, no certification names, no em dashes, no YouTube links.
 - Word count (`wc -w`, H1 to end of conclusion): 4,595.
 - Parser check passed (`site_pillars.parse_file`).
+
+### Round A: fact check 2026-12-08
+
+- Re-opened [1], [3], [4], [6], [7], [8], [9], [10], [11], [12]. Confirmed: 250 alerts, tile types, license wording, no Desktop, no co-ownership [1]; Set alert prerequisites, per series, time axis, frozen filters, Changes/Becomes, one-way Open in Activator [3]; subscriptions limits [7]; dynamic subscriptions [8]; Copilot summaries [9]; Power Automate template, trigger and visual limits [6][10].
+- Table/matrix conflict confirmed: [3] (February 2026) supports tables and matrices; the supported-visuals list in [4] (now last updated October 13, 2026) still omits them. Kept both, source date corrected.
+- Teams: 28 KB for Incoming Webhooks, 100 KB for bot messages confirmed in [11].
+- AI Builder: [12] names the target Copilot Studio Credits; wording adjusted.
+- Alerts management path corrected to gear icon > Settings > Alerts [1].
+- Trimmed one sentence to stay under 4,600. Word count: 4,599. Parser check passed.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Overlap with `fabric-activator-real-time` reduced: the Open in Activator and owner-bound passages rewritten in the report author's terms (heading now "Decide who maintains each alert"), with our advice on the alert account.
+- Added FAQ "Can Power BI send alerts to a Teams channel?" (Set alert: chats only per [4]; channel via a flow [6]).
+- Trimmed video notes, the AI credits flag and the Power Automate intro to stay under 4,600 words.
+- Checked: short answer covers the intent before the first H2; meta title 50 and description 153 characters; course page linked twice plus unit links; prev (16) and next (18) links correct.
+- Word count (`wc -w`, H1 to end of conclusion): 4,592. Parser check passed. No em dashes, exam codes, certification names or YouTube links.

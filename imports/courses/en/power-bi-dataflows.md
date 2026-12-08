@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "What is a Power BI dataflow, when should I use one instead of Power Query in my report, how do I connect my reports to it, and what happens now that Gen1 is legacy?" Audience: report authors who build in Power BI Desktop and publish to the Power BI service |
 | Secondary keywords | Power BI dataflow Gen1, dataflows connector Power BI Desktop, dataflow vs semantic model, linked tables, computed tables, enhanced compute engine, dataflow incremental refresh, dataflow Pro vs Premium, upgrade Dataflow Gen1 to Gen2, Power Platform Dataflows connector |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,487 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,546 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -170,7 +170,7 @@ You need read access to the dataflow's data [5]. For Gen2 items the bar is highe
 
 ### Import or DirectQuery?
 
-The connector supports Import and, for semantic models, DirectQuery [5]. DirectQuery to a Gen1 dataflow needs a Premium workspace and the enhanced compute engine set to **On** [3][5]. Two documented limits: slicer searches are case-sensitive in DirectQuery mode [4], and "when a dataflow has 340 columns or more", the DirectQuery option is disabled in Desktop [3]. Gen2 does not support DirectQuery through the connector at all. Microsoft recommends writing Gen2 output to a destination and connecting to those tables instead [9]. The trade-offs between Import, DirectQuery and Direct Lake are in [unit 13](https://www.m365.fm/learn/course/power-bi-reporting-professional/direct-lake-vs-import-directquery/).
+The connector supports Import and, for semantic models, DirectQuery [5]. DirectQuery to a Gen1 dataflow needs a Premium workspace and the enhanced compute engine set to **On** [3][5]. Two documented limits: slicer searches are case-sensitive in DirectQuery mode [4], and "when a dataflow has 340 columns or more", the DirectQuery option is disabled in Desktop [3]. For Gen2, Microsoft's pages disagree: the migration page lists DirectQuery via dataflows as not supported and recommends writing Gen2 output to a destination and connecting to those tables [9][10], while the connector page says Fabric supports it [5]. Plan for Import or a destination. The trade-offs between Import, DirectQuery and Direct Lake are in [unit 13](https://www.m365.fm/learn/course/power-bi-reporting-professional/direct-lake-vs-import-directquery/).
 
 ### Legacy and modern connector
 
@@ -178,7 +178,7 @@ There are two connector functions behind the scenes. In the M code, the legacy o
 
 ### Refresh order and credentials
 
-A semantic model reads the dataflow's last stored result. If the dataflow refreshes at 06:00 and the model at 05:30, the report shows yesterday's data all day. Schedule the dataflow first and leave a buffer that covers its normal duration.
+A semantic model reads the dataflow's last stored result. If the dataflow refreshes at 06:00 and the model at 05:30, the report shows yesterday's data all day. Schedule the dataflow first and leave a buffer that covers its normal duration. If durations vary too much for a fixed buffer, Microsoft's solutions page points to Power Automate templates to automate refreshes and orchestration outside Power BI [7].
 
 Two documented errors hit report authors often [4]:
 
@@ -228,7 +228,7 @@ The wizard requires a workspace on a Fabric capacity, Admin, Member or Contribut
 | Issue | What happens | What to do |
 |---|---|---|
 | Legacy connector | "The legacy Power BI Dataflows connector can't connect to a Dataflow Gen2 (CI/CD) item". Imported data keeps showing until the next refresh, "so it can look unaffected right after the upgrade" [10] | Change `PowerBI.Dataflows` to `PowerPlatform.Dataflows` and add the `Workspaces` navigation step; sign in again, because credentials do not carry over [10] |
-| DirectQuery consumers | DirectQuery isn't supported with Gen2 [10] | Switch the model to Import or Direct Lake |
+| DirectQuery consumers | DirectQuery isn't supported with Gen2 [10] | Switch the model to Import, or write the Gen2 output to a lakehouse or warehouse and connect to those tables [9][10] |
 | Viewer role | Viewers can see the item but cannot consume its tables [10] | Give authors Contributor or higher |
 | Files outside Fabric | The wizard "can't assess Power BI Desktop files or Excel workbooks that are stored outside Fabric" [10] | Inventory local .pbix and .xlsx files that read the dataflow |
 | Historic data | The Gen1 cache "isn't available after the upgrade" [10] | Reload from source or back up first |
@@ -375,3 +375,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 2 (previous), 4 (next), 5, 13, 14 (slugs from `artikel-slugs.txt`; written in parallel), Fabric Analytics Professional `fabric-dataflows-gen2` (live); entities power-query, power-bi-service, semantic-model, incremental-refresh, power-bi-pro, power-bi-premium-per-user, power-platform-dataflows, dataflow-gen2, query-folding, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,487.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Gen1 legacy note [1], blog statements [11] (retirement dates "being finalized", at least 12 months' notice for Premium capacity, marked Legacy in the New Artifact menu) and migration licensing [9]: confirmed. No retirement date published on any page opened today.
+- Can Pro users still create Gen1? No Microsoft page says creation was removed; [1][9] say Pro/PPU customers "can continue to use Gen1" and [9] calls Gen1 "a supported option" for them. The Fabric Community answer [12] says new Gen1 is gone "by design" but also claims Gen2 works in Pro workspaces without capacity, which contradicts [9]. Kept it as a user report.
+- Upgrade Wizard facts [10] (preserves ID, name, schedule, connections; legacy connector fails; Viewer cannot consume; 50 queries; 24-hour retry; not reversible; DirectQuery; incremental refresh): confirmed. Preview or GA is not stated on the page.
+- Corrected: DirectQuery to Gen2. [9] and [10] say not supported, but the connector page [5] (October 9, 2026) says "Fabric supports DirectQuery for Dataflow Gen2". Replaced the absolute statement with the conflict and a plan-for-Import recommendation. Consistent with the Fabric course article fabric-dataflows-gen2 (Fabric Free for Gen2 authors, 50 queries, Gen1 legacy).
+- Word count (`wc -w`, H1 to end of conclusion): 4,507.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent ("Power BI dataflows": what, when, connect, Gen1 legacy) answered before the first H2. Meta title 51, description 146 characters. FAQ 8. Course page 2x; prev (power-query-explained) and next (power-bi-gateway) correct; Fabric article fabric-dataflows-gen2 linked once for Gen2 internals, no repetition of staging, destinations or CU costs.
+- Expert fixes: upgrade table recommended "Direct Lake" for DirectQuery consumers, but Direct Lake cannot read a dataflow; now Import or a Gen2 destination (lakehouse or warehouse) [9][10]. Added the Power Automate option for refresh orchestration when a fixed buffer is too fragile [7].
+- Open: Gen2 DirectQuery conflict between [5] and [9][10] stays flagged (Round A).
+- Word count (`wc -w`, H1 to end of conclusion): 4,546.

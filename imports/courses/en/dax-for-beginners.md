@@ -9,7 +9,7 @@
 | Search intent | Learning, hands-on: "I have a Power BI model. How do I write my first DAX measures, which functions do I learn first, and how do I check the result?" Audience: report authors in Power BI Desktop with no DAX experience |
 | Secondary keywords | DAX basics, Power BI DAX tutorial, first DAX measure, DAX syntax, DAX functions for beginners, CALCULATE for beginners, DAX variables, DAX query view, measure table Power BI, filter context basics |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,478 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,459 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -22,7 +22,7 @@ Checked on December 8, 2026 with a web search for "DAX for beginners Power BI". 
 | MSSQLTips, Tech Community, Data School | readable first steps | often written before DAX query view; mix columns and measures freely |
 | Course offers (SQLBI and others) | deep and accurate | paid, more than a beginner needs on day one |
 
-**Gaps this article fills:** Beginners need a short path, not a catalog: where to type, how to name, which ten functions to learn first, the minimum of filter context, and how to test a measure before it goes into a report. This article adds the DAX query view test loop, a measure-table setup and a worked starter set of eight measures. The Excel-to-DAX mindset, time intelligence and the column-versus-measure decision have their own articles and are only linked.
+**Gaps this article fills:** Beginners need a short path, not a catalog: where to type, how to name, which ten functions to learn first, the minimum of filter context, and how to test a measure before it goes into a report. This article adds the DAX query view test loop, a measure-table setup and a worked starter set of nine measures. The Excel-to-DAX mindset, time intelligence and the column-versus-measure decision have their own articles and are only linked.
 
 ---
 
@@ -144,7 +144,7 @@ A naming convention costs nothing and saves hours. Ours (not from a source):
 
 ## The first ten functions to learn
 
-DAX has functions for aggregation, dates and times, filters, logic, math, text, relationships, statistics, tables and time intelligence [2]. The video "Why DAX is Easier Than You Think" puts the total at "over 250". Microsoft's overview page lists the categories but gives no count [2], and the number grows with new releases. The point stands either way: you need few of them at first.
+DAX has functions for aggregation, dates and times, filters, logic, math, text, relationships, statistics, tables and time intelligence [2]. The video "Why DAX is Easier Than You Think" puts the total at "over 250", and Microsoft's function reference says the same: "over 250 functions" [11]. The number grows with new releases. The point stands either way: you need few of them at first.
 
 | Function | What it does | Beginner example |
 |---|---|---|
@@ -193,29 +193,26 @@ A table visual's total is computed like any other cell: under its own filter con
 
 CALCULATE "evaluates an expression in a modified filter context" [5]. The syntax is `CALCULATE(<expression>, <filter1>, <filter2>, …)` [5]. Two patterns cover most beginner needs.
 
-**Pattern 1: add or replace a filter.** Microsoft's example [5]:
+**Pattern 1: add or replace a filter.**
 
 ```dax
-Blue Revenue =
-CALCULATE ( SUM ( Sales[Sales Amount] ), 'Product'[Color] = "Blue" )
+Internet Sales =
+CALCULATE ( [Total Sales], 'Sales Order'[Channel] = "Internet" )
 ```
 
-In a table by color, every row now shows the blue revenue, because the filter on Color is replaced. In a table by region, each region shows its blue revenue, because the region filter is kept.
+In a table by channel, every row now shows the internet sales, because the filter on Channel is replaced [5]. In a table by region, each region shows its internet sales, because the region filter is kept.
 
-**Pattern 2: remove a filter for a share of total.** Again Microsoft's example [5]:
+**Pattern 2: remove a filter for a share of total.**
 
 ```dax
-Revenue % Total Channel =
+Color Share % =
 DIVIDE (
-    SUM ( Sales[Sales Amount] ),
-    CALCULATE (
-        SUM ( Sales[Sales Amount] ),
-        REMOVEFILTERS ( 'Sales Order'[Channel] )
-    )
+    [Total Sales],
+    CALCULATE ( [Total Sales], REMOVEFILTERS ( 'Product'[Color] ) )
 )
 ```
 
-The numerator respects the channel filter. The denominator removes it, so each channel is divided by the total of all channels.
+The numerator respects the color filter. The denominator removes it, so each color is divided by the total of all colors. Microsoft's CALCULATE page shows the same pattern for sales channels [5].
 
 A Boolean filter like `'Product'[Color] = "Blue"` has rules. It can reference columns from a single table, it "can't reference measures", it can't use a nested CALCULATE, and it can't use functions that scan or return a table unless they are passed to an aggregation [5]. So `CALCULATE([Total Sales], [Margin %] > 0.3)` fails. You will learn the FILTER function for those cases later.
 
@@ -266,11 +263,11 @@ The basics [4]:
 - Right-click a table or measure in the Data pane for **Quick queries**: "Show top 100 rows", "Show column statistics", "Evaluate", "Define and evaluate" and "Define all measures in this table".
 - If you change a query-scoped measure, a CodeLens link offers **Update model: Add new measure** or **Update model: Overwrite measure**. The **Update model with changes** button writes them back to the model.
 
-A test query for the measures in this unit:
+A test query that defines the share measure from Pattern 2 before it goes into the model:
 
 ```dax
 DEFINE
-    MEASURE Sales[Test Share] =
+    MEASURE Sales[Color Share %] =
         DIVIDE (
             [Total Sales],
             CALCULATE ( [Total Sales], REMOVEFILTERS ( 'Product'[Color] ) )
@@ -279,13 +276,13 @@ EVALUATE
 SUMMARIZECOLUMNS (
     'Product'[Color],
     "Total Sales", [Total Sales],
-    "Share", [Test Share]
+    "Share", [Color Share %]
 )
 ```
 
 You see one row per color with both values. Add up the shares in your head: they should total 100 percent. If they do, select **Update model** and the measure goes into the model. If not, change it and run again. This loop of define, run, check, update is the habit that separates authors who trust their numbers from authors who hope.
 
-Limits as of December 2026: in Desktop, a query returns at most 15 MB of data and 1,000,000 values; in the web, at most 99,999 rows [4]. DAX query view also works in the Power BI service for published semantic models, but it requires the workspace setting "User can edit data models in the Power BI service (preview)" and write permission, and "DAX queries are discarded on close" [4]. The page also links to Copilot for writing and explaining DAX queries [4]; Copilot has its own [unit 18](https://www.m365.fm/learn/course/power-bi-reporting-professional/copilot-in-power-bi/). Read every Copilot measure with the same test loop.
+Limits as of December 2026: a query returns at most 15 MB of data and 1,000,000 values; in the web, at most 99,999 rows [4]. DAX query view also works in the Power BI service for published semantic models, but it requires the workspace setting "User can edit data models in the Power BI service (preview)" and write permission, and "DAX queries are discarded on close" [4]. The page also links to Copilot for writing and explaining DAX queries [4]; Copilot has its own [unit 18](https://www.m365.fm/learn/course/power-bi-reporting-professional/copilot-in-power-bi/). Read every Copilot measure with the same test loop.
 
 ## Worked example: a starter measure set for a sales report
 
@@ -334,11 +331,11 @@ Page Title =
 
 Use it in a card or as the title of a visual through conditional formatting (the **fx** button next to the title).
 
-**Step 5: test.** In DAX query view, run a query with Channel, `[Total Sales]` and `[Channel Share %]`. The shares should sum to 100 percent. Then add Product Category and check that `[Avg Order Value]` times `[Orders]` gives `[Total Sales]` per category. Finally, check the grand total row of a table by color: `[Customers]` in the total should be smaller than the sum of the rows, because customers buy more than one color.
+**Step 5: test.** In DAX query view, run a query with Channel, `[Total Sales]` and `[Channel Share %]`. The shares should sum to 100 percent. Then add Product Category and check that `[Avg Order Value]` times `[Orders]` gives `[Total Sales]` per category. Finally, check the grand total row of a table by color: `[Customers]` in the total is usually smaller than the sum of the rows, because many customers buy more than one color.
 
 **Step 6: format and hide.** Format currency measures with two decimals and the percentage measure as a percentage. Hide `SalesAmount`, `SalesOrderNumber` and `CustomerKey` in the Sales table, so report authors use the measures.
 
-Notice what you did not do. You did not change a single table. You added nine small measures, and each one reuses the ones below it. That layering is the main idea of all three videos in this unit, and it is why one change to `Total Sales` fixes every measure built on it.
+Notice what you did not do. You did not change a single table. You added nine small measures, and each one reuses the ones below it. That layering is why one change to `Total Sales` fixes every measure built on it.
 
 ## Common beginner mistakes
 
@@ -357,7 +354,7 @@ Notice what you did not do. You did not change a single table. You added nine sm
 ## What the unit videos get right, and what to check
 
 - **"Data Analysis Expressions DAX Simply Explained"** is the general introduction to the language; use it as a first overview before the hands-on steps here.
-- **"Why DAX is Easier Than You Think"** says DAX has "over 250" functions. Microsoft's overview page gives categories, not a count [2]; treat the number as approximate. Its four places for DAX (measures, calculated columns, calculated tables, security rules) match Microsoft [2]. Its warning that a measure cannot reference a bare column and its profit-margin trap (average of row percentages) are both correct and worth remembering.
+- **"Why DAX is Easier Than You Think"** says DAX has "over 250" functions, which matches Microsoft's function reference [11]. Its four places for DAX (measures, calculated columns, calculated tables, security rules) match Microsoft [2]. Its warning that a measure cannot reference a bare column and its profit-margin trap (average of row percentages) are both correct and worth remembering.
 - **"DAX vs Excel Formulas"** pictures the model as a building and DAX as its wiring, a fair image of what measures do. It also describes a measure as living "in the memory of your report". That is a simplification. A measure stores no result; it is computed when a visual queries the semantic model. For the Excel angle, read the linked sister-course article instead of this section.
 
 None of the three videos covers DAX query view or measure organization, which is why this article spends time on both.
@@ -365,7 +362,7 @@ None of the three videos covers DAX query view or measure organization, which is
 ## Limits and licensing (as of December 2026)
 
 - DAX itself costs nothing extra. Power BI Desktop is free, and every technique in this article works there. Publishing and sharing reports depends on your licenses, covered in [unit 14 on Power BI licensing](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-licensing-premium-fabric/).
-- DAX query view results are capped at 15 MB or 1,000,000 values per query in Desktop and 99,999 rows in the web [4].
+- DAX query view results are capped at 15 MB or 1,000,000 values per query, and at 99,999 rows in the web [4].
 - Editing DAX in the Power BI service depends on a workspace setting still labeled preview on Microsoft's page [4].
 - Formulas can nest up to 64 functions [1]. If you get close, you need variables, not more nesting.
 - Calculations on text "may be constrained to 64kb" [2].
@@ -432,6 +429,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 8. DAX: Use COUNTROWS instead of COUNT (last updated December 13, 2023). Microsoft Learn. https://learn.microsoft.com/dax/best-practices/dax-countrows (S)
 9. SELECTEDVALUE function (DAX) (last updated December 13, 2024). Microsoft Learn. https://learn.microsoft.com/dax/selectedvalue-function (S)
 10. Model relationships in Power BI Desktop (last updated September 5, 2025). Microsoft Learn. https://learn.microsoft.com/power-bi/transform-model/desktop-relationships-understand (S)
+11. DAX function reference (last updated March 17, 2025). Microsoft Learn. https://learn.microsoft.com/dax/dax-function-reference (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): DataCamp "Power BI DAX tutorial for beginners", MSSQLTips "Getting started with DAX in Power BI", Microsoft Tech Community "Introduction to Data Analysis Expression (DAX) for beginners", The Data School "Introduction to DAX Calculations in Power BI", SQLBI "Introducing DAX" video course.
 
@@ -439,7 +437,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 
 - Course: Power BI Reporting Professional (`power-bi-reporting-professional`), unit 8 "DAX for beginners" ("Measures, filter context and the first functions to learn"). Videos: yk2dQrmCB0Q "Data Analysis Expressions DAX Simply Explained" (15:31; no transcript or summary in the repo, only the title, so it is described in general terms only), 0wHbztfRVxc "Why DAX is Easier Than You Think: Power BI Guide" (14:04; German transcript read), Uy3RiO9CTWY "DAX vs Excel Formulas: Power BI DAX Basics Explained" (15:30; English summary and German transcript read in parts). No specific claim is attributed to yk2dQrmCB0Q; Round A should watch it and add one or two concrete points. The building analogy and the "memory of your report" phrase come from the Uy3RiO9CTWY transcript.
 - Boundaries: the Excel mindset, iterators, row context, time intelligence, UDFs and visual calculations are in the Fabric article dax-vs-excel-formulas (linked three times, not repeated). Column versus measure decision is unit 9; quick measures unit 10; calculation groups unit 11; Copilot unit 18.
-- "Over 250 functions" (video 0wHbztfRVxc) could not be confirmed; the DAX overview lists categories only.
+- "Over 250 functions" (video 0wHbztfRVxc): confirmed in Round A by the DAX function reference [11].
 - Convention "measures without table name" is labeled as a convention, not sourced. Naming table, measure order and worked example are our recommendation (illustrative model).
 - The Copilot for DAX query view page (dax-query-view-copilot) failed to load; only the link in [4] is used.
 - Volatile: DAX query view limits, web editing preview status. Recheck quarterly.
@@ -451,4 +449,23 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the German transcripts of 0wHbztfRVxc and Uy3RiO9CTWY, the English summary of Uy3RiO9CTWY and 10 sources opened today (all Microsoft Learn, via WebFetch). The overlapping Fabric article dax-vs-excel-formulas was read first; facts (DAX query view limits, CALCULATE examples) are consistent with it.
 - Internal links: course page (3x), units 7 (previous), 9 (next), 10, 11, 14, 15, 18, 19 (slugs from `artikel-slugs.txt`, written in parallel); Fabric unit dax-vs-excel-formulas (existing file); entities dax, filter-context, dax-calculate-function, calculated-column, semantic-model, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,478.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked [1], [3], [4], [5] with WebFetch: three concepts, 64 nested functions, quoting rules, measure table and display folder steps, CALCULATE definition, Boolean filter rules, filter modifiers and examples, DAX query view limits, quick queries, CodeLens and service requirements confirmed.
+- Writer note "over 250 DAX functions": confirmed. Microsoft's DAX function reference says "each of the over 250 functions" (new source [11]). Updated the function section, the video check and the editorial note.
+- Corrected: the 15 MB and 1,000,000 values limits are general DAX query view limits on [4], not Desktop-only; wording adjusted in two places.
+- The web editing setting is still named "(preview)" on [4], although Microsoft announced semantic model editing in the service as generally available; the article only says the setting is "labeled preview on Microsoft's page", which is accurate and consistent with dax-vs-excel-formulas.
+- Open: video yk2dQrmCB0Q still not watched (no transcript); no claim attributed to it.
+- Word count (`wc -w`, H1 to end of conclusion): 4,466.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer; meta 47/150 characters; 7 FAQ; course page 3x; prev/next links correct.
+- Overlap fix: the CALCULATE section used Microsoft's "Blue Revenue" and "Revenue % Total Channel" examples verbatim, identical to dax-vs-excel-formulas and duplicating Blue Sales and Channel Share % in this article's worked example. Replaced with "Internet Sales" and "Color Share %" built on [Total Sales]; the DAX query view test now defines and writes back Color Share %. This also removes the mixed column names (Sales Amount vs SalesAmount) that would break copied code.
+- Softened two claims: the distinct count total is "usually" smaller; removed "the main idea of all three videos" (one video is still unwatched).
+- Competitive analysis said "eight measures"; the worked example has nine. Fixed.
+- Word count (`wc -w`, H1 to end of conclusion): 4,459.
 - No exam codes, no certification names, no em dashes, no YouTube links.

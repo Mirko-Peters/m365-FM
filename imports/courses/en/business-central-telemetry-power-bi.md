@@ -9,7 +9,7 @@
 | Search intent | Practical how-to: "How do I get Business Central telemetry into Power BI, which of the two apps do I install, why are my reports empty, and how do I build my own report on top?" Audience: Power BI report authors, Business Central admins and partners who support customers |
 | Secondary keywords | Business Central Usage app, Business Central App Usage app, Application Insights application ID, Business Central telemetry app empty, Business Central Application Insights connection string, KQL to Power BI, Business Central telemetry cost, Business Central performance report |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,557 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,588 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -146,7 +146,7 @@ Steps from Microsoft's page [2]:
 
 If you see *The OAuth authentication method isn't supported for this data source*, Microsoft says to check the application ID, because that is usually the root cause [2].
 
-**Outdated in the video:** the video suggests an API key as an alternative for cross-tenant access. Microsoft's current app page does not mention API keys and tells you to keep OAuth2 [2]. Microsoft's page on the Application Insights query API states that you must authenticate through Microsoft Entra ID [12]. If the resource sits in another tenant, solve access with a guest account or delegated access to that tenant, not with API keys.
+**Outdated in the video:** the video suggests an API key as an alternative for cross-tenant access. Microsoft's current app page does not mention API keys and tells you to keep OAuth2 [2]. Microsoft documents Microsoft Entra ID authentication for the Application Insights query API [12], and API keys for querying Application Insights are being retired; the Azure update now gives March 31, 2027 [13]. If the resource sits in another tenant, solve access with a guest account or delegated access to that tenant, not with API keys.
 
 ## Step 4: Configure parameters and refresh
 
@@ -263,7 +263,7 @@ For a Power BI model, add a `summarize` by day and extension before export, and 
 
 ## Share, track and alert
 
-**Sharing.** You can share the app's workspace with a coworker or customer, or send them the app URL so it appears under **Apps** [2]. Microsoft suggests sharing with customers so that status meetings are based on data [2]. Check the partitioning decision first.
+**Sharing.** You can share the app's workspace with a coworker or customer, or send them the app URL so it appears under **Apps** [2]. Microsoft suggests sharing with customers so that status meetings are based on data [2]. Check the partitioning decision first. Viewers need a Pro license too, unless the workspace runs on F64 or larger capacity (see [unit 14](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-licensing-premium-fabric/)).
 
 **Tracking goals.** Microsoft suggests Power BI goals for project managers, product owners and functional consultants: create a scorecard, connect goals to the telemetry report and define status rules [6]. Notifications on telemetry queries are a job for Azure Monitor alerts, Logic Apps or Power Automate [6]. For data alerts on report visuals, see [unit 17 on data alerts](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-data-alerts/).
 
@@ -381,6 +381,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 10. Power BI pricing. Microsoft. https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing (S)
 11. Use Power BI app on telemetry for insights into environments (2022 release wave 2, archived; GA October 1, 2022). Microsoft Learn. https://learn.microsoft.com/en-us/dynamics365-release-plan/2022wave2/smb/dynamics365-business-central/tenant-admins-get-power-bi-reports-telemetry-one-click-installation (S)
 12. Query Application Insights using Microsoft Entra authentication (last updated September 29, 2026; read in a localized copy). Microsoft Learn. https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-azure-ad-api (S)
+13. Transition to Microsoft Entra ID to query data from Azure Monitor Application Insights (Azure update; retirement date extended to March 31, 2027). Azure Updates, mirrored at mc.merill.net. https://mc.merill.net/message/AZ-transition-to-azure-ad-to-query-data-from-azure-monitor-application-insights-by-31-march-2026 (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Marketplace listing "microsoftdynsmb.bc_telemetry_pbi_app_isv_version", GitHub source file telemetry-power-bi-app.md.
 
@@ -402,3 +403,16 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Word count (`wc -w`, H1 to end of conclusion): 4,557.
 - Parser check passed.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Re-read [2], [3], [4], [5] (GitHub source files, ms.date November 17, 2026) and [10], [12]. Confirmed: both apps free and open source but Power BI Pro required to install [2]; Application ID from API Access; keep OAuth2 and the OAuth error hint [2]; sample data, another copy, refresh rules, thresholds 750 ms, 15 s, 10,000 ms [2]; instrumentation key support ended March 31, 2025 and restart on enable [3]; Reader role, retention two/12 years, privacy wording [4]; cost figures 7.3 and 178 USD, daily cap, DCR [5]; Pro $14 per user per month paid yearly [10].
+- Entra ID: [12] documents Entra authentication for the query API but does not say API keys are gone. Reworded and added [13]: API keys for querying Application Insights are being retired, date extended to March 31, 2027 (Azure update, third-party mirror).
+- Word count: 4,570. Parser check passed.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Added under Sharing: viewers of the app also need Pro unless the workspace is on F64 or larger capacity, with a link to unit 14.
+- Checked: Power BI goals still documented as current (Learn "Get started with metrics in Power BI", last updated March 5, 2026); no next link, conclusion points to course page and final test; course page linked three times; meta lengths OK.
+- No overlapping Fabric article; no repetition with units 18 and 19.
+- Word count (`wc -w`, H1 to end of conclusion): 4,588. Parser check passed. No em dashes, exam codes, certification names or YouTube links.

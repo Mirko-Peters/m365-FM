@@ -9,7 +9,7 @@
 | Search intent | Practical and diagnostic: "How do relationships work in Power BI, which settings should I choose, and why does my visual show the same number in every row?" Audience: report authors in Power BI Desktop who build or inherit a model |
 | Secondary keywords | Power BI cardinality, cross filter direction, one-to-many relationship Power BI, many-to-many relationship Power BI, inactive relationship USERELATIONSHIP, bidirectional filter Power BI, ambiguous path Power BI, blank row Power BI, Power BI relationship troubleshooting, manage relationships Power BI Desktop |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,573 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,580 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -61,7 +61,7 @@ The rule behind step 5 is short: "When multiple filters are applied to a table (
 
 Paths are "deterministic" [1]. If a number surprises you, the model did what it was told. Read what it was told.
 
-Some tables have no relationship on purpose. A what-if parameter creates one, and disconnected tables "aren't intended to propagate filters to other model tables" [1]. If such a table filters nothing, that is correct.
+Some tables have no relationship on purpose, such as the table a what-if parameter creates. Disconnected tables "aren't intended to propagate filters to other model tables" [1]. If such a table filters nothing, that is correct.
 
 ## Reading Model view in one minute
 
@@ -185,7 +185,7 @@ The [Fabric unit on star schema modeling](https://www.m365.fm/learn/course/fabri
 
 ### Bidirectional filtering and row-level security
 
-With direction Both, an extra property lets the relationship also apply bidirectional filtering for row-level security rules [1]. Missing it is a known cause of empty visuals under RLS [3]. Security roles have their own [unit 15 on row-level security](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-row-level-security/).
+With direction Both, the extra option **Apply security filter in both directions** (the checkbox label in the relationship editor) lets the relationship also carry row-level security filters both ways [1]. Missing it is a known cause of empty visuals under RLS [3]. Security roles have their own [unit 15 on row-level security](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-row-level-security/).
 
 ## Active and inactive relationships
 
@@ -410,4 +410,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the German transcript of T6VmYeO0o4k and 9 sources opened today (all Microsoft Learn, via WebFetch). No pre-written source article existed for this course; the Fabric article fabric-star-schema-modeling was read first for consistency.
 - Internal links: course page (3x), units 6 (previous), 8 (next), 2, 12, 13, 15 (slugs from `artikel-slugs.txt`, written in parallel); Fabric unit fabric-star-schema-modeling (existing file); entities power-bi-relationships, cardinality, cross-filter-direction, star-schema, power-bi-desktop, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,573.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked [1], [2], [8], [9] with WebFetch: priority tiers (six), weight and ambiguity rules, cross filter options per cardinality, limited relationship behavior, assume referential integrity, DateTime trap, Data Load options, USERELATIONSHIP (RLS restriction, 10 nested) and CROSSFILTER (values, DirectQuery restriction) confirmed.
+- Writer note on the relationship Properties pane: [2] (last updated October 1, 2025) still says "Editing relationships in the properties pane feature is currently in preview" with the preview switch **Relationship pane**; a web search found no GA announcement. The hedged wording stays. No corrections needed.
+- Word count (`wc -w`, H1 to end of conclusion): 4,573.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer; meta 53/146 characters; 6 FAQ; course page 3x; prev/next links correct. Worked example 2 is now consistent with the budget example in unit 6.
+- Clarified the what-if parameter sentence. Named the RLS option **Apply security filter in both directions** (UI label; [1] describes the property without naming it).
+- Relationship Properties pane: [2] still says preview (rechecked); hedge kept. No other changes needed.
+- Word count (`wc -w`, H1 to end of conclusion): 4,580.
 - No exam codes, no certification names, no em dashes, no YouTube links.

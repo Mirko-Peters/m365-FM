@@ -9,7 +9,7 @@
 | Search intent | Practical and evaluative: "What can Copilot in Power BI do for me as a report user or author, what do I need to use it, and when can I not trust its answers?" Audience: Power BI report authors, analysts and business users of Power BI reports |
 | Secondary keywords | Power BI Copilot requirements, Copilot in Power BI Desktop, Copilot create report page, Copilot narrative visual, Copilot DAX query view, Copilot summarize report, Power BI Copilot wrong answers, Power BI Copilot prompts, Power BI Q&A retirement |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,221 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,225 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -54,7 +54,7 @@ Power BI has several Copilot entry points, and two of them are going away. As of
 | Copilot in workspace apps (app-scoped) | App audiences | Preview; retiring [1] |
 | Microsoft Copilot in Power BI and Microsoft Fabric | Business users | Preview; successor to standalone Copilot [10] |
 
-The successor appears as **Microsoft Copilot** in the left navigation of Power BI and Fabric. Its tenant setting, **Users can access Microsoft Copilot available in Power BI and Fabric**, switches to on by default on December 8, 2026, and the standalone Power BI Copilot setting switches to off by default on the same day [10]. Standalone and app Copilot retire on January 15, 2027, and re-enabling the old setting does not extend that date [10]. Microsoft's what's new page describes the end of support as planned "by the end of January 2027" (cited in the [Copilot in Microsoft Fabric](https://www.m365.fm/learn/course/fabric-analytics-professional/copilot-in-microsoft-fabric/) unit). For a report author, the important line is this one: "Copilot within reports isn't affected" [1].
+The successor appears as **Microsoft Copilot** in the left navigation of Power BI and Fabric. Its tenant setting, **Users can access Microsoft Copilot available in Power BI and Fabric**, switches to on by default on December 8, 2026, and the standalone Power BI Copilot setting switches to off by default on the same day [10]. Standalone and app Copilot retire on January 15, 2027, and re-enabling the old setting does not extend that date [10]. Microsoft's November 2026 what's new page only says "by the end of January 2027"; January 15 is the firmer date (see the [Copilot in Microsoft Fabric](https://www.m365.fm/learn/course/fabric-analytics-professional/copilot-in-microsoft-fabric/) unit). For a report author, the important line is this one: "Copilot within reports isn't affected" [1].
 
 This article focuses on [Copilot in Power BI](https://www.m365.fm/entity/copilot-in-power-bi/) in the report pane and the authoring features, because that is where report authors and their users work every day. The wider picture, with notebooks, Data Factory, warehouses, tenant settings and capacity cost, is in the Fabric unit linked above.
 
@@ -103,7 +103,7 @@ For a report author, these limits are design rules. A summary of a page that rel
 
 ### Ask questions about the data
 
-In the service, the Copilot pane also answers data questions, in view and edit mode, for authors and viewers [4]. Microsoft recommends turning on **Fabric IQ** in the pane for better answers; Fabric IQ works only in viewing mode [4]. Answers can include a chart (column, bar, line, area, pie, donut or scatter), the data table and the generated DAX query. You can expand the reasoning steps, and authors can select **Add to page** [4].
+In the service, the Copilot pane also answers data questions, in view and edit mode, for authors and viewers [4]. Microsoft says turning on **Fabric IQ** in the pane gives better answers; Fabric IQ works only in viewing mode [4]. Answers can include a chart (column, bar, line, area, pie, donut or scatter), the data table and the generated DAX query. You can expand the reasoning steps, and authors can select **Add to page** [4].
 
 What it does not do, as of December 2026 [4]:
 
@@ -162,7 +162,7 @@ DAX query view is the best place to test a measure that Copilot suggested. Run i
 
 ### Measure descriptions
 
-In Model view, select a measure and choose **Create with Copilot** under the Description box, review the text and select **Keep it** [8]. Copilot ignores comments and text in double quotes in the DAX, and it does not update the description when you change the measure. Select the button again [8]. Good descriptions also help Copilot itself, which is the topic of the next unit.
+In Model view, **Create with Copilot** under a measure's Description box drafts a description from the DAX [8]. It does not update when you change the measure [8]. How to turn these drafts into descriptions that help Copilot answer correctly is part of the next unit.
 
 ## What the videos get right, and what has changed
 
@@ -179,7 +179,7 @@ Four statements need an update:
 
 The video's advice to click through to the source visual still holds. Summaries carry footnotes [3], and data answers show the DAX query and the data used [4]. If Copilot cannot show where a number comes from, do not use it.
 
-The second video, "Copilot vs Developer in Power BI: Modeling, DAX, Dashboards", gives Copilot and an experienced developer the same multi-table sales dataset. Copilot is much faster and handles simple measures well. It fails on business logic: wrong joins such as many-to-many relationships, misapplied time intelligence and dashboards that show numbers without a story. The developer is slower but validates the model. That fits the documentation: in DAX query view, Copilot sees names and structure, not your intent or your data [7]. The Fabric unit has a task split for teams; here is the same idea as a personal routine for a report author.
+The second video, "Copilot vs Developer in Power BI: Modeling, DAX, Dashboards", runs a head-to-head on one sales dataset. Its verdict for a report author: let Copilot type, but keep the decisions about relationships, date logic and the story of the page for yourself. That fits the documentation: in DAX query view, Copilot sees names and structure, not your intent or your data [7]. The Fabric unit turns this into a task split for teams; here it is as a personal routine.
 
 ## A safe routine: draft, verify, harden
 
@@ -233,7 +233,7 @@ Copilot in Power BI uses the same engine as Q&A to build queries, which is why Q
 - The Q&A article for business users says Q&A experiences go away in **February 2027** [11].
 - Message center post MC1218421 says Q&A experiences and Q&A setup are fully retired by the **end of December 2026**, existing Q&A visuals stop working and are removed, and the setup tools (synonyms, linguistic relationships, teach Q&A) are retired too [12].
 
-For report authors this means: find reports with Q&A visuals now, replace them with the Copilot pane or ordinary visuals, and plan to move Q&A setup work into the [Prep data for AI](https://www.m365.fm/entity/prep-data-for-ai/) features covered in the next unit [12].
+If the December date holds, existing Q&A visuals stop working within weeks of this update. For report authors this means: find reports with Q&A visuals now, replace them with the Copilot pane or ordinary visuals, and plan to move Q&A setup work into the [Prep data for AI](https://www.m365.fm/entity/prep-data-for-ai/) features covered in the next unit [12]. Do not switch off the Q&A setting on the semantic model when you remove the visuals: Copilot questions and report pages still need it, as of December 2026 [4][5].
 
 ## Common mistakes
 
@@ -346,3 +346,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - No exam codes, no certification names, no em dashes, no YouTube links.
 - Word count (`wc -w`, H1 to end of conclusion): 4,221.
 - Parser check passed (`site_pillars.parse_file`).
+
+### Round A: fact check 2026-12-08
+
+- Re-opened [1] to [6], [7], [8], [10], [11], [12]. Confirmed: F2/P1, trial not supported, Pro/PPU not sufficient, 10,000-character prompts, 24-hour cache, sovereign clouds, web modeling preview [1]; Desktop requirements, PPU, January 2025 versions, disabled button [2]; summary limits [3]; question limits, service only, English only, Q&A requirement [4]; report page limits and Q&A switch [5]; narrative behavior [6]; DAX query view limits (200 characters, metadata thresholds) [7].
+- Retirement date: [10] confirms January 15, 2027 for standalone and App Copilot ("fully retired"; re-enabling does not extend it). Text now calls January 15 the firmer date; the Fabric article `copilot-in-microsoft-fabric` was updated with the same date.
+- Q&A dates unchanged: [11] February 2027, [12] end of December 2026 (mirror unchanged since January 16, 2026).
+- Fabric IQ: [4] does not "recommend" it; wording changed to "says it gives better answers".
+- Word count: 4,222. Parser check passed.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Rewrote the paragraph on the video "Copilot vs Developer" so it no longer repeats the Fabric article `copilot-in-microsoft-fabric` word for word.
+- Measure descriptions shortened to two sentences; the full how-to is in unit 19 (avoids overlap between units 18 and 19).
+- Q&A section: added that the end-of-December date is weeks away, and that the Q&A setting on the model must stay on because Copilot questions and report pages still need it [4][5].
+- Checked: retirement January 15, 2027 kept; meta lengths; FAQ 7; prev (17) and next (19) links correct; course page twice.
+- Word count (`wc -w`, H1 to end of conclusion): 4,225. Parser check passed. No em dashes, exam codes, certification names or YouTube links.

@@ -9,7 +9,7 @@
 | Search intent | Informational and transactional: "I build Power BI reports. Which license do I need, which license do my readers need, and what changes when the workspace is on Premium or Fabric capacity?" Audience: report authors, team leads and self-service analysts who share reports with colleagues |
 | Secondary keywords | Power BI license types, Power BI Pro vs Premium Per User, Power BI free license, Power BI license for viewers, Power BI F64 free users, PPU workspace sharing, Power BI workspace type, Power BI Pro price, how to check Power BI license |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,272 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,334 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -115,7 +115,7 @@ Every report sits in a workspace, and every workspace has a type. Microsoft now 
 | Power BI Premium Per User | users with PPU or an individual trial [5] | shared Premium feature pool, not a capacity [3] |
 | Fabric capacity (F SKU) | F64 or larger: free users with the Viewer role; below F64: Pro, PPU or individual trial [3][5] | also runs non-Power BI Fabric items |
 | Power BI Premium (P SKU) | free users with the Viewer role; other roles need Pro or PPU [5] | P SKUs are being retired [8] |
-| Fabric trial | free license; acts like F64 for viewing [3] | 60 days [5] |
+| Fabric trial | listed as acting like F64 for viewing [3]; newer tenants may get an F4-sized trial [16] | 60 days [5]; not for production sharing |
 | Power BI Embedded (A SKU) | creating and sharing needs Pro or PPU [5] | for apps and websites |
 
 All My workspaces and all Pro and PPU workspaces live in the tenant's shared capacity unless an admin assigns them to a capacity [3].
@@ -147,9 +147,9 @@ The same chain logic applies to composite models built on other semantic models.
 | Feature | Pro workspace | PPU workspace | Fabric or Premium capacity |
 |---|---|---|---|
 | Model size | 1 GB [1] | 100 GB [4] | by SKU, for example 10 GB on F32 and 25 GB on F64 [9] |
-| Scheduled refreshes per day | 8 [1] | 48 [4] | 48 [4] |
+| Scheduled refreshes per day | 8 [1] | 48 [4]; no fixed limit via API or XMLA [15] | 48 [4]; no fixed limit via API or XMLA [15] |
 | Direct Lake storage mode | no | no | yes, Fabric capacity only [11] |
-| Automatic page refresh | minimum 30 minutes, no change detection [12] | minimum 30 minutes, no change detection [12] | admin-set minimum (default 5 minutes), change detection available [12] |
+| Automatic page refresh | minimum 30 minutes, no change detection [12] | same rules as capacity [12] | admin-set minimum (default 5 minutes), change detection available [12] |
 | Real-time DirectQuery partition (hybrid table) | no [13] | yes [13] | yes [13] |
 | Incremental refresh | yes [13] | yes [13] | yes [13] |
 | Non-Power BI Fabric items (lakehouse, notebook) | no | no [3] | Fabric-enabled capacity [3] |
@@ -172,7 +172,7 @@ The video for this unit says existing Premium customers cannot renew at all. As 
 
 ### When capacity pays off
 
-The Fabric course unit on [Fabric pricing and capacity](https://www.m365.fm/learn/course/fabric-analytics-professional/microsoft-fabric-pricing-capacity/) does the full cost math. The short version, with East US list prices as of December 2026: the pay-as-you-go rate is $0.18 per CU hour, so an F64 running all month costs $8,409.60, or $5,002.67 per month with a one-year reservation ($938 per CU per year) [7]. An F16 costs $2,102.40 pay-as-you-go or $1,250.67 reserved [7]. Compared with F16 plus a $14 Pro license per reader, F64 becomes cheaper above about 451 readers pay-as-you-go and above about 268 readers with a reservation [6][7]. Prices vary by region and contract.
+The Fabric course unit on [Fabric pricing and capacity](https://www.m365.fm/learn/course/fabric-analytics-professional/microsoft-fabric-pricing-capacity/) does the full cost math. The short version, with East US list prices as of December 2026: the pay-as-you-go rate is $0.18 per CU hour, so an F64 running all month costs $8,409.60, or $5,002.67 per month with a one-year reservation ($938 per CU per year) [7]. An F16 costs $2,102.40 pay-as-you-go or $1,250.67 reserved [7]. Compared with F16 plus a $14 Pro license per reader, F64 becomes cheaper above about 451 readers pay-as-you-go and above about 268 readers with a reservation [6][7]. If you need no capacity features at all, compare F64 with Pro for every reader instead: the line then sits near 600 readers pay-as-you-go and near 360 with a reservation. Prices vary by region and contract.
 
 For a single team of report authors with a few dozen readers, Pro or PPU almost always costs less than any capacity. Capacity pays off for broad audiences, large models or Fabric workloads.
 
@@ -242,7 +242,7 @@ This matrix covers the questions authors ask most. "Yes" assumes the reader has 
 - **Pro limits:** 1 GB model size, 8 scheduled refreshes per day, 10 GB storage per user [1].
 - **PPU limits:** 100 GB model size, 48 refreshes per day; content only for PPU users [4].
 - **Free viewing:** F64 or larger, or P SKU, with the Viewer role; report and model both on capacity [2][3].
-- **Fabric trial:** 60 days; acts like F64 for viewing [3][5].
+- **Fabric trial:** 60 days; F64 or F4 size; don't plan reader access on a trial [3][5][16].
 - **P SKUs:** no new sales; existing subscriptions end at term end; active Enterprise Agreements can renew [8].
 - **Direct Lake:** Fabric capacity only [11].
 
@@ -312,6 +312,8 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 12. Automatic page refresh in Power BI (last updated January 27, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-automatic-page-refresh (S)
 13. Incremental refresh and real-time data for semantic models (last updated September 24, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview (S)
 14. Sign up for or purchase the Power BI service as an individual (last updated March 23, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/fundamentals/service-self-service-signup-for-power-bi (S)
+15. Data refresh in Power BI (last updated September 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data (S, opened December 8, 2026)
+16. Try Microsoft Fabric for free (trial; last updated November 26, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial (S, source file, opened December 8, 2026)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Power BI service description (Microsoft Learn), DataCamp "Power BI license types", Withum "Power BI and Microsoft Fabric Licensing: Where Do I Begin? (2026 Guide)", Power BI "free vs Pro" documentation redirect.
 
@@ -321,7 +323,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Video claim flagged in text: "existing customers cannot renew" (EA exception [8]). The video's F64 prices and F32/F64 memory figures match [7][9].
 - Overlap: Fabric units `power-bi-premium-vs-fabric` (P to F migration, grace period, autoscale) and `microsoft-fabric-pricing-capacity` (price table, smoothing, break-even). This article only repeats the F64/F16 prices, break-even (451 / 268 readers), P SKU retirement sentence and grace period days, identical to those units, and links both.
 - Angle: report author. Unique here: the three-question model, per-user license table, PPU sharing trap, workspace types, "report and model both on capacity" rule, composite model chain licensing, author features by workspace type, sharing matrix, distribution channels, how to check license and workspace type.
-- Refresh limit on capacity: the PPU FAQ comparison table lists 48/day for per capacity; the Premium page says refreshes are not capped beyond capacity resources. Text uses 48 [4]; recheck in the fact check.
+- Refresh limit on capacity: resolved in Round A. Scheduled refresh in the model settings allows 48 per day on PPU, Premium and Fabric capacity; API and XMLA refreshes there have no fixed numeric limit [4][15]. The Premium page's "as many refreshes as required" refers to these programmatic refreshes.
 - Workspace settings path: Learn page [5] does not name the settings tab, so the text says "license section" without a tab name.
 - Our recommendation, not from a source: three-question model, both worked examples (illustrative), mistakes table.
 - Volatile: list prices, E5 inclusion, P SKU renewal rules, trial length, page refresh minimums. Recheck quarterly.
@@ -335,3 +337,20 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), previous unit 13 and next unit 15, units 1 and 18 of this course, Fabric units power-bi-premium-vs-fabric and microsoft-fabric-pricing-capacity; entities power-bi-pro, power-bi-premium-per-user, power-bi-workspace-app, power-bi-embedded, power-bi-premium, fabric-capacity, mirko-peters (all in `data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,272.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked on 2026-12-08: license types page [1], PPU FAQ [4] (48/day per user and per capacity, PPU-only access, blocked database after move), Fabric licenses [3] (F64 rule, PPU no capacity, 250 users, embedding rule), migration overview [8] (no new P SKUs, EA renewal, 30/31/91 days), composite model chain rule [10], Premium SKU memory [9]. All confirmed.
+- Pricing: the en-us pricing page WebFetch is a stored copy dated October 27, 2026; a fresh fetch of the locale-neutral pricing page today shows the same values (Pro $14, PPU $24, PPU add-on $14, paid yearly). Kept, consistent with the Fabric units.
+- Refresh on capacity: "Data refresh in Power BI" (new source 15) says up to 48 scheduled refreshes per day on Premium, PPU or Fabric capacity, with no fixed limit for API and XMLA refreshes. Table cells for PPU and capacity now say so; 48 stays.
+- Corrected: automatic page refresh in PPU workspaces follows the capacity rules [12], not the 30-minute shared capacity rule.
+- Word count (`wc -w`, H1 to end of conclusion): 4,286.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert fix: workspace type table and limits bullet said the Fabric trial is a "free license" that acts like F64 for viewing. The licenses page [3] lists it as acting like F64, but the trial page [16, new source] says newer tenants may get only an F4-sized trial and that Power BI license rules stay the same. Text now says F64 or F4 and advises not to plan reader access on a trial.
+- Added: break-even against Pro for every reader with no capacity (about 600 readers pay-as-you-go, about 360 reserved; $8,409.60 / $14 and $5,002.67 / $14), next to the F16-based figures that match the Fabric units. A report author without capacity needs usually compares with Pro only.
+- Overlap: prices, F64 rule and P SKU timeline identical to Fabric units power-bi-premium-vs-fabric and microsoft-fabric-pricing-capacity; main keyword "Power BI licensing" does not compete with their main keywords.
+- Checked: short answer answers the main keyword before the first H2; meta title and description lengths; keyword in H1, intro and H2s; FAQ phrased as real searches; course page linked 2 times; previous and next unit links correct per artikel-slugs.txt; no em dashes, exam codes, certification names or YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,334.

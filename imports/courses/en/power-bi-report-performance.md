@@ -9,7 +9,7 @@
 | Search intent | How-to and troubleshooting: "My Power BI report is slow. How do I find which visual or query is the problem, and what do I change?" Audience: report authors in Power BI Desktop and the Power BI service |
 | Secondary keywords | slow Power BI report, Power BI report performance, Performance Analyzer DAX query visual display other, Optimize ribbon pause visuals, query reduction Power BI, optimize DAX measures, too many visuals Power BI, DAX query view Power BI |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,191 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,319 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -36,7 +36,7 @@ Checked on December 8, 2026 with web searches for "Power BI report performance a
 > - Performance Analyzer measures per visual and per interaction. It tells you which visual is slow and why, not only that the page is slow [1].
 > - Durations include time spent waiting in a queue, because most visual work runs on one UI thread. A high Other value often means "too many visuals", not "slow visual" [1][3].
 > - **Copy query** gives you the visual's DAX query. **Run in DAX query view** lets you test and rewrite it in Desktop [1].
-> - Clear the visual cache before each test, or cached results hide the real query time [3].
+> - Measure with a cold cache. Cached results make the second run look fast and hide the real query time [3].
 > - Microsoft's training suggests no more than eight visuals per report page as a general guideline; each visual sends its own queries [5].
 > - If the report is fast in Desktop but slow for users, the cause may be capacity, gateway or network. Use the Fabric Capacity Metrics app and Microsoft's troubleshooting flowchart [6][8].
 
@@ -75,7 +75,7 @@ See also the glossary entry [Performance analyzer](https://www.m365.fm/entity/po
 
 Performance numbers are only useful if they are comparable. Four habits make them so.
 
-**Clear the visual cache before each test.** Microsoft's training says: "Clear the visual cache before measuring to get accurate results. In Power BI Desktop, you find this option in the Performance analyzer pane. Cached data can mask actual query performance" [3]. Without it, the second run is always faster and you think you fixed something.
+**Clear the visual cache before each test.** Microsoft's training says: "Clear the visual cache before measuring to get accurate results. In Power BI Desktop, you find this option in the Performance analyzer pane. Cached data can mask actual query performance" [3]. The main Performance Analyzer page does not describe this option [1]. Keep in mind that **Refresh visuals** re-sends the queries, but the engine behind Desktop can still answer from its own cache. If your build has no clear-cache option, or you need reliable cold numbers for one query, close and reopen the file before each test, or use **Clear Cache** in the free DAX Studio before running the copied query. Without a cold start, the second run is always faster and you think you fixed something.
 
 **Start from a quiet state.** A practical habit (ours, not Microsoft's): open a blank page, start recording, then switch to the page under test. You then capture the page load as a reader sees it, without noise from the previous page.
 
@@ -121,7 +121,7 @@ Typical measure fixes, all from Microsoft guidance:
 
 Typical model fixes, also from Microsoft guidance:
 
-- **Reduce cardinality.** "Relationships on columns with millions of unique values (like GUIDs) are slower to traverse than relationships on columns with lower cardinality. If possible, use integer surrogate keys instead" [5]. Remove high-cardinality columns that no report needs [5]. The [VertiPaq](https://www.m365.fm/entity/vertipaq/) engine compresses low-cardinality columns much better.
+- **Reduce cardinality.** "Relationships on columns with millions of unique values (like GUIDs) are slower to traverse than relationships on columns with lower cardinality. If possible, use integer surrogate keys instead" [5]. Remove high-cardinality columns that no report needs [5]. The [VertiPaq](https://www.m365.fm/entity/vertipaq/) engine compresses low-cardinality columns much better. To find the biggest columns, DAX Studio's **View Metrics** (VertiPaq Analyzer) lists size and cardinality per table and column.
 - **Limit bidirectional relationships.** They "increase the complexity of query evaluation. Use bidirectional filtering only when necessary, such as for many-to-many relationships" [5]. See [unit 7 on relationships](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-relationships/).
 - **Turn off auto date/time.** "Each date column that generates a hidden auto date/time table increases the model size and also extends the data refresh time" [10]. Microsoft recommends disabling the global option if you do not use it [10]. Use one proper date table instead, as in the [star schema unit](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-star-schema/).
 - **Move static calculations upstream.** Calculated columns built in Power Query or in the source "compress more efficiently than DAX calculated columns" [4]. This also shortens refresh [4]. The trade-off is covered in [unit 9 on calculated columns vs measures](https://www.m365.fm/learn/course/power-bi-reporting-professional/calculated-columns-vs-measures/).
@@ -138,6 +138,7 @@ These are the report author's own levers. No model change is needed.
 - Move detail into drillthrough pages and report page tooltips, which Microsoft recommends for exactly this reason [7].
 - Replace decorative shapes and text boxes that only repeat titles. They also take a slot on the UI thread.
 - Use bookmarks or a visual switch only if the hidden visuals do not load at the same time; test it with Performance Analyzer.
+- Turn off interactions that nobody uses. **Format > Edit interactions** lets you set a visual to "None" for another visual, so a click no longer re-queries it.
 
 **Less data per visual.** Microsoft suggests a Top N filter on large visuals and to "set the max item to larger than what users would need, for example, 10,000" [7]. A table visual that shows every invoice line is a report, not a dashboard; a paginated report may serve that need better.
 
@@ -211,7 +212,7 @@ The last card is the slowest by total, but its own query took 40 ms. It waited b
 
 | Mistake | Why it misleads | Better |
 |---|---|---|
-| Testing without clearing the cache | second runs look fast | clear cache before every test [3] |
+| Testing with a warm cache | second runs look fast | clear the cache or reopen the file before every test [3] |
 | Optimizing the visual with the highest total | its time may be queue time | look at the DAX query and visual display columns first [1] |
 | Fixing five things at once | you do not know what helped | one change, one measurement |
 | Only testing page load | slicer and cross-filter clicks are what readers do all day | record interactions too [1] |
@@ -312,3 +313,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 11 (previous, 3x), 13 (next, 3x), 4, 7, 8, 9, 6, 14, 18 (slugs from `artikel-slugs.txt`, written in parallel); Fabric Analytics Professional unit power-bi-direct-lake (live in imports); entities power-bi-performance-analyzer, vertipaq, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,191.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Checked against [1] (Evaluated parameters preview label, service steps, Run in DAX query view Desktop only, Copilot prompt), [3] (clear visual cache quotes), [5] (eight-visuals tip, 30 visuals, DAX Studio Server Timings, BPA 60+ rules, Memory Analyzer): all confirmed. P SKU retirement wording consistent with Fabric course article power-bi-premium-vs-fabric.
+- Correction: added that the main Performance Analyzer page [1] does not describe a clear-cache option and a fallback (reopen the file before each test), because only the training unit [3] mentions it.
+- Open: confirm the clear visual cache option in a current Desktop build.
+- Word count (`wc -w`, H1 to end of conclusion): 4,220. No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert: cold-cache advice made precise: Refresh visuals re-sends queries but the engine may answer from its cache; fallback is reopening the file or DAX Studio Clear Cache. Key takeaway and mistakes row aligned.
+- Expert additions: Edit interactions set to "None" to stop unneeded cross-filter queries; DAX Studio View Metrics (VertiPaq Analyzer) to find large columns (community tools, unsourced, labeled as such).
+- Checked: short answer covers intent before first H2; meta title 56, description 139 characters; FAQ 7; no overlap with unit 13 beyond links.
+- Open: clear visual cache option in a current Desktop build (from Round A).
+- Word count (`wc -w`, H1 to end of conclusion): 4,319. No exam codes, no certification names, no em dashes, no YouTube links.

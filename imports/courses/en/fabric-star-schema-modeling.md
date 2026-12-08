@@ -9,7 +9,7 @@
 | Search intent | How-to with a design decision: "How do I turn my tables into a star schema so Power BI and Fabric give correct, fast numbers, and where in Fabric do I build it?" Audience: Power BI developers, analytics engineers and data engineers who model data for semantic models in Fabric |
 | Secondary keywords | star schema Fabric, fact table vs dimension table, Power BI data modeling, surrogate key Power BI, one-to-many relationship Power BI, bidirectional filter Power BI, snowflake schema vs star schema, role-playing dimension, slowly changing dimension Power BI, dimensional modeling Fabric warehouse |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,288 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,320 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -151,7 +151,7 @@ The date dimension is the most common dimension [1][7]. Microsoft's Fabric guida
 - Include year, quarter, month, sort columns such as `MonthNumberInYear`, fiscal periods, week of year, holiday and weekday flags and relative offsets such as `RelativeMonthOffset`.
 - Cover every date used by any fact table, plus future dates for budgets and forecasts.
 
-For Import models, Microsoft also recommends disabling **Auto date/time** in Power BI Desktop, because it "creates hidden auto date/time tables for each date column in the model" that increase model size [4]. With your own date table, you don't need them.
+For Import models, Microsoft also recommends disabling **Auto date/time** in Power BI Desktop, because it "creates hidden auto date/time tables for each date column in the model" that increase model size [4]. With your own date table, you don't need them. Mark it as a date table if you use classic DAX time intelligence; with the recommended calendar-based time intelligence (still a preview as of December 2026), marking is generally not needed [9].
 
 ## Step 4: Relationships that keep the numbers right
 
@@ -333,7 +333,7 @@ Next, continue with [unit 13 on DAX vs Excel formulas](https://www.m365.fm/learn
 
 # Sources
 
-All sources opened and checked on December 8, 2026. (S) = opened in this session. Sources 1 to 4 were read with WebFetch on learn.microsoft.com; sources 5 to 8 from their published source files in the MicrosoftDocs/fabric-docs GitHub repository (raw.githubusercontent.com), with `ms.date` as the last updated date.
+All sources opened and checked on December 8, 2026. (S) = opened in this session. Sources 1 to 4 and 9 were read with WebFetch on learn.microsoft.com; sources 5 to 8 from their published source files in the MicrosoftDocs/fabric-docs GitHub repository (raw.githubusercontent.com), with `ms.date` as the last updated date.
 
 1. Understand star schema and the importance for Power BI (last updated December 30, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/guidance/star-schema (S)
 2. Model relationships in Power BI Desktop (last updated September 5, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand (S)
@@ -343,6 +343,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 6. Dimensional modeling in Microsoft Fabric Warehouse: Fact tables (last updated April 6, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables (S)
 7. Dimensional modeling in Microsoft Fabric Warehouse: Dimension tables (last updated April 6, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables (S)
 8. Direct Lake overview (last updated September 2, 2026; includes the P SKU retirement note). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview (S)
+9. Create date tables in Power BI Desktop (last updated December 30, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): w3schools "Power BI Star Schema", DataCamp "Data Modeling in Power BI" tutorial, MSSQLTips "How to Create a Star Schema in Power BI Desktop" and "Star Schema Data Modeling for Power BI", Medium and dev.to beginner posts.
 
@@ -379,3 +380,8 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Overlap: the Direct Lake unit no longer repeats the outdated calculated-column note; this unit keeps it.
 - Word count (`wc -w`, H1 to end of conclusion): 4,288.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A addendum: date table 2026-12-08
+
+- Added one sentence to "Build a proper date dimension": marking is required for classic time intelligence and generally not needed with calendar-based time intelligence, which Microsoft calls recommended but still labels preview. New source [9] (model-date-tables, opened with WebFetch; preview status from the desktop-time-intelligence page). Consistent with the Power BI Reporting Professional unit power-bi-star-schema.
+- Word count (`wc -w`, H1 to end of conclusion): 4,320.

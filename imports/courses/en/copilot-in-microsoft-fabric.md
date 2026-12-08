@@ -9,7 +9,7 @@
 | Search intent | Practical and evaluative: "What can Copilot in Fabric and Power BI really do, what do I need to turn it on, how much capacity does it eat, and where can I not trust it?" Audience: Fabric admins, analytics engineers, Power BI developers and BI leads |
 | Secondary keywords | Copilot in Fabric requirements, enable Copilot in Fabric tenant settings, Copilot in Power BI, Copilot for Data Factory, Copilot in Fabric notebooks, Copilot Fabric capacity consumption, Fabric Copilot capacity, Copilot in Fabric limitations |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,162 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,181 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -131,7 +131,7 @@ Requirements for Power BI, as of December 2026 [9]:
 - In Power BI Desktop, write access to a workspace on such a capacity, selected as the active workspace [2][9].
 - In the service, read access for summaries and edit or build access for creating visuals and narrative visuals [9].
 
-Two current changes: the standalone, full-screen Copilot in Power BI and the app-scoped Copilot in workspace apps "are retiring", while "Copilot within reports isn't affected" [9]. Microsoft's November 2026 what's new page says standalone Copilot support "is planned to end by the end of January 2027", and app-scoped Copilot is removed the same month [11]. The successor, Microsoft Copilot in Power BI and Microsoft Fabric (preview), has its own tenant setting. On December 8, 2026 that setting switches to on by default and the standalone Copilot setting switches to off [13]. And if you buy or scale up capacity, "it can take up to 24 hours for Copilot to recognize the change" [9].
+Two current changes: the standalone, full-screen Copilot in Power BI and the app-scoped Copilot in workspace apps "are retiring", while "Copilot within reports isn't affected" [9]. Microsoft's November 2026 what's new page says standalone Copilot support "is planned to end by the end of January 2027", and app-scoped Copilot is removed the same month [11]. The page for the successor names the exact date: both are fully retired on January 15, 2027 [13]. The successor, Microsoft Copilot in Power BI and Microsoft Fabric (preview), has its own tenant setting. On December 8, 2026 that setting switches to on by default and the standalone Copilot setting switches to off [13]. And if you buy or scale up capacity, "it can take up to 24 hours for Copilot to recognize the change" [9].
 
 ### Why Power BI Copilot gives confident wrong answers
 
@@ -246,7 +246,7 @@ The example is illustrative. The point is the order: scope, baseline, real tasks
 - Several experiences are still in preview: notebooks, warehouse, the new Dataflow Gen2 experience and web modeling [3][6][9].
 - Prompts up to 10,000 characters in all Copilot surfaces in Power BI [9].
 - Copilot in the warehouse sees only metadata and supports only English for natural language to SQL [8].
-- Standalone and app-scoped Copilot in Power BI retire in January 2027 [9][11].
+- Standalone and app-scoped Copilot in Power BI retire on January 15, 2027 [11][13].
 - Not available in sovereign clouds; regions outside the US and EU Data Boundary need cross-geo processing [1].
 - Consumption rates can change; Microsoft announces changes in release notes or the Fabric blog [4].
 
@@ -322,7 +322,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Sources [1] to [8] and [10] read today as Microsoft Learn source files from raw.githubusercontent.com/MicrosoftDocs/fabric-docs (ms.date used as "last updated"); [9] read today with WebFetch (page shows last updated November 17, 2026). The powerbi-docs raw path returned 404.
 - Our calculation, not from a source: the F2 request estimate (432 requests per day). The 6-week pilot is illustrative.
 - Boundaries: model preparation for AI (descriptions, synonyms, Prepare data for AI, Fabric IQ) is unit 19; data agents unit 20; capacity sizing unit 6. Only linked.
-- Volatile: release status per workload, retirement of standalone Copilot in Power BI (January 2027 per [11]), consumption rates, tenant setting names. Recheck quarterly.
+- Volatile: release status per workload, retirement of standalone Copilot in Power BI (January 15, 2027 per [13]), consumption rates, tenant setting names. Recheck quarterly.
 
 ## Review log
 
@@ -346,3 +346,4 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Expert: admin section now names this separate tenant setting. Pilot timeline fixed (baseline week 2, tasks weeks 3 to 5).
 - SEO: keyword added to the cost H2. Prev/next links correct; course page linked twice. No overlap with units 19 and 20 beyond links.
 - Parser check passed. Word count (H1 to end of conclusion): 4,162.
+- Addendum 2026-12-08 (Power BI course Round A): [13] confirms standalone and App Copilot are fully retired on January 15, 2027 (re-enabling the old setting does not extend it). Date added in the Copilot in Power BI section and in the limits list. Word count: 4,181.

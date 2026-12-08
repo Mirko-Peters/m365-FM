@@ -330,7 +330,7 @@ All units and the final test are on the [Fabric Analytics Professional course pa
 12. Create and manage OneLake security roles (last updated September 25, 2026). Microsoft Learn. https://learn.microsoft.com/fabric/onelake/security/create-manage-roles (S)
 13. OneLake row-level security (RLS) syntax (last updated July 27, 2026). Microsoft Learn. https://learn.microsoft.com/fabric/onelake/security/row-level-security-syntax (S)
 14. RLS considerations and limitations, dynamic RLS considerations and FAQ (include files of source 1, last updated September 20, 2024 and later). Microsoft Learn. https://learn.microsoft.com/fabric/security/service-admin-row-level-security (S)
-15. Object-level security (OLS) (last updated June 30, 2026). Microsoft Learn. https://learn.microsoft.com/fabric/security/service-admin-object-level-security (S)
+15. Object-level security (OLS) (last updated July 1, 2026). Microsoft Learn. https://learn.microsoft.com/fabric/security/service-admin-object-level-security (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn training "Enforce semantic model security", Microsoft Learn "Planning concept: row-level security" (Fabric IQ), Fabric Community blog "Row-Level Security".
 
@@ -363,3 +363,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Search intent answered before the first H2; prev (unit 13), next (unit 15) and course page (2x) links correct. Meta title 57, description 148 characters.
 - Trimmed a fallback sentence that repeated the Direct Lake section and some filler.
 - Word count: 4,579.
+
+### Round A (Power BI course cross-check): 2026-12-08
+
+- Source 15 date corrected from June 30, 2026 (the page's ms.date) to July 1, 2026, the "Last updated" date shown on the page, for consistency with the Power BI course unit power-bi-row-level-security. No text changes; word count unchanged.

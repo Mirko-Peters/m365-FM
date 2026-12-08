@@ -9,7 +9,7 @@
 | Search intent | How-to with a decision part: "How do I create calculation groups in Power BI Desktop so I stop copying measures, and what breaks when I add them?" Audience: report authors who already write basic DAX measures and own a growing semantic model |
 | Secondary keywords | calculation group time intelligence, SELECTEDMEASURE, calculation items Power BI, dynamic format string calculation group, calculation group precedence, discourage implicit measures, calculation groups vs field parameters, DAX user-defined functions vs calculation groups |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,558 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,535 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -46,7 +46,7 @@ Checked on December 8, 2026 with web searches for "Power BI calculation groups" 
 
 Every growing Power BI model goes through the same phase. You start with a handful of base measures: Sales Amount, Orders, Margin, Quantity, Average Price. Then the business asks for year-to-date. Then prior year. Then year-over-year change and YOY%. Then quarter-to-date and month-to-date. Each request multiplies the list. Five base measures times eight time variants gives 40 measures that differ only in one line of DAX.
 
-The video in this unit, "Stop Copying Measures: Use Power BI Calculation Groups Instead", is built around this pain point. The cost is not only typing. Each copy is a place where someone can forget a fix. If the fiscal year changes or you switch from `SAMEPERIODLASTYEAR` to another pattern, you edit 10 measures, not one. The field list becomes long and readers stop finding what they need.
+The unit's video, "Stop Copying Measures: Use Power BI Calculation Groups Instead", starts from this pain point. The cost is not only typing. Each copy is a place where someone can forget a fix. If the fiscal year changes or you switch from `SAMEPERIODLASTYEAR` to another pattern, you edit 10 measures, not one. The field list becomes long and readers stop finding what they need.
 
 Calculation groups attack the pattern, not the symptom. Microsoft describes them this way: they let you "define Data Analysis Expressions (DAX) formulas as calculation items. Calculation items can be applied to existing measures in your model" [1]. The Analysis Services reference shows the same idea with a prior-year pattern that replaces five separate "Prior Year" measures with one item [2].
 
@@ -157,7 +157,7 @@ Use pinned measures sparingly. If you end up writing one for every combination, 
 
 ### What you saved
 
-Before: five base measures times eight variants, 40 measures. After: five base measures and one group with eight items. A fix to the YTD logic now happens in one place. The field list stays short. New base measures, such as a Returns measure next year, get all eight variants on day one.
+A fix to the YTD logic now happens in one place, and a new base measure, such as Returns next year, gets all eight variants on day one. One rule keeps this clean: the base measures must not contain time logic themselves. A YTD item applied to an existing "Sales YTD" measure computes a YTD of a YTD. Delete such copies, or skip them in the items with `ISSELECTEDMEASURE` [2].
 
 ## Worked example 2: a second group and precedence
 
@@ -188,7 +188,7 @@ What happens when a reader selects two items in a slicer, or none? Under the def
 - **multipleOrEmptySelectionExpression** applies when several items are selected, a non-existent item is selected, or selections conflict.
 - **noSelectionExpression** applies when the group column is not filtered at all. Microsoft's currency example uses it to convert to US dollars automatically [2].
 
-Each can have its own format string definition [2]. A model-level setting, `selectionExpressionBehavior`, accepts `automatic`, `nonvisual` or `visual`; the default result for an undefined expression is `SELECTEDMEASURE()` under nonvisual and `BLANK()` under visual [2]. Microsoft's Power BI page mentions that selection expressions exist for "multiple, invalid, or no selections" and points to the Analysis Services documentation for details [1].
+A model-level setting, `selectionExpressionBehavior`, accepts `automatic`, `nonvisual` or `visual`; the default result for an undefined expression is `SELECTEDMEASURE()` under nonvisual and `BLANK()` under visual [2]. Microsoft's Power BI page points to the Analysis Services documentation for details [1].
 
 For most report authors the practical choice is simpler: make time intelligence slicers single-select, and use a multiple-selection expression that returns a clear message or BLANK only if readers really can pick several items.
 
@@ -218,7 +218,7 @@ The three combine well. A common design is a time intelligence calculation group
 
 Power BI also has a newer **calendar-based time intelligence**. You define one or more calendars on a table (for example a fiscal or retail 4-4-5 calendar) and pass the calendar to functions such as `TOTALYTD ( [Sales], 'Fiscal Calendar' )` [5]. Microsoft calls it the recommended option for performance and flexibility. It supports week-based calculations and sparse dates, and no longer strictly requires a marked date table [5].
 
-As of December 2026, the Microsoft page we opened still labels it "Calendar-based time intelligence (preview)", says you enable **Enhanced DAX Time Intelligence** under **File > Options and settings > Options > Preview features**, and notes that calendars cannot be authored in the Power BI service yet [5]. That page was last updated in September 2025, so check the current status before you build on it.
+As of December 2026, the Microsoft page (last updated September 2025) still labels it a preview, enabled with **Enhanced DAX Time Intelligence** under **Options > Preview features**, and says calendars cannot be authored in the Power BI service yet [5]. Check the current status before you build on it.
 
 For this unit the key point is that the two features do not compete. Calendar-based functions change how a single time calculation is written. Calculation groups decide how many times you have to write it. A calculation item can use calendar-based functions just like classic ones, with `SELECTEDMEASURE()` as the measure argument.
 
@@ -353,3 +353,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 10 (previous, 2x), 12 (next, 3x), 6, 8, 9, 14, 15, 16 (slugs from `artikel-slugs.txt`, written in parallel); entities tabular-editor, dax-time-intelligence, dax-user-defined-functions, calculation-groups, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,558.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Checked against [1], [2] (limitations list incl. smart narrative, precedence example, selection expressions), [3] (DAX UDFs generally available from the June 2026 release, confirmed) and [5] (calendar-based time intelligence still labeled preview, Enhanced DAX Time Intelligence switch, no calendar authoring in the service, page updated September 16, 2025): all confirmed.
+- No corrections needed.
+- Open: calendar-based time intelligence preview label; Microsoft page not updated since September 2025, recheck.
+- Word count (`wc -w`, H1 to end of conclusion): 4,558. No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert: added the "YTD of a YTD" trap (base measures that already contain time logic) to "What you saved", replacing a third repeat of the 40-measures arithmetic.
+- Trimmed selection expression and calendar-based time intelligence paragraphs (duplicate format-string and preview wording).
+- Checked: no overlap with units 8, 10 or 12 beyond links; keyword in H1, intro and H2s; FAQ 8 questions; prev/next links correct.
+- Open: calendar-based time intelligence preview label (from Round A).
+- Word count (`wc -w`, H1 to end of conclusion): 4,535. No exam codes, no certification names, no em dashes, no YouTube links.

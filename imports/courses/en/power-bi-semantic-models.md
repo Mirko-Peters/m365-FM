@@ -9,7 +9,7 @@
 | Search intent | How-to for report authors: "How do I build my reports on a shared Power BI semantic model instead of my own copy, and what can I still change?" Audience: report authors in Power BI Desktop and the Power BI service who move from one-file reports to shared models |
 | Secondary keywords | connect to Power BI semantic model, live connection Power BI, thin report Power BI, report-level measures, Make changes to this model, DirectQuery for Power BI semantic models, composite model on a semantic model, Build permission, Analyze in Excel, semantic model impact analysis |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,594 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,595 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -48,7 +48,7 @@ The two videos in this unit, "Power BI Semantic Models Simply Explained" and "Wh
 
 A [semantic model](https://www.m365.fm/entity/semantic-model/) is not a separate product you install. You already build one every time you load data in [Power BI Desktop](https://www.m365.fm/entity/power-bi-desktop/). Microsoft says a semantic model in the Power BI service "refers to a model from a development perspective" [4]. When you publish the file, two items appear in the workspace. Microsoft puts it like this: "You'll see a new semantic model with the same name and any reports in your Workspace navigator" [7].
 
-That is how one revenue figure becomes three: every author publishes another model with slightly different measures, each refreshing on its own schedule against the same source.
+Because every published file carries its own model, one revenue figure easily becomes three: every author publishes another model with slightly different measures, each refreshing on its own schedule against the same source.
 
 The fix is not a new tool. It is a habit: separate the model from the report, and let many reports use one model. Microsoft's guidance for this pattern says "The key aspect of making managed self-service BI work is to minimize the number of semantic models" and that the goal is "a single version of the truth" [6]. It also notes that "Usually, there are many more report creators than semantic model creators" [6].
 
@@ -84,13 +84,13 @@ The pattern Microsoft describes for shared models is simple. Model creators "pub
 
 ### How to split an existing report file
 
-Our recommended order for splitting an existing file:
+Our recommended order:
 
 1. **Save a copy of the file twice.** Name one `Sales Model.pbix` and one `Sales Report.pbix`.
 2. **Clean up the model file.** Open `Sales Model.pbix`. Delete all report pages except one empty page. Check that every measure the report uses exists in the model, not as a report measure.
 3. **Publish the model file** to a workspace meant for shared models. Microsoft sees "several advantages to publishing reports to a workspace different from where the semantic model is stored" [6].
 4. **Set up refresh** for the new model in the service. If it uses an on-premises source, map it to the gateway as shown in [unit 4](https://www.m365.fm/learn/course/power-bi-reporting-professional/power-bi-gateway/).
-5. **Rebuild the report file on the shared model.** Create a new file, connect live to the published model (next section) and copy the pages from `Sales Report.pbix` into it. Visuals that reference fields with the same names pick them up.
+5. **Point the report file at the shared model.** Open `Sales Report.pbix`, delete all its queries so the file holds no tables, and connect live to the published model (next section). Visuals that reference tables and fields with the same names work again.
 6. **Publish the thin report** to the report workspace and retire the old combined report once users have moved. If you renamed fields during cleanup, fix those visuals by hand.
 
 A health signal from Microsoft: "A high report-to-semantic model ratio indicates good reuse of semantic models" [6].
@@ -119,7 +119,7 @@ If you don't have it, you see a dialog to request access. It sends an email to t
 
 ### What you can build in a live connection
 
-Microsoft's rule is short: "In live connection mode, you can't modify the data model itself (for example, you can't add new columns or tables)" [1]. What you can add:
+The rule: "In live connection mode, you can't modify the data model itself (for example, you can't add new columns or tables)" [1]. What you can add:
 
 - **Report measures.** These are DAX measures stored in the report file, not in the model. Microsoft lists "report-level measures" among the things report creators add next to themes, images and custom visuals [6].
 - **Visual calculations.** Calculations defined on a single visual [1].
@@ -367,4 +367,22 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the unit video titles and 10 Microsoft Learn sources opened today with WebFetch. No big source article existed for this course. Read the sister article fabric-semantic-model first; facts (Build paths, F64 threshold) kept consistent.
 - Internal links: course page (2x), units 4 (previous), 6 (next), 7, 9, 11, 13, 14, 15, 16 (slugs from `artikel-slugs.txt`; written in parallel); Fabric Analytics Professional fabric-semantic-model (1x in the article, 1x in the competitive analysis); entities semantic-model, power-bi-desktop, power-bi-service, directquery, excel, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,594.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked sources [1], [2], [5], [7], [8], [9], [10] with WebFetch. All quotes, menu paths, tenant setting names, Build paths, F64 threshold for free viewers, chain length three, 50,000 cardinality guidance, RLS and calculation group limits and impact analysis behavior confirmed. No corrections needed.
+- Writer note on live connection: [1] still contradicts itself (it says you "can't add new columns or tables" and in the next sentence lists calculated columns and calculated tables). The article keeps the conservative reading from [2] (new columns and tables need a local model). Left as is; recheck when [1] is updated.
+- Excel page [9] also names "Allow XMLA endpoints and Analyze in Excel with on-premises datasets" for on-premises datasets; not needed for the article's cloud scenario.
+- Consistent with fabric-semantic-model (Build paths, F64).
+- Word count (`wc -w`, H1 to end of conclusion): 4,594.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered before the first H2 (short answer and takeaways). Meta title 50 and description 152 characters, keyword in H1, intro and H2s, 6 FAQ, course page 2x, prev (unit 4) and next (unit 6) links correct.
+- Fixed a dangling paragraph ("That is how one revenue figure becomes three") that had no antecedent.
+- Expert fix: the split procedure said to copy report pages from one file into another, which Power BI Desktop does not support across files. Now: delete all queries in the report file and connect it live to the published model, so visuals with matching table and field names keep working (our recommendation).
+- Trimmed two filler phrases. No overlap with fabric-semantic-model found beyond the linked Build paths and F64 threshold.
+- Word count (`wc -w`, H1 to end of conclusion): 4,595.
 - No exam codes, no certification names, no em dashes, no YouTube links.
