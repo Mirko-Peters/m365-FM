@@ -1,0 +1,1246 @@
+WEBVTT
+
+00:00:00.020 --> 00:00:03.000
+Apa sebenarnya yang bisa dilihat orang asing saat mereka melihat perusahaan Anda secara daring?
+
+00:00:03.380 --> 00:00:07.460
+Anda mungkin berpikir tentang situs web perusahaan, mungkin halaman link in public, dan alamat email Anda.
+
+00:00:07.640 --> 00:00:09.520
+Namun, pandangan publik jauh lebih luas dari itu.
+
+00:00:09.740 --> 00:00:13.480
+Bisa jadi ada situs web uji coba lama yang masih aktif, subdomain terlupakan dari proyek masa lalu,
+
+00:00:14.100 --> 00:00:18.640
+layanan kuat yang dibuat oleh tim yang sudah tidak aktif, atau server publik yang tidak dicatat oleh siapapun.
+
+00:00:19.560 --> 00:00:20.580
+Ini adalah pintu dan jendela digital.
+
+00:00:21.120 --> 00:00:24.540
+Semuanya sudah menghadap ke internet, yang berarti siapapun bisa melihatnya, bukan hanya tim TI Anda.
+
+00:00:25.320 --> 00:00:30.380
+Kebanyakan alat keamanan dimulai dari dalam perusahaan Anda, dan melindungi perangkat pengguna serta file yang dikenal.
+
+00:00:30.900 --> 00:00:31.940
+Seorang penyarang mulai dari luar.
+
+00:00:32.020 --> 00:00:34.220
+Mereka tidak butuh peta perusahaan atau akses login Anda.
+
+00:00:34.600 --> 00:00:35.960
+Mereka hanya perlu mencari apa yang terlihat.
+
+00:00:36.480 --> 00:00:39.460
+Tidak Mirko Peters dari M365DFM, dan dalam segmen pengetahuan ini,
+
+00:00:39.580 --> 00:00:44.180
+kita akan membahas Microsoft Defender External Attack Service Management, atau EASM, dalam bahasa yang sederhana.
+
+00:00:44.660 --> 00:00:47.540
+Anda akan melihat bagaimana alat ini menemukan aset yang menghadap ke publik,
+
+00:00:47.660 --> 00:00:49.320
+mengapa daftar tersebut berubah seiring waktu,
+
+00:00:49.460 --> 00:00:53.060
+dan bagaimana petunjuk kecil yang Anda ketahui bisa mengarah pada sesuatu yang tidak pernah diketahui tim Anda sebut.
+
+00:00:53.060 --> 00:00:55.320
+Masalahnya Anda tidak bisa mengunci apa yang tidak bisa Anda lihat.
+
+00:00:55.800 --> 00:00:57.480
+Bayangkan perusahaan Anda sebagai sebuah gedung kantor.
+
+00:00:57.980 --> 00:01:01.080
+Di dalam, Anda mungkin memiliki petugas keamanan di meja depan, menggunakan kartu di titik.
+
+00:01:01.540 --> 00:01:02.600
+Ruangan penting memiliki kunci.
+
+00:01:03.020 --> 00:01:04.940
+Kamera mengawasi luar ngutam, itu adalah awal yang baik.
+
+00:01:05.440 --> 00:01:08.840
+Namun, seseorang yang berjalan di luar mungkin menemukan pintu samping yang tidak lagi diperiksa siapa.
+
+00:01:09.300 --> 00:01:11.900
+Mungkin pintu itu milik tim lama atau kontraktor yang menggunakannya bertonton.
+
+00:01:12.400 --> 00:01:14.180
+Papan tanya sudah pudar, tapi pintunya masih bisa terbuka.
+
+00:01:14.760 --> 00:01:16.100
+Keamanan daring memiliki masalah yang sama.
+
+00:01:16.100 --> 00:01:21.340
+Tim T Anda mungkin menyimpan daftar laptop, akun pengguna, aplikasi yang disetujui, dan server perusahaan.
+
+00:01:22.020 --> 00:01:24.020
+Tim pemasaran menyimpan daftar situs web secara terpisah.
+
+00:01:24.600 --> 00:01:26.040
+Tim cloud melacak layanannya sendiri.
+
+00:01:26.880 --> 00:01:28.980
+Pemasok menjalankan situs publik lain untuk sebuah keamanan.
+
+00:01:29.240 --> 00:01:30.740
+Setiap daftar bisa jadi benar secara terpisah.
+
+00:01:31.140 --> 00:01:33.180
+Masalah muncul di celah-celah di antara daftar-daftar tersebut.
+
+00:01:33.740 --> 00:01:35.880
+Sebuah proyek berakhir, tetapi situs ujinya tetap daring.
+
+00:01:36.340 --> 00:01:39.300
+Seseorang membuat subdomain untuk acara jangka pendek dan lupa menghapusnya.
+
+00:01:40.040 --> 00:01:42.560
+Alamat IP publik berpindah dari satu layanan ke layanan lain,
+
+00:01:42.560 --> 00:01:44.080
+sementara catatan lama tidak pernah diubah.
+
+00:01:44.560 --> 00:01:48.520
+Sertifikat mencapai tanggal kedaluarsanya dan tiba-tiba situs web gagal saat pelanggan mencoba menggunakannya.
+
+00:01:49.260 --> 00:01:53.340
+Internet tidak peduli apakah layanan tersebut milik pemasaran, TI, pengembang, atau pemasok luar.
+
+00:01:53.940 --> 00:01:55.940
+Jika layanan merespons permintaan dari internet publik,
+
+00:01:56.180 --> 00:01:59.980
+layanan itu bisa menarik perhatian dan penyerang tidak perlu membawa kantor Anda terlebih dahulu untuk mencapainya.
+
+00:02:00.480 --> 00:02:03.740
+Mereka bisa mencari catatan publik, melihat nama domain dan detail situs web,
+
+00:02:03.880 --> 00:02:07.580
+serta memeriksa sertifikat, alamat IP publik, dan layanan yang merespons di internet.
+
+00:02:08.200 --> 00:02:10.320
+Mereka membangun gambaran dari petunjuk yang sudah terlihat.
+
+00:02:10.320 --> 00:02:12.460
+Anda mungkin pernah melihat versi kecil dari ini sendiri.
+
+00:02:13.060 --> 00:02:16.580
+Anda mencari nama perusahaan Anda dan menemukan halaman lama yang masih muncul di hasil pencari.
+
+00:02:16.800 --> 00:02:21.220
+Mungkin halaman itu mencantumkan nomor telepon yang tidak lagi digunakan atau merujuk pada produk yang sudah tidak ada.
+
+00:02:21.740 --> 00:02:24.780
+Bagi tim keamanan, hal yang sama bisa terjadi dengan elemen yang jauh lebih teknis.
+
+00:02:25.280 --> 00:02:29.520
+Sebuah domain bisa mengarah ke subdomainnya yang bisa menunjuk ke host yang dapat mengungkap layanan publik.
+
+00:02:30.100 --> 00:02:31.580
+Ini bukan berarti secara otomatis ada masalah.
+
+00:02:32.160 --> 00:02:35.060
+Situs web publik memang harus terbuka, sistem email harus menerima pesan,
+
+00:02:35.320 --> 00:02:37.720
+dan akses jarak jauh mungkin ada untuk alasan yang tepat.
+
+00:02:37.860 --> 00:02:39.300
+Masalahnya adalah kepemilikan diksesan.
+
+00:02:39.300 --> 00:02:41.580
+Bisakah seseorang memberitahu Anda siapa pemilik aset tersebut?
+
+00:02:41.800 --> 00:02:43.220
+Apakah mereka tahu mengapa aset itu berusifat publik?
+
+00:02:43.460 --> 00:02:44.160
+Apakah aset dibutuhkan?
+
+00:02:44.460 --> 00:02:47.240
+Dan jika kelemahan muncul, apakah orang yang tepat tahu bahwa mereka harus memperbaikinya?
+
+00:02:47.800 --> 00:02:50.360
+Ini menjadi lebih sulit karena jejak publik perusahaan tidak pernah diam.
+
+00:02:51.300 --> 00:02:53.620
+Orang meluncurkan situs web baru, tim mencoba layanan cloud,
+
+00:02:53.740 --> 00:02:56.980
+perusahaan membeli perusahaan lain, vendor membuat portal, dan pengembangun sistem uji.
+
+00:02:58.020 --> 00:03:00.020
+Lalu orang berganti pekerjaan, proyek ditutup,
+
+00:03:00.240 --> 00:03:02.120
+dan alasan awal adanya aset tersebut hilang.
+
+00:03:02.740 --> 00:03:03.800
+Itu sering disebut sebagai shadow IT.
+
+00:03:03.800 --> 00:03:09.340
+Shadow IT berarti alat, layanan, atau sistem yang beroperasi di luar daftar resmi perusahaan.
+
+00:03:10.000 --> 00:03:11.120
+Ini tidak selalu berasal yang buruk.
+
+00:03:11.620 --> 00:03:13.460
+Seringkali seseorang hanya perlu menyelesaikan pekerjaan dengan cepat.
+
+00:03:14.000 --> 00:03:16.580
+Namun jika tidak ada yang tahu aset itu ada, tidak ada yang meriksa peka aset itu.
+
+00:03:17.020 --> 00:03:20.100
+Jadi lembar kerja tahunan mengenai aset publik bisa menjadi usang dengan sangat cepat.
+
+00:03:20.680 --> 00:03:22.560
+Cara lama bergantung pada bertanya kepada setiap tim,
+
+00:03:22.720 --> 00:03:24.600
+mengumpulkan jawaban mereka, dan berharap tidak ada yang terewat.
+
+00:03:24.600 --> 00:03:27.780
+Itu memberi Anda pandangan dari dalam, tetapi tidak membuktikan apa yang sebenarnya bisa di internet.
+
+00:03:28.140 --> 00:03:30.520
+Microsoft Defender EASM dimulai dari arah sebaliknya.
+
+00:03:31.120 --> 00:03:32.940
+Ini dimulai dengan petunjuk kecil tentang perusahaan Anda,
+
+00:03:33.080 --> 00:03:34.500
+lalu mengikuti jejak publik ke arah luar.
+
+00:03:35.120 --> 00:03:36.880
+Apa sebenarnya Microsoft Defender EASM,
+
+00:03:36.980 --> 00:03:39.840
+Microsoft Defender External Attack Service Management adalah layanan Microsoft
+
+00:03:39.840 --> 00:03:44.180
+untuk menemukan, memetakan, dan memantau bagian perusahaan Anda yang menghadap ke internet publik.
+
+00:03:44.780 --> 00:03:47.080
+Ini penjelasan yang panjang, jadi mari kita jabarkan dalam bahasa yang sederhan.
+
+00:03:47.620 --> 00:03:49.640
+External berarti di luar jaringan perusahaan Anda,
+
+00:03:50.060 --> 00:03:51.920
+di internet publik tempat siapa saja bisa melihat.
+
+00:03:51.920 --> 00:03:55.580
+Attack Service mengacu pada setiap titik publik yang bisa dijangkau,
+
+00:03:55.700 --> 00:03:58.080
+diperiksa, atau disalahgunakan oleh seseorang atau sesuatu.
+
+00:03:58.480 --> 00:04:00.660
+Dan manajemen berarti menjaga gambaran itu tetap mutakhir
+
+00:04:00.660 --> 00:04:03.500
+sehingga tim Anda dapat meninjaunya dan bertindak saat ada sesuatu yang membutuhkan perat.
+
+00:04:03.680 --> 00:04:04.880
+Kabungan ketiga kata tersebut,
+
+00:04:05.240 --> 00:04:08.220
+dan EASM memberi Anda pandangan luar terhadap jejak publik perusahaan Anda.
+
+00:04:08.700 --> 00:04:11.060
+Bayangkan seorang pemeriksa properti yang berjalan menyusuri dari internet.
+
+00:04:11.480 --> 00:04:13.920
+Mereka tidak memasuki setiap ruangan atau membaca setiap file di dalam.
+
+00:04:14.460 --> 00:04:17.220
+Sebaliknya, mereka hanya memeriksa bagian yang terlihat dari jalan.
+
+00:04:17.500 --> 00:04:20.000
+Pintu mana yang ada, tanda apa yang mengarah ke bisnis,
+
+00:04:20.000 --> 00:04:21.480
+jendela mana yang rusak,
+
+00:04:21.940 --> 00:04:25.500
+dan pintu penyimpanan lama mana yang masih terkunci namun tidak ada yang bertanggung jawab atasnya.
+
+00:04:26.400 --> 00:04:27.900
+Defender EASM bekerja yang sama segera dari.
+
+00:04:28.320 --> 00:04:30.460
+Layanan ini dapat menemukan domain-send subdomain
+
+00:04:30.460 --> 00:04:32.740
+seperti contoh SOCOM dan event contoh SOCOM,
+
+00:04:33.140 --> 00:04:35.920
+mengidentifikasi host yaitu sistem bernama yang terhubung ke alamat tersebut,
+
+00:04:36.280 --> 00:04:38.700
+serta memetakan alamat IP publik, halaman web, sertifikat,
+
+00:04:38.800 --> 00:04:40.660
+dan layanan internet yang ditautkan ke perusahaan Anda.
+
+00:04:41.420 --> 00:04:42.380
+Ambil contoh sertifikat,
+
+00:04:43.200 --> 00:04:44.760
+saat Anda mengunjungi situs web yang aman,
+
+00:04:44.760 --> 00:04:48.960
+peramban Anda meriksa sertifikat digital untuk membuktikan situs mana yang Anda akses dan melindungi koneksi tersebut.
+
+00:04:49.460 --> 00:04:53.160
+Namun, sertifikat juga meninggalkan petunjuk publik mengenai nama yang terhubung ke perusahaan,
+
+00:04:53.240 --> 00:04:55.660
+dan EASM menggunakan petunjuk tersebut sebagai bagian dari pandangannya.
+
+00:04:56.040 --> 00:04:57.560
+Layanan ini juga dapat menunjukkan koneksi yang penting.
+
+00:04:58.000 --> 00:05:00.260
+Domain perusahaan mungkin mengarah ke situs web yang terhubung ke host
+
+00:05:00.260 --> 00:05:03.480
+yang menggunakan alamat IP publik di mana sebuah layanan mungkin merespons.
+
+00:05:04.300 --> 00:05:06.240
+Melihat setiap item saja hanya memberi Anda daftar,
+
+00:05:06.380 --> 00:05:08.620
+tetapi melihat bagaimana mereka terhubung memberi Anda konteks.
+
+00:05:09.180 --> 00:05:10.540
+Banyak orang mendengar kata defender
+
+00:05:10.540 --> 00:05:14.140
+dan berasumsi EASM melindungi setiap perangkat atau memblokir setiap serangan.
+
+00:05:14.640 --> 00:05:15.720
+Namun, cara kerjanya tidak demikian.
+
+00:05:15.720 --> 00:05:18.580
+EASM tidak menggantikan firewall, menambal perangkat lunak lama,
+
+00:05:18.780 --> 00:05:20.700
+atau menggantikan antivirus di laptop, perlindungan email,
+
+00:05:21.080 --> 00:05:22.540
+atau pengaturan keamanan cloud.
+
+00:05:23.560 --> 00:05:25.020
+Berat alat tersebut menangani tugas yang berbeda.
+
+00:05:25.400 --> 00:05:26.580
+Firewall mengontrol lalu lintas,
+
+00:05:27.040 --> 00:05:28.600
+penambalan perbaiki masalah perangkat lunak,
+
+00:05:28.920 --> 00:05:30.940
+dan Microsoft Defender for Endpoint melindungi perangkat.
+
+00:05:31.760 --> 00:05:34.400
+EASM membantu Anda melihat apa yang dapat ditemukan oleh internet publik
+
+00:05:34.400 --> 00:05:36.860
+sebelum Anda memutuskan apa yang perlu diperbaiki, dihapus atau diawasi.
+
+00:05:37.000 --> 00:05:38.120
+Anda membutuhkan kedua pandangan tersebut.
+
+00:05:38.380 --> 00:05:40.340
+Alat di dalam perusahaan Anda dapat memberi tahu Anda
+
+00:05:40.340 --> 00:05:42.080
+tentang perangkat dan layanan yang sudah Anda kelola,
+
+00:05:42.080 --> 00:05:44.720
+tetapi EASM mulai dari luar dan mengajukan pertanyaan yang berbeda.
+
+00:05:45.300 --> 00:05:47.260
+Jika seseorang tidak tahu apapun tentang perusahaan Anda
+
+00:05:47.260 --> 00:05:48.920
+selain nama publiknya, apa yang bisa mereka temukan?
+
+00:05:49.660 --> 00:05:51.980
+Pandangan luar tersebut dapat mengungkap layanan yang terlewatkan
+
+00:05:51.980 --> 00:05:53.200
+oleh inventaris internal Anda,
+
+00:05:53.340 --> 00:05:55.740
+dan juga dapat mengonfirmasi bahwa aplikasi yang menghadap ke internet
+
+00:05:55.740 --> 00:05:57.800
+yang sudah Anda ketahui masih terlihat seperti yang Anda ketahui,
+
+00:05:57.860 --> 00:05:59.120
+masih terlihat seperti yang Anda ketahui sifat.
+
+00:05:59.400 --> 00:06:00.240
+Dan perbedaan itu penting.
+
+00:06:00.700 --> 00:06:02.060
+Daftar aset yang panjang dengan sendirinya
+
+00:06:02.060 --> 00:06:04.100
+bisa terasa seperti beban kerja tambahan, bukan keamanan.
+
+00:06:04.600 --> 00:06:06.680
+Bagian yang berguna berasal dari bagaimana Defender EASM
+
+00:06:06.680 --> 00:06:08.780
+mengubah petunjuk publik menjadi gambaran yang saling terhubung,
+
+00:06:08.880 --> 00:06:11.280
+kemudian membantu Anda memisahkan aset yang menjadi milik Anda dan buku.
+
+00:06:12.300 --> 00:06:14.920
+Bagaimana pekerja dari satu petunjuk yang diketahui menjadi sebuah peta?
+
+00:06:15.580 --> 00:06:16.840
+Jadi bagaimana Defender EASM
+
+00:06:16.840 --> 00:06:19.060
+menemukan hal-hal yang tidak pernah dimasukkan perusahaan Anda ke dalam-dalam?
+
+00:06:19.200 --> 00:06:20.040
+Semua berawal dari sebuah seat.
+
+00:06:20.460 --> 00:06:23.940
+Seat adalah informasi publik yang dikenal yang mengarahkan EASM ke perusahaan Anda.
+
+00:06:24.420 --> 00:06:25.380
+Ini bisa berupa domain,
+
+00:06:25.760 --> 00:06:27.320
+seperti contoso.com,
+
+00:06:27.540 --> 00:06:28.760
+alamat atau rentang IP publik,
+
+00:06:28.880 --> 00:06:30.080
+nama host, kontak email,
+
+00:06:30.080 --> 00:06:31.120
+nomor sistem otonom,
+
+00:06:31.300 --> 00:06:32.160
+atau disingkat ASN,
+
+00:06:32.480 --> 00:06:33.420
+atau nama perusahaan,
+
+00:06:33.420 --> 00:06:36.100
+yang ditemukan dalam detail pendaftaran domain publik.
+
+00:06:36.940 --> 00:06:37.920
+ASN terdengar teknis,
+
+00:06:38.060 --> 00:06:38.840
+namun idenya sederhana.
+
+00:06:39.520 --> 00:06:41.680
+Penyedia internet organisasi besar menggunakan ASN
+
+00:06:41.680 --> 00:06:43.500
+untuk mengidentifikasi jaringan yang mereka jalankan.
+
+00:06:43.880 --> 00:06:46.100
+Jadi jika perusahaan Anda memiliki sebagian dari jaringan publik,
+
+00:06:46.200 --> 00:06:48.320
+nomor tersebut dapat membantu mengarahkan penemuan ke tempat yang terlalu.
+
+00:06:48.620 --> 00:06:50.200
+Anda tidak memerlukan setiap seat sebelum mulai.
+
+00:06:50.580 --> 00:06:52.060
+Faktanya itu justru oleh meleset dari tujuan.
+
+00:06:52.420 --> 00:06:55.100
+Anda memberikan petunjuk yang sudah dipercaya kepada Defender EASM
+
+00:06:55.100 --> 00:06:57.400
+dan sistem ini menggunakan koneksi publik di sekitar petunjuk tersebut
+
+00:06:57.400 --> 00:06:58.200
+untuk membangun gambar.
+
+00:06:58.500 --> 00:07:00.200
+Bayangkan Anda mengetahui satu alamat situs web.
+
+00:07:00.200 --> 00:07:04.120
+Alamat tersebut mungkin mengungkapkan subdomain seperti portal contoso.com
+
+00:07:04.120 --> 00:07:06.700
+dan sertifikat publik yang terhubung ke subdomain tersebut
+
+00:07:06.700 --> 00:07:07.520
+mungkin berisi nama lain.
+
+00:07:08.700 --> 00:07:10.720
+Salah satu nama tersebut dapat menunjuk ke host
+
+00:07:10.720 --> 00:07:12.300
+yang mungkin terhubung ke alamat IP publik
+
+00:07:12.300 --> 00:07:15.000
+tempat layanan web atau layanan lain yang menghadap internet berespons.
+
+00:07:15.520 --> 00:07:16.520
+Setiap petunjuk berikutnya,
+
+00:07:17.160 --> 00:07:18.820
+Microsoft menyebut ini sebagai penemuan rekursif.
+
+00:07:19.380 --> 00:07:21.420
+Sederhananya, EASM menemukan hubungan publik,
+
+00:07:21.560 --> 00:07:22.480
+memeriksa ke mana arahnya,
+
+00:07:22.680 --> 00:07:24.140
+lalu terus mengikuti informasi yang terhubung
+
+00:07:24.140 --> 00:07:26.280
+untuk mengetahui apa yang kemungkinan besar milik perusahaan Anda.
+
+00:07:27.260 --> 00:07:28.720
+Sistem ini tidak memerlukan akun pengepulsaan.
+
+00:07:28.720 --> 00:07:31.680
+Sistem ini menggunakan informasi yang sudah muncul di internet publik
+
+00:07:31.680 --> 00:07:34.760
+seperti catatan domain, sertifikat, nama host, konten web,
+
+00:07:35.120 --> 00:07:37.120
+dan perilaku publik dari layanan.
+
+00:07:38.440 --> 00:07:39.620
+Ini adalah jenis petunjuk yang sama
+
+00:07:39.620 --> 00:07:41.660
+yang dapat digunakan oleh peneliti luar atau penyerang
+
+00:07:41.660 --> 00:07:42.620
+untuk membangun sebuah peta.
+
+00:07:42.940 --> 00:07:44.940
+Namun, menemukan koneksi tidak secara otomatis
+
+00:07:44.940 --> 00:07:46.920
+membuktikan kepemilikan dan bagian itu sangat penting.
+
+00:07:47.620 --> 00:07:49.760
+Alamat IP publik mungkin milik penyedia cloud bersama,
+
+00:07:50.440 --> 00:07:52.580
+sertifikat dapat menyertakan nama untuk beberapa pelanggan,
+
+00:07:52.840 --> 00:07:55.040
+dan situs web mungkin menggunakan layanan yang dijalankan oleh pemas.
+
+00:07:55.040 --> 00:07:59.160
+Defender EASM membantu Anda menyelidiki hubungan tersebut,
+
+00:07:59.380 --> 00:08:01.160
+namun tim Anda tetap harus memutuskan
+
+00:08:01.160 --> 00:08:02.680
+apa yang sebenarnya milik perusahaan Anda.
+
+00:08:03.580 --> 00:08:05.520
+Pikirkan tentang bisnis yang menggunakan agensi web
+
+00:08:05.520 --> 00:08:06.540
+untuk kampanye singkat.
+
+00:08:06.940 --> 00:08:09.440
+Domain kampanye mungkin menunjuk ke sistem yang dimiliki oleh agensi,
+
+00:08:09.600 --> 00:08:10.960
+jadi beberapa bagian adalah milik Anda,
+
+00:08:11.080 --> 00:08:11.900
+beberapa milik agensi,
+
+00:08:12.040 --> 00:08:13.000
+dan beberapa milik agensi,
+
+00:08:13.080 --> 00:08:15.100
+dan beberapa adalah layanan bersama yang digunakan banyak pelanggan.
+
+00:08:15.100 --> 00:08:17.140
+Memperlakukan setiap item terkait sebagai aset Anda
+
+00:08:17.140 --> 00:08:18.740
+akan menciptakan kebisingan dan kebingungan.
+
+00:08:18.900 --> 00:08:20.260
+Jadi EASM memberi Anda titik awal
+
+00:08:20.260 --> 00:08:21.600
+untuk percakapan kepemilikan tersebut.
+
+00:08:21.600 --> 00:08:24.080
+Anda dapat membuat grup penemuan agar pencarian tetap terfokus.
+
+00:08:24.620 --> 00:08:26.660
+Grup penemuan dapat mencakup nama utama perusahaan Anda,
+
+00:08:26.940 --> 00:08:29.180
+grup lain dapat berfokus pada merek atau unit bisnis baru,
+
+00:08:29.520 --> 00:08:31.220
+dan Anda juga dapat membangun grup di sekitar domain
+
+00:08:31.220 --> 00:08:32.600
+dan rentang IP publik yang sudah dikenal.
+
+00:08:33.200 --> 00:08:35.080
+Pendekatan tersebut membantu saat perusahaan besar
+
+00:08:35.080 --> 00:08:36.680
+memiliki tim dan layanan publik yang terpisah.
+
+00:08:37.400 --> 00:08:38.760
+Alih-alih satu tumpukan hasil yang besar,
+
+00:08:38.880 --> 00:08:40.760
+Anda bisa mengajukan pertanyaan yang lebih terfokus.
+
+00:08:41.180 --> 00:08:43.480
+Apa yang ditampilkan internet publik untuk merek ini?
+
+00:08:43.880 --> 00:08:45.160
+Apa yang berubah di sekitar unit bisnis ini?
+
+00:08:45.880 --> 00:08:48.740
+Dan aset mana yang terhubung ke domain yang digunakan tim produk ini?
+
+00:08:48.740 --> 00:08:52.240
+Anda juga dapat mengecualikan item yang Anda tahu tidak termasuk dalam inventaris.
+
+00:08:52.800 --> 00:08:54.200
+Itu tidak menghapus setatan publiknya.
+
+00:08:54.520 --> 00:08:56.460
+Hal itu hanya menjaga tampilan kerja Anda tetap rapi
+
+00:08:56.460 --> 00:08:58.900
+agar tim dapat meluangkan waktu pada aset yang benar-benar bisa mereka keluar.
+
+00:08:59.340 --> 00:09:00.860
+Penemuan juga bukan pekerjaan satu kali.
+
+00:09:01.320 --> 00:09:03.800
+Perusahaan bisa meluncurkan layanan publik baru pada hari Senin,
+
+00:09:04.060 --> 00:09:05.460
+mengubah pengaturan cloud pada hari Rabu,
+
+00:09:05.560 --> 00:09:07.860
+dan menghentikan situs pada hari Jumat tanpa menghapus setiap referensi publik.
+
+00:09:08.380 --> 00:09:10.340
+Jejak publik berubah karena bisnis berubah,
+
+00:09:10.520 --> 00:09:14.480
+jadi jadwal penemuan mingguan yang berulang adalah titik awal yang masuk akal bagi banyak organisasi.
+
+00:09:14.480 --> 00:09:17.780
+Anda juga bisa menjalankan penemuan sekali untuk mendapatkan snapshot,
+
+00:09:17.920 --> 00:09:20.500
+tetapi penemuan rutin menjaga inventaris tetap terhubung dengan kenyataan.
+
+00:09:20.820 --> 00:09:22.940
+Beni baru bisa mengarah ke cabang informasi publik baru,
+
+00:09:23.200 --> 00:09:26.220
+dan boom, seringkali disitulah tim menemukan sesuatu yang tidak mereka duga.
+
+00:09:26.940 --> 00:09:28.960
+Bukan karena Defender EAS yang membuat aset tersebut,
+
+00:09:29.080 --> 00:09:32.560
+tetapi karena ia menghubungkan petunjuk yang ada secara terpisah sampai seseorang melihatnya bersama-sama.
+
+00:09:32.960 --> 00:09:34.380
+Namun penemuan hanya memberi Anda petanya.
+
+00:09:35.260 --> 00:09:38.840
+Sebuah peta bisa menunjukkan ratusan domain, alamat IP, sertifikat, dan layanan.
+
+00:09:39.520 --> 00:09:40.220
+Pertanyaan lebih sulit.
+
+00:09:41.140 --> 00:09:42.580
+Temuan mana yang perlu diperhatikan terlebih dahulu?
+
+00:09:42.580 --> 00:09:44.780
+Dan apa yang harus dilakukan tim Anda terhadap memuntus?
+
+00:09:45.400 --> 00:09:48.040
+Dari inventaris ketindakan, apa yang EAS membantu untuk Anda temukan?
+
+00:09:48.640 --> 00:09:52.360
+Jadi setelah Defender EAS membangun inventaris, Anda perlu memperlakukannya sebagai catatan hidup.
+
+00:09:52.740 --> 00:09:53.460
+Itu bukan jawaban akhir.
+
+00:09:53.980 --> 00:09:58.300
+Beberapa item bersifat baru menunjukkan apa yang dilihat EASM sebagai bagian dari jejak publik Anda saat ini.
+
+00:09:58.740 --> 00:09:59.640
+Yang lain bersifat historis.
+
+00:10:00.040 --> 00:10:01.540
+Item tersebut sempat terlihat pada suatu waktu,
+
+00:10:01.660 --> 00:10:03.740
+tetapi mungkin tidak lagi merespons atau terhubung dengan cara yang saya.
+
+00:10:03.920 --> 00:10:05.800
+Meski begitu, catatan alamat tersebut masih memiliki tujuan.
+
+00:10:06.200 --> 00:10:10.380
+Bayangkan sebuah insiden dimulai dengan nama domain mencurigakan atau alamat IP yang ditemukan di log.
+
+00:10:10.380 --> 00:10:15.200
+Catatan historis dapat memberitahu Anda bahwa alamat ini pernah terhubung ke layanan bisnis lama,
+
+00:10:15.420 --> 00:10:17.500
+meskipun layanan itu sudah hilang berbulan-bulan lalu.
+
+00:10:18.060 --> 00:10:20.340
+Itu membantu tim Anda mencari tahu siapa yang menggunakannya,
+
+00:10:20.500 --> 00:10:22.680
+apa fungsinya, dan apakah sistem terkait mungkin masih ada.
+
+00:10:23.280 --> 00:10:25.700
+Inventaris juga menjaga tautan antara item tetap terlihat.
+
+00:10:26.160 --> 00:10:27.740
+Nama domain mungkin terhubung ke sebuah sertifikat.
+
+00:10:28.100 --> 00:10:29.980
+Sertifikat itu mungkin terhubung ke beberapa nama host.
+
+00:10:30.520 --> 00:10:33.040
+Host host tersebut bisa mengarah ke alamat IP publik dan layanan.
+
+00:10:33.160 --> 00:10:37.140
+Saat Anda melihat rantai tersebut, Anda berhenti memperlakukan setiap hasil sebagai detail teknis saja.
+
+00:10:37.260 --> 00:10:38.320
+Anda bisa mengajukan pertanyaan dulu.
+
+00:10:38.320 --> 00:10:41.340
+Apakah halaman login publik ini milik tim yang sama dengan situs web utama?
+
+00:10:41.840 --> 00:10:43.760
+Apakah sertifikat ini merujuk pada nama produk lama?
+
+00:10:44.540 --> 00:10:47.220
+Apakah layanan yang terbuka ini bagian dari pengaturan cloud resmi
+
+00:10:47.220 --> 00:10:49.020
+atau seseorang meninggalkannya setelah pengujian?
+
+00:10:49.580 --> 00:10:50.600
+Disitulah observasi berperhatian.
+
+00:10:50.860 --> 00:10:53.820
+Observasi adalah sesuatu yang diperhatikan defender EASM yang mungkin perlu ditinjau.
+
+00:10:54.200 --> 00:10:57.200
+Bisa jadi subdomain yang terlupakan, halaman web lama yang masih muncul daring,
+
+00:10:57.440 --> 00:10:59.560
+layanan akses jarak jauh yang terbuka ke internet publik,
+
+00:10:59.680 --> 00:11:02.040
+atau pilihan pengaturan yang tidak sesuai dengan aturan perusahaan Anda.
+
+00:11:02.520 --> 00:11:03.820
+Sertifikat juga memerlukan perhatian.
+
+00:11:04.120 --> 00:11:06.880
+Sertifikat yang kedaluarsa dapat menghentikan pembuatan situs web dengan benar
+
+00:11:06.880 --> 00:11:08.420
+dan melimbulkan peringatan bagi pengaturan.
+
+00:11:08.420 --> 00:11:11.600
+Sertifikat yang akan segera kedaluarsa memberi pemilik waktu untuk memperbaruinya
+
+00:11:11.600 --> 00:11:13.820
+sebelum pelanggan atau staff menemui layanan yang rusak.
+
+00:11:14.420 --> 00:11:16.680
+Namun EASM tidak hanya mengumpulkan nama dan tanggal teknis.
+
+00:11:17.300 --> 00:11:20.760
+Microsoft menggunakan teknologi pengguna virtual untuk mengunjungi kembali konten web publik
+
+00:11:20.760 --> 00:11:22.500
+dan memeriksa perilaku halaman dari luar.
+
+00:11:23.160 --> 00:11:25.320
+Anggap saja seperti pengunjung baru yang tiba di situs
+
+00:11:25.320 --> 00:11:28.300
+daripada hanya mengandalkan catatan lama dari beberapa bulan lalu.
+
+00:11:28.640 --> 00:11:30.480
+Hal itu dapat menunjukkan apakah halaman berubah,
+
+00:11:30.620 --> 00:11:33.240
+apakah masih dimuat, dan konten atau perilaku publik apa yang dieksposnya.
+
+00:11:33.240 --> 00:11:37.100
+EASM memberikan bukti terkini kepada tim keamanan saat mereka menyelidiki aset yang menghadap ke web.
+
+00:11:37.420 --> 00:11:38.000
+Namun inilah masalah.
+
+00:11:38.380 --> 00:11:39.600
+Kebanyakan orang melakukan kesalahan beri.
+
+00:11:39.980 --> 00:11:42.700
+Mereka melihat daftar temuan yang panjang dan menganggap setiap item sama mendesak.
+
+00:11:43.180 --> 00:11:45.700
+Hal itu menciptakan antrean yang tidak mungkin diselesaikan oleh siapapun secara.
+
+00:11:46.000 --> 00:11:48.320
+Aset publik memerlukan konteks sebelum menjadi prioritas.
+
+00:11:48.760 --> 00:11:50.420
+Pertama, tanyakan seberapa tereksposasi tersebut.
+
+00:11:50.880 --> 00:11:54.240
+Halaman administrasi publik memerlukan perhatian lebih daripada halaman informasi sederhana.
+
+00:11:54.880 --> 00:11:57.400
+Kemudian tanyakan apakah ada kelemahan yang diketahui atau pengaturan yang tidak aman.
+
+00:11:57.680 --> 00:11:58.940
+Setelah itu, lihat kepentingan bisnisnya.
+
+00:12:03.240 --> 00:12:05.740
+Terakhir, cari pemilik.
+
+00:12:06.180 --> 00:12:10.020
+Tanpa pemilik yang ditunjuk, teman seringkali berpindah di satu tim ke tim lain sampai tidak ada yang memperbaikinya.
+
+00:12:10.700 --> 00:12:15.700
+Kepemilikan mengubah observasi teknis menjadi pekerjaan yang dapat diterima, diubah, dihapus, atau dijelaskan oleh seseorang.
+
+00:12:16.140 --> 00:12:19.360
+Ambil contoh umum, tim pemasaran meluncurkan situs kampanye untuk produkter.
+
+00:12:19.780 --> 00:12:22.360
+Kampanye berakhir satu bulan kemudian, tetapi situs tersebut tetap daring.
+
+00:12:22.980 --> 00:12:24.520
+Agensi yang membangunnya telah beralih ke proyek lain.
+
+00:12:24.900 --> 00:12:29.180
+Pemimpun peragian tipran situs tersebut menjalankan versi perangkat lunak web yang lebih lama
+
+00:12:29.180 --> 00:12:30.800
+dan masih menampilkan halaman masuk publik.
+
+00:12:30.800 --> 00:12:31.980
+Mungkin belum ada masalah yang terjadi.
+
+00:12:32.420 --> 00:12:34.620
+Tetap saja, ini adalah jenis aset yang memerlukan keputusan.
+
+00:12:34.840 --> 00:12:35.580
+Apakah masih diperlukan?
+
+00:12:35.900 --> 00:12:36.380
+Siapa miliknya?
+
+00:12:36.660 --> 00:12:37.760
+Bisakah perangkat lunaknya diperbar?
+
+00:12:38.020 --> 00:12:41.000
+Haruskah halaman masuk tetap publik atau haruskah situs tersebut diturunkan sepenuhnya?
+
+00:12:41.160 --> 00:12:42.360
+Jalur tindakan bisa tetap sederhana.
+
+00:12:42.720 --> 00:12:44.180
+Pastikan siapa pemilik aset tersebut.
+
+00:12:44.360 --> 00:12:47.780
+Putuskan apakah aset itu milik perusahaan Anda dan apakah masih memiliki tujuan bisnis.
+
+00:12:48.160 --> 00:12:52.100
+Lalu perbaiki masalahnya, hapus asetnya, hapus asetnya, atau terus pantau jika harus tetap publik.
+
+00:12:52.460 --> 00:12:55.800
+Catat keputusan tersebut agar orang berikutnya tidak perlu memulai investigasi yang sama lagi.
+
+00:12:55.800 --> 00:13:00.240
+Tidak setiap penemuan adalah keadaan darurat, dan tidak setiap layanan publik harus dihilangkan.
+
+00:13:00.920 --> 00:13:04.840
+Situs web, portal pelanggan, dan layanan email publik Anda ada karena orang perlu menjangkaunya.
+
+00:13:05.360 --> 00:13:06.460
+Tujuannya adalah kendali.
+
+00:13:06.900 --> 00:13:11.340
+Anda ingin setiap aset yang terlihat memiliki alasan keberadaan orang atau tim yang bertanggung jawab,
+
+00:13:11.480 --> 00:13:12.780
+serta tingkat pelindungan yang tepat.
+
+00:13:13.260 --> 00:13:17.100
+Setelah catatan eksternal itu ada, ia dapat melakukan lebih dari sekadar mendukung satu tinjauan keamanan.
+
+00:13:17.280 --> 00:13:19.920
+Catatan tersebut dapat beri informasi kepada tim yang sudah menanggapi peringatan
+
+00:13:19.920 --> 00:13:21.740
+dan mengelola risiko di seluruh alat keamanan Microsoft.
+
+00:13:22.180 --> 00:13:23.980
+Bagaimana EASM cocok dengan Microsoft Security?
+
+00:13:23.980 --> 00:13:28.740
+Defender EASM menjadi lebih berguna saat terhubung dengan pekerjaan keamanan yang sudah dilakukan tim Anda.
+
+00:13:29.140 --> 00:13:31.140
+Anggaplah ini sebagai patroli luar di sekitar perusahaan Anda.
+
+00:13:31.540 --> 00:13:33.780
+Alat ini mengawasi apa yang dapat dijangkau internet publik,
+
+00:13:33.900 --> 00:13:37.840
+sementara alat keamanan Microsoft lainnya membantu melindungi orang, perangkat, email, dan layanan cloud
+
+00:13:37.840 --> 00:13:40.160
+dibalik layanan cloud dibalik layanan yang menghadap ke publik tersebut.
+
+00:13:41.460 --> 00:13:44.500
+Microsoft Defender for Endpoint berfokus pada perangkat seperti laptop dan server.
+
+00:13:45.340 --> 00:13:48.860
+Microsoft Defender for Office 365 membantu melindungi email dan kolaborasi.
+
+00:13:49.360 --> 00:13:53.260
+Microsoft Defender for Cloud membantu tim menemukan dan mengelola masalah keamanan
+
+00:13:53.260 --> 00:13:54.100
+dalam beban keja cloud.
+
+00:13:54.620 --> 00:13:56.340
+Defender EASM menambahkan perspektif yang berbeda.
+
+00:13:56.660 --> 00:13:59.640
+Alat ini mempertanyakan apa yang terlihat sebelum penyerang mencapai sistem tersebut.
+
+00:14:00.260 --> 00:14:01.720
+Identitas juga termasuk dalam gambarannya.
+
+00:14:02.180 --> 00:14:04.720
+Enter ID adalah meja resepsionis untuk identitas digital Anda.
+
+00:14:05.240 --> 00:14:06.700
+Layanan ini mengelola siapa yang masuk,
+
+00:14:06.860 --> 00:14:09.300
+apa yang dapat mereka akses, dan bagaimana akun buktikan siapa mereka.
+
+00:14:09.920 --> 00:14:12.500
+Jika aplikasi yang terekspos menggunakan proses masuk perusahaan,
+
+00:14:12.500 --> 00:14:14.240
+tim keamanan mungkin perlu memahami kedua sisi,
+
+00:14:14.920 --> 00:14:16.760
+yakni aplikasi publik yang dapat dijangkau,
+
+00:14:16.980 --> 00:14:19.640
+seseorang, dan kontrol identitas yang melindungi akses setelah mereka tiba.
+
+00:14:20.180 --> 00:14:21.440
+Alat-alat ini tidak saling bersaing.
+
+00:14:21.900 --> 00:14:23.540
+Alat-alat ini mencakup bagian-bagian berbeda dari pesannya.
+
+00:14:24.440 --> 00:14:27.340
+Microsoft Security Exposure Management menyatukan pandangan-pandangan ini lebih dekat.
+
+00:14:27.800 --> 00:14:29.820
+Ini memberikan gambaran yang lebih luas bagi tim keamanan
+
+00:14:29.820 --> 00:14:31.760
+mengenai eksposur di seluruh produk keamanan Microsoft,
+
+00:14:32.080 --> 00:14:34.500
+sehingga mereka dapat melihat melampaui satu peringatan atau satu perangkat
+
+00:14:34.500 --> 00:14:36.580
+dan melampaui satu perangkat dan melihat timan risiko saling terhubung.
+
+00:14:36.580 --> 00:14:39.660
+Misalnya, server yang menghadap publik mungkin muncul di Defender EASM,
+
+00:14:39.740 --> 00:14:42.640
+sementara data keamanan cloud menunjukkan bagaimana server tersebut disiapkan.
+
+00:14:42.980 --> 00:14:44.920
+Tim keamanan dapat menggunakan kedua informasi tersebut
+
+00:14:44.920 --> 00:14:46.660
+saat memutuskan apa yang harus diperbaiki terlebih dahulu.
+
+00:14:47.600 --> 00:14:51.440
+EASM juga dapat mengirimkan temuannya ke tempat tim mencari dan menyelidiki data keamanan.
+
+00:14:52.240 --> 00:14:54.540
+Melalui koneksi data, Anda dapat mengekspor data aset,
+
+00:14:54.860 --> 00:14:56.480
+wawasan permukaan serangan, atau keduanya.
+
+00:14:57.860 --> 00:15:01.400
+Data aset berarti item yang ditemukan seperti domain, host, alamat IP, dan layanan.
+
+00:15:02.540 --> 00:15:06.340
+Wawasan permukaan serangan berarti pengamatan risiko yang terkait dengan item-item tersebut.
+
+00:15:06.680 --> 00:15:08.140
+Salah satu tujuannya adalah log analytics.
+
+00:15:08.400 --> 00:15:11.680
+Log analytics adalah tempat Anda menyimpan dan mencari data dari layanan Microsoft.
+
+00:15:11.680 --> 00:15:15.580
+Tim keamanan dapat menggunakannya untuk mengajukan pertanyaan di berbagai sumber,
+
+00:15:15.980 --> 00:15:17.940
+daripada membuka alat terpisah untuk setiap jawaban.
+
+00:15:18.700 --> 00:15:20.200
+Tujuan lainnya adalah Azure Data Explorer.
+
+00:15:20.840 --> 00:15:24.120
+Ini dibuat untuk tim yang perlu menyimpan dan membuat query data dalam jumlah besar,
+
+00:15:24.520 --> 00:15:26.640
+dengan cepat terutama saat mereka ingin membuat laporan sendiri
+
+00:15:26.640 --> 00:15:28.340
+atau menggabungkan data EASM dengan catatan lain.
+
+00:15:28.720 --> 00:15:30.660
+Microsoft Sentinel juga dapat menggunakan data yang di ekspor tersebut.
+
+00:15:31.020 --> 00:15:33.140
+Sentinel adalah platform operasi keamanan dari Microsoft.
+
+00:15:33.400 --> 00:15:35.400
+Platform ini mengumpulkan sinyal keamanan,
+
+00:15:35.480 --> 00:15:36.860
+membantu analis menyelidiki insiden,
+
+00:15:36.980 --> 00:15:39.040
+dan dapat memicu tindakan tindak lanjut melalui playbook.
+
+00:15:39.040 --> 00:15:41.960
+Saat temuan EASM muncul bersama peringatan dan log,
+
+00:15:42.360 --> 00:15:44.780
+analis dapat dengan cepat memeriksa apakah suatu insiden,
+
+00:15:45.040 --> 00:15:46.300
+melibatkan aset yang menghadap publik,
+
+00:15:46.420 --> 00:15:47.400
+apalagi yang terhubung dengannya,
+
+00:15:47.580 --> 00:15:49.540
+dan apakah aset tersebut sudah memiliki masalah yang diketahui.
+
+00:15:50.100 --> 00:15:52.080
+Hal itu dapat mengurangi spekulasi selama investigasi.
+
+00:15:52.520 --> 00:15:54.840
+Security Copilot menambahkan cara lain untuk bekerja dengan data-data.
+
+00:15:55.460 --> 00:15:56.920
+Alih mencari melalui daftar secara manual,
+
+00:15:57.100 --> 00:15:58.820
+Anda dapat mengajukan pertanyaan dalam bahasa sederhana.
+
+00:15:59.500 --> 00:16:02.460
+Anda mungkin bertanya aset apa yang menghadap internet yang terhubung ke domain tertentu,
+
+00:16:02.700 --> 00:16:04.440
+pengamatan apa yang ada untuk layanan publik,
+
+00:16:04.440 --> 00:16:07.760
+atau di mana host yang baru ditemukan cocok dengan jejak publik perusahaan.
+
+00:16:09.300 --> 00:16:11.420
+Copilot tidak menggantikan kebutuhan akan tinjauan manusia.
+
+00:16:11.880 --> 00:16:14.420
+Copilot membantu tim mendapatkan pertanyaan yang tetap lebih cepat,
+
+00:16:14.500 --> 00:16:17.660
+sementara orang yang bertanggung jawab atas keamanan tetap mengutuskan apa arti temuan tersebut
+
+00:16:17.660 --> 00:16:18.780
+dan tindakan apa yang masuk akal.
+
+00:16:19.120 --> 00:16:20.760
+Anda tidak memerlukan setiap koneksi seri perang.
+
+00:16:20.900 --> 00:16:23.520
+Mulailah dengan menjadikan tampilan luar sebagai bagian dari tunitas keamanan reguler Anda,
+
+00:16:23.600 --> 00:16:25.800
+kemudian biarkan prosesnya menjadi lebih berguna seiring dengan meningkatnya inventaris,
+
+00:16:25.900 --> 00:16:27.380
+catatan kepemilikan, inventaris, catatan kepemilikan,
+
+00:16:27.460 --> 00:16:29.180
+dan alur kerja insiden Anda, dan alur kerja insiden Anda.
+
+00:16:29.180 --> 00:16:30.120
+Rencana awal yang sederhana.
+
+00:16:30.740 --> 00:16:32.180
+Mulailah dengan apa yang sudah Anda ketahui,
+
+00:16:32.400 --> 00:16:34.780
+domain utama perusahaan Anda, dan tentang IP publik yang disetujui.
+
+00:16:35.080 --> 00:16:38.180
+Jika Anda mengetahui nama publik yang digunakan oleh merek produk atau unit bisnis,
+
+00:16:38.280 --> 00:16:39.500
+tambahkan juga nama-nama tersebut.
+
+00:16:39.580 --> 00:16:42.100
+Buat grup penemuan dan biarkan inventaris terbangun seiring waktu.
+
+00:16:42.820 --> 00:16:45.460
+Hasil pertama akan menyertakan item yang langsung dikenali tim Anda,
+
+00:16:45.540 --> 00:16:47.820
+ditambah beberapa aset yang perlu diperiksa lebih dekat.
+
+00:16:48.200 --> 00:16:49.700
+Sekarang dibatkan orang yang tepat dan tinjauan tersebut,
+
+00:16:50.100 --> 00:16:51.480
+tim situs web Anda mengetahui halaman pop.
+
+00:16:51.600 --> 00:16:53.300
+Tim clot Anda mengenali host sebut.
+
+00:16:53.780 --> 00:16:55.580
+Duff jaringan dapat mengidentifikasi alamat IP.
+
+00:16:55.580 --> 00:16:57.540
+Tim keamanan membantu menilai paparannya.
+
+00:16:57.900 --> 00:17:00.800
+Masuk mungkin perlu mengonfirmasi apakah mereka menjalankan bagian dari layanan tersebut.
+
+00:17:01.060 --> 00:17:01.920
+Labli hasilnya dengan jelas.
+
+00:17:02.400 --> 00:17:05.880
+Tandai sebagai milik sendiri, bersama tidak lagi diperlukan atau diluar kendali perusahaan.
+
+00:17:06.320 --> 00:17:08.620
+Keputusan sederhana itu menghentikan aset tak dikenal sama
+
+00:17:08.620 --> 00:17:10.340
+agar tidak muncul kembali sebagai misteri setiap beberapa.
+
+00:17:11.140 --> 00:17:13.460
+Tetapkan jadwal permohon reguler dan rapetin jauan rutin,
+
+00:17:13.620 --> 00:17:15.340
+lalu ubah temuan menjadi tindakan kecil.
+
+00:17:16.140 --> 00:17:18.300
+Tutup layanan terbuka yang seharusnya tidak publik,
+
+00:17:18.560 --> 00:17:20.200
+perbarui sertifikat sebelum kendali warsa,
+
+00:17:20.360 --> 00:17:22.120
+atau hapus situs yang tidak lagi perlu daring.
+
+00:17:22.120 --> 00:17:27.760
+Pilih waktu, tim Anda akan lebih jarang terkejut saat layanan publik baru muncul atau insiden terjadi.
+
+00:17:28.620 --> 00:17:32.480
+Microsoft Defender EISM membantu Anda melihat bagian perusahaan yang menghadap publik
+
+00:17:32.480 --> 00:17:34.800
+sebelum penyerang menjadikan aset yang terabaikan sebagai target.
+
+00:17:35.420 --> 00:17:37.060
+Anggap saja ini seperti mengawasi bagian luar gedungan.
+
+00:17:37.560 --> 00:17:39.620
+Anda ingin tahu apa yang terpapar sebelum orang lain mengetahui.
+
+00:17:39.940 --> 00:17:40.620
+Ini tantangan sederhana.
+
+00:17:41.220 --> 00:17:43.260
+Tuliskan tiga domain publik yang digunakan perusahaan Anda.
+
+00:17:43.840 --> 00:17:45.820
+Untuk setiap domain, tanyakan siapa pemiliknya,
+
+00:17:45.960 --> 00:17:49.020
+mengapa harus daring, dan siapa yang akan memperbaikinya jika terjadi perubahan besok.
+
+00:17:49.020 --> 00:17:50.960
+Latihan itu akan mengungkapkan di mana celahnya.
+
+00:17:50.960 --> 00:17:52.420
+Untuk wawasan berikutnya,
+
+00:17:52.620 --> 00:17:56.900
+terus bangun gambaran keamanan Microsoft secara menyeluruh dengan Defender dan Microsoft Security Exposure Management.
+
+00:17:57.740 --> 00:18:00.000
+Tampilan publik memberi tahu Anda apa yang bisa ditemukan orang asing.
+
+00:18:00.420 --> 00:18:03.280
+Alat wawasan membantu Anda memahami apa saja yang dapat dijangkau oleh raya nampak begitu.

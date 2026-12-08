@@ -1,0 +1,643 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:05.820
+Bem-vindo ao podcast M3C5FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:06.440 --> 00:00:11.940
+O Azure opera mais de 70 regiões, e cada uma que suporta as zonas esconde pelo menos 3 prédios separados dentro dela.
+
+00:00:12.620 --> 00:00:16.960
+A maioria de nós assume que colocar um aplicativo na nuvem ou mantém funcionando, não importa o que, mas não é assim que funciona.
+
+00:00:17.720 --> 00:00:23.260
+Bem-vindo ao podcast M3C5FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:24.060 --> 00:00:27.900
+Hoje vamos explicar as zonas de disponibilidade do Azure para iniciantes em termos simples.
+
+00:00:27.900 --> 00:00:34.520
+Ao final você saberá como zonas, conjuntos de disponibilidade e pares de regiões se encaixam e porque o tempo de atividade é uma escolha de design.
+
+00:00:35.580 --> 00:00:36.700
+Regiões do Panorama Geral
+
+00:00:36.700 --> 00:00:40.560
+Comece pela peça mais simples, pois tudo o que veremos neste episódio está contido nela.
+
+00:00:41.180 --> 00:00:46.920
+Uma região do Azure é um grupo de data centers conectados por links de rede privada rápidos, geralmente localizados em uma grande área urbana.
+
+00:00:47.480 --> 00:00:49.880
+A Microsoft possui mais de 70 dessas regiões ao redor do mundo.
+
+00:00:50.280 --> 00:00:55.080
+Cada uma reside dentro de uma geografia que é basicamente um limite de residência de dados, como nos Estados Unidos ou Europa.
+
+00:00:55.080 --> 00:00:58.860
+Escolher uma região define duas coisas de uma vez, e ambas são importantes.
+
+00:00:59.260 --> 00:01:01.680
+Ela decide o quão perto você estará das pessoas que usam seu aplicativo.
+
+00:01:02.340 --> 00:01:06.300
+A distância gera atraso, e o atraso é o que torna o aplicativo lento para quem está esperando por ele.
+
+00:01:07.080 --> 00:01:10.040
+Ela também decide se seus dados têm permissão para residir naquele local.
+
+00:01:10.700 --> 00:01:16.280
+Muitas organizações têm regras rígidas sobre onde os dados dos clientes podem ficar, e algumas regiões existem apenas para cumprir essas regras.
+
+00:01:16.280 --> 00:01:22.000
+Uma forma simples de entender é imaginar a região como uma cidade, e a geografia como o país ao qual essa cidade pertence.
+
+00:01:22.760 --> 00:01:27.580
+A localização oferece velocidade e conformidade, e ambas valem dinheiro real para um negócio ou para um negócio.
+
+00:01:27.920 --> 00:01:34.500
+Toda a geografia possui pelo menos uma região que oferece zonas, e significa que quase sempre há uma maneira de obter essa proteção perto das pessoas que você atende.
+
+00:01:35.100 --> 00:01:38.500
+O que a localização não faz é manter nada funcionando quando algo dentro dela quebra.
+
+00:01:39.040 --> 00:01:41.620
+Essa lacuna é exatamente o que o restante deste episódio preenche.
+
+00:01:41.620 --> 00:01:49.200
+Então, quando alguém pergunta qual região escolher, a resposta honesta é que depende dos seus usuários, das suas regras de dados e dos recursos que a região oferece.
+
+00:01:49.940 --> 00:01:52.220
+Acertando esses três pontos, o restante do seu design se torna mais fácil.
+
+00:01:52.720 --> 00:01:54.200
+Você já escolheu o terreno onde vai construir.
+
+00:01:55.320 --> 00:01:57.020
+Dentro de uma região, as zonas de disponibilidade.
+
+00:01:57.640 --> 00:02:01.700
+Uma região não é um único prédio gigante, e esse fato é a origem das zonas de disponibilidade.
+
+00:02:02.500 --> 00:02:07.100
+O Azure pega uma região e a divide em grupos separados de data centers, chamados zonas de disponibilidade.
+
+00:02:07.660 --> 00:02:10.440
+Cada zona funciona com sua própria energia, seu próprio resfriamento e sua própria rede.
+
+00:02:10.440 --> 00:02:15.300
+Se uma zona perde energia, as outras continuam operando porque nada crítico é compartilhado entre elas.
+
+00:02:15.840 --> 00:02:17.960
+A distância entre as zonas é escolhida com muito cuidado.
+
+00:02:18.760 --> 00:02:22.320
+Elas geralmente ficam a alguns quilômetros de distância e quase sempre a cerca de 100 quilômetros uma da outra.
+
+00:02:22.820 --> 00:02:28.820
+Isso é perto o suficiente para a comunicação rápida e longe o bastante para que uma tempestade ou falha local dificilmente atinja duas delas ao mesmo tempo.
+
+00:02:29.340 --> 00:02:33.420
+A Microsoft busca um atraso de rede de ida e volta inferior a 2 milissegundos entre as zonas.
+
+00:02:33.560 --> 00:02:34.380
+Esse número é importante.
+
+00:02:34.700 --> 00:02:40.080
+Isso significa que você pode manter cópias dos seus dados sincronizadas entre zonas sem que seus usuários percebam esforço.
+
+00:02:40.440 --> 00:02:44.700
+A maioria das regiões que suportam as zonas oferece 3 delas, e algumas, como a Isto e o S2, oferecem 4.
+
+00:02:45.140 --> 00:02:49.560
+3 acaba sendo o ponto ideal, pois você pode perder uma zona e ainda ter duas para manter suas cópias sincronizadas.
+
+00:02:50.300 --> 00:02:54.580
+O Azure também distribui sua própria manutenção entre as zonas, atualizando uma zona de cada vez sempre que possível.
+
+00:02:55.040 --> 00:02:58.440
+Sua carga de trabalho continua sendo executada nas outras zonas enquanto uma única delas passa manutenção.
+
+00:02:58.840 --> 00:03:00.840
+Agora, há um detalhe aqui que surpreende quase todo mundo.
+
+00:03:01.600 --> 00:03:03.260
+Sua zona 1 não é necessariamente a minha zona 1.
+
+00:03:03.260 --> 00:03:06.920
+O Azure mapeia as zonas físicas para as zonas lógicas para cada assinatura.
+
+00:03:07.260 --> 00:03:09.260
+E assinaturas diferentes podem ter um mapeamento diferente.
+
+00:03:10.120 --> 00:03:11.740
+Os números de zona que você vê são pessoa a conta.
+
+00:03:12.300 --> 00:03:17.260
+Duas pessoas trabalhando na mesma região podem colocar itens no que ambas chamam de zona 1 e acabar em dois prédios completamente diferentes.
+
+00:03:18.000 --> 00:03:21.480
+Por isso que você nunca deve presumir que duas implantações estão lado a lado só porque os números coincidem.
+
+00:03:22.160 --> 00:03:25.820
+Desses três prédios também vêm as promessas de tempo de atividade sobre as quais você ouviu falar,
+
+00:03:25.920 --> 00:03:28.340
+e veremos exatamente o que esses números significam em alguns minutos.
+
+00:03:28.340 --> 00:03:30.540
+Por que um único data center não é suficiente?
+
+00:03:31.160 --> 00:03:34.580
+Um único data center é um ponto único de falha, e esse é o problema que as zonas existem para resolver.
+
+00:03:35.280 --> 00:03:39.420
+Tudo dentro de um prédio compartilha a mesma fonte de energia, o mesmo resfriamento e o mesmo equipamento de rede.
+
+00:03:39.860 --> 00:03:41.720
+Um evento ruim pode derrubar tudo de uma vez.
+
+00:03:42.260 --> 00:03:46.540
+Dividir uma região em zonas remove essa dependência compartilhada, e essa é toda a ideia, em uma única frase.
+
+00:03:47.380 --> 00:03:51.780
+Uma região com três zonas é construída de modo que qualquer uma delas possa falhar sem derrubar as outras junto.
+
+00:03:52.300 --> 00:03:56.620
+Esse design é a diferença entre um pequeno inconveniente e uma interrupção total para as pessoas que dependem dele.
+
+00:03:56.620 --> 00:03:59.520
+As zonas protegem contra mais do que apenas um prédio inteiro ficando offline.
+
+00:03:59.840 --> 00:04:04.020
+Elas também absorvem falhas menores, como um hack de servidor ou um cluster que para de funcionar dentro de uma zona.
+
+00:04:04.440 --> 00:04:07.460
+Nesses casos, o restante do seu aplicativo continua operando a partir das zonas saudáveis,
+
+00:04:07.540 --> 00:04:09.520
+enquanto parte da zona danificada ainda funciona precariamente.
+
+00:04:09.940 --> 00:04:13.780
+Isso é um grande benefício e aparece muito mais frequentemente do que uma interrupção drástica,
+
+00:04:13.860 --> 00:04:15.120
+por isso é fácil subestimá-lo.
+
+00:04:15.900 --> 00:04:19.420
+É tentador assumir que as zonas protegem você por padrão, e essa suposição é a armadilha.
+
+00:04:20.560 --> 00:04:24.780
+Apenas ter zonas em sua região não o protege porque o Azure não distribui seus recursos automaticamente entre elas.
+
+00:04:24.780 --> 00:04:31.500
+Por padrão, alguns recursos ficam em uma única zona, o que significa que uma falha em uma zona ainda pode tirar seu aplicativo do ar.
+
+00:04:32.280 --> 00:04:34.740
+As zonas estavam disponíveis o tempo todo e ninguém as utilizou.
+
+00:04:35.200 --> 00:04:39.660
+Além disso, as zonas não cobrem uma interrupção total da região, e não salvarão de um erro em seu próprio código.
+
+00:04:40.280 --> 00:04:43.240
+Elas resolvem bem um problema, em vez de resolver todos os problemas de uma vez.
+
+00:04:43.860 --> 00:04:49.040
+Isso levanta um ponto prático, já que as zonas só existem em algumas regiões e muitas cargas de trabalho rodam onde elas não existem.
+
+00:04:49.880 --> 00:04:51.520
+Conjuntos de disponibilidade, a ferramenta mais antiga.
+
+00:04:51.520 --> 00:04:56.180
+Antes de as zonas serem comuns, o Azure tinha uma resposta diferente para o mesmo problema que ainda existe hoje.
+
+00:04:57.240 --> 00:05:03.580
+Um conjunto de disponibilidade é um agrupamento lógico de máquinas virtuais dentro de um data center organizado para que não falhem, todas juntas.
+
+00:05:04.300 --> 00:05:07.700
+O Azure atribui a cada máquina no conjunto um domínio de falha e um domínio de atualização.
+
+00:05:08.240 --> 00:05:13.900
+Um domínio de falha são servidores que compartilham fonte de energia e suíte de rede, e um conjunto pode se espalhar por até três deles.
+
+00:05:14.160 --> 00:05:19.740
+Um domínio de atualização é um grupo que é reiniciado simultaneamente durante a manutenção, e um conjunto pode ter até vinte deles.
+
+00:05:19.740 --> 00:05:21.540
+A lógica é bastante simples.
+
+00:05:22.000 --> 00:05:27.820
+Se um domínio de falha ou de atualização cair, as outras máquinas continuam atendendo solicitações, enquanto o resto do conjunto permanece intacto.
+
+00:05:28.200 --> 00:05:34.960
+A recompensa aqui é uma promessa formal de 99,5% de tempo de atividade ao executar duas ou mais máquinas virtuais em um conjunto de disponibilidade.
+
+00:05:35.340 --> 00:05:36.580
+O conjunto em si não custa nada extra.
+
+00:05:37.020 --> 00:05:38.480
+Se paga pelas máquinas, não pelo agrupamento.
+
+00:05:39.120 --> 00:05:44.000
+A compensação é que as máquinas em um conjunto ficam próximas, comunicando-se mais rápido do que máquinas divididas entre zonas.
+
+00:05:44.900 --> 00:05:47.880
+Essa velocidade ajuda muito em cargas de trabalho intensas que trocam dados constantemente.
+
+00:05:47.880 --> 00:05:49.060
+O problema é igualmente real.
+
+00:05:49.580 --> 00:05:55.580
+Uma falha no nível do datacenter, como uma interrupção de rede em todo o edifício, ainda pode derrubar todas as máquinas do conjunto simultaneamente.
+
+00:05:55.880 --> 00:05:57.500
+Um exemplo rápido faz com que tudo fique claro.
+
+00:05:57.860 --> 00:06:00.240
+Imagine dois servidores web em um único conjunto de disponibilidade.
+
+00:06:00.800 --> 00:06:04.760
+O Azure coloca em domínios de falha diferentes, então o problema de energia é um hack que não afeta a outra máquina.
+
+00:06:05.440 --> 00:06:07.460
+Seu site continua respondendo enquanto a primeira máquina se recuva.
+
+00:06:08.340 --> 00:06:13.920
+Para ter uma visão clara, o conjunto 7 é o layout do hack dentro de um edifício, enquanto uma zona é um prédio totalmente separado na mesma região.
+
+00:06:13.920 --> 00:06:17.240
+Os conjuntos ainda são a resposta certa em regiões que não oferecem zonas.
+
+00:06:17.680 --> 00:06:20.920
+Esse é um detalhe que os iniciantes costumam perder ao assumir que os conjuntos estão absurdos.
+
+00:06:21.400 --> 00:06:27.140
+Para um primeiro aplicativo, a conclusão é que conjuntos são a ferramenta mais antiga e barata, e zonas são a opção mais robusta sempre em suas regiões oferecer.
+
+00:06:27.740 --> 00:06:29.420
+Serviços zonais versus serviços com redundância de zona.
+
+00:06:29.920 --> 00:06:34.620
+Esta próxima distinção decide se o aplicativo sobreviver a uma falha e a que mais confunde as pessoas.
+
+00:06:35.420 --> 00:06:41.720
+Ao usar um serviço do Azure, ele pode ter redundância de zona ou ser zonal, e essas duas palavras significam coisas muito diferentes sobre quem faz o trabalho.
+
+00:06:41.720 --> 00:06:45.360
+Um serviço com redundância de zona espalha seu recurso por várias zonas para você.
+
+00:06:45.860 --> 00:06:51.360
+O Azure copia os dados, ou distribui a carga de trabalho, monitora as zonas e gerencia o failover automaticamente se uma zona cair.
+
+00:06:51.800 --> 00:06:54.080
+Você obtém a resiliência sem precisar construí-la por conta da...
+
+00:06:54.080 --> 00:06:56.620
+Por isso que a maioria das pessoas escolhe a opção com redundância de zona primeiro.
+
+00:06:56.960 --> 00:07:02.560
+Imagine um armazenamento que mantém seus arquivos em várias zonas ao mesmo tempo para que uma falha em uma zona nunca fete a cópia que seus usuários estão lendo.
+
+00:07:03.000 --> 00:07:04.760
+Um serviço zonal funciona de forma inversa.
+
+00:07:05.080 --> 00:07:07.580
+Você escolhe uma zona e seu recurso vive lá e somente lá.
+
+00:07:07.580 --> 00:07:12.920
+Ele é totalmente isolado de falhas em outras zonas e pode ser a escolha mais rápida para cargas de trabalho de alta comunicação.
+
+00:07:13.760 --> 00:07:16.520
+Ele não sobreviverá à perda de sua própria zona, a menos que você construa essa proteção.
+
+00:07:16.820 --> 00:07:21.440
+Uma única máquina virtual ou um endereço IP público são bons exemplos, pois vivem exatamente onde você os coloca.
+
+00:07:21.880 --> 00:07:25.360
+Se essa zona falhar, o recurso vai junto, e é você quem precisa movê-lo.
+
+00:07:25.780 --> 00:07:27.320
+Existe uma terceira categoria que vale a pena conhecer.
+
+00:07:27.740 --> 00:07:32.340
+Alguns recursos são regionais, o que significa que o Azure os coloca onde preferir e você não tem escolha sobre a zona.
+
+00:07:32.340 --> 00:07:37.340
+Eles podem parar em qualquer zona da região, então uma interrupção na zona em que estiverem pode pegá-los de surpresa,
+
+00:07:37.560 --> 00:07:41.380
+e é exatamente por isso que ajuda a saber quais de seus recursos são regionais.
+
+00:07:42.220 --> 00:07:43.260
+A regra geral permanece sim.
+
+00:07:43.760 --> 00:07:46.840
+Um recurso conta como resiliente às zonas no momento em que utiliza duas ou mais zonas.
+
+00:07:47.360 --> 00:07:51.820
+A própria orientação da Microsoft é espalhar as cargas de trabalho de produção entre zonas sempre que a região a suportar.
+
+00:07:52.360 --> 00:07:57.580
+Portanto, a pergunta útil sobre cada serviço que você usa é se ele faz essa distribuição por você ou se você precisa fazer isso sozinho.
+
+00:07:58.020 --> 00:08:01.180
+Se você não tiver certeza sobre o tipo de serviço, a documentação informa claramente.
+
+00:08:01.180 --> 00:08:06.360
+Vale a pena verificar antes de construir, porque esta é uma daquelas escolhas que são dolorosas de alterar depois.
+
+00:08:07.120 --> 00:08:11.960
+Agora que você sabe quem faz o trabalho, o próximo passo é definir o que cada configuração realmente promete a você.
+
+00:08:12.560 --> 00:08:14.840
+A resposta se resume em alguns números que mudam todo o cenário.
+
+00:08:15.640 --> 00:08:16.920
+O que os SLA realmente significam?
+
+00:08:17.320 --> 00:08:21.840
+Um SLA, a promessa formal da Microsoft, sobre o tempo de atividade, cada configuração escolhida gera uma promessa diferente.
+
+00:08:22.400 --> 00:08:27.840
+Esses números parecem marketing, mas se traduzem em minutos reais, portanto ajuda a transformá-los em algo concreto.
+
+00:08:27.840 --> 00:08:32.520
+Execute uma única máquina virtual com discos premium e você obtém uma promessa de 99,9%.
+
+00:08:32.520 --> 00:08:38.200
+Execute duas ou mais máquinas e um conjunto de disponibilidade e a promessa sobe para 95%.
+
+00:08:38.200 --> 00:08:42.640
+Distribua duas ou mais máquinas em duas ou mais zonas e você alcança 99,9%.
+
+00:08:42.640 --> 00:08:47.880
+Salto de 99,9% para 99,9% parece pequeno no papel, mas não é.
+
+00:08:47.880 --> 00:08:55.300
+Em um mês de 30 dias, 99,9% mente cerca de 4 minutos de inatividade, enquanto 99% mente perto de 43 minutos.
+
+00:08:56.260 --> 00:08:58.840
+Essa é a diferença entre uma pequena oscilação e uma tarde perdida.
+
+00:08:59.300 --> 00:09:00.520
+Há um detalhe que surpreende as pessoas.
+
+00:09:01.040 --> 00:09:04.920
+Se a Microsoft não cumprir a promessa, seu recurso é um crédito de serviço, que é o dinheiro de volta na sua fatura.
+
+00:09:05.340 --> 00:09:09.600
+Não é seu tempo de atividade restaurado e não trará de volta os clientes que saíram enquanto seu aplicativo estava fora do ar.
+
+00:09:09.600 --> 00:09:11.820
+É uma política de reembolso, em vez de uma rede de segurança.
+
+00:09:12.380 --> 00:09:16.040
+É exatamente por isso que você projeta para a resiliência, em vez de confiar que a garantia irá salvá-lo.
+
+00:09:17.600 --> 00:09:20.740
+Os números também dependem dos seus discos, o que é uma armadilha para iniciantes que vale a pena conhecer.
+
+00:09:21.120 --> 00:09:25.480
+Uma única máquina rodando em discos estándares mais baratos obteve uma promessa menor do que a mesma máquina em discos premium.
+
+00:09:25.880 --> 00:09:28.760
+O armazenamento que você escolhe move sua meta de tempo de atividade para cima ou para baixo.
+
+00:09:29.720 --> 00:09:33.180
+Também ajuda a lembrar que um SLA cobre o serviço que ele nomeia e nada mais.
+
+00:09:34.020 --> 00:09:38.400
+Uma promessa forte em um serviço não protege automaticamente os outros serviços que você integrou a ele.
+
+00:09:39.600 --> 00:09:40.540
+Projetando para a resiliência.
+
+00:09:41.200 --> 00:09:43.720
+Conhecer os números é uma coisa, colocá-los em prática é outra.
+
+00:09:44.300 --> 00:09:45.640
+Então veja como isso funciona na prática.
+
+00:09:46.120 --> 00:09:49.720
+Se sua região suporta zonas, distribua sua carga de trabalho e de produção entre elas.
+
+00:09:49.820 --> 00:09:52.180
+E aproveite os serviços com redundância de zona onde existirem.
+
+00:09:52.380 --> 00:09:57.080
+Coloque um balanceador de carga na frente do seu aplicativo para que o tráfego seja redirecionado para uma zona saudável e uma zona saudável no momento em que uma falhar.
+
+00:09:57.260 --> 00:10:02.640
+Essa combinação cobre a falha mais comum de todas, que é uma zona ficar inativa enquanto o restante da região está funcionando perfeitamente.
+
+00:10:03.100 --> 00:10:05.140
+Para as coisas que realmente importam, vá além de uma única região.
+
+00:10:05.140 --> 00:10:10.220
+As zonas protegem você da falha de um prédio ou de uma zona, mas não fazem nada quando uma região inteira apresenta um problema.
+
+00:10:10.760 --> 00:10:12.960
+Cargas de trabalho críticas exigem cópias em uma região.
+
+00:10:13.540 --> 00:10:15.220
+Backups são um trabalho separado de tudo isso.
+
+00:10:15.320 --> 00:10:16.580
+E vale a pena manter essa distinção clara.
+
+00:10:17.000 --> 00:10:21.720
+A redundância mantém você em operação enquanto os backups permitem recuperar dados perdidos ou excluídos, então você ainda precisa de um.
+
+00:10:21.940 --> 00:10:27.380
+Por fim, decida quanto tempo de inatividade você realmente pode suportar, pois esse número dita quanto esforço de design e dinheiro a solução merece.
+
+00:10:27.380 --> 00:10:34.280
+Um projeto de hobby, um sistema de folha de pagamento, não precisam da mesma configuração e ignorar isso desperdiça dinheiro de um lado e causa danos reais de outro.
+
+00:10:35.420 --> 00:10:38.300
+Comece com a promessa de que você precisa e então escolha as ferramentas que levarão a você.
+
+00:10:38.840 --> 00:10:40.440
+Vale a pena criar mais um hábito desde cedo.
+
+00:10:40.880 --> 00:10:45.920
+Teste seu failover antes de precisar dele, porque um plano de recuperação que você nunca testou é apenas um palpite esfarçado de plano.
+
+00:10:46.620 --> 00:10:49.000
+Pior momento para descobrir uma falha é durante uma interrupção real.
+
+00:10:49.880 --> 00:10:50.460
+Pares de regiões.
+
+00:10:50.940 --> 00:10:53.360
+Chamais uma camada que a Microsoft incorpora, chamada de par de regiões.
+
+00:10:53.360 --> 00:10:59.300
+A Microsoft associa algumas regiões a outras, geralmente na mesma geografia, para que você já tenha um segundo lar definido.
+
+00:10:59.860 --> 00:11:00.980
+Um par oferece algumas vantagens.
+
+00:11:01.500 --> 00:11:04.740
+O armazenamento geo-redundante pode copiar seus dados para a região pareada automaticamente.
+
+00:11:05.280 --> 00:11:09.580
+Atualizações planejadas são escalonadas entre o par, tornando menos provável que uma atualização ruim afete ambos ao mesmo.
+
+00:11:09.960 --> 00:11:13.980
+Se toda uma geografia falhar, uma região de cada par recebe prioridade para a recuperação.
+
+00:11:14.580 --> 00:11:17.460
+Essas são vantagens reais, que chegam sem que você precise escolher nada.
+
+00:11:18.080 --> 00:11:18.940
+Mas aqui está a pegadinha.
+
+00:11:18.940 --> 00:11:21.820
+Uma região pareada não é uma recuperação de desastres automática.
+
+00:11:21.820 --> 00:11:24.520
+E a Microsoft afirma isso diretamente em sua própria documentação.
+
+00:11:25.140 --> 00:11:27.640
+Implantar no seu par não torna você resiliente por si só.
+
+00:11:27.900 --> 00:11:32.860
+E o failover automático de armazenamento só ocorre em situações catastróficas após várias tentativas falhas.
+
+00:11:33.420 --> 00:11:36.100
+Um par é um padrão útil, mas não é um plano no qual você possa confiar.
+
+00:11:36.820 --> 00:11:39.620
+A mudança maior é que muitas das novas regiões do azul nem sequer são pareadas.
+
+00:11:40.340 --> 00:11:43.920
+Em vez disso, elas dependem de zonas de disponibilidade como sua principal forma de redundância,
+
+00:11:44.000 --> 00:11:45.500
+o que mostra para onde a plataforma está indo.
+
+00:11:45.820 --> 00:11:49.360
+Você pode criar um design resiliente com pares, sem pares ou com uma mistura de ambos,
+
+00:11:49.500 --> 00:11:50.720
+desde que você realmente o projete.
+
+00:11:50.720 --> 00:11:52.520
+Portanto, trate o par como um bônus.
+
+00:11:52.900 --> 00:11:56.440
+Se sua região possui um par, use a replicação de armazenamento que lhe oferece.
+
+00:11:56.500 --> 00:11:58.240
+E ainda crie seu próprio plano porque é importante.
+
+00:11:58.820 --> 00:12:02.060
+Se sua região não tem um par, você não perdeu nada que as zonas não possam cobrir para você.
+
+00:12:03.080 --> 00:12:03.980
+Custo e compensações
+
+00:12:03.980 --> 00:12:07.720
+Agora, a pergunta é que todo iniciante mantém no fundo da mente quanto tudo isso custa...
+
+00:12:08.500 --> 00:12:09.460
+Primeiro, há boas notícias.
+
+00:12:09.720 --> 00:12:13.160
+O Azure parou de cobrar por dados que trafegam entre zonas de disponibilidade na mesma região.
+
+00:12:13.800 --> 00:12:17.600
+Permitir que suas zonas se comuniquem a gratuito, quer você usar endereços privados ou públicos.
+
+00:12:17.600 --> 00:12:20.500
+O custo real não são as zonas em si, mas sim as cópias.
+
+00:12:21.200 --> 00:12:23.520
+Executar duas ou três instâncias de tudo custa mais do que uma,
+
+00:12:23.680 --> 00:12:26.360
+e essa conta aumenta conforme o nível de resiliência que você decide precisar.
+
+00:12:26.740 --> 00:12:27.460
+A troca é sempre clara.
+
+00:12:27.860 --> 00:12:30.300
+Mais cópias significam mais tempo de atividade e um custo mensal mais alto.
+
+00:12:30.400 --> 00:12:31.500
+Não há como escapar dessa matemática.
+
+00:12:32.040 --> 00:12:33.300
+Vale mencionar algumas outras compensações.
+
+00:12:33.980 --> 00:12:35.640
+As zonas são próximas, mas não instantâneas.
+
+00:12:35.700 --> 00:12:39.120
+Por isso, algumas cargas de trabalho com muita troca de dados preferem ficar em uma única zona por velocidade.
+
+00:12:39.120 --> 00:12:42.940
+Serviços com redundância de zonas são mais fáceis porque a Microsoft cuida do failover,
+
+00:12:43.260 --> 00:12:46.680
+enquanto serviços zonais lhe dão controle e colocam o trabalho de failover nas suas mãos.
+
+00:12:47.720 --> 00:12:52.000
+Cobertura também não é universal, já que nem toda região tem zonas, nem todo serviço a suporta,
+
+00:12:52.060 --> 00:12:55.320
+e alguns serviços só oferecem suporte a zonas em níveis específicos.
+
+00:12:56.160 --> 00:12:59.800
+Portanto, a resposta sobre se vale o esforço depende do valor da carga de trabalho para você.
+
+00:12:59.960 --> 00:13:02.940
+E para tudo de que as pessoas realmente dependem, a resposta geralmente é sim.
+
+00:13:02.940 --> 00:13:06.440
+As zonas, os conjuntos e os pares servem sempre para lhe dar tempo,
+
+00:13:06.520 --> 00:13:08.420
+e só você pode dizer quanto esse tempo vale.
+
+00:13:08.960 --> 00:13:11.400
+Uma demonstração que ninguém usa pode viver em uma zona para sempre.
+
+00:13:11.540 --> 00:13:13.420
+Um sistema que mantém o negócio funcionando não pode.
+
+00:13:13.720 --> 00:13:15.600
+E a habilidade é saber a diferença antes que algo quebre.
+
+00:13:17.380 --> 00:13:18.200
+Recapitulação em uma pergunta.
+
+00:13:18.760 --> 00:13:20.080
+Aqui está a versão resumida para você.
+
+00:13:21.220 --> 00:13:22.260
+Uma região é a cidade.
+
+00:13:22.480 --> 00:13:24.780
+Uma zona de disponibilidade é um prédio separado dentro dela.
+
+00:13:24.840 --> 00:13:27.800
+Um conjunto de disponibilidade espalha suas máquinas pelos racks em um prédio,
+
+00:13:27.860 --> 00:13:29.400
+em um par de regiões e a sua cidade de backup.
+
+00:13:29.400 --> 00:13:34.080
+A ideia principal é que o tempo de atividade é uma escolha de design que você faz,
+
+00:13:34.160 --> 00:13:35.300
+não um recurso que você ganha de graça.
+
+00:13:35.880 --> 00:13:38.800
+Se quiser mais análises como esta, inscreva-se no M3 na Simpofia FM.
+
+00:13:39.260 --> 00:13:40.700
+Antes de ir, aqui está a minha pergunta para você.
+
+00:13:41.180 --> 00:13:44.500
+Tudo o que você executa hoje, qual parte realmente sobreviveria à perda de um prédio inteiro?

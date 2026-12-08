@@ -1,0 +1,1627 @@
+WEBVTT
+
+00:00:00.370 --> 00:00:05.570
+Bienvenue dans le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.530 --> 00:00:07.790
+La connexion à laquelle vous ne pensez jamais.
+
+00:00:08.190 --> 00:00:11.990
+Vous avez utilisé OpenID Connect plus de fois cette semaine que vous ne le pensez, sans même en connaître le nom.
+
+00:00:12.610 --> 00:00:17.250
+Il répond à une question simple que chaque application doit poser, qui est cette personne ?
+
+00:00:17.250 --> 00:00:21.050
+Il se cache derrière les connexions Microsoft que vous effectuez chaque matin, et il est là depuis des années.
+
+00:00:22.230 --> 00:00:27.650
+Ceci est le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:27.650 --> 00:00:34.730
+A la fin, vous comprendrez le flux de connexion complet, là où il apparaît dans Microsoft 365 et Azure, ainsi que les limites réelles que les gens rencontrent.
+
+00:00:35.690 --> 00:00:40.190
+OpenID Connect est un ensemble de règles partagées qui permet à une application de faire confiance à une autre pour confirmer votre identité.
+
+00:00:40.670 --> 00:00:42.070
+C'est tout le concept, tout le reste n'est que détail.
+
+00:00:42.850 --> 00:00:48.450
+Lorsqu'un site web vous propose un bouton de connexion avec Microsoft, il délègue cette tâche à Microsoft au lieu de vous demander de créer un énième mot de passe.
+
+00:00:49.190 --> 00:00:52.990
+L'application ne connaît jamais votre mot de passe et n'en a pas besoin, car Microsoft se porte garant pour vous.
+
+00:00:53.390 --> 00:00:57.570
+Une norme dans ce contexte est simplement un accord que de nombreuses entreprises choisissent de suivre.
+
+00:00:58.350 --> 00:01:03.230
+C'est la même idée que pour les chargeurs de téléphone qui partagent la même forme de prise, pour éviter d'avoir un câble différent pour chaque appareil.
+
+00:01:03.870 --> 00:01:08.950
+Lorsque tout le monde s'accorde sur les règles d'identité, une application créée par une équipe peut faire confiance à une connexion gérée par une autre.
+
+00:01:09.550 --> 00:01:13.130
+Telle confiance est ce qui permet au système de fonctionner à une échelle qu'aucune entreprise ne pourrait gérer seule.
+
+00:01:13.930 --> 00:01:16.550
+Une seule phrase permet de mieux suivre le reste de cet épisode.
+
+00:01:17.550 --> 00:01:21.030
+OOS 2.0 gère ce que vous êtes autorisé à faire et OpenID Connect gère qui vous êtes.
+
+00:01:21.030 --> 00:01:27.530
+La confusion autour de l'identité vient souvent du mélange de ces deux rôles, séparez-les et tout deviendra plus clair.
+
+00:01:28.450 --> 00:01:31.950
+Vous avez probablement déjà entendu l'expression connexion unique et que SSO, c'est de là qu'elle vient.
+
+00:01:32.850 --> 00:01:36.230
+Une seule connexion peut vous donner accès à de nombreuses applications sans jamais avoir ces heures d'un mot de passe.
+
+00:01:36.810 --> 00:01:38.390
+De noms méritent d'être connus avant d'aller plus loin.
+
+00:01:38.390 --> 00:01:41.870
+Le service qui vérifie votre identité est appelé 4 fournisseurs d'identité.
+
+00:01:42.070 --> 00:01:45.450
+Et l'application qui fait confiance à cette vérification est appelée 4 piocat appelé 4 partie utilisatrice.
+
+00:01:45.570 --> 00:01:47.690
+Dans le monde Microsoft, le fournisseur d'identité est Microsoft.
+
+00:01:47.950 --> 00:01:50.410
+Et la partie utilisatrice est l'application à laquelle vous vous connectez.
+
+00:01:50.910 --> 00:01:52.850
+Ces deux rôles reviennent dans chaque discussion sur le sujet.
+
+00:01:53.090 --> 00:01:55.330
+Ils valent donc bien les 10 secondes nécessaires pour les apprendre.
+
+00:01:56.290 --> 00:01:58.190
+Imaginez un outil de projet que votre équipe a adopté le mois dernier.
+
+00:01:58.690 --> 00:02:01.590
+Au lieu de créer un identifiant supplémentaire, vous cliquez sur Connecter avec Microsoft et que vous y êtes.
+
+00:02:02.170 --> 00:02:03.570
+Personne ne vous envoie d'email de confirmation.
+
+00:02:03.830 --> 00:02:06.210
+Personne ne vous demande de choisir un mot de passe avec un chiffre et un symbole.
+
+00:02:06.210 --> 00:02:08.750
+Et personne ne garde une copie de vos identifiants.
+
+00:02:09.370 --> 00:02:13.750
+Ce petit confort n'est que la partie visible d'une machine bien plus vaste, qui mérite d'être comprise.
+
+00:02:14.350 --> 00:02:17.170
+L'histoire de son existence commence avec une norme différente apparue en premier.
+
+00:02:18.230 --> 00:02:20.570
+Pourquoi OOS 2.0 ne suffisait pas lui seul ?
+
+00:02:20.570 --> 00:02:23.930
+OOS 2.0 est arrivé en premier et sa mission n'a jamais concerné l'identité.
+
+00:02:24.370 --> 00:02:28.030
+Il permettait à une application d'accéder à vos données sans jamais détenir votre mot de passe.
+
+00:02:28.370 --> 00:02:34.150
+Grâce à un jeton d'accès, vous pouvez considérer ce jeton comme une simple autorisation avec une date d'expiration, rien de plus.
+
+00:02:34.150 --> 00:02:37.730
+Il précise ce que l'application peut faire, sans rien dire sur qui vous êtes.
+
+00:02:38.210 --> 00:02:40.970
+Ce manque est devenu un vrai problème quand les applications ont commencé à se multiplier.
+
+00:02:42.350 --> 00:02:47.330
+Chaque entreprise voulant connaître votre identité a ajouté sa propre version à haut-haut et ses versions étaient rarement compatibles.
+
+00:02:48.790 --> 00:02:50.870
+Passer d'un outil à l'autre signifiait se reconnecter sans cesse.
+
+00:02:51.290 --> 00:02:53.870
+Et chaque nouvelle application appliquait un mot de passe à retenir, puis à oublier.
+
+00:02:53.870 --> 00:02:58.890
+Les gens ont fini par réutiliser le même mot de passe faible partout, ce qui rend la moindre faille si dévastatrice.
+
+00:03:00.150 --> 00:03:04.170
+OpenID Connect a résolu cela en ajoutant un second jeton à l'échange, ayant un objectif unique.
+
+00:03:05.230 --> 00:03:09.850
+Le jeton d'identité sert à prouver qui vous êtes, tandis que le jeton d'accès porte toujours vos droits d'utilisation.
+
+00:03:10.570 --> 00:03:13.750
+Séparer ces deux rôles est ce qui a rendu la connexion unique possible entre de nombreuses applications.
+
+00:03:14.630 --> 00:03:18.930
+Une application pouvait enfin connaître votre identité sans faire passer une autorisation pour une carte d'identité.
+
+00:03:19.870 --> 00:03:22.630
+Cela a aussi harmonisé les points cohérents laissés à la discrétion de chaque entreprise.
+
+00:03:22.630 --> 00:03:27.350
+Les scopes, qui décrivent ce qu'une application demande, sont devenus cohérents entre les fournisseurs.
+
+00:03:27.970 --> 00:03:31.870
+La découverte, qui permet à une application de trouver seules les adresses d'un fournisseur, s'est aussi uniformisée.
+
+00:03:32.870 --> 00:03:37.490
+Quand tout le monde suit les mêmes règles, un développeur peut changer de fournisseur sans réapprendre les bases à chaque fois.
+
+00:03:38.350 --> 00:03:39.710
+Il ne s'agissait pas d'un simple nettoyage.
+
+00:03:40.070 --> 00:03:44.950
+Avant ce standard, l'identité était bricolée application par application, et chaque couture était un point de rupture potentiel.
+
+00:03:45.750 --> 00:03:51.690
+Cette nouvelle couche a offert à tous un moyen commun de poser la même question, et cette cohérence rend la connexion moderne si fluide.
+
+00:03:51.690 --> 00:03:56.090
+Pour vous, en tant qu'utilisateur, la récompense arrive en un instant, au moment où vous cliquez sur connexion.
+
+00:03:57.210 --> 00:03:59.150
+Que se passe-t-il réellement quand vous cliquez sur connexion ?
+
+00:03:59.150 --> 00:04:02.270
+Le clic prend environ une seconde, mais une quantité surprenante de choses se produisent en état.
+
+00:04:02.910 --> 00:04:05.190
+Suivez le parcours une fois, et toute la norme cesse d'être abstraite.
+
+00:04:06.050 --> 00:04:11.490
+Votre application vous envoie vers le fournisseur d'identité avec un petit marqueur attaché, et ce marqueur est le mot « open need ».
+
+00:04:11.490 --> 00:04:15.930
+C'est le signal qui indique que cette application doit savoir qui est cette personne, et pas seulement ce à quoi elle a accès.
+
+00:04:16.370 --> 00:04:17.450
+Microsoft prend le relais à partir d'un.
+
+00:04:17.810 --> 00:04:20.890
+Vous saisissez votre mot de passe sur la page de Microsoft plutôt que sur celle de l'application,
+
+00:04:21.250 --> 00:04:24.710
+et si votre organisation exige un second facteur, cette vérification a également lieu ici.
+
+00:04:25.270 --> 00:04:26.310
+L'application ne voit jamais rien de tout cela.
+
+00:04:26.630 --> 00:04:30.770
+Une fois terminé, Microsoft vous renvoie vers l'application avec un code à court durée de vie au lieu de vos identifiants.
+
+00:04:31.250 --> 00:04:33.450
+L'application échange ce code contre des jetons en arrière-plan.
+
+00:04:33.450 --> 00:04:37.170
+C'est ainsi qu'elle obtient une preuve de votre identité sans jamais toucher à votre mot de passe.
+
+00:04:38.310 --> 00:04:40.810
+Deux petites valeurs accompagnent l'échange pour s'assurer de sa légitimité.
+
+00:04:41.510 --> 00:04:45.110
+L'une est une chaîne aléatoire appelée « non c'est gueux », et l'autre est appelée « instatuque ».
+
+00:04:45.110 --> 00:04:47.730
+Toutes deux agissent comme un numéro de reçu qui doit correspondre au retour.
+
+00:04:48.510 --> 00:04:51.030
+Lorsque les chiffres ne concordent pas, l'application refuse la réponse,
+
+00:04:51.170 --> 00:04:53.350
+car cette incohérence correspond exactement à une attaque par rejeu.
+
+00:04:54.090 --> 00:04:57.990
+Grâce à cette conception, une faille sur un site web ne peut pas compromettre votre mot de passe Microsoft.
+
+00:04:59.250 --> 00:05:01.750
+L'application détient des jetons qui peuvent être révoqués,
+
+00:05:01.750 --> 00:05:05.150
+ce qui est bien préférable à un mot de passe volé qui donne accès à tout immédiatement.
+
+00:05:06.310 --> 00:05:10.090
+La version recommandée du flux ajoute une protection supplémentaire appelée PKCE.
+
+00:05:10.670 --> 00:05:13.630
+Elle utilise une valeur aléatoire conservée par l'application et présentée ultérieurement,
+
+00:05:13.730 --> 00:05:15.770
+rendant un code volé inutile pour quiconque s'en emparerait.
+
+00:05:16.270 --> 00:05:18.370
+Il existe une autre commodité discrète qui mérite d'être mentionnée.
+
+00:05:18.850 --> 00:05:21.070
+Le fournisseur publie une liste publique de ses propres adresses,
+
+00:05:21.710 --> 00:05:24.610
+et une application peut lire cette liste au lieu de coder ses informations en dur.
+
+00:05:25.330 --> 00:05:27.510
+Cette liste permet à un développeur de diriger une application vers Microsoft
+
+00:05:27.510 --> 00:05:29.530
+et de laisser le reste de la configuration s'effectuer automatiquement.
+
+00:05:29.530 --> 00:05:33.010
+C'est aussi pour cela que changer de fournisseur par la suite est moins pénible qu'il n'y paraît.
+
+00:05:34.230 --> 00:05:37.270
+Si Microsoft renouvelle ses clés de signature, ce qu'il fait régulièrement,
+
+00:05:37.510 --> 00:05:41.310
+l'application peut récupérer les nouvelles depuis cette même liste, sans intervention sur le code.
+
+00:05:42.470 --> 00:05:45.510
+Un détail est facile à manquer et il explique une grande partie de ce que vous voyez à l'écran.
+
+00:05:46.410 --> 00:05:47.650
+Tout cela se produit via des redirections,
+
+00:05:47.790 --> 00:05:49.670
+ce qui signifie que vous quittez brièvement l'application avant d'y revenir.
+
+00:05:49.990 --> 00:05:53.310
+Ce petit saut est la raison pour laquelle une connexion affiche parfois brièvement la page Microsoft.
+
+00:05:53.310 --> 00:05:56.490
+C'est aussi pourquoi l'application a besoin d'une adresse de retour enregistrée
+
+00:05:56.490 --> 00:05:58.490
+afin que vos identifiants ne puissent pas être envoyés au mauvais endroit.
+
+00:05:58.490 --> 00:06:00.170
+La preuve revient sous forme de jetons,
+
+00:06:00.490 --> 00:06:02.890
+l'étape suivante consiste donc à l'ouvrir pour voir ce qu'il contient réellement.
+
+00:06:03.870 --> 00:06:05.610
+Que contient le jeton d'identification ?
+
+00:06:05.610 --> 00:06:08.490
+Le jeton d'identification est un petit ensemble d'informations vous concernant
+
+00:06:08.490 --> 00:06:10.370
+dont le format porte un nom plus complexe qui n'y paraît.
+
+00:06:10.730 --> 00:06:12.590
+Il est appelé JSON Web Token, généralement,
+
+00:06:12.930 --> 00:06:15.150
+abrégé en JWT, prononcé K-J-O-T-U-E-Q-E-Q-E-Q.
+
+00:06:15.830 --> 00:06:17.430
+Ce que vous voyez est une longue chaîne de lettres et de points
+
+00:06:17.430 --> 00:06:19.050
+ce qui explique pourquoi cela intimide les gens.
+
+00:06:19.570 --> 00:06:20.730
+Le contenu est simple et limité.
+
+00:06:20.730 --> 00:06:22.650
+Un fournisseur signe le paquet avec une clé privée.
+
+00:06:23.190 --> 00:06:24.970
+N'importe quelle application peut vérifier cette signature
+
+00:06:24.970 --> 00:06:26.970
+avec la clé publique correspondante avant de lui faire confiance.
+
+00:06:27.690 --> 00:06:29.330
+A l'intérieur, vous trouverez quelques entrées standards
+
+00:06:29.330 --> 00:06:31.610
+et chacune répond à une question fondamentale.
+
+00:06:32.210 --> 00:06:33.250
+Une entrée nomme l'émetteur,
+
+00:06:33.310 --> 00:06:35.250
+qui est le fournisseur ayant créé le jeton en premier lieu.
+
+00:06:35.250 --> 00:06:37.790
+Une autre entrée, appelée K-J-O-T-U-E-Q-E,
+
+00:06:38.090 --> 00:06:39.050
+est votre identifiant unique,
+
+00:06:39.170 --> 00:06:40.890
+et ce n'est délibérément ni votre adresse e-mail,
+
+00:06:41.090 --> 00:06:41.650
+ni votre nom.
+
+00:06:42.170 --> 00:06:42.990
+Une autre nomme l'audience,
+
+00:06:43.110 --> 00:06:44.870
+c'est-à-dire l'application pour laquelle le jeton a été conçu.
+
+00:06:45.150 --> 00:06:46.250
+Un jeton destiné à une application
+
+00:06:46.250 --> 00:06:47.630
+ne peut pas être discrètement réutilisé par une autre.
+
+00:06:47.990 --> 00:06:49.930
+Cette dernière entrée est un petit détail qui joue un rôle majeur.
+
+00:06:50.370 --> 00:06:51.810
+Elle empêche un jeton valide d'être utilisé
+
+00:06:51.810 --> 00:06:52.750
+là où il n'était pas censé aller.
+
+00:06:53.430 --> 00:06:54.830
+Les autres concernent le temps et le contexte.
+
+00:06:55.350 --> 00:06:56.770
+Une entrée indique quand le jeton expire,
+
+00:06:56.770 --> 00:06:57.810
+une autre quand il a été émis,
+
+00:06:57.930 --> 00:07:00.030
+et une dernière, quand vous vous êtes réellement connecté.
+
+00:07:00.590 --> 00:07:02.210
+Le DIC mentionné plutôt apparaît également ici.
+
+00:07:02.670 --> 00:07:03.810
+C'est ainsi que l'application confirme
+
+00:07:03.810 --> 00:07:05.730
+que ce jeton correspond bien à la connexion qu'elle a initiée
+
+00:07:05.730 --> 00:07:06.230
+et non à une autre.
+
+00:07:06.790 --> 00:07:08.170
+Une application qui vérifie tous ses éléments
+
+00:07:08.170 --> 00:07:08.930
+accomplit un vrai travail.
+
+00:07:09.510 --> 00:07:10.270
+De votre côté de l'écran,
+
+00:07:10.350 --> 00:07:11.590
+on dirait qu'il ne s'est rien passé du tout.
+
+00:07:12.230 --> 00:07:14.190
+La signature transforme cette simple note en une preuve.
+
+00:07:14.730 --> 00:07:16.170
+Sans signature, un jeton d'identification
+
+00:07:16.170 --> 00:07:16.970
+ne serait qu'un bout de papier
+
+00:07:16.970 --> 00:07:18.170
+que n'importe qui pourrait rédiger.
+
+00:07:18.930 --> 00:07:20.230
+L'application n'aurait aucun moyen
+
+00:07:20.230 --> 00:07:21.290
+de distinguer le vrai du faux.
+
+00:07:21.710 --> 00:07:23.850
+Le fait est que l'application doit impérativement le vérifier.
+
+00:07:24.730 --> 00:07:26.310
+Un jeton qui arrive et auquel on fait confiance
+
+00:07:26.310 --> 00:07:27.950
+sans vérification n'est qu'une chaîne de caractère
+
+00:07:27.950 --> 00:07:28.930
+à l'apparence convaincante.
+
+00:07:29.570 --> 00:07:31.190
+Cette erreur apparaît dans les systèmes réels
+
+00:07:31.190 --> 00:07:32.490
+bien plus souvent que vous ne le pensez.
+
+00:07:33.090 --> 00:07:33.930
+C'est l'une des raisons pour lesquelles
+
+00:07:33.930 --> 00:07:35.110
+les équipes de sécurité se méfient
+
+00:07:35.110 --> 00:07:36.050
+du code de connexion fait maison.
+
+00:07:36.630 --> 00:07:37.950
+Il y a une limite importante à souligner ici
+
+00:07:37.950 --> 00:07:39.390
+car cela permet de garder des attentes réalistes.
+
+00:07:39.590 --> 00:07:40.770
+Un jeton d'identification indique
+
+00:07:40.770 --> 00:07:41.550
+à une application qui vous aide.
+
+00:07:41.810 --> 00:07:42.590
+Il n'a pas d'avis sur le fait
+
+00:07:42.590 --> 00:07:44.070
+que vous deviez voir un enregistrement particulier
+
+00:07:44.070 --> 00:07:45.030
+ou cliquer sur un bouton précis.
+
+00:07:45.550 --> 00:07:46.870
+L'application doit toujours prendre
+
+00:07:46.870 --> 00:07:47.790
+ses décisions elle-même
+
+00:07:47.790 --> 00:07:49.450
+en utilisant l'identité reçue
+
+00:07:49.450 --> 00:07:50.490
+comme point de départ.
+
+00:07:50.490 --> 00:07:52.170
+C'est là que les outils Microsoft
+
+00:07:52.170 --> 00:07:53.550
+que vous utilisez déjà au quotidien
+
+00:07:53.550 --> 00:07:54.090
+entrent en jeu.
+
+00:07:55.230 --> 00:07:57.010
+Dans Microsoft 365 et Azure
+
+00:07:57.010 --> 00:07:58.310
+le service d'identité de Microsoft
+
+00:07:58.310 --> 00:07:59.610
+s'appelle Microsoft EntraID
+
+00:07:59.610 --> 00:08:00.610
+et la plupart des gens
+
+00:08:00.610 --> 00:08:02.230
+le connaissent encore sous son ancien nom
+
+00:08:02.230 --> 00:08:03.190
+Azure Active Directory
+
+00:08:03.190 --> 00:08:04.010
+Azure Directory.
+
+00:08:05.150 --> 00:08:06.770
+Microsoft a annoncé ce changement de nom
+
+00:08:06.770 --> 00:08:07.930
+le 11 juillet 2023.
+
+00:08:08.490 --> 00:08:09.070
+Le nom a changé
+
+00:08:09.070 --> 00:08:10.430
+mais le comportement sous-jacent
+
+00:08:10.430 --> 00:08:11.170
+est resté le même.
+
+00:08:11.950 --> 00:08:12.890
+Si votre connexion fonctionnait
+
+00:08:12.890 --> 00:08:13.350
+avant cette date
+
+00:08:13.350 --> 00:08:14.130
+elle a continué de fonctionner
+
+00:08:14.130 --> 00:08:14.770
+de la même manière après.
+
+00:08:15.350 --> 00:08:16.150
+C'est pourquoi l'ancien nom
+
+00:08:16.150 --> 00:08:17.210
+circule toujours dans les articles
+
+00:08:17.210 --> 00:08:18.310
+et les offres d'emploi plus anciens.
+
+00:08:19.210 --> 00:08:20.230
+Le service derrière EntraID
+
+00:08:20.230 --> 00:08:21.650
+utilise OpenID Connect
+
+00:08:21.650 --> 00:08:22.330
+et c'est ce lien
+
+00:08:22.330 --> 00:08:23.110
+qu'il faut retenir.
+
+00:08:23.770 --> 00:08:24.230
+Cela signifie
+
+00:08:24.230 --> 00:08:24.970
+que le même mécanisme
+
+00:08:24.970 --> 00:08:26.130
+alimente le bouton connexion
+
+00:08:26.130 --> 00:08:26.770
+avec Microsoft
+
+00:08:26.770 --> 00:08:27.990
+sur n'importe quel site web.
+
+00:08:28.570 --> 00:08:29.270
+Ce même mécanisme
+
+00:08:29.270 --> 00:08:30.050
+vous connecte à Teams,
+
+00:08:30.150 --> 00:08:31.390
+SharePoint et OneDrive.
+
+00:08:31.710 --> 00:08:32.110
+OneDrive.
+
+00:08:32.870 --> 00:08:33.830
+Vous connectez une fois le matin
+
+00:08:33.830 --> 00:08:34.550
+et tous ces outils
+
+00:08:34.550 --> 00:08:35.770
+acceptent cette connexion unique
+
+00:08:35.770 --> 00:08:36.730
+pour le reste de la journée.
+
+00:08:37.650 --> 00:08:38.310
+De votre point de vue
+
+00:08:38.310 --> 00:08:38.930
+les applications
+
+00:08:38.930 --> 00:08:39.770
+semblent déjà vous connaître
+
+00:08:39.770 --> 00:08:40.490
+et sous cette impression
+
+00:08:40.490 --> 00:08:41.270
+c'est ce standard
+
+00:08:41.270 --> 00:08:42.810
+qui accomplit son travail en silence.
+
+00:08:43.490 --> 00:08:43.930
+C'est le principe
+
+00:08:43.930 --> 00:08:44.870
+de l'authentification unique.
+
+00:08:45.010 --> 00:08:45.830
+SSO cela fonctionne
+
+00:08:45.830 --> 00:08:46.890
+car le fournisseur peut réutiliser
+
+00:08:46.890 --> 00:08:47.790
+une session qu'il approuve déjà.
+
+00:08:47.790 --> 00:08:49.570
+Votre organisation dispose également
+
+00:08:49.570 --> 00:08:50.270
+d'une portion privée
+
+00:08:50.270 --> 00:08:50.950
+de ce système appelé
+
+00:08:50.950 --> 00:08:51.530
+catégorieux
+
+00:08:51.530 --> 00:08:52.290
+qui détermine
+
+00:08:52.290 --> 00:08:52.810
+qui est autorisé
+
+00:08:52.810 --> 00:08:53.850
+à franchir la porte d'entrée.
+
+00:08:54.530 --> 00:08:55.250
+Une application peut être
+
+00:08:55.250 --> 00:08:56.410
+configurée pour votre organisation
+
+00:08:56.410 --> 00:08:57.630
+uniquement pour n'importe
+
+00:08:57.630 --> 00:08:58.190
+quelle organisation
+
+00:08:58.190 --> 00:08:58.790
+ou pour des comptes
+
+00:08:58.790 --> 00:08:59.670
+Microsoft personnels
+
+00:08:59.670 --> 00:09:00.470
+selon le public visé.
+
+00:09:01.310 --> 00:09:01.990
+Ce simple paramètre
+
+00:09:01.990 --> 00:09:03.210
+permet une application professionnelle
+
+00:09:03.210 --> 00:09:04.290
+de bloquer les personnes extérieures
+
+00:09:04.290 --> 00:09:04.970
+tandis qu'une application
+
+00:09:04.970 --> 00:09:05.610
+grand public peut être
+
+00:09:05.610 --> 00:09:06.230
+d'accueillir toute personne
+
+00:09:06.230 --> 00:09:07.150
+peut-être toute personne possédant.
+
+00:09:07.430 --> 00:09:08.110
+Cela va bien au-delà
+
+00:09:08.110 --> 00:09:09.010
+des simples pages de connexion
+
+00:09:09.010 --> 00:09:09.490
+et les débutants
+
+00:09:09.490 --> 00:09:10.130
+n'entendront vraiment pas.
+
+00:09:10.810 --> 00:09:11.910
+Si vous créez un site PowerPages
+
+00:09:11.910 --> 00:09:12.570
+vous pouvez intégrer
+
+00:09:12.570 --> 00:09:13.210
+OpenID Connect
+
+00:09:13.210 --> 00:09:13.810
+avec EntraID
+
+00:09:17.790 --> 00:09:18.250
+fonctionnaliser fonctionne
+
+00:09:18.250 --> 00:09:18.750
+de la même manière.
+
+00:09:18.890 --> 00:09:19.370
+Ainsi une application
+
+00:09:19.370 --> 00:09:19.810
+que vous créez
+
+00:09:19.810 --> 00:09:20.310
+peut faire confiance
+
+00:09:20.310 --> 00:09:21.310
+à l'identité de votre organisation
+
+00:09:21.310 --> 00:09:22.330
+sans que vous ayez de votre organisation
+
+00:09:22.330 --> 00:09:22.850
+sans que vous ayez écrire
+
+00:09:22.850 --> 00:09:23.650
+de code d'authentification.
+
+00:09:23.990 --> 00:09:24.410
+Pour un créateur
+
+00:09:24.410 --> 00:09:24.990
+qui n'a jamais touché
+
+00:09:24.990 --> 00:09:25.610
+à l'authentification
+
+00:09:25.610 --> 00:09:26.770
+c'est un véritable raccourci.
+
+00:09:27.150 --> 00:09:27.970
+La partie la plus complexe
+
+00:09:27.970 --> 00:09:28.930
+lors de la création d'une application
+
+00:09:28.930 --> 00:09:29.330
+est souvent celle
+
+00:09:29.330 --> 00:09:29.950
+qui consiste à vérifier
+
+00:09:29.950 --> 00:09:30.790
+l'identité des utilisateurs.
+
+00:09:31.130 --> 00:09:31.750
+Rien de tout cela
+
+00:09:31.750 --> 00:09:32.810
+ne nécessite d'être développeur
+
+00:09:32.810 --> 00:09:33.510
+et rien ne vous demande
+
+00:09:33.510 --> 00:09:34.330
+de gérer quoi que ce soit.
+
+00:09:34.790 --> 00:09:35.630
+Tout est déjà en place
+
+00:09:35.630 --> 00:09:36.910
+et la chose la plus utile à faire
+
+00:09:36.910 --> 00:09:37.990
+est de savoir l'identifier.
+
+00:09:38.710 --> 00:09:39.630
+Une fois que vous pouvez nommer la chose
+
+00:09:39.630 --> 00:09:40.190
+la prochaine fois
+
+00:09:40.190 --> 00:09:41.130
+qu'une connexion se comportera
+
+00:09:41.130 --> 00:09:41.790
+de manière étrange
+
+00:09:41.790 --> 00:09:42.470
+vous saurez au moins
+
+00:09:42.470 --> 00:09:43.170
+quelle couche examiner.
+
+00:09:43.770 --> 00:09:44.570
+Une précision honnête
+
+00:09:44.570 --> 00:09:45.350
+avant de poursuivre
+
+00:09:45.350 --> 00:09:46.090
+OpenID Connect
+
+00:09:46.090 --> 00:09:46.670
+n'est qu'une couche
+
+00:09:46.670 --> 00:09:47.930
+au sein d'une connexion Microsoft
+
+00:09:47.930 --> 00:09:49.290
+entourée de nombreux autres éléments
+
+00:09:49.290 --> 00:09:50.890
+comme l'authentification multifacteur
+
+00:09:50.890 --> 00:09:52.070
+les règles liées aux appareils
+
+00:09:52.070 --> 00:09:52.750
+et les licences.
+
+00:09:53.630 --> 00:09:54.710
+Ce standard gère l'identité
+
+00:09:54.710 --> 00:09:55.590
+mais pas tout le reste
+
+00:09:55.590 --> 00:09:56.370
+considérez-le donc
+
+00:09:56.370 --> 00:09:57.610
+comme une pièce importante
+
+00:09:57.610 --> 00:09:58.130
+plutôt que
+
+00:09:58.130 --> 00:09:59.330
+comme l'ensemble du système.
+
+00:10:00.010 --> 00:10:00.770
+Comme c'est omniprésent
+
+00:10:00.770 --> 00:10:02.070
+les erreurs le sont aussi.
+
+00:10:02.870 --> 00:10:03.970
+Les erreurs que les gens commettent
+
+00:10:03.970 --> 00:10:04.830
+et les limites réelles.
+
+00:10:05.370 --> 00:10:06.150
+La première erreur consiste
+
+00:10:06.150 --> 00:10:07.070
+à traiter le jeton d'identité
+
+00:10:07.070 --> 00:10:08.010
+des tokens comme une clé d'accès.
+
+00:10:08.290 --> 00:10:09.070
+Il prouve qui vous êtes
+
+00:10:09.070 --> 00:10:10.250
+mais ne vous accorde aucun droit.
+
+00:10:10.630 --> 00:10:11.730
+Une application qui s'appuie sur lui
+
+00:10:11.730 --> 00:10:12.310
+pour les permissions
+
+00:10:12.310 --> 00:10:12.930
+a donc confondu
+
+00:10:12.930 --> 00:10:13.750
+les deux types de jetons.
+
+00:10:14.370 --> 00:10:15.490
+Le jeton d'accès ouvre les portes
+
+00:10:15.490 --> 00:10:16.530
+tandis que le jeton d'identité
+
+00:10:16.530 --> 00:10:17.790
+est celui qui décline votre identité.
+
+00:10:18.550 --> 00:10:19.630
+Les mélangés semblent anodins
+
+00:10:19.630 --> 00:10:20.470
+lors d'une démo rapide
+
+00:10:20.470 --> 00:10:21.510
+mais cela devient une vraie faille
+
+00:10:21.510 --> 00:10:22.290
+une fois l'appli en ligne.
+
+00:10:22.890 --> 00:10:23.470
+La deuxième erreur
+
+00:10:23.470 --> 00:10:24.490
+est d'accepter un jeton d'ID
+
+00:10:24.490 --> 00:10:25.050
+sans le vérifier.
+
+00:10:25.470 --> 00:10:26.130
+C'est comme laisser quelqu'un
+
+00:10:26.130 --> 00:10:26.830
+entrer dans un bâtiment
+
+00:10:26.830 --> 00:10:27.650
+parce qu'il vous a tendu un mot
+
+00:10:27.650 --> 00:10:28.410
+disant qu'il y travaille.
+
+00:10:28.730 --> 00:10:29.330
+Disant qu'il y travaille.
+
+00:10:29.650 --> 00:10:30.750
+La signature et les entrées standards
+
+00:10:30.750 --> 00:10:31.390
+sont vérifiables.
+
+00:10:31.530 --> 00:10:32.150
+Ignorez cette étape.
+
+00:10:32.270 --> 00:10:33.310
+Transforme une garantie forte
+
+00:10:33.310 --> 00:10:34.570
+en simple supposition.
+
+00:10:35.650 --> 00:10:36.650
+Beaucoup d'appli reçoivent un jeton
+
+00:10:36.650 --> 00:10:37.090
+et l'acceptent
+
+00:10:37.090 --> 00:10:37.770
+parce que la bibliothèque
+
+00:10:37.770 --> 00:10:38.950
+rend le processus automatique.
+
+00:10:39.770 --> 00:10:40.870
+La vérification était tranquillement
+
+00:10:40.870 --> 00:10:41.370
+absente ou cela.
+
+00:10:41.830 --> 00:10:42.490
+La troisième erreur
+
+00:10:42.490 --> 00:10:43.590
+est d'utiliser OpenID Connect
+
+00:10:43.590 --> 00:10:44.650
+sans aucune intervention humaine.
+
+00:10:45.230 --> 00:10:45.850
+Quand deux serveurs
+
+00:10:45.850 --> 00:10:46.970
+doivent communiquer sans humain
+
+00:10:46.970 --> 00:10:47.830
+OpenID Connect
+
+00:10:47.830 --> 00:10:49.310
+n'est pas l'outil approprié.
+
+00:10:50.110 --> 00:10:50.550
+Le bon outil
+
+00:10:50.550 --> 00:10:51.730
+est le flux d'identifiant client
+
+00:10:51.730 --> 00:10:52.310
+OOS.
+
+00:10:52.910 --> 00:10:53.850
+C'est une confusion courante
+
+00:10:53.850 --> 00:10:54.650
+car les deux protocoles
+
+00:10:54.650 --> 00:10:55.990
+semblent identiques en apparence.
+
+00:10:55.990 --> 00:10:57.930
+La différence n'apparaît
+
+00:10:57.930 --> 00:10:58.490
+que lorsqu'on demande
+
+00:10:58.490 --> 00:10:59.530
+qui est en train de se connecter.
+
+00:11:00.830 --> 00:11:01.510
+Si la réponse honnête
+
+00:11:01.510 --> 00:11:02.110
+est personne gure
+
+00:11:02.110 --> 00:11:03.190
+alors vous utilisez
+
+00:11:03.190 --> 00:11:03.710
+le mauvais standard.
+
+00:11:04.350 --> 00:11:05.130
+La quatrième erreur
+
+00:11:05.130 --> 00:11:06.410
+est d'utiliser un flux ancien
+
+00:11:06.410 --> 00:11:07.470
+que le monde moderne
+
+00:11:07.470 --> 00:11:08.150
+a délaissé.
+
+00:11:09.070 --> 00:11:09.710
+Le flux implicite
+
+00:11:09.710 --> 00:11:10.810
+existe surtout pour les cas
+
+00:11:10.810 --> 00:11:11.630
+ne pouvant utiliser
+
+00:11:11.630 --> 00:11:12.590
+la voie recommandée.
+
+00:11:13.390 --> 00:11:13.670
+Cette voie
+
+00:11:13.670 --> 00:11:14.910
+est le flux de code d'autorisation
+
+00:11:14.910 --> 00:11:16.010
+avec un ajout de sécurité
+
+00:11:16.010 --> 00:11:17.030
+appelé PKCE.
+
+00:11:17.750 --> 00:11:18.610
+Un tutoriel enseignant
+
+00:11:18.610 --> 00:11:18.950
+en tant qu'encore
+
+00:11:18.950 --> 00:11:19.590
+l'ancienne méthode
+
+00:11:19.590 --> 00:11:20.750
+est généralement obsolète.
+
+00:11:21.370 --> 00:11:21.850
+Le suivi peut rendre
+
+00:11:21.850 --> 00:11:22.890
+une application plus vulnérable
+
+00:11:22.890 --> 00:11:23.510
+qu'elle ne devrait l'être.
+
+00:11:23.770 --> 00:11:24.870
+Ensuite, il y a les limites réelles
+
+00:11:24.870 --> 00:11:25.530
+et elles ne comptent plus
+
+00:11:25.530 --> 00:11:26.010
+que les erreurs.
+
+00:11:26.710 --> 00:11:27.410
+OpenID Connect
+
+00:11:27.410 --> 00:11:28.330
+ne décide pas de vos actions
+
+00:11:28.330 --> 00:11:29.030
+une fois à l'intérieur
+
+00:11:29.030 --> 00:11:30.170
+et n'indique pas
+
+00:11:30.170 --> 00:11:31.550
+comment prouver votre identité.
+
+00:11:32.510 --> 00:11:33.750
+Il transporte une identité
+
+00:11:33.750 --> 00:11:34.510
+entre systèmes
+
+00:11:34.510 --> 00:11:36.070
+et les règles régissant l'accès
+
+00:11:36.070 --> 00:11:37.070
+vivent ailleurs.
+
+00:11:37.930 --> 00:11:38.770
+Attendre de ce standard
+
+00:11:38.770 --> 00:11:39.550
+qui gère les permissions
+
+00:11:39.550 --> 00:11:40.210
+revient à attendre
+
+00:11:40.210 --> 00:11:40.630
+d'un passeport
+
+00:11:40.630 --> 00:11:41.550
+qui l'ouvre toutes les portes
+
+00:11:41.550 --> 00:11:41.950
+du pays.
+
+00:11:42.830 --> 00:11:43.650
+Ce n'est pas non plus magique
+
+00:11:43.650 --> 00:11:44.590
+car c'est un accord
+
+00:11:44.590 --> 00:11:45.710
+et un accord ne tient
+
+00:11:45.710 --> 00:11:46.510
+que si les deux parties
+
+00:11:46.510 --> 00:11:47.250
+le respectent.
+
+00:11:47.910 --> 00:11:48.530
+Un fournisseur
+
+00:11:48.530 --> 00:11:49.350
+qui signe négligeamment
+
+00:11:49.350 --> 00:11:49.870
+ou une appli
+
+00:11:49.870 --> 00:11:50.670
+qui ne vérifie rien
+
+00:11:50.670 --> 00:11:51.670
+peut fragiliser
+
+00:11:51.670 --> 00:11:52.370
+un bon standard.
+
+00:11:53.170 --> 00:11:53.830
+Aucun protocole
+
+00:11:53.830 --> 00:11:54.530
+ne peut corriger cela
+
+00:11:54.530 --> 00:11:55.010
+de l'intérieur.
+
+00:11:55.210 --> 00:11:55.470
+C'est pourquoi
+
+00:11:55.470 --> 00:11:56.290
+les détails importent
+
+00:11:56.290 --> 00:11:56.810
+plus que le nom.
+
+00:11:57.630 --> 00:11:58.230
+Le standard offre
+
+00:11:58.230 --> 00:11:58.830
+une base solide
+
+00:11:58.830 --> 00:11:59.490
+mais l'édifice
+
+00:11:59.490 --> 00:12:00.130
+dépend du soin
+
+00:12:00.130 --> 00:12:01.010
+avec lequel chaque partie
+
+00:12:01.010 --> 00:12:02.050
+construit par-dessus.
+
+00:12:02.930 --> 00:12:03.810
+Une fois ces limites perçues
+
+00:12:03.810 --> 00:12:04.470
+il est plus facile
+
+00:12:04.470 --> 00:12:04.830
+de comprendre
+
+00:12:04.830 --> 00:12:05.490
+pourquoi ce standard
+
+00:12:05.490 --> 00:12:06.030
+a supplanté
+
+00:12:06.030 --> 00:12:07.050
+l'ancienne méthode.
+
+00:12:08.310 --> 00:12:08.910
+Comment il se compare
+
+00:12:08.910 --> 00:12:10.250
+à l'ancienne méthode ?
+
+00:12:10.250 --> 00:12:11.250
+L'ancienne méthode est SML
+
+00:12:11.250 --> 00:12:12.310
+qui poursuit le même objectif
+
+00:12:12.310 --> 00:12:13.010
+avec une boîte à outils
+
+00:12:13.010 --> 00:12:13.650
+très différente.
+
+00:12:14.330 --> 00:12:14.830
+Elle délègue aussi
+
+00:12:14.830 --> 00:12:15.350
+la connexion
+
+00:12:15.350 --> 00:12:16.350
+à un fournisseur de confiance
+
+00:12:16.350 --> 00:12:17.810
+et permet une connexion
+
+00:12:17.810 --> 00:12:18.490
+unique à travers
+
+00:12:18.490 --> 00:12:19.290
+plusieurs applis.
+
+00:12:19.830 --> 00:12:20.410
+La différence réside
+
+00:12:20.410 --> 00:12:20.970
+dans la présentation.
+
+00:12:23.830 --> 00:12:24.990
+Il a été conçu principalement
+
+00:12:24.990 --> 00:12:25.530
+pour les pages web
+
+00:12:25.530 --> 00:12:26.270
+à une époque
+
+00:12:26.270 --> 00:12:26.730
+où les téléphones
+
+00:12:26.730 --> 00:12:27.230
+et les applications
+
+00:12:27.230 --> 00:12:28.190
+n'avaient pas encore conquis le mot.
+
+00:12:28.750 --> 00:12:29.390
+Open ID Connect
+
+00:12:29.390 --> 00:12:29.850
+est plus léger
+
+00:12:29.850 --> 00:12:30.710
+et repose sur JSON
+
+00:12:30.710 --> 00:12:31.630
+un format plus facile
+
+00:12:31.630 --> 00:12:32.690
+à lire et à écrire
+
+00:12:32.690 --> 00:12:33.990
+pour les logiciels modernes.
+
+00:12:34.590 --> 00:12:34.870
+C'est pourquoi
+
+00:12:34.870 --> 00:12:35.750
+il fonctionne tout aussi bien
+
+00:12:35.750 --> 00:12:36.830
+dans l'application mobile
+
+00:12:36.830 --> 00:12:37.550
+ou un outil de bureau
+
+00:12:37.550 --> 00:12:38.570
+que dans un navigateur.
+
+00:12:39.350 --> 00:12:39.870
+Il renvoie également
+
+00:12:39.870 --> 00:12:40.390
+un jeton d'accès
+
+00:12:40.390 --> 00:12:41.350
+avec la preuve d'identité
+
+00:12:41.350 --> 00:12:42.210
+de sorte qu'un seul échange
+
+00:12:42.210 --> 00:12:43.110
+couvre à la fois qui vous êtes
+
+00:12:43.110 --> 00:12:44.270
+et ce à quoi vous avez accès
+
+00:12:44.270 --> 00:12:45.150
+et ce à quoi vous avez appris.
+
+00:12:45.670 --> 00:12:46.630
+SML n'a jamais été conçu
+
+00:12:46.630 --> 00:12:47.350
+pour cette seconde fonction.
+
+00:12:47.690 --> 00:12:48.130
+C'est en partie
+
+00:12:48.130 --> 00:12:48.770
+pourquoi il a commencé
+
+00:12:48.770 --> 00:12:49.570
+à semer la discorde
+
+00:12:49.570 --> 00:12:50.170
+une fois que les API
+
+00:12:50.170 --> 00:12:51.510
+sont devenues centrales.
+
+00:12:51.610 --> 00:12:52.470
+SML n'a pas disparu
+
+00:12:52.470 --> 00:12:53.110
+et de nombreuses
+
+00:12:53.110 --> 00:12:53.750
+grandes organisations
+
+00:12:53.750 --> 00:12:54.330
+l'utilisent toujours
+
+00:12:54.330 --> 00:12:55.130
+pour leurs anciens systèmes.
+
+00:12:55.610 --> 00:12:56.230
+Open ID Connect
+
+00:12:56.230 --> 00:12:57.010
+est la nouvelle norme.
+
+00:12:57.150 --> 00:12:57.970
+C'est celle que vous rencontrerez
+
+00:12:57.970 --> 00:12:58.670
+le plus probablement
+
+00:12:58.670 --> 00:12:59.530
+dans tout ce qui a été construit
+
+00:12:59.530 --> 00:13:00.070
+cette décennie.
+
+00:13:00.410 --> 00:13:00.990
+Connaître les deux noms
+
+00:13:00.990 --> 00:13:01.350
+est utile
+
+00:13:01.350 --> 00:13:02.550
+car vous tomberez sur l'un ou l'autre
+
+00:13:02.550 --> 00:13:03.650
+selon l'endroit où vous travaillez.
+
+00:13:04.270 --> 00:13:05.130
+Si vous changez d'entreprise,
+
+00:13:05.250 --> 00:13:05.830
+vous pourriez en trouver
+
+00:13:05.830 --> 00:13:07.130
+une utilisance SML en interne
+
+00:13:07.130 --> 00:13:07.870
+et Open ID Connect
+
+00:13:07.870 --> 00:13:08.450
+au périphérie
+
+00:13:08.450 --> 00:13:09.190
+et ce mélange
+
+00:13:09.190 --> 00:13:10.130
+est tout à fait normal.
+
+00:13:10.650 --> 00:13:11.650
+Le point pratique est simple.
+
+00:13:12.370 --> 00:13:13.270
+Quand vous voyez SML,
+
+00:13:13.390 --> 00:13:14.390
+vous voyez le passé qui résiste
+
+00:13:14.390 --> 00:13:15.990
+et quand vous voyez Open ID Connect,
+
+00:13:16.170 --> 00:13:17.770
+vous voyez la norme de l'avenir.
+
+00:13:18.250 --> 00:13:19.330
+Revenons-en à votre quotidien
+
+00:13:19.330 --> 00:13:20.550
+et à ce que cela signifie concrètement
+
+00:13:20.550 --> 00:13:21.830
+pour votre propre travail.
+
+00:13:22.410 --> 00:13:22.890
+Vous n'avez pas besoin
+
+00:13:22.890 --> 00:13:23.550
+de concevoir tout cela
+
+00:13:23.550 --> 00:13:24.270
+pour en bénéficier.
+
+00:13:24.590 --> 00:13:25.790
+C'est la partie la plus libératrice
+
+00:13:25.790 --> 00:13:26.330
+de toute l'histoire.
+
+00:13:27.010 --> 00:13:27.710
+Open ID Connect
+
+00:13:27.710 --> 00:13:28.310
+fonctionne déjà
+
+00:13:28.310 --> 00:13:28.930
+sous les connexions
+
+00:13:28.930 --> 00:13:30.130
+que vous utilisez chaque matin
+
+00:13:30.130 --> 00:13:31.110
+et maintenant vous pouvez
+
+00:13:31.110 --> 00:13:32.070
+le reconnaître à l'heure.
+
+00:13:32.790 --> 00:13:33.410
+Lorsqu'une connexion
+
+00:13:33.410 --> 00:13:34.310
+semble totalement invisible,
+
+00:13:34.450 --> 00:13:35.150
+c'est généralement le signe
+
+00:13:35.150 --> 00:13:36.110
+qu'elle fait bien son travail.
+
+00:13:36.630 --> 00:13:37.390
+L'objectif principal
+
+00:13:37.390 --> 00:13:37.970
+est de ne pas vous gêner.
+
+00:13:38.370 --> 00:13:39.010
+La version courte
+
+00:13:39.010 --> 00:13:39.810
+mérite d'être retenue.
+
+00:13:40.710 --> 00:13:41.150
+Une question,
+
+00:13:41.250 --> 00:13:42.290
+qui êtes-vous ?
+
+00:13:42.290 --> 00:13:42.770
+Et un jeton,
+
+00:13:42.830 --> 00:13:43.750
+le jeton d'identification
+
+00:13:43.750 --> 00:13:44.290
+qui y répond.
+
+00:13:44.750 --> 00:13:45.510
+Un flux transporte
+
+00:13:45.510 --> 00:13:45.930
+cette réponse
+
+00:13:45.930 --> 00:13:46.570
+entre les systèmes
+
+00:13:46.570 --> 00:13:47.170
+et un seul endroit
+
+00:13:47.170 --> 00:13:48.050
+l'héberge dans votre univers.
+
+00:13:48.510 --> 00:13:50.190
+Microsoft entra ID Microsoft.
+
+00:13:50.370 --> 00:13:51.010
+Si vous ne devez retenir
+
+00:13:51.010 --> 00:13:51.390
+qu'une chose,
+
+00:13:51.610 --> 00:13:52.490
+rappelez-vous que cette norme
+
+00:13:52.490 --> 00:13:53.290
+est un moyen de répondre
+
+00:13:53.290 --> 00:13:54.010
+à une question simple
+
+00:13:54.010 --> 00:13:54.630
+en toute sécurité.
+
+00:13:55.490 --> 00:13:56.370
+Elle le fait encore et encore
+
+00:13:56.370 --> 00:13:57.010
+entre des systèmes
+
+00:13:57.010 --> 00:13:57.770
+qui ne se connaissent pas encore.
+
+00:13:58.190 --> 00:13:58.990
+Cela a plus d'importance
+
+00:13:58.990 --> 00:13:59.470
+qu'il m'y paraît,
+
+00:13:59.690 --> 00:14:00.770
+car nous confions notre identité
+
+00:14:00.770 --> 00:14:01.310
+à des logiciels
+
+00:14:01.310 --> 00:14:02.270
+des dizaines de fois par jour
+
+00:14:02.270 --> 00:14:03.110
+sans y réfléchir.
+
+00:14:03.950 --> 00:14:04.930
+Une fois que vous voyez la machinerie,
+
+00:14:09.010 --> 00:14:09.830
+la véritable compréhension.
+
+00:14:10.250 --> 00:14:10.750
+Vous n'avez pas besoin
+
+00:14:10.750 --> 00:14:11.810
+d'être un expert en identité
+
+00:14:11.810 --> 00:14:12.710
+pour poser une meilleure question
+
+00:14:12.710 --> 00:14:13.270
+la prochaine fois
+
+00:14:13.270 --> 00:14:13.810
+qu'une connexion
+
+00:14:13.810 --> 00:14:14.690
+vous semble suspecte.
+
+00:14:15.290 --> 00:14:15.990
+Voici une question.
+
+00:14:26.030 --> 00:14:26.770
+Amélitez après ceci.
+
+00:14:27.450 --> 00:14:27.910
+Votre travail,
+
+00:14:28.010 --> 00:14:28.570
+avez-vous fait confiance
+
+00:14:28.570 --> 00:14:29.610
+à une connexion ?

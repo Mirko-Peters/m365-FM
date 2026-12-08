@@ -1,0 +1,136 @@
+{
+ "en": {
+  "html": "<h2>Microsoft Fabric Admin Guide: Why Domains, Capacity and Tenant Settings Need Governance From Day One</h2>\n\n<p>Many admins woke up one morning as Microsoft Fabric administrators, having started out worrying about Power BI Premium. Suddenly they faced domains, capacities and tenant configurations that felt like assembly instructions written in Klingon. Microsoft promises that everything gets simpler. In practice, you inherit a pile of new moving parts you never asked for.</p>\n\n<p>This guide walks through the areas where Fabric governance most often goes wrong: domains, workspace architecture, capacity, tenant settings and the idea of \"unified analytics\". For each, you will find practical steps to secure what matters first, design workspaces that scale and avoid nasty surprises when compute runs short.</p>\n\n<h2>Fabric Domains: More Than Just Fancy Labels</h2>\n\n<p>Domains are marketed as containers: HR gets one, Finance gets one, Marketing gets one. That sounds tidy until you realize that a domain is not just a name tag. It changes how data, people and governance interact across your tenant. If you treat domains like renamed workspaces, you will spend more time firefighting than administering.</p>\n\n<h3>Why Domains Are Bigger Than Workspaces</h3>\n\n<p>Every domain arrives with its own ownership, policies and permission boundaries. One team sees it as a sandbox, another as a data vault, and suddenly you are mediating between groups that never agreed on governance rules in the first place.</p>\n\n<p>The scope has also grown. A workspace used to revolve around reports and maybe a dataset or two. Now a Marketing domain absorbs staging pipelines, raw data ingestion, models and arbitrary file dumps. The business analyst who only wanted to publish a campaign dashboard now shares space with a data engineer uploading terabytes of logs, and nobody is sure who owns the territory.</p>\n\n<h3>The Permission Ripple Effect</h3>\n\n<p>Domains add a further layer: roles and policies at domain level that can override workspace rules. Users then ask why they cannot publish in their own workspace, and the answer is buried in domain settings they probably never knew about. Every one of those support requests lands on your desk.</p>\n\n<p>Think of it like dividing a shared garage into zones. Tools go on one wall, bikes in a corner, boxes on shelves. It looks controlled until the neighbors dump their junk there too, and you trip over someone else's lawnmower while hunting for a screwdriver. Domains without governance are the illusion of order without real rules.</p>\n\n<h2>A 30-60-90 Day Plan for Domain Governance</h2>\n\n<p>Domains can become either chaos or control, and control comes from deciding a few things early:</p>\n\n<ol>\n<li><strong>First 30 days:</strong> define your domain taxonomy. Decide whether domains represent departments, projects or purposes, and do not let people improvise.</li>\n<li><strong>First 60 days:</strong> assign clear ownership with an escalation path. One team owns the structure, another owns usage, and everyone knows where to escalate.</li>\n<li><strong>First 90 days:</strong> enforce naming rules and test policies with one team before rolling them out everywhere. This creates a safe zone to spot conflicts before they turn into tenant-wide tickets.</li>\n</ol>\n\n<h3>Warning Signs of a Misconfigured Domain</h3>\n\n<ul>\n<li>Several near-identical domains, such as Sales, Sales Reporting and Sales 2025.</li>\n<li>Owners you have never heard of suddenly holding the keys to sensitive data.</li>\n<li>Users reporting mysterious publishing errors that only disappear once you dig into domain policies.</li>\n</ul>\n\n<p>Ignore these and the chaos sets quickly. Domain sprawl grows fast when teams can create domains freely: one unchecked department builds a shiny new container for its project, and duplicates and silos follow. Because a domain is larger than a workspace by design, the impact reaches further. The fix is not abandoning domains but starting boring and staying boring. Naming conventions and ownership charts impress nobody in a presentation, yet that unglamorous work saves months of renaming and reassigning permissions.</p>\n\n<h2>Fabric Workspace Architecture: From Lego to Jenga</h2>\n\n<p>Old Power BI workspaces were simple: a few reports, a dataset, done. In Fabric, workspaces are packed with lakehouses, warehouses, notebooks, pipelines and dashboards nobody ever stopped creating. Engineers, analysts and researchers throw their work into the same pot, and you are expected to manage it as if it were still just reporting.</p>\n\n<p>That mismatch is where the headaches start. Workspaces now cover ingestion, staging, analysis and even experimentation. In one workspace, someone uploads raw data, another team trains a model and yet another prepares slides for the executive suite. Mixing these roles without boundaries produces unstable results: data pulled from the wrong copy, pipelines overwriting each other, performance dropping and another round of helpdesk chaos.</p>\n\n<p>The classic story: someone creates a workspace for a simple dashboard. Six months later it is cluttered with CSV dumps, misnamed warehouses, experimental notebooks and datasets pointing at conflicting sources. Analysts cannot tell staging from production. Someone shows leadership the wrong numbers, and you take the blame for letting it spiral.</p>\n\n<p>Microsoft recommends purpose-driven workspaces. That is good advice, but many organizations treat them like folders with fancier icons: need space for content, new workspace; need a sandbox, new workspace. Soon you have dozens of orphaned workspaces drifting around, eating capacity with no clear structure.</p>\n\n<h3>Three Rules for Sustainable Workspace Design</h3>\n\n<ol>\n<li><strong>Separate by function.</strong> Staging, production and analysis do not belong in the same pot. A proven pattern is an engineering-managed staging workspace, a BI-managed production workspace and a shared research workspace for experiments. Each team knows its territory, and reports never read from unfinished pipelines.</li>\n<li><strong>Enforce naming and lifecycle.</strong> Do not rely on memory or guesswork. Is it Sales Prod or Sales Stage? Tagging and naming conventions remove the ambiguity. Combine this with a lifecycle: every workspace needs an owner and expiry reviews, so you are not cleaning up years later after things nobody remembers creating.</li>\n<li><strong>Automate with templates.</strong> People forget rules; automation never does. Build a workspace template that sets owners, tags and names from the start. Begin with a pilot team, iron out the problems, then scale.</li>\n</ol>\n\n<h3>Three Quick Sanity Checks</h3>\n\n<ul>\n<li>Are production reports separated from experiments, or could an experimenter accidentally overwrite a production dataset?</li>\n<li>Do warehouses and pipelines follow a naming convention a stranger could understand in seconds?</li>\n<li>If even one answer is no, your governance will not scale.</li>\n</ul>\n\n<p>The payoff is practical. When staging fails, production is unaffected. When executives need reports, those reports do not touch test data. And when workloads grow, you know exactly which areas deserve dedicated capacity instead of untangling the mess later.</p>\n\n<h2>Fabric Capacity: When Premium Is No Longer Premium</h2>\n\n<p>Capacities in Fabric challenge you in ways Premium never did. What once felt like a horsepower upgrade for reports is now a shared fuel tank feeding everything: reports, warehouses, pipelines, notebooks and whatever else your teams launch. When everyone starts at once, the rules you thought you knew collapse quickly.</p>\n\n<p>Your old Premium setup does not translate directly to Fabric, so do not assume your reporting footprint maps one-to-one onto compute needs. Measure rather than guess. Your carefully tuned report now competes with a developer's huge pipeline job or a data scientist running a warehouse in the background all week. That is not a fair fight.</p>\n\n<p>Some organizations migrated assuming they could carry over their old Premium footprint unchanged. Within days, complaints piled up: reports hung, scheduled refreshes were delayed and users thought the upgrade was a step backward. The reports had not suddenly become huge. New, competing workloads were drawing from the same capacity pool without anyone realizing it.</p>\n\n<p>Old Premium was like a dessert delivery service: pay more and the cake arrives faster. Fabric is a buffet where every course sits on the same tray. Warehouses, pipelines, notebooks and dashboards all dive in, and capacity does not care who you are. It gets eaten until nothing is left.</p>\n\n<h3>Three Steps to Keep the Buffet From Collapsing</h3>\n\n<ol>\n<li><strong>Identify critical workloads.</strong> The dashboards executives expect instantly every morning should sit on dedicated capacity where possible, so they do not sink when experimental projects spike compute.</li>\n<li><strong>Move experimental and learning workloads</strong> to shared or budget-limited pools. That keeps your CEO's dashboard from queuing behind 20 test notebooks.</li>\n<li><strong>Run a triage audit right after migration.</strong> Record peak usage for at least a week and log which workloads consume the most compute. Then set up alerts for sudden capacity bottlenecks so you do not learn about them from support tickets.</li>\n</ol>\n\n<h3>Talk to Finance in the Right Language</h3>\n\n<p>Once you know the main consumers, take the results to Finance, because budgeting has to change. Frame capacity as a shared compute budget: critical business reports need their own reserved seats, otherwise other people's work will eat your budget. That presents the cost not as another license fee but as protection for the data your business runs on.</p>\n\n<p>Monitoring matters just as much. The old usage views for Power BI workspaces no longer tell the whole story, so use the monitoring and metrics views Fabric provides. They are not perfect, but they show which categories of workload are burning cycles and give you evidence to separate culprits from victims when the blame game starts.</p>\n\n<h2>Tenant Settings: Where the Real Mishaps Happen</h2>\n\n<p>Microsoft presents tenant settings as just a few new switches, but one careless click can undo years of governance in a single afternoon. It is like living with an unlabeled fuse box: flip the wrong switch and you lose not one bulb but the whole kitchen.</p>\n\n<p>In the Power BI era, tenant settings were limited and predictable: a handful of controls for sharing, exporting and labeling. Fabric adds whole new areas, such as warehouses, lakehouses, notebooks and pipelines, each with tenant-level controls you probably have not reviewed yet.</p>\n\n<p>The danger is not an obvious outage. It is that default values may not match the protections you assumed were already active. Do not assume your old Power BI defaults carry over. When Fabric unlocks new features, Microsoft often sets helpful defaults leaning strongly toward self-service. Users may suddenly be able to create objects you never intended, move data outside your compliance model or generate compute costs nobody budgeted for. To the user it works; to you it is a time bomb.</p>\n\n<h3>How to Audit Fabric Tenant Settings</h3>\n\n<ol>\n<li>Export your current tenant settings.</li>\n<li>Document which switches are specific to Fabric.</li>\n<li>Compare them against your existing governance baseline.</li>\n<li>Flag those that allow uncontrolled self-service, such as users creating their own warehouses, lakehouses or notebooks.</li>\n</ol>\n\n<p>This is the boring work that spares you from explaining to leadership why half of Finance set up duplicate data stores without labels.</p>\n\n<h3>Acting on the Findings</h3>\n\n<ul>\n<li>Disable self-service features where the risk outweighs the benefit.</li>\n<li>Require approval before new warehouses or lakehouses are launched.</li>\n<li>For every new object type Fabric introduces, tie it into your sensitivity labeling policies at creation. If people can create without labels, you will spend months hunting data that is already in circulation.</li>\n<li>Never flip switches blindly across the whole tenant. Test with a subset of users or a test tenant if you have one, and log every change so you can roll it back.</li>\n</ul>\n\n<p>For exact switch names and current behavior, check the Microsoft documentation or ask your account manager, because Fabric keeps evolving and defaults often change during rollouts. Treat tenant configuration as the skeleton holding Fabric upright. If you never inspect the bones, everything can wobble, no matter how good your workspace or domain design is. Every new feature adds another lever to the fuse box, so without regular reviews, governance quietly slips.</p>\n\n<h2>Unified Analytics or Unified Headaches?</h2>\n\n<p>Microsoft positions Fabric as a clean, unified surface where everything converges under one roof. Wearing the admin badge, it feels like juggling five separate products and pretending they are one. On the marketing slide, one lake sits in the middle with warehouses, lakehouses, pipelines, notebooks and Power BI orbiting like tidy planets. In practice, each planet has its own rules, gravity and orbital speed.</p>\n\n<p>OneLake needs storage policies. Warehouses need capacity management. Pipelines need scheduling and retry rules. Power BI still depends on discipline around workspaces and datasets. That is four operational headaches before you even look at notebooks or dataflows. Unified in branding, certainly; unified in your daily tasks, not so much.</p>\n\n<h3>A Real Scar From the Field</h3>\n\n<p>One organization had a clean Power BI model: sensitivity labels, role-based policies and a clear separation of development and production. Then Fabric arrived. Within a week, a data scientist dropped CSVs into a lakehouse, hacked together a notebook and sidestepped the rules enforced in BI. Leadership noticed because an email screenshot showed numbers that did not match the official dashboards. It was not sabotage; Fabric services simply operated under different security settings. The solution was to extend the same security baseline, labels, ownership and separation to every new Fabric area, not just dashboards.</p>\n\n<p>This is why admins feel Fabric piles on work. You signed up to manage reports and suddenly you deal with storage access, pipeline behavior and runtime governance for notebook workloads. Admins coming from BI are now deep in data engineering governance whether they wanted it or not. It is like a Swiss Army knife without instructions: one tool, but every blade opens differently, and some will cut your finger if you grab them wrong.</p>\n\n<h3>How to Build Unification Yourself</h3>\n\n<ul>\n<li>Establish shared governance principles that apply everywhere: clear naming rules, separation of development and production, and accountable ownership.</li>\n<li>Roll out workspace and domain templates so teams do not improvise structures.</li>\n<li>Centralize your logs: everything Fabric offers plus anything you can export into a single reporting store, even if that means moving it into a warehouse.</li>\n<li>Write a simple playbook for cross-area incidents. If a pipeline eats capacity and reports slow down, who gets notified and where do you look first?</li>\n</ul>\n\n<p>That is your central admin view: not a product feature but a pattern you establish yourself. Monitoring support varies. Some tenants have access to consolidated APIs, others need additional tools, so check your own environment and use architecture documentation or partners to see what is available.</p>\n\n<h2>Practical Takeaways for Fabric Admins</h2>\n\n<ul>\n<li>Define your domain taxonomy in the first 30 days, assign ownership with an escalation path by day 60 and enforce naming rules after piloting by day 90.</li>\n<li>Watch for near-duplicate domains, unknown owners and unexplained publishing errors.</li>\n<li>Separate staging, production and research workspaces, and give every workspace an owner, tags and expiry reviews.</li>\n<li>Use workspace templates and start with a pilot team before scaling.</li>\n<li>Measure capacity instead of assuming your old Premium footprint carries over, and put critical dashboards on dedicated capacity.</li>\n<li>Run a triage audit of at least a week after migration, set alerts for bottlenecks and use Fabric's monitoring views as evidence.</li>\n<li>Audit tenant settings, disable risky self-service features, require approvals and attach sensitivity labels to every new object type.</li>\n<li>Test setting changes on a subset of users and log each one so you can roll it back.</li>\n<li>Build your own unified admin layer: shared principles, centralized logs and a cross-area incident playbook.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Fabric does not simplify governance on its own. Domains, workspaces, capacity and tenant settings each add a layer of control that only works if you set the foundations first: a clear taxonomy, separated workspaces, a measured capacity budget and audited tenant switches. Start boring, stay boring and review regularly, and Fabric becomes manageable rather than a layer of chaos hidden behind a clean interface.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Fabric Governance in Five Moves",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Define domain taxonomy",
+     "text": "Decide early whether domains represent departments, projects or purposes, then assign owners and enforce naming rules."
+    },
+    {
+     "kopf": "Separate workspaces",
+     "text": "Keep staging, production and research apart, with owners, tags, expiry reviews and templates."
+    },
+    {
+     "kopf": "Measure capacity",
+     "text": "Put critical dashboards on dedicated capacity and run a triage audit after migration."
+    },
+    {
+     "kopf": "Audit tenant settings",
+     "text": "Review Fabric switches, disable risky self-service, require approvals and enforce sensitivity labels."
+    },
+    {
+     "kopf": "Build unified oversight",
+     "text": "Centralize logs, share governance principles and write a playbook for cross-area incidents."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between a Fabric domain and a workspace?",
+    "a": "A domain is larger than a workspace. It brings its own ownership, policies and permission boundaries, and domain-level roles can override workspace rules. Treating domains as renamed workspaces leads to confusion, sprawl and publishing errors users can't explain."
+   },
+   {
+    "q": "How should I structure Microsoft Fabric workspaces so they scale?",
+    "a": "Separate workspaces by function: staging managed by engineering, production managed by BI, and a shared research space for experiments. Enforce naming conventions and lifecycle reviews with an owner for each workspace, and automate setup with templates, piloting them with one team first."
+   },
+   {
+    "q": "Why do Fabric capacities behave differently from Power BI Premium?",
+    "a": "Fabric capacity is a shared compute pool for reports, warehouses, pipelines and notebooks, not just reports. Competing workloads can slow executive dashboards. Put critical workloads on dedicated capacity, move experiments to budget-limited pools, and audit peak usage for at least a week after migration."
+   },
+   {
+    "q": "How do I audit Fabric tenant settings after moving from Power BI?",
+    "a": "Export your current tenant settings, document the Fabric-specific switches, and compare them with your governance baseline. Flag self-service options like users creating warehouses, lakehouses or notebooks. Don't assume old Power BI defaults carry over, and test changes with a subset of users while logging every change."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Power BI Premium vs. Fabric Capacity",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Power BI Premium",
+     "punkte": [
+      "Like a dessert delivery service: pay more, cake arrives faster",
+      "Capacity mainly serves reports and datasets",
+      "Tuned reports run in a predictable footprint",
+      "Usage views tell the whole story"
+     ]
+    },
+    "rechts": {
+     "titel": "Microsoft Fabric",
+     "punkte": [
+      "Like a buffet: every course shares the same tray",
+      "Warehouses, pipelines, notebooks and dashboards draw from one pool",
+      "Heavy pipeline jobs compete with executive dashboards",
+      "Needs Fabric monitoring and metrics views for evidence"
+     ]
+    }
+   },
+   {
+    "titel": "Fabric Governance Checklist",
+    "typ": "checkliste",
+    "punkte": [
+     "Define a domain taxonomy and enforce naming rules early",
+     "Assign clear domain owners with an escalation path",
+     "Separate staging, production and experiments into distinct workspaces",
+     "Give every workspace an owner and regular expiry reviews",
+     "Export and audit Fabric tenant settings against your governance baseline",
+     "Require approval for new warehouses and lakehouses",
+     "Apply sensitivity labels to every new Fabric object type",
+     "Record peak capacity usage for a week and set bottleneck alerts"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does the article recommend for the first 30 days of domain governance?",
+    "opts": [
+     "Enforce naming rules across the whole tenant immediately",
+     "Define a domain taxonomy: departments, projects or purposes, without improvisation",
+     "Assign escalation paths to every individual workspace owner",
+     "Migrate all workspaces into a single central domain"
+    ],
+    "a": 1,
+    "why": "The 30-day step is defining the domain taxonomy. Ownership comes at 60 days, and naming enforcement plus policy testing at 90 days."
+   },
+   {
+    "q": "Why does the article advise separating staging, production and analysis workspaces?",
+    "opts": [
+     "Because Fabric licensing requires one workspace per object type",
+     "Because separate workspaces automatically increase total capacity available",
+     "So staging failures don't affect production and reports avoid unfinished pipelines",
+     "So sensitivity labels no longer need to be applied"
+    ],
+    "a": 2,
+    "why": "Functional separation keeps production stable when staging fails and prevents reports from reading test data or unfinished pipelines."
+   },
+   {
+    "q": "How does the article describe Fabric capacity compared with old Premium?",
+    "opts": [
+     "A buffet where all workloads share one tray and consume capacity",
+     "A dessert delivery service where paying more speeds up everything",
+     "A private vault reserved exclusively for report refreshes",
+     "A fixed allocation that automatically protects executive dashboards"
+    ],
+    "a": 0,
+    "why": "The article likens Fabric to a buffet: warehouses, pipelines, notebooks and reports all draw from the same shared capacity pool."
+   },
+   {
+    "q": "What should admins do when auditing Fabric tenant settings?",
+    "opts": [
+     "Assume old Power BI defaults carry over and skip the review",
+     "Enable all new self-service features to encourage user adoption",
+     "Flip switches across the whole tenant to test impact quickly",
+     "Export settings, compare against your governance baseline, and flag uncontrolled self-service"
+    ],
+    "a": 3,
+    "why": "The audit means exporting settings, documenting Fabric-specific switches, comparing with the baseline and flagging uncontrolled self-service options."
+   }
+  ],
+  "h": "1bd47739e96beb38"
+ }
+}

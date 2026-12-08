@@ -1,0 +1,2485 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:02.740
+Diciamo che la tua azienda ha bisogno di un'immagine standard di Windows Server.
+
+00:00:03.080 --> 00:00:05.140
+Il vecchio metodo di solito parte dalla macchina virtuale.
+
+00:00:05.500 --> 00:00:06.800
+Installa gli aggiornamenti di Windows.
+
+00:00:07.300 --> 00:00:08.580
+Aggiungi le applicazioni e richieste da un lead.
+
+00:00:08.880 --> 00:00:10.200
+Inserisci un agente di monitoraggio.
+
+00:00:10.380 --> 00:00:11.000
+Modifichi alcune impostazioni.
+
+00:00:11.680 --> 00:00:12.680
+Applichi le regole di sicurezza.
+
+00:00:12.780 --> 00:00:13.860
+Testi tutto, esegui si sprepe.
+
+00:00:13.940 --> 00:00:15.160
+Poi catturi la macchina come immagine.
+
+00:00:15.660 --> 00:00:16.280
+Può funzionare.
+
+00:00:16.740 --> 00:00:18.620
+Ma dipende dal fatto che qualcuno risingola il passaggio.
+
+00:00:19.580 --> 00:00:21.360
+Un mese dopo arrivano nuovi aggiornamenti di Windows.
+
+00:00:21.780 --> 00:00:23.000
+Un team chiede un'applicazione diversa.
+
+00:00:23.440 --> 00:00:25.720
+Sicurezza vuole che venga cambiata l'impostazione del registro.
+
+00:00:25.720 --> 00:00:32.620
+Quindi qualcuno ricomincia da capo, spesso partendo da nodi forse obsoleti, uno script che funziona a metà e alcuni passaggi che sono solo nella testa di un amministratore.
+
+00:00:33.340 --> 00:00:34.000
+Sai come va a finire?
+
+00:00:34.540 --> 00:00:37.820
+Due immagini con lo stesso nome possono avere applicazioni patch e impostazioni diverse.
+
+00:00:38.480 --> 00:00:42.120
+Una persona esegue i test prima dell'acquisizione, un'altra salta un passaggio perché la scadenza è estrella.
+
+00:00:42.300 --> 00:00:43.160
+Non è un problema di persone.
+
+00:00:43.520 --> 00:00:44.200
+È un problema di processo.
+
+00:00:44.720 --> 00:00:50.620
+Sono Mirko Peters di M3675FM e questa pillola di conoscenza riguarda il trasformare quella routine manuale in un processo Azure ripetibile.
+
+00:00:50.620 --> 00:00:55.620
+Alla fine saprai cosa fa Azure Image Builder, cosa non fa e perché ti aiuta a creare sempre lo stesso punto di passaggio.
+
+00:00:55.720 --> 00:00:56.780
+Partenza approvato.
+
+00:00:57.360 --> 00:00:58.960
+Quindi cos'è esattamente Azure Image Builder?
+
+00:00:59.400 --> 00:01:01.100
+Cos'è in realtà Azure Image Builder?
+
+00:01:01.700 --> 00:01:06.900
+Azure Image Builder è un servizio di Azure che crea immagini e macchine virtuali personalizzate a partire da una serie di istruzioni definite da te.
+
+00:01:07.400 --> 00:01:08.540
+Questa è la definizione in parole povere.
+
+00:01:09.660 --> 00:01:11.800
+Pensa a un portatile aziendale già preparato dall'AT.
+
+00:01:12.540 --> 00:01:17.840
+A Windows installato, le impostazioni di sicurezza corrette applicate, gli strumenti approvati e aggiunti, il software, il desiderato rimosso.
+
+00:01:18.720 --> 00:01:22.640
+Invece di preparare ogni portatile a mano, crei una copia master che puoi usare ancora e ancora.
+
+00:01:23.220 --> 00:01:25.020
+Un'immagine di macchina virtuale funziona allo stesso modo.
+
+00:01:25.020 --> 00:01:27.660
+È una copia di partenza preparata per nuove macchine virtuali.
+
+00:01:28.300 --> 00:01:31.220
+Puoi iniziare con un'immagine pulita di Windows o Linux da Azure Marketplace.
+
+00:01:31.860 --> 00:01:35.860
+Potrebbe trattarsi di Windows Server, Windows 11, Ubuntu o un altro sistema operativo supportato.
+
+00:01:36.820 --> 00:01:42.180
+Puoi anche iniziare con un'immagine già creata dalla tua azienda come un'immagine gestita o un'archiviata in Azure Compute Gallery.
+
+00:01:42.660 --> 00:01:43.840
+Quindi non parti sempre da zero.
+
+00:01:43.840 --> 00:01:47.320
+Forse la tua organizzazione ha già un'immagine di base sicura di Windows Server.
+
+00:01:48.120 --> 00:01:52.900
+Azure Image Builder può partire da lì, applicare la serie successiva di modifiche approvate e creare una versione più recente.
+
+00:01:53.460 --> 00:01:58.400
+O magari inizi con l'ultima immagine di Windows 11 di Microsoft e aggiungi gli strumenti e le impostazioni standard della tua azienda.
+
+00:01:58.400 --> 00:02:01.740
+In ogni caso l'idea rimane, parti da una fonte nota.
+
+00:02:02.240 --> 00:02:03.200
+Definisci cosa deve cambiare.
+
+00:02:03.740 --> 00:02:04.720
+Azure crea una nuova immagine.
+
+00:02:05.280 --> 00:02:09.600
+Molti sentono la parola Builder e pensano che crei macchine virtuali per utenti o applicazioni.
+
+00:02:10.240 --> 00:02:10.860
+Non funziona così.
+
+00:02:11.400 --> 00:02:17.320
+Il tuo Image Builder crea prima l'immagine e in seguito creai una VM, 10 VM o un gruppo più grande partendo da quell'immagine finita.
+
+00:02:18.180 --> 00:02:22.920
+Quindi si colloca prima nel processo come preparare la copia master prima di iniziare a distribuirne le copie.
+
+00:02:23.640 --> 00:02:25.360
+Questa distinzione evita molta confusione.
+
+00:02:25.960 --> 00:02:28.500
+Azure Image Builder utilizza anche AshiCorp Packer dietro le quinte.
+
+00:02:29.120 --> 00:02:34.560
+Packer è uno strumento che automatizza la creazione di immagini, ma Azure Image Builder aggiunge un livello gestito da Azure a quel lavoro.
+
+00:02:35.240 --> 00:02:38.520
+Non hai bisogno di eseguire e mantenere il tuo server Packer solo per usare il servizio.
+
+00:02:39.000 --> 00:02:43.440
+Azure gestisce gran parte del lavoro temporaneo di compilazione, mentre tu ti concentri sulle istruzioni per la tua immagine.
+
+00:02:43.620 --> 00:02:45.040
+Devi comunque definire ciò che desideri.
+
+00:02:45.560 --> 00:02:51.920
+Ad esempio, potresti volere un'immagine con gli aggiornamenti di Windows correnti, un browser, un agente di monitoraggio, uno di sicurezza, alcune impostazioni aziendali.
+
+00:02:51.920 --> 00:02:57.740
+Invece di accedere e svolgere quel lavoro manmente ogni mese, scrivi quei requisiti una sola volta come parte della compilazione dell'immagine.
+
+00:02:58.140 --> 00:03:00.500
+Poi le stesse istruzioni vengono eseguite di nuovo alla compilazione successiva.
+
+00:03:01.000 --> 00:03:05.960
+Ciò significa che ogni nuova VM parte con le stesse app, le stesse patch, le stesse impostazioni, la stessa base di sicurezza.
+
+00:03:06.820 --> 00:03:11.820
+Se qualcosa deve cambiare, aggiorni le istruzioni e crei una nuova immagine invece di sperare che ogni amministratore segua lo stesso elenco.
+
+00:03:12.200 --> 00:03:13.860
+Questo è il vero motivo per automatizzare l'immagine.
+
+00:03:14.140 --> 00:03:16.000
+Non stai solo risparmiando tempo durante la configurazione.
+
+00:03:16.320 --> 00:03:18.980
+Stai sostituendo la memoria e il lavoro manuale con un processo ripetibile.
+
+00:03:18.980 --> 00:03:22.820
+La definizione aiuta, ma la parte successiva rende l'intero servizio per faccia da capire.
+
+00:03:23.280 --> 00:03:26.800
+Una compilazione di immagini ha alcuni blocchi costitutivi semplici, ognuno con un compito preciso.
+
+00:03:27.460 --> 00:03:29.300
+I 5 blocchi costitutivi di una compilazione di immagini.
+
+00:03:29.560 --> 00:03:33.280
+Immaginiamo la compilazione dell'immagine come la preparazione di un ufficio prima che un team vi si trasferisca.
+
+00:03:33.420 --> 00:03:34.760
+Per prima cosa ti serve l'ufficio web.
+
+00:03:35.060 --> 00:03:36.060
+Quella è la tua immagine di origine.
+
+00:03:36.280 --> 00:03:39.440
+L'origine è il punto di partenza pulito che Azure Image Builder usa per la compilazione.
+
+00:03:39.860 --> 00:03:41.620
+Magari Windows Server per un server applicativo.
+
+00:03:41.620 --> 00:03:45.820
+Forse Windows 11 per un ambiente desktop, o magari Ubuntu per un carico di lavoro Linux.
+
+00:03:46.380 --> 00:03:48.980
+Scegli l'origine in base al compito che le future VM dovranno svolgere.
+
+00:03:49.400 --> 00:03:51.720
+Ad esempio, un team di server web potrebbe iniziare con Ubuntu.
+
+00:03:52.040 --> 00:03:56.080
+Un'applicazione finanziaria di solito richiede Windows Server, e un team Azure Virtual Desktop
+
+00:03:56.080 --> 00:03:57.700
+sceglierà probabilmente Windows 11.
+
+00:03:58.540 --> 00:04:02.180
+L'origine ti fornisce il sistema operativo, ma non contiene ancora la configurazione della tua azienda.
+
+00:04:02.180 --> 00:04:06.300
+Pensalo come un ufficio vuoto, con pareti, porte, alimentazione e rete già a posto.
+
+00:04:07.100 --> 00:04:08.900
+Il blocco ostitutivo successivo è la personalizzazione.
+
+00:04:09.100 --> 00:04:10.360
+Qui entra in gioco il team di configurazione.
+
+00:04:10.680 --> 00:04:14.420
+Fornisce ad Azure Image Builder script e istruzioni che descrivono cosa deve essere presente in ufficio
+
+00:04:14.420 --> 00:04:15.240
+prima che arrivino le persone.
+
+00:04:15.400 --> 00:04:18.740
+Uno script può installare un'applicazione, un altro può applicare i aggiornamenti di Windows,
+
+00:04:18.860 --> 00:04:21.440
+un altro ancora può aggiungere un pacchetto lingua per gli utenti in un determinato paese.
+
+00:04:21.920 --> 00:04:26.100
+Puoi anche installare un agente di monitoraggio affinché il team operativo possa verificare se la VM è integra.
+
+00:04:26.380 --> 00:04:30.960
+Potresti aggiungere un agente di sicurezza che controlla le minacce o applicare impostazioni di sicurezza
+
+00:04:30.960 --> 00:04:33.880
+come disattivare un vecchio protocollo, impostare il fuso orario aziendale,
+
+00:04:33.960 --> 00:04:36.680
+rimuovere software indesiderato o aggiungere un certificato richiesto.
+
+00:04:36.920 --> 00:04:37.580
+L'ordine è importante.
+
+00:04:38.000 --> 00:04:41.300
+Se un'applicazione richiede una determinata funzionalità di Windows, installa prima la funzione.
+
+00:04:41.660 --> 00:04:44.060
+Se un'impostazione di sicurezza blocca un programma di installazione,
+
+00:04:44.180 --> 00:04:46.040
+aggiungi l'applicazione prima di applicare tale impostazione.
+
+00:04:46.780 --> 00:04:49.600
+Azure Image Builder esegui le tue personalizzazioni nell'ordine definito,
+
+00:04:49.680 --> 00:04:52.700
+quindi le istruzioni dell'immagine dovrebbero apparire come un elenco di lavoro sensato.
+
+00:04:53.040 --> 00:04:55.840
+È qui che spesso si cerca di inserire tutto in un unico script gigante.
+
+00:04:56.300 --> 00:04:58.620
+Di solito diventa difficile da testare e ancora più difficile da correre.
+
+00:04:58.620 --> 00:05:01.480
+Gli script più piccoli funzionano meglio perché ognuno ha un compito preciso.
+
+00:05:01.960 --> 00:05:05.080
+Uno installa l'agente di monitoraggio, un altro applica le impostazioni di sicurezza,
+
+00:05:05.180 --> 00:05:06.880
+un terzo verifica che un'app richiesta sia presente.
+
+00:05:07.200 --> 00:05:10.020
+Quando qualcosa fallisce, puoi vedere quale parte necessita di attenzione
+
+00:05:10.020 --> 00:05:12.120
+senza leggere centinaia di righe di codice non correlate.
+
+00:05:12.800 --> 00:05:15.080
+Dopo che il team di configurazione è terminato, è necessaria un'ispezione.
+
+00:05:15.420 --> 00:05:16.080
+Questa è la validazione.
+
+00:05:16.460 --> 00:05:20.200
+La validazione significa controllare l'immagine completata prima che altri team iniziano a usare.
+
+00:05:20.460 --> 00:05:23.000
+Magari verifichi che un'applicazione sia stata installata correttamente
+
+00:05:23.000 --> 00:05:24.420
+o confermi che un servizio sia vizio.
+
+00:05:24.820 --> 00:05:27.440
+Forse controlli che un'impostazione di sicurezza abbia il valore previsto.
+
+00:05:27.860 --> 00:05:28.500
+Punto è semplice.
+
+00:05:29.140 --> 00:05:31.980
+Non pubblicare un'immagine solo perché l'installazione non ha segnalato errore.
+
+00:05:32.480 --> 00:05:34.780
+Un programma di installazione può terminare mentre l'app non si apre.
+
+00:05:35.040 --> 00:05:36.380
+Un aggiornamento potrebbe richiedere un riavvio.
+
+00:05:36.800 --> 00:05:39.340
+Un'impostazione potrebbe essere applicata in modo diverso da quanto previsto.
+
+00:05:39.520 --> 00:05:42.800
+La validazione ti permette di individuare questi problemi mentre hai ancora una sola build,
+
+00:05:43.140 --> 00:05:46.140
+invece di scoprirli dopo che molte nuove VM sono state avviate da quell'immagine.
+
+00:05:46.660 --> 00:05:47.640
+Immagini nuove o nuovo ufficio.
+
+00:05:47.640 --> 00:05:50.840
+I mobili sono a posto, i computer sono collegati e le porte si chiudono.
+
+00:05:51.440 --> 00:05:53.780
+Prima che i dipendenti si trasferiscano qualcuno controlla le luci,
+
+00:05:53.860 --> 00:05:55.500
+lo schermo della sala riunioni e badge di accesso.
+
+00:05:55.820 --> 00:05:57.860
+Quel controllo evita una brutta prima giornata a tutti gli altri.
+
+00:05:58.400 --> 00:06:00.820
+Una volta che l'immagine supera la validazione ha bisogno di destinazione.
+
+00:06:01.480 --> 00:06:02.260
+Questa è la distribuzione.
+
+00:06:02.960 --> 00:06:06.580
+Azure Image Builder può pubblicare l'immagine finale nell'Azure Compute Gallery
+
+00:06:06.580 --> 00:06:08.680
+come immagine gestita o come file VHD.
+
+00:06:09.180 --> 00:06:11.080
+Un VHD è un file di disco rigido virtuale,
+
+00:06:11.180 --> 00:06:13.760
+utile quando serve un file immagine per un altro utilizzo supportato.
+
+00:06:13.760 --> 00:06:17.140
+Per la maggior parte dei team che creano immagini per distribuzione di VM
+
+00:06:17.140 --> 00:06:19.540
+Azure regolari, la Azure Compute Gallery è la destinazione abituale.
+
+00:06:19.720 --> 00:06:22.680
+Consideratela come l'archivio che contiene i progetti approvati degli uffici.
+
+00:06:23.220 --> 00:06:25.740
+Le persone non entrano a caso per prendere uno schizzo dalla scrivania di qualcuno.
+
+00:06:26.060 --> 00:06:27.900
+Usano il progetto approvato presente nell'archivio.
+
+00:06:28.200 --> 00:06:30.860
+Un'immagine gestita può ancora funzionare per i casi più semplici,
+
+00:06:30.920 --> 00:06:32.460
+ma la galleria offre un posto più organizzato
+
+00:06:32.460 --> 00:06:34.620
+per conservare le famiglie di immagini e i relativi rilasci.
+
+00:06:35.100 --> 00:06:36.200
+Approfondiremo presto questo aspetto
+
+00:06:36.200 --> 00:06:38.300
+perché cambia il modo in cui i team condividono le immagini
+
+00:06:38.300 --> 00:06:39.280
+tra regioni e carichi di lavoro.
+
+00:06:39.280 --> 00:06:41.040
+L'ultimo blocco fondamentale è delle versioni.
+
+00:06:41.420 --> 00:06:42.940
+Ogni nuova build dovrebbe creare una nuova versione.
+
+00:06:43.340 --> 00:06:45.500
+Sembra una cosa da poco, ma cambia il modo in cui gestisci i rischi.
+
+00:06:45.840 --> 00:06:47.120
+Supponiamo che la tua immagine di aprile
+
+00:06:47.120 --> 00:06:49.300
+contenga aggiornamenti di Windows, un aggiornamento del Dowser
+
+00:06:49.300 --> 00:06:51.380
+e la versione 4.2 di un agente aziendale.
+
+00:06:51.920 --> 00:06:54.040
+La tua immagine di maggio include il set di patch successivo
+
+00:06:54.040 --> 00:06:55.480
+e la versione 4.3 di quello genere.
+
+00:06:55.920 --> 00:06:57.600
+Con le versioni puoi sapere da quale rilascio
+
+00:06:57.600 --> 00:06:59.300
+proviene una VM quando è entrata in uso.
+
+00:06:59.900 --> 00:07:01.460
+Mantieni anche un registro chiaro da modificare.
+
+00:07:01.520 --> 00:07:03.300
+Se un nuovo aggiornamento dell'app causa problemi,
+
+00:07:03.420 --> 00:07:05.700
+puoi scegliere la versione approvata precedente mentre indaghi.
+
+00:07:05.700 --> 00:07:08.780
+Senza le versioni, i team spesso sovrascrivono l'unica immagine che hanno,
+
+00:07:08.880 --> 00:07:10.320
+faticando poi a capire cosa sia cambiato.
+
+00:07:10.600 --> 00:07:11.980
+Quindi l'intero processo si presenta così.
+
+00:07:12.380 --> 00:07:14.440
+Scegli l'ufficio vuoto, invia il gruppo di configurazione,
+
+00:07:14.560 --> 00:07:15.620
+ispeziona lo spazio finito,
+
+00:07:15.700 --> 00:07:17.980
+archivia il progetto approvato dove le persone possono usarlo,
+
+00:07:18.060 --> 00:07:19.640
+quindi etichetta ogni revisione approvata
+
+00:07:19.640 --> 00:07:21.340
+che costituisce una build e l'immagine ripetiva.
+
+00:07:21.760 --> 00:07:24.480
+Ora, seguiamo un'immagine da un punto di partenza Microsoft pulito
+
+00:07:24.480 --> 00:07:26.820
+fino a uno standard aziendale riutilizzabile all'infinito.
+
+00:07:27.920 --> 00:07:29.020
+Cosa succede dietro le quinte?
+
+00:07:29.800 --> 00:07:31.680
+Finora abbiamo esaminato le parti di una build e immagine.
+
+00:07:32.260 --> 00:07:34.660
+Ora vediamo cosa fa effettivamente Azure quando premi build.
+
+00:07:34.660 --> 00:07:36.440
+Tutto inizia con un modello di immagine.
+
+00:07:36.800 --> 00:07:39.300
+Pensa al modello come al foglio di istruzioni per un lavoro ripetibile.
+
+00:07:39.780 --> 00:07:40.980
+Dice ad Azure da dove iniziare,
+
+00:07:41.080 --> 00:07:41.940
+quale lavoro svolgere,
+
+00:07:42.040 --> 00:07:43.220
+dove deve andare l'immagine finita,
+
+00:07:43.300 --> 00:07:45.920
+chi è consentito accedere alle risorse necessarie durante il percorso.
+
+00:07:46.340 --> 00:07:47.660
+Il modello include le immagini di origine.
+
+00:07:48.100 --> 00:07:50.600
+Elenca anche le personalizzazioni come script powershell per Windows
+
+00:07:50.600 --> 00:07:51.800
+o script shell per Linux.
+
+00:07:52.640 --> 00:07:54.620
+Può includere impostazioni di build come la posizione
+
+00:07:54.620 --> 00:07:56.600
+e la rete che Azure odora durante la creazione dell'immagine.
+
+00:07:57.180 --> 00:07:58.520
+Quindi indica la destinazione ad esempio
+
+00:07:58.520 --> 00:08:00.600
+una versione dell'immagine nell'Azure Compute Gallery.
+
+00:08:01.120 --> 00:08:02.760
+Al modello è anche associata un'identità.
+
+00:08:02.760 --> 00:08:04.520
+Questa parte può sembrare tecnica,
+
+00:08:04.600 --> 00:08:05.460
+ma il concetto è semplice.
+
+00:08:05.780 --> 00:08:08.020
+Azure ha bisogno dell'autorizzazione per lavorare nel tuo ambiente.
+
+00:08:08.580 --> 00:08:09.860
+Deve leggere file dallo storage,
+
+00:08:10.180 --> 00:08:11.600
+creare risorse di build temporanee,
+
+00:08:11.880 --> 00:08:13.260
+usare una rete quando ne fornisci una
+
+00:08:13.260 --> 00:08:15.500
+e scrivere l'immagine finita nella sua destinazione.
+
+00:08:16.240 --> 00:08:17.780
+Quell'identità controlla tali autorizzazioni.
+
+00:08:18.220 --> 00:08:20.880
+Pensa all'identità gestita come alla reception per il processo di build.
+
+00:08:21.660 --> 00:08:23.720
+Una persona arriva e chiede di entrare nell'edificio,
+
+00:08:24.140 --> 00:08:26.300
+ritirare un pacco o accedere a una stanza riservata.
+
+00:08:26.760 --> 00:08:29.260
+La reception verifica chi sia e cosa sia autorizzata a fare.
+
+00:08:29.260 --> 00:08:32.420
+Un'identità gestita svolge lo stesso compito per le risorse Azure.
+
+00:08:32.940 --> 00:08:35.100
+Invece di inserire nome utente e password negli script,
+
+00:08:35.220 --> 00:08:38.000
+si assegna l'identità gestita all'accesso appropriato tramite ruoli Azure.
+
+00:08:39.000 --> 00:08:40.680
+Può leggere i file di installazione necessari,
+
+00:08:40.800 --> 00:08:42.300
+creare le risorse temporanee per la build,
+
+00:08:42.480 --> 00:08:43.840
+pubblicare il risultato nella raccolta,
+
+00:08:44.800 --> 00:08:46.440
+dovrebbe avere solo l'accesso di cui effettivamente bisogna.
+
+00:08:46.780 --> 00:08:48.360
+Ciò limita i danni se uno script è errato,
+
+00:08:48.440 --> 00:08:50.060
+se un account viene utilizzato in modo improprio.
+
+00:08:50.300 --> 00:08:52.080
+La build d'immagine non necessita l'autorizzazione
+
+00:08:52.080 --> 00:08:53.600
+per controllare ogni risorsa nella sottoscritt.
+
+00:08:53.600 --> 00:08:55.540
+Ha bisogno solo delle autorizzazioni sufficienti
+
+00:08:55.540 --> 00:08:56.220
+per completare il lavoro.
+
+00:08:56.600 --> 00:08:58.260
+Dopo che Azure ha accettato il modello,
+
+00:08:58.700 --> 00:09:00.220
+crea risorse temporanee per la build.
+
+00:09:00.900 --> 00:09:02.620
+Una di queste è una macchina virtuale temporanea.
+
+00:09:02.860 --> 00:09:05.120
+Questa VM non è il server che i tuoi utenti utilizzaranno in seguito.
+
+00:09:05.760 --> 00:09:07.560
+È l'officina in cui Azure prepara l'immagine.
+
+00:09:08.880 --> 00:09:10.820
+Azure crea anche risorse di supporto come dischi,
+
+00:09:11.220 --> 00:09:13.780
+componenti di rete e archiviazione utilizzati durante la build.
+
+00:09:14.820 --> 00:09:16.240
+Potresti vedere queste risorse apparire
+
+00:09:16.240 --> 00:09:17.480
+in un gruppo di risorse di staging
+
+00:09:17.480 --> 00:09:19.040
+che può sorprendere all'inizio.
+
+00:09:19.540 --> 00:09:20.780
+Creano un modello d'immagine
+
+00:09:20.780 --> 00:09:22.260
+e improvvisamente vedono una VM,
+
+00:09:22.440 --> 00:09:24.700
+un disco, risorse di rete e un account di archiviazione.
+
+00:09:25.540 --> 00:09:28.040
+Azzur ha bisogno di una VM reale
+
+00:09:28.040 --> 00:09:29.560
+per installare software, eseguire aggiornamenti
+
+00:09:29.560 --> 00:09:30.380
+e applicare le tue impostate.
+
+00:09:30.780 --> 00:09:32.580
+La VM temporanea offre ad Azure uno spazio
+
+00:09:32.580 --> 00:09:34.560
+per svolgere quel lavoro senza modificare l'immagine ID.
+
+00:09:34.740 --> 00:09:36.020
+Quindi l'istruzione inizia a essere eseguata.
+
+00:09:36.600 --> 00:09:37.660
+Azure esegue i tuoi script
+
+00:09:37.660 --> 00:09:39.140
+nell'ordine in cui li ha inseriti nel modello.
+
+00:09:39.500 --> 00:09:41.620
+Il primo script potrebbe installare un browser aziendale,
+
+00:09:41.960 --> 00:09:43.260
+successivo l'agente di sicurezza,
+
+00:09:43.320 --> 00:09:45.000
+un altro potrebbe eseguire Windows Update.
+
+00:09:45.720 --> 00:09:47.340
+Uno script successivo potrebbe rimuovere
+
+00:09:47.340 --> 00:09:48.640
+un'app integrata non desiderata
+
+00:09:48.640 --> 00:09:49.540
+e applicare un'impostazione
+
+00:09:49.540 --> 00:09:51.200
+che blocca un protocollo di sicurezza obsoleto.
+
+00:09:51.500 --> 00:09:52.640
+L'ordine fa parte della progettazione.
+
+00:09:52.640 --> 00:09:54.320
+Supponiamo che un agente di sicurezza
+
+00:09:54.320 --> 00:09:55.540
+richieda l'ultimo aggiornamento di Windows
+
+00:09:55.540 --> 00:09:56.440
+per installarsi correttamente.
+
+00:09:56.600 --> 00:09:58.320
+Lo script di aggiornamento deve essere eseguito per primo
+
+00:09:58.320 --> 00:10:00.020
+o forse un programma di installazione è forza un reveal.
+
+00:10:00.380 --> 00:10:01.740
+Lo script successivo deve attendere
+
+00:10:01.740 --> 00:10:02.840
+che la macchina torni operativa
+
+00:10:02.840 --> 00:10:04.580
+e confermi il completamento del passaggio precedente.
+
+00:10:04.740 --> 00:10:05.840
+Ecco perché gli script per le immagini
+
+00:10:05.840 --> 00:10:07.520
+dovrebbero essere prevedibili e completamente automati.
+
+00:10:07.780 --> 00:10:08.820
+Uno script che apre una finestra
+
+00:10:08.820 --> 00:10:09.740
+attende che qualcuno faccia clic.
+
+00:10:10.680 --> 00:10:11.860
+Successivamente può bloccare l'intera build.
+
+00:10:12.280 --> 00:10:14.340
+La VM temporanea, non nessuno seduto davanti a essa.
+
+00:10:14.620 --> 00:10:15.960
+Usa opzioni di installazione silenziosa
+
+00:10:15.960 --> 00:10:16.920
+attende il termine dei comandi
+
+00:10:16.920 --> 00:10:18.640
+e restituisce risultati chiari di successo fallimento.
+
+00:10:22.640 --> 00:10:25.740
+La build installa gli aggiornamenti Windows del mese
+
+00:10:25.740 --> 00:10:26.960
+e aggiorna il browser approvato
+
+00:10:26.960 --> 00:10:29.340
+e installa o aggiorna l'agente di sicurezza aziendale.
+
+00:10:29.820 --> 00:10:31.420
+Successivamente applica le impostazioni aziendali
+
+00:10:31.420 --> 00:10:32.540
+che devono essere presenti su ogni set.
+
+00:10:32.740 --> 00:10:33.540
+La si crea una sola volta.
+
+00:10:33.840 --> 00:10:35.960
+Dopodiché ogni nuova VM creata dall'immagine
+
+00:10:35.960 --> 00:10:37.960
+parte con tali modifiche già implementate.
+
+00:10:38.460 --> 00:10:39.540
+Non occorre attendere che ogni VM
+
+00:10:39.540 --> 00:10:40.660
+scarichi gli stessi aggiornamenti.
+
+00:10:41.140 --> 00:10:43.040
+Non si ripete l'installazione dell'agente di sicurezza
+
+00:10:43.040 --> 00:10:44.060
+10 o 100 volte.
+
+00:10:44.840 --> 00:10:46.780
+La preparazione è avvenuta prima ancora che le VM esistesse.
+
+00:10:47.340 --> 00:10:48.440
+Una volta terminati gli script
+
+00:10:48.440 --> 00:10:49.820
+Azure prepara la VM completata
+
+00:10:49.820 --> 00:10:50.920
+per trasformarla in un'immagine.
+
+00:10:51.200 --> 00:10:52.520
+Per Windows questo processo include
+
+00:10:52.520 --> 00:10:54.400
+la generalizzazione spesso chiamata SISPREP.
+
+00:10:54.860 --> 00:10:56.360
+La generalizzazione rimuove i dettagli
+
+00:10:56.360 --> 00:10:58.460
+che appartengono a quella specifica macchina temporanea.
+
+00:10:58.520 --> 00:11:00.480
+Il nome della VM, l'identità specifica della macchina
+
+00:11:00.480 --> 00:11:01.420
+e dettagli locali simili
+
+00:11:01.420 --> 00:11:03.080
+non devono essere copiati in ogni futura VM.
+
+00:11:03.460 --> 00:11:04.460
+Si desidera un punto di partenza.
+
+00:11:04.940 --> 00:11:06.540
+Altrimenti le nuove VM potrebbero arrivare
+
+00:11:06.540 --> 00:11:08.000
+con elementi della macchina di build temporanea
+
+00:11:08.000 --> 00:11:08.600
+ancora collegati.
+
+00:11:09.140 --> 00:11:10.980
+La generalizzazione consente a ogni nuova VM
+
+00:11:10.980 --> 00:11:12.200
+di formare la propria identità alla VM.
+
+00:11:12.720 --> 00:11:13.960
+Quando l'operazione ha successo
+
+00:11:13.960 --> 00:11:15.480
+Azure acquisisce la VM preparata
+
+00:11:15.480 --> 00:11:16.560
+e pubblica la copia finale
+
+00:11:16.560 --> 00:11:17.900
+nella destinazione selezionata.
+
+00:11:18.660 --> 00:11:20.180
+Dopodiché la VM di build temporanea
+
+00:11:20.180 --> 00:11:21.960
+e la maggior parte delle risorse di supporto vengono rimosse.
+
+00:11:22.440 --> 00:11:23.560
+L'area di lavoro di build scompare
+
+00:11:23.560 --> 00:11:24.560
+perché non è più necessaria.
+
+00:11:25.000 --> 00:11:25.720
+L'immagine rimane.
+
+00:11:26.240 --> 00:11:27.700
+Azure conserva anche le informazioni di build
+
+00:11:27.700 --> 00:11:28.980
+che è possibile esaminare, inclusi log.
+
+00:11:29.420 --> 00:11:30.940
+Se un programma di installazione fallisce
+
+00:11:30.940 --> 00:11:32.720
+o un passaggio di convalida segnala un problema,
+
+00:11:32.960 --> 00:11:34.840
+qui i log mostrano dove la build si è interrotta
+
+00:11:34.840 --> 00:11:35.800
+e cosa ha riportato lo script.
+
+00:11:36.020 --> 00:11:37.620
+Ciò rende la creazione di immagini più facile
+
+00:11:37.620 --> 00:11:39.220
+da indagare rispetto a un processo manuale
+
+00:11:39.220 --> 00:11:41.260
+in cui qualcuno ricorda solo che funzionava il mese scorso.
+
+00:11:42.060 --> 00:11:43.300
+Quindi, modello descrive il lavoro.
+
+00:11:43.780 --> 00:11:45.180
+Azure crea un'area di lavoro temporanea.
+
+00:11:45.840 --> 00:11:46.640
+L'identità gestita
+
+00:11:46.640 --> 00:11:48.180
+apre solo le porte necessarie per la build.
+
+00:11:48.720 --> 00:11:50.140
+Gli script preparano la macchina,
+
+00:11:50.440 --> 00:11:51.340
+Azure la generalizza
+
+00:11:51.340 --> 00:11:53.060
+e l'immagine finita viene pubblicata.
+
+00:11:53.620 --> 00:11:54.880
+Ma un'immagine finita è utile solo
+
+00:11:54.880 --> 00:11:57.040
+quando le persone riescono a trovare la release corretta,
+
+00:11:57.100 --> 00:11:58.380
+utilizzarla nell'aggiustare di Azure
+
+00:11:58.380 --> 00:11:59.620
+e tornare a una versione precedente
+
+00:11:59.620 --> 00:12:00.720
+se è una nuova causa problemi.
+
+00:12:02.280 --> 00:12:03.140
+Azure Compute Gallery
+
+00:12:03.140 --> 00:12:04.260
+La libreria di immagini
+
+00:12:04.260 --> 00:12:05.880
+Quindi, una volta che Azure Image Builder
+
+00:12:05.880 --> 00:12:06.540
+termina il suo lavoro,
+
+00:12:06.660 --> 00:12:07.940
+serve un posto dove conservare i risultati.
+
+00:12:08.260 --> 00:12:09.740
+Quel posto è Azure Compute Gallery.
+
+00:12:10.380 --> 00:12:12.640
+Molti la trattano come una cartella di archiviazione per VM
+
+00:12:12.640 --> 00:12:14.560
+ma in realtà è molto più di questo.
+
+00:12:14.560 --> 00:12:16.760
+Pensala come una libreria aziendale
+
+00:12:16.760 --> 00:12:17.700
+per immagini approvate,
+
+00:12:17.920 --> 00:12:18.600
+completa di nomi,
+
+00:12:18.720 --> 00:12:19.800
+release, copie regionali
+
+00:12:19.800 --> 00:12:20.820
+e una cronologia chiara
+
+00:12:20.820 --> 00:12:22.020
+di ciò che si dovrebbe distribuire.
+
+00:12:22.760 --> 00:12:23.540
+Parliamo della differenza
+
+00:12:23.540 --> 00:12:24.380
+tra una cartella chiamata
+
+00:12:24.380 --> 00:12:25.180
+Immagini Finali
+
+00:12:25.180 --> 00:12:26.160
+e un vero sistema di libreria.
+
+00:12:26.980 --> 00:12:28.380
+In una cartella potresti trovare file
+
+00:12:28.380 --> 00:12:29.020
+chiamati Finale,
+
+00:12:29.120 --> 00:12:29.440
+Finale 2,
+
+00:12:29.560 --> 00:12:29.920
+Finale 9,
+
+00:12:30.020 --> 00:12:30.740
+Finalmente Finale
+
+00:12:30.740 --> 00:12:31.840
+e nessuno si sentirebbe sicuro
+
+00:12:31.840 --> 00:12:32.480
+in sceglierne uno.
+
+00:12:33.080 --> 00:12:33.740
+Una biblioteca
+
+00:12:33.740 --> 00:12:34.620
+assegna a ogni elemento
+
+00:12:34.620 --> 00:12:35.360
+un'etichetta chiara
+
+00:12:35.360 --> 00:12:36.140
+e mantiene raggruppata
+
+00:12:36.140 --> 00:12:36.980
+le diverse edizioni
+
+00:12:36.980 --> 00:12:37.860
+e Azure Compute Gallery
+
+00:12:37.860 --> 00:12:38.800
+funziona allo stesso modo
+
+00:12:38.800 --> 00:12:39.820
+per le tue immagini VM.
+
+00:12:40.400 --> 00:12:40.860
+La prima parte
+
+00:12:40.860 --> 00:12:41.980
+c'è la definizione dell'immagine
+
+00:12:41.980 --> 00:12:42.520
+che è come il nome
+
+00:12:42.520 --> 00:12:43.420
+di una famiglia di immagini.
+
+00:12:43.940 --> 00:12:44.800
+Descrive il tipo di immagine
+
+00:12:44.800 --> 00:12:45.420
+che stai gestendo
+
+00:12:45.420 --> 00:12:46.520
+non una build specifica.
+
+00:12:47.340 --> 00:12:47.740
+Ad esempio,
+
+00:12:47.880 --> 00:12:48.340
+potresti creare
+
+00:12:48.340 --> 00:12:49.280
+una definizione di immagine
+
+00:12:49.280 --> 00:12:50.620
+chiamata Windows 11 Desktop
+
+00:12:50.620 --> 00:12:51.080
+approvato
+
+00:12:51.080 --> 00:12:51.740
+e quella definizione
+
+00:12:51.740 --> 00:12:52.660
+dice alle persone
+
+00:12:52.660 --> 00:12:53.480
+che tipo di immagine
+
+00:12:53.480 --> 00:12:54.320
+stanno guardando.
+
+00:12:55.120 --> 00:12:55.740
+Potrebbe descrivere
+
+00:12:55.740 --> 00:12:56.660
+un'immagine Windows 11
+
+00:12:56.660 --> 00:12:57.800
+per Azure Virtual Desktop
+
+00:12:57.800 --> 00:12:58.960
+o un'immagine Windows Server
+
+00:12:58.960 --> 00:13:00.320
+per servizi applicativi interni.
+
+00:13:00.680 --> 00:13:01.120
+Ecco il punto.
+
+00:13:01.500 --> 00:13:02.680
+La definizione rimane invariata
+
+00:13:02.680 --> 00:13:03.120
+nel tempo
+
+00:13:03.120 --> 00:13:03.880
+anche quando rilasci
+
+00:13:03.880 --> 00:13:04.720
+i build più recenti.
+
+00:13:05.320 --> 00:13:06.140
+Sotto quella definizione
+
+00:13:06.140 --> 00:13:07.220
+crei versioni dell'immagine
+
+00:13:07.220 --> 00:13:08.220
+dove ogni versione
+
+00:13:08.220 --> 00:13:09.000
+non rilascio esatto.
+
+00:13:09.860 --> 00:13:10.640
+La tua build di aprile
+
+00:13:10.640 --> 00:13:11.320
+potrebbe includere
+
+00:13:11.320 --> 00:13:12.200
+gli aggiornamenti Windows
+
+00:13:12.200 --> 00:13:12.740
+di quel mese,
+
+00:13:12.920 --> 00:13:14.040
+la versione corrente del browser
+
+00:13:14.040 --> 00:13:15.340
+e l'agente aziendale approvato
+
+00:13:15.340 --> 00:13:16.220
+diventando così una versione.
+
+00:13:17.100 --> 00:13:17.920
+La tua build di maggio
+
+00:13:17.920 --> 00:13:18.900
+diventa un'altra versione
+
+00:13:18.900 --> 00:13:19.840
+sotto la stessa definizione
+
+00:13:19.840 --> 00:13:20.200
+d'immagine.
+
+00:13:20.380 --> 00:13:21.040
+Quindi la definizione
+
+00:13:21.040 --> 00:13:21.720
+è il nome della famiglia.
+
+00:13:22.180 --> 00:13:23.340
+La versione è la copia specifica
+
+00:13:23.340 --> 00:13:23.940
+che distribuisce.
+
+00:13:24.260 --> 00:13:24.900
+Questa separazione
+
+00:13:24.900 --> 00:13:25.760
+mantiene le cose chiare
+
+00:13:25.760 --> 00:13:26.320
+quando qualcuno
+
+00:13:26.320 --> 00:13:27.240
+pone una domanda semplice.
+
+00:13:27.320 --> 00:13:28.260
+Quale immagine stiamo usando?
+
+00:13:28.960 --> 00:13:29.440
+Puoi rispondere
+
+00:13:29.440 --> 00:13:30.620
+con la definizione dell'immagine
+
+00:13:30.620 --> 00:13:31.480
+e la versione esatta
+
+00:13:31.480 --> 00:13:32.320
+che è molto meglio di dire
+
+00:13:32.320 --> 00:13:33.260
+abbiamo usato l'ultima
+
+00:13:33.260 --> 00:13:34.120
+specialmente quando sorge
+
+00:13:34.120 --> 00:13:35.080
+un problema in seguito.
+
+00:13:35.680 --> 00:13:36.760
+Ora, una galleria aiuta
+
+00:13:36.760 --> 00:13:37.540
+anche quando le tue VM
+
+00:13:37.540 --> 00:13:38.080
+risiedono in più
+
+00:13:38.080 --> 00:13:39.260
+di un'area geografica di Azure.
+
+00:13:39.980 --> 00:13:41.180
+Immagina che il tuo team principale
+
+00:13:41.180 --> 00:13:42.440
+distribuisca VM West Europe
+
+00:13:42.440 --> 00:13:43.260
+mentre un altro team
+
+00:13:43.260 --> 00:13:44.220
+distribuisce la stessa immagine
+
+00:13:44.220 --> 00:13:45.060
+standard in Earth Europe.
+
+00:13:45.680 --> 00:13:46.140
+Vuoi aspettare
+
+00:13:46.140 --> 00:13:46.960
+che un'immagine pesante
+
+00:13:46.960 --> 00:13:47.820
+viaggi tra le regioni
+
+00:13:47.820 --> 00:13:48.720
+nel momento del bisogno?
+
+00:13:48.800 --> 00:13:49.740
+Devi creare molte VM.
+
+00:13:50.140 --> 00:13:51.000
+Invece, poiché la tua
+
+00:13:51.000 --> 00:13:51.620
+compute gallery
+
+00:13:51.620 --> 00:13:52.620
+può replicare le versioni
+
+00:13:52.620 --> 00:13:53.180
+dell'immagine
+
+00:13:53.180 --> 00:13:54.340
+nelle regioni dove prevedi
+
+00:13:54.340 --> 00:13:54.840
+di usarle,
+
+00:13:55.120 --> 00:13:56.260
+Azure posiziona copie
+
+00:13:56.260 --> 00:13:56.960
+di quella versione
+
+00:13:56.960 --> 00:13:57.820
+approvata più vicino
+
+00:13:57.820 --> 00:13:58.540
+ai carichi di lavoro
+
+00:13:58.540 --> 00:13:59.260
+che la richiedono.
+
+00:13:59.260 --> 00:14:00.940
+Questo aiuta con la velocità
+
+00:14:00.940 --> 00:14:01.340
+ma aiuta anche
+
+00:14:01.340 --> 00:14:02.040
+con la pianificazione.
+
+00:14:02.340 --> 00:14:03.460
+Se sai che è in arrivo
+
+00:14:03.460 --> 00:14:04.520
+una grande distribuzione
+
+00:14:04.520 --> 00:14:05.300
+in un'altra regione
+
+00:14:05.300 --> 00:14:05.840
+puoi assicurarti
+
+00:14:05.840 --> 00:14:06.740
+che la versione dell'immagine
+
+00:14:06.740 --> 00:14:07.560
+sia già presente lì
+
+00:14:07.560 --> 00:14:08.680
+così il processo di distribuzione
+
+00:14:08.680 --> 00:14:09.580
+può usare una copia locale
+
+00:14:09.580 --> 00:14:10.060
+invece dipende
+
+00:14:10.060 --> 00:14:10.680
+da un trasferimento.
+
+00:14:11.780 --> 00:14:12.520
+Anche il numero di repliche
+
+00:14:12.520 --> 00:14:12.720
+è importante.
+
+00:14:13.200 --> 00:14:13.660
+Una replica
+
+00:14:13.660 --> 00:14:14.600
+è un'altra copia disponibile
+
+00:14:14.600 --> 00:14:15.480
+della versione dell'immagine
+
+00:14:15.480 --> 00:14:16.380
+all'interno di una regione.
+
+00:14:16.880 --> 00:14:17.600
+Quando distribuisci
+
+00:14:17.600 --> 00:14:18.920
+molti VM contemporaneamente
+
+00:14:18.920 --> 00:14:19.620
+Azure necessita
+
+00:14:19.620 --> 00:14:20.400
+di capacità di immagine
+
+00:14:20.400 --> 00:14:21.460
+sufficiente per supportarlo.
+
+00:14:21.940 --> 00:14:22.880
+Una piccola distribuzione
+
+00:14:22.880 --> 00:14:23.860
+potrebbe richiederne poca
+
+00:14:23.860 --> 00:14:24.700
+ma un ampio pool di host
+
+00:14:24.700 --> 00:14:25.560
+un evento di scale out
+
+00:14:25.560 --> 00:14:26.680
+o un'esercitazione di ripristino
+
+00:14:26.680 --> 00:14:27.640
+potrebbero richiedermi più.
+
+00:14:28.080 --> 00:14:28.620
+Quindi scegli
+
+00:14:28.620 --> 00:14:29.340
+il numero di repliche
+
+00:14:29.340 --> 00:14:30.300
+in base a quante VM
+
+00:14:30.300 --> 00:14:31.120
+prevedi di creare
+
+00:14:31.120 --> 00:14:32.120
+contemporaneamente.
+
+00:14:32.700 --> 00:14:33.560
+Questo è uno di quei dettagli
+
+00:14:33.560 --> 00:14:34.500
+che le persone non notano
+
+00:14:34.500 --> 00:14:35.300
+finché una distribuzione
+
+00:14:35.300 --> 00:14:35.820
+non rallenta.
+
+00:14:36.340 --> 00:14:36.880
+C'è un altro motivo
+
+00:14:36.880 --> 00:14:37.440
+per cui le versioni
+
+00:14:37.440 --> 00:14:38.160
+dell'immagine contano
+
+00:14:38.160 --> 00:14:38.560
+il rollback.
+
+00:14:38.940 --> 00:14:39.780
+Supponiamo di pubblicare
+
+00:14:39.780 --> 00:14:40.400
+una nuova versione
+
+00:14:40.400 --> 00:14:40.860
+dell'immagine
+
+00:14:40.860 --> 00:14:41.780
+con un aggiornamento del browser.
+
+00:14:42.080 --> 00:14:43.200
+I test sembravano a posto
+
+00:14:43.200 --> 00:14:44.140
+ma gli utenti scoprono poi
+
+00:14:44.140 --> 00:14:44.800
+che un'app aziendale
+
+00:14:44.800 --> 00:14:45.400
+non funziona più
+
+00:14:45.400 --> 00:14:46.280
+con quella versione del browser.
+
+00:14:46.660 --> 00:14:47.160
+Non c'è bisogno
+
+00:14:47.160 --> 00:14:47.700
+di ricostruire
+
+00:14:47.700 --> 00:14:48.640
+la vecchia immagine in memoria.
+
+00:14:49.000 --> 00:14:49.880
+È possibile selezionare
+
+00:14:49.880 --> 00:14:50.720
+la versione precedente
+
+00:14:50.720 --> 00:14:51.240
+dell'immagine
+
+00:14:51.240 --> 00:14:52.160
+nota per funzionare
+
+00:14:52.160 --> 00:14:53.160
+per il deployment successivo
+
+00:14:53.160 --> 00:14:53.740
+mentre si indaga
+
+00:14:53.740 --> 00:14:54.120
+sulla nuova
+
+00:14:54.120 --> 00:14:54.700
+offrendo ai team
+
+00:14:54.700 --> 00:14:55.580
+una via d'uscita controllata
+
+00:14:55.580 --> 00:14:56.640
+invece di un'operazione affrettata.
+
+00:14:57.440 --> 00:14:58.240
+Un'immagine gestita
+
+00:14:58.240 --> 00:14:58.860
+può essere utile
+
+00:14:58.860 --> 00:14:59.500
+per casi d'uso
+
+00:14:59.500 --> 00:15:00.260
+o locali semplici
+
+00:15:00.260 --> 00:15:01.600
+ma Azure Compute Gallery
+
+00:15:01.600 --> 00:15:02.520
+aggiunge componenti
+
+00:15:02.520 --> 00:15:03.440
+che diventano importanti
+
+00:15:03.440 --> 00:15:04.660
+man mano che l'utilizzo cresce.
+
+00:15:05.100 --> 00:15:05.820
+Famiglie di immagini
+
+00:15:05.820 --> 00:15:06.440
+versioni
+
+00:15:06.440 --> 00:15:07.420
+replica regionale
+
+00:15:07.420 --> 00:15:08.480
+e un riutilizzo più ampio
+
+00:15:08.480 --> 00:15:09.300
+tra team e deployment.
+
+00:15:10.560 --> 00:15:11.520
+Trasformo l'immagine finita
+
+00:15:11.520 --> 00:15:11.920
+in qualcosa
+
+00:15:11.920 --> 00:15:12.640
+che le persone possono
+
+00:15:12.640 --> 00:15:13.580
+identificare, condividere
+
+00:15:13.580 --> 00:15:14.520
+utilizzare con sicurezza.
+
+00:15:15.400 --> 00:15:16.460
+Il processo sembra ordinato
+
+00:15:16.460 --> 00:15:16.960
+sulla carta
+
+00:15:16.960 --> 00:15:18.220
+ma negli ambienti reali
+
+00:15:18.220 --> 00:15:19.160
+i fallimenti si verificano
+
+00:15:19.160 --> 00:15:19.960
+solitamente a causa
+
+00:15:19.960 --> 00:15:20.580
+di autorizzazioni
+
+00:15:20.580 --> 00:15:21.680
+rate, policy e script
+
+00:15:21.680 --> 00:15:22.760
+piuttosto che dell'immagine stessa
+
+00:15:22.760 --> 00:15:23.300
+ovvero le parti
+
+00:15:23.300 --> 00:15:24.320
+che solitamente si rompono.
+
+00:15:25.280 --> 00:15:25.800
+La maggior parte
+
+00:15:25.800 --> 00:15:26.980
+dei problemi di Azure Image Builder
+
+00:15:26.980 --> 00:15:27.860
+non deriva dall'idea
+
+00:15:27.860 --> 00:15:28.600
+dell'immagine in sé
+
+00:15:28.600 --> 00:15:29.820
+derivano dalle connessioni
+
+00:15:29.820 --> 00:15:30.500
+che la circondano
+
+00:15:30.500 --> 00:15:31.300
+le autorizzazioni
+
+00:15:31.300 --> 00:15:31.920
+sono solitamente
+
+00:15:31.920 --> 00:15:32.400
+le prime delle.
+
+00:15:32.980 --> 00:15:33.880
+L'identità gestita
+
+00:15:33.880 --> 00:15:35.100
+necessita di autorizzazioni
+
+00:15:35.100 --> 00:15:36.480
+per creare le risorse temporanee
+
+00:15:36.480 --> 00:15:37.700
+usate durante la compilazione
+
+00:15:37.700 --> 00:15:38.420
+e anche per leggere
+
+00:15:38.420 --> 00:15:39.120
+i file necessari
+
+00:15:39.120 --> 00:15:40.240
+e pubblicare l'immagine finita
+
+00:15:40.240 --> 00:15:41.620
+nella destinazione selezionata.
+
+00:15:42.780 --> 00:15:43.300
+Ma non concedere
+
+00:15:43.300 --> 00:15:43.980
+un accesso esteso
+
+00:15:43.980 --> 00:15:44.820
+solo perché una compilazione
+
+00:15:44.820 --> 00:15:45.140
+fa lì.
+
+00:15:45.460 --> 00:15:46.300
+Concedi solo l'accesso
+
+00:15:46.300 --> 00:15:47.260
+richiesto per il suo lavoro
+
+00:15:47.260 --> 00:15:47.800
+e nient'altro.
+
+00:15:48.400 --> 00:15:49.060
+Se deve pubblicare
+
+00:15:49.060 --> 00:15:50.020
+su Azure Compute Gallery
+
+00:15:50.020 --> 00:15:50.620
+concedi lì
+
+00:15:50.620 --> 00:15:51.660
+l'accesso corretto.
+
+00:15:52.080 --> 00:15:52.580
+Se deve leggere
+
+00:15:52.580 --> 00:15:53.600
+dei programmi di installazione
+
+00:15:53.600 --> 00:15:54.840
+da un account di archiviazione
+
+00:15:54.840 --> 00:15:55.540
+concedi l'accesso
+
+00:15:55.540 --> 00:15:56.580
+in lettura a quella posizione.
+
+00:15:57.240 --> 00:15:58.260
+Un'identità di compilazione
+
+00:15:58.260 --> 00:15:59.000
+non dovrebbe diventare
+
+00:15:59.000 --> 00:16:00.060
+un account con accesso totale
+
+00:16:00.060 --> 00:16:00.580
+a tua sottoscritt.
+
+00:16:00.920 --> 00:16:01.580
+L'accesso alla rete
+
+00:16:01.580 --> 00:16:02.140
+è un altro problema.
+
+00:16:02.660 --> 00:16:03.740
+La macchina virtuale
+
+00:16:03.740 --> 00:16:04.820
+di compilazione temporanea
+
+00:16:04.820 --> 00:16:05.340
+deve raggiungere
+
+00:16:05.340 --> 00:16:05.780
+le risorse
+
+00:16:05.780 --> 00:16:06.420
+da cui dipendono
+
+00:16:06.420 --> 00:16:07.060
+le tue istruzioni
+
+00:16:07.060 --> 00:16:07.780
+inclusi la posizione
+
+00:16:07.780 --> 00:16:08.280
+degli script,
+
+00:16:08.400 --> 00:16:09.500
+l'installer dell'applicazione,
+
+00:16:09.660 --> 00:16:10.220
+Windows Update,
+
+00:16:10.360 --> 00:16:11.320
+le fonti dei pacchetti Linux
+
+00:16:11.320 --> 00:16:12.020
+o i servizi Azure
+
+00:16:12.020 --> 00:16:13.040
+usati durante la build.
+
+00:16:13.860 --> 00:16:14.700
+Uno script può sembrare
+
+00:16:14.700 --> 00:16:15.640
+perfetto sulla carta
+
+00:16:15.640 --> 00:16:16.360
+e fallire comunque
+
+00:16:16.360 --> 00:16:16.940
+perché la VM
+
+00:16:16.940 --> 00:16:17.740
+non riesce a raggiungere
+
+00:16:17.740 --> 00:16:18.300
+l'indirizzo.
+
+00:16:19.040 --> 00:16:19.740
+Questo accade spesso
+
+00:16:19.740 --> 00:16:20.600
+in ambienti protetti.
+
+00:16:21.200 --> 00:16:21.960
+La tua normale VM
+
+00:16:21.960 --> 00:16:23.000
+aziendale potrebbe utilizzare
+
+00:16:23.000 --> 00:16:23.400
+un proxy,
+
+00:16:23.500 --> 00:16:24.260
+un percorso privato
+
+00:16:24.260 --> 00:16:25.060
+o una regola firewall
+
+00:16:25.060 --> 00:16:26.000
+che la VM di compilazione
+
+00:16:26.000 --> 00:16:26.400
+non usa.
+
+00:16:26.820 --> 00:16:27.680
+Quindi prima di iniziare
+
+00:16:27.680 --> 00:16:28.680
+poniti una domanda semplice.
+
+00:16:29.300 --> 00:16:30.260
+Dalla rete di compilazione
+
+00:16:30.260 --> 00:16:31.120
+la VM temporanea
+
+00:16:31.120 --> 00:16:31.580
+può raggiungere
+
+00:16:31.580 --> 00:16:32.300
+ogni luogo necessario
+
+00:16:32.300 --> 00:16:32.980
+per questa immagine.
+
+00:16:33.340 --> 00:16:34.080
+L'archiviazione privata
+
+00:16:34.080 --> 00:16:35.000
+richiede un po' più di riflessione.
+
+00:16:35.360 --> 00:16:35.980
+Potresti conservare
+
+00:16:35.980 --> 00:16:36.320
+installer,
+
+00:16:36.420 --> 00:16:37.240
+certificate e script
+
+00:16:37.240 --> 00:16:37.740
+in un account
+
+00:16:37.740 --> 00:16:38.340
+di archiviazione
+
+00:16:38.340 --> 00:16:38.980
+e azure privato
+
+00:16:38.980 --> 00:16:39.740
+il che è sensato
+
+00:16:39.740 --> 00:16:40.840
+ma la compilazione
+
+00:16:40.840 --> 00:16:41.440
+ha comunque bisogno
+
+00:16:41.440 --> 00:16:42.100
+di un modo approvato
+
+00:16:42.100 --> 00:16:42.840
+per raggiungere quei file.
+
+00:16:43.240 --> 00:16:44.000
+Non risolvere il problema
+
+00:16:44.000 --> 00:16:44.680
+rendendo pubblici
+
+00:16:44.680 --> 00:16:45.280
+i file sensibili.
+
+00:16:45.520 --> 00:16:46.040
+Configura invece
+
+00:16:46.040 --> 00:16:46.780
+il percorso di accesso
+
+00:16:46.780 --> 00:16:47.320
+in modo appropriato.
+
+00:16:47.440 --> 00:16:48.000
+L'identità gestita
+
+00:16:48.000 --> 00:16:48.580
+potrebbe aver bisogno
+
+00:16:48.580 --> 00:16:49.160
+dell'autorizzazione
+
+00:16:49.160 --> 00:16:49.760
+per leggere i file
+
+00:16:49.760 --> 00:16:50.480
+e le impostazioni di rete
+
+00:16:50.480 --> 00:16:51.180
+non consentire alla VM
+
+00:16:51.180 --> 00:16:51.640
+di compilazione
+
+00:16:51.640 --> 00:16:52.040
+di raggiungere
+
+00:16:52.040 --> 00:16:52.680
+l'account di archiviazione
+
+00:16:52.680 --> 00:16:53.080
+di raggiungere
+
+00:16:53.080 --> 00:16:53.700
+l'account di archiviazione.
+
+00:16:53.800 --> 00:16:54.540
+Privato non significa
+
+00:16:54.540 --> 00:16:55.060
+irraggiungibile.
+
+00:16:55.560 --> 00:16:56.180
+Significa che solo
+
+00:16:56.180 --> 00:16:56.620
+le identità
+
+00:16:56.620 --> 00:16:57.360
+e le reti approvate
+
+00:16:57.360 --> 00:16:58.060
+possono accedere.
+
+00:16:58.500 --> 00:16:59.400
+Le impostazioni di sicurezza
+
+00:16:59.400 --> 00:17:00.380
+possono creare discrepanze
+
+00:17:00.380 --> 00:17:00.780
+ancora prima
+
+00:17:00.780 --> 00:17:01.800
+che inizi la personalizzazione.
+
+00:17:02.240 --> 00:17:02.560
+Ad esempio
+
+00:17:02.560 --> 00:17:03.420
+un'immagine di origine
+
+00:17:03.420 --> 00:17:04.140
+potrebbe utilizzare
+
+00:17:04.140 --> 00:17:05.160
+una determinata generazione
+
+00:17:05.160 --> 00:17:06.000
+o un tipo di sicurezza
+
+00:17:06.000 --> 00:17:06.580
+come il supporto
+
+00:17:06.580 --> 00:17:07.220
+per l'avvio attendibile.
+
+00:17:07.480 --> 00:17:08.700
+La configurazione di compilazione
+
+00:17:08.700 --> 00:17:09.260
+e le impostazioni
+
+00:17:09.260 --> 00:17:10.240
+dell'immagine di destinazione
+
+00:17:10.240 --> 00:17:10.840
+devono corrispondere
+
+00:17:10.840 --> 00:17:11.300
+a ciò che risponde.
+
+00:17:11.560 --> 00:17:12.300
+Se non corrispondono
+
+00:17:12.300 --> 00:17:13.120
+Azure può arrestarsi
+
+00:17:13.120 --> 00:17:13.560
+prima ancora
+
+00:17:13.560 --> 00:17:14.140
+che venga eseguito
+
+00:17:14.140 --> 00:17:14.660
+il primo screen.
+
+00:17:15.060 --> 00:17:15.640
+Controlla quindi
+
+00:17:15.640 --> 00:17:16.220
+tempestivamente
+
+00:17:16.220 --> 00:17:16.680
+i dettagli
+
+00:17:16.680 --> 00:17:17.480
+dell'immagine di origine
+
+00:17:17.480 --> 00:17:18.420
+la definizione dell'immagine
+
+00:17:18.420 --> 00:17:18.940
+e le impostazioni
+
+00:17:18.940 --> 00:17:19.660
+dell'avvio di compilazione.
+
+00:17:19.800 --> 00:17:20.580
+Un'immagine di origine
+
+00:17:20.580 --> 00:17:21.640
+sicura rimane utilizzabile
+
+00:17:21.640 --> 00:17:22.580
+ma il resto della compilazione
+
+00:17:22.580 --> 00:17:23.540
+deve seguire le stesse regole.
+
+00:17:24.020 --> 00:17:24.440
+Ci sono poi
+
+00:17:24.440 --> 00:17:25.660
+i controlli esterni al modello
+
+00:17:25.660 --> 00:17:26.680
+poiché i criteri
+
+00:17:26.680 --> 00:17:27.280
+possono bloccare
+
+00:17:27.280 --> 00:17:28.480
+un tipo di disco temporaneo
+
+00:17:28.480 --> 00:17:29.740
+un'impostazione di rete
+
+00:17:29.740 --> 00:17:30.840
+o una scelta di archiviazione
+
+00:17:30.840 --> 00:17:31.660
+che Azure Image Builder
+
+00:17:31.660 --> 00:17:32.340
+tenta di creare.
+
+00:17:32.640 --> 00:17:33.200
+Anche un provider
+
+00:17:33.200 --> 00:17:34.320
+di servizi non registrato
+
+00:17:34.320 --> 00:17:35.120
+può bloccare parte
+
+00:17:35.120 --> 00:17:36.020
+della compilazione.
+
+00:17:36.940 --> 00:17:37.920
+Ciò può creare confusione
+
+00:17:37.920 --> 00:17:38.460
+poiché il modello
+
+00:17:38.460 --> 00:17:39.400
+potrebbe essere corretto
+
+00:17:39.400 --> 00:17:40.000
+ma il servizio
+
+00:17:40.000 --> 00:17:41.040
+non riesce semplicemente
+
+00:17:41.040 --> 00:17:41.920
+a creare una delle risorse
+
+00:17:41.920 --> 00:17:42.420
+di cui ha bisogno.
+
+00:17:42.820 --> 00:17:43.440
+Prima di perdere
+
+00:17:43.440 --> 00:17:44.540
+ora modificare gli script
+
+00:17:44.540 --> 00:17:45.840
+verifica l'assegnazione
+
+00:17:45.840 --> 00:17:46.360
+dei criteri
+
+00:17:46.360 --> 00:17:47.300
+e conferma che i provider
+
+00:17:47.300 --> 00:17:48.480
+di risorse Azure necessari
+
+00:17:48.480 --> 00:17:49.120
+siano registrati
+
+00:17:49.120 --> 00:17:49.820
+nella sottoscrizione.
+
+00:17:50.180 --> 00:17:50.760
+Gli script richiedono
+
+00:17:50.760 --> 00:17:51.880
+una disciplina specifica.
+
+00:17:51.980 --> 00:17:52.700
+Testa ogni script
+
+00:17:52.700 --> 00:17:53.580
+su una normale VM
+
+00:17:53.580 --> 00:17:54.300
+prima di aggiungerlo
+
+00:17:54.300 --> 00:17:55.240
+a una compilazione di immagini.
+
+00:17:55.520 --> 00:17:56.400
+Assicurati che le installazioni
+
+00:17:56.400 --> 00:17:56.980
+delle applicazioni
+
+00:17:56.980 --> 00:17:57.580
+vengano eseguite
+
+00:17:57.580 --> 00:17:58.420
+in modalità invisibile
+
+00:17:58.420 --> 00:17:58.920
+e che lo script
+
+00:17:58.920 --> 00:17:59.700
+attende il completamento
+
+00:17:59.700 --> 00:18:00.060
+degli install.
+
+00:18:00.240 --> 00:18:01.020
+Pianifica i riavvii
+
+00:18:01.020 --> 00:18:01.780
+poiché aggiornamenti
+
+00:18:01.780 --> 00:18:02.860
+agenti potrebbero richiedere.
+
+00:18:03.100 --> 00:18:04.040
+Controlla anche i codici di usci.
+
+00:18:04.340 --> 00:18:05.140
+Uno script che segnala
+
+00:18:05.140 --> 00:18:05.540
+il successo
+
+00:18:05.540 --> 00:18:06.040
+dopo il fallimento
+
+00:18:06.040 --> 00:18:06.560
+di un installer
+
+00:18:06.560 --> 00:18:07.300
+crea silenziosamente
+
+00:18:07.300 --> 00:18:08.120
+un'immagine danneggiata.
+
+00:18:08.380 --> 00:18:09.660
+Lo script dovrebbe interrompersi
+
+00:18:09.660 --> 00:18:10.400
+e segnalare un errore
+
+00:18:10.400 --> 00:18:11.300
+quando un passaggio necessario
+
+00:18:11.300 --> 00:18:12.020
+non viene completato.
+
+00:18:12.180 --> 00:18:13.500
+Quando una compilazione fallisce
+
+00:18:13.500 --> 00:18:14.300
+inizia dallo stato
+
+00:18:14.300 --> 00:18:15.200
+dell'ultima esecuzione
+
+00:18:15.200 --> 00:18:15.960
+che indica dove Azure
+
+00:18:15.960 --> 00:18:16.500
+si è arrestato.
+
+00:18:16.940 --> 00:18:17.340
+Successivamente
+
+00:18:17.340 --> 00:18:18.000
+esamina i log
+
+00:18:18.000 --> 00:18:19.020
+nel contenitore pack logs
+
+00:18:19.020 --> 00:18:19.940
+dell'account di archiviazione
+
+00:18:19.940 --> 00:18:20.280
+di stage.
+
+00:18:20.580 --> 00:18:21.320
+Inizia con il log
+
+00:18:21.320 --> 00:18:22.120
+di personalizzazione
+
+00:18:22.120 --> 00:18:22.980
+se uno script ha fallito
+
+00:18:22.980 --> 00:18:23.560
+e controlla il log
+
+00:18:23.560 --> 00:18:24.020
+di convalida
+
+00:18:24.020 --> 00:18:24.700
+se la compilazione
+
+00:18:24.700 --> 00:18:25.940
+ha completato le modifiche
+
+00:18:25.940 --> 00:18:26.520
+ma non ha superato
+
+00:18:26.520 --> 00:18:27.320
+un controllo successivo.
+
+00:18:28.040 --> 00:18:28.920
+Quei log trasformano
+
+00:18:28.920 --> 00:18:30.000
+l'errore di compilazione
+
+00:18:30.000 --> 00:18:30.520
+dell'immagine
+
+00:18:30.520 --> 00:18:32.000
+in una risposta specifica
+
+00:18:32.000 --> 00:18:33.000
+con una piccola immagine
+
+00:18:33.000 --> 00:18:34.200
+un'immagine di origine
+
+00:18:34.200 --> 00:18:35.120
+uno o due script
+
+00:18:35.120 --> 00:18:36.340
+e una posizione di output.
+
+00:18:37.400 --> 00:18:37.960
+Dimostra prima
+
+00:18:37.960 --> 00:18:38.500
+quel processo
+
+00:18:38.500 --> 00:18:39.000
+quindi rendi
+
+00:18:39.000 --> 00:18:39.620
+gli aggiornamenti
+
+00:18:39.620 --> 00:18:40.140
+delle immagini
+
+00:18:40.140 --> 00:18:41.360
+parte delle normali operazioni
+
+00:18:41.360 --> 00:18:42.100
+anziché un progetto
+
+00:18:42.100 --> 00:18:43.020
+di emergenza ogni mese.
+
+00:18:43.900 --> 00:18:44.760
+Un semplice piano iniziale
+
+00:18:44.760 --> 00:18:45.480
+per Image Builder.
+
+00:18:46.000 --> 00:18:46.260
+Quindi
+
+00:18:46.260 --> 00:18:47.480
+qual è il modo più semplice
+
+00:18:47.480 --> 00:18:48.180
+per iniziare con
+
+00:18:48.180 --> 00:18:48.860
+Azure Image Builder?
+
+00:18:49.500 --> 00:18:50.380
+Consideralo come una ricerca.
+
+00:18:50.760 --> 00:18:51.460
+Inizia con un tipo
+
+00:18:51.460 --> 00:18:52.180
+di VM comune
+
+00:18:52.180 --> 00:18:53.460
+un'immagine di base approvata
+
+00:18:53.460 --> 00:18:54.060
+e un breve elenco
+
+00:18:54.060 --> 00:18:54.540
+di modifiche
+
+00:18:54.540 --> 00:18:55.480
+che ripeti ogni volta.
+
+00:18:56.140 --> 00:18:56.600
+Mantieni piccolo
+
+00:18:56.600 --> 00:18:57.280
+quei più modelli.
+
+00:18:57.760 --> 00:18:58.820
+Basta un'immagine di origine
+
+00:18:58.820 --> 00:18:59.880
+le tue personalizzazioni
+
+00:18:59.880 --> 00:19:01.000
+una verifica di convalida
+
+00:19:01.000 --> 00:19:01.920
+la tua compute gallery
+
+00:19:01.920 --> 00:19:02.700
+come destinazione
+
+00:19:02.700 --> 00:19:03.940
+e un numero di versioni chiaro.
+
+00:19:04.480 --> 00:19:05.260
+Conserva i tuoi programmi
+
+00:19:05.260 --> 00:19:06.040
+di installazione script
+
+00:19:06.040 --> 00:19:07.180
+in una posizione controllata
+
+00:19:07.180 --> 00:19:08.080
+e usa l'identità gestita
+
+00:19:08.080 --> 00:19:09.460
+per leggerli quando è opportuno.
+
+00:19:09.780 --> 00:19:10.500
+L'identità gestita
+
+00:19:10.500 --> 00:19:11.460
+è come un badge di sicurezza.
+
+00:19:12.020 --> 00:19:12.840
+Consente ai tuoi script
+
+00:19:12.840 --> 00:19:13.820
+di accedere alle risorse
+
+00:19:13.820 --> 00:19:15.280
+senza dover codificare le password.
+
+00:19:15.980 --> 00:19:16.900
+Scegli un nome di famiglia
+
+00:19:16.900 --> 00:19:17.460
+che abbia senso
+
+00:19:17.460 --> 00:19:18.060
+per il tuo team
+
+00:19:18.060 --> 00:19:19.280
+come Windows 11 standard
+
+00:19:19.280 --> 00:19:20.760
+e usa uno schema di versione semplice
+
+00:19:20.760 --> 00:19:22.420
+come il 2026 e 26.1.
+
+00:19:23.040 --> 00:19:24.120
+Prima di andare in produzione
+
+00:19:24.120 --> 00:19:25.220
+crea una VM di test
+
+00:19:25.220 --> 00:19:26.040
+con la nuova versione
+
+00:19:26.040 --> 00:19:26.680
+e control app
+
+00:19:26.680 --> 00:19:27.680
+aggiornamenti della gente
+
+00:19:27.680 --> 00:19:28.520
+e impostazioni
+
+00:19:28.520 --> 00:19:29.620
+in un ambiente reale.
+
+00:19:30.460 --> 00:19:31.260
+Una volta che funziona
+
+00:19:31.260 --> 00:19:32.000
+inserisci la build
+
+00:19:32.000 --> 00:19:32.620
+in Azure DevOps
+
+00:19:32.620 --> 00:19:33.420
+o in un'altra pipeline.
+
+00:19:33.960 --> 00:19:34.780
+Eseguila regolarmente
+
+00:19:34.780 --> 00:19:35.680
+per le patch mensili
+
+00:19:35.680 --> 00:19:36.500
+ed eseguila di nuovo
+
+00:19:36.500 --> 00:19:37.180
+ogni volta che arriva
+
+00:19:37.180 --> 00:19:38.300
+un aggiornamento di sicurezza orge.
+
+00:19:38.580 --> 00:19:39.640
+Integra le basi stabili
+
+00:19:39.640 --> 00:19:40.260
+nell'immagine
+
+00:19:40.260 --> 00:19:41.620
+ma distribuisci separatamente
+
+00:19:41.620 --> 00:19:42.780
+le app che cambiano rapidamente
+
+00:19:42.780 --> 00:19:43.500
+quando ha più senso.
+
+00:19:43.940 --> 00:19:44.780
+Un processo di creazione
+
+00:19:44.780 --> 00:19:45.660
+immagini ripetibile
+
+00:19:45.660 --> 00:19:46.500
+non cambia solo il modo
+
+00:19:46.500 --> 00:19:47.260
+in cui crei le VM
+
+00:19:47.260 --> 00:19:49.260
+cambia l'intero approccio.
+
+00:19:49.660 --> 00:19:50.480
+Quindi come metti in pratica
+
+00:19:50.480 --> 00:19:51.060
+questo processo?
+
+00:19:51.500 --> 00:19:52.240
+Azure Image Builder
+
+00:19:52.240 --> 00:19:53.560
+sostituisce quelle immagini golden
+
+00:19:53.560 --> 00:19:54.380
+create manualmente
+
+00:19:54.380 --> 00:19:55.520
+con un processo Azure ripetibile.
+
+00:19:55.820 --> 00:19:56.860
+Il tuo prossimo compito è semplice.
+
+00:19:57.220 --> 00:19:57.820
+Elenca ogni app
+
+00:19:57.820 --> 00:19:58.840
+impostazione e aggiornamento
+
+00:19:58.840 --> 00:19:59.700
+e verifica che il tuo team
+
+00:19:59.700 --> 00:20:00.820
+ripete durante la preparazione
+
+00:20:00.820 --> 00:20:01.180
+di un VM.
+
+00:20:01.460 --> 00:20:02.660
+Quindi scegli un'immagine di base
+
+00:20:02.660 --> 00:20:04.140
+pubblica una versione testata
+
+00:20:04.140 --> 00:20:05.260
+su Azure Compute Gallery
+
+00:20:05.260 --> 00:20:06.020
+e inizia a imparare
+
+00:20:06.020 --> 00:20:06.920
+come Compute Gallery
+
+00:20:06.920 --> 00:20:07.860
+identità gestite
+
+00:20:07.860 --> 00:20:08.760
+pipeline di gestite
+
+00:20:08.760 --> 00:20:09.720
+pipeline di aggiornamento
+
+00:20:09.720 --> 00:20:10.220
+delle immagini
+
+00:20:10.220 --> 00:20:10.640
+e si integra.

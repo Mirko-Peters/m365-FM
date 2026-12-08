@@ -1,0 +1,643 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.100
+Er schuilt een risico in je Microsoft 365 configuratie waar niemand over praat...
+
+00:00:04.100 --> 00:00:06.020
+...en het begint bij een tenant die je eigen team heeft aangemaakt.
+
+00:00:06.160 --> 00:00:09.060
+Een tenant is één privé eiland binnen de cloud van Microsoft...
+
+00:00:09.060 --> 00:00:11.980
+...en bedrijven eindigen ongemerkt met meerdere tenants zonder dat ze dat wilden.
+
+00:00:12.140 --> 00:00:15.100
+Welkom bij de M365 FM podcast...
+
+00:00:15.100 --> 00:00:18.700
+...waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:18.900 --> 00:00:21.800
+Vandaag hebben we het over Microsoft Intra Tenant Governance...
+
+00:00:21.800 --> 00:00:23.580
+...uitgelegd in begrijpelijke taal voor beginners.
+
+00:00:23.900 --> 00:00:26.380
+Aan het eind begrijp je wat tenant governance is...
+
+00:00:26.380 --> 00:00:29.480
+...waarom het bestaat en hoe je de tenants vindt die je bedrijf is vergeten.
+
+00:00:29.480 --> 00:00:31.340
+Wat een tenant werkelijk is
+
+00:00:31.340 --> 00:00:34.120
+Voordat we verder gaan, moeten we het eens worden over één woord...
+
+00:00:34.120 --> 00:00:35.980
+...want dat vormt de kern van dit hele onderwerp.
+
+00:00:36.040 --> 00:00:38.800
+Een tenant is een instantie van Microsoft Intra ID...
+
+00:00:38.800 --> 00:00:43.440
+...de directory die de gebruikers, groepen, apparaten en app-registraties van één organisatie bevat.
+
+00:00:43.600 --> 00:00:46.320
+Als dat klinkt als een archiefkast, dan zit je aardig in de buurt.
+
+00:00:46.480 --> 00:00:47.760
+De simpele versie is dit.
+
+00:00:47.920 --> 00:00:50.900
+Een tenant is de privéomgeving van je bedrijf in de Microsoft Cloud...
+
+00:00:50.900 --> 00:00:53.120
+...en alles waar je mensen op inloggen, bevindt zich daarin.
+
+00:00:53.240 --> 00:00:55.080
+Een tenant vervult twee taken tegelijk.
+
+00:00:55.080 --> 00:00:57.020
+Het bewijst wie iemand is bij het inloggen...
+
+00:00:57.020 --> 00:00:59.780
+...en bepaalt waar die persoon toegang toe heeft zodra hij is ingelogd.
+
+00:00:59.880 --> 00:01:04.920
+Beide taken klinken eenvoudig, maar samen bepalen ze bijna alles wat er binnen Microsoft 365 gebeurt.
+
+00:01:05.080 --> 00:01:08.080
+Een manier om die grens te ervaren, is door naar je eigen werkaccount te kijken.
+
+00:01:08.340 --> 00:01:11.600
+Wanneer je op maandagochtend inlogt, wordt de aanmelding gecontroleerd in je tenant...
+
+00:01:11.600 --> 00:01:14.060
+...en de apps die daarna openen, zijn de apps die je tenant toestaat.
+
+00:01:14.180 --> 00:01:17.640
+Een collega bij een ander bedrijf logt op dezelfde manier in op hun eigen tenant...
+
+00:01:17.640 --> 00:01:21.180
+...en de twee directories mengen nooit, tenzij iemand bewust een brug daartussen bouwt.
+
+00:01:21.180 --> 00:01:24.740
+Dat bereik varieert van de e-mail die een nieuwe medewerker op de eerste dag kan openen...
+
+00:01:24.740 --> 00:01:26.460
+...want de bestanden waar een externe kracht nooit bij mag.
+
+00:01:26.600 --> 00:01:29.820
+Het detail dat voor beginners het belangrijkst is, is dat een tenant een grens is.
+
+00:01:30.040 --> 00:01:32.380
+Behandel het als een map en je mist wat het daadwerkelijk doet.
+
+00:01:32.620 --> 00:01:36.700
+Wanneer je Teams of Outlook opent, kun je mensen binnen je eigen tenant vinden en ermee samenwerken.
+
+00:01:36.900 --> 00:01:39.740
+Iedereen in elke andere tenant is standaard onzichtbaar voor jou.
+
+00:01:39.960 --> 00:01:44.180
+Die scheiding is bewust, want tenants bevatten de meest gevoelige gegevens van een bedrijf...
+
+00:01:44.180 --> 00:01:48.740
+...en door ze gescheiden te houden, voorkomt Microsoft dat informatie van de ene organisatie...
+
+00:01:48.740 --> 00:01:50.140
+...bij de andere terechtkomt.
+
+00:01:50.140 --> 00:01:55.480
+Sommige bedrijven plaatsen een tenant zelfs in een specifieke regio of cloud om te voldoen aan regels voor datalocatie.
+
+00:01:55.700 --> 00:01:59.820
+Dat is waarom twee tenants van hetzelfde bedrijf er van binnencompleet anders uit kunnen zien.
+
+00:02:00.020 --> 00:02:01.700
+Het is dus één privé-eiland.
+
+00:02:01.880 --> 00:02:05.600
+Je gebruikers wonen daar, je data staat daar en de muren blijven bewust hoog.
+
+00:02:05.780 --> 00:02:09.420
+Dat klinkt netjes, totdat je je bedenkt dat een bedrijf niet altijd één eiland is.
+
+00:02:09.660 --> 00:02:13.000
+Veel organisaties eindigen met meerdere zonder dat ze dit ooit geplant hadden.
+
+00:02:13.220 --> 00:02:14.880
+Waarom heeft één bedrijf veel tenants?
+
+00:02:14.880 --> 00:02:20.100
+Begin bij de redenen waarom een bedrijf met meer dan één tenant eindigt, want de lijst is langer dan je zou verwachten.
+
+00:02:20.340 --> 00:02:24.660
+Wanneer twee organisaties fuseren, brengt het gekochte bedrijf meestal zijn eigen tenant mee.
+
+00:02:24.880 --> 00:02:29.960
+Dat ontwarren duurt jaren in plaats van weken en totdat dat klaar is, blijven beide tenants naast elkaar draaien.
+
+00:02:30.180 --> 00:02:36.980
+Wanneer een groep verschillende dochterondernemingen bezit die onafhankelijk werken, behoudt elk vaak zijn eigen tenant, eigen regels en eigen beheerders.
+
+00:02:37.140 --> 00:02:42.280
+Het moederbedrijf bezit ze allemaal op papier, maar binnen Microsoft 365 blijven het aparte werelden.
+
+00:02:42.280 --> 00:02:45.300
+Dan zijn er nog de structurele redenen, en die zijn net zo gewoon.
+
+00:02:45.460 --> 00:02:48.780
+Een bedrijf kan een deel van zichzelf afsplitsen en dat deel een nieuwe tenant geven.
+
+00:02:48.980 --> 00:02:54.900
+Het kan wettelijk verplicht zijn om gegevens binnen een bepaalde regio te houden, dus bouwt het daar een tenant en laat de rest van het bedrijf ongemoeid.
+
+00:02:55.040 --> 00:03:01.940
+Het kan ook aparte tenants opzetten voor testen en staging, zodat de mislukte experiment nooit de omgeving bereikt waarin mensen echt werken.
+
+00:03:02.160 --> 00:03:05.640
+Niets daarvan is een ongeluk en elk voegt weer een ander eiland toe aan de kaart.
+
+00:03:05.780 --> 00:03:09.800
+Een testtenant die voor een project van twee weken is gebouwd, overleeft het project vaak met jaren.
+
+00:03:09.800 --> 00:03:12.080
+De laatste reden is degene die mensen verrast.
+
+00:03:12.340 --> 00:03:18.960
+Afdelingen en individuele medewerkers creëren hun eigen tenants, vaak voor een snelle pilot of product demo, en doen dat zonder iemand in te lichten.
+
+00:03:19.280 --> 00:03:25.080
+Microsoft noemt dit schaduw-IT tenants omdat centrale IT ze niet beheert en vaak niet is weet dat ze bestaan.
+
+00:03:25.600 --> 00:03:29.660
+Een manager met een bedrijfskaart kan aan het eind van de middag een werkende tenant hebben draaien.
+
+00:03:29.880 --> 00:03:33.460
+Die tenant arriveert met gebruikersmeelboxen en bestandsopslag al op zijn plek.
+
+00:03:33.460 --> 00:03:40.480
+Het resultaat is een soort wildgroei die stilletjes groeit en elke overname, nieuwe regio en ambitieus zijn project kan er een achterlaten.
+
+00:03:40.700 --> 00:03:43.200
+Niemand is van plan dat te bouwen en het gebeurt toch.
+
+00:03:43.480 --> 00:03:46.340
+Stel je nu voor wat dat betekent voor een hele organisatie.
+
+00:03:46.560 --> 00:03:52.960
+Het bedrijf waar je voor werkt heeft misschien vijf of vijftig tenants en er is nergens een lijst die zegt welke bestaan of wie ze beheert.
+
+00:03:53.120 --> 00:03:57.080
+De tenants die je al kent zijn waarschijnlijk in orde omdat iemand ze in de gaten houdt.
+
+00:03:57.180 --> 00:04:02.120
+De tenants waar niemand van weet zijn de interessante en een daarvan is een probleem dat de meeste bedrijven nog niet hebben opgemerkt.
+
+00:04:02.120 --> 00:04:03.840
+De tenant waar niemand naar kijkt.
+
+00:04:04.020 --> 00:04:07.140
+Nu komen we bij het lastige gedeelte en dat heeft niets met technologie te maken.
+
+00:04:07.380 --> 00:04:10.700
+Je kunt de instellingen van een tenant niet controleren waarvan je niet weet dat hij bestaat.
+
+00:04:10.880 --> 00:04:18.160
+Als niemand van de centrale IT-afdeling van een tenant heeft gehoord, dan heeft niemand de beveiligingsinstellingen, gastoegang of de beheerder ervan gecontroleerd.
+
+00:04:18.320 --> 00:04:22.660
+De tenant blijft stilletjes doordraaien buiten elk proces dat u hebt opgezet om alles veilig te houden.
+
+00:04:22.820 --> 00:04:25.140
+Het is verleidelijk om hier naar het verkeerde gevaar te wijzen.
+
+00:04:25.340 --> 00:04:31.540
+Vraag een groep beginners waar ze zich zorgen over maken bij identiteit en ze noemen een aanvaller van buitenaf, een gestolen wachtwoord of een slimme phishingmail.
+
+00:04:31.540 --> 00:04:34.720
+Die dreigingen zijn reëel en krijgen volop aandacht en budget.
+
+00:04:34.900 --> 00:04:39.760
+Het stillere probleem is een tenant die uw eigen mensen hebben aangemaakt, in haast hebben opgezet en daarna zijn vergeten.
+
+00:04:39.900 --> 00:04:43.960
+Een aanvaller hoeft uw voordeur niet in te trappen als een zij-ingang al twee jaar open staat.
+
+00:04:44.220 --> 00:04:46.420
+Denk eens na over wat dat in de praktijk betekent.
+
+00:04:46.600 --> 00:04:51.740
+De tenant waar niemand naar omkijkt is ook de tenant die niemand heeft gepatcht, niemand heeft gecontroleerd en waar niemand meer aan dacht.
+
+00:04:51.940 --> 00:04:55.640
+Het is het gat tussen wat uw organisatie denkt te beheren en wat ze daadwerkelijk beheert.
+
+00:04:55.820 --> 00:05:00.380
+Dat is niet zomaar iets om te negeren, want het risico raakt direct uw beveiligings- en compliance-doelen.
+
+00:05:00.380 --> 00:05:04.760
+Een tenant die niemand beheert, kan verkeerd geconfigureerd zijn op manieren die gegevens blootstellen.
+
+00:05:04.920 --> 00:05:09.620
+En omdat het buiten uw normale processen valt, verschijnt het niet in de controle die u elk kwartaal uitvoert.
+
+00:05:09.780 --> 00:05:13.860
+Een auditor die vraagt wie toegang heeft tot bepaalde bestanden, neemt geen genoegen met een schouder ophalen.
+
+00:05:14.020 --> 00:05:17.720
+U kunt alleen oplossen wat u ziet en op dit moment is de lijst waar u meewerkt incompleet.
+
+00:05:17.860 --> 00:05:24.320
+Het goede nieuws is dat Microsoft een manier heeft gebouwd om deze tenants te vinden, gebaseerd op aanwijzingen die uw omgeving al die tijd al gaf.
+
+00:05:24.320 --> 00:05:31.260
+Het vinden van de vergeten tenants is precies waarvoor Microsoft EntraTenant Governance is ontworpen en het begint met iets dat gerelateerde tenants heet.
+
+00:05:31.380 --> 00:05:32.440
+Het idee is simpel.
+
+00:05:32.640 --> 00:05:37.920
+In plaats van u te vragen elke tenant van uw bedrijf op te sommen, bestudeert Microsoft de verbindingen die uw tenant al heeft.
+
+00:05:38.140 --> 00:05:41.080
+Vervolgens laat het u de andere tenants zien die aan de andere kant daarvan staan.
+
+00:05:41.260 --> 00:05:43.020
+Het leunt hiervoor op drie signalen.
+
+00:05:43.180 --> 00:05:50.600
+De eerste is business-to-business activiteit, die gastaanmeldingen, gastregistraties en administratieve toegang tussen uw tenant en andere tenants omvat.
+
+00:05:50.600 --> 00:05:58.860
+Het tweede signaal is multitenant-applicaties, dit omvat apps die in uw tenant zijn geregistreerd en andere tenants bereiken, evenals apps van andere tenants met rechten binnen die van u.
+
+00:05:58.980 --> 00:06:02.060
+Het derde signaal is facturering en dat is waar mensen vaak van opkijken.
+
+00:06:02.240 --> 00:06:06.080
+Twee tenants kunnen verbonden zijn zonder enige andere reden dan een gedeeld Facture Rings account.
+
+00:06:06.340 --> 00:06:09.200
+Niemand hoeft iemand uit te nodigen en niemand hoeft ergens in te loggen.
+
+00:06:09.400 --> 00:06:15.640
+Als een andere tenant voor diensten betaalt via uw Facture Rings account of die van u via de hunnen, bestaat de verbinding al en kan het systeem deze vinden.
+
+00:06:15.840 --> 00:06:18.140
+Het verschijnt op de lijst zonder dat u er iets voor hoeft te doen.
+
+00:06:18.140 --> 00:06:20.780
+Het mooie van deze detectie is dat er niets van u gevraagd wordt.
+
+00:06:20.940 --> 00:06:24.660
+U hoeft de naam van de tenant niet te onthouden en u hoeft niet op zoek naar de persoon die hem heeft opgezet.
+
+00:06:24.840 --> 00:06:28.640
+Die verbindingen doen het werk en de lijst bouwt zichzelf op uit bewijs dat er al die tijd al was.
+
+00:06:28.840 --> 00:06:30.780
+Eén correctie is hier echter het belangrijkst.
+
+00:06:30.920 --> 00:06:33.640
+Een gerelateerde tenant is niet hetzelfde als een tenant die u bezit.
+
+00:06:33.780 --> 00:06:37.280
+Het betekent simpelweg dat er een actieve of historische verbinding is die het onderzoeken waard is.
+
+00:06:37.520 --> 00:06:42.620
+Veel gerelateerde tenants blijken een partner, een leverancier of een project van jaren geleden te zijn dat stilletjes is afgerond.
+
+00:06:42.620 --> 00:06:48.480
+Ze op de lijst zien staan is precies de bedoeling, want u kunt geen verstandig besluit nemen over een verbinding waarvan u niet wist dat u die had.
+
+00:06:48.660 --> 00:06:54.780
+Weten met welke tenants u te maken heeft is stap 1 en actie ondernemen op basis van die lijst blijkt eenvoudiger dan het klinkt.
+
+00:06:55.180 --> 00:06:56.660
+Tenants onder één dak brengen.
+
+00:06:56.900 --> 00:07:01.540
+Zodra u de tenants kunt zien, is de volgende stap beslissen wat u wilt doen met de tenants die u wilt behouden.
+
+00:07:01.740 --> 00:07:06.000
+Dat is waar governance relaties om de hoek komen kijken en de naam laat ze zwaarder klinken dan ze zijn.
+
+00:07:06.000 --> 00:07:09.380
+Een governance relatie is een directionele koppeling tussen twee tenants.
+
+00:07:09.580 --> 00:07:16.160
+De ene tenant bestuurt, de andere wordt bestuurd en dit is geen fusie omdat de bestuurde tenant de hele tijd zijn eigen gebruikers en eigen data behoudt.
+
+00:07:16.240 --> 00:07:18.920
+Het opzetten hiervan vereist een handshake in drie stappen.
+
+00:07:19.100 --> 00:07:22.340
+De tenant die bestuurd zal worden, stuurt de andere een uitnodiging.
+
+00:07:22.540 --> 00:07:28.180
+De andere tenant reageert met een verzoek en dat verzoek bevat een beleidsschabloon waarin precies staat wat deze mag doen.
+
+00:07:28.380 --> 00:07:32.200
+De bestuurde tenant beoordeelt dit vervolgens, accepteert het en de koppeling wordt actief.
+
+00:07:32.200 --> 00:07:37.120
+Wat u hiermee bereikt, is administratieve toegang vanaf één plek met accounts in de besturende tenant.
+
+00:07:37.380 --> 00:07:43.860
+Dat is beter dan het aanmaken en onderhouden van aparte beheeraccounts in elke tenant die u beheert en het betekent minder inloggegevens om bij te houden.
+
+00:07:44.060 --> 00:07:46.440
+Dat is belangrijk, want het alternatief is grimmig.
+
+00:07:46.680 --> 00:07:52.000
+Zonder een relatie betekent het beheren van meerdere tenants dat u voor elke tenant een aparte set beheerdersgegevens moet hebben.
+
+00:07:52.220 --> 00:07:56.360
+Elke extra set is weer iets om te beveiligen, te roteren en uiteindelijk kwijt te raken.
+
+00:07:56.540 --> 00:07:59.080
+Er zijn beperkingen die u moet kennen voordat u iets plant.
+
+00:07:59.080 --> 00:08:05.420
+Eén tenant kan er vele besturen en meerdere tenants kunnen er één besturen, maar een tenant kan niet tegelijkertijd een besturende en een bestuurde tenant zijn.
+
+00:08:05.600 --> 00:08:09.840
+U bouwt dus geen keten waarbij tenant A tenant B bestuurt en tenant B tenant C bestuurt.
+
+00:08:10.080 --> 00:08:14.600
+Dat klinkt misschien eenzijdig, maar dat is het niet, omdat een bestuurde tenant altijd kan vertrekken.
+
+00:08:14.840 --> 00:08:19.940
+Deze kan de relatie beëindigen wanneer deze maar wil en de besturende tenant ontvangt een e-mail dat dit is gebeurd.
+
+00:08:20.180 --> 00:08:22.260
+Nog twee onderdelen maken het plaatje compleet.
+
+00:08:23.120 --> 00:08:27.100
+Configuratiemonitoring laat u de verwachte instellingen noteren en een momentopname maken van wat u daadwerkelijk heeft.
+
+00:08:27.100 --> 00:08:31.520
+Een monitor vergelijkt de twee vervolgens elke zes uur voor meer dan 200 resource-typen.
+
+00:08:31.720 --> 00:08:37.760
+Die typen beslaan zes Microsoft Services, waaronder Entra, Intune, Exchange Online, Teams, Purview en Defender.
+
+00:08:37.980 --> 00:08:41.100
+Met veilig aanmaken van tenants kun je bepalen wie een nieuwe tenant mag opzetten...
+
+00:08:42.020 --> 00:08:46.640
+...en er wordt automatisch een governance-relatie mee ingesteld, zodat deze nooit onbeheerd van start gaat.
+
+00:08:47.140 --> 00:08:48.660
+Wie komt erin en wie gaat eruit?
+
+00:08:48.880 --> 00:08:51.820
+Tenant Governance heeft betrekking op de tenants die jouw bedrijf bezit.
+
+00:08:51.820 --> 00:08:56.920
+Instellingen voor cross-tenant toegang gelden voor diegenen die je niet bezit, meestal partners, klanten en leveranciers.
+
+00:08:57.140 --> 00:09:03.260
+Deze instellingen bepalen hoe jouw tenant samenwerkt met andere Microsoft-entra-organisaties en ze komen neer op twee richtingen.
+
+00:09:03.480 --> 00:09:05.780
+Inbound is wie van buitenaf bij jouw zaken kan.
+
+00:09:06.040 --> 00:09:08.760
+Outbound is waar jouw eigen mensen van buitenaf bij kunnen.
+
+00:09:08.960 --> 00:09:13.760
+Je kunt beide instellen voor iedereen of beperken tot specifieke gebruikers, groepen en applicaties.
+
+00:09:13.760 --> 00:09:19.760
+Er is ook een vertrouwensinstelling waarmee je de multifactor-authenticatie en apparaatcontroles van een andere organisatie kunt accepteren.
+
+00:09:19.760 --> 00:09:25.340
+Een partner die thuis al veilig is ingelogd, hoeft dan niet het hele proces in jouw tenant te herhalen.
+
+00:09:25.500 --> 00:09:29.000
+De standaardinstelling is belangrijk om te onthouden, omdat deze mensen verrast.
+
+00:09:29.220 --> 00:09:37.140
+Standaard kan elke externe Microsoft-entra-organisatie met die van jou samenwerken via business-to-business samenwerking, terwijl een directaire vorm van verbinding geblokkeerd blijft.
+
+00:09:37.320 --> 00:09:42.080
+Die standaard is vriendelijk en open en dat is precies de reden waarom veel organisaties deze later aanscherpen.
+
+00:09:42.080 --> 00:09:47.500
+Die standaarden bestaan om samenwerking makkelijk te maken en makkelijk is precies het probleem wanneer niemand de instellingen opnieuw bekijkt.
+
+00:09:47.500 --> 00:09:52.780
+Een regel die perfect was voor een project van drie weken, kan ongemerkte manier worden waarop jouw bedrijf met de buitenwereld communiceert.
+
+00:09:52.920 --> 00:09:55.360
+Er bestaan drie manieren waarop tenants kunnen samenwerken.
+
+00:09:55.580 --> 00:10:00.620
+Business-to-business samenwerking voegt externe personen toe aan je directory als gastobjecten die je kunt volgen en beheren.
+
+00:10:00.800 --> 00:10:07.020
+Business-to-business direct connect stelt wederzijds vertrouwen in voor gedeelde teams, kanalen en die gebruikers verschijnen nooit in je directory.
+
+00:10:07.020 --> 00:10:15.260
+Cross-tenant-synchronisatie gaat het verst van de drie, waarbij gastaccounts automatisch worden aangemaakt, bijgewerkt en verwijderd naarmate mensen bij de organisatie komen of vertrekken.
+
+00:10:15.420 --> 00:10:18.120
+Dan is er nog een besturingselement gericht op je eigen gebruikers.
+
+00:10:18.600 --> 00:10:24.620
+Tenantbeperkingen voorkomen dat mensen op jouw beheerde apparaten en netwerken inloggen op onbekende tenants of accounts gebruiken die een ander bedrijf hen heeft gegeven.
+
+00:10:24.800 --> 00:10:27.920
+De overzichtelijke manier om dit alles te onthouden zijn drie korte zinnen.
+
+00:10:28.140 --> 00:10:32.340
+Inbound is buitenstaanders die jouw apps bereiken en outbound is jouw mensen die externe apps bereiken.
+
+00:10:32.340 --> 00:10:35.580
+Tenantbeperkingen zijn externe accounts die externe apps bereiken.
+
+00:10:35.760 --> 00:10:37.560
+Een waarschuwing voordat je er iets aan verandert.
+
+00:10:37.740 --> 00:10:41.640
+Het aanscherpen van deze standaarden kan echte samenwerking verbreken waar mensen dagelijks op vertrouwen.
+
+00:10:41.840 --> 00:10:47.980
+Controleer wie er momenteel afhankelijk is van de toegang voordat je iets wijzigt en hou er rekening mee dat inlogblaks mogelijk slechts 30 dagen teruggaan.
+
+00:10:48.140 --> 00:10:49.760
+Macht beperken binnen één tenant.
+
+00:10:50.040 --> 00:10:52.480
+Tot nu toe ging alles over het wisselen tussen tenants.
+
+00:10:52.720 --> 00:10:58.420
+Er is een aparte set tools om te controleren wat er binnen één tenant gebeurt en de eerste daarvan is de administratieve eenheid.
+
+00:10:58.420 --> 00:11:05.220
+Een administratieve eenheid is een container voor gebruikers, groepen of apparaten en beperkt een beheerdersrol tot enkel dat deel van de organisatie.
+
+00:11:05.440 --> 00:11:08.900
+Stel je een bedrijf voor met ondersteunend personeel verspreid over drie regio's.
+
+00:11:09.140 --> 00:11:14.800
+Zonder maatregelen geeft het toewijzen van de helpdeskbeheerdersrol aan een van hen die persoon macht over elke gebruiker in het bedrijf.
+
+00:11:14.940 --> 00:11:19.800
+Met een administratieve eenheid plaats je de gebruikers van de regio in de container en beperk je de rol tot die container.
+
+00:11:20.040 --> 00:11:23.080
+De persoon kan dan alleen de mensen helpen die zij daadwerkelijk ondersteunen.
+
+00:11:23.240 --> 00:11:26.420
+In die opzet schuilt een valkuil voor beginners waar je makkelijk in trapt.
+
+00:11:26.420 --> 00:11:32.040
+Als je een rol toewijst aan iemand die geen lid is van de administratieve eenheid, wordt de rijkwijte van die rol de gehele tenant.
+
+00:11:32.320 --> 00:11:36.500
+Een ontbrekend lidmaatschap verandert een zorgvuldige, beperkte machtiging in een bedrijfsbrede machtiging.
+
+00:11:36.640 --> 00:11:38.960
+Twee kleinere beperkingen zijn ook goed om te onthouden.
+
+00:11:39.460 --> 00:11:44.120
+Administratieve eenheden kunnen niet worden genest en het toevoegen van een groep brengt de groep in bereik, maar niet de mensen daarbinnen.
+
+00:11:44.300 --> 00:11:48.560
+De andere tool in dit gedeelte is gastbeheer en dat bepaalt wie van buitenaf je tenant kan betreden.
+
+00:11:48.720 --> 00:11:55.520
+Hier is de standaardinstelling opener dan je zou vermoeden, want elke gebruiker in je organisatie, inclusief bestaande gasten, kan externe gebruikers uitnodigen.
+
+00:11:55.520 --> 00:11:59.700
+Je kunt dit beperken tot lidgebruikers, tot specifieke beheerdersrollen of tot helemaal niemand.
+
+00:11:59.940 --> 00:12:02.600
+Je kunt ook beslissen wat een gast mag zien zodra ze binnen zijn.
+
+00:12:02.800 --> 00:12:09.500
+Dit varieert van dezelfde toegang als een lid tot niets anders dan hun eigen profiel en je kunt hele domeinen toestaan of blokkeren om überhaupt uitgenodigd te worden.
+
+00:12:09.700 --> 00:12:13.380
+Het idee achter beide tools is hetzelfde en het is de moeite waard om dat duidelijk uit te spreken.
+
+00:12:13.560 --> 00:12:16.020
+Je geeft niet iedereen dezelfde macht en hoopt er het beste van.
+
+00:12:16.220 --> 00:12:19.620
+Je beslist wie wat nodig heeft, geeft ze precies dat en laat de rest met rust.
+
+00:12:19.860 --> 00:12:24.300
+Twee instellingen en het verschil tussen een nette directory en een die langzaam vol loopt met vreemde.
+
+00:12:24.300 --> 00:12:27.280
+Naamgeving, eigendom en beginnersfouten
+
+00:12:27.280 --> 00:12:33.100
+Voordat we afronden, helpt het om dit alles om te zetten in een paar praktische gewoonten en de fouten te benoemen waar beginners over struikelen.
+
+00:12:33.300 --> 00:12:35.020
+Begin met naamgeving en eigendom.
+
+00:12:35.260 --> 00:12:40.020
+Geef elke tenant een naam die aangeeft waarvoor deze dient, want een lijst met vage namen helpt niemand om twee uur.
+
+00:12:40.240 --> 00:12:41.600
+Eigendom is nog belangrijker.
+
+00:12:41.760 --> 00:12:46.100
+Het facturati item van een tenant is het record dat laat zien wie de echte eigenaar is en het is gekoppeld aan één tenant.
+
+00:12:46.100 --> 00:12:49.220
+Dat is het eerste wat je moet controleren als niemand weet waar een tenant vandaan komt.
+
+00:12:49.220 --> 00:12:52.700
+De fout die hier op de loer ligt is een tenant die door slechts één persoon beheerd kan worden.
+
+00:12:52.940 --> 00:12:57.140
+Wanneer die persoon vertrekt, verdwijnt ook je toegang en wordt het terugwinnen ervan een project in plaats van een taak.
+
+00:12:57.260 --> 00:12:59.840
+Van daaruit zijn er nog een paar fouten die mensen overkomen.
+
+00:13:00.040 --> 00:13:04.020
+Aannemen dat één bedrijf één tenant betekent maakt elke andere tenant onzichtbaar.
+
+00:13:04.200 --> 00:13:10.520
+Het negeren van schaduwtennents omdat ze op geen enkele lijst staan is de volgende fout, ook al zijn dat juiste tenants die het vaakst verkeerd geconfigureerd zijn.
+
+00:13:10.520 --> 00:13:17.040
+Het bereik van een beheerdershol instellen maar vergeten de persoon in de administratieve eenheid te plaatsen, geeft hen stilletjes de hele tenant in handen.
+
+00:13:17.200 --> 00:13:22.640
+Gasten uitnodigingen openlaten voor iedereen is makkelijk, want dat is de standaardinstelling waar zelden naar omgekeken wordt.
+
+00:13:22.820 --> 00:13:31.660
+Cross tenant toegang overhaast beperken verstoort de samenwerking waar mensen op vertrouwden en verwachten dat een tenant zichzelf bestuurt en bestuurd wordt, stuit op een limiet die het systeem niet toelaat.
+
+00:13:31.860 --> 00:13:33.400
+Let op wat deze fouten gemeen hebben.
+
+00:13:33.640 --> 00:13:35.980
+Geen van deze fouten komt voort uit geavanceerde technologie.
+
+00:13:35.980 --> 00:13:41.460
+Ze komen voort uit aannames, standaardinstellingen en losse eindjes en elk van deze fouten is makkelijker te vermijden zodra je het totaaloverzicht hebt.
+
+00:13:41.640 --> 00:13:44.320
+Geen van deze fouten vereist bovendien een onzorgvuldig persoon.
+
+00:13:44.520 --> 00:13:50.060
+De meeste gebeuren omdat een standaardinstelling ongewijzigd bleef of omdat een taak werd afgerond voordat iemand vroeg wie er daarna eigenaar van zou zijn.
+
+00:13:50.200 --> 00:13:54.940
+Een fout die je vroeg opmerkt is slechts een actiepunt en dat is de werkelijke waarde van het zien van het totaalplaatje.
+
+00:13:55.080 --> 00:13:57.000
+De samenvatting en één vraag voor jou.
+
+00:13:57.260 --> 00:13:58.740
+Laten we dus teruggaan naar één idee.
+
+00:13:58.740 --> 00:14:04.740
+Een tenant is een privé-reiland binnen de Microsoft Cloud en bedrijven eindigen met meerdere van die eilanden om redenen die destijds logisch waren.
+
+00:14:04.920 --> 00:14:10.320
+Tenant Governance is de set tools om die eilanden te vinden, de waardevolle te verbinden en hun instellingen correct te houden.
+
+00:14:10.460 --> 00:14:12.600
+Het doel was nooit om alles op slot te gooien.
+
+00:14:12.800 --> 00:14:16.500
+Het doel is om te weten wat je daadwerkelijk hebt, want je kunt niet beheren wat je niet kunt zien.
+
+00:14:16.720 --> 00:14:18.620
+Dit is de ene vraag die ik je wil meegeven.
+
+00:14:18.820 --> 00:14:22.460
+Van alle tenants waarmee jouw bedrijf verbonden is, welke bezit je daadwerkelijk?
+
+00:14:22.600 --> 00:14:25.900
+En welke zou je het meest verbazen als die morgen op de lijst zou verschijnen?
+
+00:14:25.900 --> 00:14:30.960
+Denk daar eens een minuut over na, want het antwoord zegt meestal meer over je omgeving dan welk auditrapport dan ook.
+
+00:14:31.160 --> 00:14:34.060
+Niets hiervan hoeft beangstigend te zijn en niets vereist een enorm budget.
+
+00:14:34.320 --> 00:14:39.840
+Het begint met een lijst, een paar vragen en de bereidheid om te kijken naar de tenants waar niemand de laatste tijd naar gevraagd heeft.
+
+00:14:40.020 --> 00:14:48.280
+Als dit tenant Governance wat minder mysterieus heeft gemaakt, abonneer je dan op M365FM, waar we Microsoft's meest verwarrende onderwerpen begrijpelijk maken.
+
+00:14:48.500 --> 00:14:49.660
+Bedankt voor het luisteren.

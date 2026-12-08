@@ -1,8 +1,8 @@
 ---
 title: "What to clean up before you migrate"
 summary: "Migrating to SharePoint copies everything you bring along, including clutter and orphaned sites. This guide shows what to review, archive or retire before the move starts."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-08
 topics: [sharepoint-migration, orphaned-sites, content-lifecycle-management]

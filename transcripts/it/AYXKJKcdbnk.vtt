@@ -1,0 +1,670 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:05.580
+Benvenuti al podcast M365FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:06.580 --> 00:00:11.840
+L'accesso a cui non pensi mai. Hai usato OpenID Connect più volte questa settimana di quanto pensi, senza mai conoscerne il nome.
+
+00:00:12.420 --> 00:00:16.600
+Rispondo a una domanda semplice che ogni app deve porsi. Chi è questa persona? Chi?
+
+00:00:17.300 --> 00:00:20.800
+Sta alla base degli accessi Microsoft che effettui ogni mattina e c'è da anni.
+
+00:00:22.200 --> 00:00:27.600
+Questo è il podcast M365FM, dove esploriamo le persone, le idee e le tecnologie che plasmano il futuro del lavoro.
+
+00:00:27.600 --> 00:00:34.580
+Alla fine, vedrai l'intero flusso di accesso in termini semplici, dove appare in Microsoft 365 e Azure i limiti reali in cui le persone inciampano.
+
+00:00:35.620 --> 00:00:40.160
+OpenID Connect è un insieme condiviso di regole che permette a un'app di fidarsi di un'altra per confermare la tua identità.
+
+00:00:40.560 --> 00:00:42.160
+Questa è l'idea di fondo, tutto il resto è dettaglio.
+
+00:00:42.760 --> 00:00:48.400
+Quando un sito web ti mostra il pulsante e accedi con Microsoft, sta delegando quel compito a Microsoft invece di chiederti di creare l'ennesima password.
+
+00:00:49.200 --> 00:00:52.880
+L'app non conosce mai la tua password e non ne ha bisogno, perché Microsoft ha garantire per te.
+
+00:00:53.340 --> 00:00:57.420
+Uno standard in questo contesto è semplicemente un accordo che molte aziende scegliono di seguire.
+
+00:00:58.200 --> 00:01:03.320
+È la stessa idea di caricabatterie per telefono che condividono la stessa forma di connettore, così non serve un cavo diverso per ogni dispositivo.
+
+00:01:03.820 --> 00:01:08.880
+Quando tutti concordano sulle regole per l'identità, un'app creata da un team può fidarsi dell'accesso gestito da un altro.
+
+00:01:09.460 --> 00:01:13.440
+Questa fiducia è ciò che permette al sistema di funzionare su una scala che nessuna singola azienda potrebbe gestire da solo.
+
+00:01:13.860 --> 00:01:16.600
+C'è una sola frase che rende il resto di questo episodio più facile da seguire.
+
+00:01:17.420 --> 00:01:21.440
+OAuth 2.0 gestisce ciò che ti ha permesso fare e OpenID Connect gestisce chi sei.
+
+00:01:21.440 --> 00:01:26.700
+Gran parte della confusione sull'identità nasce dal confondere questi due compiti, quindi tienili separati.
+
+00:01:26.800 --> 00:01:27.780
+Tutto il resto avrà senso.
+
+00:01:27.780 --> 00:01:36.060
+Probabilmente hai già sentito l'espressione single sign-on e da qui che deriva un unico accesso può farti entrare in molte app senza dover mai ripetere la password.
+
+00:01:36.700 --> 00:01:38.380
+Vale la pena conoscere due nomi per l'anno di procedere.
+
+00:01:38.380 --> 00:01:44.960
+Il servizio che verifica la tua identità è chiamato Identity Provider e l'app che si fida di tale verifica è chiamata Relying Party.
+
+00:01:45.560 --> 00:01:47.640
+Nel mondo Microsoft è Identity Provider e Microsoft.
+
+00:01:48.000 --> 00:01:50.140
+E Relying Party è qualsiasi app a cui ti stai connettendo.
+
+00:01:50.780 --> 00:01:55.520
+Questi due ruoli compaiono in ogni conversazione sull'argomento, quindi meritano i 10 secondi necessari per impararli.
+
+00:01:56.240 --> 00:01:58.200
+Immagina uno strumento di project management che il tuo ti mesco.
+
+00:01:58.200 --> 00:02:08.440
+Invece di creare un altro account, nessuno ti invia un'email di conferma, nessuno ti chiede di scegliere una password con numeri o simboli e nessuno conserva una copia delle tue credenziali.
+
+00:02:09.300 --> 00:02:13.680
+Questa piccola comodità è solo la superficie di un meccanismo molto più grande, che vale la pena comprendere.
+
+00:02:14.360 --> 00:02:17.240
+La storia del perché esiste inizia con un standard diverso, è nato prima.
+
+00:02:17.980 --> 00:02:20.020
+Perché OAuth 2.0 non era sufficiente da solo.
+
+00:02:20.520 --> 00:02:23.940
+OAuth 2.0 è arrivato per primo, ma il suo compito non ha mai riguardato l'identità.
+
+00:02:23.940 --> 00:02:29.760
+Permetteva a un'app di accedere ai tuoi dati senza mai possedere la tua password, usando qualcosa chiamato access token.
+
+00:02:30.640 --> 00:02:33.920
+Puoi pensare a quel token come un permesso scritto con un dato di scadenza e nient'altro.
+
+00:02:35.180 --> 00:02:37.780
+Specifica cosa può fare l'app, ma non dice nulla su chi sei tu.
+
+00:02:38.140 --> 00:02:41.100
+Questa lacuna è diventata un vero problema quando le app hanno iniziato a moltiplicarsi.
+
+00:02:41.980 --> 00:02:47.480
+Ogni azienda che voleva conoscere la tua identità ha aggiunto la propria versione OAuth e quelle versioni raramente erano compatibili tra loro.
+
+00:02:48.420 --> 00:02:50.920
+Passare da uno strumento all'altro significava accedere continuamente.
+
+00:02:50.920 --> 00:02:54.180
+E ogni nuova app richiedeva un altro password da ricordare, ricordare e poi dimenticare.
+
+00:02:54.800 --> 00:02:59.440
+Le persone finivano per riutilizzare la stessa password debole ovunque, abitudine che rende una singola violazione così dannosa.
+
+00:03:00.140 --> 00:03:04.380
+OpenID Connect ha risolto il problema aggiungendo un secondo token allo scambio, e questo ha un unico scopo.
+
+00:03:05.180 --> 00:03:09.860
+L'ID token serve a provare la tua identità, mentre l'access token continua a indicare cosa ti è permesso fare.
+
+00:03:10.500 --> 00:03:13.740
+Dividere questi due compiti è ciò che ha reso possibile il single sign on tra molte app.
+
+00:03:14.640 --> 00:03:19.020
+Un'app poteva finalmente conoscere la tua identità senza dover fingere che un permesso fosse un documento d'identità.
+
+00:03:19.020 --> 00:03:22.500
+Ha anche sistemato le parti che OAuth lasciava le descrizioni in azienda.
+
+00:03:23.500 --> 00:03:27.100
+Gli scope, che descrivono ciò che un'app richiede, sono diventati coerenti tra i vari provider.
+
+00:03:27.820 --> 00:03:31.980
+Anche la discovery, che permette a un'app di trovare autonomamente gli indirizzi di un provider, è diventata coerente.
+
+00:03:32.780 --> 00:03:37.680
+Quando tutti seguono le stesse regole, uno sviluppatore può passare da un provider all'altro senza dover imparare le basi ogni volta.
+
+00:03:38.280 --> 00:03:39.640
+Non si tratta solo di una piccola pulizia.
+
+00:03:39.640 --> 00:03:45.200
+Prima di questo standard, l'identità veniva cucita insieme app dopo app e ogni punto era un punto dove qualcosa poteva rompersi.
+
+00:03:45.880 --> 00:03:51.720
+Il nuovo livello ha dato a tutti un modo condiviso per porre la stessa semplice domanda e questa coerenza rende l'accesso moderno semplice e immediato.
+
+00:03:52.360 --> 00:03:56.080
+Il vantaggio per te come utente arriva in un unico momento ed è quello in cui clicchi su accedi.
+
+00:03:57.200 --> 00:03:58.760
+Cosa succede davvero quando clicchi su accedi?
+
+00:03:58.760 --> 00:04:02.260
+Il clic dura circa un secondo, ma al suo interno accade una quantità sorprendente di operazioni.
+
+00:04:02.720 --> 00:04:05.460
+Segui il processo una volta e l'intero standard smetterà di sembrare strano.
+
+00:04:06.000 --> 00:04:10.800
+La tua app ti reindirizza al provider di identità con un piccolo marcatore allegato e quel marcatore ha la parola Opened.
+
+00:04:11.500 --> 00:04:15.840
+È il segnale che indica che questa app ha bisogno di sapere chi è questa persona, non solo a cosa può accedere.
+
+00:04:16.380 --> 00:04:17.400
+Da lì in poi se ne occupa Microsoft.
+
+00:04:17.820 --> 00:04:24.440
+Digiti la password sulla pagina di Microsoft invece che su quella dell'app e se l'organizzazione richiede un secondo fattore, anche quel controllo avviene qui.
+
+00:04:25.140 --> 00:04:26.600
+L'app non vede mai nulla di tutto ciò.
+
+00:04:26.600 --> 00:04:30.780
+Una volta terminato, Microsoft rimanda all'app con un codice di breve durata invece delle tue credenziali.
+
+00:04:31.280 --> 00:04:33.360
+L'app scambia quel codice con dei token dietro le quinte.
+
+00:04:34.160 --> 00:04:36.900
+È così che ottiene la prova della tua identità senza mai toccare la tua password.
+
+00:04:38.420 --> 00:04:40.780
+Due piccoli valori accompagnano lo scambio per garantirne integri.
+
+00:04:41.260 --> 00:04:44.480
+Uno è una stringa casuale chiamata nonce e l'altro è chiamato state.
+
+00:04:45.080 --> 00:04:47.820
+Entrambi agiscono come un numero di ricevuta che deve corrispondere al ritorno.
+
+00:04:48.340 --> 00:04:53.360
+Quando i numeri non coincidono, l'app rifiuta la risposta perché quella discrepanza è esattamente l'aspetto di un attacco di tipo replay.
+
+00:04:53.360 --> 00:04:58.300
+Grazie a questa struttura, una violazione su un sito web non può rivelare la tua password Microsoft.
+
+00:04:59.120 --> 00:05:05.120
+L'app detiene dei token che possono essere revocati in una situazione decisamente migliore rispetto a una password rubata che apre tutto in una volta.
+
+00:05:06.220 --> 00:05:10.080
+La versione raccomandata del flusso aggiunge un ulteriore sistema di sicurezza chiamato PKCE.
+
+00:05:10.680 --> 00:05:15.780
+Utilizza un valore casuale che l'app conserve presente in seguito rendendo inutile un codice rubato per chiunque altro lo intercetti.
+
+00:05:15.780 --> 00:05:18.360
+C'è un'altra comoda funzionalità che vale la pena menzionare.
+
+00:05:18.740 --> 00:05:24.520
+Il provider pubblica un elenco pubblico dei propri indirizzi e un'app può leggere tale elenco invece di scrivere valori fissi nel proprio codice.
+
+00:05:25.120 --> 00:05:29.900
+Quell'elenco è il motivo per cui uno sviluppatore può puntare un'app verso Microsoft e lasciare che il resto del sistema si configuri da su.
+
+00:05:30.020 --> 00:05:33.140
+È anche il motivo per cui cambiare provider in futuro è meno complicato di quanto sembri.
+
+00:05:33.920 --> 00:05:41.320
+Se Microsoft ruota le proprie chiavi di firma, come fa regolarmente, l'app può recuperare quelle nuove dallo stesso elenco senza dover modificare il codice.
+
+00:05:41.320 --> 00:05:45.580
+Un dettaglio è facile da trascurare e spiega molto di ciò che vedi sullo schermo.
+
+00:05:46.400 --> 00:05:49.840
+Tutto questo avviene tramite le indirizzamenti, che significa che lasci brevemente l'app per poi ritornare.
+
+00:05:49.960 --> 00:05:53.380
+Quel piccolo passaggio è il motivo per cui durante l'accesso appare brevemente la pagina di Microsoft.
+
+00:05:54.000 --> 00:05:58.660
+È anche il motivo per cui l'app ha bisogno di un indirizzo di ritorno registrato affinché le credenziali non vengano inviate nel posto sbagliato.
+
+00:05:58.660 --> 00:06:02.920
+La prova arriva sotto forma di token, quindi il passo successivo è aprirlo per vedere cosa contiene realmente.
+
+00:06:03.940 --> 00:06:04.920
+Cosa c'è dentro il token ID?
+
+00:06:05.560 --> 00:06:10.200
+Il token ID è un piccolo pacchetto di informazioni su di te e il suo formato ha un nome che sembra più complicato di quanto sia.
+
+00:06:10.200 --> 00:06:12.960
+Si chiama JSON Web Token, solitamente abbreviato.
+
+00:06:13.040 --> 00:06:14.980
+In JWT è pronunciato J-O-T.
+
+00:06:15.760 --> 00:06:18.920
+Ciò che vedi è una lunga sequenza di lettere e punti, motivo per cui incute timore.
+
+00:06:19.400 --> 00:06:20.740
+I contenuti sono semplici limitati.
+
+00:06:21.120 --> 00:06:22.780
+Un provider firma il pacchetto con una chiave privata.
+
+00:06:23.200 --> 00:06:26.900
+Qualsiasi app può verificare tale firma con la chiave pubblica corrispondente prima di fidarsi.
+
+00:06:27.280 --> 00:06:31.620
+All'interno troverai alcune voci standard, ognuna delle quali risponde a una domanda fondamentale.
+
+00:06:32.140 --> 00:06:35.260
+Una voce indica l'emittente, ovvero il provider che ha creato il token in origine.
+
+00:06:36.180 --> 00:06:39.160
+Un'altra voce chiamata SUB è un identificatore univoco per te
+
+00:06:39.160 --> 00:06:41.600
+e deliberatamente non è né la tua email né il tuo nome.
+
+00:06:42.160 --> 00:06:44.860
+Un'altra ancora indica il destinatario, ovvero l'app per cui il token è stato creato.
+
+00:06:45.080 --> 00:06:47.880
+Un token destinato a un'app non può essere riutilizzato furtivamente da una...
+
+00:06:47.880 --> 00:06:49.880
+Quell'ultima voce è un dettaglio piccolo ma con un compito importante.
+
+00:06:50.340 --> 00:06:52.860
+Impedisce che un token valido venga usato dove non avrebbe dovuto andare.
+
+00:06:53.420 --> 00:06:54.880
+Le restanti riguardano il tempo e il contesto.
+
+00:06:55.380 --> 00:06:59.940
+Una voce dice quando il token SCADE, una quando è stato emesso e una quando è effettuato l'accesso.
+
+00:07:00.720 --> 00:07:02.100
+Anche il non c'è citato prima appare qui.
+
+00:07:02.600 --> 00:07:06.040
+È il modo in cui l'app conferma che questo token appartiene all'accesso avviato e non a un altro.
+
+00:07:06.040 --> 00:07:09.360
+Un'app che controlla tutto questo sta svolgendo un lavoro reale.
+
+00:07:09.360 --> 00:07:11.680
+Dal tuo lato dello schermo sembra che non sia successo nulla.
+
+00:07:12.120 --> 00:07:14.060
+La firma è ciò che trasforma questo punto in una prova.
+
+00:07:14.700 --> 00:07:18.140
+Senza una firma, un token ID sarebbe solo un foglio di carta che chiunque potrebbe scrivere.
+
+00:07:18.860 --> 00:07:21.280
+L'app non avrebbe modo di distinguere un token vero da uno falso.
+
+00:07:21.900 --> 00:07:23.780
+La parte onesta è che l'app deve comunque verificarlo.
+
+00:07:24.680 --> 00:07:28.900
+Un token che arriva e viene considerato attendibile senza quel controllo è solo una stringa dall'aspetto sicuro.
+
+00:07:29.500 --> 00:07:32.480
+Quell'errore appare nei sistemi reali, molto più spesso di quanto si pensi.
+
+00:07:32.480 --> 00:07:36.300
+È uno dei motivi per cui i team di sicurezza sono nervosi riguardo al codice di accesso creato in casa.
+
+00:07:36.640 --> 00:07:39.220
+C'è un limite che vale la pena menzionare perché mantiene le aspettative realistiche.
+
+00:07:39.700 --> 00:07:41.260
+Un token ID comunica a un'app chi sei.
+
+00:07:41.740 --> 00:07:45.020
+Non ho opinioni sul fatto che tu debba vedere un determinato record o cliccare su un pulsante specifico.
+
+00:07:45.540 --> 00:07:50.420
+L'app deve comunque prendere queste decisioni autonomamente, usando l'identità ricevuta come punto di partenza.
+
+00:07:51.060 --> 00:07:53.760
+È qui che entrano in gioco gli strumenti Microsoft che apri ogni giorno.
+
+00:07:53.760 --> 00:07:57.760
+Dove questo appare in Microsoft 305 e Azure?
+
+00:07:58.040 --> 00:08:00.660
+Il servizio di identità di Microsoft si chiama Microsoft Entry ID.
+
+00:08:01.020 --> 00:08:03.500
+Molti lo conoscono ancora con il vecchio nome Azure Active Directory.
+
+00:08:05.080 --> 00:08:07.780
+Microsoft ha annunciato tale rinomino all'11 luglio 2023.
+
+00:08:08.240 --> 00:08:11.340
+Il nome è cambiato, mentre il comportamento sottostante è rimasto lo stesso.
+
+00:08:11.900 --> 00:08:14.780
+Se il tuo accesso funzionava prima di quella data, ha continuato a funzionare lo stesso modo.
+
+00:08:15.340 --> 00:08:18.260
+Ecco perché il vecchio nome circola ancora in articoli e offerti di lavoro datati.
+
+00:08:18.260 --> 00:08:22.920
+Il servizio dietro Entry ID utilizza OpenID Connect e questo è il collegamento da tenere a mente.
+
+00:08:23.900 --> 00:08:27.720
+Significa che lo stesso meccanismo alimenta il pulsante accedi con Microsoft su qualsiasi sito web.
+
+00:08:28.720 --> 00:08:31.760
+Quello stesso meccanismo ti fa accedere a Teams, SharePoint e OneDrive.
+
+00:08:32.720 --> 00:08:36.880
+Ti colleghi una volta al mattino e ognuno di questi strumenti accetta quell'unico accesso per tutto il giorno.
+
+00:08:37.280 --> 00:08:42.840
+Dal tuo punto di vista sembra che le app ti conoscano già e, sotto questa sensazione, c'è questo standard che lavora silenziosamente.
+
+00:08:43.480 --> 00:08:47.640
+Questo è il single sign-on e funziona perché il provider può riutilizzare una sessione di cui si fida già.
+
+00:08:48.260 --> 00:08:53.940
+La tua organizzazione ottiene anche una porzione privata di questo sistema, chiamata Tenant, che decide chi può avarcare la soglia.
+
+00:08:54.480 --> 00:09:00.460
+Un'app può essere indirizzata solo alla tua organizzazione, a qualsiasi organizzazione, o ad account Microsoft personali, a seconda di chi l'ha creata.
+
+00:09:01.320 --> 00:09:06.940
+Quell'unica impostazione è il motivo per cui un'app aziendale può tenere fuori gli estranei, mentre un'app consumer può accogliere chiunque abbia un account Microsoft.
+
+00:09:07.280 --> 00:09:10.240
+Ciò va ben oltre le pagine di accesso e i principianti ne sentono parlare realmente.
+
+00:09:10.800 --> 00:09:16.200
+Se crei un sito con Power Pages, puoi integrare OpenID Connect con Entry ID e permettere ai visitatori di usare il loro login aziendale.
+
+00:09:16.200 --> 00:09:23.300
+I connettori personalizzati funzionano allo stesso modo, così un'app che costruisci un po' fidarsi dell'identità della tua organizzazione senza dover scrivere codice per identità.
+
+00:09:23.960 --> 00:09:26.780
+Per un creatore che non ha mai gestito l'autenticazione è una vera scorciatoia.
+
+00:09:27.340 --> 00:09:30.200
+La parte più difficile nel creare un'app è spesso quella che verifica chi sono gli utenti.
+
+00:09:31.080 --> 00:09:34.360
+Nulla di tutto ciò richiede che tu sia uno sviluppatore, nulla ti chiede di gestire alcun che.
+
+00:09:34.720 --> 00:09:37.200
+È già tutto in funzione e la cosa più utile che puoi fare è riconoscerlo.
+
+00:09:37.200 --> 00:09:43.180
+Una volta che sai dare un nome alle cose, la prossima data che un accesso si comporta in modo strano saprai almeno su quale livello indagare.
+
+00:09:43.820 --> 00:09:49.500
+Una nota onesta prima di proseguire, OpenID Connect è un livello all'interno di un accesso a Microsoft e molti altri elementi lo circondano,
+
+00:09:49.600 --> 00:09:52.200
+tra cui richieste multifattore, regole sui dispositivi e licenze.
+
+00:09:53.620 --> 00:09:59.240
+Questo standard gestisce l'identità, ma non tutto il resto, quindi considero come una parte importante piuttosto che l'intera macchina.
+
+00:09:59.940 --> 00:10:02.040
+Poiché ovunque, anche gli errori sono ovunque.
+
+00:10:02.040 --> 00:10:04.960
+Gli errori che le persone commettono e i limiti reali.
+
+00:10:05.480 --> 00:10:07.700
+Il primo errore è trattare l'edit token come una chiave.
+
+00:10:08.320 --> 00:10:13.780
+Esso prova chi sei, ma non ti concede nulla, quindi un'app che si basa su di esso per i permessi ha confuso i due token.
+
+00:10:14.340 --> 00:10:17.520
+L'access token apre le porte, mentre l'edit token è quello che dice il tuo nome.
+
+00:10:18.520 --> 00:10:22.360
+Confonderli sembra innocuo in una demo rapida, ma diventa una vera falla quando l'app affronta internet.
+
+00:10:22.880 --> 00:10:25.020
+Il secondo errore è accettare un token ID senza verificarlo.
+
+00:10:25.160 --> 00:10:28.840
+È come fare entrare qualcuno in edificio perché ti ha mostrato un biglietto che dice che ci lavora.
+
+00:10:28.840 --> 00:10:34.540
+La firma e le voci standard sono verificabili e saltare questo passaggio trasformano la garanzia solida in una speranza.
+
+00:10:35.620 --> 00:10:39.140
+Molte app ricevono un token e lo accettano perché la libreria faceva sembrare tutto automatico.
+
+00:10:39.680 --> 00:10:41.500
+Il controllo era silenziosamente assente per tutti gli altri.
+
+00:10:41.800 --> 00:10:44.540
+Terzo errore è usare OpenID Connect dove non è coinvolta alcuna persona.
+
+00:10:45.200 --> 00:10:49.440
+Quando due server devono comunicare tra loro senza un essere umano, OpenID Connect è lo strumento sbagliato.
+
+00:10:50.060 --> 00:10:52.360
+Quello giusto è il flusso di credenziali client o out.
+
+00:10:52.700 --> 00:10:55.920
+Ma la confusione è comune perché i due protocolli sembrano quasi identici in superficie.
+
+00:10:55.920 --> 00:10:59.540
+La differenza emerge solo quando ti chiedi chi sta effettuando l'accesso.
+
+00:11:00.440 --> 00:11:03.720
+Se la risposta onesta è nessuno, allora stai puntando allo standard sbagliato.
+
+00:11:04.300 --> 00:11:08.100
+Il quarto errore è ricorrere a un flusso più vecchio che il mondo moderno ha superato.
+
+00:11:08.960 --> 00:11:12.660
+Il flusso implicito esiste principalmente per i casi che non possono usare il percorso raccomandato.
+
+00:11:13.240 --> 00:11:17.140
+Quel percorso è il flusso del codice di autorizzazione con un componente di sicurezza chiamato Pickup CE.
+
+00:11:17.800 --> 00:11:20.680
+Un tutorial che insegna ancora il vecchio metodo è solitamente segno che è superato.
+
+00:11:20.680 --> 00:11:23.380
+Seguirlo può rendere un'app più vulnerabile di quanto dovrebbe.
+
+00:11:23.680 --> 00:11:25.680
+Poi ci sono i limiti reali e contano più degli errori.
+
+00:11:27.000 --> 00:11:31.640
+OpenID Connect non decide cosa puoi fare una volta dentro e non dice a nessuno come provare la propria identità.
+
+00:11:32.500 --> 00:11:36.780
+Trasporta un'identità tra i sistemi e le regole che governano l'accesso risiedono altrove.
+
+00:11:37.920 --> 00:11:42.220
+Aspettarsi che questo standard gestisca i permessi come aspettarsi che un passaporto apre ogni porta del paese
+
+00:11:42.220 --> 00:11:47.180
+non è nemmeno magia perché è un accordo e un accordo regge solo quando entrambe le parti lo rispettano.
+
+00:11:47.840 --> 00:11:52.580
+Un provider che firma con negligenza un'app che non controlla nulla possono trasformare un buon standard in una porta debole.
+
+00:11:53.080 --> 00:11:57.000
+Nessun protocollo può riparare ciò dall'interno motivo per cui i dettagli contano più del nome.
+
+00:11:57.380 --> 00:12:02.280
+Lo standard ti offre una base solida ma l'edificio dipende da quanto attentamente ogni parte ci costruisce sopra.
+
+00:12:02.480 --> 00:12:07.140
+Una volta visti questi limiti diventa più facile capire perché lo standard ha vinto sul vecchio metodo.
+
+00:12:07.900 --> 00:12:09.540
+Come si confronta con il vecchio metodo?
+
+00:12:09.540 --> 00:12:13.940
+Il vecchio metodo è SAML e insegue lo stesso obiettivo con un set di strumenti molto diversi.
+
+00:12:14.260 --> 00:12:19.160
+Anche questo esternalizza l'accesso a un provider fidato e permette a un login di seguirti su molte app.
+
+00:12:19.600 --> 00:12:21.000
+La differenza sa il modo in cui è confezionato.
+
+00:12:21.280 --> 00:12:23.440
+SAML è scritto in XML che è più pesante da gestire.
+
+00:12:24.100 --> 00:12:28.120
+È stato creato principalmente per le pagine web, in un'era precedente al dominio di telefoni e app.
+
+00:12:28.700 --> 00:12:33.800
+OpenID Connect è più leggero e basato su JSON, un formato più facile da leggere e scrivere per il software moderno.
+
+00:12:34.200 --> 00:12:38.500
+Ecco perché funziona altrettanto bene in un'app mobile o in uno strumento desktop quanto in un browser.
+
+00:12:38.500 --> 00:12:44.340
+Fornisce anche un token di accesso insieme alla prova di identità così uno scambio copre sia chi sei sia cosa puoi raggiungere.
+
+00:12:45.520 --> 00:12:47.480
+SAML non è mai stato progettato per questo secondo cuore.
+
+00:12:47.640 --> 00:12:51.180
+È anche per questo che è iniziato a sembrare fuori posto una volta che le API sono diventate il centro di tutto.
+
+00:12:51.560 --> 00:12:55.120
+SAML non è sparito e molte grandi organizzazioni lo usano ancora per i sistemi più datati.
+
+00:12:55.560 --> 00:12:59.960
+OpenID Connect è il nuovo standard ed è quello che incontrerai più probabilmente in tutto ciò che è stato questo decennio.
+
+00:12:59.960 --> 00:13:03.400
+Conoscere entrambi non mi aiuta perché ti imbatterai in entrambi a seconda di dove lavori.
+
+00:13:04.220 --> 00:13:10.040
+Se cambi azienda potresti trovarne una che usa SAML internamente e OpenID Connect all'esterno e questo mix è del tutto normale.
+
+00:13:10.620 --> 00:13:11.640
+Punto pratico e semplice.
+
+00:13:12.340 --> 00:13:17.760
+Quando vedi SAML guardi al passato che resiste e quando vedi OpenID Connect guardi allo standard per ciò che verrà.
+
+00:13:18.180 --> 00:13:21.220
+Quindi torniamo alla tua giornata e a cosa significa tutto questo per il tuo lavoro.
+
+00:13:21.220 --> 00:13:26.540
+Non devi costruire nulla di tutto ciò per trarre nel beneficio e questa è la parte più liberatoria dell'intera storia.
+
+00:13:26.960 --> 00:13:30.260
+OpenID Connect è già attivo sotto i login che usi ogni mattina e ora.
+
+00:13:30.560 --> 00:13:32.080
+Puoi riconoscerlo mentre è in funzione.
+
+00:13:32.740 --> 00:13:36.160
+Quando un accesso sembra completamente visibile di solito è il segno che sta facendo bene il suo lavoro.
+
+00:13:36.600 --> 00:13:37.900
+Lo scopo principale è non intracciarlo.
+
+00:13:38.400 --> 00:13:39.620
+Dove la pena ricordare la versione breve.
+
+00:13:40.720 --> 00:13:41.560
+Una domanda a chi sei?
+
+00:13:42.300 --> 00:13:44.300
+È un token il token ID che risponde a questa domanda.
+
+00:13:44.780 --> 00:13:49.860
+Un flusso trasporta quella risposta tra i sistemi e un luogo in cui risiede nel tuo mondo ovvero Microsoft Entra ID.
+
+00:13:49.860 --> 00:13:54.480
+Se non ricordi altro ricorda che lo standard è un modo sicuro per rispondere a una domanda semplice.
+
+00:13:55.440 --> 00:13:58.000
+Lo fa ripetutamente tra sistemi che ancora non si conoscono.
+
+00:13:58.180 --> 00:14:03.340
+È più importante di quanto sembri perché affidiamo la nostra identità al software decine di volte al giorno senza pensarci troppo.
+
+00:14:03.940 --> 00:14:07.140
+Una volta che riesci a vedere i meccanismi inizia a notare dove sono solidi e dove sono fragili.
+
+00:14:07.680 --> 00:14:09.580
+Quella consapevolezza va inizia la vera comprensione.
+
+00:14:10.180 --> 00:14:15.000
+Non devi diventare un esperto di identità per porre una domanda migliore la prossima volta che qualcosa in un accesso ti sembra sospetto.
+
+00:14:15.440 --> 00:14:26.690
+Una domanda su cui riflettere dopo.
+
+00:14:27.170 --> 00:14:29.110
+Nel tuo lavoro ti sei mai fidato di un accesso?
+
+00:14:29.330 --> 00:14:30.330
+Non ti sei mai fidato di un accesso?
+
+00:14:30.330 --> 00:14:31.330
+Non ti sei mai fidato di un accesso?
+
+00:14:31.330 --> 00:14:32.330
+Non ti sei mai fidato di un accesso?
+
+00:14:32.330 --> 00:14:33.330
+Non ti sei mai fidato di un accesso?
+
+00:14:33.330 --> 00:14:34.330
+Non ti sei mai fidato di un accesso?
+
+00:14:34.330 --> 00:14:35.330
+Non ti sei mai fidato di un accesso?
+
+00:14:35.330 --> 00:14:36.330
+Non ti sei mai fidato di un accesso?
+
+00:14:36.330 --> 00:14:37.330
+Non ti sei mai fidato di un accesso?
+
+00:14:37.330 --> 00:14:38.330
+Non ti sei mai fidato di un accesso?
+
+00:14:38.330 --> 00:14:39.330
+Non ti sei mai fidato di un accesso?
+
+00:14:39.330 --> 00:14:40.330
+Non ti sei mai fidato di un accesso?
+
+00:14:40.330 --> 00:14:41.330
+Non ti sei mai fidato di un accesso?
+
+00:14:41.330 --> 00:14:42.330
+Non ti sei mai fidato di un accesso?
+
+00:14:42.330 --> 00:14:43.330
+Non ti sei mai fidato di un accesso?
+
+00:14:43.330 --> 00:14:44.330
+Non ti sei mai fidato di un accesso?
+
+00:14:44.330 --> 00:14:45.330
+Non ti sei mai fidato di un accesso?
+
+00:14:45.330 --> 00:14:46.330
+Non ti sei mai fidato di un accesso?

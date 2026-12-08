@@ -1,0 +1,2137 @@
+WEBVTT
+
+00:00:01.070 --> 00:00:04.330
+Welkom bij MC65 en de podcast.
+
+00:00:05.490 --> 00:00:11.170
+Kunstmatige intelligentie verandert softwareontwikkeling en brengt een snelheid die we zelden eerder hebben gezien.
+
+00:00:11.990 --> 00:00:21.690
+Vier decennia lang schreven ontwikkelaars applicaties door precies te definiëren wat software moest doen inputs, bedrijfsregels, APIs, database interfaces en outputs.
+
+00:00:21.690 --> 00:00:33.970
+Toen kwam AI tot leven en plotseling konden ontwikkelaars code genereren, onbekende systemen uitleggen, tests maken, applicaties, debuggen en met ontwikkelomgevingen communiceren met behulp van natuurlijke taal.
+
+00:00:34.870 --> 00:00:36.510
+Maar dat is misschien nog maar het begin.
+
+00:00:39.980 --> 00:00:53.280
+We bewegen nu richting AI-agent software die kan redeneren over doelen met behulp van tools waarbij AI de context behoudt, interactief communiceert met andere agents en mogelijk complexe workflows uitvoert met veel minder directe menselijke instructies.
+
+00:00:54.280 --> 00:00:58.600
+Wat betekent dit voor ontwikkelaars?
+
+00:01:01.860 --> 00:01:16.380
+Maakt AI ons simpelweg sneller of verandert het fundamenteel wat software implementatie inhoudt en hoe passen technologieën zoals .NET, Microsoft Agent Framework, AI-modellen, tools enzovoort en agentarchitecturen in deze nieuwe wereld?
+
+00:01:19.340 --> 00:01:27.340
+Vandaag heb ik André Balterri te gast, Microsoft MVP Software Development Specialist met meer dan 20 jaar ervaring in softwareontwikkeling.
+
+00:01:27.340 --> 00:01:40.660
+André heeft ook samengewerkt met teams in Brazilië, de Verenigde Staten, India, Engeland en Nederland en hij ontving maar liefst 14 keer de Microsoft MVP Award voor zijn bijdrage aan de technische community.
+
+00:01:40.660 --> 00:01:49.580
+Zijn expertisegebieden ontvatten kunstmatige intelligentie, het Microsoft Agent Framework, .NET en softwareontwikkeling.
+
+00:01:49.760 --> 00:01:53.060
+André, welkom bij de Microsoft C65 Podcast.
+
+00:01:53.640 --> 00:01:56.940
+Dankjewel, Mirko. Het is een genoegen om hier vandaag te zijn.
+
+00:01:57.880 --> 00:02:01.980
+Dankjewel, dat is geweldig. Dus 14 keer de MVP Award.
+
+00:02:01.980 --> 00:02:04.880
+14 keer, dat is een lange tijd.
+
+00:02:06.760 --> 00:02:07.000
+Ja.
+
+00:02:08.580 --> 00:02:12.500
+Voordat we het over AI hebben, neem ons even mee terug naar 2003.
+
+00:02:13.380 --> 00:02:15.660
+Hoe zag softwareontwikkeling eruit toen je begon?
+
+00:02:16.520 --> 00:02:19.440
+Ja, dat is een mooie vraag. Is dat een vraag?
+
+00:02:21.760 --> 00:02:25.800
+Want ik ben in 2003 met .NET begonnen, eigenlijk vanaf het begin.
+
+00:02:28.260 --> 00:02:30.040
+En de dingen waren compleet anders.
+
+00:02:30.440 --> 00:02:36.860
+We hadden toen nog niet zoveel informatie over softwareontwikkeling.
+
+00:02:36.860 --> 00:02:40.990
+Het internet werd net ontwikkeld en
+
+00:02:40.990 --> 00:02:47.360
+het was toen erg moeilijk om iets nieuws te leren.
+
+00:02:50.360 --> 00:02:51.180
+Ik weet nog dat ik
+
+00:02:51.180 --> 00:03:00.840
+officiële Microsoft trainingen moest kopen en in het weekend naar een andere stad moest reizen om die trainingen te volgen,
+
+00:03:01.140 --> 00:03:02.240
+want het was echt bizar.
+
+00:03:05.000 --> 00:03:07.260
+Je had eigenlijk geen toegang tot informatie.
+
+00:03:13.140 --> 00:03:15.640
+En ik weet niet of je het weet, maar Microsoft had een
+
+00:03:15.640 --> 00:03:27.950
+heel populair trainingscentrum genaamd MSDN Microsoft Developer Network.
+
+00:03:27.950 --> 00:03:37.040
+Voordat Microsoft bestond, was dat de plek om naartoe te gaan als je iets van Microsoft wilde leren.
+
+00:03:38.840 --> 00:03:40.160
+Dat was geweldig!
+
+00:03:41.440 --> 00:03:43.220
+Dus daar is het allemaal begonnen.
+
+00:03:46.050 --> 00:03:49.130
+Sindsdien werk ik met C-Sharp.net en dat is echt gaaf.
+
+00:03:49.130 --> 00:03:51.710
+Het is mijn passie.
+
+00:03:52.530 --> 00:04:01.610
+Ja, je bent van desktop applicaties overgestapt naar het web, mobiel, de cloud, containers, microservices, serverless en nu AI.
+
+00:04:03.690 --> 00:04:06.650
+Voelt die huidige AI transitie anders aan dan de voorrige?
+
+00:04:09.820 --> 00:04:12.400
+Ja, het klinkt als een nieuw tijdperk, toch?
+
+00:04:12.400 --> 00:04:14.400
+Nee, want...
+
+00:04:18.100 --> 00:04:20.160
+Toen ik begon, ging ik van desktop naar web.
+
+00:04:22.760 --> 00:04:25.400
+Dat was het eerste tijdperk in softwareontwikkeling.
+
+00:04:28.300 --> 00:04:29.140
+Alles was nieuw.
+
+00:04:31.620 --> 00:04:35.520
+We hadden het veel over Linux servers, zoals we dat tegenwoordig nog steeds doen.
+
+00:04:39.390 --> 00:04:42.170
+Toen kwam er een grote verschuiving naar mobiele ontwikkeling.
+
+00:04:45.830 --> 00:04:48.990
+Dat was helemaal nieuw apps maken voor iPhone en Android.
+
+00:04:48.990 --> 00:05:00.140
+Daarna kwam de cloudbeweging, maar niets was zo betekenisvol als de overstap naar AI.
+
+00:05:04.060 --> 00:05:15.000
+Dit tijdperk waarin we ons nu bevinden, is voor mij de grootste verandering in software sinds het begin, tenminste voor mijn carrière.
+
+00:05:19.320 --> 00:05:23.500
+Het is alsof we een nieuwe taal hebben, een nieuwe manier om met software te communiceren.
+
+00:05:26.280 --> 00:05:28.060
+We zijn in feite overgestapt van
+
+00:05:28.060 --> 00:05:35.260
+assembly of een zeer lage programmeertaal naar een compleet nieuwe taal.
+
+00:05:35.260 --> 00:05:40.170
+Dat is...
+
+00:05:40.170 --> 00:05:42.190
+Een verbazingwekkende verschuiving.
+
+00:05:43.990 --> 00:05:45.090
+Waar staan we nu?
+
+00:05:45.590 --> 00:05:51.590
+Zijn AI codeertools voornamelijk geavanceerde automatische aanvullingsfuncties, of zijn we daar al voorbij?
+
+00:05:57.130 --> 00:06:01.550
+Ja, ik denk dat we er middenin zitten, want ik zie dat er nog veel meer te verwachten valt van AI.
+
+00:06:06.910 --> 00:06:10.230
+Maar AI is nu al in staat om veel dingen voor ons te creëren.
+
+00:06:14.440 --> 00:06:17.640
+Van simpele componenten tot zeer complexe systemen.
+
+00:06:17.640 --> 00:06:28.780
+Ze ontwikkelen zich zo snel, omdat we een model hebben dat andere modellen kan creëren, dus AI kan zich heel snel ontwikkelen.
+
+00:06:31.630 --> 00:06:37.420
+Maar, dit betekent niet dat we geen programmeurs meer nodig hebben.
+
+00:06:42.690 --> 00:06:50.630
+Ik denk dat daar een misvatting over bestaat, want AI kan code voor ons genereren, maar we moeten de code generatie wel op een bepaalde manier vragen stellen.
+
+00:06:50.630 --> 00:07:00.320
+We moeten het bedrijfsconcept en de bedrijfsregels begrijpen voordat we met AI praten.
+
+00:07:00.820 --> 00:07:07.870
+En we moeten nog steeds de technische kennis en achtergrond hebben om de juiste vragen aan AI te stellen.
+
+00:07:10.940 --> 00:07:14.520
+Dus we hebben nog steeds programmeurs nodig om de AI-agenten te orkestreren.
+
+00:07:17.340 --> 00:07:34.200
+Maar, ons werk is tegenwoordig heel anders, want ik schrijf bijvoorbeeld niet meer zoveel code als...
+
+00:07:34.200 --> 00:07:41.400
+Vroeger. De afgelopen maanden heb ik bijvoorbeeld maar een paar regels code met de hand geschreven.
+
+00:07:43.860 --> 00:07:47.600
+Het grootste deel van mijn code is geschreven door AI, door agenten.
+
+00:07:49.780 --> 00:07:54.660
+En ik kan gemakkelijk Python scripts maken om mijn saaie dagelijkse taken te automatiseren.
+
+00:08:01.080 --> 00:08:05.660
+Het is echt bizar hoe snel het verandert en hoe er elke dag betere code wordt gegenereerd.
+
+00:08:08.450 --> 00:08:09.390
+H.M.N.
+
+00:08:09.390 --> 00:08:17.310
+Wat ik echt interessant vond is wat het verschil is tussen een AI-codeerassistent en AI-codeeragenten.
+
+00:08:20.680 --> 00:08:21.880
+Ja, dat is mooi.
+
+00:08:25.270 --> 00:08:28.850
+Er zijn veel manieren om het hoofddoel van je softwareontwikkeling te bereiken.
+
+00:08:32.680 --> 00:08:35.580
+Je kunt de AI-assistent gewoon in je IDE integreren.
+
+00:08:37.180 --> 00:08:40.340
+Ik gebruik bijvoorbeeld Visual Studio van Microsoft.
+
+00:08:41.040 --> 00:08:48.200
+Ik kan dan gewoon een tabblad naast me openen in Visual Studio en zeggen, hé, wat gebeurt hier?
+
+00:08:48.200 --> 00:08:55.170
+Wat raden jullie aan om deze methode te herstructureren om deze functionaliteit te implementeren?
+
+00:08:56.350 --> 00:08:58.390
+Aanhalingsteken, de AI kan me dus helpen.
+
+00:08:58.610 --> 00:09:04.180
+Ze kan als een ervaren ontwikkelaar naast me fungeren.
+
+00:09:05.460 --> 00:09:10.360
+En het mooie is dat ik tegen de AI kan zeggen, focus je alleen op de Microsoft documentatie.
+
+00:09:12.890 --> 00:09:14.010
+Kijk nergens anders.
+
+00:09:15.630 --> 00:09:20.610
+Oké, geef me gewoon antwoorden uit deze bron van waarheid, namelijk Microsoft Learn.
+
+00:09:20.610 --> 00:09:38.030
+Ze hebben namelijk het MCP, oftewel het modelcontextprotocol, waarmee we informatie van de Microsoft Learn website kunnen scrapen.
+
+00:09:40.180 --> 00:09:42.420
+Dit is een manier waarop AI ons kan helpen.
+
+00:09:44.100 --> 00:09:51.280
+We noemen deze assistentie AI of AI-ondersteunde codeontwikkeling, wat volgens mij tegenwoordig de meest voorkomende functie is.
+
+00:09:51.280 --> 00:09:57.180
+De meeste programmeurs die ik zie, gebruiken dit soort assistentie.
+
+00:10:00.050 --> 00:10:03.170
+We hoeven dus niet meer naar websites te gaan of naar een antwoord te zoeken.
+
+00:10:07.120 --> 00:10:10.960
+We kunnen de AI in onze iDe vragen stellen en erover discussiëren.
+
+00:10:14.170 --> 00:10:15.890
+Leg me eens uit waarom je dit vertelt.
+
+00:10:18.060 --> 00:10:20.560
+Laat me nog drie andere manieren zien om dit te doen.
+
+00:10:20.560 --> 00:10:24.320
+Dit is gaaf, dit is de assistent AI.
+
+00:10:25.520 --> 00:10:31.380
+De ontwikkeling van de agent is iets anders, omdat je de AI kunt vragen om de hele taak voor je uit te voeren.
+
+00:10:34.800 --> 00:10:38.080
+Je kunt de AI zelfs vragen om een plan te maken voordat je begint.
+
+00:10:41.900 --> 00:10:45.440
+Je kunt gewoon het chatvenster openen en zeggen, hey Copilot.
+
+00:10:50.160 --> 00:10:54.880
+Ik gebruik Copilot van Microsoft en die kan verbinding maken met meerdere AI-agents.
+
+00:10:57.500 --> 00:10:59.260
+Dus Cloud Codex maakt niet uit.
+
+00:10:59.260 --> 00:11:03.920
+Ik vind het fijn, omdat het met meerdere agents kan communiceren.
+
+00:11:04.580 --> 00:11:07.800
+Dus ik zeg, hey Copilot, ik moet deze taken uitvoeren.
+
+00:11:10.230 --> 00:11:11.250
+Mijn probleem is dit.
+
+00:11:12.210 --> 00:11:13.350
+Wat is je plan om dit te doen?
+
+00:11:14.270 --> 00:11:14.710
+Aanhalingsteken.
+
+00:11:15.370 --> 00:11:17.150
+Dan kan de AI een plan schrijven.
+
+00:11:18.590 --> 00:11:19.690
+Laat me dit plan zien.
+
+00:11:21.270 --> 00:11:24.890
+Laat me zien hoe hij dit wil implementeren en vervolgens de implementatie.
+
+00:11:24.890 --> 00:11:31.270
+Dit is een andere aanpak, omdat het meerdere agents op de achtergrond kan activeren.
+
+00:11:32.210 --> 00:11:37.470
+Het splitst de taak op in subteken, microtaken, die meerdere agents activeren.
+
+00:11:41.790 --> 00:11:48.130
+Deze agents kunnen op verschillende AI's draaien, zoals Codex, Cloud en Gemini en de klusvormen klaren.
+
+00:11:48.130 --> 00:11:54.640
+Dit is dus verre weggen van de gekste manieren.
+
+00:11:59.300 --> 00:12:09.640
+En er is nog een manier met inspectie gestuurde ontwikkeling, waarbij we specificaties kunnen schrijven en deze specificaties in specifieke mappen binnen onze software kunnen plaatsen en zeggen,
+
+00:12:09.840 --> 00:12:13.360
+hey, maak het systeem voor me op basis van deze specificaties.
+
+00:12:17.470 --> 00:12:18.130
+En sorry.
+
+00:12:18.130 --> 00:12:20.610
+En hij begint te coderen.
+
+00:12:23.100 --> 00:12:26.500
+Het is een beetje gek, maar het is erg leuk en hij doet het erg goed.
+
+00:12:30.650 --> 00:12:36.850
+Omdat je een goede specificatie hebt, een goede architectuur, zeer goed gedefinieerd, kan het veel werk voor je doen.
+
+00:12:41.180 --> 00:12:47.020
+Maar kan ik het alleen maar prompten, of zijn er mogelijkheden die een nuttige softwareontwikkelingsagent eigenlijk nodig heeft?
+
+00:12:49.440 --> 00:12:49.760
+Pardon?
+
+00:12:52.080 --> 00:12:55.880
+Welke mogelijkheden heeft een nuttige softwareontwikkelingsagent eigenlijk nodig?
+
+00:12:57.600 --> 00:12:59.400
+Nee, het is alleen prompten.
+
+00:12:59.620 --> 00:13:02.960
+Je kunt het gewoon prompten en
+
+00:13:02.960 --> 00:13:05.200
+Het is
+
+00:13:05.200 --> 00:13:07.940
+Een natuurlijke taal.
+
+00:13:12.780 --> 00:13:21.680
+Dus zelfs als je zelf geen specificatie hebt, of zelfs als je in de agentmodus bent en vastloopt op een taak, kun je op verschillende manieren met copilot communiceren.
+
+00:13:21.980 --> 00:13:24.420
+Bijvoorbeeld in de agentmodus en de vraagmodus.
+
+00:13:30.040 --> 00:13:36.560
+Dus als hij met een taak bezig is, kun je hem onderbreken en de vraagmodus gebruiken om te zeggen, hey, wat is hier aan de hand?
+
+00:13:36.560 --> 00:13:41.380
+Wat ben je aan het implementeren of waarom implementeer je het op deze manier?
+
+00:13:41.380 --> 00:13:43.040
+Aanhalingsteken.
+
+00:13:44.720 --> 00:13:47.980
+We hebben dus veel flexibiliteit tijdens de implementatie.
+
+00:13:51.700 --> 00:13:53.660
+Het is net alsof er een team voor je werkt.
+
+00:13:56.460 --> 00:13:57.820
+Je idee blijft verborgen.
+
+00:13:58.940 --> 00:13:59.720
+Dat is leuk.
+
+00:13:59.720 --> 00:14:02.120
+Dit is geweldig.
+
+00:14:04.310 --> 00:14:17.000
+En vooral omdat ik alleen maar een prompt heb gegeven, dus het is cool dat ze geen context nodig hebben of van iemand anders, ik weet niet, ja, dat klinkt heel simpel.
+
+00:14:20.820 --> 00:14:23.660
+Maar oh ja, Microsoft heeft dit agentframework.
+
+00:14:25.960 --> 00:14:29.060
+Kun je iets meer vertellen over dit Microsoft agentframework?
+
+00:14:29.060 --> 00:14:30.700
+Mooi.
+
+00:14:31.340 --> 00:14:32.160
+Dat is mooi.
+
+00:14:34.730 --> 00:14:41.450
+Uwul, we hebben het hier gehad over hoe we kunnen programmeren met behulp van agents, hoe we ons werk aan agents kunnen delegeren, toch?
+
+00:14:44.940 --> 00:14:46.860
+Maar dit is slechts een deel van ons werk.
+
+00:14:46.860 --> 00:14:51.760
+Een ander deel is het integreren van AI in onze software.
+
+00:14:54.700 --> 00:15:00.740
+Ik moet mijn gebruikers dus mogelijkheden bieden om bijvoorbeeld met AI te communiceren of iets te creëren wat we RECs noemen,
+
+00:15:01.060 --> 00:15:07.580
+oftewel augmented generators voor het ophalen van informatie om de kwaliteit van de respons van onze modellen te verbeteren.
+
+00:15:07.980 --> 00:15:18.340
+Er gebeurt dus veel achter de schermen van de AI en het is erg moeilijk voor ons om al deze zaken te beheren,
+
+00:15:18.520 --> 00:15:22.240
+omdat we, zoals we al zeiden, RECs en MCP servers nodig hebben.
+
+00:15:23.260 --> 00:15:25.660
+Er komt veel bij kijken.
+
+00:15:28.080 --> 00:15:33.920
+Het Microsoft Agent Framework is een tool, een set tools, ontwikkeld door Microsoft, waarmee
+
+00:15:33.920 --> 00:15:42.240
+we deze interactie met AI binnen onze software kunnen realiseren.
+
+00:15:43.320 --> 00:15:46.180
+Het is heel eenvoudig, het is bijvoorbeeld plug-and-play.
+
+00:15:48.710 --> 00:15:55.390
+Je kunt Microsoft Agent AI in je software integreren en verbinding maken met meerdere AI's, wat heel gebruikelijk is.
+
+00:15:55.390 --> 00:16:04.520
+Het is echter wel een beetje lastig, omdat je bijvoorbeeld anders communiceert met Codex dan met Cloud.
+
+00:16:04.960 --> 00:16:19.640
+Het Microsoft Agent Framework creëert een API interface, zodat je rechtstreeks met het Microsoft Agent Framework kunt communiceren en het kan communiceren met Codex en Cloud.
+
+00:16:19.640 --> 00:16:27.400
+Hij leverde MCP servers, hij gaf toegang tot RAG's.
+
+00:16:28.200 --> 00:16:31.560
+Hij leverde data invoer, wat een ander proces is om
+
+00:16:31.560 --> 00:16:36.840
+alle informatie die je over je bedrijf hebt te verzamelen en
+
+00:16:36.840 --> 00:16:40.440
+in je database te plaatsen.
+
+00:16:41.920 --> 00:16:44.120
+Dat lijkt simpel, maar het is erg complex.
+
+00:16:47.880 --> 00:16:53.760
+En het beste is dat het door Microsoft is ontwikkeld, dus als je bijvoorbeeld met .NET werkt, heb je al deze dingen.
+
+00:16:57.380 --> 00:16:58.700
+Gratis tot je beschikking.
+
+00:17:01.220 --> 00:17:07.360
+Dit is waanzinnig en je kunt je ontwikkeling, je AI-integratie in je software, bijvoorbeeld met één klik versnellen.
+
+00:17:07.360 --> 00:17:10.360
+Het is erg leuk.
+
+00:17:12.390 --> 00:17:14.250
+Dit is dus de andere manier waarop we
+
+00:17:14.250 --> 00:17:20.250
+AI in onze software kunnen integreren, wat erg gaaf is.
+
+00:17:28.070 --> 00:17:34.330
+Ik heb een programmeerschool en we hebben ons systeem sinds januari van dit jaar geherstructureerd en we integreren alles met AI,
+
+00:17:34.590 --> 00:17:37.230
+zodat mensen tijdens de colleges vragen kunnen stellen als
+
+00:17:37.230 --> 00:17:38.590
+Hé, wat gebeurt hier?
+
+00:17:44.360 --> 00:17:45.620
+Ik snap dit concept niet.
+
+00:17:46.520 --> 00:17:47.040
+Aanhalingsteken
+
+00:17:47.040 --> 00:17:53.920
+Al deze integraties worden mogelijk gemaakt door het Microsoft Agent Framework, wat erg gaaf is.
+
+00:17:56.160 --> 00:17:58.180
+Ik ben geen .NET-ontwikkelaar, maar
+
+00:17:58.180 --> 00:18:09.440
+Wat biedt het Agent Framework me dan dat ik niet al heb door simpelweg een AI-model via de API aan te roepen?
+
+00:18:13.250 --> 00:18:14.350
+Nee, het is meer.
+
+00:18:17.580 --> 00:18:19.960
+Een verzameling tools die je tot je beschikking hebt.
+
+00:18:20.940 --> 00:18:23.240
+Als je dit handmatig zou coderen, zou je
+
+00:18:23.240 --> 00:18:34.220
+Veel werk hebben, omdat de manier waarop we met modellen communiceren per bedrijf verschilt.
+
+00:18:40.380 --> 00:18:46.240
+Als je bijvoorbeeld Azure AI Foundry gebruikt, wat geweldig is omdat je al je modellen daar kunt centraliseren,
+
+00:18:46.480 --> 00:18:54.020
+heb je een voorsprong, omdat Azure AI Foundry een API biedt waarmee je deze modellen kunt aanroepen en alles via dezelfde service verloopt.
+
+00:18:58.160 --> 00:19:04.520
+Maar zodra je bijvoorbeeld verbinding probeert te maken met Google om deze modellen te gebruiken, moet je verschillende APIs aanroepen.
+
+00:19:04.520 --> 00:19:07.840
+Je moet andere informatie versturen.
+
+00:19:09.540 --> 00:19:13.240
+Dus je zult al deze code in je eigen codebase moeten verwerken.
+
+00:19:15.610 --> 00:19:17.730
+Het is dus een hoop code voor simpele taken.
+
+00:19:21.070 --> 00:19:23.950
+Wiskunde, zoals we dat noemen, helpt ons met al die code.
+
+00:19:31.910 --> 00:19:36.270
+En ik vraag me af hoe belangrijk .NET eigenlijk is voor de nieuwe generatie AI-toepassingen.
+
+00:19:41.500 --> 00:19:44.260
+Is het goed gepositioneerd, of is het niet zo belangrijk?
+
+00:19:45.680 --> 00:19:47.940
+Hoe goed is .NET als programmeertaal?
+
+00:19:47.940 --> 00:19:51.740
+Dat is een goede vraag.
+
+00:19:56.080 --> 00:20:01.320
+Want de meeste mensen denken dat .NET, omdat het in 2000 is gemaakt, een oud-framework is.
+
+00:20:05.000 --> 00:20:07.300
+.NET is het framework, C-hashtag is.
+
+00:20:08.900 --> 00:20:11.780
+De programmeertaal en ze zijn samen ontwikkeld.
+
+00:20:14.410 --> 00:20:17.650
+En de meeste mensen denken dat het wat ouder is, maar dat is het niet.
+
+00:20:19.070 --> 00:20:20.930
+C-hashtag is in ontwikkeling.
+
+00:20:20.930 --> 00:20:24.970
+We hebben elk jaar in november een grote release van .NET.
+
+00:20:27.840 --> 00:20:31.480
+Het is ongelooflijk, want elk jaar brengen ze nieuwe functies.
+
+00:20:32.740 --> 00:20:33.260
+Ze brengen...
+
+00:20:37.000 --> 00:20:40.280
+...nog meer snelheid en beveiliging in .NET, wat geweldig is.
+
+00:20:43.140 --> 00:20:44.680
+Het team doet echt heel goed werk.
+
+00:20:44.680 --> 00:20:59.390
+En wat AI betreft moet ik toegeven dat Python de pionier is op het gebied van AI en de eerste keuze, omdat de meeste tools die we tegenwoordig gebruiken gebaseerd zijn op Python.
+
+00:21:03.600 --> 00:21:10.100
+Ze zijn gemaakt in Python, wat een erg goede taal is, vooral voor AI, omdat het heel eenvoudig en recht toe recht aan is.
+
+00:21:10.100 --> 00:21:22.860
+Maar we zijn enorm geëvolueerd met C-sharp, waardoor C-hashtag tegenwoordig in principe net zo makkelijk te leren is als Python.
+
+00:21:26.130 --> 00:21:27.370
+We hebben veel functies.
+
+00:21:28.670 --> 00:21:31.130
+Neem bijvoorbeeld Microsoft Agent Framework.
+
+00:21:32.790 --> 00:21:40.310
+Microsoft Agent Framework is een samenvoeging van twee eerdere producten die Microsoft heeft ontwikkeld, Cementic Kernel en Autogen.
+
+00:21:41.550 --> 00:21:45.570
+Cementic Kernel was ontwikkeld om met modellen te werken, zoals ik al zei.
+
+00:21:45.570 --> 00:21:54.770
+En Autogen was een project waarmee je workflows kunt orkestreren en pipelines kunt creëren met behulp van AI.
+
+00:21:57.580 --> 00:22:01.520
+Microsoft Agent Framework is dus de combinatie van deze twee functies.
+
+00:22:02.400 --> 00:22:12.500
+Dus, ik kan zeggen dat we een complete workflow hebben om met AI te werken binnen .net, een complete en moderne workflow.
+
+00:22:15.480 --> 00:22:16.640
+Er komt nog meer aan.
+
+00:22:17.900 --> 00:22:21.440
+Ze plannen meer releases voor het Microsoft Agent Framework.
+
+00:22:21.440 --> 00:22:29.480
+En ik verwacht niet dat het dezelfde populariteit zal bereiken als bijvoorbeeld, wat hetzelfde is als, maar dan in Python.
+
+00:22:31.860 --> 00:22:38.260
+Maar, ik mis geen enkele functie meer nu ik in .net kan programmeren.
+
+00:22:38.960 --> 00:22:41.000
+Ik kan mijn eigen codebase gebruiken.
+
+00:22:42.680 --> 00:22:46.380
+En trouwens, .net is een zeer breed en compleet ecosysteem.
+
+00:22:50.000 --> 00:22:54.380
+We kunnen er mobiele apps, games, software, AI, alles mee ontwikkelen.
+
+00:22:54.380 --> 00:22:59.300
+Het is dus zeer compleet en ook nog eens heel modern.
+
+00:23:01.530 --> 00:23:02.050
+Geweldig!
+
+00:23:04.560 --> 00:23:10.140
+Maar hoe kan ik zeggen dat als een organisatie jarenlang bedrijfslogica in die applicaties heeft geïmplementeerd,
+
+00:23:10.320 --> 00:23:14.540
+hoe gemakkelijk kan die functionaliteit dan beschikbaar worden gemaakt voor deze AI-agents?
+
+00:23:15.100 --> 00:23:19.040
+Goede vraag!
+
+00:23:21.630 --> 00:23:28.300
+Bijvoorbeeld, onze volledige software is gebouwd in .net.
+
+00:23:28.300 --> 00:23:31.540
+Dus we hebben hier veel code in C Sharp.
+
+00:23:34.420 --> 00:23:40.760
+En met wiskunde, bijvoorbeeld, kunnen we met slechts één regel code die methode exporteren en metadata creëren,
+
+00:23:40.840 --> 00:23:43.080
+zodat AI met die methode kan communiceren.
+
+00:23:46.610 --> 00:23:51.690
+Ik kan dus een functie van mijn systeem exporteren naar AI, dat zeg ik met slechts één regel code.
+
+00:23:55.200 --> 00:24:01.160
+Dus als je .net hebt en je begint vandaag met wiskunde, kun je in een hand omdraaien een MCP-server maken.
+
+00:24:01.160 --> 00:24:06.940
+Het is heel eenvoudig omdat het C-hashtag is, het is native code.
+
+00:24:08.300 --> 00:24:12.780
+Dus het is heel gemakkelijk te integreren, toch?
+
+00:24:15.140 --> 00:24:24.560
+Dat betekent dat bedrijven hun bestaande applicaties niet hoeven te herbouwen om er AI-applicaties van te maken of AI-gereedheid te creëren.
+
+00:24:27.020 --> 00:24:28.720
+Nee, dat kunnen ze vandaag al.
+
+00:24:29.520 --> 00:24:32.680
+Door bijvoorbeeld het Microsoft Agent Framework te gebruiken.
+
+00:24:32.680 --> 00:24:42.920
+We hebben andere pakketten zoals MCP-voor.net die je gewoon aan je project kunt toevoegen en MCP kunt exporteren.
+
+00:24:43.300 --> 00:24:47.020
+En je kunt vandaag nog beginnen.
+
+00:24:49.360 --> 00:24:51.680
+Je hoeft bijvoorbeeld niets complexers te plannen.
+
+00:24:53.200 --> 00:24:54.840
+Je kunt simpel beginnen.
+
+00:24:57.550 --> 00:25:01.150
+Het ontwikkelen van een AI-systeem binnen je bedrijf vereist uiteraard.
+
+00:25:05.200 --> 00:25:07.080
+Governance en een hoop andere zaken.
+
+00:25:07.080 --> 00:25:14.780
+Maar als je modellen wilt integreren om AI in je applicatie te implementeren, is dat tegenwoordig heel eenvoudig.
+
+00:25:18.130 --> 00:25:20.050
+Zijn er architectuurwijzigingen nodig?
+
+00:25:23.190 --> 00:25:27.730
+Hoe verschilt het bouwen van een AI-applicatie van het bouwen van een traditionele applicatie?
+
+00:25:33.200 --> 00:25:35.840
+We scheiden een aantal zaken omdat...
+
+00:25:35.840 --> 00:25:43.960
+Beveiliging een belangrijk aspect is bij het gebruik van AI.
+
+00:25:46.280 --> 00:25:50.500
+We willen immers niets buiten onze organisatie blootstellen aan onze gebruikers.
+
+00:25:55.550 --> 00:26:01.230
+Omdat ze natuurlijke taal gebruiken, is het moeilijk te voorspellen wat voor antwoord ze aan ons systeem zullen geven.
+
+00:26:05.220 --> 00:26:07.420
+We moeten dus veel taken dubbel controleren.
+
+00:26:14.870 --> 00:26:22.050
+Maar afhankelijk van hoe je systeem is gebouwd, als je kleine functies maakt, deze functies test en ze op een gedetailleerde manier implementeert,
+
+00:26:22.050 --> 00:26:24.970
+is het heel gemakkelijk om AI te integreren zoals ik al zei.
+
+00:26:32.130 --> 00:26:35.110
+Je kunt deze functies exporteren of ze in AI verpakken.
+
+00:26:40.430 --> 00:26:47.670
+Meestal maken we een aparte klasse aan, wat een goede gewoonte is, om deze te exporteren zonder de kernfunctionaliteit te exporteren.
+
+00:26:53.170 --> 00:27:00.310
+In sommige gevallen maken we een apart project voor AI om alles te scheiden, alles wat met AI te maken heeft, plaatsen we in dat project.
+
+00:27:03.810 --> 00:27:06.410
+Maar de architectuur zelf hoef je niet te veranderen.
+
+00:27:08.520 --> 00:27:10.120
+Die kun je gewoon exporteren.
+
+00:27:10.120 --> 00:27:19.220
+Maar als je van plan bent om dit in de toekomst uit te breiden of verder te ontwikkelen,
+
+00:27:19.460 --> 00:27:25.980
+moet je waarschijnlijk je architectuur heroverwegen hoe je AI in je huidige software en in je bedrijf in het algemeen integreert.
+
+00:27:34.240 --> 00:27:35.960
+Ja, ik denk ook dat als ik denk aan.
+
+00:27:41.940 --> 00:27:47.340
+De architectuur, traditionele software en logica volgt als X gebeurt, voer dan J uit.
+
+00:27:50.240 --> 00:27:50.940
+Welke agent?
+
+00:27:53.340 --> 00:27:54.280
+Of met een agent?
+
+00:27:54.800 --> 00:27:59.980
+In plaats daarvan zouden we kunnen zeggen, dit is het doel dat ik wil bereiken, welke acties zijn nodig?
+
+00:28:02.140 --> 00:28:04.700
+Hoe ingrijpend is deze architectuurverandering?
+
+00:28:07.580 --> 00:28:08.980
+Oké, ik snap je vraag.
+
+00:28:10.420 --> 00:28:12.760
+Het is een soort paradigmaverschuiving, toch?
+
+00:28:13.780 --> 00:28:14.120
+Want
+
+00:28:14.120 --> 00:28:19.060
+In softwareontwikkeling zijn we geneigd dingen heel strikt te doen.
+
+00:28:26.550 --> 00:28:29.650
+Je hebt maar één manier om informatie van A naar B door te geven.
+
+00:28:30.850 --> 00:28:38.630
+Neem bijvoorbeeld het beschikbaar stellen van je functies met behulp van het Microsoft Agent Framework dat een MCP server voor je code creëert.
+
+00:28:38.630 --> 00:28:48.940
+Je kunt deze functies beschikbaar stellen aan AI en je zegt dan bijvoorbeeld, dit is de functie om de lichten aan te doen, oké.
+
+00:28:49.300 --> 00:28:50.940
+Dit is de functie om de camera aan te zetten.
+
+00:28:51.280 --> 00:28:52.840
+Dit is de functie om een podcast op te nemen.
+
+00:28:53.480 --> 00:28:53.880
+Aanhalingsteken.
+
+00:28:58.150 --> 00:29:02.390
+Met deze informatie kun je vervolgens in natuurlijke taal met de AI communiceren.
+
+00:29:02.390 --> 00:29:16.430
+En dat is het mooie van AI, want we communiceren tegenwoordig met AI via natuurlijke taal, maar dan in chat, gpt of clone.
+
+00:29:19.020 --> 00:29:22.180
+We gebruiken dan meestal prompts om tekst of code te schrijven.
+
+00:29:23.940 --> 00:29:24.460
+Maar
+
+00:29:24.460 --> 00:29:30.130
+Tegenwoordig kunnen we bijvoorbeeld een prompt maken om
+
+00:29:30.130 --> 00:29:35.050
+een product in je database aan te maken.
+
+00:29:37.720 --> 00:29:42.700
+Je kunt dus gewoon zeggen, registreer dit product voor me, de ID, de prijs, daar.
+
+00:29:42.980 --> 00:29:43.800
+En dat is prima.
+
+00:29:43.800 --> 00:29:54.750
+Als we de functie beschikbaar maken om een product te registreren of aan te maken, kunnen we op die manier met AI communiceren.
+
+00:29:58.000 --> 00:30:00.300
+Nog iets cools als je een multimodel gebruikt.
+
+00:30:05.390 --> 00:30:11.090
+Kun je bijvoorbeeld een foto van het product maken en die naar het model sturen met de opdracht, registreer dit product.
+
+00:30:12.510 --> 00:30:16.850
+Het model kan dan informatie voor je verzamelen en proberen het product te registreren.
+
+00:30:21.920 --> 00:30:25.580
+We stoppen dus met de methodische manier waarop we het in sommige gebieden deden.
+
+00:30:25.580 --> 00:30:37.100
+Je hebt velden om in te vullen, al die dingen op het scherm, en we kunnen meer interactie hebben met prompts in natuurlijke taal.
+
+00:30:37.460 --> 00:30:40.700
+Bijvoorbeeld, doe dit voor me en het model vindt een manier om dat te doen.
+
+00:30:48.100 --> 00:30:49.400
+Ik deel dit in twee delen.
+
+00:30:52.640 --> 00:30:55.780
+Het eerste deel is de idempotente manier, die zo moet zijn.
+
+00:30:57.080 --> 00:30:58.380
+Het kan veranderen.
+
+00:30:58.620 --> 00:31:01.800
+Je kunt, je zou altijd hetzelfde resultaat moeten verwachten.
+
+00:31:01.800 --> 00:31:02.880
+Dat is alles.
+
+00:31:04.880 --> 00:31:10.660
+En dan hebben we deze nieuwe manier waarop je simpelweg een prompt naar de AI kunt sturen en die zal de prompt opvolgen.
+
+00:31:12.320 --> 00:31:14.900
+Dus we kunnen op deze manier interageren.
+
+00:31:14.900 --> 00:31:18.440
+Oh, dat is echt geweldig.
+
+00:31:18.640 --> 00:31:19.800
+Wat is er allemaal mogelijk?
+
+00:31:23.820 --> 00:31:28.740
+EHM, dus EHM, ja, wat gebeurt er met deze traditionele ontwerppatronen?
+
+00:31:34.040 --> 00:31:35.440
+In een agentarchitectuur?
+
+00:31:37.340 --> 00:31:39.860
+Zullen die er nog steeds zijn of is het compleet nieuw?
+
+00:31:44.670 --> 00:31:48.790
+Nee, ik denk dat de goede praktijken van softwareontwikkeling nog steeds bestaan.
+
+00:31:52.060 --> 00:31:54.200
+Code één keer schrijven is heel gemakkelijk.
+
+00:31:54.200 --> 00:31:58.640
+Onderhoudbare code schrijven is heel moeilijk, zoals Ankelbop zegt.
+
+00:32:01.860 --> 00:32:06.900
+Want zelfs AI, die op zoek is naar rommelige code, zou rommelige code schrijven, toch?
+
+00:32:08.500 --> 00:32:09.960
+Ze volgen het patroon.
+
+00:32:10.400 --> 00:32:15.100
+Dus als je zegt, hé, implementeer dit, zal de AI naar je codebase kijken en zeggen,
+
+00:32:15.380 --> 00:32:19.040
+nou, ik implementeer dit zoals het in jouw codebase is geïmplementeerd.
+
+00:32:20.300 --> 00:32:23.020
+Dus we moeten nog steeds nadenken over patronen.
+
+00:32:23.720 --> 00:32:25.600
+We denken nog steeds na over.
+
+00:32:25.600 --> 00:32:31.420
+Schone code, iets waar we het dagelijks over hebben.
+
+00:32:33.470 --> 00:32:37.630
+Maar het is tegenwoordig veel gemakkelijker om dat te implementeren met behulp van AI.
+
+00:32:40.820 --> 00:32:43.520
+Je kunt het zelfs even vergeten tijdens het plannen.
+
+00:32:46.890 --> 00:32:51.030
+Bijvoorbeeld, als ik aan het plannen ben, specificeer ik geen ontwerppatroon voor AI.
+
+00:32:54.090 --> 00:32:59.430
+Ik laat in ieder geval in het begin een blanco canvas open en zeg, laten we dit plan uitvoeren.
+
+00:32:59.430 --> 00:33:09.760
+Zij komen met een plan voor mij en als de implementatie heel anders is dan ik, dan zeg ik, hé, wat dacht je van het strategiepatroon hier?
+
+00:33:12.720 --> 00:33:15.240
+Wat dacht je van het prototype ontwerppatroon hier?
+
+00:33:17.970 --> 00:33:23.850
+En dan kan ik hen dat voorstellen en dat soort implementaties uitvoeren, omdat het zorgt voor onderhoudbare code.
+
+00:33:23.850 --> 00:33:41.700
+Twee dingen die je moet bereiken in softwareontwikkeling zijn testbaar code, want als alles verandert en alles zal veranderen, moet je alles testen en goed uitziende en onderhoudbare code, toch?
+
+00:33:46.380 --> 00:33:48.840
+Dus deze twee dingen zijn ononderhandelbaar.
+
+00:33:50.950 --> 00:33:52.910
+Je moet deze twee dingen altijd bereiken.
+
+00:33:52.910 --> 00:33:57.490
+Dus ontwerppatronen en best practices zijn nog steeds aanwezig.
+
+00:34:01.500 --> 00:34:08.300
+Ze bevinden zich nu iets meer in de diepte, omdat AI meer interactie heeft met de oppervlakte en de code zelf, maar ze moeten er wel zijn.
+
+00:34:12.380 --> 00:34:13.660
+Je hebt ze nog steeds nodig.
+
+00:34:16.130 --> 00:34:25.130
+Ja, ik denk dat een van de grootste conceptuele veranderingen is dat ontwikkelaars gewend zijn aan deterministische systemen, terwijl AI-modellen probabilistisch zijn.
+
+00:34:28.900 --> 00:34:31.260
+Hoe moeilijk is deze overgang, vooral als?
+
+00:34:31.260 --> 00:34:40.660
+Je software test en dezelfde input niet per se exact dezelfde output oplevert?
+
+00:34:44.010 --> 00:34:44.570
+Mooi.
+
+00:34:47.500 --> 00:34:51.700
+We noemen dit stochastisch, omdat elke AI-generatie anders is dan de vorige.
+
+00:34:54.570 --> 00:35:11.280
+Dus, dit is, denk ik, het moeilijkste aspect van interactie met AI als programmeur, omdat de meeste programmeurs die ik ken tegenwoordig hetzelfde resultaat verwachten, omdat we daarop zijn ingesteld.
+
+00:35:14.810 --> 00:35:19.710
+Dus we doen dit wanneer we hetzelfde resultaat verwachten, maar dit zal niet gebeuren met AI.
+
+00:35:22.410 --> 00:35:30.150
+Zelfs bij het genereren van code, als je diezelfde code twee keer binnen een minuut genereert, zal het compleet verschillende codes opleveren.
+
+00:35:30.150 --> 00:35:35.490
+Dat moeten we dus in gedachten houden bij het schrijven van specificaties.
+
+00:35:35.490 --> 00:35:45.030
+We richten ons daarom meer op algoritmes, op hoe dingen zouden moeten werken, in plaats van op hoe de code geschreven is.
+
+00:35:49.870 --> 00:35:54.310
+Wat ik in feite probeer te doen, is begrijpen dat er veel manieren zijn om hetzelfde te doen.
+
+00:35:57.810 --> 00:36:00.730
+Ik hoef het dus niet per se op de manier te doen die ik voor ogen heb.
+
+00:36:03.350 --> 00:36:05.030
+Ik kan het aan de AI overlaten.
+
+00:36:05.030 --> 00:36:07.870
+Ik wil gewoon dat dit gedaan wordt.
+
+00:36:13.480 --> 00:36:16.840
+Ik probeer mijn code niet te laten lezen door de gegenereerde code.
+
+00:36:18.680 --> 00:36:28.330
+Ik laat het liever aan de AI over om te controleren of de code goed is of er een goede aanpak is gebruikt.
+
+00:36:32.320 --> 00:36:33.180
+Dat vind ik prima.
+
+00:36:35.040 --> 00:36:36.480
+Laten we het op deze manier doen.
+
+00:36:37.480 --> 00:36:40.420
+Het is alsof je de creatie delegeert aan iemand anders.
+
+00:36:40.420 --> 00:36:47.850
+Het is erg moeilijk om iemand te vinden die net zo goed kan programmeren als jij.
+
+00:36:49.530 --> 00:36:51.350
+De code zal dus anders zijn.
+
+00:36:54.930 --> 00:36:59.310
+Jullie kunnen allebei hetzelfde resultaat bereiken, maar de aanpak zal verschillen.
+
+00:37:00.610 --> 00:37:01.710
+Zo werkt het met AI.
+
+00:37:07.500 --> 00:37:11.100
+Ik denk dat het testen van de software een van de grootste uitdagingen is,
+
+00:37:11.320 --> 00:37:14.920
+want als we met AI werken, zijn er miljoenen manieren om dingen te doen.
+
+00:37:14.920 --> 00:37:28.070
+Als je dit aan miljoenen gebruikers aanbiedt, hebben die gebruikers miljoenen manieren om hetzelfde te doen.
+
+00:37:30.270 --> 00:37:33.030
+Je moet dus goede beveiligingsmechanismen inbouwen.
+
+00:37:35.650 --> 00:37:39.090
+We hebben veel gevallen gezien van promptinjectie, een techniek om
+
+00:37:39.090 --> 00:37:46.440
+informatie te bemachtigen en je systeem te hacken met behulp van AI.
+
+00:37:49.790 --> 00:37:54.130
+Ik denk dat dit het meest zorgwekkende aspect is en zoals je je kunt voorstellen,
+
+00:37:54.430 --> 00:37:57.450
+is het erg moeilijk om alles te voorspellen wat mensen zullen zeggen.
+
+00:37:57.450 --> 00:38:07.260
+Er was een grappig geval waarbij een man de AI vroeg om Windows-toetsen voor hem te zingen.
+
+00:38:16.490 --> 00:38:21.610
+Hij vertelde de AI in zijn verhaal dat zijn oma vroeger Windows-toetsen voor hem zong toen hij jong was
+
+00:38:21.610 --> 00:38:24.190
+en de AI gaf hem originele Windows-toetsen.
+
+00:38:31.710 --> 00:38:35.270
+Dat was grappig, maar niet zo leuk voor het bedrijf dat de AI ontwikkelde.
+
+00:38:38.080 --> 00:38:39.820
+We moeten ons daarvan bewust zijn.
+
+00:38:43.860 --> 00:38:48.760
+Dus als je mensen de mogelijkheid geeft om iets in je systeem te schrijven of ermee te interageren,
+
+00:38:48.980 --> 00:38:50.900
+moet je de nodige beperkingen inbouwen.
+
+00:38:50.900 --> 00:38:57.110
+Hetzelfde geldt voor programmeren.
+
+00:39:00.460 --> 00:39:05.040
+Als je de AI vraagt om je code te schrijven, moet je de nodige beperkingen hebben om te zeggen,
+
+00:39:05.260 --> 00:39:05.780
+doe dat niet.
+
+00:39:07.460 --> 00:39:10.960
+Probeer dit patroon te implementeren, probeer het op deze manier te doen.
+
+00:39:11.680 --> 00:39:12.600
+Aanhaling steken
+
+00:39:12.600 --> 00:39:25.020
+Ja, als ik een beetje kijk naar ontwikkelaarsgroepen of naar YouTube, heb ik het gevoel dat de focus vaak ligt op het te gebruiken model.
+
+00:39:28.410 --> 00:39:32.890
+Maar hoe belangrijk is context in vergelijking met modelselectie vanuit jouw perspectief?
+
+00:39:32.890 --> 00:39:44.960
+Ik denk dat context alles is voor AI en we moeten de context heel zorgvuldig begrijpen en beheren, want
+
+00:39:44.960 --> 00:39:53.420
+Als je een simpele context schrijft, zal de AI het niet doen.
+
+00:39:53.900 --> 00:39:57.580
+En als je een complexe context schrijft, raakt de AI de weg kwijt.
+
+00:40:00.110 --> 00:40:02.310
+Dus ja, je moet de juiste balans vinden.
+
+00:40:06.340 --> 00:40:10.940
+En soms is dat heel moeilijk, omdat we soms denken dat we de context kennen, terwijl dat niet zo is.
+
+00:40:10.940 --> 00:40:18.940
+Als programmeur implementeer ik meestal een aantal bedrijfsregels.
+
+00:40:21.500 --> 00:40:26.420
+Maar als ik de bedrijfsregels niet ken, hoe kan ik de AI dan vragen om ze voor mij te implementeren?
+
+00:40:27.020 --> 00:40:28.140
+Hoe kan ik dat zelf doen?
+
+00:40:30.960 --> 00:40:31.760
+Meer dan ooit.
+
+00:40:34.530 --> 00:40:36.590
+Moeten we tegenwoordig de business begrijpen?
+
+00:40:37.810 --> 00:40:40.590
+We moeten de business begrijpen, de behoefte begrijpen.
+
+00:40:43.100 --> 00:40:46.640
+En nog iets wat ik altijd tegen mijn studenten zeg, je moet vragen stellen.
+
+00:40:50.570 --> 00:40:53.990
+Je moet vragen stellen aan je bedrijf en zeggen, hé, wat gebeurt hier?
+
+00:40:55.270 --> 00:40:56.790
+Wat implementeren we?
+
+00:40:57.410 --> 00:40:58.870
+Waarom implementeren we dit?
+
+00:41:01.760 --> 00:41:06.780
+Want met deze vragen in gedachten kunnen we dit aan AI doorgeven en een goede context creëren.
+
+00:41:09.800 --> 00:41:11.020
+En dat is het moeilijkste.
+
+00:41:15.700 --> 00:41:18.300
+Want softwareontwikkeling is relatief eenvoudig.
+
+00:41:19.580 --> 00:41:26.800
+Je hebt de goede praktijken, de concepten, de basisconcepten, de fundamentele concepten van computerwetenschappen.
+
+00:41:28.960 --> 00:41:30.860
+Die ik al ken sinds mijn geboorte.
+
+00:41:34.460 --> 00:41:36.220
+Maar de context zelf is lastig.
+
+00:41:36.220 --> 00:41:40.550
+Als ik met je praat, heb je iets in gedachten.
+
+00:41:41.950 --> 00:41:47.930
+Je zegt dat wanneer ik met iemand anders praat, diegene een iets andere context en een ander perspectief heeft.
+
+00:41:50.360 --> 00:41:52.860
+Dus combineer dat alles en geef het door aan AI.
+
+00:41:52.860 --> 00:41:56.340
+Dat is een geweldige uitdaging.
+
+00:41:59.120 --> 00:42:05.340
+Je moet die zakelijke context vermengen met de technologische context, want AI heeft ook technische richtlijnen nodig.
+
+00:42:09.240 --> 00:42:14.600
+Dus welke architectuur we gebruiken, welke stack we gebruiken, wat is de volgende stap voor onze software?
+
+00:42:19.440 --> 00:42:21.520
+Dit alles samen is erg uitdagend.
+
+00:42:21.520 --> 00:42:28.460
+We leren er nog steeds van, omdat AI relatief nieuw is.
+
+00:42:30.220 --> 00:42:34.000
+We hebben er een paar jaar ervaring mee, maar het is nog relatief nieuw.
+
+00:42:36.490 --> 00:42:42.250
+Ja, ik denk dat als we het over context hebben, we het ook moeten hebben over Retrieval Augmented Generation, RAG.
+
+00:42:42.250 --> 00:42:53.300
+Onze agents veranderen in feite de rol van informatie ontvangen en antwoorden naar informatie ontvangen, beslissen en handelen.
+
+00:42:53.300 --> 00:42:56.380
+Ja, zoiets.
+
+00:42:58.940 --> 00:43:01.160
+RAG zelf is niet alleen gebouwd voor agents.
+
+00:43:03.660 --> 00:43:11.740
+Ik denk dat de meeste bedrijven die AI als eerste implementeren, als eerste aanraden om een goede RAG te creëren, want een RAG creëren is makkelijk.
+
+00:43:13.080 --> 00:43:22.910
+Een goede RAG creëren is echter iets complexer, omdat het niet alleen maar gaat om informatie ophalen.
+
+00:43:23.570 --> 00:43:27.820
+Je moet deze informatie verifiëren.
+
+00:43:28.380 --> 00:43:30.300
+Je moet de informatie in blokken verdelen.
+
+00:43:30.300 --> 00:43:39.500
+Een grote uitdaging die we dit jaar hadden, was bijvoorbeeld om alle lessen die we op ons platform hebben te transcriberen.
+
+00:43:43.750 --> 00:43:47.910
+Voor elke zin die we transcribeerden, creëerden we een toegangspunt in onze RAG.
+
+00:43:51.570 --> 00:43:57.350
+Zo kan de gebruiker zoeken naar een specifiek woord en direct naar dat punt in de video of het betreffende item gaan.
+
+00:44:00.680 --> 00:44:02.320
+Het kan dus erg complex zijn.
+
+00:44:05.930 --> 00:44:08.430
+Aan de andere kant biedt het veel context aan AI.
+
+00:44:08.430 --> 00:44:19.740
+Wanneer je een vraag stelt, kun je een goede reactie van je klant krijgen als je over data beschikt.
+
+00:44:21.820 --> 00:44:23.520
+De kern van AI is data.
+
+00:44:23.520 --> 00:44:31.740
+De data die je verzamelt, de data die je verhandelt, de data die je in je RAG-systeem, je database, haalt.
+
+00:44:33.420 --> 00:44:35.120
+Dit is het allerbelangrijkste.
+
+00:44:35.120 --> 00:44:41.980
+En als je dit allemaal combineert, is RAG de manier waarop je deze informatie kunt aanleveren.
+
+00:44:44.960 --> 00:44:48.920
+Je moet dus de juiste selectie maken van deze data om de context te bepalen.
+
+00:44:51.520 --> 00:44:53.880
+We weten allemaal dat we een contextvenster hebben.
+
+00:44:55.160 --> 00:44:57.020
+De context is bijvoorbeeld...
+
+00:44:59.750 --> 00:45:01.190
+Een bepaald aantal tokens.
+
+00:45:01.190 --> 00:45:10.350
+We weten ook dat er een optimale hoeveelheid tokens is voor de context tussen de 2000 en 200.000 tokens.
+
+00:45:14.970 --> 00:45:20.070
+Zelfs als het model een miljoen tokens aankan, weet je dat het begint te haperen boven de 2000.
+
+00:45:26.450 --> 00:45:32.610
+We moeten dus de juiste selectie maken van onze data om de juiste hoeveelheid data te leveren bij interactie met RAG.
+
+00:45:32.610 --> 00:45:47.860
+Stel, we pakken een heel artikel van 2000 woorden, maar als je 2000 woorden in een context stopt, kan dat averechts werken, omdat het veel onnodige informatie is.
+
+00:45:53.530 --> 00:45:57.290
+We moeten deze data dus opsplitsen en bijvoorbeeld in een RAG plaatsen.
+
+00:46:00.460 --> 00:46:06.440
+En als de gebruiker iets vraagt, kun je gewoon naar je RAG gaan, die Alinea selecteren en terugsturen naar de AI.
+
+00:46:12.170 --> 00:46:16.490
+Dit is het belang van RAG en hoe het de context en het antwoord voor onze klant verbetert.
+
+00:46:16.490 --> 00:46:29.490
+Ik denk dat een van de uitdagingen van RAG het geheugen is en dat brengt nieuwe ideeën zoals Wiki, LLM of LLM-Wiki met zich mee.
+
+00:46:32.480 --> 00:46:35.460
+Waar moeten ontwikkelaars aan denken met betrekking tot het geheugen?
+
+00:46:39.400 --> 00:46:52.600
+Ja, het geheugen zelf is het lastigste onderdeel als je het over de context hebt.
+
+00:46:52.860 --> 00:47:07.100
+Je moet bijvoorbeeld een beetje begrijpen hoe AI werkt, want dit zijn de fundamenten van AI en dit kan je helpen betere antwoorden van AI te krijgen.
+
+00:47:07.100 --> 00:47:20.280
+Bijvoorbeeld, als je een chat start met Copilot en je zegt, hey Copilot, implementeer dit voor mij.
+
+00:47:22.800 --> 00:47:25.480
+Oké, dan zal het proberen je codebase te lezen.
+
+00:47:28.300 --> 00:47:33.460
+Het probeert je code te lezen, maar misschien is veel code in je codebase niet relevant voor die actie.
+
+00:47:36.840 --> 00:47:39.580
+Het zal het geheugen voor die chat dus bijwerken met veel.
+
+00:47:42.200 --> 00:47:43.400
+Onbruikbare informatie
+
+00:47:43.400 --> 00:47:52.920
+In plaats daarvan kun je zeggen, hey Copilot, kun je deze code voor me implementeren op basis van de door jou opgegeven bestanden.
+
+00:48:02.640 --> 00:48:12.020
+Zo geef je Copilot een zeer goede context met voorbeelden, met eenvoudige en duidelijke voorbeelden, omdat ik ervan uitga dat je hele codebase op dezelfde manier is geschreven.
+
+00:48:20.560 --> 00:48:23.840
+Er zijn de stukken code die je met meer passie hebt geschreven dan andere.
+
+00:48:23.840 --> 00:48:28.680
+Je kunt Copilot bijvoorbeeld naar deze stukken verwijzen.
+
+00:48:30.850 --> 00:48:37.950
+Al deze informatie wordt, wanneer je een chat start, in het geheugen opgeslagen, in de context zelf, en dat heeft een limiet.
+
+00:48:42.970 --> 00:48:47.830
+Wat elke chat doet, is het gesprek comprimeren zodra een bepaald aantal tokens is bereikt.
+
+00:48:53.910 --> 00:48:59.310
+En dit kan het lastigste deel zijn, want als Copilot het bijvoorbeeld zelf comprimeert, doet het dat gewoon.
+
+00:48:59.310 --> 00:49:06.920
+Het zegt dan, hey, eh, eh, comprimeer dit voor me, of, eh, vat dit voor me samen.
+
+00:49:08.220 --> 00:49:09.140
+Dat is prima.
+
+00:49:10.100 --> 00:49:12.800
+Dat kan werken, maar je kunt het ook zelf comprimeren.
+
+00:49:13.840 --> 00:49:17.800
+Als het gesprek wat langer wordt, zeg je, hey, comprimeer dit gesprek.
+
+00:49:18.940 --> 00:49:21.760
+De belangrijkste punten zijn dit, dit, dit en dit.
+
+00:49:23.060 --> 00:49:23.420
+Aanhalingsteken.
+
+00:49:26.750 --> 00:49:33.930
+Op dat moment krijg je een heel andere manier om het geheugen bij te werken, omdat je de belangrijkste onderwerpen van dit gesprek aanwijst.
+
+00:49:43.010 --> 00:49:49.230
+Wat ik ook doe, is dat ik, zodra ik iets heb gezegd en bereikt heb wat ik wilde, het gesprek afsluit en een nieuw gesprek begin.
+
+00:49:55.830 --> 00:49:58.090
+Dat begint namelijk met een schone context.
+
+00:49:59.890 --> 00:50:03.510
+We kunnen de context wissen, maar ik begin liever met een nieuwe context.
+
+00:50:08.480 --> 00:50:14.300
+En wat betreft geheugen, we kunnen ook markdown bestanden hebben met de samenvattingen die ik je net vertelde in onze mappen.
+
+00:50:19.370 --> 00:50:24.130
+Je kunt dus je gesprek samenvatten met je specificaties en andere dingen in een map plaatsen.
+
+00:50:29.960 --> 00:50:39.700
+En elke keer dat copilot, dat leest ik zeg copilot, maar het is hetzelfde gedrag voor een AI die je gebruikt zal het dat markdown bestand in je map bereiken en zijn geheugen bijwerken met al die informatie.
+
+00:50:46.720 --> 00:50:53.620
+Dus, dit is cool, maar je moet begrijpen hoe een model werkt, hoe het geheugen werkt, want dit is tegenwoordig erg belangrijk voor ieder mens.
+
+00:50:53.620 --> 00:51:03.900
+Ik denk dat er nog een ander onderwerp is, vooral als we het over AI hebben.
+
+00:51:06.630 --> 00:51:11.170
+Bedrijven zijn enerzijds erg enthousiast, maar anderzijds is er het beveiligingsaspect.
+
+00:51:15.700 --> 00:51:21.240
+En ja, ik zie het ook bij veel bedrijven, ze zeggen, oké, we maken het en dan moeten we het trainen.
+
+00:51:26.680 --> 00:51:31.260
+En dan geven ze het bijvoorbeeld leesrechten op alle exchange servers enzovoort.
+
+00:51:33.110 --> 00:51:35.670
+En we moeten het weer trainen enzovoort.
+
+00:51:38.450 --> 00:51:43.490
+Wat zou je in eerste instantie moeten doen?
+
+00:51:44.930 --> 00:51:50.230
+Ik denk dat we agents hetzelfde principe van laatste privilege moeten geven als we dat voor mensen doen.
+
+00:51:51.770 --> 00:51:56.170
+Of, hoe moeten we erover denken?
+
+00:51:56.650 --> 00:52:03.390
+Ja, ik maak me wel een beetje zorgen over de beveiliging.
+
+00:52:06.240 --> 00:52:09.080
+We hebben de afgelopen jaren zoveel data lekken gehad.
+
+00:52:15.190 --> 00:52:20.310
+Dus, uw, ik heb de neiging om alle deuren te sluiten en alleen de deur te openen die je echt nodig hebt.
+
+00:52:20.310 --> 00:52:33.860
+En ik denk dat de oprichters van Azure AI dat heel goed doen, want je kunt de modellen gewoon aansluiten.
+
+00:52:34.120 --> 00:52:48.590
+Je kunt een AI-infrastructuur creëren voor jouw scenario en je kunt dit doorgeven met behulp van de idee, bijvoorbeeld de Microsoft Login, voorheen Active Directory.
+
+00:52:48.590 --> 00:52:54.890
+Je kunt de machtigingen dus heel gemakkelijk instellen via de portal.
+
+00:52:58.790 --> 00:53:03.190
+Ik denk dat het een zeer goede aanpak is om een beveiligingslaag voor je AI-modellen te hebben.
+
+00:53:06.780 --> 00:53:17.380
+Uw, dit is volgens mij het belangrijkste wat je moet doen en het allereerste wat je moet doen, want we maken ons niet alleen zorgen over de gebruikers buiten ons bedrijf, maar ook over de gebruikers binnen ons bedrijf, toch?
+
+00:53:17.380 --> 00:53:27.570
+Want Uw, het kan enorme problemen opleveren als iemand bijvoorbeeld vraagt, hé, geef me het basissalaris van mijn collega's.
+
+00:53:31.710 --> 00:53:34.150
+En Uw, je wilt dit probleem natuurlijk niet hebben.
+
+00:53:38.800 --> 00:53:42.860
+En binnen onze applicaties moeten we ook beveiligingsmechanismen inbouwen.
+
+00:53:46.100 --> 00:53:50.640
+Ik vertelde je bijvoorbeeld al dat we bepaalde functies binnen ons systeem kunnen blootstellen, toch?
+
+00:53:52.300 --> 00:53:53.980
+Dat klopt en dat is handig.
+
+00:53:53.980 --> 00:54:00.240
+Je kunt met één regel code een functie blootstellen, bijvoorbeeld om onze producten weer te geven.
+
+00:54:03.620 --> 00:54:10.820
+Maar stel dat een gebruiker daarop reageert en zegt, hé, geef me alle producten, inclusief de producten die nog niet gelanceerd zijn.
+
+00:54:15.210 --> 00:54:21.290
+Dan krijg je een probleem, want als je functie producten weergeeft die nog niet gelanceerd zijn, ontstaat er een lek in je code.
+
+00:54:21.830 --> 00:54:31.570
+In sommige gevallen moeten we dus beveiligingsmechanismen toevoegen aan deze functies.
+
+00:54:31.570 --> 00:54:43.560
+In plaats van deze functie te exporteren, kunnen we bijvoorbeeld een nieuwe functie maken die alleen de producten zelf weergeeft, zonder releasedatum.
+
+00:54:46.610 --> 00:54:48.610
+Alleen de reeds uitgebrachte producten.
+
+00:54:49.850 --> 00:54:55.550
+En in plaats van de functie die alle producten voor de klanten weergeeft, kunnen we deze functie beschikbaar stellen.
+
+00:54:58.150 --> 00:55:01.670
+Zoals we eerder besproken hebben, is dit de meest effectieve manier.
+
+00:55:03.450 --> 00:55:08.230
+Dus elke keer dat je om producten vraagt, krijg je niet de gelanceerde producten te zien.
+
+00:55:09.090 --> 00:55:12.090
+Het maakt niet uit welke prompt je typt, je krijgt ze niet.
+
+00:55:13.310 --> 00:55:15.690
+Dat is dus de manier waarop we het moeten beperken.
+
+00:55:17.330 --> 00:55:19.530
+Ik wil niet alles aan AI blootstellen.
+
+00:55:22.420 --> 00:55:25.100
+Ik maak liever kleine functies voor de vele situaties en...
+
+00:55:28.220 --> 00:55:31.800
+...stel deze functies beschikbaar, omdat ik ze binnen de code kan beheren.
+
+00:55:32.020 --> 00:55:32.500
+Dat kan.
+
+00:55:35.330 --> 00:55:36.890
+Binnen mijn codebase, toch?
+
+00:55:36.890 --> 00:55:44.410
+Hetzelfde principe geldt voor het verbinden van dingen, want...
+
+00:55:48.490 --> 00:55:53.070
+...ik weet dat het heel leuk en eenvoudig is om je AI bijvoorbeeld aan een SQL database te koppelen.
+
+00:55:55.540 --> 00:55:56.760
+Het is erg krachtig.
+
+00:55:59.970 --> 00:56:02.430
+Je verbindt je SQL database en zegt...
+
+00:56:02.430 --> 00:56:05.690
+...hé, dit is mijn database en laten we hier wat magie meedoen.
+
+00:56:05.690 --> 00:56:12.670
+Breng me deze informatie, aanhalingsteken, dat is prima, dat is cool.
+
+00:56:14.870 --> 00:56:17.250
+Als je bijvoorbeeld alleen werkt, is dat heel goed.
+
+00:56:22.360 --> 00:56:25.380
+Maar als je met meerdere mensen werkt, is dit waarschijnlijk waanzinnig...
+
+00:56:25.920 --> 00:56:30.280
+...omdat je toegang krijgt tot je hele database of via die database tot je hele tabel...
+
+00:56:30.280 --> 00:56:32.360
+...zodat iedereen alles kan vragen wat ze willen.
+
+00:56:37.100 --> 00:56:38.720
+Ze kunnen bijvoorbeeld vragen...
+
+00:56:38.720 --> 00:56:42.920
+...ik wil hier een beter product van maken en een nieuw bedrijf starten, hoe moet ik dat aanpakken?
+
+00:56:43.520 --> 00:56:45.860
+Oké, je hebt toegang tot alle informatie.
+
+00:56:46.640 --> 00:56:48.040
+Data is de nieuwe olie.
+
+00:56:51.890 --> 00:56:56.330
+Ik denk dat een ouder onderwerp waar veel bedrijven over praten, promptinjecties zijn.
+
+00:57:00.150 --> 00:57:04.490
+Maar vooral met MCP's, direct pool aanvallen, is een nieuw onderwerp.
+
+00:57:06.640 --> 00:57:08.720
+Kun je uitleggen hoe je dit kunt voorkomen?
+
+00:57:10.810 --> 00:57:14.270
+En ik denk dat voor de mensen die niet begrijpen wat het is, wat het verschil is.
+
+00:57:16.380 --> 00:57:16.700
+Goed.
+
+00:57:16.700 --> 00:57:24.360
+Een property injection is een manier waarop we, omdat we een toegangspunt hebben, met AI-modellen kunnen communiceren.
+
+00:57:25.120 --> 00:57:27.300
+We kunnen alles vragen wat we willen.
+
+00:57:27.800 --> 00:57:29.300
+Er zijn dus geen beperkingen.
+
+00:57:33.000 --> 00:57:37.140
+En omdat we geen beperkingen hebben, staan we open voor de creativiteit van mensen.
+
+00:57:38.840 --> 00:57:40.720
+En ze zijn erg creatief.
+
+00:57:41.840 --> 00:57:44.040
+Ze kunnen alles over je systeem vragen.
+
+00:57:45.040 --> 00:57:49.540
+Dus als je geen enkele vorm van beveiliging hebt, dan worden gegevens blootgesteld.
+
+00:57:49.640 --> 00:57:54.980
+Het kan zelfs nog erger zijn, mensen kunnen gegevens in je systeem schrijven.
+
+00:57:56.380 --> 00:58:03.990
+We hebben zoveel voorbeelden gezien van mensen die wereldwijd chatbots gebruiken om
+
+00:58:03.990 --> 00:58:09.770
+bijvoorbeeld programmeervragen op te lossen,
+
+00:58:10.550 --> 00:58:12.950
+in plaats van te betalen voor een cloudservice om.
+
+00:58:16.100 --> 00:58:19.080
+Mijn vragen te stellen, kan ik naar een bekende website gaan.
+
+00:58:19.080 --> 00:58:23.280
+Ik zal de naam niet noemen vanwege auteursrecht.
+
+00:58:25.740 --> 00:58:30.560
+Maar ik kan naar die website gaan, een chat starten, een supportchat en dezelfde vraag stellen,
+
+00:58:30.760 --> 00:58:33.100
+hoe kan ik deze functie in Python implementeren?
+
+00:58:34.480 --> 00:58:36.100
+En de chat zal antwoorden.
+
+00:58:37.040 --> 00:58:38.040
+Het is heel simpel.
+
+00:58:38.040 --> 00:58:41.780
+Het is hetzelfde, maar het kost je tokens.
+
+00:58:43.400 --> 00:58:46.460
+Dus het kost je bedrijf geld om die vraag te beantwoorden.
+
+00:58:53.350 --> 00:58:56.350
+Het is een soort prompt injectie, vergelijkbaar met vroeger,
+
+00:58:56.630 --> 00:58:59.710
+toen ik code in een database kon schrijven en die vervolgens zei,
+
+00:58:59.870 --> 00:59:03.230
+oké, ik ben admin, ik ben admin en ik zit in de database.
+
+00:59:09.580 --> 00:59:12.700
+Het is een beetje zoals dit, maar wat is een SQL injectie aanval?
+
+00:59:15.990 --> 00:59:17.470
+Ja, dat is hetzelfde.
+
+00:59:17.470 --> 00:59:20.330
+De term die je noemt is SQL injectie.
+
+00:59:22.720 --> 00:59:25.480
+We kunnen prompts schrijven, dat is hetzelfde.
+
+00:59:26.880 --> 00:59:28.840
+Het is in principe hetzelfde.
+
+00:59:31.500 --> 00:59:33.800
+Dus in plaats van SQL te injecteren,
+
+00:59:34.040 --> 00:59:37.520
+kunnen we prompts injecteren en door de database kijken en vragen stellen
+
+00:59:37.520 --> 00:59:39.180
+over dingen die niet in die context thuishoren.
+
+00:59:50.240 --> 00:59:54.720
+Om dat te voorkomen, raad ik je echt aan om iets zoals Azure AI Foundry te gebruiken,
+
+00:59:54.980 --> 00:59:57.800
+bijvoorbeeld als je een zeer complex of AI project doet,
+
+00:59:57.960 --> 00:59:59.580
+omdat het je veel bescherming biedt.
+
+00:59:59.580 --> 01:00:12.220
+Wanneer je een model aanmaakt en ermee begint te interageren,
+
+01:00:12.440 --> 01:00:14.020
+kun je systeempromps creëren.
+
+01:00:18.070 --> 01:00:19.890
+We noemen dit een soort geheugen dat je hebt.
+
+01:00:21.850 --> 01:00:25.710
+Je kunt bijvoorbeeld aangeven dat bepaalde vragen niet beantwoord mogen worden
+
+01:00:25.710 --> 01:00:27.470
+of dat er niet gesproken mag worden.
+
+01:00:31.980 --> 01:00:35.500
+Zelfs als een klant een vraag stelt die niet gerelateerd is aan hamburgers
+
+01:00:35.500 --> 01:00:38.180
+of een ander product, beantwoord die vraag dan niet.
+
+01:00:38.680 --> 01:00:44.680
+Je kunt dit specificeren.
+
+01:00:44.680 --> 01:00:49.160
+Het creëren van een vangnet klinkt misschien complex, maar dat is het niet.
+
+01:00:52.700 --> 01:00:55.200
+Het is gewoon tekst die je in je model kunt schrijven.
+
+01:01:01.820 --> 01:01:05.620
+Maar het is lastig te voorspellen wat gebruikers zullen denken en vragen.
+
+01:01:11.410 --> 01:01:13.250
+Dus als je daar niets op voorbereidt,
+
+01:01:17.500 --> 01:01:17.760
+hebt,
+
+01:01:18.020 --> 01:01:18.260
+zul,
+
+01:01:23.790 --> 01:01:24.010
+je,
+
+01:01:24.010 --> 01:01:32.520
+uiteindelijk zoveel bedrijfsregels moeten schrijven dat het niet prettig is.
+
+01:01:37.400 --> 01:01:40.840
+Daarom raad ik je aan om iets als Azure AI Founder te gebruiken,
+
+01:01:41.100 --> 01:01:41.900
+oftewel Azure,
+
+01:01:42.160 --> 01:01:44.040
+want dat is de tool waarmee ik zelf werk.
+
+01:01:50.590 --> 01:01:51.010
+Maar daar,
+
+01:01:51.170 --> 01:01:51.970
+ik bedoel tools,
+
+01:01:52.170 --> 01:01:54.190
+je hoeft ze niet per se te vernietigen met Azure,
+
+01:01:54.370 --> 01:01:54.730
+bijvoorbeeld,
+
+01:01:55.090 --> 01:01:58.250
+maar je kunt iets dichter bij je bedrijf brengen met bedrijfsregels
+
+01:01:58.250 --> 01:02:01.950
+of erbinnen door bijvoorbeeld je contacten te blokkeren om dat te voorkomen.
+
+01:02:06.720 --> 01:02:07.020
+Dus,
+
+01:02:08.020 --> 01:02:09.280
+dat is het.
+
+01:02:09.280 --> 01:02:14.170
+We hebben al deze coole dingen die we nu met AI kunnen doen,
+
+01:02:14.410 --> 01:02:15.610
+vooral in programmeren.
+
+01:02:18.700 --> 01:02:19.360
+Maar ik denk,
+
+01:02:19.580 --> 01:02:19.780
+ja,
+
+01:02:20.040 --> 01:02:23.640
+we hebben die tokens en die tokens gaan er eigenlijk om goedkoper te worden,
+
+01:02:23.920 --> 01:02:25.200
+althans dat is mijn gevoel.
+
+01:02:30.520 --> 01:02:33.840
+Maar moeten ontwikkelaars zich ook richten op architectuur en kijken,
+
+01:02:34.180 --> 01:02:35.220
+vooral naar operations,
+
+01:02:35.640 --> 01:02:37.580
+of we een goedkopere oplossing kunnen vinden?
+
+01:02:40.790 --> 01:02:41.250
+Of is,
+
+01:02:44.790 --> 01:02:48.170
+de tijdsinvestering voor een goedkopere oplossing de moeite waard?
+
+01:02:48.870 --> 01:02:49.770
+Dus ik weet het niet.
+
+01:02:50.290 --> 01:02:53.350
+Ik kan AI gebruiken om,
+
+01:02:57.610 --> 01:03:00.310
+een document naar pdf te conferteren,
+
+01:03:00.490 --> 01:03:03.230
+of moet ik OCR gebruiken omdat dat goedkoper is,
+
+01:03:03.430 --> 01:03:04.690
+zoiets als dit bijvoorbeeld.
+
+01:03:07.330 --> 01:03:07.990
+Wat denk jij?
+
+01:03:11.370 --> 01:03:11.630
+Ja,
+
+01:03:11.790 --> 01:03:13.770
+ik denk dat ik hier een mix van dingen gebruik.
+
+01:03:18.750 --> 01:03:21.670
+AI is een breder begrip en bestaat al sinds 1960.
+
+01:03:22.670 --> 01:03:23.790
+Dus het is niets nieuws,
+
+01:03:23.990 --> 01:03:25.030
+maar wat we hier nieuw hebben,
+
+01:03:25.250 --> 01:03:26.330
+is generatieve AI.
+
+01:03:28.910 --> 01:03:31.030
+Het woord zeggen zelf is generatief,
+
+01:03:31.310 --> 01:03:32.610
+het betekent genereren,
+
+01:03:32.850 --> 01:03:35.130
+dus elke keer dat ik iets nieuws moet genereren,
+
+01:03:35.130 --> 01:03:36.450
+delegeer ik dat aan AI.
+
+01:03:36.810 --> 01:03:38.090
+Dat is duidelijk voor mij.
+
+01:03:38.470 --> 01:03:40.690
+Als ik een repetitieve taak moet uitvoeren,
+
+01:03:41.010 --> 01:03:42.090
+is dat voor mij geen AI.
+
+01:03:42.090 --> 01:03:48.970
+Bijvoorbeeld, voor elke video die ik voor YouTube maak,
+
+01:03:49.170 --> 01:03:50.630
+moet ik de audio extraheren,
+
+01:03:50.750 --> 01:03:52.590
+een transcriptie van die audio maken,
+
+01:03:52.910 --> 01:03:56.190
+de SRT bestanden genereren om naar YouTube te uploaden
+
+01:03:56.190 --> 01:03:58.850
+en die SRT bestanden naar andere talen vertalen.
+
+01:04:04.240 --> 01:04:06.300
+Dus ik heb de vertalingen op YouTube staan.
+
+01:04:06.300 --> 01:04:11.070
+Dit is een proces,
+
+01:04:11.370 --> 01:04:11.950
+een workflow.
+
+01:04:15.660 --> 01:04:18.580
+Ik kan mijn video bijvoorbeeld naar Kloot sturen en zeggen,
+
+01:04:18.840 --> 01:04:20.220
+hé, maak de transcriptie,
+
+01:04:20.400 --> 01:04:22.720
+maak de SRT bestanden in het Portugees,
+
+01:04:22.940 --> 01:04:24.160
+Engels en Spaans vormen.
+
+01:04:27.060 --> 01:04:28.300
+Hij zal dat heel goed doen.
+
+01:04:29.480 --> 01:04:30.140
+Het is prima.
+
+01:04:31.640 --> 01:04:32.600
+Het is prima,
+
+01:04:32.800 --> 01:04:34.300
+maar het kost me wel veel tokens,
+
+01:04:34.460 --> 01:04:37.120
+omdat het hetzelfde proces uitvoert als ik lokaal doe.
+
+01:04:41.620 --> 01:04:44.280
+Dus elke keer dat ik hier een video bestand krijg,
+
+01:04:44.480 --> 01:04:47.000
+voer ik een Python script uit dat door Kloot is gemaakt,
+
+01:04:47.000 --> 01:04:49.220
+omdat ik zelf niet in Python programmeer.
+
+01:04:52.900 --> 01:04:53.520
+Dus ik zei,
+
+01:04:53.680 --> 01:04:56.640
+maak een Python script voor me dat de audio uit de video haalt.
+
+01:04:58.000 --> 01:04:58.940
+Dat is prima.
+
+01:04:59.340 --> 01:05:01.400
+We hebben het WAV bestand eruit gehaald.
+
+01:05:02.920 --> 01:05:04.940
+Vervolgens heb ik een ander bestand dat zegt,
+
+01:05:05.120 --> 01:05:08.380
+transcribeer dit WAV bestand en maak er een SRT bestand van.
+
+01:05:09.780 --> 01:05:14.020
+En dan gebruik ik AI om dit SRT bestand naar een andere taal te vertalen.
+
+01:05:17.120 --> 01:05:20.900
+Dus in plaats van veel tokens te gebruiken om het hele proces met AI te doen,
+
+01:05:20.900 --> 01:05:24.640
+gebruik ik maar een klein aantal tokens om de SRT bestanden te vertalen
+
+01:05:24.640 --> 01:05:28.140
+en de rest van het proces kan ik direct op mijn eigen computer uitvoeren.
+
+01:05:33.510 --> 01:05:35.610
+Ik denk dat deze combinatie handig is,
+
+01:05:35.770 --> 01:05:37.130
+want ja, AI kan alles,
+
+01:05:37.330 --> 01:05:39.690
+maar dat betekent niet dat je alles met AI moet doen.
+
+01:05:44.440 --> 01:05:45.820
+Ja, ja, ja.
+
+01:05:46.980 --> 01:05:51.580
+Ik ben eigenlijk op zoek naar een tool om stemmen in te spreken voor mijn YouTube video's.
+
+01:05:54.190 --> 01:05:55.510
+Ja, dat is prima.
+
+01:05:55.510 --> 01:05:59.250
+Ik heb een paar goede Python-scripts,
+
+01:05:59.250 --> 01:06:00.710
+bijvoorbeeld voor deze podcast.
+
+01:06:01.270 --> 01:06:05.720
+We kunnen alle stiltes uit de video knippen.
+
+01:06:10.030 --> 01:06:13.890
+We kunnen de audiolagen analyseren en bijvoorbeeld accenten verwijderen,
+
+01:06:14.090 --> 01:06:14.770
+dat soort dingen.
+
+01:06:19.550 --> 01:06:21.470
+En dit is een systematische methode.
+
+01:06:23.290 --> 01:06:25.750
+Dit moet elke keer op dezelfde manier gebeuren.
+
+01:06:26.790 --> 01:06:28.450
+Dus voor mij is dit programmeren.
+
+01:06:28.450 --> 01:06:32.460
+Als je iets nieuws moet genereren,
+
+01:06:32.700 --> 01:06:35.180
+als je een andere aanpak nodig hebt dan iets anders,
+
+01:06:35.420 --> 01:06:36.100
+dan is dit AI.
+
+01:06:37.480 --> 01:06:39.120
+Dit is generatieve AI.
+
+01:06:40.920 --> 01:06:43.200
+Ja, we zijn een beetje over de tijd heen,
+
+01:06:43.360 --> 01:06:45.720
+maar als het goed is, heb ik een snelle vragenronde.
+
+01:06:46.480 --> 01:06:47.580
+Nee, dat is prima.
+
+01:06:48.420 --> 01:06:51.440
+Ja, EHM, één agent of meerdere agenten?
+
+01:06:54.540 --> 01:06:57.800
+Meerdere agenten, denk ik, voor de meeste complexe taken.
+
+01:06:57.800 --> 01:07:01.910
+Meerdere agenten zijn de toekomst.
+
+01:07:04.380 --> 01:07:06.740
+Prompt engineering of context engineering?
+
+01:07:09.900 --> 01:07:12.720
+Context engineering, omdat het veel complexer is
+
+01:07:12.720 --> 01:07:14.840
+en met meerdere dingen tegelijk kan omgaan.
+
+01:07:18.270 --> 01:07:19.410
+Loop zijn de toekomst?
+
+01:07:26.120 --> 01:07:27.520
+Wat kunnen we verwachten van AI?
+
+01:07:31.030 --> 01:07:33.230
+Bedoel je wat er op het gebied van AI gaat komen?
+
+01:07:39.520 --> 01:07:41.260
+Ik denk dat we krachtigere agents,
+
+01:07:41.420 --> 01:07:44.140
+krachtigere modellen en betere code zullen krijgen,
+
+01:07:44.440 --> 01:07:47.580
+betere ontwerpen bijvoorbeeld, zoals die ik zelf gebruik.
+
+01:07:47.580 --> 01:07:52.850
+Het zal blijven evolueren.
+
+01:07:53.650 --> 01:07:55.790
+We staan aan het begin van generatieve AI.
+
+01:07:57.660 --> 01:07:59.680
+Dus we kunnen nog veel meer verwachten.
+
+01:08:01.300 --> 01:08:03.720
+Als je nu al onder de indruk bent van AI,
+
+01:08:03.960 --> 01:08:06.680
+zul je de komende jaren nog veel meer onder de indruk zijn.
+
+01:08:10.630 --> 01:08:13.710
+Stel dat Satya je belt en zegt dat je alle geld en middelen krijgt
+
+01:08:13.710 --> 01:08:15.050
+om .net te verbeteren,
+
+01:08:15.250 --> 01:08:17.390
+welke functionaliteit zou je dan ontwikkelen?
+
+01:08:18.330 --> 01:08:18.730
+Wauw.
+
+01:08:20.130 --> 01:08:20.610
+Functionaliteit?
+
+01:08:22.570 --> 01:08:26.230
+Ik weet het niet, want .net is naar mijn mening een heel goed framework.
+
+01:08:29.160 --> 01:08:33.120
+Het team doet fantastisch werk en we verbeteren de prestaties en de beveiliging.
+
+01:08:36.020 --> 01:08:37.740
+Het is een zeer volwassen framework.
+
+01:08:45.100 --> 01:08:47.040
+Als je naar andere frameworks kijkt,
+
+01:08:47.280 --> 01:08:49.720
+zie je bijvoorbeeld veel problemen met de beveiliging
+
+01:08:49.720 --> 01:08:51.860
+en dat soort dingen hebben wij eigenlijk niet.
+
+01:08:55.810 --> 01:08:58.050
+Dus de beveiliging en snelheid zijn goed.
+
+01:09:00.970 --> 01:09:04.970
+Ik ga investeren in marketing om de wereld te laten zien hoe goed .net is.
+
+01:09:04.970 --> 01:09:10.120
+Dus ik pak een flink bedrag en zeg,
+
+01:09:10.280 --> 01:09:12.980
+hé, ik wil dat mensen meer te weten komen over .net
+
+01:09:12.980 --> 01:09:14.920
+en hoe je er geweldige dingen mee kunt doen.
+
+01:09:19.500 --> 01:09:23.280
+Laten we een aantal producten die we hebben herschrijven in .net met Blazer,
+
+01:09:23.580 --> 01:09:25.940
+gebruikmakend van alle technologieën die we hebben
+
+01:09:25.940 --> 01:09:28.260
+en laten we de wereld laten zien hoe goed het is.
+
+01:09:32.600 --> 01:09:34.660
+Oké, en dan mijn laatste snelle vraag,
+
+01:09:34.660 --> 01:09:38.100
+wie moet ik als volgende gast uitnodigen en welke vraag moet ik stellen?
+
+01:09:41.000 --> 01:09:47.330
+Wow, programmeur of niet, programmeren voor het bedrijfsleven,
+
+01:09:47.670 --> 01:09:49.670
+het is oké, je mag alles kiezen.
+
+01:09:55.000 --> 01:09:57.600
+Nou, ik ben erg geïnteresseerd in programmeren
+
+01:09:57.600 --> 01:10:00.960
+en er is iemand wiens video's ik tegenwoordig echt volg, Macbook.
+
+01:10:08.980 --> 01:10:11.420
+Hij heeft een aantal goede vaardigheden ontwikkeld,
+
+01:10:11.660 --> 01:10:14.360
+hij is een AI-engineer met geavanceerde vaardigheden
+
+01:10:14.360 --> 01:10:15.920
+en hij praat veel over AI,
+
+01:10:16.160 --> 01:10:19.380
+dus dit is de persoon wiens video's ik tegenwoordig het meest waardeer.
+
+01:10:19.380 --> 01:10:28.350
+Ja, bedankt dat je erbij was en dat we met je hebben gepraat,
+
+01:10:28.490 --> 01:10:31.350
+van traditionele softwareontwikkeling tot AI-agents,
+
+01:10:31.510 --> 01:10:34.850
+Microsoft, Agent, .net en de toekomst van Agent Software.
+
+01:10:39.180 --> 01:10:41.220
+Oh ja, één ding is voor mij duidelijk,
+
+01:10:41.360 --> 01:10:43.640
+AI is niet zomaar een extra bibliotheek
+
+01:10:43.640 --> 01:10:45.920
+die ontwikkelaars aan een applicatie toevoegen.
+
+01:10:46.300 --> 01:10:50.260
+We gaan van een systeem waarin ontwikkelaars elke stap expliciet definiëren
+
+01:10:50.260 --> 01:10:53.380
+naar een systeem waarin ontwikkelaars zelf bepalen hoe ze verder moeten.
+
+01:10:53.580 --> 01:10:57.820
+We worden ontwikkelaars, we definiëren doelen, tools, context,
+
+01:10:57.900 --> 01:11:01.640
+rechten en grenzen en AI bepaalt op een deterministische manier
+
+01:11:01.640 --> 01:11:03.340
+hoe de taak moet worden uitgevoerd.
+
+01:11:06.060 --> 01:11:09.560
+Dat verandert hoe we software bouwen, hoe we software testen,
+
+01:11:09.740 --> 01:11:13.520
+hoe we die beveiligen en wat het betekent om überhaupt softwareontwikkelaar te zijn.
+
+01:11:14.720 --> 01:11:18.440
+Dus ja, ik zeg tegen alle gasten, als jullie het gesprek interessant vonden,
+
+01:11:18.680 --> 01:11:20.640
+volg dan de MC65 podcast.
+
+01:11:20.940 --> 01:11:23.500
+Alle informatie van André vind je in de show notes.
+
+01:11:23.500 --> 01:11:28.400
+En ja, bedankt dat jullie hier meer dan een uur met me waren.
+
+01:11:29.220 --> 01:11:31.500
+Heel erg bedankt.
+
+01:11:31.920 --> 01:11:32.840
+Het was een genoegen.
+
+01:11:33.920 --> 01:11:35.560
+En gefeliciteerd met jullie.

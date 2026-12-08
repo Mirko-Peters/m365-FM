@@ -1,0 +1,1876 @@
+WEBVTT
+
+00:00:01.010 --> 00:00:04.330
+Tak, witamy na MC65 i podcaście.
+
+00:00:05.310 --> 00:00:11.270
+Sztuczna inteligencja zmienia rozwój oprogramowania i jego szybkość, jakiej rzadko wcześniej doświadczaliśmy.
+
+00:00:11.830 --> 00:00:21.710
+Przez cztery dekady programiści tworzyli aplikacje, dokładnie definiując, co oprogramowanie powinno robić dane wejściowe, reguły biznesowe, interfejsy API, interfejsy baz danych, dane wyjściowe.
+
+00:00:21.710 --> 00:00:34.070
+Następnie sztuczna inteligencja generowała się na żywo i nagle programiści mogli generować kod, wyjaśniać nieznane systemy, tworzyć testy, debugować aplikacje i wchodzić w interakcje ze środowiskami programistycznymi za pomocą języka naturalnego.
+
+00:00:34.810 --> 00:00:36.610
+Ale to może być dopiero początek.
+
+00:00:39.510 --> 00:00:45.190
+Zmierzamy teraz w kierunku oprogramowania agentowego AI, które może wnioskować o celu za pomocą narzędzi.
+
+00:00:45.190 --> 00:00:54.510
+AI utrzymuje kontekst interaktywny z innymi agentami i potencjalnie wykonuje złożone przepływy pracy z dużo mniejszą liczbą bezpośrednich instrukcji od człowieka.
+
+00:00:56.820 --> 00:00:58.480
+Co to oznacza dla programistów?
+
+00:00:59.680 --> 00:01:13.780
+Czy sztuczna inteligencja po prostu nas przyspiesza, czy też fundamentalnie zmienia sposób, w jaki faktycznie wygląda wdrażanie oprogramowania i gdzie technologie takie jak NET, Microsoft Agent Framework, modele sztucznej inteligencji, narzędzia i tak dalej.
+
+00:01:13.780 --> 00:01:17.960
+A także architektury agentów wpisują się w ten nowy świat.
+
+00:01:18.600 --> 00:01:27.580
+Dzisiaj dołącza do mnie André Balteri, specjalista do spraw rozwoju oprogramowania Microsoft MVP z ponad 20-letnim doświadczeniem w programowaniu.
+
+00:01:28.900 --> 00:01:40.920
+André pracował również z zespołami w Brazylii, Stanach Zjednoczonych, Indiach, Anglii i Holandii, a także otrzymał imponującą nagrodę Microsoft MVP Award 14 razy za wkład w społeczność techniczną.
+
+00:01:40.920 --> 00:01:48.920
+Jego obszary specjalizacji obejmują inteligencję artefaktualną Microsoft Agent Framework, NET i rozwój oprogramowania.
+
+00:01:49.800 --> 00:01:53.060
+André, witaj w Microsoft C65 i podcaście.
+
+00:01:53.980 --> 00:01:56.420
+Dziękuję, Mirko. Miło mi tu dzisiaj być.
+
+00:01:57.500 --> 00:02:02.040
+Ja, ja dziękuję. To jest niesamowite, więc 14 razy nagroda MVP.
+
+00:02:02.600 --> 00:02:04.660
+14 razy to długi czas.
+
+00:02:04.660 --> 00:02:06.980
+Tak.
+
+00:02:07.860 --> 00:02:12.480
+Zanim porozmawiamy o sztucznej inteligencji, cofnijmy się do 2003 roku.
+
+00:02:12.720 --> 00:02:15.660
+Jak wyglądało tworzenie oprogramowania, kiedy zaczynałeś?
+
+00:02:16.660 --> 00:02:17.960
+Tak, cóż, to miłe.
+
+00:02:18.580 --> 00:02:19.400
+Czy to jest pytanie?
+
+00:02:21.740 --> 00:02:25.880
+Ponieważ zacząłem z .NET w 2003 roku, od początku .NET.
+
+00:02:28.400 --> 00:02:30.060
+I wszystko było zupełnie inne.
+
+00:02:30.060 --> 00:02:36.260
+Więc, uch, w tamtym czasie nie mieliśmy tak wielu informacji na temat tworzenia oprogramowania.
+
+00:02:39.090 --> 00:02:43.670
+Internet sam w sobie się tworzył i...
+
+00:02:43.670 --> 00:02:45.250
+Było bardzo, bardzo trudno.
+
+00:02:46.990 --> 00:02:49.050
+Nauczyć się czegoś nowego w tamtym czasie.
+
+00:02:52.420 --> 00:03:00.980
+Pamiętam, że musiałem wykupić oficjalne szkolenie Microsoftu, jeździć do innego miasta na weekendy, żeby wziąć udział w jakimś szkoleniu, bo to było szalone.
+
+00:03:00.980 --> 00:03:07.630
+Zasadniczo nie miałeś dostępu do żadnych informacji.
+
+00:03:10.080 --> 00:03:11.720
+I potem, nie wiem, czy jesteś.
+
+00:03:18.620 --> 00:03:25.780
+Tego świadomy, ale Microsoft miał bardzo popularne centrum szkoleniowe o nazwie MSDN, Microsoft Developer Network.
+
+00:03:29.050 --> 00:03:29.450
+Dobrze.
+
+00:03:31.010 --> 00:03:38.170
+Zanim zacząłem się uczyć w Microsoft, to było główne miejsce, do którego się chodziło, jeśli chciało się czegoś nauczyć od Microsoftu.
+
+00:03:38.930 --> 00:03:40.150
+To było niesamowite.
+
+00:03:41.650 --> 00:03:43.270
+Więc wszystko się tam zaczęło.
+
+00:03:45.350 --> 00:03:49.570
+Od tego czasu pracowałem z c-kratka.net i to jest bardzo fajne.
+
+00:03:50.850 --> 00:03:51.690
+To moja pasja.
+
+00:03:52.470 --> 00:03:52.730
+Tak.
+
+00:03:53.710 --> 00:04:01.730
+Przeszedłeś od aplikacji desktopowych do sieci urządzeń mobilnych, chmury, kontenerów, mikrousług, rozwiązań bezserwerowych, a teraz AI.
+
+00:04:04.040 --> 00:04:06.600
+Czy obecne przejście AI różni się od poprzednich?
+
+00:04:10.130 --> 00:04:11.770
+Tak, brzmi to jak nowa era.
+
+00:04:13.530 --> 00:04:14.330
+Nie, ponieważ.
+
+00:04:17.380 --> 00:04:20.840
+Kiedy zaczynałem, przechodziłem od komputerów stacjonarnych do sieci.
+
+00:04:20.840 --> 00:04:25.060
+To była pierwsza era, powiedziałem, od rozwoju oprogramowania.
+
+00:04:30.320 --> 00:04:34.680
+Wszystko było nowe, dużo mówiliśmy o serwerach Linux, tak jak robimy to dzisiaj.
+
+00:04:40.660 --> 00:04:47.480
+Potem mamy kolejny duży ruch w kierunku rozwoju mobilnego, więc to była nowa rzecz, tworzenie aplikacji na iPhona, na Androida.
+
+00:04:47.480 --> 00:05:10.310
+Potem mamy ruch w chmurze, kiedy przenosimy się do chmury, ale nic tak znaczącego jak przejście do AI, ta era, którą dzisiaj przechodzimy, ponieważ dla mnie jest to największa zmiana w oprogramowaniu od początku, przynajmniej w mojej karierze.
+
+00:05:10.310 --> 00:05:32.060
+To tak, jakby był to nowy język, nowy sposób interakcji z oprogramowaniem, więc zasadniczo przenosimy go z języka Assemblera lub bardzo prostego języka do zupełnie nowego, zupełnie nowego języka.
+
+00:05:32.060 --> 00:05:50.170
+To, że to jest to, to jest niesamowita zmiana um, gdzie jesteśmy dzisiaj, czy narzędzia do kodowania, a i są w większości zaawansowane, automatyczne uzupełnianie, czy już to przekroczyliśmy?
+
+00:05:58.300 --> 00:06:06.920
+Tak, myślę, że jesteśmy po środku, ponieważ widzę, że mamy jeszcze wiele do zrobienia w zakresie AI, ale AI jest w stanie stworzyć dla nas wiele rzeczy już dziś.
+
+00:06:14.460 --> 00:06:17.600
+Od prostych komponentów do wysoce złożonych systemów.
+
+00:06:17.600 --> 00:06:28.960
+Więc ewoluują tak szybko, ponieważ odkąd mamy model, który może tworzyć inne modele, więc AI może ewoluować bardzo szybko.
+
+00:06:32.580 --> 00:06:36.160
+I um, um, ale to nie znaczy, że nie potrzebujemy już programistów.
+
+00:06:42.430 --> 00:06:56.910
+Myślę, że istnieje pewne nieporozumienie, um, ponieważ AI może generować dla nas kod, ale musimy zapytać, um, generowanie kodu w określonej formie, um, aby zrozumieć, musimy zrozumieć koncepcję biznesową, zasady biznesowe, um, zanim porozmawiamy o AI.
+
+00:06:56.910 --> 00:07:08.780
+Nadal musimy posiadać wiedzę techniczną, techniczne zaplecze, aby zadawać dobre pytania sztucznej inteligencji.
+
+00:07:09.900 --> 00:07:16.640
+Więc nadal potrzebujemy programistów po środku, aby koordynować agentów sztuczną inteligencję.
+
+00:07:17.260 --> 00:07:30.690
+Ale nasza dzisiejsza praca jest bardzo zmieniła się, ponieważ nie piszę już na przykład o wiele więcej kodu niż pisałem w przeszłości.
+
+00:07:30.910 --> 00:07:41.940
+Na przykład w ciągu ostatnich kilku miesięcy na przykład napisałem ręcznie tylko kilka linijek kodu.
+
+00:07:42.460 --> 00:07:47.880
+Większość mojego kodu jest pisana przez sztuczną inteligencję, przez agentów.
+
+00:07:50.040 --> 00:07:55.120
+Mogę z łatwością tworzyć skrypty Pythona, aby automatyzować moje nudne zadania każdego dnia.
+
+00:07:58.400 --> 00:07:59.220
+To szaleństwo.
+
+00:08:01.280 --> 00:08:05.540
+To szaleństwo, jak szybko się to zmienia i jak generuje dobry kod dzień po dniu.
+
+00:08:05.540 --> 00:08:08.820
+Mym.
+
+00:08:08.820 --> 00:08:17.880
+I czy możesz powiedzieć, co znalazłem naprawdę interesującego, jaka jest różnica między asystentem kodowania AI a agentami kodowania AI?
+
+00:08:20.840 --> 00:08:21.640
+Tak, to miłe.
+
+00:08:24.610 --> 00:08:26.690
+Istnieje wiele podejść do osiągnięcia.
+
+00:08:28.570 --> 00:08:30.670
+Głównego celu rozwoju oprogramowania.
+
+00:08:30.670 --> 00:08:36.290
+Możesz po prostu dodać wsparcie sztucznej inteligencji AI do swojego IDE.
+
+00:08:36.970 --> 00:08:40.610
+Na przykład używam Visual Studio od Microsoftu.
+
+00:08:43.490 --> 00:08:48.330
+Mogę po prostu otworzyć kartę obok siebie w Visual Studio i zapytać, hej, co się dzieje?
+
+00:08:51.350 --> 00:08:55.130
+Co sugerujesz, abym przebudował te metody i zaimplementował te funkcje?
+
+00:08:55.130 --> 00:08:58.490
+Wtedy AI może mi pomóc.
+
+00:08:59.610 --> 00:09:02.070
+Może działać jak starszy programista obok mnie.
+
+00:09:05.400 --> 00:09:10.480
+A zaletą jest to, że mogę powiedzieć, aj, hej, skup się na dokumentacji Microsoftu.
+
+00:09:12.770 --> 00:09:14.110
+Nie szukaj nigdzie indziej.
+
+00:09:16.740 --> 00:09:23.680
+Dobrze, po prostu daj mi odpowiedzi z tego źródła prawdy, którym jest Microsoft Learn, ponieważ mają protokół MCP zwany
+
+00:09:23.680 --> 00:09:31.330
+Protokołem modelu kontekstowego, który pozwala nam na
+
+00:09:31.330 --> 00:09:37.610
+Zbieranie informacji z witryny Microsoft Learn
+
+00:09:37.610 --> 00:09:41.810
+W ten sposób AI może nam pomóc.
+
+00:09:44.160 --> 00:09:51.200
+Nazywamy to asystentem AI lub wspomaganym przez AI tworzeniem kodu, co moim zdaniem jest obecnie najpopularniejszą funkcją.
+
+00:09:53.350 --> 00:09:57.650
+Większość osób, które widzę jako programistów, korzysta z tego rodzaju asystenta.
+
+00:09:59.290 --> 00:10:03.530
+Więc nie musimy już wchodzić na strony internetowe ani szukać odpowiedzi.
+
+00:10:07.280 --> 00:10:10.820
+Możemy zapytać AI w naszym IDE i możemy o tym dyskutować.
+
+00:10:13.580 --> 00:10:15.640
+Więc wyjaśnij mi, dlaczego to mówisz.
+
+00:10:16.860 --> 00:10:20.780
+Wyjaśnij mi, pokaż mi trzy kolejne sposoby, aby to zrobić.
+
+00:10:21.460 --> 00:10:22.840
+To jest fajne.
+
+00:10:23.040 --> 00:10:24.260
+To jest asystent AI.
+
+00:10:25.620 --> 00:10:31.580
+Rozwój agenta jest trochę inny, ponieważ możesz poprosić AI, aby wykonała za Ciebie całe zadanie.
+
+00:10:31.580 --> 00:10:38.480
+Nawiasem mówiąc, możesz poprosić AI, aby to zaplanowała, zanim jeszcze zaczniesz.
+
+00:10:41.230 --> 00:10:45.630
+Możesz więc po prostu otworzyć w ten sam sposób okno czatu i powiedzieć, hej, kopilot.
+
+00:10:46.090 --> 00:10:54.780
+A tak przy okazji używam kopilot od Microsoftu i może łączyć się z wieloma agentami AI.
+
+00:10:54.780 --> 00:10:59.320
+Więc Cloud Codex nie ma znaczenia.
+
+00:11:00.580 --> 00:11:03.920
+Lubię go, ponieważ może komunikować się z wieloma agentami.
+
+00:11:04.520 --> 00:11:07.680
+Więc mówię, hej, kopilot, muszę wykonać te zadania.
+
+00:11:10.100 --> 00:11:11.400
+Mój problem jest taki.
+
+00:11:12.540 --> 00:11:14.400
+Jaki jest Twój plan, aby to zrobić?
+
+00:11:14.400 --> 00:11:16.920
+Wtedy może napisać plan.
+
+00:11:18.300 --> 00:11:19.560
+Pokaż mi ten plan.
+
+00:11:20.860 --> 00:11:25.200
+Pokaż mi, jak zamierza to zaimplementować, a następnie wewnętrzną implementację.
+
+00:11:26.780 --> 00:11:30.680
+To inne podejście, ponieważ może wyzwalać wielu agentów w tle.
+
+00:11:33.280 --> 00:11:36.920
+Dzielił zadanie na podzadania, mikrozadania wyzwalały wielu agentów.
+
+00:11:42.230 --> 00:11:47.570
+Ci agenci mogli działać w różnych AI, takich jak Codex Cloud Gemini i wykonywać pracę za mnie.
+
+00:11:47.570 --> 00:11:54.980
+To jest zdecydowanie jeden z najdziwniejszych sposobów.
+
+00:12:00.310 --> 00:12:09.550
+Jest jeszcze jeden sposób z tym inspekcyjnym rozwojem, w którym możemy pisać specyfikacje i umieszczać te specyfikacje w określonych folderach w naszym oprogramowaniu i mówić,
+
+00:12:09.690 --> 00:12:12.690
+hej, na podstawie tych specyfikacji, zrób system za mnie.
+
+00:12:17.460 --> 00:12:18.220
+I przepraszam.
+
+00:12:19.400 --> 00:12:20.500
+I zaczyna kodować.
+
+00:12:22.820 --> 00:12:27.140
+To trochę szalone, ale jest to bardzo zabawne i wykonuje bardzo dobrą robotę.
+
+00:12:27.140 --> 00:12:36.950
+Ponieważ masz dobrą specyfikację, masz dobrą architekturę, bardzo dobrze zdefiniowaną, może wykonać dużo pracy za Ciebie.
+
+00:12:40.610 --> 00:12:42.390
+Ale czy mogę tylko ją podpowiedzieć?
+
+00:12:42.590 --> 00:12:46.790
+Czy istnieją możliwości, których naprawdę potrzebuje użyteczny agent do spraw?
+
+00:12:47.270 --> 00:12:48.530
+Rozwoju oprogramowania?
+
+00:12:49.350 --> 00:12:49.950
+Przepraszam.
+
+00:12:49.950 --> 00:12:55.230
+Jakie możliwości naprawdę potrzebuje użyteczny agent do spraw?
+
+00:12:55.430 --> 00:12:56.610
+Rozwoju oprogramowania?
+
+00:12:57.910 --> 00:12:59.290
+Nie, to tylko podpowiedzi.
+
+00:13:00.490 --> 00:13:04.750
+Po prostu możesz po prostu podpowiedzieć i...
+
+00:13:04.750 --> 00:13:05.290
+To jest...
+
+00:13:06.750 --> 00:13:07.290
+Naturalny język.
+
+00:13:09.490 --> 00:13:16.180
+Więc nawet jeśli nie masz...
+
+00:13:16.180 --> 00:13:26.670
+Specyfikacji lub jesteś w trybie agenta i utknąłeś w zadaniu, możesz korzystać z różnych trybów interakcji z kopilotem, na przykład...
+
+00:13:26.670 --> 00:13:28.450
+Masz tryb agenta i tryb pytania.
+
+00:13:30.070 --> 00:13:35.550
+Więc jeśli wykonuje jakieś zadanie, możesz mu przerwać i użyć trybu pytania, żeby zapytać...
+
+00:13:35.550 --> 00:13:36.530
+Hej, co się dzieje?
+
+00:13:39.280 --> 00:13:41.600
+Co wdrażasz lub dlaczego wdrażasz w ten sposób?
+
+00:13:44.550 --> 00:13:48.890
+Mamy więc dużą elastyczność podczas...
+
+00:13:48.890 --> 00:13:49.490
+Wdrażania?
+
+00:13:50.850 --> 00:13:54.050
+To jest bardzo, bardzo podobne do pracy zespołowej.
+
+00:13:54.510 --> 00:13:57.630
+To ukrywa twoje ID.
+
+00:13:58.790 --> 00:13:59.710
+To jest fajne.
+
+00:14:00.710 --> 00:14:01.750
+To jest...
+
+00:14:01.750 --> 00:14:02.450
+Niesamowite.
+
+00:14:04.880 --> 00:14:14.510
+A zwłaszcza, że tylko podpowiadam, więc to fajne, że nie potrzebują, nie wiem, kontekstu ani...
+
+00:14:14.510 --> 00:14:17.290
+Nie wiem, tak, to jest, to brzmi naprawdę prosto.
+
+00:14:20.410 --> 00:14:24.010
+Ale tak, tak, tak, Microsoft ma te tak, framework agentów.
+
+00:14:24.010 --> 00:14:29.510
+Czy możesz powiedzieć coś więcej na temat tego frameworka agentów Microsoftu?
+
+00:14:30.170 --> 00:14:30.730
+Fajnie.
+
+00:14:31.330 --> 00:14:32.210
+To jest fajne.
+
+00:14:35.800 --> 00:14:41.780
+Rozmawialiśmy tutaj o tym, jak możemy kodować za pomocą agentów, jak możemy delegować agentom naszą pracę, prawda?
+
+00:14:44.790 --> 00:14:46.950
+Ale to tylko jedna część naszej pracy.
+
+00:14:48.450 --> 00:14:52.350
+Drugą częścią jest integracja sztucznej inteligencji z naszym oprogramowaniem.
+
+00:14:52.350 --> 00:15:07.480
+Muszę więc zapewnić moim użytkownikom możliwości, na przykład interakcję ze sztuczną inteligencją lub stworzenie czegoś, co nazywamy RAC, czyli generatorów z rozszerzonym wyszukiwaniem, aby poprawić jakość odpowiedzi naszych modeli.
+
+00:15:14.360 --> 00:15:19.880
+Za sztuczną inteligencją dzieje się wiele rzeczy i bardzo trudno nam zarządzać tym wszystkim, ponieważ musimy...
+
+00:15:19.880 --> 00:15:21.880
+Mówiliśmy o RAC serwerach MCP.
+
+00:15:24.500 --> 00:15:25.640
+Jest tego mnóstwo.
+
+00:15:25.640 --> 00:15:38.730
+Microsoft Agent Framework to narzędzie, zestaw narzędzi stworzony przez Microsoft i udostępniony nam do interakcji ze sztuczną inteligencją w naszym oprogramowaniu.
+
+00:15:43.010 --> 00:15:46.010
+Jest to bardzo proste, na przykład jak plug and play.
+
+00:15:51.310 --> 00:16:02.510
+Możesz wprowadzić Microsoft Agent AI do swojego oprogramowania i połączyć się z wieloma AI, co jest bardzo powszechne, ale trochę trudne, ponieważ inaczej komunikujesz się z kodeks, a inaczej z klodem.
+
+00:16:02.510 --> 00:16:12.010
+Microsoft Agent Framework tworzy interfejs API powierzchni.
+
+00:16:12.830 --> 00:16:18.350
+Tworzy on interfejs, dzięki któremu możesz komunikować się bezpośrednio z Microsoft Agent Framework.
+
+00:16:19.110 --> 00:16:21.330
+Rozmawiał z kodeks, rozmawiał o chmurze.
+
+00:16:21.690 --> 00:16:23.850
+Dostarczył serwery MCP, zapewnił.
+
+00:16:26.220 --> 00:16:27.300
+Dostęp do RAC-UF.
+
+00:16:29.710 --> 00:16:35.730
+Zapewnił również ingestię danych, czyli kolejny proces, który pozwala zebrać wszystkie informacje o firmie i...
+
+00:16:35.730 --> 00:16:44.610
+Umieścić w nich bazę danych, co wydaje się proste, ale w rzeczywistości jest bardzo skomplikowane.
+
+00:16:48.510 --> 00:16:56.170
+A najlepsze jest to, że jest to stworzone przez Microsoft, więc jeśli pracujesz na przykład z Net, masz wszystkie te rzeczy gotowe za darmo.
+
+00:17:01.580 --> 00:17:07.200
+To niesamowite i możesz przyspieszyć swój rozwój integrując AI z oprogramowaniem jednym kliknięciem.
+
+00:17:09.340 --> 00:17:10.380
+To świetna zabawa.
+
+00:17:10.380 --> 00:17:20.030
+To jest więc inne podejście, które musimy zintegrować ze sztuczną inteligencją AI w naszym oprogramowaniu, co jest bardzo fajne.
+
+00:17:22.280 --> 00:17:24.640
+Jestem właścicielem szkoły programowania AI.
+
+00:17:32.000 --> 00:17:40.560
+Od stycznia tego roku przebudowaliśmy nasz system i integrujemy wszystko ze sztuczną inteligencją, dzięki czemu ludzie mogą podczas wykładów pytać, co się tu dzieje.
+
+00:17:45.140 --> 00:17:46.640
+Nie rozumiałem tej koncepcji.
+
+00:17:46.640 --> 00:17:53.740
+Wszystkie te integracje są tworzone przez platformę agentów Microsoft, co jest bardzo fajne.
+
+00:17:56.870 --> 00:17:58.890
+Nie jestem programistą, Net, ale co?
+
+00:18:04.900 --> 00:18:09.820
+Daje mi platforma agentów, czego jeszcze nie mam, po prostu wywołując model AI przez API?
+
+00:18:13.570 --> 00:18:14.710
+Nie, to bardziej jak.
+
+00:18:18.140 --> 00:18:19.600
+Grupa dostępnych narzędzi.
+
+00:18:20.040 --> 00:18:32.800
+Jeśli miałbyś to zakodować ręcznie, miałbyś dużo, dużo pracy, ponieważ sposób, w jaki komunikujemy się z modelami, różni się w zależności od firmy.
+
+00:18:32.800 --> 00:18:54.280
+Na przykład, jeśli używasz Azure AI Foundry, co jest niesamowite, ponieważ możesz skoncentrować wszystkie swoje modele, jesteś trochę do przodu, ponieważ Azure AI Foundry udostępnia API do wywoływania tych modeli i wszystko przechodzi przez tę samą usługę.
+
+00:18:57.930 --> 00:19:04.650
+Ale gdy tylko spróbujesz połączyć się, na przykład, z Google, aby wykorzystać te modele, będziesz musiał wywołać inne API.
+
+00:19:04.650 --> 00:19:08.010
+Będziesz musiał wysłać inne informacje.
+
+00:19:10.670 --> 00:19:14.350
+Będziesz więc musiał poradzić sobie z całym tym kodem w swojej bazie kodu.
+
+00:19:15.510 --> 00:19:18.210
+To dużo kodu, który wykonuje tylko proste zadania.
+
+00:19:20.960 --> 00:19:24.200
+Matematyka, jak ją nazywamy, pomaga nam w całym tym kodzie.
+
+00:19:24.200 --> 00:19:39.640
+I myślę, jak ważna jest .NET dla kodu nowej generacji aplikacji AI.
+
+00:19:41.380 --> 00:19:44.440
+Czy jest dobrze pozycjonowana, czy nie jest aż tak ważna?
+
+00:19:45.660 --> 00:19:48.300
+Jak dobra jest .NET jako język programowania?
+
+00:19:50.450 --> 00:19:51.770
+To dobre, to dobre pytanie.
+
+00:19:55.390 --> 00:20:01.870
+Ponieważ większość ludzi myśli, że ponieważ .NET został stworzony w 2000 roku, to jest to stary framework.
+
+00:20:01.870 --> 00:20:10.890
+.NET to framework, C to język programowania i zostały one stworzone razem.
+
+00:20:14.240 --> 00:20:17.980
+I większość ludzi myśli, że jest trochę starszy, ale tak nie jest.
+
+00:20:19.240 --> 00:20:20.020
+C ewoluuje.
+
+00:20:22.020 --> 00:20:24.920
+Co roku w listopadzie wydajemy główną wersję .NET.
+
+00:20:28.230 --> 00:20:31.590
+To niesamowite, ponieważ każdego roku przynoszą nam nowe funkcje.
+
+00:20:32.810 --> 00:20:33.730
+Zapewniają nam.
+
+00:20:36.710 --> 00:20:40.570
+Jeszcze większą szybkość i bezpieczeństwo w .NET, co jest niesamowite.
+
+00:20:40.570 --> 00:20:45.130
+Zespół wykonuje naprawdę dobrą robotę.
+
+00:20:49.160 --> 00:21:00.680
+A jeśli chodzi o sztuczną inteligencję, muszę przyznać, że Python jest pionierem w dziedzinie sztucznej inteligencji i pierwszym wyborem, ponieważ większość narzędzi, których używamy dzisiaj, jest oparta na Pythonie.
+
+00:21:02.920 --> 00:21:10.780
+Zostały stworzone w Pythonie, który jest bardzo dobrym językiem, szczególnie w dziedzinie sztucznej inteligencji, ponieważ jest bardzo prosty i przejrzysty.
+
+00:21:14.490 --> 00:21:20.920
+Ale rozwinęliśmy się tak bardzo w C Sharp, że...
+
+00:21:20.920 --> 00:21:24.380
+Obecnie jest on praktycznie tak łatwy do nauczenia, jak Python.
+
+00:21:25.840 --> 00:21:27.320
+Mamy wiele funkcji.
+
+00:21:29.500 --> 00:21:35.400
+Na przykład Microsoft Agent Framework to połączenie dwóch poprzednich produktów Microsoftu, czyli Semantic Kernel i Autogen.
+
+00:21:41.400 --> 00:21:44.700
+Semantic Kernel został stworzony do obsługi modeli, tak jak Ci mówiłem.
+
+00:21:51.000 --> 00:21:55.840
+Autogen to projekt, w którym można organizować przepływy pracy i tworzyć potoki z wykorzystaniem sztucznej inteligencji.
+
+00:22:00.440 --> 00:22:03.160
+Microsoft Agent Framework to połączenie tych dwóch funkcji.
+
+00:22:03.160 --> 00:22:14.660
+Mogę więc powiedzieć, że mamy kompletny przepływ pracy do pracy ze sztuczną inteligencją w .NET, kompletny i nowoczesny przepływ pracy do pracy ze sztuczną inteligencją w .NET.
+
+00:22:15.240 --> 00:22:17.100
+Wciąż mamy więcej do zaoferowania.
+
+00:22:18.240 --> 00:22:21.760
+Planują kolejne wydania oparte na Microsoft Agent Framework.
+
+00:22:21.760 --> 00:22:29.900
+I nie spodziewam się, że będzie on cieszył się taką samą popularnością, jak na przykład, który jest taki sam, ale w Pythonie.
+
+00:22:31.840 --> 00:22:38.230
+Ale nie brakuje mi żadnej funkcji, teraz mogę kodować w .NET.
+
+00:22:39.030 --> 00:22:40.970
+Mogę wykorzystać swoją bazę kodu.
+
+00:22:42.630 --> 00:22:46.370
+A tak przy okazji, .NET to bardzo szeroki i kompletny ekosystem.
+
+00:22:46.370 --> 00:22:54.960
+Możemy tworzyć aplikacje mobilne, gry, oprogramowanie, sztuczną inteligencję, wszystko w .NET.
+
+00:22:56.540 --> 00:22:59.240
+Jest więc bardzo kompletny i nowoczesny.
+
+00:23:01.420 --> 00:23:01.980
+Wspaniale.
+
+00:23:02.580 --> 00:23:03.140
+Ale jak?
+
+00:23:06.420 --> 00:23:15.300
+Powiedzieć, jeśli organizacja ma lata implementacji logiki biznesowej w swoich aplikacjach, jak łatwo ta funkcjonalność może stać się dostępna dla agentów AI?
+
+00:23:18.060 --> 00:23:19.060
+Dobre pytanie.
+
+00:23:19.060 --> 00:23:26.950
+Na przykład mamy tutaj całe nasze oprogramowanie zbudowane w .NET.
+
+00:23:29.730 --> 00:23:31.110
+Mamy więc dużo kodów C-Sharp.
+
+00:23:34.090 --> 00:23:43.430
+A za pomocą matematyki, na przykład, za pomocą jednej linijki kodu, możemy wyeksportować tę metodę i utworzyć dla niej metadane, aby AI mogła się z nią komunikować.
+
+00:23:46.590 --> 00:23:51.810
+Mogę więc wyeksportować funkcję mojego systemu do AI, mówię to za pomocą jednej linijki kodu.
+
+00:23:51.810 --> 00:24:01.540
+Więc jeśli masz .NET i zaczniesz używać matematyki dzisiaj, możesz stworzyć serwer MCP jednym ruchem nadgarstka.
+
+00:24:03.730 --> 00:24:06.810
+To bardzo proste, ponieważ to C-Sharp, jego natywny kod.
+
+00:24:09.600 --> 00:24:11.740
+Integracja jest więc bardzo prosta, prawda?
+
+00:24:17.310 --> 00:24:24.470
+Oznacza to, że firmy mogą nie musieć przebudowywać istniejących aplikacji, aby stały się aplikacjami AI lub były gotowe na AI.
+
+00:24:27.020 --> 00:24:28.720
+Nie, mogą to zrobić już dziś.
+
+00:24:28.720 --> 00:24:33.140
+Wystarczy, na przykład, wdrożyć platformę Microsoft Agent Framework.
+
+00:24:36.180 --> 00:24:43.020
+Mamy inne pakiety, takie jak MCP dla .NET, które można po prostu dodać do projektu i rozpocząć eksportowanie MCP.
+
+00:24:46.100 --> 00:24:47.380
+Można zacząć już dziś.
+
+00:24:49.160 --> 00:24:51.460
+Nie trzeba planować niczego bardziej złożonego.
+
+00:24:53.420 --> 00:24:55.120
+Można zacząć od czegoś prostego.
+
+00:24:56.740 --> 00:24:57.240
+Oczywiście
+
+00:24:57.240 --> 00:25:00.120
+stworzenie AI
+
+00:25:00.120 --> 00:25:02.480
+w firmie
+
+00:25:02.480 --> 00:25:14.740
+Wymaga zarządzania i wielu innych rzeczy, ale jeśli chcesz po prostu zintegrować AI z modelami, aby wdrożyć ją w swojej aplikacji, jest to dziś bardzo proste i przejrzyste.
+
+00:25:17.360 --> 00:25:17.940
+Czy zaszły?
+
+00:25:18.640 --> 00:25:20.180
+Jakieś zmiany w architekturze?
+
+00:25:22.180 --> 00:25:27.680
+Czym zatem różni się budowanie aplikacji AI od budowania, powiedzmy, tradycyjnej aplikacji domowej?
+
+00:25:27.680 --> 00:25:42.170
+Zazwyczaj oddzielamy pewne rzeczy, ponieważ jedną z rzeczy, która mnie najbardziej martwi w przypadku AI jest bezpieczeństwo, prawda?
+
+00:25:42.170 --> 00:25:50.600
+Ponieważ nie chcemy ujawniać niczego poza naszą organizacją, naszym użytkownikom.
+
+00:25:54.830 --> 00:25:58.970
+Ponieważ używają języka naturalnego, trudno przewidzieć, jakiej odpowiedzi.
+
+00:25:58.970 --> 00:26:04.100
+Udzielą naszemu systemowi.
+
+00:26:04.780 --> 00:26:07.900
+Musimy więc dokładnie sprawdzić, jak tworzymy wiele zadań.
+
+00:26:11.720 --> 00:26:18.220
+Ale w zależności od tego, jak zbudowany jest system, jeśli tworzysz małe funkcje, testujesz je, dostarczasz je.
+
+00:26:22.990 --> 00:26:23.650
+Szczegółowo
+
+00:26:23.650 --> 00:26:28.480
+Integracja z AI jest bardzo prosta.
+
+00:26:32.340 --> 00:26:34.880
+Eksportowanie tych funkcji lub pakowanie ich w AI.
+
+00:26:40.460 --> 00:26:47.580
+Zazwyczaj tworzymy po prostu jakąś oddzielną klasę, co jest dobrą praktyką eksportowania jej zamiast eksportowania funkcji głównej.
+
+00:26:52.230 --> 00:27:01.350
+W niektórych przypadkach tworzymy kolejny projekt tylko dla AI, aby oddzielić elementy, na przykład wszystko, co jest związane z AI, które umieszczasz w tym projekcie.
+
+00:27:04.280 --> 00:27:06.820
+Sama architektura nie musisz niczego zmieniać.
+
+00:27:06.820 --> 00:27:10.040
+Możesz ją wyeksportować.
+
+00:27:11.280 --> 00:27:28.360
+Ale jeśli myślisz o jej rozszerzeniu lub rozwinięciu w przyszłości, prawdopodobnie będziesz musiał przemyśleć swoją architekturę i sposób, w jaki umieszczasz AI w swoim obecnym oprogramowaniu i w całej firmie.
+
+00:27:33.600 --> 00:27:36.620
+Tak, również myślę, że trochę, kiedy myślę o tak.
+
+00:27:41.640 --> 00:27:49.380
+Architekturze mówię, że tradycyjne oprogramowanie podąża za logiką, taką jak to X się wydarzyło, a następnie wykonaj J, im, który agent.
+
+00:27:53.520 --> 00:27:59.440
+Lub z agentem moglibyśmy zamiast tego, powiedzmy, oto cel, który badam, jakie działania są niezbędne.
+
+00:28:02.030 --> 00:28:04.770
+Im, jak głęboka jest ta zmiana architektoniczna?
+
+00:28:07.280 --> 00:28:09.240
+Tak, dobrze, rozumiem Twoje pytanie.
+
+00:28:09.240 --> 00:28:13.160
+To rodzaj zmiany paradygmatu, ponieważ
+
+00:28:13.160 --> 00:28:26.340
+W rozwoju oprogramowania mamy tendencję do robienia rzeczy bardzo rygorystycznie, więc w jeden sposób, w inny sposób, musisz przekazać z Adobe ten konkretny rodzaj informacji.
+
+00:28:29.990 --> 00:28:38.850
+I na przykład udostępnianie Twoich funkcji UCH za pomocą UCH Microsoft Agent Framework, na przykład, który utworzy serwer MCP UCH dla Twojego kodu.
+
+00:28:38.850 --> 00:28:55.690
+Możesz udostępnić te funkcje sztucznej inteligencji i powiedzieć zasadniczo, hej, to jest funkcja włączania świateł OK, to jest funkcja włączania kamery, to jest funkcja nagrywania podcastu.
+
+00:28:55.690 --> 00:29:19.710
+Następnie, z tymi informacjami, możesz użyć języka naturalnego do interakcji z nimi i to jest fajna część sztucznej inteligencji, ponieważ my dzisiaj wchodzimy w interakcję ze sztuczną inteligencją za pomocą języka naturalnego, ale w szag, w klod i tym podobnych, więc zazwyczaj tworzymy pewne monity, piszemy tekst, kod.
+
+00:29:24.120 --> 00:29:24.720
+Ale UCH!
+
+00:29:28.560 --> 00:29:33.040
+Obecnie możemy utworzyć monit, na przykład, aby utworzyć produkt w bazie danych.
+
+00:29:33.040 --> 00:29:44.080
+Możesz więc po prostu powiedzieć, zarejestruj ten produkt dla mnie, podać identyfikator, cenę i to jest w porządku.
+
+00:29:47.560 --> 00:29:55.540
+Jeśli udostępnimy funkcję, aby zarejestrować produkt, aby utworzyć produkt, możemy w ten sposób wchodzić w interakcję ze sztuczną inteligencją.
+
+00:29:57.360 --> 00:30:11.280
+Kolejną fajną rzeczą jest to, że jeśli używasz modelu wielomodelowego, możesz po prostu zrobić zdjęcie, na przykład produktu, wysłać je do niego i powiedzieć, zarejestruj ten produkt.
+
+00:30:12.480 --> 00:30:16.740
+Może ono dostarczyć Ci informacji i spróbować zarejestrować ten produkt.
+
+00:30:17.760 --> 00:30:26.320
+Więc, przestajemy robić to w niektórych obszarach, przestajemy robić wszystkie metodyczne rzeczy, tak jak kiedyś.
+
+00:30:30.100 --> 00:30:41.400
+Masz więc pola do wypełnienia, masz wszystkie te rzeczy na ekranie i możemy zacząć wchodzić w interakcję z monitami z językiem naturalnym, powiedzmy, hej, zrób to dla mnie, a program znajdzie sposób, aby to zrobić.
+
+00:30:45.910 --> 00:30:48.290
+UCH! UCH! Ja sklasyfikuję to na dwie części.
+
+00:30:48.290 --> 00:30:56.260
+UCH! UCH! Pierwsza część to UCH! Ajdimpotentny sposób, który UCH! musi być w ten sposób.
+
+00:30:57.140 --> 00:31:01.320
+Może się zmieniać. Możesz oczekiwać zawsze tego samego wyniku.
+
+00:31:02.120 --> 00:31:02.680
+To wszystko.
+
+00:31:02.680 --> 00:31:11.240
+A potem mamy ten nowy sposób, w którym możesz po prostu wysłać monit do A i Aona będzie podążać za monitem.
+
+00:31:12.300 --> 00:31:14.980
+Więc możemy wchodzić w interakcję w ten sposób.
+
+00:31:14.980 --> 00:31:19.760
+UCH! To naprawdę niesamowite, co jest możliwe.
+
+00:31:26.470 --> 00:31:35.970
+UCH! Więc UCH! Tak, UCH! Co dzieje się z tymi tradycyjnymi wzorcami projektowymi? UCH! Tak, w architekturze agenta? Czy nadal będą tam? Czy to jest coś zupełnie nowego?
+
+00:31:44.390 --> 00:31:48.990
+Nie, ja myślę, że dobre praktyki w zakresie tworzenia oprogramowania UCH! wciąż żyją.
+
+00:31:48.990 --> 00:31:53.920
+UCH! Pisanie kodu raz jest bardzo łatwe.
+
+00:31:54.100 --> 00:31:58.720
+Utrzymanie i napisanie łatwego w utrzymaniu kodu jest bardzo trudne, jak powiedział wujek Bob.
+
+00:32:02.840 --> 00:32:07.700
+Nawet sztuczna inteligencja, która szuka chaotycznego kodu, napisze chaotyczny kod, prawda?
+
+00:32:08.440 --> 00:32:10.300
+Postępują zgodnie ze schematem.
+
+00:32:10.680 --> 00:32:18.720
+Jeśli więc powiesz, zaimplementuj to, program spojrzy na twoją bazę kodu i powie, zaimplementuj to tak, jak jest zaimplementowany w twojej bazie kodu.
+
+00:32:20.730 --> 00:32:22.850
+Nadal musimy myśleć o wzorcach.
+
+00:32:22.850 --> 00:32:25.510
+Nadal myślimy o
+
+00:32:25.510 --> 00:32:31.230
+czystym kodzie, o czym mówimy każdego dnia.
+
+00:32:32.730 --> 00:32:35.670
+Ale obecnie o wiele łatwiej jest zaimplementować
+
+00:32:35.670 --> 00:32:39.000
+sztuczną inteligencję.
+
+00:32:42.090 --> 00:32:44.650
+Możesz nawet o tym zapomnieć na chwilę, planując.
+
+00:32:45.870 --> 00:32:51.450
+Na przykład planując, nie określam żadnego wzorca projektowego dla sztucznej inteligencji.
+
+00:32:54.720 --> 00:32:58.920
+Zostawiam pustą kartkę, przynajmniej na początek, i mówię, zróbmy ten plan.
+
+00:32:58.920 --> 00:33:10.100
+Przyjdą z planem, a jeśli implementacja będzie się znacznie różnić od mojej, to pomyślisz, hej, a co z użyciem wzorca strategii?
+
+00:33:13.030 --> 00:33:14.890
+A co z użyciem wzorca prototypu?
+
+00:33:18.650 --> 00:33:24.170
+Mogę im zasugerować, aby wdrożyli ten rodzaj implementacji, ponieważ tworzy on łatwy w utrzymaniu kod.
+
+00:33:24.170 --> 00:33:38.280
+Dwie rzeczy, które musisz osiągnąć w rozwoju oprogramowania, to testowalny kod, ponieważ gdy wszystko się zmienia, a wszystko będzie się zmieniać,
+
+00:33:38.380 --> 00:33:42.220
+musisz wszystko testować, a także ładny i łatwy w utrzymaniu kod, prawda?
+
+00:33:46.400 --> 00:33:48.740
+Te dwie rzeczy są więc nie do negocjacji.
+
+00:33:51.260 --> 00:33:52.700
+Zawsze musisz je osiągnąć.
+
+00:33:55.130 --> 00:33:58.430
+Wzorce projektowe, najlepsze praktyki, są nadal obecne.
+
+00:33:58.430 --> 00:34:08.640
+Są teraz trochę na poziomie głębszym, ponieważ sztuczna inteligencja wchodzi w interakcję z powierzchnią i samym kodem, ale muszą tam być.
+
+00:34:12.530 --> 00:34:13.730
+Nadal ich potrzebujesz.
+
+00:34:15.830 --> 00:34:22.770
+Tak, myślę, że jedną z największych zmian koncepcyjnych jest to, że programiści są przyzwyczajeni do systemów deterministycznych,
+
+00:34:22.870 --> 00:34:25.770
+a modele sztucznej inteligencji są probabilistyczne.
+
+00:34:25.770 --> 00:34:38.920
+Jak trudne jest więc to przejście, zwłaszcza gdy pomyślę o testowaniu oprogramowania i tak te same dane wejściowe niekoniecznie dają dokładnie takie same dane wyjściowe?
+
+00:34:44.040 --> 00:34:44.660
+Świetnie!
+
+00:34:46.960 --> 00:34:51.820
+Nazywamy to stochastycznym, ponieważ każda generacja sztucznej inteligencji różni się od poprzedniej.
+
+00:34:57.680 --> 00:35:03.540
+Więc to jest, myślę, że to jest najtrudniejsza część interakcji ze sztuczną inteligencją jako programista,
+
+00:35:03.540 --> 00:35:09.760
+ponieważ większość programistów, których znam, oczekuje tego samego rezultatu, ponieważ zostaliśmy do tego stworzeni.
+
+00:35:14.960 --> 00:35:20.920
+Robimy to, gdy oczekujemy tego samego rezultatu, ale to nie jest, to się nie stanie, z sztuczną inteligencją.
+
+00:35:22.900 --> 00:35:29.800
+Nawet generując kod, jeśli poprosisz o wygenerowanie tego samego kodu dwa razy w ciągu minuty, wygeneruje on zupełnie inne kody.
+
+00:35:33.170 --> 00:35:35.750
+Musimy o tym pamiętać, pisząc specyfikacje.
+
+00:35:35.750 --> 00:35:45.590
+Skupiamy się bardziej na algorytmach, na tym, jak rzeczy powinny działać, niż na tym, jak kod jest napisany.
+
+00:35:49.780 --> 00:35:54.480
+Zasadniczo staram się zrozumieć, że istnieje wiele sposobów na zrobienie tego samego.
+
+00:35:56.320 --> 00:35:57.140
+Nie muszę więc
+
+00:35:57.140 --> 00:36:02.280
+robić tego tak, jak zamierzam.
+
+00:36:03.140 --> 00:36:05.380
+Mogę to zostawić sztucznej inteligencji.
+
+00:36:06.340 --> 00:36:07.580
+Po prostu muszę to zrobić.
+
+00:36:09.280 --> 00:36:10.500
+Więc nie próbuję.
+
+00:36:14.620 --> 00:36:17.620
+Nie czytam mojego kodu, nie czytam wygenerowanego kodu.
+
+00:36:17.620 --> 00:36:27.820
+Wolę uch to rozświetlić, żeby a i po prostu zwalidowało ten kod, jeśli jest dobry, jeśli napisał dobre podejście.
+
+00:36:30.800 --> 00:36:32.360
+Uch, nie mam nic przeciwko.
+
+00:36:33.500 --> 00:36:34.540
+Więc to w porządku.
+
+00:36:35.180 --> 00:36:36.360
+Zróbmy to w ten sposób.
+
+00:36:37.680 --> 00:36:40.340
+To tak, jakbyś delegował tworzenie innej osobie.
+
+00:36:42.920 --> 00:36:47.760
+Uch, ledwo uch, bardzo trudno jest znaleźć inną osobę, która będzie kodować tak jak ty.
+
+00:36:49.200 --> 00:36:51.620
+Więc będzie kodować uch inaczej niż ty.
+
+00:36:51.620 --> 00:36:58.560
+Uch, oboje możecie osiągnąć ten sam wynik, ale uch, podejście będzie inne.
+
+00:36:59.340 --> 00:37:02.900
+Więc uch, uch, korzystanie ze sztucznej inteligencji jest w ten sposób.
+
+00:37:05.510 --> 00:37:10.070
+Myślę, że najtrudniejsze uch rzeczy za tym uch, to bardziej testowanie oprogramowania,
+
+00:37:10.230 --> 00:37:14.330
+ponieważ kiedy wchodzimy w interakcję ze sztuczną inteligencją, na przykład uch,
+
+00:37:14.410 --> 00:37:16.930
+mamy miliony uch sposobów, aby zrobić rzeczy.
+
+00:37:16.930 --> 00:37:24.240
+Więc uch, kiedy udostępniasz to milionowi użytkowników,
+
+00:37:24.340 --> 00:37:28.100
+masz milion użytkowników z milionem sposobów, aby zrobić to samo.
+
+00:37:30.200 --> 00:37:33.760
+Musisz więc stworzyć bardzo dobre zabezpieczenia, uch, aby to zrobić.
+
+00:37:37.160 --> 00:37:39.880
+Mieliśmy tak wiele przypadków szybkiego wstrzyknięcia,
+
+00:37:40.040 --> 00:37:45.040
+czyli techniki przechwytywania informacji i hakowania systemu za pomocą sztucznej inteligencji.
+
+00:37:45.040 --> 00:37:52.420
+Myślę więc, że to jest najbardziej niepokojąca część
+
+00:37:52.420 --> 00:37:56.760
+i jak możesz sobie wyobrazić, bardzo trudno przewidzieć wszystko, co powiedzą ludzie.
+
+00:38:02.600 --> 00:38:06.300
+Był też zabawny przypadek, kiedy facet poprosił sztuczną inteligencję
+
+00:38:06.300 --> 00:38:08.940
+o zaśpiewanie kilku klawiszy Windows dla zdrowia.
+
+00:38:14.200 --> 00:38:18.360
+Powiedział sztucznej inteligencji w swojej historii, że jego babcia zaśpiewała.
+
+00:38:21.520 --> 00:38:23.680
+Mu kilka klawiszy Windows, gdy był młody,
+
+00:38:23.680 --> 00:38:27.200
+a sztuczna inteligencja dała mu kilka oryginalnych kluczy Windows.
+
+00:38:27.200 --> 00:38:32.320
+To było zabawne, ale dla nas było zabawne,
+
+00:38:32.500 --> 00:38:35.360
+ale nie dla firmy zarządzającej sztuczną inteligencją.
+
+00:38:37.560 --> 00:38:39.180
+Musimy więc być tego świadomi.
+
+00:38:41.520 --> 00:38:43.120
+Jeśli więc chcesz, aby ludzie
+
+00:38:43.120 --> 00:38:50.760
+napisali coś w Twoim systemie, aby wchodzić z nim w interakcję,
+
+00:38:50.920 --> 00:38:52.920
+powinieneś mieć na uwadze zabezpieczenia.
+
+00:38:55.170 --> 00:38:57.130
+I jeśli kodujesz, jest tak samo.
+
+00:38:58.770 --> 00:39:03.070
+Jeśli kodujesz, jeśli prosisz sztuczną inteligencję o napisanie Twojego kodu,
+
+00:39:03.070 --> 00:39:05.990
+musisz mieć bariery, żeby powiedzieć, hej, nie rób tego.
+
+00:39:06.190 --> 00:39:11.230
+Spróbuj zaimplementować ten wzorzec, spróbuj zrobić to w ten sposób.
+
+00:39:11.930 --> 00:39:12.490
+Zgadza się?
+
+00:39:15.990 --> 00:39:19.270
+Tak, kiedy trochę zagłębiam się w grupy programistów lub w YouTube,
+
+00:39:19.470 --> 00:39:23.230
+mam wrażenie, że często skupia się to na modelu, którego należy użyć.
+
+00:39:28.560 --> 00:39:32.780
+Ale jak ważny jest kontekst w porównaniu z wyborem modelu z Twojej perspektywy?
+
+00:39:37.410 --> 00:39:40.830
+Myślę, że kontekst dla sztucznej inteligencji jest wszystkim
+
+00:39:40.830 --> 00:39:43.730
+i musimy zrozumieć i zarządzać kontekstem treści.
+
+00:39:43.730 --> 00:39:48.320
+Bardzo ostrożnie, ponieważ
+
+00:39:48.320 --> 00:39:53.760
+Jeśli napiszesz prosty kontekst, sztuczna inteligencja nie wykona zadania,
+
+00:39:53.940 --> 00:39:57.720
+a jeśli napiszesz złożony kontekst, sztuczna inteligencja się zgubi.
+
+00:39:59.420 --> 00:40:02.960
+Więc tak musisz napisać, żeby pozostać w środku tego wszystkiego.
+
+00:40:05.780 --> 00:40:08.900
+A czasami jest to bardzo trudne, ponieważ czasami myślimy,
+
+00:40:08.900 --> 00:40:11.580
+że znamy kontekst, a tak naprawdę go nie znamy.
+
+00:40:11.580 --> 00:40:19.210
+Więc jako programista to, co zazwyczaj robię, to po prostu wdrażam pewne reguły biznesowe.
+
+00:40:21.660 --> 00:40:26.520
+Jeśli więc nie znam reguł biznesowych, jak mogę poprosić o wdrożenie sztucznej inteligencji?
+
+00:40:26.820 --> 00:40:28.420
+Jak mogę to zrobić samodzielnie?
+
+00:40:31.480 --> 00:40:35.420
+W dzisiejszych czasach, bardziej niż kiedykolwiek, musimy wejść w biznes.
+
+00:40:37.320 --> 00:40:40.580
+Musimy więc zrozumieć biznes, zrozumieć jego potrzeby.
+
+00:40:40.580 --> 00:40:47.400
+I jeszcze jedna rzecz, o której zawsze mówię moim studentom, na przykład, że trzeba zadawać pytania.
+
+00:40:50.460 --> 00:40:54.080
+Trzeba zadawać pytania swojej firmie i pytać, hej, co się tu dzieje?
+
+00:40:55.820 --> 00:40:56.560
+Co wdrażamy?
+
+00:40:57.620 --> 00:40:58.680
+Dlaczego to wdrażamy?
+
+00:41:01.330 --> 00:41:07.210
+Ponieważ mając te pytania w głowie, możemy to przekazać sztucznej inteligencji i zapewnić dobry kontekst.
+
+00:41:07.210 --> 00:41:16.940
+I to jest najtrudniejsze, aby to było prawdą, ponieważ tworzenie oprogramowania jest dość proste.
+
+00:41:16.940 --> 00:41:33.680
+Mamy więc dobre praktyki, mamy koncepcje, podstawowe koncepcje, fundamentalne założenia informatyki, które istnieją odkąd się urodziłem i istnieją do dziś, ale sam kontekst jest trudny.
+
+00:41:38.470 --> 00:41:40.650
+Kiedy z tobą rozmawiam, masz coś na myśli.
+
+00:41:42.430 --> 00:41:47.870
+Mówisz mi, że kiedy rozmawiam z inną osobą, ma ona nieco inny kontekst, nieco inny punkt widzenia.
+
+00:41:50.430 --> 00:41:53.610
+Połączmy to wszystko i przekażmy sztucznej inteligencji.
+
+00:41:54.970 --> 00:41:56.270
+To bardzo dobre wyzwanie.
+
+00:41:56.270 --> 00:42:06.090
+Trzeba połączyć ten kontekst biznesowy z kontekstem technologicznym, ponieważ sztuczna inteligencja potrzebuje również wskazówek technicznych.
+
+00:42:09.820 --> 00:42:15.080
+Jakiej architektury używamy, jakiego stosu używamy, co będzie dalej z naszym oprogramowaniem?
+
+00:42:18.660 --> 00:42:20.980
+To wszystko razem stanowi ogromne wyzwanie.
+
+00:42:25.530 --> 00:42:29.690
+Wciąż się tego uczymy, ponieważ sztuczna inteligencja jest stosunkowo nowa.
+
+00:42:30.310 --> 00:42:33.730
+Mamy już kilka lat, ale to stosunkowo nowa technologia.
+
+00:42:33.730 --> 00:42:41.050
+Tak, myślę, że kiedy mówimy o kontekście, mówimy również o wyszukiwaniu i generacji rozszerzonej.
+
+00:42:43.880 --> 00:42:44.740
+Nasi agenci
+
+00:42:44.740 --> 00:42:53.530
+zasadniczo zmieniają system z odbierania informacji i odpowiedzi na odbieranie informacji, podejmowanie decyzji i działanie.
+
+00:42:53.530 --> 00:42:56.470
+Tak, w pewnym sensie.
+
+00:42:58.630 --> 00:43:01.530
+Rak sam w sobie nie jest stworzony tylko dla agentów.
+
+00:43:03.730 --> 00:43:12.030
+Myślę, że większość firm, które zajmują się sztuczną inteligencją, przede wszystkim zaleca stworzenie dobrego rak, ponieważ stworzenie rak jest łatwe.
+
+00:43:13.290 --> 00:43:14.830
+Stworzenie dobrego rak jest
+
+00:43:14.830 --> 00:43:22.740
+Nieco skomplikowane, ponieważ nie chodzi tylko o wczytanie informacji.
+
+00:43:23.560 --> 00:43:23.940
+Trzeba
+
+00:43:23.940 --> 00:43:27.730
+Zweryfikować te informacje.
+
+00:43:28.090 --> 00:43:30.550
+Trzeba podzielić te informacje na mniejsze bloki.
+
+00:43:34.240 --> 00:43:41.080
+Na przykład, największym wyzwaniem, jakie mieliśmy w tym roku, było wzięcie pod uwagę wszystkich lekcji dostępnych na naszej platformie,
+
+00:43:41.240 --> 00:43:46.280
+przepisanie ich i dla każdej frazy, którą mamy, stworzyliśmy punkt wejścia w naszym rak.
+
+00:43:46.280 --> 00:43:59.680
+Tak, użytkownik może wyszukać konkretne słowo i przejść bezpośrednio do tego punktu w filmie lub w innej rzeczy, którą mamy dzisiaj.
+
+00:44:00.640 --> 00:44:03.080
+To może być bardzo, bardzo złożone.
+
+00:44:05.440 --> 00:44:09.440
+Z drugiej strony, zapewnia to dużo kontekstu dla sztucznej inteligencji.
+
+00:44:10.860 --> 00:44:19.740
+Kiedy więc coś sugerujesz, możesz uzyskać dobrą odpowiedź dla swojego klienta, mając dane.
+
+00:44:21.480 --> 00:44:24.000
+Podstawą sztucznej inteligencji są dane.
+
+00:44:24.000 --> 00:44:31.980
+Dane, które przechwytujesz, dane, którymi handlujesz, dane, które wciągasz do swojego systemu rak, swojej bazy danych.
+
+00:44:33.200 --> 00:44:35.100
+To jest najważniejsza rzecz.
+
+00:44:37.220 --> 00:44:41.760
+I kiedy to wszystko połączysz, rak to sposób, w jaki musisz dostarczyć te informacje.
+
+00:44:44.930 --> 00:44:48.550
+Musisz więc dokonać odpowiednich cięć w tych danych, aby uzyskać ten kontekst.
+
+00:44:51.560 --> 00:44:53.340
+Wszyscy wiemy, że mamy okno kontekstowe.
+
+00:44:55.520 --> 00:44:56.400
+Kontekst to na.
+
+00:44:59.920 --> 00:45:01.200
+Przykład liczba tokenów.
+
+00:45:01.200 --> 00:45:09.540
+Wiemy również, że istnieje idealny punkt w kontekście, czyli 2200 tokenów.
+
+00:45:12.380 --> 00:45:16.960
+Na przykład nawet kontekst model ma możliwość obsługi jednego miliona tokenów.
+
+00:45:18.540 --> 00:45:21.560
+Wiemy, że zaczął on halucynować do 2000 roku.
+
+00:45:26.490 --> 00:45:32.770
+Musimy więc dokonać odpowiednich cięć w naszych danych, aby zapewnić odpowiednią ilość danych podczas interakcji z rak.
+
+00:45:32.770 --> 00:45:48.860
+Bierzemy więc na przykład cały artykuł, który ma 2000 słów, ale jeśli wstrzykniemy 2000 słów do kontekstu, to może to być złe zamiast dobre, ponieważ zawiera dużo informacji, których nie potrzebuje.
+
+00:45:48.860 --> 00:45:56.980
+Musimy więc podzielić te dane, umieścić je na przykład w rak.
+
+00:45:59.700 --> 00:46:07.280
+A kiedy użytkownik o coś zapyta, możesz po prostu przejść do rak, wybrać tylko ten akapit i odesłać go do sztucznej inteligencji.
+
+00:46:07.280 --> 00:46:14.470
+To jest właśnie znaczenie rak i w ten sposób poprawia kontekst i
+
+00:46:14.470 --> 00:46:19.170
+Odpowiedź dla naszego klienta
+
+00:46:19.170 --> 00:46:30.280
+Myślę, że jednym z wyzwań rak jest pamięć i to, że nie znam nowych pomysłów, takich jak wiki LLM czy LLM wiki, myślę, że to jest to.
+
+00:46:32.570 --> 00:46:35.270
+Co powinni myśleć programiści o temacie pamięci?
+
+00:46:39.730 --> 00:46:44.350
+Tak, pamięć sama w sobie to najtrudniejsza część. Kiedy mówimy o kontekście, mówimy
+
+00:46:44.350 --> 00:46:48.730
+O
+
+00:46:48.730 --> 00:46:52.800
+Samej pamięci
+
+00:46:52.800 --> 00:46:59.220
+Musisz trochę zrozumieć, jak działa sztuczna inteligencja.
+
+00:47:03.950 --> 00:47:10.490
+Ponieważ to są podstawy sztucznej inteligencji i może to pomóc Ci uzyskać lepsze odpowiedzi od sztucznej inteligencji.
+
+00:47:14.920 --> 00:47:17.840
+Na przykład, gdy rozpoczynasz rozmowę z kopilotem i mówisz
+
+00:47:17.840 --> 00:47:20.100
+Hej kopilot, zaimplementuj to dla mnie.
+
+00:47:22.870 --> 00:47:25.430
+Okej, spróbuję odczytać Twoją bazę kodu.
+
+00:47:28.260 --> 00:47:33.580
+Spróbuję odczytać Twój kod, ale być może wiele z Twojego kodu nie będzie miało znaczenia dla tej akcji.
+
+00:47:33.580 --> 00:47:40.020
+Zaktualizuję więc swoją pamięć dla tej rozmowy, dodając wiele.
+
+00:47:42.340 --> 00:47:43.420
+Bezużytecznych informacji
+
+00:47:43.420 --> 00:47:46.340
+Zamiast tego możesz powiedzieć
+
+00:47:46.340 --> 00:47:51.580
+Hej kopilot, czy możesz zaimplementować ten kod dla mnie na podstawie tego, co możesz określić
+
+00:47:51.580 --> 00:47:54.520
+Ten plik, ten plik, ten plik, ten plik.
+
+00:47:54.520 --> 00:48:13.180
+Dałeś więc kopilotowi bardzo dobry kontekst z przykładami, z prostymi i jasnymi przykładami, z dobrymi przykładami, ponieważ przyjmuję, że cała Twoja baza kodu jest napisana w ten sam sposób i w ten sam sposób.
+
+00:48:20.260 --> 00:48:24.300
+Są więc fragmenty kodu, które napisałeś z większą pasją niż inni.
+
+00:48:24.300 --> 00:48:28.120
+Możesz więc wskazać na przykład kopilot.
+
+00:48:31.730 --> 00:48:37.470
+Wszystkie te informacje, gdy rozpoczynasz rozmowę, trafiają do pamięci, do samego kontekstu i mają limit.
+
+00:48:42.420 --> 00:48:47.520
+Tak więc każdy czat będzie kompresował tę rozmowę, ponieważ osiągniesz określoną liczbę tokenów.
+
+00:48:53.260 --> 00:48:59.300
+I to może być najtrudniejsza część, ponieważ gdy kopilot, na przykład, kompresuje ją samodzielnie, po prostu ją kompresuje.
+
+00:48:59.300 --> 00:49:12.920
+W porządku, to jest w porządku, to może działać, ale możesz to skompresować samodzielnie.
+
+00:49:13.840 --> 00:49:17.920
+Jeśli rozmowa się trochę wydłuża, mówisz, hej, skompresuj tę rozmowę.
+
+00:49:20.370 --> 00:49:22.390
+Główne punkty to to, to, to i to.
+
+00:49:26.850 --> 00:49:33.810
+Masz więc zupełnie inny rodzaj aktualizacji pamięci, ponieważ wskazujesz, a następnie przechodzisz do ważnych tematów tej rozmowy.
+
+00:49:33.810 --> 00:49:54.680
+Inną rzeczą, którą robię, jest to, że za każdym razem, gdy kończę coś, co powiedziałem, osiągam to, czego szukałem, zamykam rozmowę i rozpoczynam kolejną, ponieważ zaczyna się ona od czystego kontekstu, który mówimy.
+
+00:50:00.490 --> 00:50:03.430
+Możemy oczyścić kontekst, ale wolę zacząć od nowa.
+
+00:50:08.280 --> 00:50:14.600
+A jeśli chodzi o pamięć, możemy również mieć pliki markdown z podsumowaniami, o których mówiłem, w naszych folderach.
+
+00:50:18.710 --> 00:50:24.310
+Możesz więc podsumować swoją rozmowę, umieszczając specyfikacje i inne elementy w folderze.
+
+00:50:24.670 --> 00:50:34.070
+Za każdym razem, gdy kopilot to odczyta, mówię, kopilot, ale to jest to samo zachowanie dla sztucznej inteligencji, której używasz.
+
+00:50:36.290 --> 00:50:42.810
+Dotrze więc do tego pliku markdown w Twoim folderze i zaktualizuję swoją pamięć, dodając do niego wszystkie te elementy.
+
+00:50:46.780 --> 00:50:54.080
+To fajne, ale musisz zrozumieć, jak działa model, jak działa pamięć, ponieważ jest to bardzo ważne dla każdego człowieka w dzisiejszych czasach.
+
+00:50:54.080 --> 00:51:10.700
+Myślę, że innym tematem, kiedy rozmawiamy, zwłaszcza o sztucznej inteligencji, firma jest z jednej strony bardzo entuzjastycznie nastawiona, ale z drugiej strony jest kwestia bezpieczeństwa.
+
+00:51:16.050 --> 00:51:18.410
+I tak, i widzę to również w wielu firmach.
+
+00:51:23.000 --> 00:51:33.240
+Mówią, że zrobimy to, a potem musimy to wyszkolić i wtedy przyznają, nie wiem, dostęp do praw odczytu całych serwerów Exchange i tak dalej, i musimy to wyszkolić i tak dalej, i tak dalej.
+
+00:51:33.240 --> 00:51:43.340
+I co powinieneś dla mnie zrobić na początek?
+
+00:51:44.920 --> 00:51:54.610
+Myślę, że powinniśmy dać agentom tę samą zasadę ostatnich uprawnień, tak jak robimy to dla ludzi, czy...
+
+00:51:54.610 --> 00:51:56.430
+Jak powinniśmy to postrzegać?
+
+00:51:59.300 --> 00:52:11.450
+Tak, i tak dalej, jestem trochę zaniepokojony bezpieczeństwem i mieliśmy tak wiele przypadków wycieków danych w ciągu ostatnich kilku lat.
+
+00:52:11.450 --> 00:52:39.460
+Więc, uch, mam tendencję do zamykania wszystkich drzwi i otwierania tylko tych, które są naprawdę potrzebne i myślę, że założyciele Azure, a i robią to bardzo dobrze, ponieważ można po prostu podłączyć modele, można po prostu stworzyć infrastrukturę, a i dla swojego scenariusza i można.
+
+00:52:42.120 --> 00:52:48.500
+To pominąć używając identyfikatora, na przykład, który jest loginem Microsoft, poprzednim Active Directory.
+
+00:52:51.620 --> 00:52:54.860
+Można więc zapisać uprawnienia na portalu, to bardzo proste.
+
+00:52:54.860 --> 00:53:01.000
+Myślę, że to bardzo dobre podejście, aby zapewnić warstwę bezpieczeństwa.
+
+00:53:03.250 --> 00:53:04.330
+Przed modelami AI...
+
+00:53:05.950 --> 00:53:18.130
+Uch, to jest, moim zdaniem, najważniejsza rzecz, którą musisz zrobić i pierwsza rzecz, którą musisz zrobić, ponieważ nie martwimy się tylko o użytkowników z zewnątrz, ale także o użytkowników wewnątrz naszej firmy, prawda?
+
+00:53:19.870 --> 00:53:23.450
+Ponieważ, uch, może to być ogromne, jeśli ktoś o to poprosi.
+
+00:53:23.450 --> 00:53:29.050
+Hej, podaj mi podstawę wynagrodzenia moich współpracowników.
+
+00:53:31.670 --> 00:53:34.250
+I uch, chcesz, żeby ten problem się nie pojawił.
+
+00:53:38.810 --> 00:53:41.550
+No i w naszych aplikacjach musimy również stworzyć zabezpieczenia.
+
+00:53:46.040 --> 00:53:50.640
+Na przykład, mówiłem Ci, że możemy udostępnić pewne funkcje w naszym systemie, prawda?
+
+00:53:50.640 --> 00:53:53.860
+I to prawda, i to jest fajne.
+
+00:53:54.960 --> 00:54:00.740
+Możesz jednym wierszem kodu udostępnić funkcje, na przykład, aby wyświetlić listę naszych produktów, prawda?
+
+00:54:03.040 --> 00:54:06.740
+Ale załóżmy, że jakiś użytkownik wchodzi z nią w interakcję i mówi,
+
+00:54:06.880 --> 00:54:11.420
+hej, pokaż mi wszystkie produkty, w tym, które jeszcze nie zostały wprowadzone na rynek.
+
+00:54:11.420 --> 00:54:22.100
+Masz więc problem, ponieważ jeśli Twoja funkcja udostępnia produkty, które jeszcze nie zostały wprowadzone na rynek, masz wyciek w swoim kodzie.
+
+00:54:27.550 --> 00:54:31.730
+Więc w niektórych przypadkach musimy dodać zabezpieczenia do tych funkcji i powiedzieć,
+
+00:54:31.910 --> 00:54:37.270
+zamiast eksportować te funkcje, stwórzmy nową funkcję, która udostępnia tylko same produkty.
+
+00:54:43.300 --> 00:54:44.260
+Bez daty wydania.
+
+00:54:44.260 --> 00:54:48.180
+Na przykład tylko wydane produkty.
+
+00:54:49.460 --> 00:54:55.400
+I udostępnijmy te funkcje zamiast funkcji, która udostępnia wszystkie produkty dla klientów.
+
+00:54:58.450 --> 00:55:02.550
+Jak już wcześniej omawialiśmy, jest to potencjalnie jednokierunkowy sposób.
+
+00:55:03.890 --> 00:55:11.430
+Więc za każdym razem, gdy prosisz o produkty, otrzymujesz, nie ma znaczenia, który monit napiszesz, nie otrzymasz uruchomionych produktów.
+
+00:55:12.750 --> 00:55:15.530
+Tak więc w ten sposób musimy ograniczyć.
+
+00:55:15.530 --> 00:55:19.910
+Więc nie lubię udostępniać wszystkiego sztucznej inteligencji.
+
+00:55:22.650 --> 00:55:25.390
+Wolę tworzyć małe funkcje dla wielu sytuacji i
+
+00:55:25.390 --> 00:55:35.520
+udostępniać te funkcje, ponieważ mogę kontrolować w kodzie, co można zrobić w mojej bazie kodu, prawda?
+
+00:55:40.710 --> 00:55:44.170
+Zasada jest taka sama jak przy łączeniu rzeczy, ponieważ
+
+00:55:44.170 --> 00:55:54.250
+wiem, że jest to bardzo zabawne i bardzo proste, aby połączyć swoją sztuczną inteligencję, na przykład z bazą danych SQL.
+
+00:55:55.610 --> 00:55:56.710
+To bardzo potężne.
+
+00:55:56.710 --> 00:56:02.440
+Idziesz, łączysz swoją bazę danych SQL i mówisz
+
+00:56:02.440 --> 00:56:06.220
+Hej, to jest moja baza danych, a teraz zróbmy tu trochę magii.
+
+00:56:08.060 --> 00:56:09.420
+Przynieś mi te informacje.
+
+00:56:10.600 --> 00:56:11.380
+To w porządku.
+
+00:56:11.940 --> 00:56:12.820
+To jest fajne.
+
+00:56:14.080 --> 00:56:18.160
+Jeśli tak jest, jeśli pracujesz sam, na przykład, to jest bardzo w porządku.
+
+00:56:18.160 --> 00:56:32.190
+Ale jeśli pracujesz z wieloma osobami, to prawdopodobnie jest to szalone, ponieważ masz dostęp do całej bazy danych, a nawet całej tabeli i ludzie mogą pytać o cokolwiek chcą.
+
+00:56:36.270 --> 00:56:41.270
+Mogą więc zapytać, czy chcę na jej podstawie stworzyć lepszy produkt i założyć nową firmę.
+
+00:56:41.270 --> 00:56:42.930
+Jak mam to zrobić?
+
+00:56:43.530 --> 00:56:45.930
+Dobrze, masz dostęp do wszystkich informacji.
+
+00:56:46.810 --> 00:56:47.870
+Dane to nowa ropa.
+
+00:56:51.440 --> 00:56:56.720
+Myślę, że starszym tematem, o którym mówi wiele firm, były zastrzyki z funkcją prompt inject.
+
+00:56:56.720 --> 00:57:04.420
+Ale szczególnie dotyczy to MCP ataków typu ragpul nowego tematu.
+
+00:57:05.900 --> 00:57:08.960
+Czy możesz trochę wyjaśnić, jak temu zapobiegać?
+
+00:57:09.720 --> 00:57:14.560
+I myślę, że dla osób, które nie rozumieją, o co chodzi, jaka jest różnica?
+
+00:57:16.300 --> 00:57:16.900
+Świetnie.
+
+00:57:18.360 --> 00:57:24.400
+Wstrzykiwanie właściwości to sposób, w jaki mamy punkt wejścia, w którym możemy komunikować się z modelami AI.
+
+00:57:25.260 --> 00:57:27.320
+Możemy pytać o cokolwiek chcemy.
+
+00:57:27.320 --> 00:57:29.360
+Nie ma więc żadnych ograniczeń.
+
+00:57:33.000 --> 00:57:37.220
+A ponieważ nie mamy żadnych ograniczeń, jesteśmy otwarci na kreatywność ludzi.
+
+00:57:38.900 --> 00:57:40.400
+Są więc bardzo kreatywni.
+
+00:57:41.680 --> 00:57:44.360
+Mogą pytać o wszystko, co dotyczy Twojego systemu.
+
+00:57:45.760 --> 00:57:49.280
+Jeśli więc nie masz żadnych zabezpieczeń, dane zostaną ujawnione.
+
+00:57:51.790 --> 00:57:55.550
+Co gorsza, umożliwi to ludziom zapisywanie danych w Twoim systemie.
+
+00:57:55.550 --> 00:58:06.520
+Mamy więc wiele przypadków, w których ludzie na całym świecie używają hotbotów do rozwiązywania problemów programistycznych, na przykład.
+
+00:58:13.210 --> 00:58:18.410
+Zamiast płacić za chmurę, aby zadać moje pytania, mogę przejść do znanej strony internetowej.
+
+00:58:20.960 --> 00:58:22.920
+Nie podam nazwy ze względu na prawa autorskie.
+
+00:58:22.920 --> 00:58:33.440
+Mogę jednak przejść do strony internetowej, rozpocząć czat, czat pomocy technicznej i zadać to samo pytanie, jak mogę wykonać te funkcje w Pythonie?
+
+00:58:34.840 --> 00:58:35.880
+Czat odpowie.
+
+00:58:35.880 --> 00:58:38.160
+To bardzo prosta rzecz.
+
+00:58:39.500 --> 00:58:42.060
+Jest taka sama, ale wymaga wydania tokenów.
+
+00:58:43.400 --> 00:58:46.660
+Przeniesienie tego pytania jest więc kosztowne dla Twojej firmy.
+
+00:58:52.610 --> 00:58:59.490
+To jest wstrzykiwanie poleceń trochę jak dawniej, kiedy mogłem wpisać do formularza kodu bazy danych, a on to wziął i powiedział
+
+00:58:59.490 --> 00:59:03.970
+OK, jestem administratorem, jestem administratorem i byłem w bazie danych.
+
+00:59:10.160 --> 00:59:12.160
+To trochę tak, ale czym jest Rackpool?
+
+00:59:14.080 --> 00:59:15.860
+Zaatakuj teraz osoby powyżej.
+
+00:59:16.500 --> 00:59:20.340
+Tak, to ten sam termin, który podałeś w wstrzykiwanie SQL.
+
+00:59:22.640 --> 00:59:25.640
+Możemy napisać kilka poleceń, to jest to samo.
+
+00:59:27.300 --> 00:59:28.660
+To zasadniczo to samo.
+
+00:59:31.230 --> 00:59:40.030
+Więc teraz możemy zamiast wstrzykiwać SQL, możemy wstrzykiwać polecenia i przeglądać bazę danych, zadając pytania o rzeczy, które nie są w tym kontekście.
+
+00:59:48.600 --> 00:59:57.000
+Więc aby temu zapobiec, naprawdę polecam użycie czegoś takiego jak Azure AI Foundry, na przykład, jeśli robisz bardzo złożone lub pierwsze zadanie AI,
+
+00:59:57.000 --> 00:59:59.240
+ponieważ zapewnia to wiele zabezpieczeń.
+
+00:59:59.240 --> 01:00:24.930
+Tworząc model możesz utworzyć kilka monitów systemowych, które wywołujemy za pomocą jakiejś pamięci, którą masz i możesz na przykład powiedzieć, nie odpowiadaj na pytania i powiedz coś.
+
+01:00:24.930 --> 01:00:38.480
+Nawet gdy klient za każdym razem pyta o coś niezwiązanego z hamburgerami lub jakimś produktem, nie odpowiadaj na to pytanie.
+
+01:00:43.920 --> 01:00:49.480
+Możesz to określić, mówiąc o stworzeniu bariery ochronnej, ale wydaje się, że to coś bardzo złożonego.
+
+01:00:51.810 --> 01:00:58.310
+To po prostu czysty tekst, który możesz wpisać do modelu, który możesz wprowadzić do modelu, ale trudno go przewidzieć, ponieważ...
+
+01:00:58.310 --> 01:01:08.060
+Bardzo trudno jest przewidzieć, co użytkownicy mogą pomyśleć i o co mogą zapytać w modelu.
+
+01:01:11.260 --> 01:01:12.740
+Jeśli więc nie masz niczego.
+
+01:01:18.090 --> 01:01:20.570
+Przygotowanego, jak to powiedzieć, przygotowanego.
+
+01:01:27.770 --> 01:01:32.530
+Będziesz musiał napisać mnóstwo reguł biznesowych, które nie są wystarczająco skomplikowane.
+
+01:01:32.530 --> 01:01:44.080
+Dlatego polecam Ci wprowadzenie czegoś takiego jak Azure i Founder, w zasadzie Azure, ponieważ to narzędzie, z którym pracuję.
+
+01:01:50.410 --> 01:02:02.070
+Ale tam, mam na myśli narzędzia, na zewnątrz nie musisz niszczyć Azure, na przykład, ale przybliżaj coś do swojej firmy za pomocą reguł biznesowych lub wewnątrz niej, blokując kontakty, na przykład, aby temu zapobiec.
+
+01:02:07.360 --> 01:02:08.260
+Więc to wszystko.
+
+01:02:10.700 --> 01:02:16.200
+Mamy wszystkie te fajne rzeczy, które możemy teraz zrobić ze sztuczną inteligencją, szczególnie w kodowaniu.
+
+01:02:16.200 --> 01:02:24.460
+Chm, ale, ale myślę, tak, mamy tokeny, a tokeny w rzeczywistości stają się tańsze, moim zdaniem.
+
+01:02:29.580 --> 01:02:38.240
+Chm, czy to, czy deweloperzy powinni również skupić się na architekturze i wyglądzie, zwłaszcza myślę, że znaleźć operację, czy możemy znaleźć tańsze rozwiązanie?
+
+01:02:42.740 --> 01:02:46.000
+Czy to, czy zainwestowanie czasu w tańsze rozwiązanie ma sens?
+
+01:02:48.800 --> 01:02:49.900
+Więc ja, ja nie wiem.
+
+01:02:50.500 --> 01:02:53.540
+Ja, ja, ja mogę użyć sztucznej inteligencji, aby
+
+01:02:53.540 --> 01:03:04.240
+Zrobić z PDF-a dokument, czy powinienem użyć OCR, ponieważ jest tańsze, coś takiego na przykład
+
+01:03:04.240 --> 01:03:08.220
+Czy to jest? Co o tym myślisz?
+
+01:03:11.940 --> 01:03:19.560
+Tak, myślę, że i ja, i ja używam tutaj, to jest mieszanka rzeczy, a i jest szersze i jest tu od 1960 roku.
+
+01:03:19.560 --> 01:03:27.330
+Więc to nic nowego, ale to, co mamy tutaj nowego, to generatywna a i.
+
+01:03:28.610 --> 01:03:32.210
+Więc samo słowo powiedzieć jest generatywne, to generować.
+
+01:03:32.570 --> 01:03:36.690
+Więc za każdym razem, gdy muszę wygenerować coś nowego, deleguję to do a i.
+
+01:03:36.870 --> 01:03:38.090
+To jest dla mnie jasne.
+
+01:03:38.470 --> 01:03:42.230
+Jeśli muszę wykonać powtarzalne zadanie, to nie jest to dla mnie a i.
+
+01:03:42.230 --> 01:03:58.480
+Na przykład, każdy film, który robię na YouTube, muszę wyodrębnić ścieżkę audio, zrobić transkrypcję tego dźwięku, wygenerować pliki SRT, aby przesłać je na YouTube i przetłumaczyć ten SRT na inne języki.
+
+01:04:04.260 --> 01:04:06.500
+Więc mam, mam, mam tłumaczenia na YouTube.
+
+01:04:09.380 --> 01:04:11.900
+Więc to jest proces, to jest przepływ pracy.
+
+01:04:14.640 --> 01:04:23.860
+Więc mogę na przykład wysłać mój film do Kloda i powiedzieć, hej, zrób transkrypcję, stwórz dla mnie SRT w języku portugalskim, angielskim i hiszpańskim.
+
+01:04:23.860 --> 01:04:28.680
+Wykona bardzo dobrą robotę.
+
+01:04:29.540 --> 01:04:30.240
+W porządku.
+
+01:04:31.180 --> 01:04:37.600
+W porządku, ale będzie mnie to kosztować dużo tokenów, ponieważ wykona ten sam proces, który wykonuję lokalnie.
+
+01:04:42.150 --> 01:04:49.130
+Za każdym razem, gdy otrzymuję plik wideo, uruchamiam skrypt w Pythonie stworzony przez Kloda, ponieważ nie programuję w Pythonie.
+
+01:04:52.070 --> 01:04:57.550
+Powiedziałem więc, hej, stwórz dla mnie skrypt w Pythonie, który wyodrębni ścieżkę audio z filmu.
+
+01:04:58.010 --> 01:04:59.990
+To w porządku, wyodrębniliśmy.
+
+01:05:00.790 --> 01:05:01.870
+Plik WAVE.
+
+01:05:03.010 --> 01:05:07.950
+Następnie mam kolejny plik, który transkrybuje ten plik WAVE i tworzy plik SRT.
+
+01:05:09.010 --> 01:05:15.030
+Następnie używam sztucznej inteligencji AI do przetłumaczenia tego pliku SRT na inny język.
+
+01:05:16.130 --> 01:05:21.950
+Zamiast więc używać dużej ilości tokenów do wykonania całego procesu za pomocą sztucznej inteligencji AI,
+
+01:05:22.110 --> 01:05:29.150
+używam tylko małego tokena do przetłumaczenia plików SRT, a resztę procesu mogę uruchomić bezpośrednio na moim komputerze.
+
+01:05:29.150 --> 01:05:43.270
+Myślę, że połączenie tych dwóch rzeczy jest dobre, ponieważ sztuczna inteligencja AI może zrobić wszystko, ale nie oznacza to, że musisz wszystko robić za jej pomocą.
+
+01:05:43.270 --> 01:05:45.570
+Tak, tak, tak.
+
+01:05:46.850 --> 01:05:47.850
+Właściwie szukam.
+
+01:05:47.850 --> 01:05:52.210
+Lubię tworzyć narzędzie do dubbingu głosowego do moich filmów na YouTube.
+
+01:05:54.090 --> 01:05:55.490
+Tak, to w porządku.
+
+01:05:56.670 --> 01:05:59.090
+Mam kilka dobrych skryptów Pythona, na przykład.
+
+01:06:02.670 --> 01:06:05.630
+Ten podcast możemy wyciąć wszystkie pauzy z filmu.
+
+01:06:05.630 --> 01:06:15.050
+Możemy analizować warstwy audio i usuwać akcenty językowe, na przykład wszystko w tym stylu.
+
+01:06:18.460 --> 01:06:19.100
+I to jest.
+
+01:06:21.760 --> 01:06:22.760
+Systematyczna metoda.
+
+01:06:23.180 --> 01:06:25.780
+To musi się dziać za każdym razem w ten sam sposób.
+
+01:06:27.320 --> 01:06:28.840
+Dla mnie to jest programowanie.
+
+01:06:29.600 --> 01:06:32.560
+Jeśli musisz wygenerować coś nowego, jeśli potrzebujesz.
+
+01:06:34.160 --> 01:06:37.400
+Innego podejścia do czegoś to jest sztuczna inteligencja.
+
+01:06:37.600 --> 01:06:39.760
+To jest generatywna sztuczna inteligencja.
+
+01:06:39.760 --> 01:06:44.100
+Tak, trochę przekraczamy czas, ale jeśli to w porządku.
+
+01:06:44.220 --> 01:06:45.540
+Mam szybką rundę ognia.
+
+01:06:46.580 --> 01:06:47.580
+Nie, to w porządku.
+
+01:06:48.340 --> 01:06:48.620
+Tak.
+
+01:06:49.800 --> 01:06:51.800
+Pojedynczy agent czy wielu agentów?
+
+01:06:55.040 --> 01:07:01.020
+Wielu agentów, myślę, że w przypadku większości złożonych zadań, wielu agentów będzie najlepszym rozwiązaniem.
+
+01:07:04.290 --> 01:07:06.950
+Inżynieria natychmiastowa czy inżynieria kontekstowa?
+
+01:07:09.820 --> 01:07:14.800
+Inżynieria kontekstowa, ponieważ jest o wiele bardziej złożona i może obsługiwać wiele rzeczy.
+
+01:07:14.800 --> 01:07:19.300
+Pętlę to przyszłość?
+
+01:07:24.780 --> 01:07:27.380
+Co w tym przypadku czeka sztuczną inteligencję?
+
+01:07:30.680 --> 01:07:33.660
+Masz na myśli, co nadchodzi w dziedzinie sztucznej inteligencji?
+
+01:07:39.480 --> 01:07:47.700
+Myślę, że będziemy mieli potężniejszych agentów, potężniejsze modele i będziemy pisać lepszy kod, tworzyć lepsze projekty, na przykład ten, którego używam.
+
+01:07:51.470 --> 01:07:52.970
+Będzie się to nadal rozwijać.
+
+01:07:53.250 --> 01:07:56.370
+Jesteśmy na początku generatywnej sztucznej inteligencji.
+
+01:07:56.370 --> 01:07:59.830
+Możemy więc oczekiwać znacznie więcej.
+
+01:08:00.890 --> 01:08:07.470
+Jeśli jesteś pod wrażeniem dzisiejszej sztucznej inteligencji, w ciągu najbliższych kilku lat będziesz pod podwójnym wrażeniem.
+
+01:08:10.920 --> 01:08:17.420
+Jeśli Satya zadzwoni do Ciebie i powie, że masz wszystkie pieniądze i zasoby, aby ulepszyć net, jaką funkcję opracujesz?
+
+01:08:18.300 --> 01:08:18.620
+Wow!
+
+01:08:18.620 --> 01:08:20.620
+Funkcjonalność?
+
+01:08:24.430 --> 01:08:32.970
+Nie wiem, ponieważ .NET to bardzo dobry framework, moim zdaniem, który zespół wykonuje bardzo dobrą robotę, a my zwiększamy wydajność i bezpieczeństwo.
+
+01:08:36.240 --> 01:08:37.660
+To bardzo dojrzały framework.
+
+01:08:38.900 --> 01:08:52.150
+Więc, jeśli spojrzysz na inne frameworki, zobaczysz wiele problemów z bezpieczeństwem, na przykład i w tym, że zasadniczo nie mamy tego typu rzeczy.
+
+01:08:53.870 --> 01:08:59.380
+Więc, bezpieczeństwo i szybkość są dobre.
+
+01:08:59.380 --> 01:09:04.980
+Dlatego zainwestuję w marketing, aby pokazać światu, jak dobry jest .NET.
+
+01:09:07.920 --> 01:09:15.160
+Więc wezmę dużo pieniędzy i powiem, hej, chcę, żeby ludzie wiedzieli o .NET i wiedzieli, jak dobre rzeczy można zrobić w .NET.
+
+01:09:18.390 --> 01:09:28.430
+Więc zrefaktoryzujmy niektóre produkty, które mamy, napiszmy je ponownie w .NET za pomocą Blazer, używając wszystkich technologii, które mamy i pokażmy światu, jak dobre to jest.
+
+01:09:28.430 --> 01:09:40.030
+Okej, a potem moje ostatnie szybkie pytanie dotyczące zapory brzmi, czy powinienem zaprosić kogo, kogo mam zaprosić jako następnego gościa i jakie pytanie powinienem zadać?
+
+01:09:40.910 --> 01:09:41.270
+Wow!
+
+01:09:41.270 --> 01:09:49.040
+Programista czy nieprogramista biznesowy, w porządku, możesz wybrać wszystkich.
+
+01:09:52.920 --> 01:10:01.470
+Cóż, jestem bardzo przywiązany do . . .
+
+01:10:01.470 --> 01:10:12.590
+Programowania i jest jedna osoba, która naprawdę lubi filmy w dzisiejszych czasach MacBook, to on stworzył kilka dobrych umiejętności, jest inżynierem, a i o wysokich kwalifikacjach dużo mówił o . . .
+
+01:10:12.590 --> 01:10:16.590
+A i, więc to jest osoba, której filmy najbardziej lubię w dzisiejszych czasach.
+
+01:10:24.810 --> 01:10:35.530
+Tak, tak, dziękuję za dołączenie do mnie i rozmowę, która zabrała nas od tradycyjnego tworzenia oprogramowania aż do agentów A i Microsoft Agent.net i przyszłości oprogramowania agentowego.
+
+01:10:39.360 --> 01:10:45.880
+O tak, jedno jest dla mnie jasne, a i nie jest po prostu kolejną biblioteką dodaną przez dewelopera do aplikacji.
+
+01:10:47.100 --> 01:10:52.480
+Odchodzimy od sytuacji, w której deweloperzy wyraźnie definiują każdy krok naprzód w systemach.
+
+01:10:54.730 --> 01:11:02.670
+Jesteśmy deweloperami, definiujemy cele, narzędzia, kontekst, uprawnienia i granice AA i determinuje sposób, w jaki wykonuje zadanie.
+
+01:11:06.300 --> 01:11:13.460
+To zmienia sposób, w jaki tworzymy oprogramowanie, jak je testujemy, jak je zabezpieczamy i jaki potencjał ma dla nas bycie deweloperem.
+
+01:11:14.920 --> 01:11:20.320
+Więc tak mówię wszystkim gościom, jeśli podoba Wam się konwersja, śledźcie podcast MC65.
+
+01:11:20.320 --> 01:11:28.140
+Wszystkie informacje od Andrzej znajdziecie w notatkach z odcinka i tak dziękuję za to, że byliście tu ze mną ponad godzinę.
+
+01:11:30.670 --> 01:11:33.130
+Dziękuję bardzo, to była dla mnie przyjemność.
+
+01:11:34.190 --> 01:11:34.910
+I gratuluję.
+
+01:11:34.910 --> 01:11:35.910
+Dziękuję.
+
+01:11:35.910 --> 01:11:36.910
+Dziękuję.
+
+01:11:36.910 --> 01:11:37.910
+Dziękuję.
