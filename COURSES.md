@@ -35,3 +35,8 @@ einen eigenen Vorbereitungskurs mit **mindestens 20 Lerneinheiten** (je 2-3 Vide
 | power-platform-foundations | PLUcGdcjAi6Nc | b92b1011-efcc-11f1-b56c-99c288806efa | Completion b92b1010-efcc-11f1-b56c-99c288806efa |
 | data-security-compliance-professional | PLZudZoZ18_1g | ee6e4181-f002-11f1-8403-c17d89be87a6 | Completion ee6e4180-f002-11f1-8403-c17d89be87a6 |
 | power-platform-developer-advanced | PLFQaliR4Zxfo | fa3f2881-f002-11f1-8403-c17d89be87a6 | Completion fa3f2880-f002-11f1-8403-c17d89be87a6 |
+| azure-administration-professional | PLcLz-Iy_dj0k | 7c883e20-f2fc-11f1-9a6b-150b8660d282 | Completion 7c881710-f2fc-11f1-9a6b-150b8660d282 |
+| fabric-analytics-professional | PLSlIGslXuoZw | b3549021-f2fc-11f1-8f0d-a5308cb71286 | Completion b3549020-f2fc-11f1-8f0d-a5308cb71286 |
+| identity-access-professional | PLcm92hmUBsK8 | c7375a51-f2fc-11f1-8f0d-a5308cb71286 | Completion c7375a50-f2fc-11f1-8f0d-a5308cb71286 |
+| azure-architecture-professional | PLWeW-BnnKW38 | d6e37fb1-f2fc-11f1-8f0d-a5308cb71286 | Completion d6e37fb0-f2fc-11f1-8f0d-a5308cb71286 |
+| power-bi-reporting-professional | PLduamHVl6J7k | e96692d1-f2fc-11f1-8f0d-a5308cb71286 | Completion e96692d0-f2fc-11f1-8f0d-a5308cb71286 |
