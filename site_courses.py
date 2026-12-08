@@ -19,6 +19,7 @@ from pathlib import Path
 
 import site_pillars as PIL
 import site_pillar_videos as PV
+import site_certimg as CIMG
 
 ROOT = Path(__file__).resolve().parent
 FILE = ROOT / "data" / "courses.json"
@@ -370,9 +371,10 @@ def build(g, posts, ents):
             how = (f'<section class="cr-how"><h2>{esc(t(lang, "how"))}</h2><ol><li>{esc(t(lang, "how_1"))}</li><li>{esc(t(lang, "how_2", cert=cert_name(c, lang)))}</li>'
                    f'<li>{esc(t(lang, "how_3"))}</li></ol></section>')
             meta = f'{esc(t(lang, "course"))} · {len(c["modules"])} {esc(t(lang, "modules"))} · {len(vids)} {esc(t(lang, "videos"))} · {esc(t(lang, "hours", h=hrs))}' + (f' · {esc(t(lang, "level"))}: {esc(c["level"][lang])}' if c.get("level") else "")
-            b = PIL._shell(g, lang, f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<h1>{esc(title(c, lang))}</h1><p class="cr-meta">{meta}</p><p>{esc(c["short"][lang])}</p>'
+            b = PIL._shell(g, lang, f'{PIL.CSS}{PV.CSS}{CSS}{_crumbs_html(crumbs)}<h1>{esc(title(c, lang))}</h1><p class="cr-meta">{meta}</p>{CIMG.figure(cert_name(c, lang), lang)}<p>{esc(c["short"][lang])}</p>'
                            f'{how}{gcard}{mods}{quiz_box(c, lang, BASE, groups)}')
             alts = {l: course_url(BASE, c, l) for l in LANGS}
+            if g.get("og_cover") is not None: g["og_cover"][cu] = CIMG.svg(cert_name(c, lang), lang)   # Teilen-Bild: Titelbild mit Zertifikat
             parts = [{"@id": guide_url(BASE, c, x["g"]) + "#article", "name": x["d"]["h1"], "url": guide_url(BASE, c, x["g"])} for x in docs]   # Verweis, kein Article-Knoten ohne Pflichtfelder
             ld = [{"@context": "https://schema.org", "@type": "Course", "@id": cu + "#course", "name": title(c, lang), "description": c["short"][lang], "inLanguage": lang, "url": cu,
                    "provider": {"@id": f"{BASE}/#org"}, "isAccessibleForFree": True, "educationalLevel": (c.get("level") or {}).get(lang, ""),
