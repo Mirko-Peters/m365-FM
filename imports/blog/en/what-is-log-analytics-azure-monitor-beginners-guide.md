@@ -1,6 +1,6 @@
 ---
 title: "What Is Log Analytics? Azure Monitor Logs for Beginners"
-summary: "What is Log Analytics? A beginner's guide to the Azure Monitor workspace and query tool: how data gets in, your first KQL query, and how table plans and retention decide what you pay."
+summary: "Log Analytics is the log store and query tool of Azure Monitor. How data gets in, your first KQL query, and how table plans and retention decide what you pay."
 status: approved
 publish: true
 author: mirko-p
@@ -29,7 +29,7 @@ faq:
     a: "No. Microsoft Learn describes a Sentinel workspace as a Log Analytics workspace with Sentinel enabled. All data in that workspace is then subject to Sentinel charges in addition to Log Analytics charges, which is why many teams separate security and operational data."
 ---
 
-What is Log Analytics? In short, it is the place where Azure Monitor keeps and searches log data. Every sign-in, failed request and service restart becomes a record. Collected in one place and queried together, those records show patterns, such as a host that stops reporting every night or an account that fails sign-in hundreds of times in an hour.
+Log Analytics is the part of Azure Monitor that stores and searches log data: a workspace that keeps log records in tables, and a query tool in the Azure portal where you search them with KQL or a point-and-click simple mode. Every sign-in, failed request and service restart becomes a record. Collected in one place and queried together, those records show patterns, such as a host that stops reporting every night or an account that fails sign-in hundreds of times in an hour.
 
 Below: how a workspace is organized, how data gets in, your first KQL query, and the two settings that decide your bill: table plan and retention.
 
@@ -42,15 +42,15 @@ The name covers two different things.
 
 Both belong to [Azure Monitor](https://www.m365.fm/entity/azure-monitor/), as the logs half of its data platform next to Azure Monitor Metrics.
 
-## Tables: how a workspace is organized
+## How is a Log Analytics workspace organized?
 
 A workspace contains many tables. Azure Monitor creates tables automatically for Azure monitoring data, such as `Heartbeat`, `Perf` or `AzureActivity`, which fill once data is sent to them. For data Microsoft has never seen, such as logs from your own application, you create custom tables and define their schema once.
 
 Every record has a `TimeGenerated` timestamp, so every query can be narrowed to a time window such as "last night".
 
-## How data gets in
+## How does data get into Log Analytics?
 
-Nothing arrives on its own. For virtual machines, the collector is the [Azure Monitor Agent](https://www.m365.fm/entity/azure-monitor-agent/). It runs on Windows and Linux machines in Azure, and through Azure Arc also on machines in other clouds and on-premises. The agent itself is free; you pay for the data it sends.
+Through the Azure Monitor Agent and data collection rules for machines, diagnostic settings for Azure resources, and the Logs Ingestion API for custom applications. Nothing arrives on its own. For virtual machines, the collector is the [Azure Monitor Agent](https://www.m365.fm/entity/azure-monitor-agent/). It runs on Windows and Linux machines in Azure, and through Azure Arc also on machines in other clouds and on-premises. The agent itself is free; you pay for the data it sends.
 
 The agent doesn't decide what to collect. A **data collection rule** (DCR) does. A DCR defines the data sources, the schema, optional transformations that filter or reshape data, and the destination table. One DCR can be associated with many machines, so you write a baseline once and reuse it.
 
@@ -63,7 +63,7 @@ One warning: the old **Log Analytics agent** (MMA) was retired on August 31, 202
 
 My rule of thumb: put the filtering into the DCR transformation, not into your queries. Data you drop before ingestion is data you never pay for.
 
-## Asking questions with KQL
+## How do you query Log Analytics with KQL?
 
 Queries are written in Kusto Query Language ([KQL](https://www.m365.fm/entity/kql/)). A query starts with a table name, and each pipe `|` passes the result to the next step:
 
@@ -85,9 +85,9 @@ Three beginner gotchas:
 
 Results can be exported to Excel, CSV or Power BI, and a query can become an alert rule or be pinned to a workbook or dashboard. The same language powers Advanced Hunting in Microsoft Defender. For hands-on examples, see our [KQL queries for Azure Virtual Desktop diagnostics](https://www.m365.fm/community/u/mirko-p/blog/useful-kql-queries-for-azure-virtual-desktop-diagnostics/).
 
-## Table plans: Analytics, Basic and Auxiliary
+## Which table plan should you use: Analytics, Basic or Auxiliary?
 
-Each table has a plan, which drives cost and capability.
+Each table has a plan, which drives cost and capability: Analytics for monitoring and alerts, Basic for troubleshooting, Auxiliary for high-volume data you mostly keep for audits.
 
 | Plan | Best for | Ingestion cost | Querying | Alerts |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ In the portal the Auxiliary plan appears as "Auxiliary / Lake". Azure tables def
 
 My recommendation: keep anything you alert on in Analytics. Move only high-volume data you rarely query, such as verbose debug or firewall logs, to the cheaper plans.
 
-## Retention and what you pay for
+## How much does Log Analytics cost, and how long does it keep data?
 
 Creating a workspace costs nothing. You pay for the data you ingest and for how long you keep it. Prices are set per region, so check yours before a large rollout.
 

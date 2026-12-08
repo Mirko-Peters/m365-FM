@@ -1,6 +1,6 @@
 ---
 title: "What Is Microsoft Dataverse? A Beginner's Guide"
-summary: "What is Microsoft Dataverse? A beginner's guide to tables, columns and relationships, the security model, database, file and log capacity, licensing basics, and when to pick Dataverse over SharePoint lists or SQL."
+summary: "Microsoft Dataverse is Microsoft's cloud data platform for business apps: tables, security, storage capacity, licensing and when to pick it over SharePoint."
 status: approved
 publish: true
 author: mirko-p
@@ -57,9 +57,9 @@ Dataverse ships **standard tables** such as Account, Contact and Case. You add *
 
 My rule of thumb: use the standard Account and Contact tables before you build your own "Customer" table.
 
-## The Dataverse security model
+## How does Dataverse security work?
 
-Dataverse security sits on the data, not on the app. The same rules apply in every app and flow. The building blocks:
+Dataverse security sits on the data, not on the app, so the same rules apply in every app and flow. The building blocks:
 
 - **Business units** are security boundaries. Every environment has one root business unit, and every user belongs to one.
 - **Security roles** bundle privileges such as Create, Read, Write, Delete, Append, Append To, Assign and Share. Each privilege has an access level: User, Business unit, Parent-child business unit or Organization.
@@ -71,9 +71,9 @@ Two details catch beginners. Privileges are cumulative: a user gets the broadest
 
 My recommendation: assign roles through group teams linked to Entra groups, not to individual users. Joiners and leavers then stay in one place. When roles aren't enough, see [record-level security beyond roles](https://www.m365.fm/community/u/mirko-p/blog/canvas-apps-record-level-security-dataverse-beyond-roles/).
 
-## Capacity: database, file and log
+## How much storage does Dataverse include?
 
-Storage comes in three pools:
+Dataverse storage comes in three pools (database, file and log), and licenses add capacity to the tenant pool:
 
 | Capacity type | What counts here |
 |---|---|
@@ -81,19 +81,21 @@ Storage comes in three pools:
 | File | Attachments, notes, file and image columns, web resources |
 | Log | Audit logs, plug-in trace logs, elastic tables |
 
-Licenses add capacity to the tenant pool. Each Power Apps Premium or Power Automate per user license adds 250 MB database and 2 GB file. Each Power Apps per app license adds 50 MB database and 400 MB file. The tenant also gets a default capacity at sign-up (see the Power Platform Licensing Guide), and the default environment itself includes 3 GB database, 3 GB file and 1 GB log.
+Each Power Apps Premium or Power Automate per user license adds 250 MB database and 2 GB file. Each Power Apps per app license adds 50 MB database and 400 MB file. The tenant also gets a default capacity at sign-up (see the Power Platform Licensing Guide), and the default environment itself includes 3 GB database, 3 GB file and 1 GB log.
 
 When you run out, database capacity can offset file and log overages, and log can offset file. File can't offset anything. Over 100%, admins can't create, copy, restore, convert or recover environments, or add Dataverse to one. With the upcoming Storage Validation experience, sandboxes that stay over capacity go into administration mode after 30 days and are disabled after 90 days. Production environments, sandboxes with active pay-as-you-go billing and Finance and Operations tenants are exempt. Check usage in the Power Platform admin center under **Licensing** > **Dataverse**.
 
 In practice: turn on auditing with a retention period from day one. Audit data in the log pool grows quietly and is the usual surprise in capacity reports.
 
-## Licensing basics
+## What license do you need for Dataverse?
 
 Users of an app that runs on Dataverse need **Power Apps Premium** (formerly Power Apps per user) or a **Power Apps per app** license, which covers one app in one environment. Pay-as-you-go is the third option, billed through Azure for each user who runs the app in a month. Microsoft 365 licenses include standard connectors and a limited set of Dataverse capabilities, but running apps, flows or bots on Dataverse still needs a standalone plan.
 
 **Dataverse for Teams** was the free entry point inside Teams. It's deprecated. From November 15, 2026 you can't create new Dataverse for Teams environments, and environments that aren't upgraded to full Dataverse are decommissioned on October 30, 2027. Upgraded apps then need Power Apps licenses to run.
 
-## Dataverse vs SharePoint lists vs SQL
+## Dataverse vs SharePoint lists vs SQL: which should you choose?
+
+A SharePoint list for simple team tracking, Dataverse for business apps with rules and roles, SQL for custom apps built by developers.
 
 | | SharePoint list | Dataverse | Azure SQL Database |
 |---|---|---|---|
@@ -105,7 +107,7 @@ Users of an app that runs on Dataverse need **Power Apps Premium** (formerly Pow
 
 Choose Dataverse when more than one app or team works on the same connected data, and access must differ by role. Choose a SharePoint list for a single, flat list owned by one team. Choose SQL when developers own the app and need full control over schema and queries. If a SharePoint-based app already struggles with large lists, [delegation warnings](https://www.m365.fm/community/u/mirko-p/blog/fix-power-apps-delegation-warnings-large-dataverse-tables/) are the first sign.
 
-## A starter checklist
+## A Dataverse starter checklist
 
 - Create a separate environment with Dataverse instead of building in the default one.
 - Reuse standard tables before creating custom ones.

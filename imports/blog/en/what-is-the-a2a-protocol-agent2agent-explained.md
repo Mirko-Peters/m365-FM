@@ -1,6 +1,6 @@
 ---
 title: "What Is the A2A Protocol? Agent2Agent Explained"
-summary: "What is the A2A protocol? Agent2Agent explained: Agent Cards, tasks, messages and artifacts, how A2A differs from MCP, where Copilot Studio, Microsoft Foundry and Agent Framework support it, and what to secure first."
+summary: "The A2A protocol (Agent2Agent) is an open standard that lets one AI agent call another across platforms. Agent Cards, tasks, A2A vs MCP and Microsoft support."
 status: approved
 publish: true
 author: mirko-p
@@ -34,15 +34,15 @@ What is the A2A protocol? A2A, or Agent2Agent, is an open standard for one AI ag
 
 For the tool side of the story, read [MCP Explained for Microsoft 365 Admins](https://www.m365.fm/community/u/mirko-p/blog/mcp-explained-for-microsoft-365-admins/) first.
 
-## Where A2A comes from
+## Where does the A2A protocol come from?
 
 Google created A2A and launched it in April 2025. On June 23, 2025, the Linux Foundation announced the Agent2Agent Protocol Project at Open Source Summit North America, with Google Cloud as the originator. On May 7, 2025, Microsoft announced that A2A support was coming to Azure AI Foundry and Copilot Studio, and joined the A2A working group on GitHub.
 
 Today the project site lists the Linux Foundation as the owner, Apache 2.0 as the license, and the project as part of the Agentic AI Foundation (AAIF). The latest released specification is 1.0.0. Version 0.3.0 is still in use, which matters in Foundry.
 
-## Core concepts of the A2A protocol
+## How does the A2A protocol work?
 
-Five terms cover most of the spec:
+The calling agent reads the remote agent's Agent Card, sends it messages, and gets back a task whose output arrives as artifacts. Five terms cover most of the spec:
 
 - **Agent Card.** A JSON document that describes the agent: name, description, skills, endpoint, capabilities and security schemes. Public agents host it at `https://{domain}/.well-known/agent-card.json`. An authenticated extended card can show more to known clients.
 - **Task.** A unit of work with a server-generated ID. It moves through states such as working, input required, auth required, completed, failed, canceled and rejected.
@@ -68,7 +68,9 @@ The A2A project puts it in one line: "MCP connects an agent to tools, APIs, and 
 
 My rule of thumb: if the other side is a deterministic function, expose it as an MCP tool. If it has its own reasoning, its own data and its own owner, connect it over A2A. Our decision guide [MCP vs API](https://www.m365.fm/community/u/mirko-p/blog/mcp-vs-api-do-enterprises-really-need-mcp/) covers the tool side in more depth.
 
-## Where Microsoft supports A2A
+## Which Microsoft products support A2A?
+
+Copilot Studio, Foundry Agent Service and Microsoft Agent Framework all support A2A, each with its own limits on auth, versions and data sharing.
 
 | Product | Direction | Key limits from Microsoft Learn |
 |---|---|---|
@@ -101,7 +103,7 @@ The pitfalls I see first:
 
 Treat every A2A connection as a third-party app and register it with an owner, a data classification and a review date.
 
-## A short checklist
+## A short A2A checklist
 
 - List which agents call out and which are exposed.
 - Pin A2A v1.0 on every Foundry integration.

@@ -1,6 +1,6 @@
 ---
 title: "What Is the Azure Well-Architected Framework? The Five Pillars"
-summary: "The Azure Well-Architected Framework explained: the five pillars, the trade-offs between them, how the free Review and Azure Advisor fit in, and a 7-step way to apply it to one real workload."
+summary: "The Azure Well-Architected Framework is Microsoft's design framework for one workload: the five pillars, their trade-offs, the free Review and how to apply it."
 status: approved
 publish: true
 author: mirko-p
@@ -24,8 +24,8 @@ faq:
     a: "Microsoft Learn defines a workload as a collection of application resources, custom code, AI models, data and supporting infrastructure that work together to achieve defined business outcomes. A customer portal with its database, identities and monitoring is one workload."
   - q: "Does the Well-Architected Review cost anything?"
     a: "No. Microsoft Learn says the Azure Well-Architected Review is offered at no charge. You need to sign in to get personalized recommendations and to export results to a CSV file."
-  - q: "How is Azure Advisor related to the Well-Architected Framework?"
-    a: "Advisor scans your deployed resources and groups recommendations into Reliability, Security, Performance, Cost and Operational excellence. Microsoft Learn states that each Advisor score category represents one of the five Well-Architected pillars. Advisor checks resources, while the Review checks design decisions."
+  - q: "Do I have to follow every checklist item?"
+    a: "No. No workload scores perfectly on all five pillars, and improving one pillar usually costs something in another. Read the design principles first so you know why an item matters when you decide to skip it, and record each trade-off you accept as a decision."
   - q: "Is the Well-Architected Framework the same as the Cloud Adoption Framework?"
     a: "No. The Well-Architected Framework works on one workload at a time. Microsoft points readers who want centralized controls for a portfolio of workloads to the Cloud Adoption Framework."
 ---
@@ -34,7 +34,7 @@ The [Azure Well-Architected Framework](https://www.m365.fm/entity/azure-well-arc
 
 This guide covers what the framework contains, how the pillars pull against each other, and how to run a first review. If you are unsure whether you need this or the Cloud Adoption Framework, read [Azure CAF vs WAF](https://www.m365.fm/community/u/mirko-p/blog/azure-caf-vs-waf-cloud-adoption-vs-well-architected/) first. I won't repeat that comparison here.
 
-## What the Azure Well-Architected Framework covers
+## What does the Azure Well-Architected Framework cover?
 
 Microsoft Learn describes the framework as a design framework that improves the quality of a workload. A workload is "a collection of application resources, custom code, AI models, data, and supporting infrastructure that function together to achieve defined business outcomes." So a web app alone is not the workload. The web app, its database, its identities, its monitoring and the team that runs it are.
 
@@ -47,7 +47,9 @@ Microsoft structures the framework in four layers:
 
 Microsoft also says plainly where the framework stops. If you want to improve a portfolio of workloads through centralized controls, the [Cloud Adoption Framework](https://www.m365.fm/entity/cloud-adoption-framework/) is the better fit.
 
-## The five pillars
+## What are the five pillars of the Azure Well-Architected Framework?
+
+Reliability, Security, Cost Optimization, Operational Excellence and Performance Efficiency. Each pillar has design principles, a checklist and documented trade-offs.
 
 | Pillar | Workload concern | Microsoft's principle in one line |
 |---|---|---|
@@ -61,7 +63,7 @@ Each pillar breaks its principle into named design principles. Reliability has f
 
 My recommendation: read the design principles before the checklists. The principles tell you *why* a checklist item matters, and that is what you need when you decide to skip one.
 
-## Trade-offs between pillars
+## How do the pillars trade off against each other?
 
 No workload scores perfectly on all five pillars. Microsoft documents the conflicts on a trade-offs page per pillar:
 
@@ -77,13 +79,13 @@ The cost trade-offs page also gives a rule worth quoting: don't compromise on se
 
 My rule of thumb: never write "make it cheaper" as a goal. Write "remove waste while keeping the agreed recovery and security targets." That sentence forces the targets to exist before anyone cuts.
 
-## The Well-Architected Review
+## What is the Azure Well-Architected Review?
 
 The Azure Well-Architected Review is a free Microsoft Learn assessment: questionnaires tied to the pillar checklists, with recommendations based on your answers. Over time, you can improve your score by following its recommendations. Sign in to get personalized recommendations and to export results to CSV or share them.
 
 My recommendation: time-box the first session to two hours. Invite the people who build, run and pay for the workload, not just the architect. Start with the two pillars where a failure would hurt the business most and do the rest in a second session.
 
-## Azure Advisor and the pillars
+## How does Azure Advisor fit the pillars?
 
 [Azure Advisor](https://www.m365.fm/entity/azure-advisor/) analyzes the configuration and usage of deployed resources. Its recommendation categories are Reliability, Security, Performance, Cost and Operational excellence. Note the naming: Advisor says "Performance" where the pillar is "Performance Efficiency". Microsoft Learn states that each Advisor score category represents one of the five pillars.
 
@@ -95,7 +97,7 @@ Service guides apply the pillars to one Azure service. The Virtual Machines guid
 
 My rule of thumb: start with the guide for the service that holds your data. Data loss and data exposure are the hardest mistakes to undo.
 
-## How to use it on a real workload
+## How do you apply the Well-Architected Framework to a workload?
 
 1. **Pick one workload.** Choose something with a clear business purpose, not your whole tenant.
 2. **Write down the targets.** Acceptable downtime, acceptable data loss, data sensitivity, monthly budget and expected peak demand. Keep it to one page. Illustrative example with made-up targets for a customer portal: at most 4 hours downtime, at most 15 minutes of lost data, confidential personal data, a budget of $3,000 per month, 2,000 concurrent users at peak.

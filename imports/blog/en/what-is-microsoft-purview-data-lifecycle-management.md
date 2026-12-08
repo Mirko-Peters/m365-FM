@@ -1,6 +1,6 @@
 ---
 title: "What Is Microsoft Purview Data Lifecycle Management?"
-summary: "Microsoft Purview Data Lifecycle Management explained: retention policies vs labels, supported locations, adaptive vs static scopes, archive and inactive mailboxes, the licenses each feature needs, and the pitfalls to plan for."
+summary: "Microsoft Purview Data Lifecycle Management keeps Microsoft 365 content as long as needed and deletes the rest. Policies vs labels, scopes, mailboxes, licenses."
 status: approved
 publish: true
 author: mirko-p
@@ -20,19 +20,19 @@ keypoints:
 faq:
   - q: "What is Microsoft Purview Data Lifecycle Management?"
     a: "It is the part of Microsoft Purview that keeps content for as long as you need it and deletes it when you don't. It includes retention policies, retention labels, archive mailboxes, inactive mailboxes and PST import. It was formerly called Microsoft Information Governance."
-  - q: "Should I use a retention policy or a retention label?"
-    a: "Use a policy when the same rule applies to everything in a location, such as all Teams chats or all mailboxes. Use a label when a single item needs its own rule, for example a signed contract, or when you need disposition review or records."
-  - q: "What happens when several retention settings apply to the same item?"
-    a: "Without priority cleanup, retention wins over deletion and the longest retention period wins. For deletion, a label's delete action beats any policy's. Among policies only, a scoped policy beats an org-wide one, and then the shortest deletion period wins."
+  - q: "How long does a new retention policy take to apply?"
+    a: "New retention policies and published labels can take up to seven days to take effect. New adaptive scopes can take up to five days to populate, so plan the rollout with that delay in mind."
+  - q: "Where does deleted retained content go?"
+    a: "It is kept out of sight: in the Preservation Hold library for SharePoint and OneDrive, in Recoverable Items for Exchange, and in a hidden SubstrateHolds folder for Teams, Viva Engage and AI app messages. The Preservation Hold library counts against the site's storage quota."
   - q: "Which license do I need for adaptive scopes?"
     a: "According to the Microsoft Purview service description, adaptive policy scopes need Microsoft 365 or Office 365 E5/A5/G5, the Microsoft Purview Suite, or the E5 Information Protection and Governance add-on. Microsoft 365 E3 and Business Premium cover static retention policies only."
   - q: "Does an inactive mailbox need a license?"
     a: "No. The service description states that inactive mailboxes do not require a usage license. The mailbox must have a hold that retains content, such as a retention policy, before the user account is deleted."
 ---
 
-Microsoft Purview Data Lifecycle Management answers one question for all of Microsoft 365: how long does this content stay, and what happens when that time ends? Microsoft describes it as the toolset to "retain the content that you need to keep, and delete the content that you don't". It was formerly called Microsoft Information Governance. An example: you keep all email for three years and then delete it, but signed contracts get their own ten-year rule.
+Microsoft Purview Data Lifecycle Management is the part of Microsoft Purview that decides how long Microsoft 365 content stays and what happens when that time ends. It uses retention policies, retention labels, archive and inactive mailboxes and PST import. Microsoft describes it as the toolset to "retain the content that you need to keep, and delete the content that you don't". It was formerly called Microsoft Information Governance. An example: you keep all email for three years and then delete it, but signed contracts get their own ten-year rule.
 
-## What Microsoft Purview Data Lifecycle Management includes
+## What does Microsoft Purview Data Lifecycle Management include?
 
 The solution has five parts:
 
@@ -48,7 +48,7 @@ My recommendation: start with retention policies and a plan for inactive mailbox
 
 ## Retention policies vs retention labels
 
-A [retention policy](https://www.m365.fm/entity/retention-policies/) applies to a location. A [retention label](https://www.m365.fm/entity/retention-labels/) applies to an item.
+Use a policy when the same rule applies to everything in a location, and a label when a single item needs its own rule. A [retention policy](https://www.m365.fm/entity/retention-policies/) applies to a location. A [retention label](https://www.m365.fm/entity/retention-labels/) applies to an item.
 
 | Capability | Retention policy | Retention label |
 |---|---|---|
@@ -63,7 +63,7 @@ A [retention policy](https://www.m365.fm/entity/retention-policies/) applies to 
 
 The SharePoint side of this choice is covered in [Retention policy or retention label in SharePoint](https://www.m365.fm/community/u/mirko-p/blog/retention-policy-vs-retention-label-sharepoint/).
 
-## When settings overlap
+## What happens when retention settings overlap?
 
 If priority cleanup isn't used, Microsoft applies these rules in order:
 
@@ -75,7 +75,7 @@ If priority cleanup isn't used, Microsoft applies these rules in order:
 
 Example: an org-wide policy keeps email for seven years, and a label on one message deletes it after three. It leaves the mailbox view after three years but can't be permanently deleted until year seven.
 
-## Which locations retention covers
+## Which locations does retention cover?
 
 Retention policies support these locations:
 
@@ -116,9 +116,9 @@ The default archive policy moves items older than two years from the primary mai
 
 An inactive mailbox keeps a former employee's email without a license. It only exists if a hold was on the mailbox before the account was deleted. A delete-only policy doesn't create one. Without a hold, the data is gone 30 days after the account is removed.
 
-## Licensing at a glance
+## Which licenses does Data Lifecycle Management need?
 
-These user rights come from the Microsoft Purview service description:
+Static retention policies work with E3 and Business Premium, adaptive scopes and auto-apply labels need E5-level licenses, and inactive mailboxes need none. These user rights come from the Microsoft Purview service description:
 
 | Feature | Licenses that provide user rights (examples) |
 |---|---|

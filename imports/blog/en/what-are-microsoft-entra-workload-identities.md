@@ -1,6 +1,6 @@
 ---
 title: "What Are Microsoft Entra Workload Identities? A Practical Guide"
-summary: "Microsoft Entra workload identities explained: app registrations vs service principals vs managed identities, workload identity federation, Workload ID Premium licensing, Conditional Access for apps and a decision table."
+summary: "Microsoft Entra workload identities are the identities software uses to sign in: app registrations, service principals and managed identities. Types, licensing, security."
 status: approved
 publish: true
 author: mirko-p
@@ -30,15 +30,17 @@ faq:
     a: "No. For workload identities, Block access is the only grant control. Policies apply only to single-tenant service principals registered in your tenant, not to managed identities or multitenant SaaS apps, and you must add the service principal directly, not through a group."
 ---
 
-Microsoft Entra workload identities are the identities software uses to sign in. A Logic App reading a mailbox at 2 a.m. or a pipeline deploying to Azure can't approve an MFA prompt. It needs its own identity, permissions and sign-in logs, not a shared service account with a password in a config file.
+Microsoft Entra workload identities are the identities software uses to sign in: applications, service principals and managed identities. An app, script, pipeline or container uses one to get tokens for other services, with its own permissions and sign-in logs. A pipeline at 2 a.m. can't approve an MFA prompt, and it shouldn't share a service account with a password in a config file.
 
 My recommendation: start with an inventory. In the Microsoft Entra admin center, go to **Entra ID** > **Enterprise apps** > **All applications** and use the **Application Type** filter to list Enterprise Applications and Managed Identities separately.
 
-## What Microsoft Entra workload identities are
+## How Microsoft Entra workload identities differ from user identities
 
-Microsoft Learn defines a workload identity as an identity assigned to an application, service, script or container so it can access other services. In Entra, that means three things: **applications**, **service principals** and **managed identities**. Unlike a person, a workload often juggles several credentials, and nobody tracks when they should be removed.
+Microsoft Learn defines a workload identity as an identity assigned to an application, service, script or container so it can access other services. Unlike a person, a workload often juggles several credentials, and nobody tracks when they should be removed.
 
-## App registration, service principal, managed identity
+## App registration vs service principal vs managed identity: what is the difference?
+
+The app registration is the global template, the service principal is the local identity in each tenant that gets the permissions, and a managed identity is a special service principal for an Azure resource.
 
 | Object | What it is | Where you find it | Credentials |
 |---|---|---|---|
@@ -50,7 +52,9 @@ A single-tenant app has one service principal in its home tenant. A multitenant 
 
 A practical trap: when you scope a policy, use the object ID from **Enterprise applications**. The one on App registrations belongs to the application object. More in [Service principals in Entra ID: best practices and pitfalls](https://www.m365.fm/community/u/mirko-p/blog/service-principals-in-entra-id-best-practices-and-pitfalls/).
 
-## System-assigned vs user-assigned managed identities
+## System-assigned or user-assigned managed identity: which should you use?
+
+My rule of thumb: system-assigned for one self-contained resource, user-assigned when you redeploy often or need the role assignment before the resource exists.
 
 A [managed identity](https://www.m365.fm/entity/managed-identity/) removes the credential problem for code running in Azure. Azure handles the credentials, you can't see them, and managed identities come at no extra cost.
 
@@ -61,17 +65,19 @@ A [managed identity](https://www.m365.fm/entity/managed-identity/) removes the c
 | Sharing | One resource only | Can be attached to several resources |
 | Good for | One workload on one resource | Several resources needing the same access, pre-authorization before deployment, resources that are recycled often |
 
-Microsoft's overview calls user-assigned the recommended type for Microsoft services. My rule of thumb: system-assigned for one self-contained resource, user-assigned when you redeploy often or need the role assignment before the resource exists.
+Microsoft's overview calls user-assigned the recommended type for Microsoft services.
 
 Enabling a managed identity grants nothing. Assign the smallest role or Graph permission the job needs. For permission errors, see [Automation managed identity: Graph insufficient privileges](https://www.m365.fm/community/u/mirko-p/blog/automation-managed-identity-graph-insufficient-privileges/).
 
-## Workload identity federation for code outside Azure
+## How do workloads outside Azure sign in without a secret?
 
-[Workload identity federation](https://www.m365.fm/entity/workload-identity-federation/) lets a user-assigned managed identity or an app registration trust tokens from an external identity provider. No secret sits in the pipeline.
+With [workload identity federation](https://www.m365.fm/entity/workload-identity-federation/). It lets a user-assigned managed identity or an app registration trust tokens from an external identity provider. No secret sits in the pipeline.
 
 Supported scenarios include GitHub Actions, Kubernetes, Google Cloud, AWS and Azure Pipelines. The federated credential's issuer, subject and audience must match the incoming token exactly, and the match is case-sensitive. For GitHub Actions, a job tied to an environment sends `repo:contoso/infra:environment:prod`, while a job without an environment sends a ref subject like `repo:contoso/infra:ref:refs/heads/main`. A credential for the first won't match the second. A wrong subject saves without error and fails only at token exchange.
 
-## Workload ID Premium: what is free and what isn't
+## Workload ID Premium: what is free and what costs extra?
+
+The basics are free. Premium security features such as Conditional Access and ID Protection for workload identities need Workload ID Premium.
 
 According to the Workload identities FAQ, these are **free**: creating and managing workload identities, authenticating and getting tokens, sign-in activity and audit logs, managed identities, workload identity federation and application management policies.
 
@@ -79,7 +85,9 @@ These need **Workload ID Premium**: Conditional Access for workload identities, 
 
 My recommendation: license only the identities that need premium features, such as your privileged service principals. Twenty of them cost 20 x $3 = $60 per month.
 
-## Conditional Access for workload identities
+## How does Conditional Access work for workload identities?
+
+It can block a service principal by location or risk, but it can't require MFA, and it covers only some workload identities:
 
 - Policies apply only to **single-tenant service principals registered in your tenant**. Managed identities, Microsoft apps and multitenant SaaS apps are not covered.
 - The main conditions are **locations** and **service principal risk** (from ID Protection). The page also lists use in combination with authentication contexts.
@@ -89,7 +97,7 @@ My recommendation: license only the identities that need premium features, such 
 
 My recommendation: start with a location policy for privileged service principals, run it in report-only for two weeks, then enable it.
 
-## Secret hygiene
+## Secret hygiene for workload identities
 
 Where neither managed identity nor federation works, Microsoft recommends a certificate, preferably from a trusted CA and stored in Azure Key Vault, and no client secrets. Also:
 
@@ -100,7 +108,7 @@ Where neither managed identity nor federation works, Microsoft recommends a cert
 
 For certificate-based scripts, see [Connect-MgGraph with a certificate for unattended automation](https://www.m365.fm/community/u/mirko-p/blog/connect-mggraph-with-a-certificate-for-unattended-automation/).
 
-## Decision table
+## Which workload identity should you use? Decision table
 
 | Where the workload runs | Use | Avoid |
 |---|---|---|
