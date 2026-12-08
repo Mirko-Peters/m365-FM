@@ -23,4 +23,11 @@ jobs:
           git add reports/mvp-discovery.md reports/mvp-discovery.json
           git diff --cached --quiet && exit 0
           git commit -m "Erkundung MVP-Verzeichnis (T31)"
-          for i in 1 2 3; do git pull --rebase --autostash -q origin main && python3 tools/git_sync_check.py && git push -q origin HEAD:main && break; sleep $((i*5)); done
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q origin main && python3 tools/git_sync_check.py; then
+              git push -q origin HEAD:main && break
+            else
+              git rebase --abort 2>/dev/null || true   # sonst bliebe ein halber Rebase stehen und jeder weitere Versuch scheiterte
+            fi
+            sleep $((i*5))
+          done
