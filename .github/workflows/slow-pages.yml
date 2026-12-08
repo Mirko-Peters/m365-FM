@@ -17,6 +17,10 @@ on:
         description: "Mindestzahl Messungen je Seite und Geraet"
         required: false
         default: "20"
+      type_queries:
+        description: "Auffaellige Seitentypen mit eigener Abfrage (echtes p75, Land, Browser, LCP-Element); 0 = aus"
+        required: false
+        default: "5"
 permissions:
   contents: read
 concurrency:
@@ -41,9 +45,10 @@ jobs:
           DAYS: ${{ github.event.inputs.days || '7' }}
           TOP: ${{ github.event.inputs.top || '3' }}
           MIN_SAMPLES: ${{ github.event.inputs.min_samples || '20' }}
+          TYPE_QUERIES: ${{ github.event.inputs.type_queries || '5' }}
         run: |
           set -o pipefail
           rc=0
-          python tools/slow_pages.py --days "$DAYS" --top "$TOP" --min-samples "$MIN_SAMPLES" | tee out.md || rc=$?
+          python tools/slow_pages.py --days "$DAYS" --top "$TOP" --min-samples "$MIN_SAMPLES" --type-queries "$TYPE_QUERIES" | tee out.md || rc=$?
           cat out.md >> "$GITHUB_STEP_SUMMARY"   # auch bei Fehler: die Meldung steht dann in der Zusammenfassung
           exit $rc
