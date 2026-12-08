@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-18
 topics: [microsoft-loop, loop-workspaces, teams]
+video: tfVN2VHxm9g
+video_title: "Microsoft Loop Workspaces   Simply Explained"
+video_date: 2026-10-31
 keypoints:
   - "Loop has three building blocks. Components are portable pieces of content, pages are flexible canvases in the Loop app and workspaces group everything for a project."
   - "In a Teams chat, select the Loop components icon in the compose box, choose a type, add content and select Send. Everyone in the chat can edit it inline."
