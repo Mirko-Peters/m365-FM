@@ -33,19 +33,21 @@ class Terms(unittest.TestCase):
     def test_delete_dialog_says_what_happens_in_every_language(self):
         d = json.loads((ROOT / "data" / "community_i18n.json").read_text("utf-8"))
         self.assertEqual(len(d), 15)
-        for lang, words in (("de", ("Kommentare", "anonymisiert", "ohne deinen Namen", "Community-Bedingungen", "Urheberrecht bleibt bei dir")),
-                            ("en", ("comments", "anonymised", "without your name", "community terms", "copyright stays with you"))):
+        for lang, words in (("de", ("Kommentare", "anonymisiert", "ohne deinen Namen", "bei M365.FM gespeichert", "Urheberrecht bleibt bei dir")),
+                            ("en", ("comments", "anonymised", "without your name", "remain stored at M365.FM", "copyright stays with you"))):
             for w in words: self.assertIn(w, d[lang]["delete_account_d"], (lang, w))
         for lang, t in d.items():
             self.assertIn("M365.FM", t["delete_account_d"], lang)
 
     def test_texts_promise_only_what_the_worker_does(self):
         # Geloeschte Blogbeitraege bleiben gespeichert (blog.js deleteUserBlog: user_id=-id), oeffentlich gibt es aber keine Route ohne Profil:
-        # die Texte duerfen nicht "bleiben sichtbar" versprechen, nur dass M365.FM sie anonym zeigen DARF. Privatstellen blendet Bewertungen,
-        # Kommentare und Speaker-Eintraege nicht aus - die Bedingungen sagen das.
+        # die Texte duerfen weder "bleiben sichtbar" noch "M365.FM darf sie weiter zeigen" versprechen, nur dass sie anonymisiert gespeichert
+        # bleiben (Gegenpruefung #527). Privatstellen blendet Bewertungen, Kommentare und Speaker-Eintraege nicht aus - die Bedingungen sagen das.
         d = json.loads((ROOT / "data" / "community_i18n.json").read_text("utf-8"))
         self.assertNotIn("visible", d["en"]["delete_account_d"]); self.assertNotIn("sichtbar", d["de"]["delete_account_d"])
-        self.assertIn("may keep showing them anonymised", d["en"]["delete_account_d"]); self.assertIn("darf sie anonymisiert weiter zeigen", d["de"]["delete_account_d"])
+        self.assertNotIn("keep showing", d["en"]["delete_account_d"]); self.assertNotIn("weiter zeigen", d["de"]["delete_account_d"])
+        self.assertIn("remain stored at M365.FM, but anonymised", d["en"]["delete_account_d"])
+        self.assertIn("bleiben bei M365.FM gespeichert, aber anonymisiert", d["de"]["delete_account_d"])
         de, en = SL.terms_de(), SL.terms_en()
         self.assertNotIn("Deine Beiträge erscheinen nicht mehr unter deinem Namen", de); self.assertNotIn("no longer appear under your name", en)
         self.assertIn("zeigen weiter deinen Anzeigenamen", de); self.assertIn("keep showing your display name", en)
@@ -77,6 +79,31 @@ class Terms(unittest.TestCase):
             self.assertIn("gültig ab 1.1.2027", SL.terms_de()); self.assertIn("in force since 1.1.2027", SL.terms_en())
             self.assertNotIn("(Entwurf)", SL.privacy_de()); self.assertNotIn("(draft)", SL.privacy_en())
         self.assertEqual(SL.TERMS_IN_FORCE, "", "Rechtstext bleibt aus (Entscheidung Mirko 8.12.)")
+
+    def test_delete_dialog_does_not_cite_terms_as_in_force(self):
+        # Entscheidung Mirko 8.12.: die Seiten existieren, gelten aber nicht. Der Loeschdialog (auch confirm()) darf die Bedingungen in keiner
+        # der 15 Sprachen als Grundlage nennen; der Link darunter traegt "(Entwurf)". Treten sie in Kraft, Text und Test bewusst anpassen.
+        d = json.loads((ROOT / "data" / "community_i18n.json").read_text("utf-8"))
+        cited = {"en": ("community terms", "may keep showing"), "de": ("Community-Bedingungen", "darf sie"), "es": ("condiciones de la comunidad", "puede seguir"),
+                 "fr": ("conditions de la communauté", "peut continuer"), "it": ("condizioni della community", "può continuare"),
+                 "pt": ("condições da comunidade", "pode continuar"), "nl": ("communityvoorwaarden", "mag ze"), "pl": ("warunkami społeczności", "może nadal"),
+                 "id": ("ketentuan komunitas", "boleh terus"), "ru": ("условиям сообщества", "может и дальше"), "uk": ("умовами спільноти", "може й надалі"),
+                 "ar": ("شروط المجتمع", "ويجوز"), "he": ("תנאי הקהילה", "רשאית"), "ja": ("コミュニティ規約", "引き続き表示できます"), "ko": ("커뮤니티 약관", "계속 게시할 수 있습니다")}
+        self.assertEqual(set(cited), set(d))
+        for lang, words in cited.items():
+            for w in words: self.assertNotIn(w, d[lang]["delete_account_d"], (lang, w))
+
+    def test_privacy_cites_terms_only_when_in_force(self):
+        with mock.patch.object(SL, "TERMS_IN_FORCE", ""):
+            de, en = SL.privacy_de(), SL.privacy_en()
+            self.assertIn("bleiben anonymisiert gespeichert", de); self.assertIn("stay stored, anonymised", en)
+            self.assertNotIn("nach den <a", de); self.assertNotIn("under the <a", en)
+            self.assertIn('Community-Bedingungen</a> (Entwurf) sind noch nicht in Kraft.', de); self.assertIn('community terms</a> (draft) are not yet in force.', en)
+        with mock.patch.object(SL, "TERMS_IN_FORCE", "1.1.2027"):
+            de, en = SL.privacy_de(), SL.privacy_en()
+            self.assertIn('nach den <a href="/nutzungsbedingungen/">Community-Bedingungen</a> anonymisiert erhalten', de)
+            self.assertIn('anonymised under the <a href="/terms/">community terms</a>', en)
+            self.assertNotIn("noch nicht in Kraft", de); self.assertNotIn("not yet in force", en)
 
     def test_delete_dialog_link_marked_draft(self):
         js = (ROOT / "assets" / "community.js").read_text("utf-8")
