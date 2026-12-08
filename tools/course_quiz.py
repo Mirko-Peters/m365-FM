@@ -24,12 +24,16 @@ Modi (python tools/course_quiz.py MODE [--courses a,b]):
   collect  nur offene Batches abholen
   push     Schluessel je Kurs an POST {COMMUNITY_API}/api/internal/learn-quiz (path = Kurs-ID)
   show     (lokal, mit CRON_KEY) Fragen mit Loesungen ausgeben - nie in Actions
+  merge-keys [--ref R]  ohne KI: Schluesseldatei dieses Stands mit der aus `git show R:data/course_quiz_keys.enc` (Standard origin/main) vereinigen,
+           z. B. nach einem Merge-Konflikt in der .enc-Datei. Widerspruch (gleiche Frage/qid mit anderem Inhalt) -> Abbruch, nichts geschrieben.
+           Danach Pruefung gegen data/course_quiz.json: jede Frage genau ein Schluessel, kein Schluessel ohne Frage. Ausgabe nur Zahlen, nie Klartext.
 Budget: COURSE_QUIZ_RUN_EUR (Standard 3 EUR) je Lauf (Obergrenze mit max_tokens); darueber nimmt der Lauf nur so viele Quellen, wie hineinpassen."""
 import datetime as dt
 import gzip
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -383,6 +387,145 @@ def show(courses):
                 print("   ", w)
 
 
+# ---------- Schluessel zusammenfuehren (ohne KI) ----------
+class MergeError(SystemExit):
+    """Widerspruch oder Luecke beim Zusammenfuehren; Meldung nennt nur Quellen, qids und Zahlen, nie Fragen oder Loesungen."""
+
+
+def _canon(x):
+    return json.dumps(x, ensure_ascii=False, sort_keys=True)
+
+
+def merge_docs(a, b):
+    """Vereinigt zwei entschluesselte Schluesseldokumente {bank, ids, version}. Gibt (doc, problems) zurueck; problems leer = widerspruchsfrei.
+    bank: je Quelle nach n vereinigt (gleiche Quelle+n mit anderem Inhalt = Widerspruch). ids: je Kurs nach "<quelle>#<n>" vereinigt
+    (gleicher Schluessel -> andere qid, oder gleiche qid -> zwei Fragen = Widerspruch). version: die neuere."""
+    errs, out = [], {"bank": {}, "ids": {}}
+    for src in sorted(set(a.get("bank") or {}) | set(b.get("bank") or {})):
+        items = {}
+        for side in (a, b):
+            for it in (side.get("bank") or {}).get(src) or []:
+                n = it["n"]
+                if n in items and _canon(items[n]) != _canon(it): errs.append(f"Quelle {src} Frage {n}: unterschiedlicher Inhalt auf beiden Seiten")
+                items.setdefault(n, it)
+        out["bank"][src] = [items[n] for n in sorted(items)]
+    for cid in sorted(set(a.get("ids") or {}) | set(b.get("ids") or {})):
+        m = {}
+        for side in (a, b):
+            for key, qid in ((side.get("ids") or {}).get(cid) or {}).items():
+                if key in m and m[key] != qid: errs.append(f"{cid}: {key} hat verschiedene qids ({m[key]} / {qid})")
+                m.setdefault(key, qid)
+        rev = {}
+        for key, qid in m.items(): rev.setdefault(qid, []).append(key)
+        for qid, keys in sorted(rev.items()):
+            if len(keys) > 1: errs.append(f"{cid}: gleiche qid {qid} fuer verschiedene Fragen ({', '.join(sorted(keys))})")
+        out["ids"][cid] = m
+    for k in sorted((set(a) | set(b)) - {"bank", "ids", "version"}):
+        if k in a and k in b and _canon(a[k]) != _canon(b[k]): errs.append(f"Feld {k}: unterschiedlich")
+        out[k] = a[k] if k in a else b[k]
+    vs = [v for v in (a.get("version"), b.get("version")) if v]
+    if vs: out["version"] = max(vs)
+    return out, errs
+
+
+def active_keys(doc, courses):
+    """{kurs: {qid: (quelle, frage)}} - genau die Schluessel, die push() an den Worker senden wuerde."""
+    out = {}
+    for c in courses:
+        m = (doc.get("ids") or {}).get(c["id"]) or {}
+        d = out.setdefault(c["id"], {})
+        for src, gid in sources_light(c):
+            for it in doc["bank"].get(src) or []:
+                qid = m.get(f"{src}#{it['n']}")
+                if qid and qid.startswith(gid + "-"): d[qid] = (src, it)
+    return out
+
+
+def check_public(doc, public, courses):
+    """Prueft die Schluessel gegen die oeffentliche Datei. Gibt (problems, stats) zurueck. problems: Frage ohne Schluessel, Schluessel ohne Frage,
+    qid doppelt, Quelle/Text/Optionen der Frage weichen vom Schluessel ab. stats je Kurs: Fragen, Schluessel, ruhende IDs (alte Module, entfernte
+    Videos - bleiben erhalten, der Push legt sie still) und Fragen in der Bank ohne ID in diesem Kurs (vergibt der naechste run)."""
+    errs, stats = [], {}
+    act = active_keys(doc, courses)
+    pub = (public or {}).get("courses") or {}
+    for cid in sorted(set(pub) - set(act)): errs.append(f"{cid}: Kurs steht in data/course_quiz.json, aber nicht in den freigegebenen Kursen")
+    for c in courses:
+        cid = c["id"]; keys = act.get(cid) or {}
+        seen, missing, differ, dup = set(), [], [], []
+        for gid, g in ((pub.get(cid) or {}).get("groups") or {}).items():
+            en, de = g.get("en") or [], g.get("de") or []
+            if [x["id"] for x in en] != [x["id"] for x in de]: errs.append(f"{gid}: en und de haben verschiedene Fragen-IDs")
+            for l, qs in (("en", en), ("de", de)):
+                for q in qs:
+                    qid = q["id"]
+                    if l == "en":
+                        if qid in seen: dup.append(qid)
+                        seen.add(qid)
+                    if qid not in keys:
+                        if l == "en": missing.append(qid)
+                        continue
+                    src, it = keys[qid]
+                    if not qid.startswith(gid + "-") or q.get("src") != src or q.get("q") != it[l]["q"] or list(q.get("opts") or []) != list(it[l]["opts"]):
+                        differ.append(f"{qid}/{l}")
+        extra = sorted(set(keys) - seen)
+        if missing: errs.append(f"{cid}: {len(missing)} Fragen ohne Schluessel (z. B. {', '.join(missing[:5])})")
+        if extra: errs.append(f"{cid}: {len(extra)} Schluessel ohne Frage in data/course_quiz.json (z. B. {', '.join(extra[:5])})")
+        if dup: errs.append(f"{cid}: {len(dup)} qids doppelt in data/course_quiz.json (z. B. {', '.join(dup[:5])})")
+        if differ: errs.append(f"{cid}: {len(differ)} Fragen weichen vom Schluessel ab (Quelle/Text/Optionen, z. B. {', '.join(differ[:5])})")
+        m = (doc.get("ids") or {}).get(cid) or {}
+        unassigned = sum(1 for src, _ in sources_light(c) for it in doc["bank"].get(src) or [] if f"{src}#{it['n']}" not in m)
+        stats[cid] = {"fragen": len(seen), "schluessel": len(keys), "ruhend": len(m) - len(keys), "ohne_id": unassigned}
+    return errs, stats
+
+
+def git_show(ref, path="data/course_quiz_keys.enc"):
+    r = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True)
+    if r.returncode != 0: raise MergeError(f"{path} aus {ref} nicht lesbar (git show: {r.stderr.decode('utf-8', 'replace').strip()[:200]})")
+    return r.stdout
+
+
+def decrypt_bytes(raw, f, label):
+    from cryptography.fernet import InvalidToken
+    try: return json.loads(f.decrypt(raw.strip()).decode("utf-8"))   # strip: cryptography >= 51 lehnt das Zeilenende im Token ab
+    except InvalidToken: raise MergeError(f"{label}: laesst sich mit diesem CRON_KEY nicht entschluesseln") from None
+
+
+def merge_keys(ref, courses, other=None, log=print):
+    """Modus merge-keys. other = Bytes der zweiten Fassung (Standard: git show ref:data/course_quiz_keys.enc). Schreibt KEYS nur, wenn alles stimmt
+    und sich etwas aendert. Gibt True zurueck, wenn die Datei neu geschrieben wurde."""
+    f = fernet()
+    if not f: raise MergeError("CRON_KEY fehlt")
+    if not KEYS.exists(): raise MergeError("data/course_quiz_keys.enc fehlt in diesem Stand")
+    raw_other = git_show(ref) if other is None else other
+    mine = decrypt_bytes(KEYS.read_bytes(), f, "data/course_quiz_keys.enc (dieser Stand)")
+    theirs = decrypt_bytes(raw_other, f, f"data/course_quiz_keys.enc ({ref})")
+    for d in (mine, theirs): d.setdefault("bank", {}); d.setdefault("ids", {})
+    doc, errs = merge_docs(mine, theirs)
+    nq = lambda d: sum(len(v) for v in d["bank"].values())
+    log(f"Bank: dieser Stand {len(mine['bank'])} Quellen/{nq(mine)} Fragen, {ref} {len(theirs['bank'])}/{nq(theirs)}, vereinigt {len(doc['bank'])}/{nq(doc)}")
+    for cid in sorted(doc["ids"]):
+        a, b, u = (len((d["ids"].get(cid) or {})) for d in (mine, theirs, doc))
+        log(f"  IDs {cid}: dieser Stand {a}, {ref} {b}, vereinigt {u} (nur {ref}: {u - a})")
+    if errs:
+        for e in errs: log(f"::error::{e}")
+        raise MergeError(f"merge-keys: {len(errs)} Widersprueche - nichts geschrieben")
+    public = json.loads(PUBLIC.read_text("utf-8")) if PUBLIC.exists() else {"courses": {}}
+    perrs, stats = check_public(doc, public, courses)
+    for cid, s in stats.items():
+        log(f"  {cid}: {s['fragen']} Fragen, {s['schluessel']} Schluessel, {s['ruhend']} ruhende IDs, {s['ohne_id']} Bank-Fragen ohne ID")
+        if s["ohne_id"]: log(f"::notice::{cid}: {s['ohne_id']} Fragen in der Bank haben in diesem Kurs noch keine ID (nicht im Test, kein Schluessel; vergibt der naechste run)")
+    if perrs:
+        for e in perrs: log(f"::error::{e}")
+        raise MergeError(f"merge-keys: {len(perrs)} Abweichungen gegen data/course_quiz.json - nichts geschrieben")
+    if _canon(doc) == _canon(mine):
+        log(f"Nichts zu ergaenzen: data/course_quiz_keys.enc enthaelt schon alle Schluessel aus {ref}")
+        return False
+    save_keys(doc, f)
+    log(f"data/course_quiz_keys.enc neu geschrieben: {nq(doc) - nq(mine)} Fragen und {sum(len(v) for v in doc['ids'].values()) - sum(len(v) for v in mine['ids'].values())} IDs aus {ref} ergaenzt "
+        "(kein Push an den Worker: nach dem Merge sendet worker.yml)")
+    return True
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv: print(__doc__); return
@@ -396,6 +539,9 @@ def main(argv=None):
         if not f or not KEYS.exists(): print("Keine Kurs-Schluessel (Datei oder CRON_KEY fehlt) - nichts zu senden"); return
         push(load_keys(f), CRS.courses(), strict=True)
     elif mode == "show": show(cs)
+    elif mode == "merge-keys":
+        ref = argv[argv.index("--ref") + 1] if "--ref" in argv else (os.environ.get("MERGE_REF") or "origin/main")
+        merge_keys(ref, CRS.courses())
     else: raise SystemExit(f"Unbekannter Modus {mode}")
 
 

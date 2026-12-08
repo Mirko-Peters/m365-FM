@@ -3,15 +3,18 @@ name: Vorbereitungskurse - Testfragen erzeugen (Sonnet + Haiku, Batch)
 # Ergebnis: data/course_quiz.json (oeffentlich, ohne Loesungen) und data/course_quiz_keys.enc (Loesungen, verschluesselt mit einem aus CRON_KEY abgeleiteten Schluessel).
 # Kosten: hoechstens COURSE_QUIZ_RUN_EUR (Standard 3 EUR) je Lauf; Quellen mit Fragen werden nie neu erzeugt (Fragen gehoeren zum Video, nicht zum Kurs).
 # Ausloeser: nur von Hand. Schluessel gehen nur von main an den Live-Worker (run auf main oder mode=push; nach dem Merge sendet worker.yml).
+# merge-keys (ohne KI, ohne Kosten): nach einem Merge-Konflikt in data/course_quiz_keys.enc die Schluessel aus `ref` (Standard origin/main) mit denen des
+# ausloesenden Zweigs vereinigen, gegen data/course_quiz.json pruefen und auf den Zweig committen. Kein Push an den Worker.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "plan = Quellen ohne Fragen und Kosten, run = erzeugen, pruefen, speichern, collect = offene Batches abholen, push = nur Schluessel an den Worker senden"
+        description: "plan = Quellen ohne Fragen und Kosten, run = erzeugen, pruefen, speichern, collect = offene Batches abholen, push = nur Schluessel an den Worker senden, merge-keys = Schluessel aus ref ergaenzen (ohne KI)"
         type: choice
-        options: [plan, run, collect, push]
+        options: [plan, run, collect, push, merge-keys]
         default: plan
       courses: { description: "Nur diese Kurse (IDs aus data/courses.json, kommagetrennt); leer = alle freigegebenen", required: false, default: "" }
+      ref: { description: "Nur merge-keys: zweite Fassung der Schluesseldatei (origin/<zweig>, Zweigname oder volle Commit-SHA)", required: false, default: "origin/main" }
 permissions:
   contents: write
 concurrency: { group: course-quiz, cancel-in-progress: false }
@@ -37,25 +40,43 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -q cryptography
+      - name: Zweite Fassung der Schluessel holen (merge-keys)
+        if: env.MODE == 'merge-keys'
+        env:
+          REF_IN: ${{ inputs.ref }}
+        run: |
+          REF="${REF_IN:-origin/main}"
+          if ! printf '%s' "$REF" | grep -Eq '^[A-Za-z0-9._/-]+$'; then echo "::error::Ungueltige ref: $REF"; exit 1; fi
+          case "$REF" in
+            origin/*) git fetch -q --no-tags --depth=1 origin "+refs/heads/${REF#origin/}:refs/remotes/$REF"; SRC="$REF" ;;
+            *) git fetch -q --no-tags --depth=1 origin "$REF"; SRC="$(git rev-parse FETCH_HEAD)" ;;
+          esac
+          echo "MERGE_REF=$SRC" >> "$GITHUB_ENV"
+          echo "Zweite Fassung: $REF ($(git rev-parse --short "$SRC"))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Fragen erzeugen bzw. Schluessel senden
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_SHOW }}
+          ANTHROPIC_API_KEY: ${{ inputs.mode != 'merge-keys' && secrets.ANTHROPIC_API_KEY_SHOW || '' }}
           COURSES_IN: ${{ inputs.courses }}
         run: |
           set -o pipefail
           if [ -z "$CRON_KEY" ] && [ "$MODE" != "plan" ]; then echo "::error::Secret CRON_KEY fehlt"; exit 1; fi
           python tools/course_quiz.py "$MODE" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Ergebnis committen (auf den ausloesenden Zweig)
-        if: always() && (env.MODE == 'run' || env.MODE == 'collect')
+        if: (always() && (env.MODE == 'run' || env.MODE == 'collect')) || (success() && env.MODE == 'merge-keys')
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "m365-site-bot"; git config user.email "actions@users.noreply.github.com"
-          for f in data/course_quiz.json data/course_quiz_keys.enc data/course_quiz_open.json; do
+          if [ "$MODE" = "merge-keys" ]; then
+            FILES="data/course_quiz_keys.enc"; MSG="Vorbereitungskurse: Antwortschluessel aus ${MERGE_REF:-origin/main} ergaenzt (merge-keys, ohne KI)"
+          else
+            FILES="data/course_quiz.json data/course_quiz_keys.enc data/course_quiz_open.json"; MSG="Vorbereitungskurse: Testfragen (oeffentlich) und verschluesselte Antwortschluessel"
+          fi
+          for f in $FILES; do
             if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git add -A -- "$f"; fi
           done
           if git diff --cached --quiet; then echo "Nichts Neues zu speichern" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          git commit -q -m "Vorbereitungskurse: Testfragen (oeffentlich) und verschluesselte Antwortschluessel"
+          git commit -q -m "$MSG"
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash -q origin "$BRANCH" && python3 tools/git_sync_check.py; then
               if git push -q origin "HEAD:$BRANCH"; then echo "Gespeichert auf $BRANCH" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
@@ -64,4 +85,5 @@ jobs:
             fi
             sleep $((i*7))
           done
+          if [ "$MODE" = "merge-keys" ]; then echo "::error::Push fehlgeschlagen (merge-keys einfach erneut ausloesen)"; exit 1; fi
           echo "::error::Push fehlgeschlagen (bezahlte Batches: data/course_quiz_open.json; mode=collect holt sie erneut ab)"; exit 1
