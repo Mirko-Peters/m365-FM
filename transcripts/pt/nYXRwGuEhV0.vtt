@@ -1,0 +1,1300 @@
+WEBVTT
+
+00:00:00.020 --> 00:00:02.900
+Ao olhar para a sua empresa estranha, isso podem ver ao olhar para a sua empresa online.
+
+00:00:03.300 --> 00:00:07.340
+Você pode pensar no site da sua empresa, talvez na sua página pública do LinkedIn, no seu endereço de e-mail.
+
+00:00:07.640 --> 00:00:09.220
+Mas a visão pública é muito maior do que isso.
+
+00:00:09.760 --> 00:00:13.920
+Pode haver um site de testes antigo ainda online, um subdomínio esquecido de um projeto passado,
+
+00:00:14.000 --> 00:00:18.740
+um serviço em nuvem criado por uma equipe que já saiu ou um servidor público que ninguém anotou em lugar nenhum.
+
+00:00:19.580 --> 00:00:20.580
+Essas são portas digitais.
+
+00:00:21.040 --> 00:00:24.740
+Elas já estão voltadas para a internet, o que significa que qualquer pessoa pode vê-las, não apenas sua equipe de texto.
+
+00:00:24.740 --> 00:00:30.640
+A maioria das ferramentas de segurança começa dentro da sua empresa e protege dispositivos conhecidos, usuários conhecidos e arquivos conhecidos.
+
+00:00:30.940 --> 00:00:31.820
+O invasor começa lá de fora.
+
+00:00:32.300 --> 00:00:34.260
+Eles não precisam do mapa da sua empresa ou de um login.
+
+00:00:34.620 --> 00:00:36.000
+Eles só precisam procurar pelo que está vizinho.
+
+00:00:36.460 --> 00:00:44.140
+Eu sou o Mirko Peters, do M3100, e se encontro FIEM, e nesta pílula de conhecimento vamos analisar o Microsoft Defender External Attack Surface Management, ou EASM, em termos simples.
+
+00:00:44.740 --> 00:00:48.440
+Você verá como ele encontra ativos voltados para o público, porque essa lista muda com o tempo,
+
+00:00:48.600 --> 00:00:52.600
+e como uma pequena pista que você já conhece, pode levar a algo que sua equipe nem sabia que existia.
+
+00:00:52.600 --> 00:00:55.080
+O problema é que você não pode trancar o que não consegue ver.
+
+00:00:55.780 --> 00:00:57.400
+Imagine sua empresa como um prédio comercial.
+
+00:00:58.020 --> 00:00:59.740
+Dentro, você pode ter segurança na recepção.
+
+00:01:00.260 --> 00:01:01.160
+Os funcionários vão crashar.
+
+00:01:01.440 --> 00:01:02.680
+Salas importantes possuem tranca.
+
+00:01:03.020 --> 00:01:04.120
+Câmeras monitoram o corredor principal.
+
+00:01:04.420 --> 00:01:04.900
+Isso é um bom comer.
+
+00:01:05.400 --> 00:01:08.820
+Mas alguém andando do lado de fora pode encontrar uma entrada lateral que ninguém verifica mais.
+
+00:01:09.320 --> 00:01:11.840
+Talvez pertencesse a uma equipe antiga, um prestador de serviço aos anos atrás.
+
+00:01:12.480 --> 00:01:14.060
+A placa desbotou, mas a porta ainda abre.
+
+00:01:14.700 --> 00:01:16.060
+A segurança online tem o mesmo problema.
+
+00:01:16.620 --> 00:01:21.220
+Sua equipe de TI pode manter uma lista de laptops, contas de usuário, aplicativos aprovados e servidores na empresa.
+
+00:01:21.220 --> 00:01:23.800
+Uma equipe de marketing mantém uma lista separada de sites.
+
+00:01:24.280 --> 00:01:26.360
+Uma equipe de nuvem rastreia seus próprios serviços.
+
+00:01:26.960 --> 00:01:28.800
+Um fornecedor gerencia outro site público para uma campanha.
+
+00:01:29.180 --> 00:01:30.640
+Cada lista pode estar correta por si só.
+
+00:01:31.040 --> 00:01:32.980
+O problema começa nos espaços entre essas listas.
+
+00:01:33.680 --> 00:01:35.820
+Um projeto termina, mas seu site de teste permanece online.
+
+00:01:36.260 --> 00:01:39.260
+Alguém cria um subdomínio para um evento de curto prazo e esquece de removê-lo.
+
+00:01:39.960 --> 00:01:43.860
+Um endereço IP público muda de um serviço para outro enquanto os registros antigos nunca são alterados.
+
+00:01:44.500 --> 00:01:48.580
+Um certificado atinge sua data de expiração e, de repente, um site falha quando os clientes tentam usá-lo.
+
+00:01:48.580 --> 00:01:53.460
+Para a internet, não importa se o serviço pertence ao marketing, a TI é um desenvolvedor ou um fornecedor externo.
+
+00:01:54.080 --> 00:01:59.780
+Se ele responde a uma solicitação da internet pública, pode atrair atenção e os invasores não precisam invadir seu escritório primeiro para acessá-lo.
+
+00:02:00.500 --> 00:02:07.400
+Eles podem pesquisar registros públicos, verificar nomes de domínio e detalhes de sites e inspecionar certificados, endereços IP públicos e serviços que respondem na internet.
+
+00:02:08.060 --> 00:02:10.340
+Eles constroem um panorama a partir de pistas que já estavam visíveis.
+
+00:02:10.800 --> 00:02:12.500
+Se provavelmente havia uma pequena versão disso.
+
+00:02:13.080 --> 00:02:16.320
+Você pesquisa o nome da sua empresa e encontra uma página antiga que ainda aparece nos resultados.
+
+00:02:16.320 --> 00:02:21.000
+Talvez ela liste um número de telefone que ninguém mais usa ou se refira a um produto que não existe mais.
+
+00:02:21.740 --> 00:02:24.480
+Para uma equipe de segurança, o mesmo pode acontecer com itens muito mais técnicos.
+
+00:02:25.180 --> 00:02:29.080
+Um domínio pode levar a um subdomínio que aponta para um host revelando serviço público.
+
+00:02:29.520 --> 00:02:29.880
+Público.
+
+00:02:30.120 --> 00:02:31.820
+Nada disso significa que haja um problema automaticamente.
+
+00:02:32.200 --> 00:02:33.620
+Sites públicos precisam ser públicos.
+
+00:02:33.700 --> 00:02:35.360
+Sistemas de e-mail precisam aceitar mensagens.
+
+00:02:35.520 --> 00:02:37.520
+E acessos remotos podem existir por um bom motivo.
+
+00:02:38.180 --> 00:02:39.360
+A questão é a propriedade e a consciência.
+
+00:02:39.800 --> 00:02:41.480
+Alguém pode lhe dizer quem é o dono desse ativo.
+
+00:02:41.820 --> 00:02:42.820
+Eles sabem porque ele é público.
+
+00:02:42.820 --> 00:02:44.080
+Ele ainda é necessário.
+
+00:02:44.420 --> 00:02:46.960
+E se uma vulnerabilidade surgir, a pessoa certa saberá que precisa corrigi-la?
+
+00:02:47.760 --> 00:02:50.340
+Isso se torna mais difícil porque a presença pública de uma empresa nunca fica parada.
+
+00:02:51.100 --> 00:02:54.180
+Pessoas lançam novos sites, equipes testam serviços em nuvem, empresas compram outras,
+
+00:02:54.280 --> 00:02:57.560
+fornecedores criam portais e desenvolvedores criam portais e desenvolvedores criam sistema de teste.
+
+00:02:58.000 --> 00:03:02.000
+Então as pessoas mudam de emprego, projetos são encerrados e a razão original de um ativo desaparece.
+
+00:03:02.700 --> 00:03:04.020
+Isso é frequentemente chamado de Shadow IT.
+
+00:03:04.700 --> 00:03:09.200
+Shadow IT significa uma ferramenta, serviço ou sistema que opera fora da lista normal da empresa.
+
+00:03:09.200 --> 00:03:11.140
+E sempre isso vende mais escolhas.
+
+00:03:11.540 --> 00:03:13.580
+Muitas vezes alguém simplesmente precisava concluir o trabalho rapidamente.
+
+00:03:14.060 --> 00:03:16.400
+Mas se ninguém sabe que ele existe, ninguém verifica se é seguro.
+
+00:03:17.020 --> 00:03:20.040
+Portanto, uma planilha anual de ativos públicos pode ficar obsoleta muito rapidamente.
+
+00:03:20.600 --> 00:03:24.620
+O método antigo dependia de perguntar a cada equipe, coletar suas respostas e esperar que nada fosse esquecido.
+
+00:03:25.000 --> 00:03:27.600
+Isso lhe dá uma visão interna, mas não comprova o que a internet pode realmente ver.
+
+00:03:28.160 --> 00:03:30.520
+O Microsoft Defender SM começa na direção oposta.
+
+00:03:31.160 --> 00:03:34.360
+Ele começa com uma pequena pista sobre sua empresa e segue o rastro público para fora.
+
+00:03:34.360 --> 00:03:39.400
+O que o Microsoft Defender realmente é, o gerenciamento de superfície de ataque externo do Microsoft Defender.
+
+00:03:39.500 --> 00:03:44.180
+É o serviço da Microsoft para encontrar, mapear e monitorar as partes da sua empresa voltadas para a internet pública.
+
+00:03:44.900 --> 00:03:46.740
+Isso é complexo, então vamos simplificar.
+
+00:03:47.620 --> 00:03:51.780
+Terno significa fora da rede da sua empresa, na internet pública, onde qualquer pessoa pode ver.
+
+00:03:52.840 --> 00:03:57.060
+Superfície de ataque refere-se a cada ponto público que alguém ou algo poderia alcançar ou tentar explorar.
+
+00:03:57.600 --> 00:03:58.300
+Ou tentar explorar.
+
+00:03:58.540 --> 00:04:03.360
+E gerenciamento significa manter esse panorama atualizado para que sua equipe possa revisá-lo e agir quando algo precisar de atenção.
+
+00:04:03.360 --> 00:04:08.220
+Junte essas três palavras e o EASM lhe dará uma visão externa da presença pública da sua empresa.
+
+00:04:08.660 --> 00:04:11.340
+Pense em um inspetor de propriedades caminhando ao longo de uma fileira de unidades comerciais.
+
+00:04:11.580 --> 00:04:13.960
+Ele não entra em cada sala nem lê todos os arquivos lá dentro.
+
+00:04:14.320 --> 00:04:17.040
+Em vez disso, ele verifica apenas as partes visíveis da rua.
+
+00:04:17.440 --> 00:04:21.760
+Quais entradas existem, quais placas indicam o negócio, quais janelas estão quebradas
+
+00:04:21.760 --> 00:04:25.640
+e quais portas de depósito antigas ainda possuem cadeado, mas ninguém parece ser responsável por elas.
+
+00:04:26.380 --> 00:04:27.900
+O Defender EASM funciona da mesma forma online.
+
+00:04:27.900 --> 00:04:32.660
+Ele pode encontrar domínios e subdomínios, como contoso.com e eventos.contoso.com,
+
+00:04:33.080 --> 00:04:35.920
+identificar hosts, que são sistemas nomeados conectados a esses endereços,
+
+00:04:36.340 --> 00:04:40.560
+mapear endereços IP públicos, páginas da web, certificados e serviços de internet vinculados à sua empresa.
+
+00:04:41.500 --> 00:04:42.560
+Veja os certificados como exemplo.
+
+00:04:43.220 --> 00:04:48.800
+Ao visitar um site seguro, seu navegador verifica um certificado digital para confirmar qual site você acessou e proteger a conexão.
+
+00:04:49.500 --> 00:04:52.940
+Mas os certificados também deixam pistas públicas sobre nomes conectados a uma empresa.
+
+00:04:53.280 --> 00:04:55.540
+E o EASM usa essas pistas como parte de sua visão.
+
+00:04:55.540 --> 00:04:57.420
+Ele também pode mostrar conexões importantes.
+
+00:04:58.000 --> 00:05:00.800
+Um domínio da empresa pode apontar para um site que se conecta a um host,
+
+00:05:00.940 --> 00:05:03.540
+que usa um endereço IP público, onde um serviço pode estar respondendo.
+
+00:05:04.420 --> 00:05:08.280
+Olhar para cada item isoladamente lhe dá uma lista, mas vê como eles se conectam lhe dá contexto.
+
+00:05:09.280 --> 00:05:14.300
+Muitas pessoas ouvem a palavra Defender e presumem que o EASM protege cada dispositivo ou bloqueia cada ataque,
+
+00:05:14.680 --> 00:05:15.440
+mas não funciona assim.
+
+00:05:15.960 --> 00:05:18.860
+EASM não substitui um firewall, não corrige softwares antigos,
+
+00:05:18.960 --> 00:05:22.860
+nem ocupa o lugar do antivírus em laptops, da proteção de medo e das configurações de segurança na nua.
+
+00:05:23.460 --> 00:05:25.060
+Essas ferramentas lidam com tarefas diferentes.
+
+00:05:25.060 --> 00:05:28.700
+E o UOL controla o tráfego, a correção, patching resolve problemas de software
+
+00:05:28.700 --> 00:05:31.240
+e o Microsoft Defender for Endpoint protege dispositivos.
+
+00:05:31.900 --> 00:05:34.440
+O EASM ajuda você a ver o que a internet pública pode encontrar
+
+00:05:34.440 --> 00:05:36.900
+antes de decidir o que precisa ser corrigido, removido ou monitorado.
+
+00:05:37.120 --> 00:05:37.920
+Você precisa de ambas as visões.
+
+00:05:38.360 --> 00:05:41.560
+As ferramentas internas da sua empresa podem informar sobre dispositivos e serviços.
+
+00:05:41.700 --> 00:05:44.560
+Você já gerencia, mas o EASM começa de fora e faz uma pergunta diferente.
+
+00:05:45.400 --> 00:05:48.740
+Se alguém não soubesse nada sobre sua empresa, exceto seu nome público, que essa pessoa poderia descobrir?
+
+00:05:49.700 --> 00:05:53.040
+Essa visão externa pode revelar um serviço que seu inventário interno deixou passar
+
+00:05:53.040 --> 00:05:56.580
+e também pode confirmar que um aplicativo voltado para a internet que você já conhece
+
+00:05:56.580 --> 00:05:58.800
+ainda parece como esperado a partir do lado público.
+
+00:05:59.400 --> 00:06:00.220
+Essa diferença importa.
+
+00:06:00.740 --> 00:06:03.860
+Uma longa lista de ativos por si só pode parecer mais trabalho e não mais segurança.
+
+00:06:04.520 --> 00:06:08.320
+A parte útil vem de como Defender EASM transforma pistas públicas em um panorama conectado
+
+00:06:08.320 --> 00:06:11.040
+e em seguida ajuda você a separar os ativos que pertencem a você daqueles que não pertencem.
+
+00:06:11.040 --> 00:06:13.260
+Como a descoberta funciona?
+
+00:06:13.380 --> 00:06:15.020
+Partindo de uma pista conhecida até chegar ao mapa.
+
+00:06:15.620 --> 00:06:18.740
+Tão como Defender EASM encontra coisas que sua empresa nunca colocou em uma lista,
+
+00:06:19.260 --> 00:06:19.940
+tudo com uma semente.
+
+00:06:20.440 --> 00:06:23.800
+Uma semente é uma informação pública conhecida que direciona o EASM para sua empresa.
+
+00:06:24.440 --> 00:06:28.380
+Pode ser um domínio como contoso.com, um endereço ou intervalo de IP público,
+
+00:06:28.700 --> 00:06:32.460
+um nome de host, um contato de e-mail, um número de sistema autônomo ou ASN,
+
+00:06:32.620 --> 00:06:36.000
+ou um nome de empresa encontrado em detalhes de registro de domínio público.
+
+00:06:36.940 --> 00:06:38.880
+Um ASN parece técnico, mas a ideia é simples.
+
+00:06:38.880 --> 00:06:43.480
+Provedores de internet e grandes organizações usam ASNs para identificar as redes que operam.
+
+00:06:44.000 --> 00:06:45.880
+Portanto, se sua empresa possui parte de uma rede pública,
+
+00:06:45.960 --> 00:06:48.120
+esse número pode ajudar a apontar a descoberta para o local certo.
+
+00:06:48.640 --> 00:06:49.900
+Você não precisa de todas as sementes antes de começar.
+
+00:06:50.780 --> 00:06:52.000
+Na verdade, isso fugiria do objetivo.
+
+00:06:52.440 --> 00:06:54.220
+E aí você for endereço em minhas pistas em que já confia
+
+00:06:54.220 --> 00:06:57.340
+e ele usa conexões públicas em torno dessas pistas para construir um panorama mais amplo.
+
+00:06:58.460 --> 00:07:00.180
+Imagine que você conhece o endereço de sete público.
+
+00:07:00.680 --> 00:07:03.880
+Esse endereço pode revelar um subdomínio como portal.contoso.com
+
+00:07:03.880 --> 00:07:07.340
+e um certificado público conectado a esse subdomínio pode conter outros nomes.
+
+00:07:07.340 --> 00:07:12.540
+Um desses nomes pode apontar para um host que pode se conectar a um endereço IP público
+
+00:07:12.540 --> 00:07:15.220
+onde um serviço web ou outro serviço voltado para a internet responde.
+
+00:07:15.540 --> 00:07:16.520
+Cada pista leva a outra.
+
+00:07:17.140 --> 00:07:18.920
+A Microsoft chama isso de descoberta recursiva.
+
+00:07:19.340 --> 00:07:22.800
+Em termos simples, o ASN encontra um relacionamento público, verifica para onde ele leva,
+
+00:07:23.020 --> 00:07:26.260
+e continua seguindo as informações conectadas para descobrir o que provavelmente pertence à sua empresa.
+
+00:07:27.260 --> 00:07:28.680
+Ele não precisa de uma conta de usuário da empresa.
+
+00:07:28.680 --> 00:07:33.140
+Ele usa informações que já aparecem na internet pública, como registros de domínio, certificados,
+
+00:07:33.560 --> 00:07:37.060
+nomes de host, conteúdo web e o comportamento público dos serviços.
+
+00:07:38.440 --> 00:07:42.400
+Esses são os mesmos tipos de pistas que um pesquisador externo ou um invasor pode usar para construir um mapa.
+
+00:07:42.880 --> 00:07:46.820
+Mas encontrar uma conexão não prova automaticamente a propriedade, e essa parte é muito importante.
+
+00:07:47.480 --> 00:07:49.680
+Um endereço IP público pode pertencer a um provedor de nuvem compartilhado.
+
+00:07:49.680 --> 00:07:52.500
+Um certificado pode incluir nomes de vários clientes.
+
+00:07:52.840 --> 00:07:54.680
+E um site pode usar um serviço gerenciado por um fornecedor.
+
+00:07:56.280 --> 00:07:59.460
+O Defender e a ASN ajuda você a investigar esses relacionamentos.
+
+00:07:59.800 --> 00:08:02.580
+Mas sua equipe ainda precisa decidir o que realmente pertence à sua empresa.
+
+00:08:03.700 --> 00:08:06.460
+Pense em uma empresa que usa uma agência web para uma campanha curta.
+
+00:08:07.100 --> 00:08:09.760
+O domínio da campanha pode apontar para sistemas da agência, portanto,
+
+00:08:10.000 --> 00:08:12.020
+algumas partes são suas, outras pertencem à agência,
+
+00:08:12.400 --> 00:08:14.580
+e outras são serviços compartilhados usados por muitos clientes.
+
+00:08:15.080 --> 00:08:17.960
+Tratar cada item relacionado com o seu ativo criaria ruído e confusão,
+
+00:08:17.960 --> 00:08:21.420
+por isso, o ASN oferece um ponto de partida para essa discussão sobre propriedade.
+
+00:08:21.820 --> 00:08:24.020
+Você pode criar grupos de descoberta para manter a busca focada.
+
+00:08:24.540 --> 00:08:27.200
+Um grupo de descoberta pode abranger o nome principal da sua empresa,
+
+00:08:27.320 --> 00:08:29.320
+outro pode focar em uma nova marca ou unidade de negócios.
+
+00:08:29.460 --> 00:08:32.580
+E você também pode criar um grupo em torno de domínios conhecidos em intervalos de IP públicos.
+
+00:08:33.160 --> 00:08:36.680
+Essa abordagem ajuda quando uma grande empresa possui equipe separada de serviços públicos de China.
+
+00:08:37.340 --> 00:08:40.700
+Em vez de uma pilha enorme de resultados, você pode fazer perguntas mais focadas.
+
+00:08:41.440 --> 00:08:43.380
+O que a internet pública mostra para esta marca?
+
+00:08:43.840 --> 00:08:45.220
+O que mudou em relação a esta unidade de negócios?
+
+00:08:45.220 --> 00:08:48.760
+Quais ativos se conectam aos domínios usados por esta equipe de produto?
+
+00:08:49.380 --> 00:08:52.340
+Você também pode excluir itens que já sabe que não pertencem ao inventário.
+
+00:08:52.860 --> 00:08:54.060
+Isso não apaga o registro público.
+
+00:08:54.540 --> 00:08:56.360
+Simplesmente mantém sua visão de trabalho mais limpa
+
+00:08:56.360 --> 00:08:58.980
+para que sua equipe possa dedicar tempo aos ativos que realmente pode gerenciar.
+
+00:08:59.440 --> 00:09:00.900
+Descoberta também não é uma tarefa única.
+
+00:09:01.320 --> 00:09:03.640
+Uma empresa pode lançar um novo serviço público na segunda-feira,
+
+00:09:03.720 --> 00:09:05.340
+alterar uma configuração de nuvem na quarta-feira
+
+00:09:05.340 --> 00:09:07.860
+e desativar um site na sexta-feira sem remover todas as referências públicas.
+
+00:09:08.300 --> 00:09:10.400
+A pegada pública muda, porque a empresa muda, portanto,
+
+00:09:10.400 --> 00:09:12.480
+um cronograma de descoberta recorrente semanal
+
+00:09:12.480 --> 00:09:14.620
+é um ponto de partida sensato para muitas organizações.
+
+00:09:15.440 --> 00:09:17.780
+Você também pode executar a descoberta uma vez por instantâneo,
+
+00:09:17.840 --> 00:09:20.240
+mas a descoberta regular mantém o inventário conectado à vida real.
+
+00:09:20.760 --> 00:09:24.140
+Uma nova semente pode levar a um novo ramo de informações públicas e pronto.
+
+00:09:24.320 --> 00:09:26.620
+É geralmente onde as equipes encontram algo que não esperavam.
+
+00:09:27.140 --> 00:09:28.600
+Não porque o defender SM criou ativo,
+
+00:09:28.680 --> 00:09:30.680
+mas porque ele conecta pistas que existiam separadamente
+
+00:09:30.680 --> 00:09:32.180
+até que alguém as analisasse juntas.
+
+00:09:32.940 --> 00:09:34.440
+Ainda assim, a descoberta é apenas ir dar o mapa.
+
+00:09:35.180 --> 00:09:36.980
+Um mapa pode mostrar centenas de domínios,
+
+00:09:36.980 --> 00:09:38.800
+endereços IP, certificados e serviços.
+
+00:09:39.380 --> 00:09:40.380
+A próxima pergunta é mais difícil.
+
+00:09:40.380 --> 00:09:42.720
+Mas essas descobertas precisam de atenção primeiro.
+
+00:09:43.100 --> 00:09:44.820
+E o que sua equipe deve realmente fazer a respeito delas?
+
+00:09:45.580 --> 00:09:47.840
+Do inventário à ação, que o EASM ajuda você a identificar?
+
+00:09:48.640 --> 00:09:50.460
+Tanto uma vez que o defender SM criou o inventário,
+
+00:09:50.520 --> 00:09:53.360
+você precisa tratá-lo como um registro vivo na resposta final.
+
+00:09:54.120 --> 00:09:55.220
+Alguns itens são recentes,
+
+00:09:55.320 --> 00:09:58.120
+mostrando o que o EASM viu como parte de sua pegada pública atual.
+
+00:09:58.760 --> 00:09:59.700
+Outros são históricos.
+
+00:10:00.180 --> 00:10:01.600
+Eles estiveram visíveis em algum momento,
+
+00:10:01.680 --> 00:10:03.580
+mas podem não responder ou se conectar da mesma forma.
+
+00:10:03.960 --> 00:10:05.560
+Mesmo assim, esse registro mais antigo ainda tem um pouco.
+
+00:10:06.120 --> 00:10:08.660
+Imagine que o incidente comece com o nome de domínio suspeito
+
+00:10:08.660 --> 00:10:10.180
+ou um endereço IP encontrado em um log.
+
+00:10:11.360 --> 00:10:13.360
+Um registro histórico pode dizer que este endereço
+
+00:10:13.360 --> 00:10:15.260
+esteve conectado a um antigo serviço de negócios.
+
+00:10:15.500 --> 00:10:17.240
+Mesmo que esse serviço tenha desaparecido há meses,
+
+00:10:18.160 --> 00:10:20.000
+isso ajuda a sua equipe a descobrir quem usou,
+
+00:10:20.160 --> 00:10:22.580
+o que ele fazia e se um sistema relacionado ainda pode existir.
+
+00:10:23.220 --> 00:10:25.500
+O inventário também mantém os links entre os itens visíveis.
+
+00:10:26.060 --> 00:10:27.800
+Um nome de domínio pode se conectar a um certificado.
+
+00:10:28.100 --> 00:10:30.040
+Esse certificado pode se conectar a vários nomes de host.
+
+00:10:30.520 --> 00:10:33.140
+Esses hosts podem levar a endereços IP públicos e serviços.
+
+00:10:33.140 --> 00:10:34.400
+Quando você vê essa cadeia,
+
+00:10:34.520 --> 00:10:36.800
+pare de tratar cada resultado como um detalhe técnico aleatório.
+
+00:10:37.160 --> 00:10:38.140
+Você pode fazer perguntas mesmo.
+
+00:10:38.680 --> 00:10:41.280
+Esta página de login pública pertence a minha equipe e o site principal.
+
+00:10:41.880 --> 00:10:43.820
+Este certificado aponta para o nome de um produto antigo.
+
+00:10:44.540 --> 00:10:47.220
+Este serviço exposto faz parte de uma configuração em nuvem aprovada?
+
+00:10:47.360 --> 00:10:48.880
+Alguém a deixou para trás após um teste?
+
+00:10:49.520 --> 00:10:50.420
+É aí que entram as observações.
+
+00:10:50.840 --> 00:10:52.900
+Uma observação é algo que o Defender SM notou
+
+00:10:52.900 --> 00:10:53.820
+e que pode precisar de análise.
+
+00:10:54.200 --> 00:10:55.500
+Pode ser um subdomínio esquecido,
+
+00:10:55.560 --> 00:10:57.080
+uma página da web antiga ainda online,
+
+00:10:57.360 --> 00:10:59.560
+um serviço de acesso remoto exposto à internet pública
+
+00:10:59.560 --> 00:11:01.860
+ou uma configuração que não segue as normas da sua empresa.
+
+00:11:01.860 --> 00:11:03.720
+Certificados também precisam de atenção.
+
+00:11:04.200 --> 00:11:06.780
+Um certificado expirado pode impedir que um site carregue corretamente
+
+00:11:06.780 --> 00:11:07.860
+e gerar avisos para os usuários.
+
+00:11:08.420 --> 00:11:09.900
+Um certificado que vencerá em breve
+
+00:11:09.900 --> 00:11:11.300
+dá ao proprietário tempo para renová-lo
+
+00:11:11.300 --> 00:11:13.720
+antes que clientes ou funcionários encontrem um serviço fora do ar.
+
+00:11:14.400 --> 00:11:16.580
+Mas o SM não coleta apenas nomes técnicos e datas.
+
+00:11:17.220 --> 00:11:19.140
+A Microsoft usa tecnologia de usuário virtual
+
+00:11:19.140 --> 00:11:20.740
+para revisitar conteúdos da web pública
+
+00:11:20.740 --> 00:11:22.600
+e verificar como a página se comporta externamente.
+
+00:11:23.260 --> 00:11:25.400
+Pense nisso como um visitante novo chegando ao site
+
+00:11:25.400 --> 00:11:27.920
+em vez de depender apenas de um registro antigo de meses atrás.
+
+00:11:28.680 --> 00:11:29.980
+Isso mostra se uma página mudou,
+
+00:11:29.980 --> 00:11:32.900
+se ainda carrega e qual conteúdo ou comportamento público elas expõem.
+
+00:11:33.520 --> 00:11:34.960
+Isso fornece às equipes de segurança
+
+00:11:34.960 --> 00:11:37.020
+evidências atuais ao investigar um ativo voltado para ela.
+
+00:11:37.440 --> 00:11:38.320
+Mas a questão...
+
+00:11:38.320 --> 00:11:39.560
+A maioria das pessoas erra neste momento.
+
+00:11:40.000 --> 00:11:41.340
+Elas veem uma longa lista de descobertas
+
+00:11:41.340 --> 00:11:42.760
+e tratam cada item como igualmente urgente.
+
+00:11:43.240 --> 00:11:45.540
+Isso cria uma fila que ninguém consegue processar de forma realista.
+
+00:11:46.060 --> 00:11:48.360
+Um ativo público precisa de contexto antes de estar numa prioridade.
+
+00:11:48.880 --> 00:11:50.360
+Primeiro, pergunte o quão exposto ele está.
+
+00:11:50.840 --> 00:11:52.280
+Uma página de administração pública
+
+00:11:52.280 --> 00:11:53.960
+requer mais cuidado que uma página acima de informações.
+
+00:11:54.840 --> 00:11:56.480
+Pergunte se há uma vulnerabilidade conhecida
+
+00:11:56.480 --> 00:11:57.600
+ou uma configuração em seguida.
+
+00:11:57.600 --> 00:11:59.020
+Em seguida, vale importância para o negócio.
+
+00:11:59.560 --> 00:12:01.820
+Um portal público de clientes e uma página de evento esquecida
+
+00:12:01.820 --> 00:12:03.980
+não trazem o mesmo risco, mesmo que ambos estejam na internet.
+
+00:12:04.840 --> 00:12:05.840
+Por fim, encontre um proprietário.
+
+00:12:06.220 --> 00:12:07.220
+Sem um proprietário definido,
+
+00:12:07.280 --> 00:12:09.160
+uma descoberta geralmente passa de uma equipe para outra
+
+00:12:09.160 --> 00:12:10.000
+até que ninguém a corrija.
+
+00:12:10.640 --> 00:12:12.660
+A propriedade transforma a observação técnica
+
+00:12:12.660 --> 00:12:14.120
+em um trabalho que alguém pode aceitar,
+
+00:12:14.320 --> 00:12:15.480
+alterar, remover ou explicar.
+
+00:12:16.140 --> 00:12:16.820
+Veja um exemplo comum.
+
+00:12:17.260 --> 00:12:19.280
+A equipe de marketing lança um site de campanha para o mundo.
+
+00:12:19.760 --> 00:12:20.960
+A campanha termina um mês depois,
+
+00:12:21.100 --> 00:12:22.400
+mas o site permanece online.
+
+00:12:22.980 --> 00:12:24.340
+A agência que o criou seguiu em frente.
+
+00:12:24.340 --> 00:12:26.140
+O líder interno do projeto mudou de cara.
+
+00:12:26.660 --> 00:12:28.820
+O site roda uma versão antiga de seu software web
+
+00:12:28.820 --> 00:12:30.740
+e ainda mostra uma página de login pública.
+
+00:12:31.120 --> 00:12:32.140
+Talvez nada tenha dado errado ainda.
+
+00:12:32.560 --> 00:12:34.500
+Ainda assim, este é o tipo de ativo que merece uma decisão.
+
+00:12:34.880 --> 00:12:35.580
+Ele ainda é necessário.
+
+00:12:36.300 --> 00:12:37.500
+O software pode ser atualizado.
+
+00:12:37.860 --> 00:12:39.340
+A página de login deve permanecer pública,
+
+00:12:39.420 --> 00:12:40.580
+o site deve ser retirado do ar completo.
+
+00:12:40.920 --> 00:12:42.260
+O caminho para a ação pode permanecer sim.
+
+00:12:42.820 --> 00:12:44.060
+Confirme em quem possui o ativo.
+
+00:12:44.340 --> 00:12:45.660
+Decida se ele pertence à sua empresa
+
+00:12:45.660 --> 00:12:47.100
+e se ainda possui um propósito comercial,
+
+00:12:47.240 --> 00:12:48.020
+então corrija o problema.
+
+00:12:48.440 --> 00:12:50.000
+Remova o ativo ou continue monitorando,
+
+00:12:50.220 --> 00:12:51.580
+caso ele precise permanecer público.
+
+00:12:51.580 --> 00:12:53.960
+Regista essa decisão para que a próxima pessoa
+
+00:12:53.960 --> 00:12:55.720
+não precise iniciar a mesma investigação novamente.
+
+00:12:56.280 --> 00:12:57.760
+Nem toda descoberta é uma emergência.
+
+00:12:58.420 --> 00:13:00.260
+E nem todo serviço público deve desaparecer.
+
+00:13:00.940 --> 00:13:03.340
+Seu site, portal do cliente e serviço de e-mail público existem
+
+00:13:03.340 --> 00:13:04.880
+porque as pessoas precisam acessá-los.
+
+00:13:05.540 --> 00:13:06.440
+O objetivo é o controle.
+
+00:13:06.880 --> 00:13:09.300
+Você quer que cada ativo visível tenha um motivo para instalar
+
+00:13:09.300 --> 00:13:11.140
+uma pessoa ou equipe responsável por ele
+
+00:13:11.140 --> 00:13:12.660
+e o nível correto de proteção.
+
+00:13:13.260 --> 00:13:14.620
+Uma vez que esse registro externo existe,
+
+00:13:14.620 --> 00:13:16.900
+ele pode fazer mais do que apoiar uma única revisão de segurança.
+
+00:13:17.300 --> 00:13:19.240
+Ele pode alimentar as equipes que já respondem alertas,
+
+00:13:19.300 --> 00:13:21.120
+gerenciam riscos nas ferramentas de segurança da Microsoft,
+
+00:13:21.120 --> 00:13:24.160
+Como o ESM se encaixa no Microsoft Security,
+
+00:13:24.780 --> 00:13:26.260
+o Defender ESM torna-se mais útil
+
+00:13:26.260 --> 00:13:28.800
+quando se conecta ao trabalho de segurança que suas equipes já realizam.
+
+00:13:29.180 --> 00:13:31.040
+Pense nele como a patrulha externa ao redor da sua empresa.
+
+00:13:31.520 --> 00:13:33.380
+Ele observa o que a internet pública pode alcançar,
+
+00:13:33.660 --> 00:13:35.520
+enquanto outras ferramentas de segurança da Microsoft
+
+00:13:35.520 --> 00:13:37.580
+ajudam a proteger pessoas, dispositivos, e-mails,
+
+00:13:37.700 --> 00:13:38.920
+serviços e-mails e serviços em nuvem
+
+00:13:38.920 --> 00:13:40.360
+por trás desses serviços voltados ao ponto.
+
+00:13:41.360 --> 00:13:42.920
+O Microsoft Defender for Endpoint
+
+00:13:42.920 --> 00:13:44.800
+foca em dispositivos como laptops e servidores.
+
+00:13:45.260 --> 00:13:47.060
+O Microsoft Defender for Office 365
+
+00:13:47.060 --> 00:13:49.020
+ajuda a proteger o e-mail e a colaboração.
+
+00:13:49.320 --> 00:13:50.740
+O Microsoft Defender for Cloud
+
+00:13:50.740 --> 00:13:53.200
+ajuda as equipes a encontrar e gerenciar problemas de segurança
+
+00:13:53.200 --> 00:13:54.260
+em carga de trabalho na nuvem.
+
+00:13:54.560 --> 00:13:56.320
+O Defender ESM adiciona uma perspectiva diferente.
+
+00:13:56.660 --> 00:13:57.760
+Ele pergunta o que está visível
+
+00:13:57.760 --> 00:13:59.720
+antes que um invasor alcance qualquer um desses sistemas.
+
+00:14:00.260 --> 00:14:01.760
+A identidade também faz parte desse cenário.
+
+00:14:02.160 --> 00:14:04.540
+O Entredi é a recepção para a sua identidade digital.
+
+00:14:05.400 --> 00:14:07.440
+Ele gerencia quem acessa o que pode ser acessado
+
+00:14:07.440 --> 00:14:09.120
+e como a conta comprova quem o usuário é.
+
+00:14:09.120 --> 00:14:11.960
+Se uma aplicação exposta usa o login da empresa,
+
+00:14:12.380 --> 00:14:14.220
+as equipes de segurança podem precisar entender
+
+00:14:14.220 --> 00:14:17.140
+ambos os lados, a aplicação pública que alguém pode alcançar
+
+00:14:17.140 --> 00:14:19.740
+e os controles de identidade que protegem o acesso após a chegada.
+
+00:14:20.100 --> 00:14:21.540
+Essas ferramentas não competem entre si.
+
+00:14:21.980 --> 00:14:23.360
+Elas cobrem diferentes partes da minha empresa.
+
+00:14:24.500 --> 00:14:27.160
+O Microsoft Security Exposure Management aproxima essas visões.
+
+00:14:28.100 --> 00:14:30.460
+Ele oferece às equipes de segurança um panorama mais amplo
+
+00:14:30.460 --> 00:14:32.440
+da exposição em produtos de segurança da Microsoft,
+
+00:14:32.640 --> 00:14:34.600
+para que possam olhar além de um alerta ao dispositivo
+
+00:14:34.600 --> 00:14:35.980
+e ver onde os riscos se conectam.
+
+00:14:35.980 --> 00:14:39.640
+Por exemplo, um servidor voltado ao público pode aparecer no Defender SM
+
+00:14:39.640 --> 00:14:42.540
+enquanto dados de segurança em nuvem mostram como esse servidor está configurado.
+
+00:14:43.060 --> 00:14:45.140
+Uma equipe de segurança pode usar ambas as informações
+
+00:14:45.140 --> 00:14:46.440
+ao decidir o que corrigir primeiro.
+
+00:14:47.400 --> 00:14:49.780
+O SM também pode enviar suas descobertas para locais
+
+00:14:49.780 --> 00:14:51.620
+onde as equipes pesquisam e investigam dados de segurança.
+
+00:14:52.240 --> 00:14:54.780
+Por meio de conexões de dados, você pode exportar dados de ativos
+
+00:14:54.780 --> 00:14:56.380
+em sites da superfície de ataque ou ambos.
+
+00:14:57.420 --> 00:14:59.400
+Dados de ativos significam os itens descobertos,
+
+00:14:59.480 --> 00:15:01.600
+como domínios, hosts, endereços IP e serviços.
+
+00:15:02.880 --> 00:15:05.140
+Insights sobre a superfície de ataque significam as observações
+
+00:15:05.140 --> 00:15:06.420
+e os riscos conectados a esses itens.
+
+00:15:06.740 --> 00:15:07.800
+Um destino é o Log Analytics.
+
+00:15:08.380 --> 00:15:11.740
+O Log Analytics é um local onde você armazena e pesquisa dados de serviços da Microsoft.
+
+00:15:12.580 --> 00:15:15.780
+As equipes de segurança podem usá-lo para fazer consultas em várias fontes,
+
+00:15:15.860 --> 00:15:17.920
+em vez de abrir uma ferramenta separada para cada resposta.
+
+00:15:18.700 --> 00:15:20.240
+Outro destino é o Azure Data Explorer.
+
+00:15:20.920 --> 00:15:22.880
+Ele foi criado para equipes que precisam armazenar
+
+00:15:22.880 --> 00:15:24.320
+e consultar grandes volumes de dados,
+
+00:15:24.440 --> 00:15:26.180
+rapidamente, especialmente ao criar relatórios
+
+00:15:26.180 --> 00:15:28.180
+ou combinar dados de SM com outros registros.
+
+00:15:28.680 --> 00:15:30.420
+O Microsoft Sentinel também pode usar esses dados.
+
+00:15:30.420 --> 00:15:32.920
+É a plataforma de operações de segurança da Microsoft.
+
+00:15:33.760 --> 00:15:35.020
+Ele coleta sinais de segurança,
+
+00:15:35.280 --> 00:15:36.760
+ajuda analistas a investigar incidentes
+
+00:15:36.760 --> 00:15:39.000
+e pode disparar ações de acompanhamento por meio de playbooks.
+
+00:15:39.760 --> 00:15:42.600
+Quando as descobertas de SM aparecem junto com alertas e logs,
+
+00:15:42.740 --> 00:15:44.300
+um analista pode verificar rapidamente
+
+00:15:44.300 --> 00:15:45.880
+se o incidente envolve um ativo público,
+
+00:15:45.980 --> 00:15:47.000
+o que mais se conecta a ele,
+
+00:15:47.140 --> 00:15:49.200
+e se o ativo já apresentava uma preocupação conhecida.
+
+00:15:50.080 --> 00:15:52.000
+Isso pode reduzir suposições durante uma investigação.
+
+00:15:52.580 --> 00:15:54.760
+O Security Copilot adiciona outra maneira de trabalhar com os dados.
+
+00:15:55.460 --> 00:15:56.980
+Em vez de pesquisar listas manualmente,
+
+00:15:57.060 --> 00:15:58.600
+você pode fazer perguntas em linguagem natural.
+
+00:15:58.600 --> 00:16:01.560
+Você pode perguntar quais ativos voltados para a internet
+
+00:16:01.560 --> 00:16:02.580
+se conectam a um domínio,
+
+00:16:02.760 --> 00:16:04.700
+quais observações existem para um serviço público
+
+00:16:04.700 --> 00:16:06.100
+onde um host recém-encontrado
+
+00:16:06.100 --> 00:16:07.700
+se encaixa na presença pública da empresa.
+
+00:16:09.340 --> 00:16:11.580
+Copilot não substitui a necessidade de revisão humana.
+
+00:16:11.900 --> 00:16:13.960
+Ele ajuda as equipes a chegarem às perguntas certas,
+
+00:16:14.100 --> 00:16:14.780
+mais rapidamente,
+
+00:16:14.900 --> 00:16:16.300
+enquanto os responsáveis pela segurança
+
+00:16:16.300 --> 00:16:17.920
+decidem o que as descobertas significam
+
+00:16:17.920 --> 00:16:18.760
+e o que a ação faz sentido.
+
+00:16:19.260 --> 00:16:20.680
+Você não precisa de todas as conexões no primeiro dia.
+
+00:16:21.080 --> 00:16:22.340
+Comece tornando a visão externa
+
+00:16:22.340 --> 00:16:23.980
+parte da sua rotina regular de segurança,
+
+00:16:24.120 --> 00:16:25.540
+e deixe o processo se tornar mais útil
+
+00:16:25.540 --> 00:16:27.280
+à medida que se inventarem registros de propriedade
+
+00:16:27.280 --> 00:16:28.640
+e fluxos de trabalho de incidentes melhor.
+
+00:16:29.200 --> 00:16:30.220
+Plano inicial simples.
+
+00:16:30.680 --> 00:16:31.900
+Comece com o que você já conhece,
+
+00:16:32.140 --> 00:16:33.600
+seus domínios corporativos principais
+
+00:16:33.600 --> 00:16:34.960
+e intervalos de IP públicos aprovados.
+
+00:16:35.200 --> 00:16:36.480
+Se você conhece os nomes públicos
+
+00:16:36.480 --> 00:16:38.400
+usados por uma marca, produto ou unidade de negócios,
+
+00:16:38.480 --> 00:16:39.000
+as adicione também.
+
+00:16:39.580 --> 00:16:40.620
+Crie um grupo de descoberta
+
+00:16:40.620 --> 00:16:42.140
+e deixe o inventário crescer com o tempo.
+
+00:16:42.740 --> 00:16:44.240
+Os primeiros resultados incluirão itens
+
+00:16:44.240 --> 00:16:45.760
+que sua equipe reconhece imediatamente,
+
+00:16:45.940 --> 00:16:46.540
+além de alguns ativos
+
+00:16:46.540 --> 00:16:47.920
+que precisam de uma análise mais detalhada.
+
+00:16:48.180 --> 00:16:49.740
+Agora traga as pessoas certas para essa revisão.
+
+00:16:50.080 --> 00:16:51.680
+Sua equipe de site conhece as páginas públicas.
+
+00:16:51.680 --> 00:16:53.360
+Sua equipe de nuvem reconhece os hosts.
+
+00:16:53.360 --> 00:16:55.580
+A equipe de rede pode identificar os endereços IP.
+
+00:16:55.980 --> 00:16:57.480
+A segurança ajuda a julgar a exposição.
+
+00:16:58.020 --> 00:16:59.440
+Um fornecedor pode precisar confirmar
+
+00:16:59.440 --> 00:17:00.480
+se opera parte do serviço.
+
+00:17:01.020 --> 00:17:01.980
+Otule o resultado claramente.
+
+00:17:02.520 --> 00:17:04.000
+Marque como próprio, compartilhado,
+
+00:17:04.060 --> 00:17:04.780
+não mais necessário,
+
+00:17:04.880 --> 00:17:05.760
+fora do controle da empresa.
+
+00:17:06.440 --> 00:17:08.720
+Essa decisão simples evita que o mesmo ativo desconhecido
+
+00:17:08.720 --> 00:17:10.160
+volte a ser um mistério a cada poucos meses.
+
+00:17:11.180 --> 00:17:12.660
+E então um cronograma regular de descoberta
+
+00:17:12.660 --> 00:17:13.880
+é uma reunião de revisão periódica.
+
+00:17:14.100 --> 00:17:15.780
+Então transforme as descobertas em pequenas ações.
+
+00:17:16.480 --> 00:17:17.480
+Feche um serviço exposto
+
+00:17:17.480 --> 00:17:18.400
+que não deveria estar público,
+
+00:17:18.400 --> 00:17:20.200
+renove um certificado antes que ele expire
+
+00:17:20.200 --> 00:17:22.120
+ou remova um site que não precisa mais estar online.
+
+00:17:22.120 --> 00:17:25.080
+Com o tempo, sua equipe terá menos surpresas
+
+00:17:25.080 --> 00:17:26.660
+quando um novo serviço público aparecer
+
+00:17:26.660 --> 00:17:27.720
+ou um incidente começar.
+
+00:17:28.580 --> 00:17:29.920
+O Microsoft Defender SM
+
+00:17:29.920 --> 00:17:32.360
+ajuda você a ver as partes públicas da sua empresa
+
+00:17:32.360 --> 00:17:34.960
+antes que o invasor transforme um ativo ignorado em um alvo.
+
+00:17:35.420 --> 00:17:37.080
+Pense nisso como vigiar a parte este teu prédio.
+
+00:17:37.560 --> 00:17:38.480
+Você quer saber o que está exposto
+
+00:17:38.480 --> 00:17:39.440
+antes que outra pessoa saiba?
+
+00:17:39.880 --> 00:17:40.620
+Que vai um desafio simples.
+
+00:17:41.180 --> 00:17:43.220
+Anote três domínios públicos que sua empresa usa.
+
+00:17:43.880 --> 00:17:45.600
+Para cada um, pergunte quem é o proprietário,
+
+00:17:45.680 --> 00:17:46.780
+por que precisa ficar online
+
+00:17:46.780 --> 00:17:48.800
+e quem o corrigiria se algo mudasse amanhã.
+
+00:17:49.300 --> 00:17:51.020
+Esse exercício revela onde estão as lacunas.
+
+00:17:51.020 --> 00:17:52.540
+Para a próxima dica de conhecimento,
+
+00:17:52.680 --> 00:17:54.880
+continue construindo o panorama de segurança completo da Microsoft
+
+00:17:54.880 --> 00:17:56.940
+com Defender e Microsoft Securities Exposure Management.
+
+00:17:57.740 --> 00:17:59.900
+A visão pública mostra o que estranhos podem encontrar.
+
+00:18:00.420 --> 00:18:01.840
+As ferramentas de insight ajudam você a entender
+
+00:18:01.840 --> 00:18:03.200
+o que esses serviços públicos podem alcançar.

@@ -1,0 +1,601 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.180
+W Twojej konfiguracji Microsoft 365 kryje się ryzyko, o którym nikt nie mówi, a wszystko zaczyna się od Tenanta stworzonego przez Twój własny zespół.
+
+00:00:06.320 --> 00:00:12.000
+Tenant to prywatna wyspa wewnątrz chmury Microsoft, a firmy często nieświadomie stają się właścicielami kilku takich wysp.
+
+00:00:12.080 --> 00:00:18.440
+Witajcie w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:18.720 --> 00:00:23.000
+Dziś porozmawiamy o zarządzaniu Tenantami w środowisku Microsoft, wyjaśnionym prostym językiem dla początkujących.
+
+00:00:23.780 --> 00:00:29.780
+Pod koniec zrozumiesz, czym jest zarządzanie Tenantem, dlaczego istnieje i jak wykryć Tenanty, o których Twoja firma zapomniała.
+
+00:00:29.780 --> 00:00:35.940
+Czym naprawdę jest Tenant? Zanim pójdziemy dalej, musimy ustalić znaczenie jednego słowa, ponieważ opiera się na nim cały ten temat.
+
+00:00:36.120 --> 00:00:42.780
+Tenant to instancja Microsoft Entra ID, czyli katalog przechowujący użytkowników, grupy urządzenia i rejestrację aplikacji danej organizacji.
+
+00:00:43.600 --> 00:00:46.200
+Jeśli brzmi to jak szafka na akta, to jesteś blisko prawdy.
+
+00:00:46.420 --> 00:00:47.800
+Wersja uproszczona wygląda tak.
+
+00:00:47.940 --> 00:00:53.080
+Tenant to prywatna przestrzeń Twojej firmy w chmurze Microsoft, w której znajduje się wszystko, do czego mogą zalogować się Twoi pracownicy.
+
+00:00:53.080 --> 00:00:55.080
+Tenant wykonuje dwa zadania jednocześnie.
+
+00:00:55.080 --> 00:00:59.800
+Potwierdza tożsamość użytkownika przy logowaniu i decyduje, do czego dana osoba ma dostęp po zalogowaniu.
+
+00:00:59.980 --> 00:01:04.160
+Oba zadania brzmią prosto, ale razem kształtują niemal wszystko, co dzieje się w Microsoft 365.
+
+00:01:04.880 --> 00:01:08.280
+Jednym ze sposobów, by poczuć te granice, jest wyobrażenie sobie własnego konta służbowego.
+
+00:01:08.480 --> 00:01:14.100
+Gdy logujesz się w poniedziałek rano, logowanie jest sprawdzane w Twoim Tenancie, a otwierane później aplikacje to te, na które pozwala Twój Tenant.
+
+00:01:14.100 --> 00:01:21.060
+Kolega z innej firmy loguje się w ten sam sposób do swojego Tenanta i oba katalogi nigdy się nie mieszają, chyba że ktoś celowo zbuduje między nimi most.
+
+00:01:21.220 --> 00:01:26.320
+Ten zakres obejmuje zarówno e-mail, który może otworzyć nowy pracownik pierwszego dnia, jak i pliki, których kontrahent nigdy nie powinien dotykać.
+
+00:01:26.480 --> 00:01:29.740
+Szczegółem, który dla początkujących ma największe znaczenie, jest to, że Tenant stanowi granicę.
+
+00:01:29.920 --> 00:01:32.720
+Jeśli potraktujesz go jak zwykły folder, umknie Ci to, co w rzeczywistości robi.
+
+00:01:32.920 --> 00:01:36.680
+Gdy otwierasz Teams lub Outlook, możesz znaleźć i współpracować z osobami wewnątrz własnego Tenanta.
+
+00:01:36.680 --> 00:01:39.860
+Wszyscy w każdym innym Tenancie są dla Ciebie domyślnie niewidoczni.
+
+00:01:40.020 --> 00:01:44.780
+Ta separacja jest zamierzona, ponieważ Tenanty przechowują najbardziej wrażliwe dane firmy,
+
+00:01:44.900 --> 00:01:50.000
+a ich oddzielenie pozwala firmie Microsoft zapobiegać wyciekom informacji między organizacjami.
+
+00:01:50.260 --> 00:01:55.340
+Niektóre firmy umieszczają nawet Tenanta w konkretnym regionie lub chmurze, aby spełnić zasady rezydencji danych.
+
+00:01:55.580 --> 00:01:59.860
+Dlatego dwa Tenanty należące do tej samej firmy mogą wyglądać w środku zupełnie inaczej.
+
+00:02:00.080 --> 00:02:01.500
+Więc to jedna prywatna wyspa.
+
+00:02:01.720 --> 00:02:05.540
+Mieszkają tam Twoi użytkownicy, Twoje dane i mury pozostają wysokie zgodnie z założeniem.
+
+00:02:05.540 --> 00:02:09.620
+Brzmi to porządnie, dopóki nie przypomnisz sobie, że firma nie zawsze jest jedną wyspą.
+
+00:02:09.840 --> 00:02:12.800
+Wiele organizacji kończy z kilkoma z nich, nigdy tego nie planując.
+
+00:02:13.020 --> 00:02:14.760
+Dlaczego jedna firma ma wiele dzierżaw?
+
+00:02:14.960 --> 00:02:20.440
+Zacznijmy od powodów, dla których firma kończy z więcej niż jedną dzierżawą, ponieważ lista jest dłuższa niż można by się spodziewać.
+
+00:02:20.600 --> 00:02:24.560
+Kiedy dwie organizacje łączą się, przejmowana firma zazwyczaj wnosi własną dzierżawę.
+
+00:02:24.800 --> 00:02:29.860
+Rozplątanie tego zajmuje lata, a nie tygodnie i dopóki to nie nastąpi, obie dzierżawy działają obok siebie.
+
+00:02:29.860 --> 00:02:37.000
+Gdy grupa posiada kilka spółek zależnych działających niezależnie, każda z nich często zachowuje własną dzierżawę, własne zasady i własnych administratorów.
+
+00:02:37.180 --> 00:02:42.360
+Firma macierzysta jest ich właścicielem na papierze, ale wewnątrz Microsoft 365 to wciąż oddzielne światy.
+
+00:02:42.600 --> 00:02:45.420
+Istnieją też przyczyny strukturalne, które są równie powszechne.
+
+00:02:45.620 --> 00:02:48.820
+Firma może wydzielić część siebie i przekazać jej nową dzierżawę.
+
+00:02:49.060 --> 00:02:54.940
+Może być prawnie zobowiązana do przechowywania danych w określonym regionie, więc tworzy tam dzierżawę, nie ruszając reszty biznesu.
+
+00:02:54.940 --> 00:03:01.700
+Może również tworzyć oddzielne dzierżawy do testów i przygotowań, aby nieudany eksperyment nigdy nie dotarł do środowiska pracy.
+
+00:03:01.980 --> 00:03:05.780
+Żaden z tych przypadków nie jest przypadkowy, a każdy dodaje kolejną wyspę na mapie.
+
+00:03:06.000 --> 00:03:09.660
+Dzierżawa testowa stworzona na dwutygodniowy projekt ma w zwyczaju przeżywać go o lata.
+
+00:03:09.920 --> 00:03:12.000
+Ostatni powód najbardziej zaskakuje ludzi.
+
+00:03:12.260 --> 00:03:18.820
+Działy i poszczególni pracownicy tworzą własne dzierżawy, często do szybkiego pilotażu lub demonstracji produktu, robiąc to bez informowania nikogo.
+
+00:03:18.820 --> 00:03:25.340
+Microsoft nazywa to dzierżawami Shadow EAT, ponieważ centralny dział EAT nimi nie zarządza i często nawet nie wie o ich istnieniu.
+
+00:03:25.560 --> 00:03:29.620
+Menedżer z firmową kartą płatniczą może uruchomić działającą dzierżawę przed końcem dnia.
+
+00:03:29.860 --> 00:03:33.520
+Taka dzierżawa przychodzi z gotowymi skrzynkami pocztowymi użytkowników i magazynem plików.
+
+00:03:33.720 --> 00:03:40.380
+Rezultatem jest rodzaj rozrostu, który postępuje po cichu, a każde przejęcie, nowy region i ambitny poboczny projekt mogą zostawić po sobie kolejną.
+
+00:03:40.600 --> 00:03:43.080
+Nikt nie planuje tego budować, a mimo to tak się dzieje.
+
+00:03:43.300 --> 00:03:46.460
+Wyobraź sobie teraz, co to oznacza w skali całej organizacji.
+
+00:03:46.460 --> 00:03:53.080
+Firma, w której pracujesz, może posiadać 50 dzierżaw, a nigdzie nie ma listy, która mówi, które istnieją i kto się nimi opiekuje.
+
+00:03:53.320 --> 00:03:56.960
+Dzierżawy, o których już wiesz, są prawdopodobnie bezpieczne, bo ktoś je nadzoruje.
+
+00:03:57.160 --> 00:04:01.980
+Te, o których nikt nie wie, są najciekawsze, a jedna z nich stanowi problem, którego większość firm jeszcze nie dostrzegła.
+
+00:04:02.200 --> 00:04:03.800
+Dzierżawa, której nikt nie pilnuje.
+
+00:04:04.020 --> 00:04:07.400
+Teraz przechodzimy do trudnej części, która nie ma nic wspólnego z technologią.
+
+00:04:07.640 --> 00:04:10.600
+Nie możesz sprawdzić ustawień w dzierżawie, o której istnieniu nie wiesz.
+
+00:04:10.600 --> 00:04:17.600
+Jeśli nikt w centralnym IT nie słyszał o danej dzierżawie, to nikt nie sprawdził jej zabezpieczeń, dostępu gości, ani osoby pełniącej rolę administratora.
+
+00:04:18.440 --> 00:04:22.560
+Dzierżawca działa cicho poza wszystkimi procesami, które zbudowałeś, aby zapewnić bezpieczeństwo.
+
+00:04:22.720 --> 00:04:25.140
+Kusi, by wskazać w tym przypadku niewłaściwe zagrożenie.
+
+00:04:25.380 --> 00:04:31.340
+Zapytaj grupę początkujących, co martwi ich w kwestii tożsamości, a powiedzą atak z zewnątrz, skradzione hasło lub sprytny phishing.
+
+00:04:31.520 --> 00:04:34.840
+Te zagrożenia są realne i poświęca się im dużo uwagi oraz budżetu.
+
+00:04:34.840 --> 00:04:39.700
+Cichszym problemem jest dzierżawca stworzony przez twoich ludzi, skonfigurowany w pośpiechu, a potem zapomniany.
+
+00:04:39.980 --> 00:04:44.220
+Atakujący nie musi wyważać drzwi frontowych, gdy boczne wejście stoi otwarte od dwóch lat.
+
+00:04:44.420 --> 00:04:46.240
+Zastanów się, co to oznacza w praktyce.
+
+00:04:46.460 --> 00:04:51.640
+Dzierżawca, którego nikt nie pilnuje, to także ten, którego nikt nie aktualizował, nie sprawdzał i o którym nikt nie myślał.
+
+00:04:51.740 --> 00:04:55.660
+To luka między tym, co twoja organizacja uważa, że obsługuje, a tym, co obsługuje w rzeczywistości.
+
+00:04:55.860 --> 00:05:00.480
+Nie można tego zignorować, ponieważ ryzyko bezpośrednio uderza w twoje cele z zakresu bezpieczeństwa i zgodności.
+
+00:05:00.480 --> 00:05:04.740
+Dzierżawca, którym nikt nie zarządza, może być błędnie skonfigurowany w sposób narażający dane,
+
+00:05:04.940 --> 00:05:09.640
+a ponieważ znajduje się poza twoimi standardowymi procesami, nie pojawi się w przeglądzie, który wykonujesz co kwartał.
+
+00:05:09.800 --> 00:05:13.680
+Audytor pytający o to, kto ma dostęp do konkretnych plików, nie zadowoli się wzruszeniem ramion.
+
+00:05:13.920 --> 00:05:17.820
+Możesz naprawić tylko to, co widzisz, a obecnie lista, z której korzystasz, jest niekompletna.
+
+00:05:18.040 --> 00:05:21.420
+Dobra wiadomość jest taka, że firma Microsoft stworzyła sposób na znalezienie tych dzierżawców,
+
+00:05:21.520 --> 00:05:24.280
+opierając się na wskazówkach, które twoje środowisko wysyłało przez cały czas.
+
+00:05:24.280 --> 00:05:28.720
+Znajdowanie zapomnianych dzierżawców to zadanie, do którego stworzono zarządzanie dzierżawcami w Microsoft Entra,
+
+00:05:28.800 --> 00:05:31.300
+a zaczyna się ono od tak zwanej powiązanych dzierżawców.
+
+00:05:31.480 --> 00:05:32.600
+Pomysł jest prosty.
+
+00:05:32.780 --> 00:05:35.560
+Zamiast prosić cię o wymienienie każdego dzierżawcy, którego posiada twoja firma,
+
+00:05:35.680 --> 00:05:37.880
+Microsoft analizuje połączenia, które twój dzierżawca już ma.
+
+00:05:38.080 --> 00:05:41.100
+Następnie pokazuje ci innych dzierżawców znajdujących się po drugiej stronie tych połączeń.
+
+00:05:41.240 --> 00:05:43.100
+W tym celu opiera się na trzech sygnałach.
+
+00:05:43.100 --> 00:05:48.640
+Pierwszym jest aktywność biznesowa B2B, która obejmuje logowanie gości, rejestrację gości oraz dostęp administracyjny
+
+00:05:48.640 --> 00:05:50.720
+przepływający między twoim dzierżawcą a innymi.
+
+00:05:50.960 --> 00:05:54.700
+Drugim sygnałem są aplikacje wielodzierżawowe, które obejmują aplikacje zarejestrowane u ciebie,
+
+00:05:54.820 --> 00:05:58.860
+a sięgające do innych dzierżawców oraz aplikacje z innych dzierżawców posiadające uprawnienia w twoim.
+
+00:05:59.000 --> 00:06:02.280
+Trzecim sygnałem jest rozliczanie i to właśnie ono najbardziej zaskakuje ludzi.
+
+00:06:02.540 --> 00:06:06.080
+Dwie dzierżawy mogą być połączone tylko z powodu wspólnego konta rozliczeniowego.
+
+00:06:06.080 --> 00:06:09.040
+Nikt nie musi nikogo zapraszać ani nigdzie się logować.
+
+00:06:09.240 --> 00:06:13.400
+Jeśli inny dzierżawca płaci za usługi przez twoje konto rozliczeniowe lub ty płacisz przez jego,
+
+00:06:13.520 --> 00:06:15.740
+połączenie już istnieje i system może je wykryć.
+
+00:06:15.740 --> 00:06:17.960
+Pojawia się na liście bez żadnego twojego działania.
+
+00:06:18.140 --> 00:06:21.020
+Piękno tego odkrywania polega na tym, że nie wymaga ono od ciebie żadnego wysiłku.
+
+00:06:21.200 --> 00:06:24.380
+Nie musisz pamiętać nazwy dzierżawcy ani szukać osoby, która go skonfigurowała.
+
+00:06:24.520 --> 00:06:28.500
+Te powiązania wykonują pracę, a lista tworzy się sama na podstawie dowodów, które były tam od początku.
+
+00:06:28.800 --> 00:06:30.800
+Jedno sprostowanie jest tutaj jednak najważniejsze.
+
+00:06:30.960 --> 00:06:33.860
+Powiązany dzierżawca to nie to samo, co dzierżawca, którego jesteś właścicielem.
+
+00:06:34.020 --> 00:06:37.380
+Oznacza to po prostu, że istnieje aktywne lub historyczne połączenie warte sprawdzenia.
+
+00:06:37.640 --> 00:06:42.480
+Wiele powiązanych dzierżaw będzie partnerami, dostawcami lub projektami sprzed lat, które po cichu zakończono.
+
+00:06:42.480 --> 00:06:48.300
+Widzenie ich na liście jest najważniejsze, bo nie można podjąć rozsądnej decyzji o połączeniu, o którego istnieniu nie wiedziano.
+
+00:06:48.540 --> 00:06:54.700
+Wiedza o tym, z którymi dzierżawcami masz do czynienia, to pierwszy krok, a działanie na podstawie tej listy okazuje się prostsze niż się wydaje.
+
+00:06:54.980 --> 00:06:56.820
+Zebranie dzierżawców pod jednym dachem.
+
+00:06:57.040 --> 00:07:01.520
+Gdy już widzisz dzierżawców, kolejnym krokiem jest decyzja, co zrobić z tymi, których chcesz zatrzymać.
+
+00:07:01.620 --> 00:07:06.140
+Tu właśnie wchodzą relacje zarządzania, choć sama nazwa brzmi poważniej niż wskazuje na to rzeczywistość.
+
+00:07:06.320 --> 00:07:09.320
+Relacja zarządzania to kierunkowe połączenie między dwoma dzierżawcami.
+
+00:07:09.320 --> 00:07:15.860
+Jeden dzierżawca zarządza, drugi jest zarządzany i nie jest to fuzja, ponieważ zarządzany dzierżawca przez cały czas zachowuje swoich użytkowników i dane.
+
+00:07:16.060 --> 00:07:19.080
+Konfiguracja tego połączenia wymaga trzystopniowego procesu uzgadniania.
+
+00:07:19.300 --> 00:07:22.360
+Dzierżawca, który będzie zarządzany, wysyła drugiemu zaproszenie.
+
+00:07:22.660 --> 00:07:28.220
+Drugi dzierżawca odpowiada żądaniem, które zawiera szablon zasad określający dokładnie, co ma być dozwolone.
+
+00:07:28.460 --> 00:07:32.140
+Zarządzany dzierżawca przegląda go i akceptuje, a połączenie zaczyna działać.
+
+00:07:32.320 --> 00:07:37.200
+Dzięki temu zyskujesz dostęp administracyjny z jednego miejsca przy użyciu kont w dzierżawcy zarządzającym.
+
+00:07:37.200 --> 00:07:43.800
+To lepsze niż tworzenie i utrzymywanie oddzielnych kont administratora w każdym zarządzanym dzierżawcy oraz oznacza mniej danych logowania, o których trzeba pamiętać.
+
+00:07:44.020 --> 00:07:46.380
+Ma to znaczenie, ponieważ alternatywa jest kiepska.
+
+00:07:46.620 --> 00:07:52.140
+Bez takiej relacji zarządzanie wieloma dzierżawcami oznacza posiadanie osobnego zestawu poświadczeń administratora dla każdego z nich.
+
+00:07:52.360 --> 00:07:56.140
+Każdy dodatkowy zestaw to kolejna rzecz do ochrony, rotacji i ostatecznie utraty.
+
+00:07:56.340 --> 00:07:59.320
+Istnieją ograniczenia, które warto znać przed zaplanowaniem czegokolwiek.
+
+00:07:59.320 --> 00:08:05.640
+Jeden dzierżawca może zarządzać wieloma, a kilku dzierżawców może zarządzać jednym, ale dzierżawca nie może być jednocześnie zarządzającym i zarządzanym.
+
+00:08:05.780 --> 00:08:10.060
+Nie zbudujesz więc łańcucha, w którym dzierżawca A zarządza dzierżawcą B, a dzierżawca B dzierżawcą C.
+
+00:08:10.220 --> 00:08:14.600
+Może to brzmieć jednostronnie, ale tak nie jest, ponieważ zarządzany dzierżawca zawsze może zrezygnować.
+
+00:08:14.800 --> 00:08:20.000
+Może zakończyć relację, kiedy tylko zechce, a dzierżawca zarządzający otrzyma wiadomość e-mail z informacją o tym fakcie.
+
+00:08:20.240 --> 00:08:22.360
+Dwa kolejne elementy dopełniają całości obrazu.
+
+00:08:22.360 --> 00:08:27.160
+Monitorowanie konfiguracji pozwala zapisać oczekiwane ustawienia i wykonać migawkę tego, co faktycznie posiadasz.
+
+00:08:27.320 --> 00:08:31.680
+Monitor porównuje następnie oba te elementy co 6 godzin dla ponad 200 typów zasobów.
+
+00:08:31.800 --> 00:08:37.640
+Typy te obejmują 6 usług Microsoft, w tym Entra, Intune, Exchange Online, Teams, Purview oraz Defender.
+
+00:08:37.860 --> 00:08:46.760
+Funkcja bezpiecznego tworzenia dzierżaw pozwala kontrolować, kto może uruchomić nową dzierżawę i automatycznie ustanawia z nią relację zarządzania, dzięki czemu nigdy nie jest ona niezarządzana.
+
+00:08:47.120 --> 00:08:48.680
+Kto może wejść, a kto wyjść?
+
+00:08:48.900 --> 00:08:51.740
+Zarządzanie dzierżawą obejmuje dzierżawy należące do Twojej firmy.
+
+00:08:51.740 --> 00:08:56.880
+Ustawienia dostępu między dzierżawami dotyczą tych, które do Ciebie nie należą, czyli zazwyczaj partnerów, klientów i dostawców.
+
+00:08:57.060 --> 00:09:02.640
+Ustawienia te określają sposób współpracy Twojej dzierżawy z innymi organizacjami Microsoft Entra i sprowadzają się do dwóch kierunków.
+
+00:09:02.820 --> 00:09:05.960
+Ruch przychodzący określa, kto z zewnątrz może uzyskać dostęp do Twoich zasobów.
+
+00:09:06.140 --> 00:09:09.440
+Ruch wychodzący określa, do czego Twoi pracownicy mogą uzyskać dostęp na zewnątrz.
+
+00:09:09.540 --> 00:09:13.920
+Możesz skonfigurować oba kierunki dla wszystkich lub ograniczyć je do konkretnych użytkowników grup i aplikacji.
+
+00:09:13.920 --> 00:09:20.080
+Istnieje również ustawienie zaufania, które pozwala akceptować uwierzytelnianie wieloskładnikowe i weryfikację urządzeń innej organizacji.
+
+00:09:20.260 --> 00:09:25.320
+Partner, który już bezpiecznie zalogował się u siebie, nie musi powtarzać całego procesu wewnątrz Twojej dzierżawy.
+
+00:09:25.580 --> 00:09:29.240
+Warto pamiętać o ustawieniach domyślnych, ponieważ często zaskakują one użytkowników.
+
+00:09:29.420 --> 00:09:37.140
+Domyślnie każda zewnętrzna organizacja Microsoft Entra może współpracować z Twoją poprzez współpracę B2B, podczas gdy bardziej bezpośrednie formy połączeń pozostają zablokowane.
+
+00:09:37.140 --> 00:09:42.020
+To ustawienie domyślne jest przyjazne i otwarte, dlatego tak wiele organizacji zaostrza je w późniejszym czasie.
+
+00:09:42.200 --> 00:09:47.360
+Ustawienia domyślne mają ułatwiać współpracę, ale ta łatwość staje się problemem, gdy nikt nie weryfikuje konfiguracji ponownie.
+
+00:09:47.560 --> 00:09:52.880
+Zasada, która była idealna dla trzytygodniowego projektu, może po cichu stać się standardowym sposobem komunikacji Twojej firmy ze światem zewnętrznym.
+
+00:09:53.040 --> 00:09:55.320
+Istnieją trzy sposoby współpracy między dzierżawami.
+
+00:09:55.540 --> 00:10:00.560
+Współpraca B2B dodaje osoby z zewnątrz do Twojego katalogu jako obiekty gości, które możesz śledzić i zarządzać.
+
+00:10:00.560 --> 00:10:07.180
+Bezpośrednie połączenie B2B ustanawia wzajemne zaufanie dla udostępnionych kanałów Teams, a użytkownicy Ci w ogóle nie pojawiają się w Twoim katalogu.
+
+00:10:07.480 --> 00:10:15.100
+Synchronizacja między dzierżawami idzie najdalej z całej trójki, automatycznie tworząc, aktualizując i usuwając konta gości w miarę, jak osoby dołączają do organizacji lub ją opuszczają.
+
+00:10:15.340 --> 00:10:18.300
+Jest też mechanizm kontroli skierowany do Twoich własnych użytkowników.
+
+00:10:18.440 --> 00:10:24.600
+Ograniczenia dzierżawy uniemożliwiają osobom na zarządzanych urządzeniach i w sieciach logowanie się do nieznanych dzierżaw lub używanie kont otrzymanych od innych firm.
+
+00:10:24.600 --> 00:10:27.760
+Przejrzysty sposób na zapamiętanie tego wszystkiego to trzy krótkie punkty.
+
+00:10:27.960 --> 00:10:32.340
+Ruch przychodzący to osoby z zewnątrz korzystające z Twoich aplikacji, a wychodzący to Twoi ludzie korzystający z zewnętrznych aplikacji.
+
+00:10:32.500 --> 00:10:35.600
+Ograniczenia dzierżawy to zewnętrzne konta korzystające z zewnętrznych aplikacji.
+
+00:10:35.820 --> 00:10:37.720
+Jedno ostrzeżenie, zanim cokolwiek zmienisz.
+
+00:10:37.920 --> 00:10:41.660
+Zaostrzanie tych ustawień domyślnych może przerwać realną współpracę, od której ludzie zależą każdego dnia.
+
+00:10:41.900 --> 00:10:47.500
+Sprawdź, kto obecnie korzysta z dostępu, zanim cokolwiek zmienisz i pamiętaj, że logi logowania mogą sięgać tylko 30 dni wstecz.
+
+00:10:47.500 --> 00:10:49.900
+Ograniczenie uprawnień wewnątrz jednego dzierżawcy.
+
+00:10:50.120 --> 00:10:52.820
+Wszystko do tej pory dotyczyło przenoszenia się między dzierżawcami.
+
+00:10:53.040 --> 00:10:58.620
+Istnieje osobny zestaw narzędzi do kontrolowania tego, co dzieje się wewnątrz jednego z nich, a pierwszym z nich jest jednostka administracyjna.
+
+00:10:58.820 --> 00:11:05.280
+Jednostka administracyjna to kontener mieszczący użytkowników, grupy lub urządzenia, który ogranicza rolę administratora tylko do tego wycinka organizacji.
+
+00:11:05.520 --> 00:11:08.820
+Wyobraź sobie firmę z personelem wsparcia rozproszonym w trzech regionach.
+
+00:11:08.820 --> 00:11:14.680
+Bez żadnych zabezpieczeń, nadanie jednemu z nich roli administratora helpdesku daje tej osobie władzę nad każdym użytkownikiem w firmie.
+
+00:11:14.680 --> 00:11:19.900
+Dzięki jednostce administracyjnej umieszczasz użytkowników z danego regionu w kontenerze i ograniczasz zakres roli do tego kontenera.
+
+00:11:20.120 --> 00:11:23.000
+Dana osoba może wtedy pomagać tylko tym ludziom, których faktycznie wspiera.
+
+00:11:23.180 --> 00:11:26.560
+W tej konfiguracji kryje się pułapka dla początkujących, w którą łatwo wpaść.
+
+00:11:26.760 --> 00:11:32.200
+Jeśli przypiszesz rolę komuś, kto nie jest członkiem jednostki administracyjnej, zakres tej roli obejmie całego dzierżawcę.
+
+00:11:32.460 --> 00:11:36.480
+Jeden brakujący członek zamienia ostrożne, wąskie uprawnienie w takie, które dotyczy całej firmy.
+
+00:11:36.480 --> 00:11:38.800
+Warto również zapamiętać dwa mniejsze ograniczenia.
+
+00:11:38.800 --> 00:11:44.140
+Jednostki administracyjne nie mogą być zagnieżdżane, a dodanie do nich grupy obejmuje zakresem grupę, ale nie osoby znajdujące się w niej.
+
+00:11:44.300 --> 00:11:48.640
+Drugim narzędziem w tej sekcji jest zarządzanie gośćmi, które decyduje, kto może dołączyć do twojego dzierżawcy z zewnątrz.
+
+00:11:48.780 --> 00:11:55.580
+Tutaj domyślne ustawienia są bardziej otwarte niż można by przypuszczać, ponieważ każdy użytkownik w organizacji, w tym obecni goście, może zapraszać użytkowników zewnętrznych.
+
+00:11:55.800 --> 00:11:59.740
+Możesz ograniczyć to do użytkowników członkowskich, określonych ról administracyjnych lub nikogo.
+
+00:11:59.740 --> 00:12:02.620
+Możesz również zdecydować, co gość będzie widział po wejściu.
+
+00:12:02.820 --> 00:12:09.820
+Zakres ten obejmuje dostęp taki sam jak członka, aż po dostęp ograniczony tylko do własnego profilu, a także możesz zezwalać lub blokować całe domeny przed wysyłaniem zaproszeń.
+
+00:12:10.020 --> 00:12:12.940
+Idea obu narzędzi jest taka sama i warto powiedzieć to wprost.
+
+00:12:13.140 --> 00:12:16.060
+Nie dajesz wszystkim tych samych uprawnień, licząc na najlepszy rezultat.
+
+00:12:16.220 --> 00:12:19.680
+Decydujesz, kto czego potrzebuje, dajesz im dokładnie to i zostawiasz resztę w spokoju.
+
+00:12:19.900 --> 00:12:24.560
+Dwa ustawienia stanowią różnicę między uporządkowanym katalogiem, a takim, który powoli zapełnia się obcymi.
+
+00:12:25.020 --> 00:12:27.420
+Nazewnictwo, własność i błędy początkujących.
+
+00:12:27.420 --> 00:12:32.420
+Zanim zakończymy, warto przekuć to wszystko w kilka praktycznych nawyków i nazwać błędy, które spowalniają początkujących.
+
+00:12:33.220 --> 00:12:34.920
+Zacznij od nazewnictwa i własności.
+
+00:12:35.180 --> 00:12:40.000
+Nadaj każdemu dzierżawcy nazwę, która mówi, do czego służy, ponieważ lista niejasnych nazw nikomu nie pomoże o drugiej nad ranem.
+
+00:12:40.220 --> 00:12:41.740
+Własność ma jeszcze większe znaczenie.
+
+00:12:41.980 --> 00:12:46.080
+Zasób rozliczeniowy dzierżawcy to rekord wskazujący, kto naprawdę go posiada i jest przypisany do jednego dzierżawcy.
+
+00:12:46.240 --> 00:12:49.300
+To właśnie należy sprawdzić, gdy nikt nie jest pewien, skąd wziął się dany dzierżawca.
+
+00:12:49.520 --> 00:12:52.720
+Błędem, który tu czyha, jest tenant, którym zarządzać może tylko jedna osoba.
+
+00:12:52.720 --> 00:12:56.880
+Gdy ta osoba odchodzi, tracisz dostęp, a jego odzyskanie staje się projektem, a nie zwykłym zadaniem.
+
+00:12:57.120 --> 00:12:59.800
+Stąd już tylko krok do kolejnych błędów, które zaskakują wielu.
+
+00:13:00.040 --> 00:13:04.300
+Zakładanie, że jedna firma to jeden tenant, sprawia, że wszystkie pozostałe stają się niewidoczne.
+
+00:13:04.500 --> 00:13:10.480
+Kolejną kwestią jest ignorowanie cieniowych tenantów, bo nie ma ich na żadnej liście, mimo że to one najczęściej są błędnie skonfigurowane.
+
+00:13:10.720 --> 00:13:16.920
+Ograniczenie roli administratora przy jednoczesnym zapomnieniu o przypisaniu go do jednostki administracyjnej po cichu oddaje mu cały tenant.
+
+00:13:16.920 --> 00:13:22.560
+Pozostawienie otwartych zaproszeń dla gości to łatwy błąd, bo jest to ustawienie domyślne, któremu rzadko ktoś się przygląda.
+
+00:13:22.740 --> 00:13:31.660
+Pospieszne blokowanie dostępu między tenantami przerywa współpracę, na której polegali ludzie, a oczekiwanie, że tenant będzie jednocześnie zarządzał i był zarządzany, napotyka ograniczenie, którego system nie pozwoli przekroczyć.
+
+00:13:31.660 --> 00:13:35.960
+Zauważ, co łączy te wszystkie błędy. Żaden z nich nie wynika z zaawansowanej technologii.
+
+00:13:36.200 --> 00:13:41.400
+Wynikają one z założeń, ustawień domyślnych i niedopatrzeń, a każdego z nich łatwiej uniknąć, gdy widzisz pełny obraz sytuacji.
+
+00:13:41.620 --> 00:13:44.180
+Żaden z tych błędów nie wymaga też nieostrożnego pracownika.
+
+00:13:44.440 --> 00:13:49.900
+Większość z nich zdarza się, bo pozostawiono ustawienie domyślne lub zadanie zakończono, zanim ktokolwiek zapytał, kto będzie za nie później odpowiadał.
+
+00:13:49.900 --> 00:13:55.100
+Błąd, który zauważysz wcześniej, to tylko pozycja na liście zadań i na tym właśnie polega prawdziwa wartość widzenia pełnego obrazu.
+
+00:13:55.380 --> 00:13:57.120
+Podsumowanie i jedno pytanie dla Ciebie.
+
+00:13:57.120 --> 00:14:04.540
+Wróćmy więc do jednej idei. Tenant to prywatna wyspa w chmurze Microsoftu, a firmy kończą z kilkoma takimi wyspami z powodów, które w tamtym czasie wydawały się sensowne.
+
+00:14:04.720 --> 00:14:10.380
+Ład korporacyjny tenantów Governance to zestaw narzędzi do odnajdywania tych wysp, łączenia tych wartych zachowania i dbania o poprawne ustawienia.
+
+00:14:10.600 --> 00:14:16.380
+Celem nigdy nie było zablokowanie wszystkiego. Celem jest wiedzieć, co faktycznie posiadasz, ponieważ nie da się zarządzać tym, czego nie widać.
+
+00:14:16.380 --> 00:14:18.540
+Oto jedno pytanie, z którym chcę Cię zostawić.
+
+00:14:18.540 --> 00:14:31.040
+Spośród wszystkich tenantów, z którymi połączona jest Twoja firma, które z nich faktycznie posiadasz, a który z nich najbardziej by Cię zaskoczył, gdyby pojawił się na liście jutro, zastanów się nad tym przez chwilę, bo odpowiedź zazwyczaj mówi o Twoim środowisku więcej niż jakikolwiek raport z audytu.
+
+00:14:31.220 --> 00:14:34.360
+Nic z tego nie musi być straszne i nic z tego nie wymaga ogromnego budżetu.
+
+00:14:34.620 --> 00:14:39.600
+Zaczyna się od listy kilku pytań i chęci przyjrzenia się tenantom, o które nikt od dłuższego czasu nie pytał.
+
+00:14:39.600 --> 00:14:48.460
+Jeśli dzięki temu zarządzanie tenantami stało się nieco mniej tajemnicze, zasubskrybuj M365FM, gdzie stale tłumaczymy najbardziej zagmatwane tematy Microsoftu na prosty język.
+
+00:14:48.600 --> 00:14:49.660
+Dzięki za wysłuchanie!

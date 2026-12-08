@@ -1,0 +1,634 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.640
+Bem-vindo ao podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:06.480 --> 00:00:07.660
+O login que você nunca pensa.
+
+00:00:08.220 --> 00:00:11.780
+Você usou o OpenEd Connect mais vezes esta semana do que imagina, e nem sabia o nome dele.
+
+00:00:12.580 --> 00:00:15.420
+Ele responde a uma pergunta simples que todo aplicativo precisa fazer.
+
+00:00:15.520 --> 00:00:16.340
+Quem é esta pessoa?
+
+00:00:17.340 --> 00:00:20.940
+Ele está por trás dos logins da Microsoft que você faz toda manhã e está lá há anos.
+
+00:00:22.260 --> 00:00:27.500
+Este é o podcast M365FM, onde exploramos as pessoas, ideias e tecnologias que moldam o futuro do trabalho.
+
+00:00:27.500 --> 00:00:34.640
+Ao final você entenderá todo o fluxo de login em linguagem simples, onde ele aparece no Microsoft 365 e no Azure, e as limitações reais que confundem as pessoas.
+
+00:00:35.620 --> 00:00:40.300
+O OpenID Connect é um conjunto compartilhado de regras que permite que um aplicativo confie em outro para confirmar sua identidade.
+
+00:00:40.660 --> 00:00:42.240
+Essa é a ideia central, todo o resto são detalhes.
+
+00:00:42.860 --> 00:00:48.420
+Quando um site exibe o botão entrar com a Microsoft, ele transfere essa tarefa para a Microsoft em vez de pedir que você invente mais uma senha.
+
+00:00:49.220 --> 00:00:52.840
+O aplicativo nunca sabe sua senha, nem precisa, porque a Microsoft garante quem é você.
+
+00:00:52.840 --> 00:00:57.400
+Um padrão neste contexto é simplesmente um acordo que muitas empresas escolhem seguir.
+
+00:00:58.260 --> 00:01:03.260
+É a mesma ideia de todos os carregadores de celular terem o mesmo formato de plugue, para você não precisar de um cabo diferente para cada dispositivo.
+
+00:01:03.740 --> 00:01:08.980
+Quando todos concordam com as regras de identidade, um aplicativo criado por uma equipe pode confiar em um login gerenciado por outro.
+
+00:01:09.540 --> 00:01:13.120
+Essa confiança é o que permite que tudo funcione em uma escala que nenhuma empresa conseguiria sozinha.
+
+00:01:13.880 --> 00:01:16.800
+Existe uma única frase que torna o restante deste episódio mais fácil de acompanhar.
+
+00:01:16.800 --> 00:01:21.400
+O OFF 2.0 cuida do que você tem permissão para fazer, e o Opened Connect cuida de quem você é.
+
+00:01:22.560 --> 00:01:27.840
+A maior parte da confusão sobre identidade vem de misturar essas duas funções, portanto mantenha-as separadas e o resto fará sentido.
+
+00:01:28.500 --> 00:01:31.720
+Você provavelmente já ouviu o termo Single Sign-On, e é daí que ele vem.
+
+00:01:32.820 --> 00:01:36.140
+Um único login pode levar você a muitos aplicativos sem que precise digitar uma senha repetidamente.
+
+00:01:36.700 --> 00:01:38.660
+Dois nomes valem a pena conhecer antes de seguirmos adiando.
+
+00:01:39.440 --> 00:01:42.120
+E o EFISO que verifica sua identidade é chamado Provedor de Identidade.
+
+00:01:42.120 --> 00:01:44.880
+O aplicativo que confia nessa verificação é chamado de Parte Confiante.
+
+00:01:44.880 --> 00:01:50.400
+No mundo Microsoft, o Provedor de Identidade é a Microsoft, e a parte confiante é qualquer aplicativo no qual você esteja fazendo o login.
+
+00:01:50.780 --> 00:01:55.600
+Essas duas funções aparecem em toda a conversa sobre este tópico, então vale a pena gastar os 10 segundos necessários para aprendê-los.
+
+00:01:56.120 --> 00:01:58.440
+Imagine uma ferramenta de projetos que sua equipe adotou no mês passado.
+
+00:01:58.720 --> 00:02:01.440
+Em vez de criar mais um login, você clica em Entra com a Microsoft e pronto.
+
+00:02:02.340 --> 00:02:08.440
+Ninguém envia um e-mail de confirmação, ninguém pede que você escolha uma senha com números e símbolos, e ninguém guarda uma cópia de suas credenciais.
+
+00:02:09.080 --> 00:02:13.680
+Essa pequena conveniência é a superfície de uma máquina muito maior, e vale a pena entender essa máquina.
+
+00:02:13.680 --> 00:02:17.100
+A história de por que ela existe começa com um padrão diferente que veio primeiro.
+
+00:02:17.920 --> 00:02:20.040
+Porque o WALF 2.0 não era suficiente por si só.
+
+00:02:20.580 --> 00:02:23.740
+O WALF 2.0 apareceu primeiro, e seu trabalho nunca foi sobre identidade.
+
+00:02:24.360 --> 00:02:29.520
+Ele permitia que um aplicativo acessasse seus dados sem nunca ter sua senha, e fazia isso com algo chamado token de acesso.
+
+00:02:30.560 --> 00:02:34.120
+Você pode pensar nesse token como autorização com data de validade, e nada mais.
+
+00:02:34.920 --> 00:02:37.780
+Ele detalha o que o aplicativo pode fazer, e não diz nada sobre quem você é.
+
+00:02:37.780 --> 00:02:41.240
+Essa lacuna tornou-se um problema real, assim que os aplicativos começaram a se multiplicar.
+
+00:02:42.020 --> 00:02:47.440
+Toda empresa que queria saber sua identidade adicionava sua própria versão ao WALF, e essas versões raramente concordavam entre si.
+
+00:02:48.620 --> 00:02:54.020
+Mudar entre ferramentas significava fazer login repetidamente, e cada novo aplicativo significava outra senha para lembrar, e eventualmente esquecer.
+
+00:02:54.020 --> 00:02:59.600
+As pessoas acabavam reutilizando a mesma senha fraca em todos os lugares, o que é exatamente o hábito que torna a única violação tão prejudicial.
+
+00:03:00.120 --> 00:03:04.440
+O OpenID Connect resolveu isso adicionando um segundo token à troca, e este tem um único propósito.
+
+00:03:05.200 --> 00:03:09.860
+O token de ID existe para provar sua identidade, enquanto o token de acesso ainda carrega o que você tem permissão para fazer.
+
+00:03:10.560 --> 00:03:13.960
+Dividir essas duas funções foi o que fez o login único funcionar em vários aplicativos.
+
+00:03:14.740 --> 00:03:18.920
+Um aplicativo finalmente podia aprender sua identidade sem fingir que uma autorização era um cartão de identidade.
+
+00:03:19.860 --> 00:03:22.340
+Ele também resolveu as partes que o WALF deixava a critério de cada empresa.
+
+00:03:22.340 --> 00:03:27.220
+Escopos que descrevem o que um aplicativo está solicitando tornaram-se consistentes entre os provedores.
+
+00:03:27.780 --> 00:03:32.200
+A descoberta que permite que um aplicativo encontre os endereços de um provedor por conta própria também se tornou consistente.
+
+00:03:32.740 --> 00:03:37.720
+Quando todos seguem as mesmas regras, um desenvolvedor pode mudar entre provedores sem reaprender o básico a cada vez.
+
+00:03:38.280 --> 00:03:39.800
+Nada disso foi apenas uma pequena organização.
+
+00:03:39.900 --> 00:03:44.960
+Antes do padrão, a identidade era costurada aplicativo por aplicativo, e cada costura era um lugar onde algo poderia quebrar.
+
+00:03:45.900 --> 00:03:51.800
+A nova camada deu a todos uma forma compartilhada de fazer a mesma pergunta simples, e essa consistência é o que tornou o login moderno algo sem esforço.
+
+00:03:52.340 --> 00:03:56.020
+A recompensa para você como usuário chega em um único momento, e é o momento em que você clica em entrar.
+
+00:03:57.280 --> 00:03:58.600
+O que realmente acontece quando esse cliente entra?
+
+00:03:59.060 --> 00:04:02.120
+O clique leva cerca de um segundo, mas uma quantidade surpreendente de coisas acontece.
+
+00:04:02.660 --> 00:04:05.240
+Siga o processo uma vez, e todo o padrão deixa parecer abstrato.
+
+00:04:06.040 --> 00:04:10.780
+Seu aplicativo envia para o provedor de identidade com um pequeno marcador anexado, e esse marcador é a palavra OpenID.
+
+00:04:10.780 --> 00:04:15.940
+É o sinal que indica que este aplicativo precisa saber quem é essa pessoa, não apenas o que ela pode acessar.
+
+00:04:16.340 --> 00:04:17.540
+A parte da Microsoft Assunto Comum.
+
+00:04:17.880 --> 00:04:21.140
+Você digita a sua senha na página da Microsoft e não a do aplicativo.
+
+00:04:21.480 --> 00:04:24.640
+E, se sua organização exigir um segundo fator, essa verificação também ocorre aqui.
+
+00:04:25.200 --> 00:04:26.080
+O aplicativo nunca vê nada disso.
+
+00:04:26.640 --> 00:04:30.960
+Ao terminar, a Microsoft envia você de volta ao aplicativo com um código de curta duração em vez de suas credenciais.
+
+00:04:31.340 --> 00:04:33.400
+O aplicativo troca esse código por tokens nos bastidores.
+
+00:04:34.040 --> 00:04:37.140
+É assim que ele obtém a prova de sua identidade sem nunca tocar na sua senha.
+
+00:04:37.140 --> 00:04:40.760
+Dois pequenos valores acompanham o processo para manter a troca, né?
+
+00:04:41.280 --> 00:04:44.500
+Um é uma sequência aleatória chamada nonce, e o outro é chamado de state.
+
+00:04:45.180 --> 00:04:47.820
+Ambos funcionam como um número de recibo que precisa corresponder no retorno.
+
+00:04:48.440 --> 00:04:53.300
+Quando os números não coincidem, o aplicativo recusa a resposta, porque essa divergência é exatamente com um ataque de repetição, se parece.
+
+00:04:54.120 --> 00:04:58.280
+Este design é o motivo pelo qual uma invasão em um site não pode revelar sua senha da Microsoft.
+
+00:04:59.100 --> 00:05:04.860
+O aplicativo mantém tokens, e tokens podem ser revogados, o que é uma situação muito melhor do que uma senha roubada que abre tudo de uma vez.
+
+00:05:04.860 --> 00:05:09.660
+A versão recomendada do Fluxo adiciona mais uma salvaguarda chamada PKCE.
+
+00:05:10.460 --> 00:05:15.760
+Ele usa um valor aleatório que o aplicativo guarda, e apresenta depois então um código roubado, é inútil para quem quer que o obtenha.
+
+00:05:16.260 --> 00:05:18.320
+Há mais uma conveniência silenciosa que vale a pena mencionar.
+
+00:05:18.780 --> 00:05:24.780
+O provedor publica uma lista pública de seus próprios endereços, e o aplicativo pode ler essa lista em vez de codificar algo fixo em seu sistema.
+
+00:05:25.240 --> 00:05:29.700
+Essa lista é a razão pela qual um desenvolvedor pode apontar no aplicativo para a Microsoft e deixar que o resto da infraestrutura se conecte sozinho.
+
+00:05:29.700 --> 00:05:32.900
+Também por isso que mudar de provedor depois é menos doloroso do que parece.
+
+00:05:33.700 --> 00:05:41.760
+Se a Microsoft rotacionar sua chave de assinatura, o que ela faz periodicamente, o aplicativo pode obter as novas a partir dessa mesma lista, sem ninguém editar o código.
+
+00:05:42.520 --> 00:05:45.420
+Um detalhe é fácil de ignorar, e ele explica muito do que você vê na tela.
+
+00:05:46.340 --> 00:05:49.840
+Tudo isso acontece por meio de redirecionamentos, o que significa que você sai brevemente do aplicativo e retorna.
+
+00:05:49.980 --> 00:05:53.460
+Esse pequeno salto é o motivo pelo qual um login às vezes mostra a página da Microsoft por um momento.
+
+00:05:53.460 --> 00:05:58.440
+Bem por isso que o aplicativo precisa de um endereço de retorno registrado, para que suas credenciais não sejam enviadas para o lugar errado.
+
+00:05:59.100 --> 00:06:02.720
+Prova retorna com um token, então o próximo passo é abri-lo e ver o que há dentro dele.
+
+00:06:03.700 --> 00:06:04.900
+O que há dentro do token de ID?
+
+00:06:05.600 --> 00:06:10.420
+O token de ID é um pequeno pacote de fato sobre você, e seu formato tem um nome que parece mais difícil do que realmente é.
+
+00:06:10.740 --> 00:06:14.940
+É chamado de JSON Web Token, geralmente abreviado como JWT e pronunciado JOT.
+
+00:06:15.760 --> 00:06:18.940
+E é uma longa sequência de letras e pontos, e é por isso que as pessoas a acham intimidadora.
+
+00:06:19.540 --> 00:06:20.640
+O conteúdo é simples e ilimitado.
+
+00:06:20.640 --> 00:06:22.860
+O provedor assina o pacote com uma chave privada.
+
+00:06:23.140 --> 00:06:27.200
+Qualquer aplicativo pode verificar essa assinatura com a chave pública correspondente de confiar em qualquer palavra dela.
+
+00:06:27.740 --> 00:06:31.620
+Dentro você encontrará algumas entradas padrão, e cada uma responde a uma pergunta básica.
+
+00:06:32.180 --> 00:06:35.040
+Uma entrada nomeia o emissor, que é o provedor que criou o token inicialmente.
+
+00:06:36.380 --> 00:06:41.320
+Outra entrada, chamada SUB, é um identificador exclusivo para você e propositalmente não é seu e-mail nem seu nome.
+
+00:06:42.320 --> 00:06:44.700
+Outra nomeia o público, que é o aplicativo por qual o token foi criado.
+
+00:06:45.040 --> 00:06:47.740
+Um token destinado a um aplicativo não pode ser reutilizado silenciosamente por um.
+
+00:06:47.920 --> 00:06:49.900
+Essa última entrada é um pequeno detalhe com uma grande função.
+
+00:06:49.900 --> 00:06:52.800
+Ela impede que um token válido seja usado onde nunca deveria ter ido.
+
+00:06:53.400 --> 00:06:54.820
+O restante trata de tempo e contê-lo.
+
+00:06:55.440 --> 00:06:59.840
+Uma entrada diz quando o token inspira, outra quando foi emitido, e uma terceira, quando você realmente fez login.
+
+00:07:00.620 --> 00:07:02.300
+O nonce mencionado anteriormente também aparece aqui.
+
+00:07:02.620 --> 00:07:06.060
+É como o aplicativo confirma que este token pertence ao login que ele iniciou, e não há outro.
+
+00:07:06.840 --> 00:07:08.820
+Um aplicativo que verifica tudo isso está fazendo um trabalho real.
+
+00:07:09.540 --> 00:07:11.380
+Do seu lado da tela, parece que nada aconteceu.
+
+00:07:12.180 --> 00:07:14.180
+A assinatura é o que transforma isso de um bilhete em uma prova.
+
+00:07:14.180 --> 00:07:18.220
+Sem uma assinatura, um token de ID seria apenas um pedaço de papel que qualquer um poderia escrever.
+
+00:07:18.940 --> 00:07:21.260
+O aplicativo não teria como distinguir um real de uma falsificação.
+
+00:07:21.940 --> 00:07:23.840
+A verdade é que o aplicativo precisa verificá-lo de qualquer maneira.
+
+00:07:24.740 --> 00:07:28.680
+Um token que chega e é confiado sem essa verificação, não passa de uma sequência com aparência confiante.
+
+00:07:29.340 --> 00:07:32.380
+Esse erro aparece em sistemas reais com muito mais frequência do que você imagina.
+
+00:07:33.000 --> 00:07:36.220
+Uma das razões pelas quais as equipes de segurança ficam nervosas com códigos de login feitos em termos.
+
+00:07:36.620 --> 00:07:39.320
+Existe um limite que vale a pena mencionar aqui, pois mantém as expectativas realistas.
+
+00:07:39.320 --> 00:07:41.440
+Um token de IDs é o aplicativo Quem Você É.
+
+00:07:41.780 --> 00:07:44.880
+Ele não tem opinião sobre se deve ver um registro específico ou clicar em um botão específico.
+
+00:07:45.600 --> 00:07:50.380
+O aplicativo ainda precisa tomar essas decisões por conta própria, usando a identidade recebida como ponto de partida.
+
+00:07:51.080 --> 00:07:54.120
+É aqui que as ferramentas da Microsoft que você já abre todos os dias entram em cena.
+
+00:07:55.260 --> 00:08:00.780
+Onde isso aparece no Microsoft 365 e no Azure, o serviço de identidade da Microsoft é chamado de Microsoft Entry ID.
+
+00:08:00.780 --> 00:08:03.680
+A maioria das pessoas ainda o conhece pelo nome antigo, Azure Active Directory.
+
+00:08:03.680 --> 00:08:11.100
+A Microsoft anunciou essa mudança de nome em 11 de julho de 2023 e o nome mudou, enquanto o comportamento subjacente permaneceu o mesmo.
+
+00:08:11.900 --> 00:08:14.680
+Se o seu login funcionava antes daquela data, ele continuou funcionando da mesma forma.
+
+00:08:15.100 --> 00:08:18.260
+Por isso que o nome antigo ainda aparece em artigos e anúncios de vagas mais antigos.
+
+00:08:19.040 --> 00:08:23.320
+O serviço por trás do Entry ID utiliza o OpenEd Connect e essa é a conexão que vale a pena lembrar.
+
+00:08:23.860 --> 00:08:27.700
+Isso significa que o mesmo mecanismo alimenta o botão de entrar com a Microsoft em qualquer site aleatório.
+
+00:08:29.020 --> 00:08:31.600
+Esse mesmo mecanismo conecta você ao time SharePoint, o OneDrive.
+
+00:08:31.600 --> 00:08:36.700
+Você faz login uma vez pela manhã e todas essas ferramentas aceitam esse login único pelo resto do dia.
+
+00:08:37.620 --> 00:08:43.000
+Do seu ponto de vista, parece que os aplicativos já te conhecem e por trás dessa sensação está esse padrão fazendo seu trabalho silencioso.
+
+00:08:43.520 --> 00:08:44.280
+E seu login único.
+
+00:08:44.640 --> 00:08:47.560
+E funciona porque o provedor pode reutilizar uma sessão em que já confia.
+
+00:08:48.400 --> 00:08:53.860
+Sua organização também recebe uma fatia privada desse sistema, chamada de Tenant, que decide quem tem permissão para entrar.
+
+00:08:54.460 --> 00:09:00.640
+Um aplicativo pode ser direcionado apenas para sua organização, para qualquer organização ou para contas pessoais da Microsoft, dependendo de para quem foi criado.
+
+00:09:00.640 --> 00:09:06.940
+Essa simples configuração é o motivo pelo qual um aplicativo de trabalho mantém pessoas de fora longe, enquanto um aplicativo de consumo pode aceitar qualquer um com uma conta Microsoft.
+
+00:09:07.320 --> 00:09:10.120
+Isso vai além das páginas de login, e os iniciantes raramente ouvem falar disso.
+
+00:09:10.760 --> 00:09:16.260
+Se você criar um site no PowerPages, pode integrar o Opened Connect com a EntraID e permitir que os visitantes usem seu login de trabalho.
+
+00:09:17.420 --> 00:09:23.300
+Conectores personalizados funcionam da mesma forma, para que um aplicativo criado por você possa confiar na identidade da sua organização sem que você precise escrever código de identidade.
+
+00:09:23.300 --> 00:09:26.860
+Para um criador que nunca mexeu com a autenticação, esse é um verdadeiro atalho.
+
+00:09:27.320 --> 00:09:30.520
+A parte mais difícil de criar um aplicativo é, muitas vezes, a parte que comprova quem as pessoas são.
+
+00:09:31.020 --> 00:09:34.420
+Nada disso exige que você seja um desenvolvedor, e nada disso pede que você gerencie nada.
+
+00:09:34.820 --> 00:09:37.920
+Já está funcionando, e a coisa mais útil que você pode fazer é reconhecer isso.
+
+00:09:38.580 --> 00:09:43.500
+Depois que você souber identificar o que é, na próxima vez que um login se comportar de forma estranha, você pelo menos saberá em qual camada por conta.
+
+00:09:43.500 --> 00:09:52.960
+Uma observação honesta, antes de prosseguirmos, o Opened Connect é uma camada dentro de um login da Microsoft, e muitas outras peças do cerco, incluindo prompts de autenticação multi-factor, regras de dispositivo e licenciamento.
+
+00:09:53.660 --> 00:09:59.120
+Esse padrão lida com a identidade, mas não cuida de tudo isso, então trate-o como uma parte importante, em vez de toda máquina.
+
+00:09:59.940 --> 00:10:02.060
+Uma está em toda parte, e os erros também estão em toda parte.
+
+00:10:02.820 --> 00:10:04.720
+Os erros que as pessoas cometem, os limites reais.
+
+00:10:05.540 --> 00:10:07.620
+Erro é tratar o token JD como uma chave de acesso.
+
+00:10:07.620 --> 00:10:13.600
+Ele prova quem você é e não lhe concede nada, portanto, um aplicativo que se baseia nele para permissões confunde os dois tokens.
+
+00:10:14.300 --> 00:10:17.680
+O token de acesso abre portas, enquanto o token JD é aquele que diz o seu nome.
+
+00:10:18.440 --> 00:10:22.620
+Confundi-los parece inofensivo em uma demonstração rápida, mas vira uma falha real quando o aplicativo vai para a internet.
+
+00:10:23.000 --> 00:10:25.260
+O segundo erro é aceitar um token JD sem verificá-lo.
+
+00:10:25.520 --> 00:10:28.840
+É como deixar alguém entrar em um prédio só porque a pessoa entregou um bilhete dizendo que trabalha lá.
+
+00:10:29.580 --> 00:10:31.640
+A assinatura e as entradas padrão são verificáveis.
+
+00:10:31.940 --> 00:10:34.820
+E pular essa etapa transforma uma garantia forte em um palpite otimista.
+
+00:10:34.820 --> 00:10:39.040
+Muitos aplicativos recebem um token e o aceitam porque a biblioteca fez tudo para esse automático.
+
+00:10:39.740 --> 00:10:41.280
+A verificação estava semente ausente o tempo.
+
+00:10:41.860 --> 00:10:44.640
+O terceiro erro é usar o OpenID Connect onde não há nenhuma pessoa envolvida.
+
+00:10:45.200 --> 00:10:49.420
+Quando dois servidores precisam se comunicar sem a presença de um humano, o OpenID Connect é a ferramenta errada.
+
+00:10:50.060 --> 00:10:52.720
+A correta é o fluxo de credenciais de cliente ou alvo.
+
+00:10:52.780 --> 00:10:56.000
+É uma confusão comum porque os dois protocolos parecem quase idênticos na superfície.
+
+00:10:57.060 --> 00:10:59.660
+A diferença só aparece quando você pergunta quem está sendo autenticado.
+
+00:11:00.540 --> 00:11:03.660
+Se a resposta honesta for ninguém, então você está buscando o padrão errado.
+
+00:11:03.660 --> 00:11:08.120
+O quarto erro é recorrer a um fluxo antigo que o mundo moderno já superou.
+
+00:11:08.980 --> 00:11:12.680
+O fluxo implícito existe principalmente para casos que não podem usar o caminho recomendado.
+
+00:11:13.300 --> 00:11:17.000
+Esse caminho é o fluxo de código de autorização com um complemento de segurança chamado PKCE.
+
+00:11:17.720 --> 00:11:20.840
+Um tutorial que ainda ensina o método antigo geralmente é um sinal de que está desatualizado.
+
+00:11:21.420 --> 00:11:23.500
+Segui-lo pode deixar um aplicativo mais vulnerável do que deveria ser.
+
+00:11:23.760 --> 00:11:25.900
+As limitações reais importam mais do que os erros.
+
+00:11:26.700 --> 00:11:31.740
+O OpenID Connect não decide o que você pode fazer lá dentro e não diz a ninguém como você deve provar sua identidade.
+
+00:11:31.740 --> 00:11:37.060
+Ele transporta uma identidade entre sistemas e as regras que governam o acesso vivem em outro lugar.
+
+00:11:37.960 --> 00:11:42.040
+Esperar que esse padrão gerencie permissões é como esperar que um passaporte abra todas as portas do país.
+
+00:11:42.800 --> 00:11:47.060
+Também não é mágica, pois é um acordo e um acordo só funciona quando ambos os lados o seguem.
+
+00:11:47.720 --> 00:11:52.640
+Um provedor que assina de forma descuidada ou um aplicativo que não verifica nada pode transformar um bom padrão em uma porta fraca.
+
+00:11:52.640 --> 00:11:56.840
+Nenhum protocolo pode reparar isso por dentro, por isso os detalhes importam mais do que o nome.
+
+00:11:57.320 --> 00:12:02.440
+O padrão lhe entrega uma base sólida, mas a construção ainda depende de quão cuidadosamente cada lado edifica sobre ela.
+
+00:12:02.920 --> 00:12:07.420
+Ao ver essas limitações, fica mais fácil entender porque o padrão venceu a maneira antiga de realizar o mesmo trabalho.
+
+00:12:08.300 --> 00:12:09.500
+Como ele se compara à maneira antiga?
+
+00:12:10.200 --> 00:12:13.740
+A maneira antiga é o SAMI, que persegue o mesmo objetivo com um kit de ferramentas bem diferente.
+
+00:12:13.740 --> 00:12:19.180
+Ele também terceiriza o login para um provedor confiável e também permite que um único login sirva para vários aplicativos.
+
+00:12:19.720 --> 00:12:20.840
+A diferença está na forma estrutural.
+
+00:12:21.200 --> 00:12:23.220
+É escrito em XML, que é mais pesado para se trabalhar.
+
+00:12:24.020 --> 00:12:28.280
+Ele foi criado principalmente para páginas da web em uma era antes que os telefones e aplicativos dominassem o mundo.
+
+00:12:28.660 --> 00:12:34.080
+O OpenID Connect mais leve é construído sobre JSON, um formato mais fácil para softwares modernos lerem e escreverem e escrever.
+
+00:12:34.580 --> 00:12:38.420
+É por isso que ele funciona tão bem em um aplicativo móvel ou ferramenta de desktop quanto em um navegador.
+
+00:12:39.180 --> 00:12:41.880
+Ele também retorna um token de acesso junto com a prova de identidade,
+
+00:12:41.880 --> 00:12:44.500
+então uma troca cobre tanto sua identidade quanto o que você pode acessar.
+
+00:12:45.580 --> 00:12:47.240
+O SAMI nunca foi criado para essa segunda função,
+
+00:12:47.660 --> 00:12:51.060
+porque ele começou a parecer uma peça quadrada em um buraco redondo quando as APIs se tornaram o centro de tudo.
+
+00:12:51.500 --> 00:12:54.960
+E muito desapareceu, e muitas grandes organizações ainda o utilizam em sistemas mais antigos.
+
+00:12:55.540 --> 00:13:00.060
+O OpenID Connect é o padrão mais novo, e é o que você provavelmente encontrará em tudo o que foi construído nesta década.
+
+00:13:00.460 --> 00:13:03.580
+Conhecer ambos os nomes ajuda, porque você encontrará cada um deles, dependendo de onde trabalhar.
+
+00:13:04.200 --> 00:13:08.440
+Se você mudar de empresa, pode encontrar um usando o SAMI internamente e o OpenID Connect nas pontas,
+
+00:13:08.440 --> 00:13:10.060
+e essa mistura é totalmente normal.
+
+00:13:10.680 --> 00:13:11.620
+O ponto prático é simples.
+
+00:13:12.320 --> 00:13:14.880
+Quando você vê o SAMI está olhando para o passado que ainda persiste,
+
+00:13:14.980 --> 00:13:17.600
+e quando vê o OpenID Connect está olhando para o padrão do que vem a seguir.
+
+00:13:18.180 --> 00:13:21.600
+Então vamos trazer isso de volta ao seu dia a dia, o que isso realmente significa para o seu trabalho.
+
+00:13:22.380 --> 00:13:26.420
+Ele não precisa construir nada disso para se beneficiar, e essa é a parte mais libertadora de toda essa história.
+
+00:13:26.940 --> 00:13:30.300
+O OpenID Connect já está operando por baixo dos logins que você usa todas as manhãs,
+
+00:13:30.420 --> 00:13:32.080
+e agora você pode reconhecê-lo enquanto ele trabalha.
+
+00:13:32.700 --> 00:13:36.240
+Quando um login parece completamente invisível, geralmente é um sinal de que ele está fazendo bem no seu trabalho.
+
+00:13:36.240 --> 00:13:38.020
+O objetivo principal é não atrapalhar você.
+
+00:13:38.260 --> 00:13:39.800
+A versão resumida vale a pena ser lembrada.
+
+00:13:39.800 --> 00:13:41.840
+Uma pergunta que é quem é você.
+
+00:13:42.400 --> 00:13:44.240
+E um token de ID que responde a isso.
+
+00:13:44.860 --> 00:13:48.080
+Um fluxo transporta essa resposta entre sistemas e um lugar onde ela vive no seu mundo,
+
+00:13:48.200 --> 00:13:49.580
+que é o Microsoft Entra-ID.
+
+00:13:49.580 --> 00:13:54.940
+Se não se lembrar de mais nada, lembre-se de que o padrão é uma forma de responder a uma pergunta simples com segurança.
+
+00:13:55.460 --> 00:13:57.680
+Ele faz isso repetidamente entre sistemas que ainda não se conhecem.
+
+00:13:58.160 --> 00:14:03.140
+Isso importa mais do que parece, porque entregamos nossa identidade a softwares dezenas de vezes ao dia sem pensar duas vezes.
+
+00:14:03.960 --> 00:14:07.140
+Assim que você consegue ver o mecanismo, começa a notar onde ele é sólido e onde é frágil.
+
+00:14:07.680 --> 00:14:09.600
+Essa consciência é onde o verdadeiro entendimento começa.
+
+00:14:09.600 --> 00:14:14.840
+Você não precisa ser um especialista em identidade para fazer uma pergunta melhor na próxima vez que algo em um login parecer estranho.
+
+00:14:15.520 --> 00:14:15.840
+Que não tá.
+
+00:14:25.890 --> 00:14:26.830
+Para refletir depois disso.
+
+00:14:27.510 --> 00:14:29.090
+No seu próprio trabalho você tem confiado em um login.

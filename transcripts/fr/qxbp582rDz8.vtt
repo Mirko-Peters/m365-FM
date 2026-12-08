@@ -1,0 +1,1813 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:06.100
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.960 --> 00:00:09.520
+Au début, vos données sont prêtes jusqu'à ce que quelqu'un doive les nettoyer.
+
+00:00:10.500 --> 00:00:12.580
+Vos rapports ne sont pas défaillants par manque de données.
+
+00:00:13.260 --> 00:00:17.620
+Ils échouent parce que quelqu'un doit encore ouvrir cet export Excel, corriger les dates, supprimer les lignes vides,
+
+00:00:18.100 --> 00:00:20.880
+renommer les colonnes et espérer que rien n'est changé avant la prochaine actualisation.
+
+00:00:21.600 --> 00:00:23.540
+La vraie tension ici n'est pas l'accès, c'est la confiance.
+
+00:00:24.100 --> 00:00:26.080
+Vous pensez peut-être avoir besoin d'un nouveau tableau de bord,
+
+00:00:26.080 --> 00:00:31.800
+mais ce dont vous avez réellement besoin, c'est d'un moyen reproductible de transformer des données brutes en tableaux utilisables partout sans se demander quelle version est la bonne.
+
+00:00:32.420 --> 00:00:38.260
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:39.620 --> 00:00:43.120
+DataFlows Gen 2 intègre l'expérience familière de Power Query dans Microsoft Fabric,
+
+00:00:43.320 --> 00:00:45.880
+changeant la donne pour ceux qui préparent les données sans attendre un développeur.
+
+00:00:47.540 --> 00:00:50.640
+C'est crucial car dans la plupart des organisations, le goulot d'étranglement n'est pas le tableau de bord,
+
+00:00:50.900 --> 00:00:52.780
+mais le nettoyage nécessaire avant de pouvoir en créer un.
+
+00:00:53.660 --> 00:00:56.060
+Ce que fait réellement DataFlows Gen 2 ?
+
+00:00:56.060 --> 00:01:01.200
+DataFlows Gen 2 est l'outil au code de fabrique qui récupère les données, les nettoie et envoie le résultat là où il doit aller.
+
+00:01:02.160 --> 00:01:04.540
+Il se place entre le système source et les utilisateurs,
+
+00:01:04.720 --> 00:01:08.000
+ayant besoin de données propres pour le reporting, l'analyse ou toute autre étape du pipeline.
+
+00:01:08.700 --> 00:01:10.060
+Voici ce qui ralentit généralement une équipe.
+
+00:01:10.700 --> 00:01:14.000
+Un export des ventes arrive avec des colonnes inutiles, des dates au format texte,
+
+00:01:14.260 --> 00:01:17.860
+des noms complets à séparer, des comptes de tests mélangés aux transactions réelles
+
+00:01:17.860 --> 00:01:22.400
+et deux tables à fusionner, l'une contenant les transactions et l'autre les noms des produits.
+
+00:01:22.400 --> 00:01:26.460
+Ces tâches ne sont pas difficiles parce que la logique est complexe,
+
+00:01:26.600 --> 00:01:30.280
+mais parce qu'elles se répètent et qu'un nettoyage manuel produit un résultat légèrement différent à chaque fois.
+
+00:01:31.000 --> 00:01:33.560
+DataFlows Gen 2 transforme ces choix manuels en étapes enregistrées.
+
+00:01:34.400 --> 00:01:36.800
+Vous vous connectez à une source, Power Query affiche un aperçu,
+
+00:01:37.020 --> 00:01:39.780
+et à partir de là vous pouvez supprimer des colonnes, filtrer des lignes,
+
+00:01:39.960 --> 00:01:42.140
+changer un type de données, remplacer une valeur erronée,
+
+00:01:42.580 --> 00:01:45.920
+diviser un champ, grouper des enregistrements, fusionner des tables ou remodeler vos données.
+
+00:01:45.920 --> 00:01:49.460
+Chaque action s'ajoute à la liste des étapes appliquées,
+
+00:01:49.800 --> 00:01:52.500
+ce qui est important car le flux de données ne nettoie pas seulement le fichier d'aujourd'hui.
+
+00:01:53.300 --> 00:01:56.420
+Il mémorise tout le processus et l'exécute à nouveau dès que le fichier de main arrive.
+
+00:01:57.300 --> 00:01:59.240
+En coulisses, Power Query écrit en langage M.
+
+00:01:59.680 --> 00:02:01.220
+Il n'est pas nécessaire de l'écrire pour un usage courant,
+
+00:02:01.320 --> 00:02:02.500
+mais il reste disponible dès que vous en avez besoin.
+
+00:02:03.300 --> 00:02:05.400
+Chaque clic devient une étape de transformation lisible,
+
+00:02:05.900 --> 00:02:09.000
+vous offrant une solution si l'éditeur visuel ne couvre pas un cas particulier.
+
+00:02:09.740 --> 00:02:12.840
+Commencer par l'interface et passer au langage M uniquement lorsque la tâche l'exige,
+
+00:02:12.840 --> 00:02:16.400
+Fabrique offre au flux de données Gen 2 un accès à une vaste gamme de connecteurs,
+
+00:02:16.640 --> 00:02:19.080
+fichiers, bases de données, services web, applications métiers et API,
+
+00:02:19.440 --> 00:02:21.300
+incluant les sources familières utilisées quotidiennement,
+
+00:02:21.540 --> 00:02:27.100
+inclure Excel, SharePoint, SQL Server, Azure SQL, Dynamics, Salesforce et les services basés sur JSON.
+
+00:02:28.000 --> 00:02:29.700
+Mais un connecteur seul ne résout rien.
+
+00:02:30.420 --> 00:02:33.220
+Se connecter à 10 systèmes peut simplement créer 10 nouvelles sources de confusion.
+
+00:02:33.940 --> 00:02:36.920
+La vraie valeur apparaît lorsque vous appliquez un ensemble clair de règles de nettoyage
+
+00:02:36.920 --> 00:02:39.560
+et envoyez le résultat là où d'autres charges de travail Fabrique peuvent l'utiliser.
+
+00:02:40.080 --> 00:02:41.140
+Le flux normal est simple.
+
+00:02:41.140 --> 00:02:44.540
+Choisissez votre source, connectez-vous, structurez les données dans Power Query,
+
+00:02:44.660 --> 00:02:47.140
+choisissez une destination pour chaque requête de sortie, publiez le flux,
+
+00:02:47.280 --> 00:02:50.720
+exécutez-le et planifiez l'actualisation pour que le processus tourne sans intervention manuelle.
+
+00:02:51.600 --> 00:02:53.220
+Cette séquence semble basique car elle devrait l'être.
+
+00:02:54.120 --> 00:02:56.840
+Un analyste métier ne devrait pas avoir à créer un projet Python personnalisé
+
+00:02:56.840 --> 00:03:00.020
+juste pour supprimer des lignes vides d'un fichier hebdomadaire et standardiser un code produit.
+
+00:03:00.920 --> 00:03:02.880
+Mais ne confondez pas simplicité conception et roule mineur.
+
+00:03:03.660 --> 00:03:06.320
+Un flux de données bien conçues transforme une routine de tableur personnel
+
+00:03:06.320 --> 00:03:08.920
+en un processus géré sur lequel toute l'équipe peut compter.
+
+00:03:08.920 --> 00:03:12.080
+Le nettoyage devient visible, les étapes deviennent reproductibles
+
+00:03:12.080 --> 00:03:14.040
+et le résultat peut servir à plus d'une personne.
+
+00:03:14.900 --> 00:03:16.140
+Cela nous amène à la question suivante.
+
+00:03:16.500 --> 00:03:18.700
+Des données propres ne sont utiles que si elles arrivent au bon endroit.
+
+00:03:20.000 --> 00:03:21.900
+Un endroit où Fabrique peut traiter des données partagées
+
+00:03:21.900 --> 00:03:23.920
+plutôt qu'un énième fichier privé sur le bureau de quelqu'un.
+
+00:03:25.440 --> 00:03:28.920
+D'une source désordonnée vers une table Fabrique, quels sont les enjeux ?
+
+00:03:28.920 --> 00:03:31.400
+Chaque lundi matin, votre équipe financière examine le même export Excel,
+
+00:03:31.500 --> 00:03:34.300
+sauf que le fichier n'arrive jamais comme la semaine précédente.
+
+00:03:34.920 --> 00:03:36.300
+Une semaine, la colonne date contient de vraies dates,
+
+00:03:36.360 --> 00:03:37.720
+la suivante, elles sont bloquées au format texte.
+
+00:03:38.020 --> 00:03:39.220
+Des lignes vides apparaissent en haut.
+
+00:03:39.600 --> 00:03:41.440
+Le numéro client devient soudainement un identifiant client.
+
+00:03:42.040 --> 00:03:43.540
+Quelqu'un ajoute des notes au milieu de la feuille
+
+00:03:43.540 --> 00:03:45.200
+et l'actualisation de tout le rapport échoue.
+
+00:03:45.640 --> 00:03:46.620
+Pensez que le problème vient du fichier.
+
+00:03:47.000 --> 00:03:47.760
+Fausse piste ?
+
+00:03:47.760 --> 00:03:50.240
+Le vrai problème est que vous n'avez pas de processus capable de gérer ce désordre.
+
+00:03:50.240 --> 00:03:52.620
+C'est là qu'un flux de données Gen2 trouve toute sa place.
+
+00:03:52.920 --> 00:03:54.000
+Vous connectez à la source une fois,
+
+00:03:54.300 --> 00:03:56.880
+puis construisez une série d'étapes qui gèrent tout ce que la source vous envoie.
+
+00:03:57.340 --> 00:03:59.420
+Supprimez les lignes vides, promouvez la ligne d'entête réelle,
+
+00:03:59.800 --> 00:04:02.160
+renommez la colonne variable pour correspondre aux attentes de votre modèle,
+
+00:04:02.600 --> 00:04:04.300
+convertissez les dates avant qu'elles n'atteignent un rapport,
+
+00:04:04.580 --> 00:04:07.300
+filtrez les comptes de test et ne gardez que les champs réellement nécessaires,
+
+00:04:07.580 --> 00:04:09.100
+et ne gardez que les champs réellement nécessaires.
+
+00:04:09.400 --> 00:04:12.320
+Et le fichier peut toujours arriver en désordre, votre processus lui n'a pas l'air.
+
+00:04:12.900 --> 00:04:14.160
+Chaque étape réside dans la requête,
+
+00:04:14.160 --> 00:04:16.720
+donc la prochaine actualisation suivra les mêmes règles.
+
+00:04:17.080 --> 00:04:17.320
+Règle.
+
+00:04:17.320 --> 00:04:21.080
+Si une colonne disparaît, ou si la source change d'une manière que le flux de données ne peut gérer,
+
+00:04:21.440 --> 00:04:25.020
+l'actualisation échoue, au lieu de produire silencieusement des chiffres auxquels personne ne peut se fier.
+
+00:04:25.780 --> 00:04:28.560
+Cet échec est agaçant, mais il est bien plus sûr qu'un rapport qui semble normal
+
+00:04:28.560 --> 00:04:29.880
+tout en contenant des données erronées.
+
+00:04:30.260 --> 00:04:30.560
+Erronées.
+
+00:04:31.100 --> 00:04:31.800
+Voici donc la suite.
+
+00:04:32.260 --> 00:04:33.640
+La préparation n'est que la moitié du travail.
+
+00:04:34.140 --> 00:04:37.220
+Une fois que la requête produit une table propre, vous devez choisir où elle sera stockée.
+
+00:04:37.900 --> 00:04:39.660
+Une table de l'Écosse est généralement le choix le plus logique
+
+00:04:39.660 --> 00:04:41.600
+si vous souhaitez que les charges de travail fabriques partagent les données.
+
+00:04:42.040 --> 00:04:45.800
+Vous pouvez également envoyer le résultat vers un entrepôt tel qu'Azure SQL ou Snowflake,
+
+00:04:45.800 --> 00:04:48.140
+selon les besoins de l'équipe ou du processus suivant.
+
+00:04:48.860 --> 00:04:51.980
+Ce choix modifie le parcours après la préparation, et c'est là que la plupart des gens se trompent.
+
+00:04:52.680 --> 00:04:56.080
+Un Écosse stocke les données dans un seul lac, la couche de stockage partagée de fabrique,
+
+00:04:56.440 --> 00:04:57.920
+un lieu unique pour toutes les données fabriques,
+
+00:04:58.180 --> 00:05:00.940
+plutôt que chaque équipe ne copie des fichiers dans des recoins isolés de l'entreprise.
+
+00:05:01.680 --> 00:05:03.620
+Lorsqu'un flux de données Gen2 y écrit une table,
+
+00:05:03.820 --> 00:05:05.120
+les autres outils fabriquent la lise,
+
+00:05:05.360 --> 00:05:09.020
+sans que quelqu'un ait à télécharger un fichier, à le renommer et à le renvoyer ailleurs.
+
+00:05:09.840 --> 00:05:11.700
+De nombreuses tables de l'Écosse utilisent le format Delta.
+
+00:05:12.040 --> 00:05:13.980
+Vous n'avez pas besoin de devenir ingénieur en stockage pour l'utiliser.
+
+00:05:13.980 --> 00:05:18.040
+Pour ceux qui utilisent ces données, cela signifie que la table respecte des règles strictes de colonne et de type,
+
+00:05:18.320 --> 00:05:20.280
+et que les modifications s'effectuent via des opérations de table
+
+00:05:20.280 --> 00:05:22.400
+plutôt que par l'écrasement aléatoire de fichiers durant l'actualisation.
+
+00:05:23.220 --> 00:05:25.720
+Cela garantit une transition fiable entre la personne qui prépare les données
+
+00:05:25.720 --> 00:05:28.840
+et celle qui crée un modèle, écrit du SQL, ou exécute un notebook.
+
+00:05:29.520 --> 00:05:31.200
+Mais peut-être que votre équipe travaille principalement en SQL.
+
+00:05:31.460 --> 00:05:35.420
+Un entrepôt est plus approprié lorsque vous souhaitez des tables structurées prêtes pour le reporting et les requêtes métiers.
+
+00:05:35.920 --> 00:05:39.380
+Azure SQL ou Snowflake conviennent lorsque Fabrique prépare des données pour des systèmes externes à Fabrique.
+
+00:05:39.380 --> 00:05:44.860
+La bonne destination ne dépend pas de l'option qui semble la plus avancée, mais de qui, a besoin de la table et de la manière dont elle sera utilisée.
+
+00:05:45.840 --> 00:05:49.660
+Vous planifiez l'actualisation, peut-être que la source se met à jour chaque heure ou seulement après une exportation hebdomadaire.
+
+00:05:50.560 --> 00:05:55.120
+Dans les deux cas, le flux de données suit ce rythme, au lieu de compter sur quelqu'un pour se souvenir du rituel des feuilles de calcul.
+
+00:05:55.960 --> 00:05:58.480
+Cela libère du temps pour les analystes, mais crée également des attentes.
+
+00:05:59.020 --> 00:06:02.780
+La table a désormais un modèle d'actualisation connu, et les utilisateurs commenceront à s'en servir comme source partagée.
+
+00:06:02.780 --> 00:06:06.320
+Pour les tables qui ne cessent de croître, le chargement incrémentiel réduit la charge de travail.
+
+00:06:06.880 --> 00:06:13.560
+Au lieu de lire chaque enregistrement historique à chaque exécution, le flux de données se concentre sur les lignes nouvelles ou modifiées lorsque la source et la conception le permettent.
+
+00:06:14.280 --> 00:06:19.080
+Une table de vente contenant des années de transaction n'a pas besoin de rejouer tout son historique simplement parce que les commandes d'hier sont arrivées.
+
+00:06:19.680 --> 00:06:22.380
+Vous pourriez penser que l'absence de code signifie la disparition des décisions de conception.
+
+00:06:22.660 --> 00:06:25.580
+Ce n'est pas le cas. Elles deviennent simplement plus faciles à apprendre et plus faciles à visualiser.
+
+00:06:26.060 --> 00:06:28.160
+Votre destination détermine qui peut consommer les données.
+
+00:06:28.600 --> 00:06:31.020
+Votre plan d'actualisation contrôle la fraîcheur et l'utilisation de la capacité.
+
+00:06:31.020 --> 00:06:34.180
+Votre modèle incrémentiel décide de la quantité de données lues à chaque fois.
+
+00:06:34.720 --> 00:06:39.260
+Les flux de données, DataFlows Gen 2 supprime le nettoyage répétitif, mais vous demande d'être clair sur la table que vous créez.
+
+00:06:39.560 --> 00:06:42.600
+Où vivra-t-elle ? Qui l'utilisera ? Quelle fraîcheur doit-elle avoir ?
+
+00:06:42.600 --> 00:06:48.440
+Ces questions mènent directement au changement majeur entre la Gen 1 et la Gen 2, car la Gen 2 change bien plus que l'éditeur où vous construisez les étapes.
+
+00:06:49.480 --> 00:06:51.340
+Gen 1 contre Gen 2, bien plus qu'un nouveau nom.
+
+00:06:51.780 --> 00:06:52.640
+Laissez-moi commencer par les enjeux.
+
+00:06:53.260 --> 00:06:55.200
+Les flux de données Gen 1 sont issus du monde de Power BI.
+
+00:06:55.200 --> 00:07:00.880
+Ils offraient aux équipes une expérience Power Query dans le cloud leur permettant de préparer les données une fois et de les réutiliser dans Power BI.
+
+00:07:01.700 --> 00:07:03.900
+Pour de nombreuses équipes, cela a résolu un vrai problème.
+
+00:07:04.200 --> 00:07:09.040
+Au lieu que chaque auteur de rapport refasse les mêmes étapes de nettoyage, ils pouvaient partager un flux de données préparant les données en amont.
+
+00:07:09.540 --> 00:07:10.400
+La Gen 1 n'a pas disparu.
+
+00:07:10.800 --> 00:07:14.900
+Les flux de données Gen 1 existants fonctionnent toujours et conviennent au travail axé sur Power BI dans certains environnements.
+
+00:07:15.340 --> 00:07:15.980
+Mais voici le piège.
+
+00:07:16.380 --> 00:07:19.200
+Vous pensez que la Gen 2 n'est qu'un nouvel éditeur avec quelques fonctionnalités en plus ?
+
+00:07:19.200 --> 00:07:26.780
+La réalité, c'est que la Gen 2 reprend cette même expérience de création familière et l'intègre dans Fabrique, où les données préparées peuvent alimenter bien plus qu'un simple modèle Power BI.
+
+00:07:28.180 --> 00:07:29.960
+Cela change complètement le rôle du flux de données.
+
+00:07:30.700 --> 00:07:34.020
+Avec la Gen 1, le modèle était centré sur le stockage Power BI et l'accès par connecteur de flux de données.
+
+00:07:34.960 --> 00:07:38.320
+Avec la Gen 2, chaque requête envoie son résultat vers la destination de votre choix.
+
+00:07:39.460 --> 00:07:48.060
+Une table Fabrique Lake House, un Warehouse, une base de données Fabrique SQL, Azure SQL, Snowflake, Azure Data Explorer, une base KQL, Azure Data Lake, Storage Gen 2 ou des fichiers SharePoint.
+
+00:07:48.060 --> 00:07:51.320
+Vous ne préparez donc plus les données, uniquement pour un rapport.
+
+00:07:51.980 --> 00:07:56.760
+Vous pouvez les préparer pour un aneste SQL, un notebook, un pipeline, une charge de travail analytique en temps réel ou une application avale.
+
+00:07:57.680 --> 00:08:01.580
+Les étapes de Power Query restent familières tandis que les données s'intègrent dans un processus Fabrique plus large.
+
+00:08:02.740 --> 00:08:05.700
+La Gen 2 utilise également le calcul SQL de Fabrique pour la préparation des données.
+
+00:08:06.220 --> 00:08:10.800
+Microsoft le qualifie de calcul haute performance, utilisant des éléments de Lake House et de Warehouse gérés dans l'espace de travail.
+
+00:08:12.160 --> 00:08:16.620
+Vous pourriez voir apparaître automatiquement des éléments tels que des Lake House ou des Warehouse de transit pour les flux de données.
+
+00:08:16.620 --> 00:08:18.360
+Ne les touchez pas.
+
+00:08:18.720 --> 00:08:21.160
+Fabrique les créés légères dans le cadre du fonctionnement de la Gen 2.
+
+00:08:21.840 --> 00:08:23.940
+L'expérience de création semble également moins fragile.
+
+00:08:24.380 --> 00:08:26.900
+La Gen 2 enregistre les modifications automatiquement pendant que vous travaillez,
+
+00:08:26.960 --> 00:08:30.040
+donc si votre connexion est interrompue, vous ne perdez pas une longue chaîne de transformation
+
+00:08:30.040 --> 00:08:32.420
+parce que vous n'avez pas une longue chaîne de transformation parce que vous avez oublié d'enregistrer au moment.
+
+00:08:32.540 --> 00:08:33.580
+Quand vous êtes prêt, vous publiez.
+
+00:08:33.980 --> 00:08:36.240
+Cela enregistre le flux de données et exécute la validation en arrière-plan.
+
+00:08:36.460 --> 00:08:38.120
+Plus besoin d'attendre les vérifications avant de continuer.
+
+00:08:38.440 --> 00:08:40.300
+Cela semble être une petite amélioration du quotidien.
+
+00:08:40.440 --> 00:08:43.500
+Mais quiconque a dû reconstruire une chaîne Power Query perdue, c'est pourquoi c'est important.
+
+00:08:43.500 --> 00:08:44.840
+Les opérations s'améliorent également.
+
+00:08:45.180 --> 00:08:48.640
+Gen 2 fonctionne avec le centre de surveillance de fabrique et offre un historique d'actualisation plus complet
+
+00:08:48.640 --> 00:08:50.780
+pour savoir si une actualisation a réussi, échoué ou ralenti.
+
+00:08:51.280 --> 00:08:53.360
+Un processus planifié a besoin de plus qu'une simple cochevelte.
+
+00:08:53.660 --> 00:08:56.620
+Vous devez savoir quelle exécution a échoué, quand elle a échoué et où chercher ensuite.
+
+00:08:57.140 --> 00:08:57.800
+Et voici le rappel.
+
+00:08:58.340 --> 00:09:00.260
+Copilote en fabrique peut aussi aider à la création.
+
+00:09:00.820 --> 00:09:02.380
+Décrivez une transformation en langage clair,
+
+00:09:02.900 --> 00:09:05.580
+comme ne conserver que les clients d'une région ou grouper les employés par ville.
+
+00:09:06.320 --> 00:09:09.160
+Copilote renvoie une carte de réponse et ajoute les étapes appliquées associées
+
+00:09:09.160 --> 00:09:11.220
+afin que vous puissiez inspecter le résultat avant de l'accepter
+
+00:09:11.220 --> 00:09:13.640
+tout en gardant une revue humaine dans la boucle, dans la boucle.
+
+00:09:13.940 --> 00:09:17.300
+L'instruction peut sembler claire tout en dissimulant une règle métier sur laquelle personne ne s'est accordée.
+
+00:09:17.560 --> 00:09:19.860
+Si quelqu'un demande de supprimer les clients inactifs par exemple,
+
+00:09:20.520 --> 00:09:22.800
+vous devez savoir comment la source définit l'inactivité
+
+00:09:22.800 --> 00:09:24.980
+et si cette règle s'applique à ce flux de données précis.
+
+00:09:25.820 --> 00:09:28.800
+Les performances sont un autre aspect de l'histoire de Gen 2, mais elles nécessitent du contexte.
+
+00:09:28.800 --> 00:09:32.740
+Lors d'un test indépendant portant sur environ 30 millions de trajets en taxi à New York,
+
+00:09:32.900 --> 00:09:36.080
+Gen 2 a atteint une moyenne d'environ 5 minutes et 55 secondes.
+
+00:09:36.980 --> 00:09:39.300
+Gen 1 a atteint une moyenne d'environ 19 minutes et 34 secondes
+
+00:09:39.300 --> 00:09:42.880
+avec la capacité fabrique et environ 14 minutes et 54 secondes dans un espace de travail pro.
+
+00:09:43.500 --> 00:09:45.900
+Ces chiffres ne sont pas une promesse pour votre flux de données spécifiques.
+
+00:09:46.340 --> 00:09:48.560
+Votre source, vos transformations, votre capacité, votre destination
+
+00:09:48.560 --> 00:09:50.420
+et d'autres charges de travail affectent toute l'aide d'exécution.
+
+00:09:50.820 --> 00:09:52.100
+Pourtant, le test montre la tendance.
+
+00:09:52.620 --> 00:09:54.380
+Gen 2 ne se contente pas de vous offrir plus de destinations.
+
+00:09:54.820 --> 00:09:57.980
+Ils exécutent en tant qu'élément natif de fabrique conçue pour des tâches d'intégration de données plus importantes.
+
+00:09:57.980 --> 00:09:59.720
+Un changement actuel que vous devez connaître.
+
+00:10:00.800 --> 00:10:04.580
+Depuis avril 2026, Microsoft ne permet plus de créer l'ancien type Gen 2 classique
+
+00:10:04.580 --> 00:10:06.600
+sans prise en charge de CICD et de l'intégration Git.
+
+00:10:07.640 --> 00:10:10.920
+Les nouveaux éléments Gen 2 suivent par défaut le chemin activé pour CICD et Git.
+
+00:10:11.400 --> 00:10:13.400
+Les anciens éléments Gen 2 classique fonctionnent toujours
+
+00:10:13.400 --> 00:10:16.020
+et Microsoft propose des chemins de migration comme un cas enregistré sous-elle.
+
+00:10:16.320 --> 00:10:19.560
+Vous pourriez penser que l'histoire de la mise à niveau s'arrête aux actualisations plus rapides et à la prise en charge Git.
+
+00:10:20.500 --> 00:10:22.540
+Un outil plus rapide peut toujours gaspiller de la capacité,
+
+00:10:22.540 --> 00:10:26.680
+créer des tâches lentes et désorienter une équipe lorsque le chemin de calcul sous-jacent n'est pas clair.
+
+00:10:26.680 --> 00:10:30.480
+Cette tension que nous n'avons pas encore abordée est exactement ce que nous avons exploré ensuite.
+
+00:10:31.120 --> 00:10:33.200
+La décision de calcul est de mise en l'eau que la plupart des équipes ignorent.
+
+00:10:33.760 --> 00:10:35.260
+Sous l'interface conviviale de Power Query,
+
+00:10:35.840 --> 00:10:38.520
+DataFlow Gen 2 doit décider où chaque transformation s'exécute.
+
+00:10:38.980 --> 00:10:41.560
+C'est dans cette décision unique que la plupart des équipes perdent silencieusement du temps
+
+00:10:41.560 --> 00:10:42.860
+et de la capacité sans même s'en apercevoir.
+
+00:10:43.660 --> 00:10:45.600
+Lorsqu'un flux de données nécessite un traitement côté fabrique,
+
+00:10:45.880 --> 00:10:47.740
+il est acheminé via un lake house de transfert,
+
+00:10:47.740 --> 00:10:50.800
+qui gère essentiellement le stockage temporaire entre la source et votre table finale.
+
+00:10:50.800 --> 00:10:53.020
+Fabrique récupère les données,
+
+00:10:53.220 --> 00:10:55.360
+exécute les transformations que le système source ne peut pas gérer
+
+00:10:55.360 --> 00:10:57.740
+et écrit le résultat final dans la destination choisie.
+
+00:10:58.820 --> 00:11:00.880
+Vous pourriez apercevoir des éléments de transfert dans votre espace de travail
+
+00:11:00.880 --> 00:11:02.700
+et supposer qu'ils nécessitent un nettoyage ou un réglage manuel.
+
+00:11:03.080 --> 00:11:03.600
+Ne les touchez pas.
+
+00:11:04.240 --> 00:11:07.820
+Fabrique gère ces éléments spécifiquement pour soutenir le chemin de calcul derrière vos flux de données,
+
+00:11:08.580 --> 00:11:11.200
+mais le transfert n'est pas automatiquement le chemin le plus rapide pour chaque requête.
+
+00:11:11.760 --> 00:11:13.940
+La décision dépend souvent du Query Folding,
+
+00:11:14.040 --> 00:11:14.740
+pliage de requête,
+
+00:11:14.860 --> 00:11:17.980
+où Power Query traduit vos étapes en travail que la source peut effectuer elle-même.
+
+00:11:17.980 --> 00:11:21.800
+Supposons que votre source soit SQL Server et que vous filtriez les commandes des 30 derniers jours,
+
+00:11:21.920 --> 00:11:24.440
+supprimiez les colonnes inutilisées et ne sélectionnez que les clients actifs.
+
+00:11:25.100 --> 00:11:26.020
+Si ces étapes sont pliées,
+
+00:11:26.320 --> 00:11:29.680
+Fabrique renvoie le travail à SQL Server au lieu d'extraire d'abord chaque ligne.
+
+00:11:30.600 --> 00:11:32.280
+Cela réduit les données circulant sur la connexion
+
+00:11:32.280 --> 00:11:34.320
+et peut diminuer la charge de traitement pour Fabrique.
+
+00:11:35.320 --> 00:11:36.820
+Certaines sources ne permettent quasiment aucun pliage.
+
+00:11:37.360 --> 00:11:39.880
+Les fichiers Excel, de nombreuses API et les fichiers peu structurés
+
+00:11:39.880 --> 00:11:42.220
+nécessitent généralement plus de travail une fois les données arrivées dans Fabrique.
+
+00:11:43.060 --> 00:11:45.460
+Le transfert est d'ici car le flux de données dispose d'un espace géré
+
+00:11:45.460 --> 00:11:47.380
+pour conserver les données pendant l'application des transformations.
+
+00:11:47.980 --> 00:11:50.120
+Vous pouvez désactiver le transfert pour une requête individuelle,
+
+00:11:50.520 --> 00:11:52.340
+mais considérez cela comme un choix de conception testée
+
+00:11:52.340 --> 00:11:53.900
+et non comme un bouton de performance à désactiver.
+
+00:11:54.840 --> 00:11:56.220
+Lorsqu'une requête est entièrement pliée
+
+00:11:56.220 --> 00:11:58.080
+ou qu'une petite quantité de données reste en mémoire,
+
+00:11:58.400 --> 00:11:59.800
+désactiver le transfert peut accélérer les choses.
+
+00:12:00.340 --> 00:12:02.420
+Mais si vous forcez la désactivation du transfert sur une requête
+
+00:12:02.420 --> 00:12:03.560
+nécessitant le calcul Fabrique,
+
+00:12:03.640 --> 00:12:05.440
+vous obtiendrez un rafraîchissement plus lent et moins fiable.
+
+00:12:06.000 --> 00:12:07.980
+Testez donc le modèle exact que vous prévoyez d'exécuter,
+
+00:12:08.180 --> 00:12:09.960
+vérifiez la source, les transformations et la destination.
+
+00:12:10.480 --> 00:12:11.960
+Un changement qui accélère une requête
+
+00:12:11.960 --> 00:12:14.400
+peut en pénaliser une autre qui semble presque identique à l'écran.
+
+00:12:14.400 --> 00:12:16.100
+La destination compte aussi.
+
+00:12:16.440 --> 00:12:18.480
+Une destination de type entrepôt nécessite un transfert,
+
+00:12:18.560 --> 00:12:20.360
+ce qui signifie que Fabrique a besoin du chemin de transfert
+
+00:12:20.360 --> 00:12:21.100
+avant de charger la table.
+
+00:12:21.840 --> 00:12:24.460
+Une destination de type Lakehouse peut dans certains cas éviter le transfert,
+
+00:12:24.520 --> 00:12:26.160
+vous offrant plus de flexibilité lorsque les transformations
+
+00:12:26.160 --> 00:12:27.100
+et la source le permettent.
+
+00:12:27.780 --> 00:12:29.240
+Il existe également une règle d'espaces de travail
+
+00:12:29.240 --> 00:12:30.140
+qui piège souvent les utilisateurs.
+
+00:12:30.640 --> 00:12:32.800
+Si votre flux de données se dirige vers un entrepôt Fabrique,
+
+00:12:32.920 --> 00:12:34.440
+les deux doivent se trouver dans l'hommes espaces de travail.
+
+00:12:35.700 --> 00:12:37.140
+Destination Lakehouse offre plus de liberté
+
+00:12:37.140 --> 00:12:39.220
+car vous pouvez en sélectionner une dans un autre espace de travail
+
+00:12:39.220 --> 00:12:40.100
+tant que vous y avez accès.
+
+00:12:40.760 --> 00:12:42.360
+Planifiez cela avant de créer une douzaine de requêtes
+
+00:12:42.360 --> 00:12:44.040
+autour d'une destination que vous ne pourrez pas utiliser.
+
+00:12:44.760 --> 00:12:46.360
+Examinez ensuite les requêtes à l'intérieur du flux de données.
+
+00:12:46.620 --> 00:12:48.660
+Une erreur courante consiste à charger chaque étape intermédiaire
+
+00:12:48.660 --> 00:12:49.440
+comme sa propre sortie.
+
+00:12:49.860 --> 00:12:51.880
+Cela crée un travail supplémentaire, des tables inutiles
+
+00:12:51.880 --> 00:12:53.940
+et davantage de risque de mauvaise interprétation des données.
+
+00:12:54.460 --> 00:12:55.840
+Au lieu de cela, créez une requête source unique
+
+00:12:55.840 --> 00:12:57.100
+qui lit et nettoie l'entrée partagée
+
+00:12:57.100 --> 00:12:58.680
+puis créez des références de requêtes pour les sorties
+
+00:12:58.680 --> 00:12:59.540
+dont vous avez réellement besoin.
+
+00:13:00.480 --> 00:13:02.440
+La requête de base devient le point de départ contrôlé
+
+00:13:02.440 --> 00:13:04.720
+et chaque requête référencée peut filtrer, remodeler
+
+00:13:04.720 --> 00:13:07.020
+ou envoyer un sous-ensemble vers une destination séparée
+
+00:13:07.020 --> 00:13:08.460
+sans rouillir la source pour chaque table.
+
+00:13:09.680 --> 00:13:11.120
+Le cours rend ce choix de conception concrète.
+
+00:13:11.780 --> 00:13:13.360
+DataFlow Gen2 facture par requête de sortie
+
+00:13:13.360 --> 00:13:15.680
+à 12 unités de capacité par seconde pour les 10 premières minutes
+
+00:13:15.680 --> 00:13:18.520
+puis 1,5 unités de capacité par seconde ensuite.
+
+00:13:19.900 --> 00:13:21.800
+Un flux de données avec de nombreuses requêtes de sortie
+
+00:13:21.800 --> 00:13:23.560
+peut consommer la capacité plus vite que prévu.
+
+00:13:23.900 --> 00:13:25.560
+Surtout si chacune répète une lecture source
+
+00:13:25.560 --> 00:13:26.700
+ou une transformation lourde.
+
+00:13:27.380 --> 00:13:29.120
+Cela ne signifie pas que la mise en staging est mauvaise
+
+00:13:29.120 --> 00:13:30.300
+ou que Gen2 doit rester limitée.
+
+00:13:30.980 --> 00:13:33.200
+Cela signifie que le calcul suit la forme de votre conception.
+
+00:13:33.200 --> 00:13:37.080
+Le staging, le folding, les références de requêtes,
+
+00:13:37.240 --> 00:13:38.580
+les destinations et le nombre de sorties
+
+00:13:38.580 --> 00:13:41.180
+affectent tout ce que Fabrique doit accomplir à chaque actualisation.
+
+00:13:42.260 --> 00:13:43.100
+Une fois que vous comprenez cela,
+
+00:13:43.160 --> 00:13:44.260
+la décision suivante devient plus claire.
+
+00:13:44.980 --> 00:13:46.000
+Même un flux de données bien conçu
+
+00:13:46.000 --> 00:13:47.620
+n'est pas l'outil idéal pour chaque type de tâche.
+
+00:13:49.380 --> 00:13:50.280
+Les DataFlow Gen2,
+
+00:13:50.440 --> 00:13:52.140
+excellent lorsque le travail est répétitif,
+
+00:13:52.220 --> 00:13:54.160
+que la logique de transformation reste compréhensible
+
+00:13:54.160 --> 00:13:54.800
+dans Power Query
+
+00:13:54.800 --> 00:13:56.580
+et que la personne la plus proche des données
+
+00:13:56.580 --> 00:13:58.600
+doit gérer le processus.
+
+00:13:58.600 --> 00:14:01.200
+Il peut s'agir d'un analyste
+
+00:14:01.200 --> 00:14:03.040
+récupérant un fichier d'opération hebdomadaire,
+
+00:14:03.140 --> 00:14:04.940
+d'une équipe financière normalisant des comptes
+
+00:14:04.940 --> 00:14:06.060
+ou d'une équipe de reporting
+
+00:14:06.060 --> 00:14:07.440
+intégrant un extrait de base de données
+
+00:14:07.440 --> 00:14:08.960
+dans Fabrique, intégrant EC.
+
+00:14:09.600 --> 00:14:10.640
+La véritable tension ici
+
+00:14:10.640 --> 00:14:11.860
+réside entre l'échelle et la simplicité.
+
+00:14:12.500 --> 00:14:13.300
+Vous ne choisissez pas un outil
+
+00:14:13.300 --> 00:14:14.920
+simplement parce qu'il peut techniquement accomplir la tâche.
+
+00:14:15.200 --> 00:14:15.720
+Vous le choisissez
+
+00:14:15.720 --> 00:14:17.120
+parce que cet outil rend les 6 prochains mois
+
+00:14:17.120 --> 00:14:19.000
+plus faciles à gérer, à corriger et à expliquer.
+
+00:14:19.500 --> 00:14:20.520
+Un modèle Gen2 robuste
+
+00:14:20.520 --> 00:14:21.560
+commence par une source partagée
+
+00:14:21.560 --> 00:14:22.620
+comme un fichier Excel SharePoint
+
+00:14:22.620 --> 00:14:24.140
+contenant des produits, des ventes, un budget
+
+00:14:24.140 --> 00:14:25.600
+et des informations régionales.
+
+00:14:25.600 --> 00:14:28.360
+Au lieu de créer des connexions séparées,
+
+00:14:28.480 --> 00:14:29.360
+lisant tout le même fichier,
+
+00:14:29.500 --> 00:14:30.340
+créez une requête de base
+
+00:14:30.340 --> 00:14:31.460
+qui le lit et le nettoie une fois
+
+00:14:31.460 --> 00:14:32.400
+puis créez des références
+
+00:14:32.400 --> 00:14:33.880
+pour les tables de sortie nécessaires.
+
+00:14:35.340 --> 00:14:36.300
+Une référence peut conserver
+
+00:14:36.300 --> 00:14:37.120
+les colonnes de produits,
+
+00:14:37.300 --> 00:14:39.040
+une autre filtrer les ventes de l'année en cours
+
+00:14:39.040 --> 00:14:40.440
+et une troisième, préparer
+
+00:14:40.440 --> 00:14:41.680
+les enregistrements budgétaires.
+
+00:14:42.460 --> 00:14:43.860
+La lecture de la source reste contrôlée
+
+00:14:43.860 --> 00:14:45.780
+et chaque requête de sortie a un objectif clair.
+
+00:14:46.440 --> 00:14:47.680
+Cela fonctionne particulièrement bien
+
+00:14:47.680 --> 00:14:48.360
+pour les données métiers
+
+00:14:48.360 --> 00:14:49.600
+arrivant dans des formats familiers
+
+00:14:49.600 --> 00:14:50.560
+comme les exports Excel,
+
+00:14:50.560 --> 00:14:52.160
+fichiers SharePoint, table SQL,
+
+00:14:52.480 --> 00:14:55.180
+extrait SAS et réponse API et AI.
+
+00:14:56.040 --> 00:14:56.980
+Celles-ci nécessitent souvent
+
+00:14:56.980 --> 00:14:57.720
+un nettoyage léger
+
+00:14:57.720 --> 00:14:58.720
+avant d'être utile dans Fabrique.
+
+00:14:59.440 --> 00:15:00.560
+Flûte de données offre à l'équipe métier
+
+00:15:00.560 --> 00:15:01.340
+un processus visuel
+
+00:15:01.340 --> 00:15:02.020
+qu'elle peut inspecter
+
+00:15:02.020 --> 00:15:03.380
+sans transformer chaque petite modification
+
+00:15:03.380 --> 00:15:04.260
+en une demande de développement.
+
+00:15:04.700 --> 00:15:05.520
+Les actualisations planifiées
+
+00:15:05.520 --> 00:15:06.580
+s'intègrent également naturellement ici.
+
+00:15:07.000 --> 00:15:08.520
+Si un export CRM arrive chaque matin
+
+00:15:08.520 --> 00:15:09.340
+ou qu'une table SQL
+
+00:15:09.340 --> 00:15:10.740
+reçoit de nouvelles transactions chaque heure,
+
+00:15:10.940 --> 00:15:11.640
+Gen2 peut maintenir
+
+00:15:11.640 --> 00:15:13.080
+la destination à jour et AI.
+
+00:15:13.720 --> 00:15:14.720
+Lorsque la source le permet
+
+00:15:14.720 --> 00:15:15.780
+et que la conception est adaptée,
+
+00:15:16.080 --> 00:15:16.860
+un modèle incrémentiel
+
+00:15:16.860 --> 00:15:17.400
+peut se concentrer
+
+00:15:17.400 --> 00:15:18.440
+sur les enregistrements récents
+
+00:15:18.440 --> 00:15:19.460
+au lieu de lire tout l'historique
+
+00:15:19.460 --> 00:15:20.020
+à chaque fois.
+
+00:15:20.880 --> 00:15:21.800
+Mais un flux de données Gen2
+
+00:15:21.800 --> 00:15:22.360
+ne remplace pas
+
+00:15:22.360 --> 00:15:23.220
+à tous les outils de Fabrique.
+
+00:15:24.000 --> 00:15:25.160
+Utilisez les pipelines Fabrique
+
+00:15:25.160 --> 00:15:26.100
+lorsque le travail devient
+
+00:15:26.100 --> 00:15:27.320
+une chaîne d'activité dépendante.
+
+00:15:27.820 --> 00:15:28.280
+Par exemple,
+
+00:15:28.460 --> 00:15:29.020
+copiez un fichier,
+
+00:15:29.160 --> 00:15:29.800
+attendre son arrivée,
+
+00:15:29.940 --> 00:15:31.080
+exécuter une procédure stockée,
+
+00:15:31.180 --> 00:15:32.020
+déclencher un flux de données,
+
+00:15:32.200 --> 00:15:32.920
+exécuter un notebook
+
+00:15:32.920 --> 00:15:34.540
+et actualiser un modèle sémantique
+
+00:15:34.540 --> 00:15:35.900
+seulement si chaque étape précédente
+
+00:15:35.900 --> 00:15:36.580
+réussit.
+
+00:15:37.580 --> 00:15:38.360
+Il ne s'agit pas seulement
+
+00:15:38.360 --> 00:15:39.180
+de préparation de données
+
+00:15:39.180 --> 00:15:39.800
+mais d'orchestration.
+
+00:15:40.200 --> 00:15:40.920
+Un pipeline agit
+
+00:15:40.920 --> 00:15:41.720
+comme la couche de contrôle.
+
+00:15:42.340 --> 00:15:42.980
+Il définit l'ordre,
+
+00:15:43.140 --> 00:15:43.880
+transmet les paramètres,
+
+00:15:44.020 --> 00:15:44.660
+gère les dépendances
+
+00:15:44.660 --> 00:15:45.680
+et enregistre l'exécution
+
+00:15:45.680 --> 00:15:46.760
+à travers plusieurs activités.
+
+00:15:46.800 --> 00:15:48.580
+Un flux de données Gen2
+
+00:15:48.580 --> 00:15:49.400
+peut être une activité
+
+00:15:49.400 --> 00:15:50.320
+au sein de ce processus
+
+00:15:50.320 --> 00:15:51.240
+mais il ne doit pas porter
+
+00:15:51.240 --> 00:15:51.940
+tout le flux de travail
+
+00:15:51.940 --> 00:15:52.460
+à lui seul.
+
+00:15:53.320 --> 00:15:54.360
+Les notebooks prennent le relais
+
+00:15:54.360 --> 00:15:55.220
+lorsque la transformation
+
+00:15:55.220 --> 00:15:56.540
+devient lourde ou très spécifique
+
+00:15:56.540 --> 00:15:57.520
+comme des jointures complexes
+
+00:15:57.520 --> 00:15:58.380
+sur d'immenses tables,
+
+00:15:58.640 --> 00:15:59.880
+des fonctions de fenêtrage avancées,
+
+00:16:00.060 --> 00:16:01.280
+une logique Python personnalisée
+
+00:16:01.280 --> 00:16:02.180
+ou des modèles SQL
+
+00:16:02.180 --> 00:16:03.860
+nécessitant un contrôle précis.
+
+00:16:04.740 --> 00:16:05.160
+Il en va de même
+
+00:16:05.160 --> 00:16:05.700
+pour les dimensions
+
+00:16:05.700 --> 00:16:06.840
+à évolution lente de type 2
+
+00:16:06.840 --> 00:16:08.260
+où vous devez conserver l'historique
+
+00:16:08.260 --> 00:16:09.100
+à mesure que les attributs
+
+00:16:09.100 --> 00:16:09.840
+changent au fil du temps.
+
+00:16:10.660 --> 00:16:11.600
+Ne forcez pas cette logique
+
+00:16:11.600 --> 00:16:12.680
+dans une Munchen Power Query
+
+00:16:12.680 --> 00:16:13.580
+fragile sous prétexte
+
+00:16:13.580 --> 00:16:14.380
+que les premières étapes
+
+00:16:14.380 --> 00:16:15.040
+ont fonctionné.
+
+00:16:15.920 --> 00:16:16.880
+Imaginez une table de fait
+
+00:16:16.880 --> 00:16:17.900
+de 200 millions de lignes
+
+00:16:17.900 --> 00:16:19.180
+avec plusieurs fonctions de fenêtrage
+
+00:16:19.180 --> 00:16:19.960
+calculant des classements,
+
+00:16:20.060 --> 00:16:20.660
+des taux accumulés
+
+00:16:20.660 --> 00:16:21.200
+et des variations
+
+00:16:21.200 --> 00:16:22.820
+par rapport aux enregistrements antérieurs.
+
+00:16:23.580 --> 00:16:24.420
+Le flux de données Gen 2
+
+00:16:24.420 --> 00:16:25.360
+utilise le moteur Mashup
+
+00:16:25.360 --> 00:16:25.820
+qui peut peiner
+
+00:16:25.820 --> 00:16:26.660
+lorsque ce type de travail
+
+00:16:26.660 --> 00:16:27.320
+stature la mémoire
+
+00:16:27.320 --> 00:16:28.080
+et le temps d'exécution
+
+00:16:28.080 --> 00:16:28.700
+sur un seul nœud.
+
+00:16:29.380 --> 00:16:30.060
+Un notebook fabrique
+
+00:16:30.060 --> 00:16:31.040
+peut distribuer ce traitement
+
+00:16:31.040 --> 00:16:31.660
+sur plusieurs nœuds
+
+00:16:31.660 --> 00:16:32.200
+ce qui est bien mieux
+
+00:16:32.200 --> 00:16:33.000
+adapté au problème.
+
+00:16:33.900 --> 00:16:35.000
+Le coût suit la même logique.
+
+00:16:35.680 --> 00:16:36.480
+Si vous avez de nombreuses
+
+00:16:36.480 --> 00:16:37.300
+petites tables provenant
+
+00:16:37.300 --> 00:16:38.000
+d'une source commune,
+
+00:16:38.420 --> 00:16:39.260
+les références de requêtes
+
+00:16:39.260 --> 00:16:39.720
+dans Gen 2
+
+00:16:39.720 --> 00:16:40.680
+évitent les lectures répétées
+
+00:16:40.680 --> 00:16:41.040
+à la source
+
+00:16:41.040 --> 00:16:41.920
+et maintiennent l'efficacité
+
+00:16:41.920 --> 00:16:42.660
+du processus.
+
+00:16:43.660 --> 00:16:44.380
+Si vous devez traiter
+
+00:16:44.380 --> 00:16:45.080
+des volumes massifs
+
+00:16:45.080 --> 00:16:45.940
+sur plusieurs tabliers,
+
+00:16:46.280 --> 00:16:47.240
+une session notebook Spark
+
+00:16:47.240 --> 00:16:48.100
+peut coûter moins cher
+
+00:16:48.100 --> 00:16:48.920
+qu'une série de requêtes
+
+00:16:48.920 --> 00:16:50.020
+de sortie de flux de données
+
+00:16:50.020 --> 00:16:50.720
+séparées.
+
+00:16:51.000 --> 00:16:51.420
+Tag on tag.
+
+00:16:52.020 --> 00:16:52.840
+Ainsi, la meilleure architecture
+
+00:16:52.840 --> 00:16:53.520
+utilise souvent les deux.
+
+00:16:54.000 --> 00:16:54.880
+Les flux de données Gen 2
+
+00:16:54.880 --> 00:16:55.360
+peuvent intégrer
+
+00:16:55.360 --> 00:16:55.900
+des données brutes
+
+00:16:55.900 --> 00:16:57.060
+dans une couche bronze ou argent
+
+00:16:57.060 --> 00:16:58.100
+où les formats sont nettoyés,
+
+00:16:58.180 --> 00:16:58.860
+les colonnes normalisées
+
+00:16:58.860 --> 00:16:59.700
+et les entrées transformées
+
+00:16:59.700 --> 00:17:00.400
+en tables exploitables.
+
+00:17:00.860 --> 00:17:01.480
+Ensuite, un notebook
+
+00:17:01.480 --> 00:17:02.500
+gère la logique complexe
+
+00:17:02.500 --> 00:17:03.080
+de la couche or
+
+00:17:03.080 --> 00:17:03.820
+où les données deviennent
+
+00:17:03.820 --> 00:17:04.440
+d'effets complexes,
+
+00:17:04.580 --> 00:17:05.200
+des tables historiques
+
+00:17:05.200 --> 00:17:05.880
+ou des calculs métiers
+
+00:17:05.880 --> 00:17:06.680
+nécessitant du code
+
+00:17:06.680 --> 00:17:07.660
+et un calcul distribué
+
+00:17:07.660 --> 00:17:08.400
+sans compromis
+
+00:17:08.400 --> 00:17:09.340
+et un calcul distribué
+
+00:17:09.340 --> 00:17:09.840
+sans compromis.
+
+00:17:10.020 --> 00:17:10.680
+C'était la partition claire
+
+00:17:10.680 --> 00:17:10.980
+du travail.
+
+00:17:11.380 --> 00:17:12.160
+Laissez l'outil sans code
+
+00:17:12.160 --> 00:17:13.520
+gérer la préparation répétitive
+
+00:17:13.520 --> 00:17:14.800
+et laissez l'outil basé
+
+00:17:14.800 --> 00:17:15.400
+sur le code gérer
+
+00:17:15.400 --> 00:17:16.400
+la logique qui en nécessite.
+
+00:17:17.160 --> 00:17:17.900
+Construisez un flux de données
+
+00:17:17.900 --> 00:17:18.540
+en lequel les utilisateurs
+
+00:17:18.540 --> 00:17:18.960
+peuvent avoir confi.
+
+00:17:19.200 --> 00:17:19.920
+La plupart des équipes
+
+00:17:19.920 --> 00:17:20.780
+pensent devoir connecter
+
+00:17:20.780 --> 00:17:21.580
+chaque système source
+
+00:17:21.580 --> 00:17:22.160
+pour que les chiffres
+
+00:17:22.160 --> 00:17:22.720
+soient crédibles
+
+00:17:22.720 --> 00:17:23.600
+mais le vrai problème
+
+00:17:23.600 --> 00:17:24.420
+est bien plus simple
+
+00:17:24.420 --> 00:17:25.260
+et bien plus difficile
+
+00:17:25.260 --> 00:17:26.380
+à résoudre et eu.
+
+00:17:26.880 --> 00:17:27.800
+La confiance ne se développe
+
+00:17:27.800 --> 00:17:28.460
+pas en connectant tout.
+
+00:17:29.160 --> 00:17:29.860
+Elle commence par un seul
+
+00:17:29.860 --> 00:17:30.520
+cas d'usage précis.
+
+00:17:31.280 --> 00:17:32.240
+Choisissez un problème récurrent
+
+00:17:32.240 --> 00:17:32.960
+qui fait perdre du temps
+
+00:17:32.960 --> 00:17:33.660
+ou génère des erreurs
+
+00:17:33.660 --> 00:17:34.080
+de reporting.
+
+00:17:34.920 --> 00:17:35.860
+Transformez ce processus
+
+00:17:35.860 --> 00:17:36.900
+en un flux de données testables
+
+00:17:36.900 --> 00:17:37.760
+et vous voilà parti.
+
+00:17:38.160 --> 00:17:38.700
+Et vous voilà parti.
+
+00:17:39.120 --> 00:17:39.860
+Un fichier hebdomadaire
+
+00:17:39.860 --> 00:17:40.500
+modifié manuellement
+
+00:17:40.500 --> 00:17:41.200
+suffit généralement
+
+00:17:41.200 --> 00:17:41.640
+pour commencer.
+
+00:17:42.280 --> 00:17:42.840
+Donnez un nom utile
+
+00:17:42.840 --> 00:17:43.380
+à votre requête.
+
+00:17:44.260 --> 00:17:44.780
+Requête imprimée
+
+00:17:44.780 --> 00:17:45.460
+n'apporte aucune information
+
+00:17:45.460 --> 00:17:45.960
+à la personne suivante.
+
+00:17:46.500 --> 00:17:47.300
+Nettoyage source vente
+
+00:17:47.300 --> 00:17:47.980
+indique précisément
+
+00:17:47.980 --> 00:17:48.800
+l'origine et le rôle
+
+00:17:48.800 --> 00:17:49.120
+des données.
+
+00:17:49.960 --> 00:17:50.620
+Accordez le même soin
+
+00:17:50.620 --> 00:17:51.340
+aux tables de destination.
+
+00:17:52.180 --> 00:17:52.700
+Ces noms apparaissent
+
+00:17:52.700 --> 00:17:53.320
+dans le lignage,
+
+00:17:53.620 --> 00:17:54.640
+l'historique d'actualisation
+
+00:17:54.640 --> 00:17:55.440
+et les échanges
+
+00:17:55.440 --> 00:17:56.100
+dès qu'un rapport
+
+00:17:56.100 --> 00:17:56.980
+ne fonctionne plus.
+
+00:17:57.780 --> 00:17:58.640
+Séparez le nettoyage
+
+00:17:58.640 --> 00:17:59.580
+de la source des règles métiers
+
+00:17:59.580 --> 00:18:00.080
+dès que vous le pouvez.
+
+00:18:01.280 --> 00:18:02.640
+Une requête peut standardiser
+
+00:18:02.640 --> 00:18:03.880
+les dates et types de données
+
+00:18:03.880 --> 00:18:05.900
+tandis qu'une requête référencée
+
+00:18:05.900 --> 00:18:06.600
+applique des règles
+
+00:18:06.600 --> 00:18:07.380
+comme l'exclusion
+
+00:18:07.380 --> 00:18:08.640
+des ventes internes.
+
+00:18:10.340 --> 00:18:11.340
+Si les chiffres semblent faux,
+
+00:18:11.480 --> 00:18:12.000
+cette séparation
+
+00:18:12.000 --> 00:18:13.180
+vous indique en quelques secondes
+
+00:18:13.180 --> 00:18:13.880
+si le problème vient
+
+00:18:13.880 --> 00:18:14.940
+de la source ou de la logique.
+
+00:18:15.360 --> 00:18:15.860
+Vérifiez les types
+
+00:18:15.860 --> 00:18:16.300
+de données tôt.
+
+00:18:16.960 --> 00:18:17.800
+Les dates stockées en texte
+
+00:18:17.800 --> 00:18:18.620
+rendent les filtres inopérants.
+
+00:18:19.140 --> 00:18:20.240
+Les nombres stockés en texte
+
+00:18:20.240 --> 00:18:20.960
+faussent les totaux.
+
+00:18:21.800 --> 00:18:22.600
+Les ID perdent
+
+00:18:22.600 --> 00:18:23.580
+leurs zéros non significatifs
+
+00:18:23.580 --> 00:18:23.900
+en nombre
+
+00:18:23.900 --> 00:18:24.760
+et les valeurs nulles.
+
+00:18:25.060 --> 00:18:25.840
+Modifient silencieusement
+
+00:18:25.840 --> 00:18:27.020
+les résultats des jointures.
+
+00:18:28.000 --> 00:18:28.460
+Ce ne sont pas
+
+00:18:28.460 --> 00:18:29.460
+des problèmes spectaculaires,
+
+00:18:29.580 --> 00:18:30.260
+mais ils transforment
+
+00:18:30.260 --> 00:18:30.920
+une table fiable
+
+00:18:30.920 --> 00:18:31.600
+en une enquête
+
+00:18:32.640 --> 00:18:33.540
+car la gouvernance
+
+00:18:33.540 --> 00:18:34.200
+ne doit pas ralentir
+
+00:18:34.200 --> 00:18:34.720
+les utilisateurs.
+
+00:18:35.280 --> 00:18:35.800
+Utilisez les rôles
+
+00:18:35.800 --> 00:18:36.380
+d'espace de travail
+
+00:18:36.380 --> 00:18:37.080
+pour que les bonnes personnes
+
+00:18:37.080 --> 00:18:37.820
+modifient ou exécutent
+
+00:18:37.820 --> 00:18:38.300
+le flux de données.
+
+00:18:39.000 --> 00:18:39.680
+Vérifiez le lignage
+
+00:18:39.680 --> 00:18:40.300
+pour voir ce qui utilise
+
+00:18:40.300 --> 00:18:40.780
+le résultat.
+
+00:18:41.720 --> 00:18:42.400
+Utilisez l'historique
+
+00:18:42.400 --> 00:18:42.900
+d'actualisation
+
+00:18:42.900 --> 00:18:43.880
+et le centre de surveillance
+
+00:18:43.880 --> 00:18:44.800
+pour repérer les échecs
+
+00:18:44.800 --> 00:18:45.580
+et les durées anormales
+
+00:18:45.580 --> 00:18:46.500
+avant qu'ils ne s'aggravent.
+
+00:18:47.020 --> 00:18:47.680
+Avant qu'ils ne s'aggravent.
+
+00:18:47.860 --> 00:18:48.360
+Avant qu'une table
+
+00:18:48.360 --> 00:18:48.940
+ne soit utilisée
+
+00:18:48.940 --> 00:18:49.720
+comme source partagée,
+
+00:18:50.020 --> 00:18:50.400
+validez-la.
+
+00:18:51.100 --> 00:18:52.100
+Comparez les nombres de lignes,
+
+00:18:52.320 --> 00:18:53.220
+vérifiez des échantillons
+
+00:18:53.220 --> 00:18:54.320
+et des totaux connus
+
+00:18:54.320 --> 00:18:55.220
+puis surveillez quelques
+
+00:18:55.220 --> 00:18:56.440
+exécutions avant
+
+00:18:56.440 --> 00:18:57.500
+d'étendre ce modèle.
+
+00:18:58.480 --> 00:18:59.440
+Le no-code que supprime
+
+00:18:59.440 --> 00:19:00.120
+la barrière technique
+
+00:19:00.120 --> 00:19:01.420
+mais pas la responsabilité
+
+00:19:01.420 --> 00:19:02.040
+liée aux chiffres.
+
+00:19:03.080 --> 00:19:04.200
+Avec une propriété claire,
+
+00:19:04.380 --> 00:19:05.000
+des noms précis,
+
+00:19:05.220 --> 00:19:05.980
+des règles testées
+
+00:19:05.980 --> 00:19:07.060
+et un historique visible,
+
+00:19:07.380 --> 00:19:08.020
+les utilisateurs
+
+00:19:08.020 --> 00:19:08.600
+traitent la table
+
+00:19:08.600 --> 00:19:10.300
+comme un produit de données.
+
+00:19:11.700 --> 00:19:12.120
+En conclusion,
+
+00:19:12.280 --> 00:19:12.900
+commencez par un seul
+
+00:19:12.900 --> 00:19:13.480
+problème récurrent.
+
+00:19:14.500 --> 00:19:15.320
+Les data flow gen 2
+
+00:19:15.320 --> 00:19:16.180
+transforment le nettoyage
+
+00:19:16.180 --> 00:19:17.380
+routinier en processus géré,
+
+00:19:17.500 --> 00:19:18.220
+mais ils fonctionnent mieux
+
+00:19:18.220 --> 00:19:19.480
+avec des transformations claires
+
+00:19:19.480 --> 00:19:20.960
+et une destination définie.
+
+00:19:21.980 --> 00:19:23.820
+Abonnez-vous à M365FM
+
+00:19:23.820 --> 00:19:24.420
+et ne manquez pas
+
+00:19:24.420 --> 00:19:25.360
+notre prochain épisode
+
+00:19:25.360 --> 00:19:26.320
+avant qu'un choix technique
+
+00:19:26.320 --> 00:19:26.940
+ne vous enferme
+
+00:19:26.940 --> 00:19:27.720
+dans des mois de travail
+
+00:19:27.720 --> 00:19:28.520
+évitables,
+
+00:19:28.880 --> 00:19:29.220
+mais...

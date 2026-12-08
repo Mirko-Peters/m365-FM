@@ -1,0 +1,150 @@
+{
+ "en": {
+  "html": "<p>Imagine an outside company managing your Azure environment without ever knowing a single password. That is exactly what Azure Lighthouse makes possible. For anyone who runs cloud services on behalf of other organizations, it replaces a pile of separate logins with one signed door that opens in one direction only, and the customer keeps control of it.</p>\n<p>This article explains why Azure Lighthouse exists, how the connection between two organizations is built, how security and control work, and which limits beginners often overlook.</p>\n\n<h2>The Problem Azure Lighthouse Solves: Two Separate Houses</h2>\n<p>When a company signs up for Microsoft's cloud, it doesn't share a common lobby with anyone. It gets its own private world, which Microsoft calls a <strong>tenant</strong>. Think of a tenant as a house with its own locks, its own rooms and its own guest list. Everything the company runs in Azure or Microsoft 365 lives inside that wall, and the whole point of the design is that no other company can walk in.</p>\n<p>That separation is good for security. It is also painful for anyone whose job is to operate the cloud for other people.</p>\n\n<h3>The old reality for service providers</h3>\n<p>Say you run an IT company that looks after the Azure setup for 40 small businesses. You couldn't simply use your own account to reach their resources. You had to sign in with an account that actually existed in each customer's tenant. That meant an administrator at each of those 40 companies had to create an account for you, grant the right permissions, and remember to remove it later. Multiply that by every person on your team who needs access, and then by every customer, and you end up with a spreadsheet nobody can maintain honestly.</p>\n<p>For a <strong>managed service provider</strong>, an external company hired to run another company's cloud, this was the bottleneck for growth. You couldn't win a new customer in an afternoon, because you first had to track down their administrator and wait for accounts to be set up by hand.</p>\n\n<h3>Large enterprises hit the same wall</h3>\n<p>The problem isn't limited to providers. When one company buys another, it often ends up with two or three separate tenants instead of one. Suddenly its own IT team has to perform the same clumsy dance across the whole organization.</p>\n\n<h3>Two terms worth knowing</h3>\n<p>Two more terms will keep coming up. A <strong>subscription</strong> is the billing and management container a company uses to organize and pay for its Azure resources. A <strong>resource group</strong> is simply a folder inside that container that bundles related resources together. These become the identifiers a customer later uses to decide exactly what gets shared.</p>\n<p>The old problem therefore had two sides: access that was too hard to get, and access nobody could cleanly remove. Every temporary login created for a customer was another object to track, and it could sit unnoticed in someone else's system long after the project ended.</p>\n\n<h2>What Azure Lighthouse Actually Is</h2>\n<p>With Azure Lighthouse, one organization can manage another organization's Azure resources from its own environment, without needing an account in the other organization's directory. Microsoft describes it as managing many tenants at once with more automation and stronger governance. The simpler way to think about it is the picture of the two houses.</p>\n<p>Lighthouse doesn't merge the houses and doesn't tear down a wall. It builds a door. That door is what people mean by <strong>delegated resource management</strong>: a customer resource that the customer has agreed to hand over to someone else for management.</p>\n\n<h3>Logical projection: looking through a door, not at a copy</h3>\n<p>The clever part is what Microsoft calls <em>logical projection</em>. The customer's subscriptions and resource groups appear in the provider's view almost as if they belonged to the provider, yet the resources never leave the customer's house. Nothing is copied and nothing is moved.</p>\n<p>Suppose a provider manages a customer's virtual machines. With Lighthouse, those machines show up in the provider's portal right next to its own, and the provider's team can patch them, back them up and check their health without leaving home. The customer still owns every machine, still pays the bill and still decides who may come through the door.</p>\n\n<h3>One direction only</h3>\n<p>Direction matters more than anything else here. Access always flows one way, from the managing organization to the managed one. The customer never gains access to the provider's environment, and the provider can't simply pass that access on to somebody else.</p>\n<p>Two more facts make Lighthouse easy to live with. Using it to manage Azure resources costs nothing extra, and any Azure customer or partner can use it. It also isn't tied to a single region, so a provider in one part of the world can manage resources scattered across many others.</p>\n<p>The difference from just handing someone a password is that the door is written down. It has a name, a scope and a role, and all three live in your account rather than in someone else's. You aren't trusting a person; you're trusting a document that you can read and later revoke.</p>\n\n<h2>The Handshake: How the Connection Is Built</h2>\n<p>The door isn't magic. It consists of exactly two small pieces you can name.</p>\n\n<h3>Registration definition and registration assignment</h3>\n<p>The first piece is the <strong>registration definition</strong>. It's a record stored in the customer's account that answers two questions: which organization is trusted to manage these resources, and what exactly is it allowed to do?</p>\n<p>The second piece is the <strong>registration assignment</strong>. If the definition is the contract, the assignment is the address it applies to. It ties the contract to a specific place, either an entire subscription or a single resource group.</p>\n\n<h3>Authorizations: who gets which role</h3>\n<p>The heart of the definition is the <strong>authorization</strong>. An authorization pairs a person, more often a team, or a service account used for automation, with a built-in role that sets the boundary. A reader can view information but not change it, while a contributor can make changes. The role is the leash, and the customer decides how long it is.</p>\n<p>In practice a provider rarely hands over a single name. It builds a small structure of teams: a support group with read-only access, a migration group with permission to make changes, and an automation account that gets exactly what a script needs. Each is its own authorization, so the customer can read the list and see, line by line, who is coming in and how much they may do.</p>\n\n<h3>Checked on every single request</h3>\n<p>What surprises people most is what happens on each request. Microsoft doesn't rely on the customer remembering to check anything. Every time a provider's user tries to act through Azure Resource Manager, the layer that approves or rejects every request in Azure pauses and confirms that both pieces exist in the customer's account. If the definition and the assignment aren't both present, the request simply fails.</p>\n<p>So access isn't a one-time handshake you hope was done correctly. It is verified again and again, for every action, for as long as the door exists. Every action the provider takes is also written to the customer's activity log, so the customer can open it and see what changed and who changed it.</p>\n\n<h3>The customer is never just a passenger</h3>\n<p>The customer's own administrator, the person with the highest permission level on that subscription, must run the deployment that creates the definition and the assignment. If that person doesn't act, the door doesn't exist.</p>\n<p>One small detail saves confusion later. During onboarding, Microsoft enables a resource provider called Managed Services in the background, and it can take up to 15 minutes for the change to appear in the portal. If you deploy and see nothing at first, you are probably early rather than wrong.</p>\n<p>A customer also doesn't have to hand over the whole account. It can point to a single resource group, much like giving someone a key to one room instead of the front door.</p>\n\n<h2>Who Uses Azure Lighthouse and How Onboarding Works</h2>\n<p>Three kinds of organizations rely on Lighthouse, and you've probably met one of them without realizing it.</p>\n<ul>\n<li><strong>Managed service providers.</strong> For them, Lighthouse turns 40 separate sign-ins into one screen.</li>\n<li><strong>Large enterprises with more than one tenant.</strong> After a merger or acquisition, a company often keeps tenants separate on purpose, perhaps for legal reasons or because the two businesses really do operate independently. Lighthouse lets one of these worlds act as manager for the others, so the same policies, backups and security processes can apply everywhere without a painful forced merger.</li>\n<li><strong>Software vendors.</strong> A vendor delivering a service to many customers at once may use Lighthouse behind the scenes to reach each customer's Azure account.</li>\n</ul>\n<p>Flexibility matters here. Imagine a provider with three customers: one wants full management of a single application, another wants monitoring only. With Lighthouse, all those relationships sit side by side in the provider's portal, each limited to its own scope and role.</p>\n\n<h3>Two ways to onboard</h3>\n<p>The first is a <strong>template deployed in the customer's account</strong>. The provider prepares the file and the customer runs it. This suits a direct, known relationship where the two companies already have a contract and only need to connect.</p>\n<p>The second is a <strong>managed service offer listed in the Microsoft Marketplace</strong>. The customer buys it, chooses which subscriptions to hand over, and the connection is established as part of the purchase. This suits a provider who sells the same service to a long list of customers and wants a repeatable onboarding path.</p>\n<p>In both cases one rule never changes: the customer's administrator must approve the deployment, and that person needs top-level permission on the subscription involved. Nothing happens behind the customer's back.</p>\n\n<h3>Public versus private offers</h3>\n<p>A public offer gives every customer who buys it exactly the same permissions, which is simple but rigid. A private offer is built around one customer's exact requirements. If a provider wants to treat two customers differently, it needs private offers or custom templates, because a public plan can't be tailored afterward.</p>\n<p>Once everything is connected, both sides get a home base. The customer reviews and manages its providers on a page in its own portal, and the provider sees each customer on a page of its own. Either side can see the relationship, which is exactly as it should be.</p>\n\n<h2>Security: Who Really Holds the Keys?</h2>\n<p>It's fair to name the fear directly: this arrangement sounds like handing a stranger control of your house. The customer keeps control for simple reasons. It chooses the <strong>scope</strong>, which decides whether the provider sees one room or the whole building, and it chooses the <strong>role</strong>, which decides whether the provider can only look or also change things.</p>\n<p>That control doesn't end at setup. The customer can open the activity log and review every action ever taken, and it can remove access entirely at any time without asking anyone's permission.</p>\n\n<h3>Least privilege and better sign-in protection</h3>\n<p>Microsoft's own guidance for providers starts with the principle of <strong>least privilege</strong>: give people only what the job actually requires. In practice, assign permissions to teams and service accounts rather than individuals, so access can be added or withdrawn without rebuilding the whole arrangement.</p>\n<p>Multifactor authentication is strongly recommended on both sides, and there is a catch beginners should hear clearly. A customer's own sign-in rules, which control where and how people may sign in, don't apply to the provider's users. Only the managing organization's rules apply to them. That is a real gap, which is why Microsoft urges both sides to enable stronger sign-in protection.</p>\n\n<h3>Eligible roles instead of permanent ones</h3>\n<p>A smarter way to grant power is to mark a role as <em>eligible</em> rather than permanent. The person must then deliberately activate it for a limited time window before it switches off again. This relies on a Microsoft feature called Privileged Identity Management and has licensing requirements, so it isn't free in every plan. Where it is available, it reduces the number of people holding standing privileges.</p>\n\n<h3>Built-in guardrails and clean removal</h3>\n<ul>\n<li>The Owner role isn't supported in a delegation, so a provider never gets the keys to everything.</li>\n<li>Roles that grant access to data within a service aren't supported either.</li>\n<li>Custom roles are off the table; only Microsoft's built-in roles are allowed.</li>\n</ul>\n<p>There is one more safety valve. If the provider includes a specific cleanup role when setting up the arrangement, it can later remove its own access, which is useful when a contract ends. Without that role, only the customer can remove it.</p>\n<p>Removal is as clean as setup. A delegation can be updated when a role changes or deleted when the relationship ends, and either is the customer's call. That matters because the hard part of access is rarely getting it; it is almost always getting rid of it.</p>\n\n<h2>Common Pitfalls and Limits of Azure Lighthouse</h2>\n<p>After all that reassurance, honesty matters. Here is what this tool does not do.</p>\n<ul>\n<li><strong>It is a management tool, not a data tool.</strong> Lighthouse handles requests that travel through Azure Resource Manager, the service that creates and changes resources. It doesn't touch the data inside those resources. It is no way to read a secret from a key vault or open a file in a storage account.</li>\n<li><strong>Nothing is moved or copied.</strong> The term delegated resource management can sound like a transfer of ownership. It isn't. There is only a link, and it runs one way.</li>\n<li><strong>Resource locks don't stop providers.</strong> If a customer locks its resources to prevent changes or deletions, that lock doesn't stop the provider's users from acting. This surprises people who assume every guardrail applies to everyone.</li>\n<li><strong>National clouds are a hard boundary.</strong> Lighthouse works across regions, but it can't connect a national cloud with the public cloud, or two separate national clouds. A national cloud is its own version of Azure, operated by a country under its own rules.</li>\n<li><strong>Role assignments appear in a different place.</strong> For people on the customer side, the usual access list in the portal and the standard command-line tools don't show roles granted through Lighthouse. Those assignments live in the Lighthouse area of the portal. It isn't a security hole, but look in the right place before concluding that nobody has access.</li>\n<li><strong>Two products share a name.</strong> Azure Lighthouse manages Azure resources. Microsoft 365 Lighthouse is a separate tool that helps providers onboard, monitor and manage Microsoft 365 customers. Similar names, different jobs.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Think of Azure Lighthouse as a signed door between two separate houses, not a merger of them.</li>\n<li>The connection consists of a registration definition (the contract) and a registration assignment (the address), and Azure checks both on every action.</li>\n<li>Access flows one way, from the managing organization to the managed one, and nothing is copied or moved.</li>\n<li>Choose the narrowest scope that works, whether a whole subscription or just one resource group.</li>\n<li>Grant built-in roles to teams and service accounts rather than individuals, following least privilege.</li>\n<li>Enable multifactor authentication on both sides, since a customer's sign-in rules don't cover the provider's users.</li>\n<li>Where licensing allows, prefer eligible roles that must be activated over permanent ones.</li>\n<li>Use the activity log to review what the provider has done, and remember that access can be removed at any time.</li>\n<li>Remember the limits: no data access, no override of resource locks, no bridging of national clouds.</li>\n<li>Don't confuse Azure Lighthouse with Microsoft 365 Lighthouse.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure Lighthouse solves a real and persistent problem: how to let one organization manage another's Azure resources without sharing passwords or scattering temporary accounts across dozens of tenants. It does so with a documented, revocable, one-directional door that is checked on every request and visible to both sides. The customer keeps the keys, chooses the scope and role, watches the activity log and can pull access back at any time, all with no extra cost for using the service. Understand its boundaries as well as its strengths, and it becomes a clean, controlled way to give outside partners exactly the access they need.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How Azure Lighthouse Works",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Two separate tenants",
+     "text": "Each organization lives in its own private cloud world with its own locks and guest list."
+    },
+    {
+     "kopf": "Provider proposes terms",
+     "text": "The provider defines which teams get which built-in roles, such as reader or contributor."
+    },
+    {
+     "kopf": "Definition and assignment",
+     "text": "The customer's administrator deploys a registration definition and assignment, tied to a subscription or resource group."
+    },
+    {
+     "kopf": "Checked on every request",
+     "text": "Azure verifies both records each time a provider user acts on the customer's resources."
+    },
+    {
+     "kopf": "Customer keeps control",
+     "text": "The activity log shows every action, and access can be removed at any time."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Azure Lighthouse and how does it work?",
+    "a": "Azure Lighthouse lets one organization manage another organization's Azure resources from its own environment, without needing an account in the customer's directory. It builds a one-way, customer-approved door using logical projection: resources stay in the customer's tenant and are never copied or moved."
+   },
+   {
+    "q": "How do you onboard a customer to Azure Lighthouse?",
+    "a": "There are two ways: deploy a template in the customer's account, or publish a managed service offer in the Microsoft Marketplace. Either way, the customer's administrator must approve the deployment and needs top-level permission on the subscription. Nothing happens without the customer's consent."
+   },
+   {
+    "q": "Is Azure Lighthouse secure, and can customers revoke access?",
+    "a": "Yes. The customer chooses the scope (a resource group or subscription) and a built-in role, such as Reader or Contributor. Every provider action is logged in the customer's activity log, and the customer can remove access at any time. Owner and custom roles aren't supported."
+   },
+   {
+    "q": "What are the limitations of Azure Lighthouse?",
+    "a": "Lighthouse only manages resources through Azure Resource Manager, not the data inside them, such as key vault secrets or storage files. Nothing is transferred. Resource locks don't stop provider actions, and national clouds can't be connected to each other."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Old Way vs. Azure Lighthouse",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Separate Accounts per Customer",
+     "punkte": [
+      "Each customer admin must create an account for the provider",
+      "Every team member needs access set up in every tenant",
+      "Removing accounts later is easy to forget",
+      "Forgotten logins can linger unnoticed in someone else's system",
+      "Winning a new customer takes waiting for manual setup"
+     ]
+    },
+    "rechts": {
+     "titel": "Azure Lighthouse",
+     "punkte": [
+      "No account needed in the customer's directory",
+      "Customer resources appear in the provider's own portal",
+      "Access flows one way, from provider to customer",
+      "Customer can review activity logs and revoke access anytime",
+      "Delegation is a readable document with name, scope and role"
+     ]
+    }
+   },
+   {
+    "titel": "Azure Lighthouse Limits and Guardrails",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Owner role",
+      "text": "Not supported in a delegation, so providers never get full control."
+     },
+     {
+      "wert": "Built-in roles only",
+      "text": "Custom roles are off the table in delegations."
+     },
+     {
+      "wert": "15 minutes",
+      "text": "Managed Services provider enablement can take this long to appear in the portal."
+     },
+     {
+      "wert": "No data access",
+      "text": "Lighthouse manages resources, not data such as key vault secrets or stored files."
+     },
+     {
+      "wert": "Resource locks",
+      "text": "Customer locks do not stop the provider's users from acting."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In which direction does access flow when Azure Lighthouse is set up?",
+    "opts": [
+     "From the customer to the managing organization",
+     "In both directions between the two organizations",
+     "From the managing organization to the customer only",
+     "From Microsoft to both organizations equally"
+    ],
+    "a": 2,
+    "why": "Access flows one way, from the managing organization to the managed one. The customer never gains access to the provider's environment."
+   },
+   {
+    "q": "What does the registration assignment do in a Lighthouse connection?",
+    "opts": [
+     "It defines which roles the provider is allowed to hold",
+     "It ties the contract to a specific subscription or resource group",
+     "It creates a new account for the provider inside the customer's tenant",
+     "It copies the customer's resources into the provider's tenant"
+    ],
+    "a": 1,
+    "why": "The definition is the contract; the assignment is the address it applies to, linking it to a subscription or a single resource group."
+   },
+   {
+    "q": "Which of the following is NOT supported in an Azure Lighthouse delegation?",
+    "opts": [
+     "The Contributor role",
+     "The Reader role",
+     "Roles assigned to a team or service account",
+     "The Owner role"
+    ],
+    "a": 3,
+    "why": "The Owner role isn't supported in a delegation, so a provider never gets the keys to everything. Custom roles are also not allowed."
+   },
+   {
+    "q": "What is true about resource locks set by a customer on its resources?",
+    "opts": [
+     "They do not stop the provider's users from acting",
+     "They block all provider actions until removed",
+     "They only block deletions, not changes",
+     "They automatically cancel the Lighthouse delegation"
+    ],
+    "a": 0,
+    "why": "A customer's resource lock doesn't stop the provider's users from acting, which surprises people who assume every guardrail applies to everyone."
+   }
+  ],
+  "h": "4a1dc1aee43f3751"
+ }
+}

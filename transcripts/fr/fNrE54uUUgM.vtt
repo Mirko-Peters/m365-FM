@@ -1,0 +1,1369 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:06.140
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:06.860 --> 00:00:08.580
+Qu'est-ce que l'analyse des journaux en réalité ?
+
+00:00:08.580 --> 00:00:11.620
+L'analyse des journaux est comme un classeur pour tout ce que vos systèmes se chuchotent entre eux.
+
+00:00:12.140 --> 00:00:16.160
+Chaque connexion, chaque ouverture de fichiers et chaque erreur devient une fiche dans ce classeur,
+
+00:00:16.560 --> 00:00:18.780
+et une fiche isolée est presque inutile,
+
+00:00:19.340 --> 00:00:20.880
+en pilésant des millions et des modèles apparaissent,
+
+00:00:21.040 --> 00:00:24.160
+comme un compte se connectant depuis deux pays à cinq minutes d'intervalle.
+
+00:00:24.740 --> 00:00:29.140
+C'est ce qui reste caché, et c'est pourquoi les équipes de sécurité et les développeurs finissent tous deux par s'y intéresser.
+
+00:00:29.140 --> 00:00:31.300
+Vous n'avez pas besoin d'être développeur pour suivre,
+
+00:00:31.480 --> 00:00:34.020
+car il existe un mode pointeur cliquet pour ceux qui n'ont jamais écrit de requête.
+
+00:00:34.840 --> 00:00:39.980
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:40.620 --> 00:00:44.420
+Un enregistrement est une ligne indiquant qu'un événement a eu lieu à un moment précis, rien de plus, rien de plus.
+
+00:00:45.020 --> 00:00:48.740
+Quelqu'un s'est connecté, quelqu'un a ouvert un fichier, et une page a mis quatre secondes à charger.
+
+00:00:49.540 --> 00:00:51.220
+Service a redémarré tout seul à trois heures du matin.
+
+00:00:51.980 --> 00:00:55.220
+Chaque ligne est banale en soi, ce qui explique pourquoi personne ne les lit une par une.
+
+00:00:55.220 --> 00:00:58.640
+Il y a une distinction qui piège les gens, et il vaut mieux la clarifier rapidement.
+
+00:00:59.380 --> 00:01:01.120
+Azure Monitor surveille vos systèmes de deux manières.
+
+00:01:01.740 --> 00:01:05.500
+Les métriques sont les chiffres sur un tableau de bord, comme un serveur à 80% de mémoire utilisé en ce moment.
+
+00:01:06.220 --> 00:01:11.060
+Les journaux sont le récit détaillé de ce qui s'est passé, comme qui s'est connecté, ce qui a été ouvert et ce qui s'est cassé juste après.
+
+00:01:11.540 --> 00:01:13.680
+Les métriques vous disent que quelque chose ne va pas, et les journaux vous disent pourquoi.
+
+00:01:14.580 --> 00:01:15.560
+L'échelle mérite que l'on s'y attaque.
+
+00:01:16.200 --> 00:01:22.160
+Ces enregistrements arrivent de partout, y compris des ressources Azure, d'autres clouds, de vos propres applications, et de serveurs, dans un placard.
+
+00:01:22.160 --> 00:01:27.480
+Un seul service chargé peut écrire des milliers de lignes par heure, et une entreprise entière peut en produire des millions par jour.
+
+00:01:28.060 --> 00:01:30.600
+Une connexion échouée est un non-événement que vous ne remarqueriez jamais.
+
+00:01:31.120 --> 00:01:37.520
+Dix et mille échecs de connexion en une heure, triés par pays, c'est une histoire, et c'est une histoire que vous ne pouvez lire que si ces enregistrements sont conservés au même endroit.
+
+00:01:38.160 --> 00:01:39.320
+C'est tout le travail de l'analyse des journaux.
+
+00:01:39.780 --> 00:01:43.000
+Elles rassemblent des enregistrements dispersés partout pour les placer là où vous pouvez réellement les rechercher.
+
+00:01:43.000 --> 00:01:44.720
+La vérité est la suivante.
+
+00:01:45.360 --> 00:01:51.100
+Un journal n'est utile que dans la mesure où vous pouvez le rechercher, et un classeur rempli de dossiers que vous n'ouvrez jamais n'est qu'un stockage que vous payez chaque mois.
+
+00:01:51.620 --> 00:01:57.280
+Ce coût est réel, et nous y reviendrons, car la quantité de données envoyées et la durée de leur conservation rendent le sujet intéressant.
+
+00:01:59.000 --> 00:02:00.500
+D'où viennent tous ces journaux ?
+
+00:02:00.500 --> 00:02:04.700
+S'il s'agit de matières premières, il faut bien quelque chose pour les collecter, car rien n'arrive tout seul.
+
+00:02:05.300 --> 00:02:08.140
+Du côté d'Azure, cet élément est généralement l'agent Azure Monitor.
+
+00:02:08.140 --> 00:02:13.740
+Vous l'installez sur une machine virtuelle ou un cluster de conteneurs, et il se connecte à Azure pour savoir ce qu'il doit surveiller.
+
+00:02:14.620 --> 00:02:19.940
+La réponse provient d'une règle de collecte de données, qui n'est en fait qu'un ensemble d'instructions rédigées une fois et réutilisées sur de nombreuses machines.
+
+00:02:20.680 --> 00:02:24.400
+Elle définit quels événements collectés, quels formats ils doivent avoir, et dans quelles tables ils doivent aboutir.
+
+00:02:25.340 --> 00:02:30.080
+Si vous avez déjà configuré une règle pour trier vos emails dans des dossiers, le principe est le même, mais appliqué au service plutôt qu'au message.
+
+00:02:31.060 --> 00:02:33.020
+Ces règles peuvent également nettoyer les données lors de leur arrivée.
+
+00:02:33.140 --> 00:02:37.600
+Elles permettent d'éliminer le bruit inutile et de reformater le reste pour qu'ils s'intègrent parfaitement dans un tableau.
+
+00:02:38.140 --> 00:02:41.600
+Ce reformatage est lui-même écrit dans le même langage de requête que celui que vous découvrirez dans quelques minutes.
+
+00:02:42.080 --> 00:02:45.900
+Gardez cela à l'esprit, car un filtrage précoce est votre meilleur levier pour réduire la facture ultérieurement.
+
+00:02:46.180 --> 00:02:48.100
+Tout ne réside pas dans Azure, et c'est très bien ainsi.
+
+00:02:48.780 --> 00:02:54.480
+Si vous avez développé votre propre application, une interface appelée API d'ingestion de journaux permet d'envoyer ces enregistrements directement,
+
+00:02:54.900 --> 00:02:57.060
+remplaçant une ancienne méthode retirée par Microsoft.
+
+00:02:58.520 --> 00:03:02.740
+Le même agent accède à d'autres clouds et serveurs sur site, donc un environnement mixte ne pose aucun problème.
+
+00:03:02.740 --> 00:03:07.960
+Si votre univers est Microsoft 365 plutôt qu'Azure, vous générez déjà ces données.
+
+00:03:08.540 --> 00:03:15.360
+Chaque message Teams, chaque document SharePoint ouvert et chaque connexion génèrent un enregistrement d'audit dans ce que Microsoft appelle le journal d'audit unifié.
+
+00:03:15.860 --> 00:03:20.340
+Defender y ajoute ses propres événements de sécurité, de sorte que les enregistrements existent, que quelqu'un les gère ou non.
+
+00:03:20.900 --> 00:03:25.740
+La vraie question est de savoir s'ils finissent là où vous pouvez les utiliser, ou là où ils s'accumulent jusqu'à ce qu'une question sans réponse survienne.
+
+00:03:25.740 --> 00:03:32.560
+Au sein d'un espace de travail et de ces tables, tous ces enregistrements ont besoin d'un foyer, et dans Azure, ce foyer est appelé espace de travail.
+
+00:03:33.280 --> 00:03:38.680
+Imaginez-le, comme le conteneur où tout arrive, et les tables à l'intérieur comme des tiroirs étiquetés classant les enregistrements par type.
+
+00:03:39.580 --> 00:03:43.460
+Les enregistrements de connexion vont dans un tiroir, les mesures de performance dans un autre et les erreurs dans un troisième.
+
+00:03:44.000 --> 00:03:48.180
+Azure crée automatiquement les tiroirs nécessaires, et vous pouvez ajouter les vôtres pour les données qu'il ne reconnaît pas encore.
+
+00:03:48.780 --> 00:03:52.600
+Les tables personnalisées méritent d'être mentionnées, car elles permettent d'intégrer des données que Microsoft n'a jamais vues.
+
+00:03:52.600 --> 00:03:59.000
+Vous décrivez le format de vos enregistrements une fois, et dès lors, tout ce qui correspond peut être ingéré et interrogé comme le reste.
+
+00:03:59.740 --> 00:04:02.800
+Chaque enregistrement comporte également un horodatage, le moment exact où l'événement s'éprouve.
+
+00:04:03.400 --> 00:04:09.200
+Ce seul détail permet de répondre à une question telle que casque a changé la nuit dernière rigueur, car vous pouvez toujours restreindre une recherche à une fenêtre temporelle.
+
+00:04:09.680 --> 00:04:11.800
+Une petite décision prise au début peut coûter cher par la suite.
+
+00:04:13.340 --> 00:04:19.120
+Chaque table se voit attribuer à un plan, lequel détermine le coût de stockage des données, la vitesse de recherche et leur durée de conservation.
+
+00:04:19.120 --> 00:04:23.020
+Le plan analytique, c'est destiné aux données que vous surveillez de près et dont vous avez besoin instantanément.
+
+00:04:23.260 --> 00:04:25.440
+Si vous venez examiner quelque chose que lorsqu'il y a une panne, c'est du basique,
+
+00:04:25.920 --> 00:04:28.600
+le plan auxiliaire est destiné aux données volumineuses que vous conservez principalement pour archiver.
+
+00:04:28.980 --> 00:04:33.960
+Un même espace de travail peut combiner les trois, ce qui signifie que vous pouvez traiter un journal bruyant et un journal critique très différemment au même endroit.
+
+00:04:34.440 --> 00:04:36.720
+L'écart de prix entre ces plans est plus important que vous ne le penseriez.
+
+00:04:37.260 --> 00:04:42.240
+Le même gigaoctet de données coûte environ 2$ et 30 en analytique, 50$ en basic et 500$ en auxiliaire.
+
+00:04:42.240 --> 00:04:48.140
+C'est environ 46 fois moins cher pour l'option la plus économique et c'est ce type d'écart qui détermine si un projet est viable ou non.
+
+00:04:48.640 --> 00:04:51.160
+Le piège est que vous ne pouvez pas simplement tout déverser dans le tiroir le moins cher.
+
+00:04:51.640 --> 00:04:56.000
+Les plans bon marché sont plus lents à interroger et ne sont pas conçus pour la détection en temps réel dont dépendent les équipes de sécurité.
+
+00:04:56.760 --> 00:05:00.640
+Chaque table est un compromis entre la vitesse, le coût et la fréquence à laquelle vous consultez réellement son contenu.
+
+00:05:00.900 --> 00:05:05.700
+Si vous choisissez le mauvais plan, vous paierez trop cher pour des données ramment consultées ou vous ralentirez une requête effectuée chaque matin.
+
+00:05:05.700 --> 00:05:08.100
+Posez des questions avec quelques lignes de KQL.
+
+00:05:08.780 --> 00:05:16.660
+Un conteneur rempli d'enregistrements n'est utile que si vous pouvez l'interroger et le langage utilisé est le KQL pour Cousteau Query Language.
+
+00:05:17.460 --> 00:05:20.260
+Ne laissez pas ce nom vous effrayer car il ne se lit pas comme de la programmation.
+
+00:05:20.680 --> 00:05:23.900
+Cela ressemble à une courte liste d'étapes que vous donneriez à un assistant très patient.
+
+00:05:24.580 --> 00:05:26.460
+L'une de ces étapes en langage clair ressemble à ceci.
+
+00:05:27.000 --> 00:05:31.060
+Commencez par la table des connexions, ne gardez que celles qui ont échoué et montrez-moi les 10 plus récentes.
+
+00:05:31.060 --> 00:05:35.880
+En KQL, cela représente 3 ou 4 lignes séparées par un tube, pipe, ce symbole signifiant simplement
+
+00:05:35.880 --> 00:05:38.100
+prenez ce que vous aviez et passez-le à l'étape suivante, effectivement.
+
+00:05:38.280 --> 00:05:40.800
+Les verbes que vous utiliserez le plus sont faciles à reconnaître une fois que vous les aurez vu.
+
+00:05:41.040 --> 00:05:45.460
+Il y en a un pour filtrer, un pour trier, un pour compter, un pour regrouper et un pour limiter les résultats.
+
+00:05:45.820 --> 00:05:49.220
+Combinez-en quelques-uns et vous passerez d'un million d'enregistrements à la poignée qui comptent vraiment.
+
+00:05:49.740 --> 00:05:53.140
+Si l'idée d'écrire quoi que ce soit vous semble pénible, Microsoft a intégré une seconde méthode.
+
+00:05:54.340 --> 00:05:58.880
+Le mode simple vous permet d'utiliser des filtres, des tri et des regroupements par pointer cliquer sans taper une seule ligne
+
+00:05:58.880 --> 00:06:00.560
+et les résultats se mettent à jour au fur et à mesure.
+
+00:06:01.600 --> 00:06:05.100
+L'éditeur avancé se trouve juste à côté pour que vous puissiez passer au niveau supérieur dès que vous vous sentirez prêt.
+
+00:06:05.540 --> 00:06:06.660
+Deux petites choses méritent d'être connues.
+
+00:06:07.140 --> 00:06:09.500
+KQL tient compte, des majuscules dans les noms de table et de colonne,
+
+00:06:09.620 --> 00:06:12.300
+donc une minuscule erronée peut faire échouer une requête sans raison apparente.
+
+00:06:13.540 --> 00:06:16.540
+Et une requête qui recherche tout à la fois et lente par conception, donc l'habitude payante,
+
+00:06:16.840 --> 00:06:18.840
+consiste à partir de la bonne table et à affiner.
+
+00:06:19.880 --> 00:06:21.720
+Ce qui est rassurant, c'est que cette compétence est transférable.
+
+00:06:22.300 --> 00:06:25.220
+Le même langage apparaît dans la fonctionnalité de recherche avancée de Microsoft Defender.
+
+00:06:25.840 --> 00:06:27.920
+Ainsi, une fois que vous savez poser une question à un outil Microsoft,
+
+00:06:27.920 --> 00:06:30.020
+vous pouvez en interroger plusieurs de la même manière.
+
+00:06:30.760 --> 00:06:33.860
+Il s'agit du même moteur sous-jacent, c'est pourquoi les automatismes s'acquirent si facilement.
+
+00:06:34.960 --> 00:06:37.680
+Lorsqu'une requête vous donne enfin quelque chose d'utile, vous n'êtes pas obligé de le garder pour vous.
+
+00:06:38.360 --> 00:06:40.000
+Vous pouvez épingler le résultat sur un tableau de bord,
+
+00:06:40.140 --> 00:06:42.400
+l'enregistrer pour plus tard ou le transmettre à un collègue comme point de départ.
+
+00:06:43.140 --> 00:06:44.900
+Que font réellement les équipes avec cela ?
+
+00:06:44.900 --> 00:06:48.060
+En pratique, les utilisateurs l'emploient pour répondre à des questions qui les empêchent déjà de dormir.
+
+00:06:48.620 --> 00:06:51.700
+Imaginons qu'un site web ralentisse chaque nuit vers 2h00 du matin et que personne ne sache pourquoi.
+
+00:06:52.020 --> 00:06:54.360
+Au lieu de supposer, vous récupérez les enregistrements de 7h,
+
+00:06:54.360 --> 00:06:57.760
+vous les regroupez par éléments défaillants et le coupable est généralement identifié en quelques minutes.
+
+00:06:58.540 --> 00:07:00.460
+Ou bien un fichier important disparaît d'un site partagé,
+
+00:07:00.540 --> 00:07:02.880
+quelqu'un a besoin de savoir qui y a touché et quand, mais quand.
+
+00:07:03.420 --> 00:07:06.920
+Les journaux d'audit détiennent la réponse ainsi que le compte, l'heure et l'appareil utilisés.
+
+00:07:07.600 --> 00:07:09.900
+Les équipes de sécurité utilisent les mêmes données pour une question différente.
+
+00:07:10.580 --> 00:07:12.900
+Elles surveillent les connexions depuis un pays jamais visité par l'équipe
+
+00:07:12.900 --> 00:07:16.020
+ou un compte qui commence soudainement à télécharger, beaucoup plus que d'habitude.
+
+00:07:16.980 --> 00:07:19.980
+Microsoft Sentinel, le produit de sécurité construit sur le même espace de travail,
+
+00:07:20.360 --> 00:07:23.680
+surveille ses modèles 24h en 24 et déclenche une alerte quand quelque chose semble anormal.
+
+00:07:24.820 --> 00:07:27.060
+Les analystes peuvent alors parcourir les enregistrements bruts eux-mêmes
+
+00:07:27.060 --> 00:07:28.940
+en utilisant le même cas qu'il dont nous venons de parler.
+
+00:07:29.520 --> 00:07:30.940
+Les équipes opérationnelles s'appuient aussi sur lui.
+
+00:07:31.580 --> 00:07:33.180
+Elles veulent savoir si un service redémarre sans cesse,
+
+00:07:33.300 --> 00:07:34.580
+si la mémoire augmente semaine après semaine
+
+00:07:34.580 --> 00:07:36.920
+ou si un déploiement a cassé quelque chose à 4h00 du matin.
+
+00:07:38.500 --> 00:07:40.820
+Microsoft propose des vues prêtes à l'emploi appelé Insights
+
+00:07:40.820 --> 00:07:43.620
+qui répondent à beaucoup de ces questions avant même que vous n'écriviez une seule requête.
+
+00:07:43.620 --> 00:07:45.900
+Il existe également une couche plus intelligente
+
+00:07:45.900 --> 00:07:47.460
+pour les cas où personne n'a pensé à écrire de règles.
+
+00:07:48.080 --> 00:07:50.020
+La détection d'anomalies intégrées peut signaler un modèle
+
+00:07:50.020 --> 00:07:52.140
+qui semble simplement anormal par rapport au rythme habituel,
+
+00:07:52.240 --> 00:07:54.400
+ce qui permet de détecter le problème que vous ne pensiez pas chercher.
+
+00:07:55.200 --> 00:07:56.840
+Si votre entreprise repose sur des tableaux de bord,
+
+00:07:56.920 --> 00:07:59.500
+les résultats des requêtes peuvent être exportés directement dans Power BI
+
+00:07:59.500 --> 00:08:01.700
+afin que ceux qui n'ouvrent jamais Azure puissent voir ce qui se passe.
+
+00:08:02.380 --> 00:08:03.380
+Il existe aussi des alertes,
+
+00:08:03.440 --> 00:08:05.760
+qui sont simplement des requêtes enregistrées se vérifiant périodiquement
+
+00:08:05.760 --> 00:08:07.280
+et qui se déclenchent lorsqu'un modèle apparaît.
+
+00:08:07.280 --> 00:08:09.300
+Ah oui, c'est ça le bénéficier, il est bien réel.
+
+00:08:09.680 --> 00:08:12.640
+Chacune de ces questions dépend d'enregistrements collectés et conservés,
+
+00:08:12.640 --> 00:08:14.840
+ce qui nous amène à la partie à laquelle personne n'aime penser.
+
+00:08:15.600 --> 00:08:17.160
+Où va réellement l'argent ?
+
+00:08:17.160 --> 00:08:18.520
+L'analyse de journaux n'est pas gratuite
+
+00:08:18.520 --> 00:08:20.300
+et prétendre le contraire serait une perte de temps.
+
+00:08:20.800 --> 00:08:21.680
+Le modèle est pourtant simple.
+
+00:08:22.160 --> 00:08:23.420
+Vous payez pour le volume de données collectées
+
+00:08:23.420 --> 00:08:24.300
+pour leur durée de conservation,
+
+00:08:24.720 --> 00:08:26.180
+alors que la création d'un espace de travail ne coûte rien.
+
+00:08:26.740 --> 00:08:28.940
+Chaque gigaoctet envoyé apparaît sur votre facture,
+
+00:08:29.280 --> 00:08:30.400
+que quelqu'un le consulte ou non.
+
+00:08:30.760 --> 00:08:32.180
+C'est dans ce volume que se cachent les surprises.
+
+00:08:32.900 --> 00:08:34.940
+Une source bavarde, comme un journal d'application verbeux
+
+00:08:34.940 --> 00:08:36.360
+ou un agent signalant chaque battement de cœur,
+
+00:08:36.480 --> 00:08:38.740
+peut produire énormément de données sans que personne ne s'en aperçoive.
+
+00:08:39.540 --> 00:08:41.080
+Multipliez cela par quelques centaines de machines
+
+00:08:41.080 --> 00:08:43.560
+et la facture peut croître plus vite que les systèmes surveillés.
+
+00:08:43.980 --> 00:08:45.360
+De fait, ici vont à l'encontre de l'instinct.
+
+00:08:46.320 --> 00:08:47.940
+La taille facturée est généralement inférieure
+
+00:08:47.940 --> 00:08:49.680
+d'environ un quart à celle de l'événement brut,
+
+00:08:49.820 --> 00:08:51.660
+car Microsoft réduit les frais généraux
+
+00:08:51.660 --> 00:08:52.540
+avant de vous facturer.
+
+00:08:54.180 --> 00:08:55.760
+Quelques tables, comme celles des battements de cœur
+
+00:08:55.760 --> 00:08:57.600
+ou de l'activité Azure, sont gratuites,
+
+00:08:57.680 --> 00:08:59.980
+donc chaque gigaoctet n'a pas le même prix.
+
+00:09:00.940 --> 00:09:02.200
+Les prix sont aussi fixés par région,
+
+00:09:02.440 --> 00:09:03.840
+les mêmes données peuvent donc coûter différemment
+
+00:09:03.840 --> 00:09:05.280
+selon l'emplacement de votre espace de travail.
+
+00:09:05.760 --> 00:09:07.400
+C'est un détail qui mérite vérification
+
+00:09:07.400 --> 00:09:09.000
+avant de vous lancer dans un déploiement massif.
+
+00:09:09.600 --> 00:09:10.700
+Le piège est un instinct naturel.
+
+00:09:11.080 --> 00:09:12.800
+Face à l'incertitude, collecter plus de données
+
+00:09:12.800 --> 00:09:13.660
+semble plus rassurant.
+
+00:09:14.600 --> 00:09:15.820
+Mais la majeure partie de ce que vous collectez
+
+00:09:15.820 --> 00:09:17.860
+n'est jamais consulté et vous payez pour stocker chaque octet.
+
+00:09:18.660 --> 00:09:19.940
+Les équipes qui traitent leur espace de travail
+
+00:09:19.940 --> 00:09:21.500
+comme un débarras finissent par payer pour un débarras.
+
+00:09:22.100 --> 00:09:23.600
+La bonne solution est celle mentionnée plus tôt,
+
+00:09:23.760 --> 00:09:25.820
+filtrer et remoller les données avant leur stockage.
+
+00:09:26.520 --> 00:09:27.680
+Si une ligne de journal n'est que du bruit,
+
+00:09:27.760 --> 00:09:28.380
+vous ne l'interrogeriez jamais.
+
+00:09:28.680 --> 00:09:30.260
+Éliminez-la dès l'entrée et ne payez jamais pour elle.
+
+00:09:30.940 --> 00:09:32.560
+Microsoft propose également un plafond journalier.
+
+00:09:32.980 --> 00:09:34.220
+Une limite stricte qui arrête la collecte
+
+00:09:34.220 --> 00:09:35.840
+une fois le seuil atteint, une fois le seuil atteint.
+
+00:09:35.840 --> 00:09:37.660
+Cela ressemble à un filet de sécurité et ça l'est.
+
+00:09:37.940 --> 00:09:38.860
+Mais les conseils de Microsoft
+
+00:09:38.860 --> 00:09:40.000
+et conseils de s'y fière veuglément.
+
+00:09:40.480 --> 00:09:41.300
+Quand le plafond est atteint,
+
+00:09:41.720 --> 00:09:42.680
+la collecte s'alade complètement.
+
+00:09:43.160 --> 00:09:44.860
+Et vous perdez toute visibilité sur vos systèmes
+
+00:09:44.860 --> 00:09:45.640
+pour le reste de la journée.
+
+00:09:46.180 --> 00:09:47.520
+C'est un résultat bien pire qu'une facture
+
+00:09:47.520 --> 00:09:48.860
+si quelque chose tombe en panne durant la nuit.
+
+00:09:49.660 --> 00:09:50.480
+La durée de vie de vos données,
+
+00:09:50.660 --> 00:09:51.760
+le coût et le temps sont liés.
+
+00:09:51.960 --> 00:09:52.800
+Il est donc utile de comprendre
+
+00:09:52.800 --> 00:09:54.720
+combien de temps un enregistrement persiste réellement.
+
+00:09:55.820 --> 00:09:56.760
+Chaque table offre une fenêtre
+
+00:09:56.760 --> 00:09:58.060
+de rétention interactive rapide
+
+00:09:58.060 --> 00:09:59.960
+qui vous permet d'interroger vos données instantanément.
+
+00:10:00.740 --> 00:10:01.660
+Pour les données d'analyse,
+
+00:10:01.780 --> 00:10:03.400
+cette fenêtre est de 31 jours par défaut
+
+00:10:03.400 --> 00:10:05.900
+et s'étend à 90 jours si Microsoft Sentinel
+
+00:10:05.900 --> 00:10:07.300
+est activé sur l'espace de travail.
+
+00:10:08.300 --> 00:10:09.340
+Une fois cette fenêtre fermée,
+
+00:10:09.560 --> 00:10:10.400
+les données ne disparaissent pas.
+
+00:10:10.880 --> 00:10:12.020
+Elles sont transférées vers un stockage
+
+00:10:12.020 --> 00:10:13.240
+à long terme peu coûteux
+
+00:10:13.240 --> 00:10:14.620
+et vous ne les récupérez qu'en cas de besoin.
+
+00:10:15.560 --> 00:10:16.620
+Conserver des données interrogeables
+
+00:10:16.620 --> 00:10:18.220
+coûte environ 10 cents par gigaoctet par mois
+
+00:10:18.220 --> 00:10:19.220
+et le stockage à long terme
+
+00:10:19.220 --> 00:10:21.120
+revient à environ 200 par gigaoctet par mois.
+
+00:10:21.760 --> 00:10:23.400
+Vous pouvez conserver les données jusqu'à 12 ans,
+
+00:10:23.520 --> 00:10:24.240
+un chiffre qui compte
+
+00:10:24.240 --> 00:10:25.800
+si vous devez répondre à un auditeur.
+
+00:10:26.540 --> 00:10:27.620
+La récupération d'anciennes données
+
+00:10:27.620 --> 00:10:28.260
+n'est pas instantanée,
+
+00:10:28.380 --> 00:10:29.200
+c'est le compromis à faire.
+
+00:10:29.680 --> 00:10:30.700
+Vous lancez une tâche de recherche
+
+00:10:30.700 --> 00:10:31.560
+qui puise dans l'archive
+
+00:10:31.560 --> 00:10:33.020
+et extrait les enregistrements demandés
+
+00:10:33.020 --> 00:10:33.820
+vers une nouvelle table
+
+00:10:33.820 --> 00:10:35.100
+où ils peuvent être interrogés
+
+00:10:35.100 --> 00:10:36.360
+comme n'importe quels autres.
+
+00:10:37.920 --> 00:10:39.480
+L'horloge de Microsoft 365 est différente.
+
+00:10:40.180 --> 00:10:41.140
+Son journal d'audit unifié
+
+00:10:41.140 --> 00:10:42.180
+conserve les enregistrements
+
+00:10:42.180 --> 00:10:43.500
+pendant 180 jours par défaut.
+
+00:10:44.020 --> 00:10:45.080
+C'était 90 jours auparavant,
+
+00:10:45.200 --> 00:10:46.400
+cela a changé en octobre 2023.
+
+00:10:47.760 --> 00:10:49.000
+La recherche avancée des Defender,
+
+00:10:49.280 --> 00:10:49.740
+quant à elle,
+
+00:10:49.960 --> 00:10:51.080
+ne remonte qu'à environ 30 jours
+
+00:10:51.080 --> 00:10:52.060
+de données de sécurité brute.
+
+00:10:52.500 --> 00:10:53.020
+Vous pouvez donc avoir
+
+00:10:53.020 --> 00:10:53.880
+trois horloges différentes
+
+00:10:53.880 --> 00:10:54.600
+qui tournent en même temps
+
+00:10:54.600 --> 00:10:55.400
+pour des enregistrements
+
+00:10:55.400 --> 00:10:56.480
+qui semblent identiques.
+
+00:10:57.020 --> 00:10:58.360
+L'approche pratique consiste à décider,
+
+00:10:58.640 --> 00:10:59.220
+table par table,
+
+00:10:59.480 --> 00:11:00.620
+combien de temps chaque type d'enregistrement
+
+00:11:00.620 --> 00:11:01.180
+doit être conservé.
+
+00:11:01.560 --> 00:11:02.480
+Les données de conformité
+
+00:11:02.480 --> 00:11:03.380
+peuvent nécessiter des années,
+
+00:11:03.560 --> 00:11:04.720
+tandis qu'un journal de débogage bavard
+
+00:11:04.720 --> 00:11:05.500
+n'a besoin que d'une semaine.
+
+00:11:05.900 --> 00:11:06.420
+La limite réelle
+
+00:11:06.420 --> 00:11:07.320
+est qu'une valeur par défaut
+
+00:11:07.320 --> 00:11:07.920
+n'est pas éternelle
+
+00:11:07.920 --> 00:11:09.080
+et retrouver quelque chose plus tard
+
+00:11:09.080 --> 00:11:09.920
+ne fonctionne que si vous avez
+
+00:11:09.920 --> 00:11:10.660
+défini la rétention
+
+00:11:10.660 --> 00:11:11.360
+avant d'en avoir besoin.
+
+00:11:12.020 --> 00:11:12.580
+Au moment où vous cherchez
+
+00:11:12.580 --> 00:11:13.680
+un enregistrement datant de 8 mois,
+
+00:11:13.740 --> 00:11:14.760
+la décision qui aurait permis
+
+00:11:14.760 --> 00:11:15.320
+de le conserver
+
+00:11:15.320 --> 00:11:16.160
+est déjà loin.
+
+00:11:17.320 --> 00:11:18.020
+Comment cela s'intègre
+
+00:11:18.020 --> 00:11:20.000
+dans Microsoft 365 et Azure ?
+
+00:11:20.000 --> 00:11:20.840
+Prenons un peu de recul,
+
+00:11:21.260 --> 00:11:22.080
+car les pièces s'assemblent
+
+00:11:22.080 --> 00:11:23.220
+plus logiquement qu'il n'y paraît.
+
+00:11:23.560 --> 00:11:24.760
+Votre moniteur est l'outil central
+
+00:11:24.760 --> 00:11:25.960
+qui surveille tout ce qui s'exécute
+
+00:11:25.960 --> 00:11:26.400
+dans Azure
+
+00:11:26.400 --> 00:11:27.760
+et il divise cette tâche en deux.
+
+00:11:28.260 --> 00:11:28.900
+Une moitié concerne
+
+00:11:28.900 --> 00:11:29.220
+les métriques,
+
+00:11:29.280 --> 00:11:29.800
+les chiffres rapides.
+
+00:11:30.320 --> 00:11:31.360
+L'autre moitié concerne les journaux,
+
+00:11:31.440 --> 00:11:32.420
+c'est-à-dire l'analyse des journaux.
+
+00:11:33.040 --> 00:11:33.720
+Ainsi, quand quelqu'un parle
+
+00:11:33.720 --> 00:11:34.360
+d'analyse de journaux,
+
+00:11:34.460 --> 00:11:35.260
+il désigne en réalité
+
+00:11:35.260 --> 00:11:35.960
+la partie journaux
+
+00:11:35.960 --> 00:11:36.840
+d'un système de surveillance
+
+00:11:36.840 --> 00:11:37.460
+plus vaste.
+
+00:11:37.680 --> 00:11:38.420
+La connexion importante
+
+00:11:38.420 --> 00:11:39.600
+à retenir est Microsoft Sentinel.
+
+00:11:39.980 --> 00:11:41.040
+Il ressemble à un produit distinct,
+
+00:11:41.520 --> 00:11:42.220
+avec son propre nom
+
+00:11:42.220 --> 00:11:43.020
+et ses propres écrans,
+
+00:11:43.280 --> 00:11:44.120
+mais son espace de travail
+
+00:11:44.120 --> 00:11:45.100
+est le même espace de travail
+
+00:11:45.100 --> 00:11:45.820
+d'analyse de journaux,
+
+00:11:46.100 --> 00:11:47.340
+simplement activé pour la sécurité.
+
+00:11:48.000 --> 00:11:48.480
+Le même endroit
+
+00:11:48.480 --> 00:11:49.180
+qui contient vos journaux
+
+00:11:49.180 --> 00:11:49.620
+d'application
+
+00:11:49.620 --> 00:11:50.440
+peut également contenir
+
+00:11:50.440 --> 00:11:51.140
+vos signaux de sécurité
+
+00:11:51.140 --> 00:11:52.380
+et les analystes interrogent
+
+00:11:52.380 --> 00:11:53.560
+les deux avec le même langage.
+
+00:11:54.380 --> 00:11:55.320
+Microsoft 365
+
+00:11:55.320 --> 00:11:56.500
+possède sa propre version
+
+00:11:56.500 --> 00:11:57.860
+appelée journal d'audit unifié.
+
+00:11:58.300 --> 00:11:58.820
+C'est là que réside
+
+00:11:58.820 --> 00:11:59.680
+l'activité de vos équipes,
+
+00:11:59.760 --> 00:12:00.240
+de SharePoint
+
+00:12:00.240 --> 00:12:01.120
+et de vos connexions.
+
+00:12:01.860 --> 00:12:02.360
+Lorsqu'une équipe
+
+00:12:02.360 --> 00:12:03.240
+doit conserver ses données
+
+00:12:03.240 --> 00:12:04.020
+plus longtemps que la fenêtre
+
+00:12:04.020 --> 00:12:04.520
+par défaut,
+
+00:12:04.880 --> 00:12:05.880
+elles peuvent être transférées
+
+00:12:05.880 --> 00:12:06.800
+vers un outil de sécurité
+
+00:12:06.800 --> 00:12:07.460
+via ce qu'on appelle
+
+00:12:07.460 --> 00:12:08.680
+l'API d'activité de gestion
+
+00:12:08.680 --> 00:12:09.760
+Office 365.
+
+00:12:10.480 --> 00:12:11.280
+Il y a un compromis caché
+
+00:12:11.280 --> 00:12:11.820
+derrière tout cela.
+
+00:12:12.440 --> 00:12:13.460
+Regrouper les données de sécurité
+
+00:12:13.460 --> 00:12:14.440
+dans le même espace de travail
+
+00:12:14.440 --> 00:12:14.820
+que le reste
+
+00:12:14.820 --> 00:12:15.660
+peut permettre d'économiser
+
+00:12:15.660 --> 00:12:15.960
+de l'argent
+
+00:12:15.960 --> 00:12:16.860
+car un volume plus important
+
+00:12:16.860 --> 00:12:17.760
+peut bénéficier d'une réduction.
+
+00:12:18.080 --> 00:12:18.480
+Cette réduction
+
+00:12:18.480 --> 00:12:19.540
+est appelée niveau d'engagement
+
+00:12:19.540 --> 00:12:20.320
+et elle fonctionne
+
+00:12:20.320 --> 00:12:21.040
+comme une offre en gros.
+
+00:12:22.240 --> 00:12:23.580
+Engagez-vous sur un volume quotidien
+
+00:12:23.580 --> 00:12:24.460
+à partir de 100 gigas
+
+00:12:24.460 --> 00:12:25.580
+et Microsoft réduira
+
+00:12:25.580 --> 00:12:26.320
+le prix par gigaoctet
+
+00:12:26.320 --> 00:12:28.080
+jusqu'à environ 30%.
+
+00:12:28.080 --> 00:12:29.180
+Cependant,
+
+00:12:29.240 --> 00:12:29.760
+les données activées
+
+00:12:29.760 --> 00:12:30.220
+pour Sentinel
+
+00:12:30.220 --> 00:12:31.280
+sont structurées différemment.
+
+00:12:31.380 --> 00:12:31.640
+C'est pourquoi
+
+00:12:31.640 --> 00:12:32.320
+de nombreuses équipes
+
+00:12:32.320 --> 00:12:33.040
+finissent par séparer
+
+00:12:33.040 --> 00:12:34.000
+la sécurité des opérations
+
+00:12:34.000 --> 00:12:35.800
+dans des espaces de travail distincts.
+
+00:12:35.880 --> 00:12:36.580
+Tout cela est important
+
+00:12:36.580 --> 00:12:37.180
+car le concept
+
+00:12:37.180 --> 00:12:38.000
+que vous avez appris aujourd'hui
+
+00:12:38.000 --> 00:12:38.540
+ne se limite pas
+
+00:12:38.540 --> 00:12:39.220
+à un seul produit.
+
+00:12:40.000 --> 00:12:40.920
+Le même espace de travail,
+
+00:12:41.060 --> 00:12:41.560
+les mêmes tables
+
+00:12:41.560 --> 00:12:42.780
+et le même langage de requête
+
+00:12:42.780 --> 00:12:43.800
+reviennent systématiquement
+
+00:12:43.800 --> 00:12:44.600
+dans les outils Microsoft
+
+00:12:44.600 --> 00:12:45.580
+et les maîtriser une fois
+
+00:12:45.580 --> 00:12:46.280
+vous sera utile partout.
+
+00:12:46.740 --> 00:12:47.000
+Ainsi,
+
+00:12:47.080 --> 00:12:47.620
+la prochaine fois
+
+00:12:47.620 --> 00:12:48.520
+qu'un outil Microsoft
+
+00:12:48.520 --> 00:12:48.920
+vous demandera
+
+00:12:48.920 --> 00:12:50.180
+de pointer vers un espace de travail,
+
+00:12:50.320 --> 00:12:51.120
+vous saurez exactement
+
+00:12:51.120 --> 00:12:51.620
+ce qu'il attend.
+
+00:12:52.260 --> 00:12:52.800
+Vous n'apprenez pas
+
+00:12:52.800 --> 00:12:53.660
+quatre produits distincts,
+
+00:12:53.780 --> 00:12:54.440
+vous apprenez une notion
+
+00:12:54.440 --> 00:12:55.320
+qui revient sans cesse.
+
+00:12:56.600 --> 00:12:57.200
+Parlons des limites
+
+00:12:57.200 --> 00:12:57.780
+et d'une question
+
+00:12:57.780 --> 00:12:58.400
+avant de terminer.
+
+00:12:58.800 --> 00:12:59.220
+Les limites
+
+00:12:59.220 --> 00:13:00.080
+méritent votre attention
+
+00:13:00.080 --> 00:13:00.620
+car comprendre
+
+00:13:00.620 --> 00:13:01.700
+les contraintes d'un outil
+
+00:13:01.700 --> 00:13:02.400
+est ce qui vous évite
+
+00:13:02.400 --> 00:13:02.920
+des problèmes.
+
+00:13:04.160 --> 00:13:04.640
+Log Analytics
+
+00:13:04.640 --> 00:13:05.260
+ne peut vous montrer
+
+00:13:05.260 --> 00:13:06.080
+que ce qui a été collecté.
+
+00:13:06.800 --> 00:13:07.240
+Si un système
+
+00:13:07.240 --> 00:13:07.820
+n'a jamais envoyé
+
+00:13:07.820 --> 00:13:08.500
+ces enregistrements,
+
+00:13:08.740 --> 00:13:09.200
+aucune requête
+
+00:13:09.200 --> 00:13:10.000
+ne pourra les inventer
+
+00:13:10.000 --> 00:13:11.120
+et aucune ingéniosité
+
+00:13:11.120 --> 00:13:11.600
+ne pourra trouver
+
+00:13:11.600 --> 00:13:12.620
+ce qui n'a jamais été consigné.
+
+00:13:13.400 --> 00:13:14.080
+Ce n'est pas non plus
+
+00:13:14.080 --> 00:13:14.940
+un endroit pour tout stocker
+
+00:13:14.940 --> 00:13:15.400
+gratuitement
+
+00:13:15.400 --> 00:13:16.060
+car le volume
+
+00:13:16.060 --> 00:13:16.940
+et la durée de rétention
+
+00:13:16.940 --> 00:13:17.440
+ont un coût.
+
+00:13:17.880 --> 00:13:18.540
+Il peut même vous montrer
+
+00:13:18.540 --> 00:13:19.280
+le même événement deux fois
+
+00:13:19.280 --> 00:13:20.120
+car le pipeline effectue
+
+00:13:20.120 --> 00:13:20.580
+des tentatives
+
+00:13:20.580 --> 00:13:21.000
+pour garantir
+
+00:13:21.000 --> 00:13:21.320
+que les données
+
+00:13:21.320 --> 00:13:21.940
+arrivent bien à destination.
+
+00:13:22.460 --> 00:13:23.300
+Un doublon est généralement
+
+00:13:23.300 --> 00:13:24.000
+le signe que le système
+
+00:13:24.000 --> 00:13:24.400
+est prudent
+
+00:13:24.400 --> 00:13:25.100
+plutôt qu'une erreur
+
+00:13:25.100 --> 00:13:25.840
+dans votre requête.
+
+00:13:26.460 --> 00:13:27.000
+Deux autres limites
+
+00:13:27.000 --> 00:13:27.760
+méritent d'être gardées à l'esprit.
+
+00:13:28.380 --> 00:13:29.180
+Rechercher dans toutes les tables
+
+00:13:29.180 --> 00:13:29.620
+à la fois élan
+
+00:13:29.620 --> 00:13:30.160
+c'est pourquoi savoir
+
+00:13:30.160 --> 00:13:30.700
+par où commencer
+
+00:13:30.700 --> 00:13:31.640
+est une vraie compétence.
+
+00:13:32.280 --> 00:13:33.280
+Le plafond quotidien
+
+00:13:33.280 --> 00:13:33.660
+quant à lui
+
+00:13:33.660 --> 00:13:34.360
+est un arrêt brutal
+
+00:13:34.360 --> 00:13:35.020
+et non une interruption
+
+00:13:35.020 --> 00:13:35.500
+en douceur.
+
+00:13:36.320 --> 00:13:36.880
+Si vous l'atteignez
+
+00:13:36.880 --> 00:13:37.560
+la collecte s'arrête
+
+00:13:37.560 --> 00:13:38.340
+pour le reste de la journée
+
+00:13:38.340 --> 00:13:38.960
+ce qui signifie
+
+00:13:38.960 --> 00:13:39.680
+qu'un problème survenu
+
+00:13:39.680 --> 00:13:39.940
+dans la nuit
+
+00:13:39.940 --> 00:13:41.080
+pourrait passer totalement inaperçu.
+
+00:13:41.780 --> 00:13:42.580
+Une bonne première étape
+
+00:13:42.580 --> 00:13:43.240
+est de commencer petit.
+
+00:13:43.680 --> 00:13:44.720
+Choisissez un système important
+
+00:13:44.720 --> 00:13:45.500
+activer la collecte
+
+00:13:45.500 --> 00:13:46.080
+pour celui-ci
+
+00:13:46.080 --> 00:13:47.020
+et observez
+
+00:13:47.020 --> 00:13:47.880
+ce qui apparaît réellement
+
+00:13:47.880 --> 00:13:48.440
+avant d'ouvrir
+
+00:13:48.440 --> 00:13:49.580
+les vannes partout ailleurs.
+
+00:13:50.140 --> 00:13:50.960
+La version courte est simple.
+
+00:13:51.420 --> 00:13:51.700
+Un journal
+
+00:13:51.700 --> 00:13:52.220
+et l'enregistrement
+
+00:13:52.220 --> 00:13:52.560
+de quelque chose
+
+00:13:52.560 --> 00:13:52.940
+qui s'est produit.
+
+00:13:53.340 --> 00:13:53.960
+L'espace de travail
+
+00:13:53.960 --> 00:13:54.300
+est l'endroit
+
+00:13:54.300 --> 00:13:55.000
+où ces enregistrements
+
+00:13:55.000 --> 00:13:55.620
+sont conservés
+
+00:13:55.620 --> 00:13:56.020
+et les tables
+
+00:13:56.020 --> 00:13:56.500
+et triparties.
+
+00:13:56.900 --> 00:13:57.540
+KQL est le moyen
+
+00:13:57.540 --> 00:13:58.300
+d'interroger ces données
+
+00:13:58.300 --> 00:13:59.040
+et vous n'avez pas besoin
+
+00:13:59.040 --> 00:13:59.540
+d'écrire de code
+
+00:13:59.540 --> 00:14:00.100
+pour l'utiliser.
+
+00:14:00.640 --> 00:14:01.200
+Les deux décisions
+
+00:14:01.200 --> 00:14:02.020
+qui déterminent réellement
+
+00:14:02.020 --> 00:14:02.500
+votre facture
+
+00:14:02.500 --> 00:14:03.180
+et votre filet de sécurité
+
+00:14:03.180 --> 00:14:03.840
+sont ce que vous choisissez
+
+00:14:03.840 --> 00:14:04.260
+de collecter
+
+00:14:04.260 --> 00:14:04.640
+et la durée
+
+00:14:04.640 --> 00:14:05.000
+pendant laquelle
+
+00:14:05.000 --> 00:14:05.880
+vous choisissez de le conserver.
+
+00:14:06.580 --> 00:14:07.160
+Il reste une question
+
+00:14:07.160 --> 00:14:07.780
+sur laquelle il vaut la peine
+
+00:14:07.780 --> 00:14:08.420
+de réfléchir.
+
+00:14:08.600 --> 00:14:09.620
+Quelque part dans votre environnement
+
+00:14:09.620 --> 00:14:10.860
+un système enregistre déjà
+
+00:14:10.860 --> 00:14:11.420
+tout ce qu'il fait
+
+00:14:11.420 --> 00:14:12.940
+alors qui le lit réellement ?
+
+00:14:12.940 --> 00:14:13.760
+Si ce sujet vous semble
+
+00:14:13.760 --> 00:14:14.920
+désormais moins intimidant
+
+00:14:14.920 --> 00:14:16.600
+abonnez-vous à M365FM
+
+00:14:16.600 --> 00:14:17.500
+pour maîtriser les outils

@@ -1,0 +1,6826 @@
+WEBVTT
+
+00:00:00.850 --> 00:00:04.970
+Olá a todos e bem-vindos a mais um episódio do podcast VM365FM.
+
+00:00:05.990 --> 00:00:11.010
+Sou seu apresentador, Marco Peters, e hoje vamos mergulhar em um dos tópicos mais quentes do ecossistema Microsoft IA Empresarial.
+
+00:00:13.240 --> 00:00:19.340
+Nos últimos dois anos, todos nós temos falado sobre chat GPT, copilot e IA generativo.
+
+00:00:20.140 --> 00:00:26.720
+Mas construir uma IA que realmente crie valor de negócio dentro de uma organização exige muito mais do que ótimos prontos.
+
+00:00:27.820 --> 00:00:30.800
+A convidada de hoje entende exatamente o que acontece nos bastidores.
+
+00:00:30.800 --> 00:00:38.660
+Comigo está Shubhang Goyal, Microsoft MVP, palestrante reconhecida internacionalmente, profissional sênior de dados e IA
+
+00:00:38.660 --> 00:00:44.560
+e alguém que passou mais de uma década ajudando organizações a transformar dados em tomada de decisão inteligente.
+
+00:00:46.580 --> 00:00:54.020
+Exploraremos o Microsoft AI Foundry, Azure Open AI, ciência de dados e a responsável da ação corporativa ao futuro dos agentes inteligentes
+
+00:00:54.020 --> 00:00:57.000
+e porque uma boa IA sempre começa com bons dados.
+
+00:00:57.000 --> 00:01:27.400
+E primeiro, parabéns pela renovação do seu prêmio EMU MVP.
+
+00:01:27.400 --> 00:01:42.660
+Podemos contar um pouco sobre você, como você entrou no mundo dos dados, da ciência de dados e especialmente como migrou para a IA e por que a Microsoft.
+
+00:01:46.180 --> 00:01:48.000
+Ah, na verdade isso é bem interessante.
+
+00:01:48.000 --> 00:01:56.000
+Acho que há uns 10 anos, diria, até uns 13, na verdade, eu cursei em engenharia da computação, que foi minha primeira graduação.
+
+00:01:56.000 --> 00:02:08.000
+E quando me formei na época, a ciência de dados era uma das áreas de carreira que mais estavam em alta.
+
+00:02:08.000 --> 00:02:17.440
+E quando entrei, no meu primeiro emprego na Índia, tive a oportunidade de trabalhar em alguns projetos que realmente despertaram meu interesse nessa área.
+
+00:02:19.220 --> 00:02:27.060
+Isso me levou a trabalhar em projetos que giravam principalmente em torno de construção de modelos de machine learning, análise de dados e como funciona a modelagem preditiva.
+
+00:02:27.060 --> 00:02:33.920
+Foi assim que me aventurei no mundo dos dados e tornou-se algo com o qual realmente gosto de trabalhar.
+
+00:02:33.920 --> 00:02:42.860
+E aí, eu consigo ver como, se você usar isso de forma eficaz, como parte do seu negócio, pode gerar impacto e encontrar oportunidades.
+
+00:02:44.480 --> 00:02:50.920
+E então, cerca de 7 anos atrás, eu me mudei para o Reino Unido e me formei na Universidade de Bath, fiz meu mestrado lá.
+
+00:02:51.400 --> 00:02:57.840
+Então, eu meio que me mudei da Ásia para a Europa, de certa forma, e meu primeiro emprego foi em uma startup de IA e IA.
+
+00:02:57.840 --> 00:03:06.340
+E lá, basicamente, migrei da ciência de dados para a área de IA e o resto, como eu disse, é história. E a história?
+
+00:03:07.460 --> 00:03:13.040
+E acho que uma das partes interessantes daquele trabalho foi aprender muito mais sobre IA, o que a IA realmente significa.
+
+00:03:15.210 --> 00:03:22.010
+Acho que, quando eu assumi o cargo, pensei que isso aconteceria, talvez, em alguns anos, mas, na verdade, aconteceu bem antes.
+
+00:03:22.010 --> 00:03:31.630
+Eu trabalhava em alguns projetos que já estavam nesse espaço, como, por exemplo, agentes de voz, ou a criação de agentes de chat na web, e assim por diante.
+
+00:03:33.370 --> 00:03:37.670
+E então, quando a IA surgiu, isso expandiu muito mais, e eu acabei chegando onde estou hoje.
+
+00:03:38.750 --> 00:03:47.010
+Sim, eu trabalhei bastante com tecnologias da Microsoft, no ecossistema Microsoft, e também tive a Microsoft como cliente no meu primeiro emprego.
+
+00:03:47.010 --> 00:03:58.210
+Emprego. Então, é muito sobre usar o ecossistema por completo, trabalhando com o Azure, por exemplo, ou usando ferramentas de plataforma de dados, e também trabalhando agora com o Foundry.
+
+00:03:59.330 --> 00:04:05.550
+Então, é basicamente assim que minha jornada começou. Acho que foi mais uma questão de, sabe, eu não diria que me aventurei na IA.
+
+00:04:06.530 --> 00:04:14.970
+Simplesmente aconteceu ao longo do caminho, e eu gostei tanto que pensei que era algo de que eu queria fazer parte, e continuar fazendo parte pelo tempo que eu quisesse.
+
+00:04:14.970 --> 00:04:18.050
+Então, é assim que tudo aconteceu.
+
+00:04:18.610 --> 00:04:32.260
+Sim. Você disse que começou em uma STAP, e agora está no mundo corporativo. O quão diferente é trabalhar nesses dois mundos?
+
+00:04:33.280 --> 00:04:40.140
+Obviamente, se falarmos de trabalhar em grandes corporações, ou no mundo empresarial, versus trabalhar em startups, o estilo de trabalho é bem diferente.
+
+00:04:40.660 --> 00:04:44.260
+Startups são definitivamente mais aceleradas, e tem um ritmo mais rápido, não importa onde você trabalha.
+
+00:04:44.260 --> 00:04:57.260
+E nas empresas é como se eles se movessem, mas você precisa ser, sabe, super cuidadoso com o fato de que, quando estamos nos movendo ou fazendo mudanças, como isso impacta a organização inteira.
+
+00:04:58.400 --> 00:05:02.720
+E quando você trabalha em startups também, você pode ter acesso a muito mais tecnologias de ponto, eu diria.
+
+00:05:02.860 --> 00:05:07.320
+O que eu ainda tenho, mas acho que startups, por se moverem mais rápido, podem experimentar muito mais rápido.
+
+00:05:07.320 --> 00:05:10.020
+E, pelo menos é isso que eu posso dizer.
+
+00:05:10.540 --> 00:05:21.240
+Em empresas maiores, você precisa garantir que, por exemplo, mesmo ao realizar uma migração, como essa migração impacta toda a estrutura de um projeto que você construiu,
+
+00:05:21.560 --> 00:05:23.280
+como isso vai mudar?
+
+00:05:23.780 --> 00:05:25.980
+E qual é o objetivo final que estamos tentando verificar?
+
+00:05:25.980 --> 00:05:34.280
+Então, eu diria que a IA corporativa, de certa forma, evoluiu muito mais, no sentido de que, antes, as pessoas estavam experimentando.
+
+00:05:34.580 --> 00:05:40.240
+Mas agora atingiu um estágio de maturidade, onde as organizações querem obter valor ativamente dela.
+
+00:05:41.800 --> 00:05:47.920
+E, dito isso, sei que tem havido muita discussão sobre o fato de muitas pessoas não verem benefícios e assim por diante.
+
+00:05:47.920 --> 00:05:53.320
+Mas acho que tudo começa reconhecendo o caso de uso certo para implementar a IA.
+
+00:05:54.360 --> 00:06:03.060
+Tipo, você está tentando mirar em, ok, tem este produto que vou criar ou construir com IA, mas espero, por exemplo, este ROI.
+
+00:06:03.600 --> 00:06:09.800
+Ou espero que o esforço ou processo que uso atualmente possa ser otimizado ou melhorado.
+
+00:06:09.800 --> 00:06:17.240
+Então, acho que pensar em IA corporativa começa com essa mentalidade de que, ok, este é o caso de uso,
+
+00:06:17.380 --> 00:06:25.120
+e também sendo um pouco realista sobre isso, de que, no fim das contas, temos recursos, tempo, as pessoas certas e a plataforma certa para construir.
+
+00:06:26.980 --> 00:06:30.560
+Porque um design robusto é realmente importante quando você constrói esses sistemas.
+
+00:06:31.360 --> 00:06:33.100
+Não se trata apenas de ter um modelo de linguagem grande.
+
+00:06:33.800 --> 00:06:38.560
+Trata-se também de ter um design robusto que realmente atenda à necessidade de qualquer que seja seu objetivo,
+
+00:06:38.560 --> 00:06:41.260
+com a aplicação de IA que você está tentando construir.
+
+00:06:43.420 --> 00:06:48.200
+Sim, eu digo que toda empresa ou todos, todos querem IA hoje em dia.
+
+00:06:50.300 --> 00:06:58.740
+Mas o importante é a qualidade dos dados, ou o que eu devo considerar sobre os dados antes de comprar ferramentas ou editar.
+
+00:07:01.000 --> 00:07:04.220
+Então, a qualidade dos dados é definitivamente uma parte muito importante disso.
+
+00:07:04.580 --> 00:07:09.440
+Hoje, você projeta, por exemplo, você constrói um agente de IA ou entra no mundo da IA agente Ica, certo?
+
+00:07:09.440 --> 00:07:14.780
+Ele ainda opera com algum tipo de dados, dados corporativos, dados de clientes, qualquer que seja dado a sua organização.
+
+00:07:15.320 --> 00:07:21.800
+Não é simplesmente pegar um grande modelo de linguagem, conectá-lo à sua aplicação, construir um front-end e pronto.
+
+00:07:22.240 --> 00:07:23.140
+Não funciona dessa maneira.
+
+00:07:23.580 --> 00:07:29.180
+Muitas vezes, os dados não estão estruturados ou a qualidade não é tratada da forma que a IA precisa,
+
+00:07:29.180 --> 00:07:37.180
+pois, como você sabe, ela alucina e às vezes você pode não obter resultados relevantes ou processos corretos ou...
+
+00:07:37.980 --> 00:07:42.560
+Tanto é super importante garantir o que as pessoas chamam hoje de uma espécie de engenharia de contexto.
+
+00:07:43.140 --> 00:07:45.620
+Eu diria que existe um pouco de sobreposição aí.
+
+00:07:46.800 --> 00:07:55.120
+Você precisa garantir que o contexto correto seja fornecido à sua aplicação de IA desde o início para torná-la útil e também confiável para o usuário.
+
+00:07:55.120 --> 00:07:59.760
+Hoje, você está construindo uma aplicação que atende a diferentes esferas de clientes.
+
+00:08:00.780 --> 00:08:05.580
+Podem ser estudantes, pessoas de meia-idade ou talvez uma população mais velha.
+
+00:08:05.660 --> 00:08:12.640
+Você precisa garantir que ela consiga atender a esse público mais amplo e que seja, de fato, amigável ao usuário.
+
+00:08:13.620 --> 00:08:17.720
+Eu diria que a experiência do usuário é fundamental e também começar confiando nela.
+
+00:08:17.720 --> 00:08:20.840
+E é aí que a IA responsável entra em cena.
+
+00:08:22.000 --> 00:08:27.100
+E na maioria das vezes, se você é uma empresa B2B, a outra empresa vai comprar seu produto,
+
+00:08:27.220 --> 00:08:30.820
+porque ela também quer entender, primeiramente, como você construiu esse produto.
+
+00:08:31.880 --> 00:08:36.540
+Depois, acho que eles também vão querer saber como sua IA acabou tomando certas decisões,
+
+00:08:36.680 --> 00:08:39.720
+o que eu acho que chamam de IA explicável e IA explicável.
+
+00:08:40.380 --> 00:08:42.260
+Então, se você não consegue explicar como ela funcionou,
+
+00:08:42.900 --> 00:08:44.660
+não acho que eles seriam capazes de confiar nela totalmente.
+
+00:08:44.660 --> 00:08:48.640
+Portanto, esses pequenos aspectos são super importantes durante a construção.
+
+00:08:49.340 --> 00:08:51.420
+E a qualidade dos dados é outra área fundamental.
+
+00:08:52.320 --> 00:08:56.460
+Por exemplo, se eu fizer um conjunto semelhante de perguntas toda vez ou testá-lo,
+
+00:08:56.720 --> 00:08:59.120
+ele me daria resultados similares.
+
+00:08:59.600 --> 00:09:00.040
+Isso mudaria?
+
+00:09:00.460 --> 00:09:01.600
+E de quanto seria essa mudança?
+
+00:09:02.040 --> 00:09:05.200
+E eu, como cliente, ficaria satisfeito com essa mudança?
+
+00:09:06.200 --> 00:09:08.900
+Acho que essas são algumas nuances que você só conhece.
+
+00:09:09.300 --> 00:09:11.860
+Quando testa o suficiente, mesmo depois de construir?
+
+00:09:11.860 --> 00:09:15.340
+Então, eu diria que há muitos processos envolvidos para garantir
+
+00:09:15.340 --> 00:09:17.640
+que a qualidade dos dados esteja no ponto certo.
+
+00:09:19.580 --> 00:09:22.180
+E quando temos qualidade de dados,
+
+00:09:22.580 --> 00:09:27.340
+que outras coisas uma empresa precisa para alcançar a prontidão para IA?
+
+00:09:28.140 --> 00:09:32.740
+Então, prontidão para IA, eu diria um termo muito amplo, sabe?
+
+00:09:33.180 --> 00:09:34.880
+E tem tantas coisas que se encaixam nisso.
+
+00:09:35.760 --> 00:09:36.620
+Veja, existem coisas.
+
+00:09:36.740 --> 00:09:39.360
+Por exemplo, um lado é que você está construindo coisas
+
+00:09:39.360 --> 00:09:43.020
+porque quer garantir que sua empresa ou organização
+
+00:09:43.020 --> 00:09:45.240
+esteja usando a IA de forma eficaz.
+
+00:09:46.860 --> 00:09:49.060
+Depois, há um segundo lado onde você também quer
+
+00:09:49.060 --> 00:09:50.520
+que seus funcionários a utilizem,
+
+00:09:50.600 --> 00:09:52.660
+o que as pessoas chamam de adoção de IA
+
+00:09:52.660 --> 00:09:54.680
+e que todos estejam atualizados, por exemplo,
+
+00:09:54.780 --> 00:09:56.480
+com qualquer ferramenta nova no mercado.
+
+00:09:57.900 --> 00:09:59.720
+Então, digamos que se você está usando Copilot,
+
+00:09:59.840 --> 00:10:01.640
+você deveria saber como usá-lo, por exemplo,
+
+00:10:01.720 --> 00:10:03.360
+ou pelo menos escrever ótimos prompts.
+
+00:10:03.480 --> 00:10:05.420
+Porque às vezes você pode ter ouvido as pessoas dizerem
+
+00:10:05.420 --> 00:10:07.780
+Ah, eu dei esse comando e não obtive o resultado esperado.
+
+00:10:09.320 --> 00:10:11.540
+Em algumas sessões das quais participei,
+
+00:10:11.580 --> 00:10:13.840
+eu perguntei a muitas pessoas, por curiosidade,
+
+00:10:14.080 --> 00:10:17.360
+quantas delas poderiam dizer que escrevem ótimos prompts.
+
+00:10:18.520 --> 00:10:21.900
+E é bem hilário, porque toda vez eu vejo apenas uma ou duas pessoas levantando a mão.
+
+00:10:22.760 --> 00:10:24.020
+Então, mesmo hoje, sabe?
+
+00:10:24.060 --> 00:10:25.920
+Que já se passaram três ou quatro anos,
+
+00:10:26.000 --> 00:10:28.060
+você esperaria que as pessoas soubessem disso?
+
+00:10:28.900 --> 00:10:30.000
+Mas o que acontece agora é que
+
+00:10:30.000 --> 00:10:31.940
+quando muitas pessoas falam sobre prontidão para IA,
+
+00:10:31.940 --> 00:10:33.320
+elas não falam apenas sobre construir,
+
+00:10:33.320 --> 00:10:35.940
+e elas também falam sobre como a empresa como um todo está avançando.
+
+00:10:37.240 --> 00:10:39.120
+Todos estão tendo acesso a essas ferramentas mais recentes,
+
+00:10:39.380 --> 00:10:40.980
+como essas ferramentas estão sendo usadas.
+
+00:10:41.500 --> 00:10:43.040
+Como você pode, sabe,
+
+00:10:43.140 --> 00:10:44.920
+tornar a produtividade um pouco melhor?
+
+00:10:45.680 --> 00:10:47.420
+Então, você pode ter ouvido falar sobre token maxing.
+
+00:10:48.120 --> 00:10:49.380
+É uma das coisas que vem acontecendo,
+
+00:10:49.480 --> 00:10:50.860
+acho que li alguns artigos sobre isso,
+
+00:10:51.160 --> 00:10:53.620
+que as pessoas estão tentando usar esse recurso
+
+00:10:53.620 --> 00:10:56.640
+e garantir que estão usando o máximo de tokens
+
+00:10:56.640 --> 00:10:57.760
+para mostrar produtividade.
+
+00:10:57.760 --> 00:11:01.120
+Então, há muitas, muitas coisas acontecendo.
+
+00:11:01.120 --> 00:11:04.060
+E, bem, quando falamos sobre prontidão para IA,
+
+00:11:04.160 --> 00:11:04.660
+em primeiro lugar,
+
+00:11:04.760 --> 00:11:07.780
+se você está pensando sob a ótica de quem constrói,
+
+00:11:07.840 --> 00:11:09.780
+você deve garantir o uso do modelo de linguagem correto,
+
+00:11:11.240 --> 00:11:12.620
+ter, tipo, um caso de uso adequado.
+
+00:11:12.720 --> 00:11:15.220
+Para isso, qual é o objetivo que você está tentando alcançar
+
+00:11:15.220 --> 00:11:15.880
+com esse caso de uso?
+
+00:11:16.340 --> 00:11:17.120
+Ferramenta certa,
+
+00:11:17.340 --> 00:11:19.160
+que se encaixe na sua pilha tecnológica
+
+00:11:19.160 --> 00:11:21.500
+e, obviamente, ter dados de boa qualidade
+
+00:11:21.500 --> 00:11:23.180
+que você possa usar como feedback.
+
+00:11:24.260 --> 00:11:25.960
+Não precisa ser necessariamente uma base de conhecimento.
+
+00:11:26.240 --> 00:11:27.320
+Podem ser dados históricos.
+
+00:11:27.460 --> 00:11:28.420
+Alguns dados históricos.
+
+00:11:28.420 --> 00:11:30.980
+Podem ser algumas instruções ou dados de teste.
+
+00:11:31.500 --> 00:11:33.100
+Basicamente, qualquer coisa que você possa aproveitar.
+
+00:11:34.100 --> 00:11:35.500
+E a segunda parte da prontidão
+
+00:11:35.500 --> 00:11:37.360
+é garantir que todos na sua organização
+
+00:11:37.360 --> 00:11:39.040
+tenham acesso a essas ferramentas
+
+00:11:39.040 --> 00:11:41.740
+e, independentemente de onde estejam em suas carreiras,
+
+00:11:41.880 --> 00:11:44.040
+consigam usá-las de forma eficaz em seus trabalhos.
+
+00:11:45.340 --> 00:11:48.080
+Saiba que tudo que é repetitivo pode ser automatizado.
+
+00:11:48.540 --> 00:11:50.880
+Então, se esse processo de pensamento existir,
+
+00:11:50.980 --> 00:11:52.400
+você pode economizar mais tempo
+
+00:11:52.400 --> 00:11:55.720
+para realizar aquelas tarefas que exigem muito mais esforço,
+
+00:11:55.720 --> 00:11:57.220
+porque sei que muita coisa sempre foi parte
+
+00:11:57.220 --> 00:11:58.400
+de algum débito técnico.
+
+00:11:59.680 --> 00:12:01.220
+E, sabe, sempre tem aquela coisa de
+
+00:12:01.220 --> 00:12:02.460
+Ah, precisamos fazer essas coisas,
+
+00:12:02.580 --> 00:12:04.360
+mas não podemos porque temos que priorizar
+
+00:12:04.360 --> 00:12:05.680
+estes itens X primeiro.
+
+00:12:06.640 --> 00:12:07.860
+Então, talvez esse seja um campo
+
+00:12:07.860 --> 00:12:09.040
+em que as pessoas podem pensar
+
+00:12:09.040 --> 00:12:10.700
+quando consideram a prontidão para a IA.
+
+00:12:11.360 --> 00:12:14.260
+Ok, este trabalho é algo que podemos automatizar com a IA.
+
+00:12:14.420 --> 00:12:16.080
+Vamos ver se ela consegue fazer o serviço para você.
+
+00:12:16.540 --> 00:12:16.900
+Sim.
+
+00:12:18.180 --> 00:12:21.240
+Você diria que a IA pode compensar dados ruins?
+
+00:12:21.240 --> 00:12:27.510
+Quando você diz compensar, o que quer dizer Z?
+
+00:12:28.010 --> 00:12:30.270
+Tipo, se usarmos a IA para analisar
+
+00:12:30.870 --> 00:12:34.190
+ou verificar qualquer coisa e estiver tudo bem?
+
+00:12:35.270 --> 00:12:37.070
+Sim, ou tornar os dados melhores?
+
+00:12:37.070 --> 00:12:42.310
+Penso um pouco no Copilot, no Fabric.
+
+00:12:43.210 --> 00:12:47.390
+Ele pode ajustar formatos de data e, não sei,
+
+00:12:47.570 --> 00:12:49.810
+vamos criar uma frase sobre isso.
+
+00:12:53.220 --> 00:12:55.800
+Mas você acha que a IA também pode ajudar aqui?
+
+00:12:56.320 --> 00:12:58.880
+Ou é realmente um trabalho humano manual
+
+00:12:58.880 --> 00:13:00.860
+para obter bons resultados?
+
+00:13:03.130 --> 00:13:05.630
+Porque acho que, com a qualidade dos dados,
+
+00:13:05.750 --> 00:13:08.490
+eu diria que a IA pode ajudar a explorar caminhos.
+
+00:13:08.490 --> 00:13:11.750
+mas ainda sinto que, embora saiba
+
+00:13:11.750 --> 00:13:13.830
+que muitas plataformas oferecem agora
+
+00:13:13.830 --> 00:13:16.010
+facilidades que podem te ajudar,
+
+00:13:16.270 --> 00:13:17.510
+acho que você ainda terá que fazer,
+
+00:13:17.710 --> 00:13:19.730
+eu diria, pelo menos, parte do trabalho
+
+00:13:19.730 --> 00:13:21.910
+para garantir que a qualidade dos dados
+
+00:13:21.910 --> 00:13:23.950
+esteja no nível que você precisa.
+
+00:13:24.790 --> 00:13:26.990
+Então, acho que será mais como uma colaboração.
+
+00:13:27.650 --> 00:13:29.170
+Não seria apenas uma coisa ou outra,
+
+00:13:29.270 --> 00:13:31.330
+mas se você usar da maneira certa, pode te ajudar.
+
+00:13:31.790 --> 00:13:33.290
+Mas eu acho que eu veria como uma colaboração
+
+00:13:33.290 --> 00:13:34.090
+entre humanos e IA.
+
+00:13:34.230 --> 00:13:35.710
+Em vez de IA consegue fazer isso?
+
+00:13:36.550 --> 00:13:37.590
+O humano consegue fazer de algum jeito?
+
+00:13:37.590 --> 00:13:39.490
+E se eles caminharem lado a lado,
+
+00:13:39.550 --> 00:13:41.430
+há uma chance maior de tornar as coisas úteis,
+
+00:13:41.710 --> 00:13:44.070
+especialmente na área de qualidade de dados,
+
+00:13:44.150 --> 00:13:44.610
+eu diria.
+
+00:13:45.270 --> 00:13:47.030
+Então, não acho que será apenas uma coisa ou outra.
+
+00:13:47.410 --> 00:13:48.410
+Acho que ela pode te ajudar a identificar
+
+00:13:48.410 --> 00:13:49.170
+muitas possibilidades.
+
+00:13:49.490 --> 00:13:51.110
+É mais como uma colaboração entre as duas coisas.
+
+00:13:51.690 --> 00:13:53.350
+Hum, eu acho...
+
+00:13:53.350 --> 00:13:55.030
+Não sei, antes da IA,
+
+00:13:55.290 --> 00:13:56.950
+os dados ou a análise de dados
+
+00:13:56.950 --> 00:13:58.830
+era uma grande, grande novidade.
+
+00:13:58.830 --> 00:14:05.830
+como você acha que a parte de análise mudou
+
+00:14:05.830 --> 00:14:08.210
+desde aquela época,
+
+00:14:08.650 --> 00:14:10.350
+antes da era da IA
+
+00:14:10.350 --> 00:14:13.670
+e o mundo da...
+
+00:14:13.670 --> 00:14:16.230
+e o mundo da IA de agora?
+
+00:14:17.350 --> 00:14:19.470
+Então, hum, acho que é uma pergunta muito boa,
+
+00:14:19.550 --> 00:14:20.770
+porque a análise de dados, obviamente,
+
+00:14:20.950 --> 00:14:23.210
+são as equipes de dados, especialmente para análise,
+
+00:14:23.350 --> 00:14:24.850
+que ficam junto ao negócio.
+
+00:14:25.210 --> 00:14:26.930
+E o trabalho deles é apoiar o negócio,
+
+00:14:27.010 --> 00:14:28.550
+e muito do trabalho envolve, sabe,
+
+00:14:28.670 --> 00:14:29.690
+criar relatórios,
+
+00:14:29.950 --> 00:14:31.710
+analisar grandes conjuntos de dados.
+
+00:14:32.070 --> 00:14:33.850
+Hum, talvez escrever consultas SQL,
+
+00:14:34.510 --> 00:14:36.290
+hum, para buscar dados de qualquer plataforma
+
+00:14:36.290 --> 00:14:37.050
+que você esteja usando.
+
+00:14:37.050 --> 00:14:40.900
+Agora, quando falamos em implementar IA,
+
+00:14:41.020 --> 00:14:42.560
+é como se as pessoas estivessem caminhando
+
+00:14:42.560 --> 00:14:43.500
+para a IA conversacional,
+
+00:14:43.620 --> 00:14:45.920
+onde querem uma análise assistida por IA.
+
+00:14:46.820 --> 00:14:47.780
+Então, essencialmente,
+
+00:14:47.860 --> 00:14:49.880
+o que vi é que você ainda usa
+
+00:14:49.880 --> 00:14:51.520
+o mesmo conjunto de dados,
+
+00:14:51.760 --> 00:14:53.960
+mas a IA seria como seu assistente,
+
+00:14:54.100 --> 00:14:57.380
+e isso facilitaria o resultado para você.
+
+00:14:58.420 --> 00:14:59.400
+Agora, quando falamos, por exemplo,
+
+00:14:59.440 --> 00:15:00.020
+de criar Dashboard,
+
+00:15:00.100 --> 00:15:01.700
+ela pode te ajudar, por exemplo,
+
+00:15:01.800 --> 00:15:03.260
+ei, quero escrever uma expressão DAX,
+
+00:15:03.320 --> 00:15:05.740
+e talvez alguém não seja super profissional nisso.
+
+00:15:05.840 --> 00:15:07.000
+Então, eles podem usar a IA
+
+00:15:07.000 --> 00:15:08.200
+para obter algum suporte.
+
+00:15:08.460 --> 00:15:10.900
+Hum, por exemplo, sabe,
+
+00:15:10.960 --> 00:15:12.880
+eles podem usar algumas ideias
+
+00:15:12.880 --> 00:15:14.340
+para projetar visualizações,
+
+00:15:14.420 --> 00:15:16.500
+ou algo assim, então, é mais...
+
+00:15:16.500 --> 00:15:17.380
+Sabe, você pode construir,
+
+00:15:17.500 --> 00:15:19.840
+mas ela vai te ajudar em um contexto maior.
+
+00:15:21.100 --> 00:15:22.360
+Mas, então, tem outro lado disso,
+
+00:15:22.440 --> 00:15:23.900
+como, por exemplo, você quer analisar dados
+
+00:15:23.900 --> 00:15:25.340
+e pode criar um agente de IA,
+
+00:15:26.260 --> 00:15:27.960
+mas, para isso, você precisará dos dados
+
+00:15:27.960 --> 00:15:29.080
+que ainda usará para análise,
+
+00:15:29.200 --> 00:15:30.500
+então, terá que verificar isso também,
+
+00:15:30.560 --> 00:15:32.200
+a menos que tenha verificações automatizadas
+
+00:15:32.200 --> 00:15:33.440
+que possam fazer isso por você.
+
+00:15:34.660 --> 00:15:36.480
+Bem, então, hoje, digamos que você esteja
+
+00:15:36.480 --> 00:15:38.100
+em um teste A-B ou dados de campanha.
+
+00:15:38.100 --> 00:15:40.100
+E criou um agente de IA para dar recomendações,
+
+00:15:40.800 --> 00:15:42.820
+ou, eu diria, criar um relatório
+
+00:15:42.820 --> 00:15:45.220
+para você apresentar em algum lugar.
+
+00:15:46.120 --> 00:15:47.680
+Agora, ok, ele rodou, ele fez tudo,
+
+00:15:47.760 --> 00:15:49.640
+mas você ainda terá que verificar, certo?
+
+00:15:50.480 --> 00:15:51.340
+O que está acontecendo,
+
+00:15:51.440 --> 00:15:52.400
+a menos que você tenha criado
+
+00:15:52.400 --> 00:15:53.580
+alguns testes automatizados,
+
+00:15:53.680 --> 00:15:55.700
+porque acho que a maior parte de todo o processo
+
+00:15:55.700 --> 00:15:57.320
+é que você não pode ter certeza,
+
+00:15:57.480 --> 00:16:00.180
+a menos que haja algum ponto de validação disponível
+
+00:16:00.180 --> 00:16:01.480
+de que o resultado está correto.
+
+00:16:01.480 --> 00:16:04.740
+Então, vejo a análise conversacional
+
+00:16:04.740 --> 00:16:06.260
+como uma área que está definitivamente
+
+00:16:06.260 --> 00:16:07.280
+muito em discussão,
+
+00:16:07.340 --> 00:16:09.420
+e algumas pessoas estão trabalhando ativamente nela.
+
+00:16:10.260 --> 00:16:11.880
+E, obviamente, a criação de dashboards
+
+00:16:11.880 --> 00:16:13.340
+tornou-se algo onde você pode ver
+
+00:16:13.340 --> 00:16:15.700
+muitas pessoas usando o IA em conjunto com dashboards
+
+00:16:15.700 --> 00:16:17.740
+para saber construí-los mais rapidamente.
+
+00:16:18.460 --> 00:16:19.820
+E penso que há, obviamente,
+
+00:16:19.960 --> 00:16:21.640
+outras áreas também que eu conheço,
+
+00:16:22.140 --> 00:16:23.220
+e das quais participei,
+
+00:16:23.260 --> 00:16:25.000
+onde as pessoas estão realmente pensando que
+
+00:16:25.000 --> 00:16:27.060
+talvez a IA possa fazer muito mais
+
+00:16:27.060 --> 00:16:28.280
+trabalho analítico,
+
+00:16:28.280 --> 00:16:30.680
+porque, hum, ela pode?
+
+00:16:31.460 --> 00:16:32.200
+Mas penso, por exemplo,
+
+00:16:32.260 --> 00:16:33.280
+em projetar wireframes.
+
+00:16:33.940 --> 00:16:35.200
+Então, eu sei que muitas pessoas
+
+00:16:35.200 --> 00:16:36.920
+usam agora a design em nuvem, por exemplo,
+
+00:16:37.000 --> 00:16:38.160
+que ele pode fazer isso por você.
+
+00:16:39.120 --> 00:16:40.460
+E, anteriormente, muitas pessoas
+
+00:16:40.460 --> 00:16:41.780
+usavam outras ferramentas diferentes
+
+00:16:41.780 --> 00:16:42.560
+para criar wireframes.
+
+00:16:43.440 --> 00:16:46.040
+Então, ele recria muitas coisas bem rapidamente.
+
+00:16:46.980 --> 00:16:48.120
+E você pode, por exemplo,
+
+00:16:48.380 --> 00:16:49.980
+vê-los em questão de, eu diria,
+
+00:16:50.060 --> 00:16:52.100
+segundos ou talvez menos de um minuto ou mais.
+
+00:16:52.680 --> 00:16:53.100
+Então, sim.
+
+00:16:53.480 --> 00:16:55.120
+Existem áreas que você precisa identificar
+
+00:16:55.120 --> 00:16:56.620
+para as quais deseja usá-lo.
+
+00:16:58.280 --> 00:16:59.980
+E, sabe, talvez o brainstorming seja uma área
+
+00:16:59.980 --> 00:17:01.520
+quando você está projetando dashboards.
+
+00:17:01.900 --> 00:17:03.640
+Então, análise conversacional é definitivamente
+
+00:17:03.640 --> 00:17:04.960
+uma coisa na qual acho que muitas pessoas
+
+00:17:04.960 --> 00:17:06.040
+estão trabalhando ativamente
+
+00:17:06.040 --> 00:17:08.380
+para garantir que a IA possa apoiá-las
+
+00:17:08.380 --> 00:17:11.260
+e, sabe, acelerar o processo de, sabe,
+
+00:17:11.320 --> 00:17:12.600
+analisar dados.
+
+00:17:14.260 --> 00:17:14.700
+Sim.
+
+00:17:14.700 --> 00:17:18.520
+Eu acho que há, não sei, 20 anos
+
+00:17:18.520 --> 00:17:20.220
+muitas pessoas dizem que o Excel morreu.
+
+00:17:21.220 --> 00:17:24.560
+Parece que ele ainda existe em muitas empresas,
+
+00:17:25.440 --> 00:17:27.160
+mas o que realmente me intriga ainda
+
+00:17:27.160 --> 00:17:30.780
+é o que aconteceu com o Power BI.
+
+00:17:31.200 --> 00:17:34.640
+Bom, foi tão badalado e agora quase ninguém escreve
+
+00:17:34.640 --> 00:17:35.740
+sobre o Power BI.
+
+00:17:35.740 --> 00:17:40.600
+Quero dizer, eu gosto, eu acho que o Excel ainda está,
+
+00:17:40.860 --> 00:17:42.200
+digo, ainda estou usando o Excel,
+
+00:17:42.420 --> 00:17:45.760
+então, em parte, eu não diria que ele se foi.
+
+00:17:46.100 --> 00:17:46.180
+É.
+
+00:17:47.040 --> 00:17:49.440
+Então, acho que são perspectivas diferentes.
+
+00:17:50.440 --> 00:17:54.020
+Eu diria que, bem, o Power BI é uma ótima ferramenta
+
+00:17:54.020 --> 00:17:56.840
+e eu mesmo a usei muitas vezes no passado
+
+00:17:56.840 --> 00:18:01.680
+e não sei qual é a opinião de outras pessoas.
+
+00:18:03.360 --> 00:18:05.860
+Mas acho que com a capacidade que o Copilot oferece,
+
+00:18:05.940 --> 00:18:08.300
+você pode criar coisas excelentes no Power BI.
+
+00:18:09.520 --> 00:18:10.920
+Já vi tantos exemplos, sabe,
+
+00:18:10.920 --> 00:18:12.720
+nas redes sociais, LinkedIn e outros lugares
+
+00:18:12.720 --> 00:18:14.420
+de pessoas publicando seus relatórios.
+
+00:18:15.060 --> 00:18:18.140
+E acho que, obviamente, com o Copilot se tornando
+
+00:18:18.140 --> 00:18:20.840
+cada vez mais, sabe, ele continua se desenvolvendo
+
+00:18:20.840 --> 00:18:22.480
+e se tornando um produto maior.
+
+00:18:23.360 --> 00:18:25.140
+Acho que isso provavelmente vai combinar muito bem
+
+00:18:25.140 --> 00:18:26.260
+com o crescimento do Power BI,
+
+00:18:26.260 --> 00:18:28.600
+que deve se tornar um produto ainda maior do que é agora.
+
+00:18:29.460 --> 00:18:31.320
+Então, acho que é um desses casos.
+
+00:18:31.800 --> 00:18:34.140
+Acredito que as pessoas tenham opiniões diferentes sobre isso.
+
+00:18:34.700 --> 00:18:36.880
+Pessoalmente, sinto que ambos os produtos são ótimos,
+
+00:18:36.980 --> 00:18:37.820
+eu os usei bastante.
+
+00:18:38.100 --> 00:18:39.140
+E ainda uso os dois.
+
+00:18:39.460 --> 00:18:40.220
+E ainda uso os dois.
+
+00:18:40.760 --> 00:18:41.200
+É isso.
+
+00:18:41.760 --> 00:18:45.300
+Sim, você também é um especialista em Microsoft AI Foundry.
+
+00:18:45.620 --> 00:18:47.900
+Azure AI Foundry, AI Foundry.
+
+00:18:48.340 --> 00:18:50.580
+Azure Foundry, Azure Foundry.
+
+00:18:50.580 --> 00:18:53.000
+Não sei qual nome deveríamos escolher.
+
+00:18:53.000 --> 00:18:56.300
+Acho que cada um diz um nome diferente.
+
+00:18:57.460 --> 00:18:58.620
+Mas o que é exatamente?
+
+00:19:01.000 --> 00:19:03.420
+Bem, o Microsoft Foundry, sim, ele foi renomeado.
+
+00:19:04.020 --> 00:19:05.720
+Acho que anteriormente era Azure AI Foundry.
+
+00:19:06.060 --> 00:19:07.440
+Então, o Microsoft Foundry é como se fosse
+
+00:19:07.440 --> 00:19:08.740
+sua plataforma de AI empresarial.
+
+00:19:09.500 --> 00:19:11.320
+Se você é um desenvolvedor, engenheiro de AI,
+
+00:19:11.740 --> 00:19:13.200
+ou cientista de dados, pode usá-lo
+
+00:19:13.200 --> 00:19:15.120
+para criar aplicações em escala empresarial.
+
+00:19:15.740 --> 00:19:17.180
+Ele oferece muitas funcionalidades.
+
+00:19:17.260 --> 00:19:19.760
+Por exemplo, a ferramenta tem um catálogo de modelos.
+
+00:19:20.240 --> 00:19:21.800
+Sim, você pode ver todos os diferentes modelos
+
+00:19:21.800 --> 00:19:24.080
+que ele oferece e obter uma análise detalhada por custo,
+
+00:19:24.180 --> 00:19:27.320
+throughput, benchmarking, e assim por diante, e assim por diante.
+
+00:19:27.880 --> 00:19:30.820
+Dessa forma, você poderá ver qual modelo está com melhor desempenho
+
+00:19:30.820 --> 00:19:32.780
+ou qual é o modelo de melhor performance.
+
+00:19:33.680 --> 00:19:34.980
+Além disso, você pode criar agentes.
+
+00:19:35.520 --> 00:19:37.020
+Guardrails, memória, e também pode realizar
+
+00:19:37.020 --> 00:19:38.420
+o fine-tuning dos seus modelos.
+
+00:19:39.680 --> 00:19:42.180
+Você certamente precisará implantar um dos modelos
+
+00:19:42.180 --> 00:19:43.480
+antes de poder utilizá-lo.
+
+00:19:44.020 --> 00:19:46.960
+E ele também oferece recursos de observabilidade e rastreamento.
+
+00:19:47.860 --> 00:19:49.260
+Basicamente, é um pacote completo.
+
+00:19:49.260 --> 00:19:51.400
+Eu diria que tem muita coisa a oferecer
+
+00:19:51.400 --> 00:19:55.180
+e eu diria que o utilizei bastante
+
+00:19:55.180 --> 00:19:59.440
+e, obviamente, novas funcionalidades têm sido adicionadas.
+
+00:19:59.660 --> 00:20:02.940
+E ele está em constante crescimento.
+
+00:20:04.460 --> 00:20:06.220
+E eu acho que o produto também, se você usar,
+
+00:20:06.400 --> 00:20:08.080
+se você tentar construir com ele,
+
+00:20:08.160 --> 00:20:10.860
+você conseguirá usá-lo com bastante facilidade.
+
+00:20:11.860 --> 00:20:12.780
+Ele é muito amigável,
+
+00:20:13.180 --> 00:20:16.240
+no sentido de que você pode facilmente se atualizar
+
+00:20:16.240 --> 00:20:21.360
+para criar coisas, testar e novos recursos surgem quase todo dia.
+
+00:20:22.040 --> 00:20:23.820
+Então, basicamente, se você é um desenvolvedor
+
+00:20:23.820 --> 00:20:25.700
+ou mesmo alguém que está explorando a área,
+
+00:20:26.200 --> 00:20:27.580
+eu recomendo que você experimente,
+
+00:20:27.700 --> 00:20:30.680
+porque ajuda muito a aprender sobre como a IA pode ser implementada
+
+00:20:30.680 --> 00:20:33.360
+e como você pode criar seu próprio agente.
+
+00:20:34.160 --> 00:20:36.680
+Você pode criar seu agente e também pode avaliá-lo.
+
+00:20:36.680 --> 00:20:39.960
+Então, você tem tudo isso em um só lugar,
+
+00:20:40.180 --> 00:20:42.060
+o que eu acho muito legal.
+
+00:20:43.400 --> 00:20:43.620
+Sim.
+
+00:20:44.020 --> 00:20:49.120
+E onde o Microsoft Fabric se encaixa nessa história?
+
+00:20:50.820 --> 00:20:54.100
+Então, basicamente, quando você precisa criar uma base de conhecimento
+
+00:20:54.100 --> 00:20:55.260
+que é como se fosse os dados
+
+00:20:55.260 --> 00:20:57.540
+ou as informações que você fornece,
+
+00:20:58.260 --> 00:20:59.840
+você pode usar o Fabric IKey.
+
+00:21:00.340 --> 00:21:03.420
+Eles têm o Fabric IKey, o Work IKey, o Foundry IKey, o Fan.
+
+00:21:03.420 --> 00:21:06.960
+Então, esses três podem, de certa forma, trabalhar em colaboração
+
+00:21:06.960 --> 00:21:10.180
+e se você estiver usando ou construindo ontologias
+
+00:21:10.180 --> 00:21:11.820
+ou uma camada semântica no Fabric,
+
+00:21:11.940 --> 00:21:15.540
+você também pode usar isso em conjunto com os agentes do Foundry IKey.
+
+00:21:16.720 --> 00:21:19.440
+Basicamente, é aí que você pode fundir essas coisas.
+
+00:21:20.440 --> 00:21:22.240
+Então, eles são independentes, mas podem ser colaborativos.
+
+00:21:23.280 --> 00:21:24.620
+Pode-se dizer que sim.
+
+00:21:25.760 --> 00:21:28.300
+Acho que temos outra ferramenta, o Copilot Studio,
+
+00:21:28.300 --> 00:21:34.760
+Onde você vê a diferença do AI Foundry para o Copilot Studio?
+
+00:21:36.300 --> 00:21:40.680
+Ambas as ferramentas são ótimas, mas com o Foundry,
+
+00:21:40.800 --> 00:21:44.900
+eu descobri que sinto que uso muito e com o Copilot,
+
+00:21:45.700 --> 00:21:52.520
+diria que ambos são excelentes e possuem capacidades paralelas.
+
+00:21:52.520 --> 00:21:57.500
+Mas, por exemplo, criar o Foundry IKey, para mim, pessoalmente,
+
+00:21:57.840 --> 00:21:59.400
+tem sido muito fácil e útil,
+
+00:21:59.560 --> 00:22:03.000
+porque grande parte da criação dessas aplicações
+
+00:22:03.000 --> 00:22:09.800
+envolve usar dados de forma eficaz em um sentido mais amplo.
+
+00:22:11.240 --> 00:22:13.400
+Então, acho que, ao entender esses modelos,
+
+00:22:13.520 --> 00:22:16.120
+ganham muito mais capacidade para utilizar essas ferramentas.
+
+00:22:16.120 --> 00:22:23.640
+Você acha que o AI Foundry também é para pequenas e médias empresas
+
+00:22:23.640 --> 00:22:26.460
+ou é um produto para grandes empresas?
+
+00:22:28.780 --> 00:22:29.520
+Tipo, ok.
+
+00:22:30.220 --> 00:22:30.960
+Um segundo.
+
+00:22:31.980 --> 00:22:32.580
+Me dá um segundo.
+
+00:22:32.900 --> 00:22:33.200
+Então?
+
+00:22:35.540 --> 00:22:36.020
+Desculpa.
+
+00:22:36.980 --> 00:22:40.630
+Então, acho que o Microsoft Foundry é, obviamente,
+
+00:22:40.810 --> 00:22:42.430
+mais voltado para a AI empresarial
+
+00:22:42.430 --> 00:22:44.050
+e ajuda, basicamente, a garantir.
+
+00:22:44.210 --> 00:22:46.750
+Ele cria ou te dá todas as capacidades que você precisa.
+
+00:22:46.750 --> 00:22:52.280
+E, tipo, quando falamos, por exemplo,
+
+00:22:52.600 --> 00:22:54.540
+de quando você constrói o Foundry IKey,
+
+00:22:54.620 --> 00:22:57.640
+você também pode implementar o Azure AI Search no back-end
+
+00:22:57.640 --> 00:23:00.840
+ou pode implementar, por exemplo, coisas como o Workday IKey
+
+00:23:00.840 --> 00:23:03.960
+e também criar capacidades adicionais nisso.
+
+00:23:05.220 --> 00:23:06.440
+Então, acho que se você tentar construir,
+
+00:23:06.560 --> 00:23:07.720
+tipo, hoje existem duas coisas.
+
+00:23:08.260 --> 00:23:11.100
+Existem ferramentas e existe o seu tipo de base de conhecimento.
+
+00:23:11.600 --> 00:23:13.880
+Na seção de ferramentas, você só consegue fazer upload de arquivos.
+
+00:23:14.480 --> 00:23:15.480
+Então, é rápido e mais ágil.
+
+00:23:15.920 --> 00:23:17.800
+Mas se você está construindo um agente empresarial,
+
+00:23:17.800 --> 00:23:19.800
+precisará de uma base de conhecimento mais sólida.
+
+00:23:20.140 --> 00:23:21.200
+E nessas capacidades,
+
+00:23:21.740 --> 00:23:24.960
+é importante garantir que você tenha um conjunto maior de dados.
+
+00:23:25.640 --> 00:23:27.500
+Você pode organizar os dados efetivamente
+
+00:23:27.500 --> 00:23:29.640
+e garantir que eles possam ser usados
+
+00:23:29.640 --> 00:23:31.520
+dentro da sua aplicação com eficiência.
+
+00:23:32.460 --> 00:23:33.880
+Então, não importa qual você use,
+
+00:23:34.000 --> 00:23:35.920
+desde que tenha construído as ontologias
+
+00:23:35.920 --> 00:23:37.820
+de forma semanticamente eficaz,
+
+00:23:37.900 --> 00:23:39.600
+isso deve ser capaz de se conectar
+
+00:23:39.600 --> 00:23:41.360
+à ferramenta principal.
+
+00:23:42.320 --> 00:23:44.280
+Então, essencialmente, isso torna o seu trabalho muito mais fácil.
+
+00:23:44.640 --> 00:23:46.160
+Mas, sim, esse é um processo, sabe?
+
+00:23:46.160 --> 00:23:48.280
+Construir isso, você terá que saber quais são os seus dados
+
+00:23:48.280 --> 00:23:50.300
+e o que quer fornecer versus o que não quer fornecer
+
+00:23:50.300 --> 00:23:51.400
+versus o que não quer fornecer.
+
+00:23:53.480 --> 00:23:57.740
+E que tipo de modelos estão disponíveis no AI Foundry?
+
+00:23:59.180 --> 00:24:00.180
+Eu diria que tem muitos.
+
+00:24:00.740 --> 00:24:03.580
+Acho que ontem vi que provavelmente havia mais de 180 modelos.
+
+00:24:04.040 --> 00:24:04.800
+Ou algo assim.
+
+00:24:05.500 --> 00:24:06.980
+Então, ele tem basicamente desde Cloud,
+
+00:24:07.700 --> 00:24:08.980
+até Cloud Ops, Cloud Sonnet.
+
+00:24:08.980 --> 00:24:11.340
+Ele também tem o Fable,
+
+00:24:11.560 --> 00:24:13.040
+que, bem, veio e foi embora
+
+00:24:13.040 --> 00:24:14.660
+por todos os motivos conhecidos.
+
+00:24:16.360 --> 00:24:18.520
+Tem o Brock e também, tipo, o Mistral.
+
+00:24:19.500 --> 00:24:21.620
+Basicamente, todos os modelos mais recentes,
+
+00:24:21.700 --> 00:24:22.480
+todos os modelos GPT,
+
+00:24:22.540 --> 00:24:24.600
+ele tem o 4.1, 5, 4.0.
+
+00:24:25.120 --> 00:24:25.840
+Basicamente tudo.
+
+00:24:27.020 --> 00:24:28.880
+Mas acho que, veja, o ponto é que muita gente acha
+
+00:24:28.880 --> 00:24:30.540
+que precisa usar o modelo mais recente
+
+00:24:30.540 --> 00:24:31.780
+para construir suas aplicações,
+
+00:24:31.880 --> 00:24:33.160
+mas acho super importante entender
+
+00:24:33.160 --> 00:24:35.400
+que você não precisa necessariamente
+
+00:24:35.400 --> 00:24:36.840
+o tempo todo do modelo mais novo
+
+00:24:36.840 --> 00:24:38.020
+se for fazer um ajuste fino
+
+00:24:38.020 --> 00:24:39.320
+ou se for fazer um ajuste fino
+
+00:24:39.320 --> 00:24:41.200
+ou se for construir, digamos, um RAG para ele, certo?
+
+00:24:41.500 --> 00:24:42.780
+Então, você precisa ter certeza
+
+00:24:42.780 --> 00:24:46.120
+de qual custo está disposto a pagar por uma aplicação
+
+00:24:46.120 --> 00:24:48.720
+e então decidir qual modelo quer usar para construí-la.
+
+00:24:49.560 --> 00:24:51.300
+E a segunda coisa que você também vai querer garantir
+
+00:24:51.300 --> 00:24:53.080
+é quais dados usará para fazer o ajuste fino
+
+00:24:53.080 --> 00:24:54.340
+ou construir a aplicação de RAG.
+
+00:24:55.340 --> 00:24:56.480
+Eu acho isso importante.
+
+00:24:57.060 --> 00:24:58.300
+Eu sei que algumas pessoas também
+
+00:24:58.300 --> 00:25:00.280
+dizem que RAG morreu por causa
+
+00:25:00.280 --> 00:25:02.340
+das janelas de contexto maiores disponíveis,
+
+00:25:02.780 --> 00:25:04.100
+mas eu acho que sim, quero dizer,
+
+00:25:04.480 --> 00:25:05.800
+se você não tiver uma abordagem melhor,
+
+00:25:05.800 --> 00:25:07.900
+então sim, você pode fazer algo a respeito.
+
+00:25:10.310 --> 00:25:10.570
+Sim.
+
+00:25:11.190 --> 00:25:13.310
+Eu acho que muitas pessoas agora, sim,
+
+00:25:13.550 --> 00:25:14.210
+estão usando...
+
+00:25:15.050 --> 00:25:16.550
+Eu descobri usando o IA,
+
+00:25:17.910 --> 00:25:20.290
+mas também temos essas coisas
+
+00:25:20.290 --> 00:25:21.310
+de Azure Machine Learning
+
+00:25:21.310 --> 00:25:23.790
+e, não sei, busca vetorial faz sentido,
+
+00:25:23.930 --> 00:25:26.210
+especialmente para empresas verem
+
+00:25:26.970 --> 00:25:30.450
+onde gasto, digamos, tokens caros
+
+00:25:30.450 --> 00:25:32.290
+e onde posso usar outras coisas
+
+00:25:32.290 --> 00:25:33.470
+como busca vetorial.
+
+00:25:33.470 --> 00:25:34.470
+Sim.
+
+00:25:36.110 --> 00:25:36.590
+Ok.
+
+00:25:37.490 --> 00:25:39.850
+Como você acha que o AI Foundry
+
+00:25:39.850 --> 00:25:41.350
+evoluirá nos próximos meses?
+
+00:25:46.000 --> 00:25:48.080
+Quer dizer, está em constante evolução.
+
+00:25:48.580 --> 00:25:49.880
+Obviamente, acho que novos modelos
+
+00:25:49.880 --> 00:25:50.860
+continuarão surgindo,
+
+00:25:50.980 --> 00:25:53.020
+então isso sempre estará aqui, com certeza.
+
+00:25:53.940 --> 00:25:54.940
+Então, acho que essa é uma coisa
+
+00:25:54.940 --> 00:25:56.020
+que vai estar presente.
+
+00:25:57.400 --> 00:25:59.180
+Depois, acho que o gerenciamento de memória.
+
+00:25:59.280 --> 00:25:59.920
+Porque você sabe,
+
+00:26:00.000 --> 00:26:01.280
+seus agentes não conseguem trabalhar
+
+00:26:01.280 --> 00:26:02.120
+de forma eficaz.
+
+00:26:02.120 --> 00:26:06.360
+Então, isso é algo que provavelmente
+
+00:26:06.360 --> 00:26:07.420
+virá ao longo do caminho,
+
+00:26:07.580 --> 00:26:08.500
+porque isso realmente,
+
+00:26:09.040 --> 00:26:11.440
+eu diria que é uma mudança de jogo também,
+
+00:26:11.600 --> 00:26:12.260
+de certa forma,
+
+00:26:12.360 --> 00:26:13.980
+porque esse IA não lembra de nada
+
+00:26:13.980 --> 00:26:14.940
+da sua conversa anterior,
+
+00:26:15.120 --> 00:26:17.540
+então acho que seria uma daquelas coisas
+
+00:26:17.540 --> 00:26:19.460
+que reinicia toda vez.
+
+00:26:20.840 --> 00:26:22.120
+Então, não é adaptável, de certa forma.
+
+00:26:22.460 --> 00:26:23.640
+Portanto, é necessário lembrar
+
+00:26:23.640 --> 00:26:24.440
+de todas as coisas
+
+00:26:24.440 --> 00:26:26.320
+que você basicamente pediu anteriormente.
+
+00:26:27.000 --> 00:26:28.160
+Então, digamos que hoje você
+
+00:26:28.160 --> 00:26:29.940
+seja trabalhando no setor público,
+
+00:26:30.060 --> 00:26:31.200
+você quer pagar seu imposto
+
+00:26:31.200 --> 00:26:32.860
+e talvez você seja uma pessoa física
+
+00:26:32.860 --> 00:26:35.280
+e se seus dados
+
+00:26:35.280 --> 00:26:36.280
+não forem fornecidos,
+
+00:26:36.560 --> 00:26:37.240
+ela não pode te dar
+
+00:26:37.240 --> 00:26:38.500
+os detalhes corretos da conta
+
+00:26:38.500 --> 00:26:39.400
+ou como pagar, por exemplo,
+
+00:26:39.440 --> 00:26:39.960
+seu imposto
+
+00:26:39.960 --> 00:26:41.180
+ou se você quer um reembolso
+
+00:26:41.180 --> 00:26:41.820
+desse imposto.
+
+00:26:43.200 --> 00:26:44.720
+Então, é super importante entender
+
+00:26:44.720 --> 00:26:45.720
+que isso seria algo
+
+00:26:45.720 --> 00:26:48.000
+que pode realmente mudar as coisas.
+
+00:26:49.760 --> 00:26:50.620
+Acho que é uma grande parte
+
+00:26:50.620 --> 00:26:52.440
+também da engenharia de contexto
+
+00:26:52.440 --> 00:26:53.520
+que foi, acho que o termo
+
+00:26:53.520 --> 00:26:54.360
+surgiu lá atrás,
+
+00:26:54.360 --> 00:26:56.740
+em 2023, início de 2024,
+
+00:26:57.020 --> 00:26:57.420
+eu diria.
+
+00:26:58.780 --> 00:26:59.980
+Mas agora ele cresceu muito
+
+00:26:59.980 --> 00:27:00.900
+e se tornou uma parte
+
+00:27:00.900 --> 00:27:01.820
+super importante.
+
+00:27:03.100 --> 00:27:04.320
+E eu também tenho ouvido
+
+00:27:04.320 --> 00:27:05.200
+muito sobre, tipo,
+
+00:27:05.720 --> 00:27:06.960
+engenharia de proteção,
+
+00:27:07.440 --> 00:27:08.380
+que é algo que as pessoas
+
+00:27:08.380 --> 00:27:09.860
+estão discutindo agora
+
+00:27:09.860 --> 00:27:11.100
+e acho que esta é uma das áreas
+
+00:27:11.100 --> 00:27:11.860
+que, com certeza,
+
+00:27:12.280 --> 00:27:14.120
+vai crescer com o passar do tempo.
+
+00:27:17.550 --> 00:27:18.470
+E qual o papel
+
+00:27:18.470 --> 00:27:19.210
+a segurança
+
+00:27:19.210 --> 00:27:20.330
+e a conformidade?
+
+00:27:20.650 --> 00:27:21.290
+Desempenho dentro
+
+00:27:21.290 --> 00:27:22.010
+da AI Foundry?
+
+00:27:22.110 --> 00:27:22.810
+Ou será que é
+
+00:27:22.810 --> 00:27:23.990
+dentro da
+
+00:27:23.990 --> 00:27:25.850
+AI Foundry?
+
+00:27:25.850 --> 00:27:28.750
+Obviamente, você pode criar
+
+00:27:28.750 --> 00:27:29.330
+guardrails.
+
+00:27:29.850 --> 00:27:30.790
+Eu vejo muitas pessoas
+
+00:27:30.790 --> 00:27:32.030
+falando sobre guardrails,
+
+00:27:32.150 --> 00:27:33.650
+mas muitas não entendem
+
+00:27:33.650 --> 00:27:35.170
+ou não sabem exatamente
+
+00:27:35.170 --> 00:27:36.830
+o que isso significa.
+
+00:27:38.750 --> 00:27:39.790
+Então, os guardrails,
+
+00:27:39.870 --> 00:27:40.430
+basicamente,
+
+00:27:40.910 --> 00:27:41.990
+protegem e garantem
+
+00:27:41.990 --> 00:27:42.670
+que o seu agente
+
+00:27:42.670 --> 00:27:43.410
+não tenha nenhum
+
+00:27:43.410 --> 00:27:45.210
+comportamento inesperado,
+
+00:27:45.290 --> 00:27:45.590
+certo?
+
+00:27:45.590 --> 00:27:47.670
+Esse é realmente
+
+00:27:47.670 --> 00:27:48.770
+o propósito de um guardrail.
+
+00:27:49.970 --> 00:27:50.530
+Por padrão,
+
+00:27:50.950 --> 00:27:51.710
+no Foundry existem
+
+00:27:51.710 --> 00:27:52.990
+alguns guardrails integrados,
+
+00:27:53.090 --> 00:27:54.010
+mas você pode, obviamente,
+
+00:27:54.010 --> 00:27:54.870
+criar novos.
+
+00:27:56.190 --> 00:27:56.930
+Por exemplo,
+
+00:27:57.070 --> 00:27:58.130
+se a sua aplicação
+
+00:27:58.130 --> 00:27:59.410
+não precisa
+
+00:27:59.410 --> 00:28:00.670
+de um tipo específico
+
+00:28:00.670 --> 00:28:01.430
+de conteúdo
+
+00:28:01.430 --> 00:28:02.690
+ou material protegido
+
+00:28:02.690 --> 00:28:03.870
+ou algo como
+
+00:28:03.870 --> 00:28:05.050
+dados sensíveis,
+
+00:28:07.430 --> 00:28:08.470
+isso ajuda a garantir
+
+00:28:08.470 --> 00:28:10.190
+que esta aplicação específica
+
+00:28:10.190 --> 00:28:11.590
+não contorne essas coisas.
+
+00:28:12.590 --> 00:28:13.030
+Não deveria,
+
+00:28:13.070 --> 00:28:13.550
+mas vamos encontrar
+
+00:28:13.550 --> 00:28:14.230
+uma maneira de lidar
+
+00:28:14.230 --> 00:28:14.770
+com essas questões.
+
+00:28:15.150 --> 00:28:15.790
+Ou, por exemplo,
+
+00:28:15.790 --> 00:28:16.550
+se você inseriu
+
+00:28:16.550 --> 00:28:17.610
+alguns dados PA,
+
+00:28:18.170 --> 00:28:19.210
+que a maioria não faria,
+
+00:28:19.310 --> 00:28:20.090
+mas, digamos que,
+
+00:28:20.290 --> 00:28:21.150
+hipoteticamente,
+
+00:28:21.230 --> 00:28:22.090
+você tenha feito,
+
+00:28:22.850 --> 00:28:23.930
+como ele vai gerenciar isso?
+
+00:28:23.930 --> 00:28:25.750
+Eu acho que os guardrails
+
+00:28:25.750 --> 00:28:26.990
+garantem que existam
+
+00:28:26.990 --> 00:28:28.290
+limites controlados
+
+00:28:28.290 --> 00:28:29.210
+para que sua aplicação
+
+00:28:29.210 --> 00:28:30.650
+não apresente
+
+00:28:30.650 --> 00:28:31.350
+comportamentos
+
+00:28:31.350 --> 00:28:32.330
+não intencionais.
+
+00:28:33.390 --> 00:28:34.130
+Há também uma opção
+
+00:28:34.130 --> 00:28:34.930
+para criar o Red Team.
+
+00:28:35.330 --> 00:28:36.930
+Você pode criar um Red Team
+
+00:28:36.930 --> 00:28:37.910
+para fazer um teste
+
+00:28:37.910 --> 00:28:38.550
+de estresse
+
+00:28:38.550 --> 00:28:39.410
+no seu agente
+
+00:28:39.410 --> 00:28:40.810
+criando cenários
+
+00:28:40.810 --> 00:28:41.550
+para testar
+
+00:28:41.550 --> 00:28:43.010
+quando ele vai falhar.
+
+00:28:44.550 --> 00:28:45.710
+Uma coisa que eu sempre digo
+
+00:28:45.710 --> 00:28:46.790
+é que devemos realizar,
+
+00:28:47.090 --> 00:28:47.370
+ou melhor,
+
+00:28:47.430 --> 00:28:48.410
+as pessoas devem realizar
+
+00:28:48.410 --> 00:28:49.990
+o máximo de testes negativos
+
+00:28:49.990 --> 00:28:51.210
+ao construir isso,
+
+00:28:51.390 --> 00:28:52.410
+simplesmente porque isso
+
+00:28:52.410 --> 00:28:53.610
+garante que,
+
+00:28:54.170 --> 00:28:55.410
+em qualquer situação possível,
+
+00:28:55.530 --> 00:28:56.210
+ele se comporte
+
+00:28:56.210 --> 00:28:57.530
+exatamente como deveria.
+
+00:28:58.510 --> 00:28:59.830
+Ele não deveria dizer sim
+
+00:28:59.830 --> 00:29:01.710
+quando a resposta correta
+
+00:29:01.710 --> 00:29:02.170
+for não.
+
+00:29:02.950 --> 00:29:03.450
+Isso garante
+
+00:29:03.450 --> 00:29:04.490
+que você esteja testando
+
+00:29:04.490 --> 00:29:05.210
+proativamente
+
+00:29:05.210 --> 00:29:06.630
+sem esperar que outra pessoa
+
+00:29:06.630 --> 00:29:08.030
+lhe aponte as falhas.
+
+00:29:09.230 --> 00:29:09.710
+Então imagine
+
+00:29:09.710 --> 00:29:10.730
+que você cria um produto,
+
+00:29:11.130 --> 00:29:11.390
+certo?
+
+00:29:11.830 --> 00:29:12.690
+Você é uma empresa,
+
+00:29:12.810 --> 00:29:13.690
+apresenta ao cliente
+
+00:29:13.690 --> 00:29:14.590
+e eles o testam.
+
+00:29:15.090 --> 00:29:16.270
+Se eles encontrarem falhas
+
+00:29:16.270 --> 00:29:16.770
+por você,
+
+00:29:17.230 --> 00:29:18.050
+talvez não fiquem
+
+00:29:18.050 --> 00:29:19.210
+convencidos mesmo
+
+00:29:19.210 --> 00:29:20.250
+que você as corrija
+
+00:29:20.250 --> 00:29:21.330
+porque na mente deles
+
+00:29:21.330 --> 00:29:22.030
+eles pensam,
+
+00:29:22.110 --> 00:29:23.610
+não sei se é algo
+
+00:29:23.610 --> 00:29:24.610
+em que quero investir.
+
+00:29:25.150 --> 00:29:25.470
+É.
+
+00:29:26.210 --> 00:29:26.610
+Então,
+
+00:29:26.950 --> 00:29:28.210
+é uma atitude proativa também
+
+00:29:28.210 --> 00:29:29.190
+verificar essas coisas
+
+00:29:29.190 --> 00:29:29.910
+e testar o máximo
+
+00:29:29.910 --> 00:29:30.870
+de cenários possível
+
+00:29:30.870 --> 00:29:31.770
+para garantir que,
+
+00:29:31.990 --> 00:29:32.130
+ok,
+
+00:29:32.270 --> 00:29:34.150
+fiz a minha devida diligência
+
+00:29:34.150 --> 00:29:35.050
+sobre isso.
+
+00:29:35.610 --> 00:29:36.550
+Eu sei que esses cenários
+
+00:29:36.550 --> 00:29:37.270
+vão falhar,
+
+00:29:37.950 --> 00:29:38.870
+esse cenário vai funcionar.
+
+00:29:39.210 --> 00:29:40.050
+Então você já conhece
+
+00:29:40.050 --> 00:29:41.090
+todos os prós e contras
+
+00:29:41.090 --> 00:29:41.690
+do seu produto
+
+00:29:41.690 --> 00:29:42.150
+e, digamos,
+
+00:29:42.310 --> 00:29:43.690
+sabe como corrigi-los futuramente
+
+00:29:43.690 --> 00:29:44.630
+porque, caso contrário,
+
+00:29:44.850 --> 00:29:46.070
+você não os identificará.
+
+00:29:46.630 --> 00:29:47.330
+Então, sim,
+
+00:29:47.410 --> 00:29:48.070
+acho que esta é mais
+
+00:29:48.070 --> 00:29:48.890
+uma área interessante
+
+00:29:48.890 --> 00:29:50.250
+onde você tem que praticar
+
+00:29:50.250 --> 00:29:51.770
+como uma IA responsável,
+
+00:29:52.150 --> 00:29:53.630
+onde você não está apenas
+
+00:29:53.630 --> 00:29:55.070
+construindo algo,
+
+00:29:55.610 --> 00:29:56.990
+mas também construindo algo
+
+00:29:56.990 --> 00:29:58.670
+que é efetivamente útil.
+
+00:30:02.860 --> 00:30:03.100
+Bem,
+
+00:30:03.200 --> 00:30:03.740
+acho que
+
+00:30:03.740 --> 00:30:05.560
+gastamos muito,
+
+00:30:05.660 --> 00:30:06.060
+não sei,
+
+00:30:06.540 --> 00:30:07.460
+dinheiro em IA,
+
+00:30:07.780 --> 00:30:08.280
+em tokens,
+
+00:30:08.420 --> 00:30:09.440
+em construir IA,
+
+00:30:09.700 --> 00:30:10.060
+em IA,
+
+00:30:14.040 --> 00:30:15.120
+também segurança
+
+00:30:15.120 --> 00:30:16.380
+e todos os outros custos
+
+00:30:16.380 --> 00:30:16.940
+e muitas vezes
+
+00:30:16.940 --> 00:30:18.680
+o CFO aparece e pergunta,
+
+00:30:18.900 --> 00:30:19.060
+sim,
+
+00:30:19.260 --> 00:30:19.940
+qual é o retorno
+
+00:30:19.940 --> 00:30:20.840
+sobre o investimento?
+
+00:30:20.840 --> 00:30:25.740
+Existe
+
+00:30:25.740 --> 00:30:27.700
+ou você tem alguma dica
+
+00:30:27.700 --> 00:30:28.640
+de como as empresas
+
+00:30:28.640 --> 00:30:30.420
+podem elevar o ROE
+
+00:30:30.420 --> 00:30:31.440
+dos investimentos em IA?
+
+00:30:32.860 --> 00:30:34.180
+Essa é uma boa pergunta.
+
+00:30:34.920 --> 00:30:35.420
+Acho que muita gente
+
+00:30:35.420 --> 00:30:36.160
+está discutindo isso agora,
+
+00:30:36.260 --> 00:30:36.720
+tenho certeza
+
+00:30:36.720 --> 00:30:37.620
+de que alguém já deve
+
+00:30:37.620 --> 00:30:38.520
+ter escrito um post
+
+00:30:38.520 --> 00:30:39.700
+no LinkedIn sobre isso
+
+00:30:39.700 --> 00:30:40.740
+enquanto falamos.
+
+00:30:41.640 --> 00:30:42.440
+Acho que sim, veja.
+
+00:30:42.940 --> 00:30:44.180
+Nos investimentos em IA,
+
+00:30:44.980 --> 00:30:45.980
+todo mundo quer usar IA
+
+00:30:45.980 --> 00:30:47.180
+porque sabe que é algo
+
+00:30:47.180 --> 00:30:47.840
+que vai tornar
+
+00:30:47.840 --> 00:30:49.160
+nosso trabalho
+
+00:30:49.160 --> 00:30:50.440
+talvez mais fácil,
+
+00:30:50.780 --> 00:30:52.160
+nos tornar mais produtivos
+
+00:30:52.160 --> 00:30:53.760
+e assim por diante.
+
+00:30:56.200 --> 00:30:56.820
+Quando falamos
+
+00:30:56.820 --> 00:30:57.740
+sobre usar IA,
+
+00:30:57.920 --> 00:30:58.800
+muitas vezes as pessoas
+
+00:30:58.800 --> 00:30:59.580
+não sabem onde
+
+00:30:59.580 --> 00:31:00.400
+querem usar a IA.
+
+00:31:01.980 --> 00:31:02.300
+Tipo,
+
+00:31:02.500 --> 00:31:02.980
+qual o problema
+
+00:31:02.980 --> 00:31:03.420
+que eu estou tentando
+
+00:31:03.420 --> 00:31:04.260
+resolver com essa IA
+
+00:31:04.260 --> 00:31:05.460
+como ferramenta disponível
+
+00:31:05.460 --> 00:31:05.760
+para mim
+
+00:31:05.760 --> 00:31:06.340
+como esse modelo
+
+00:31:06.340 --> 00:31:07.160
+de linguagem grande?
+
+00:31:09.270 --> 00:31:09.630
+Porque,
+
+00:31:10.150 --> 00:31:11.330
+digamos que você seja
+
+00:31:11.330 --> 00:31:12.210
+uma empresa
+
+00:31:12.210 --> 00:31:12.870
+que tem um grande
+
+00:31:12.870 --> 00:31:13.990
+centro de atendimento
+
+00:31:13.990 --> 00:31:15.050
+ao cliente
+
+00:31:15.050 --> 00:31:15.930
+ou algo parecido,
+
+00:31:16.410 --> 00:31:16.930
+provavelmente
+
+00:31:16.930 --> 00:31:17.550
+seu trabalho
+
+00:31:17.550 --> 00:31:18.130
+é garantir
+
+00:31:18.130 --> 00:31:19.270
+que as consultas básicas
+
+00:31:19.270 --> 00:31:20.650
+sejam atendidas
+
+00:31:20.650 --> 00:31:21.490
+pela IA
+
+00:31:21.490 --> 00:31:22.050
+e talvez
+
+00:31:22.050 --> 00:31:23.030
+para consultas
+
+00:31:23.030 --> 00:31:24.070
+muito complicadas
+
+00:31:24.070 --> 00:31:25.090
+e cheias de nuances
+
+00:31:25.090 --> 00:31:26.130
+eu traga
+
+00:31:26.130 --> 00:31:27.030
+meu agente humano.
+
+00:31:28.390 --> 00:31:28.850
+Digamos que esse
+
+00:31:28.850 --> 00:31:29.270
+é o seu caso.
+
+00:31:29.730 --> 00:31:30.310
+Agora você está
+
+00:31:30.310 --> 00:31:31.170
+tentando economizar
+
+00:31:31.170 --> 00:31:32.450
+tempo na chamada?
+
+00:31:32.770 --> 00:31:33.250
+Talvez.
+
+00:31:34.850 --> 00:31:35.710
+Basicamente é aí
+
+00:31:35.710 --> 00:31:36.490
+que você precisa ver
+
+00:31:36.490 --> 00:31:37.610
+onde pode resolver
+
+00:31:37.610 --> 00:31:38.150
+o problema
+
+00:31:38.150 --> 00:31:39.130
+e como garantir
+
+00:31:39.130 --> 00:31:39.830
+que a IA
+
+00:31:39.830 --> 00:31:41.250
+seja efetivamente útil.
+
+00:31:41.450 --> 00:31:42.430
+Porque pode ser
+
+00:31:42.430 --> 00:31:43.310
+que um desses casos
+
+00:31:43.310 --> 00:31:44.590
+não seja o uso certo
+
+00:31:44.590 --> 00:31:46.370
+para implementar a IA.
+
+00:31:47.710 --> 00:31:48.150
+Então,
+
+00:31:48.230 --> 00:31:48.550
+acho que tudo
+
+00:31:48.550 --> 00:31:49.430
+começa identificando
+
+00:31:49.430 --> 00:31:50.270
+o caso de uso certo
+
+00:31:50.270 --> 00:31:50.950
+em primeiro lugar
+
+00:31:50.950 --> 00:31:51.910
+e depois
+
+00:31:51.910 --> 00:31:52.990
+entendendo qual é
+
+00:31:52.990 --> 00:31:53.570
+o custo atual
+
+00:31:53.570 --> 00:31:54.150
+que estou pagando
+
+00:31:54.150 --> 00:31:55.690
+pelo mesmo fluxo
+
+00:31:55.690 --> 00:31:56.270
+de trabalho
+
+00:31:56.270 --> 00:31:57.010
+ou processo
+
+00:31:57.010 --> 00:31:58.250
+versus o que acho
+
+00:31:58.250 --> 00:31:58.490
+que a IA
+
+00:31:58.490 --> 00:31:59.370
+pode fazer por mim.
+
+00:32:00.630 --> 00:32:01.110
+E então
+
+00:32:01.110 --> 00:32:01.710
+começa a ser
+
+00:32:01.710 --> 00:32:02.530
+obviamente um pouco
+
+00:32:02.530 --> 00:32:03.070
+realista
+
+00:32:03.070 --> 00:32:03.970
+sobre a comparação
+
+00:32:03.970 --> 00:32:04.290
+de que
+
+00:32:04.290 --> 00:32:05.010
+ok,
+
+00:32:05.130 --> 00:32:05.390
+por exemplo,
+
+00:32:05.450 --> 00:32:05.790
+estou pagando
+
+00:32:05.790 --> 00:32:06.770
+X milhões de libras
+
+00:32:06.770 --> 00:32:07.190
+aqui
+
+00:32:07.190 --> 00:32:08.590
+se eu não pagar
+
+00:32:08.590 --> 00:32:09.050
+isso e mover
+
+00:32:09.050 --> 00:32:09.570
+esse investimento
+
+00:32:09.570 --> 00:32:09.890
+para cá
+
+00:32:09.890 --> 00:32:10.350
+isso me dará
+
+00:32:10.350 --> 00:32:10.910
+retorno sobre
+
+00:32:10.910 --> 00:32:11.390
+o investimento
+
+00:32:11.390 --> 00:32:12.110
+a longo prazo?
+
+00:32:13.730 --> 00:32:14.330
+E também
+
+00:32:14.330 --> 00:32:15.150
+deve ser pensado
+
+00:32:15.150 --> 00:32:16.030
+não apenas
+
+00:32:16.030 --> 00:32:17.070
+como o retorno
+
+00:32:17.070 --> 00:32:18.250
+virá em um ou dois meses
+
+00:32:18.250 --> 00:32:19.190
+talvez tenha um plano
+
+00:32:19.190 --> 00:32:20.030
+de em quanto tempo
+
+00:32:20.030 --> 00:32:20.670
+você acha
+
+00:32:20.670 --> 00:32:21.090
+que pode
+
+00:32:21.090 --> 00:32:21.610
+recuperar
+
+00:32:21.610 --> 00:32:22.430
+esse dinheiro
+
+00:32:22.430 --> 00:32:23.890
+por exemplo
+
+00:32:23.890 --> 00:32:24.850
+não é como se
+
+00:32:24.850 --> 00:32:25.410
+em um mês
+
+00:32:25.410 --> 00:32:25.870
+você fosse ter
+
+00:32:25.870 --> 00:32:26.310
+todo o retorno
+
+00:32:26.310 --> 00:32:26.810
+do investimento
+
+00:32:26.810 --> 00:32:27.070
+certo?
+
+00:32:27.530 --> 00:32:28.210
+Depende de quão
+
+00:32:28.210 --> 00:32:28.990
+grande ou pequeno
+
+00:32:28.990 --> 00:32:30.250
+é o investimento
+
+00:32:30.250 --> 00:32:30.650
+nisso
+
+00:32:30.650 --> 00:32:31.890
+e acho que
+
+00:32:31.890 --> 00:32:32.190
+obviamente
+
+00:32:32.190 --> 00:32:32.830
+a partir disso
+
+00:32:32.830 --> 00:32:34.130
+começa a sua fase
+
+00:32:34.130 --> 00:32:35.090
+de desenvolvimento
+
+00:32:35.090 --> 00:32:35.750
+do produto
+
+00:32:35.750 --> 00:32:38.070
+então nessa fase
+
+00:32:38.070 --> 00:32:38.730
+de desenvolvimento
+
+00:32:38.730 --> 00:32:39.330
+você tem
+
+00:32:39.330 --> 00:32:40.090
+o que fazer
+
+00:32:40.090 --> 00:32:40.770
+como eu disse
+
+00:32:40.770 --> 00:32:41.750
+um design robusto
+
+00:32:41.750 --> 00:32:42.310
+que atenda
+
+00:32:42.310 --> 00:32:43.190
+a esse investimento
+
+00:32:43.190 --> 00:32:44.310
+que você está construindo
+
+00:32:44.310 --> 00:32:45.970
+e a partir
+
+00:32:45.970 --> 00:32:46.570
+daí
+
+00:32:46.570 --> 00:32:47.210
+você tem que
+
+00:32:47.210 --> 00:32:47.990
+começar a pensar
+
+00:32:47.990 --> 00:32:48.290
+ok,
+
+00:32:48.410 --> 00:32:48.990
+agora consigo
+
+00:32:48.990 --> 00:32:49.610
+ver que existe
+
+00:32:49.610 --> 00:32:50.490
+a possibilidade
+
+00:32:50.490 --> 00:32:51.050
+de que essa
+
+00:32:51.050 --> 00:32:51.370
+IA
+
+00:32:51.370 --> 00:32:51.990
+digamos
+
+00:32:51.990 --> 00:32:52.830
+me economize
+
+00:32:52.830 --> 00:32:53.690
+30%
+
+00:32:53.690 --> 00:32:54.650
+investimento
+
+00:32:54.650 --> 00:32:54.950
+que eu estava
+
+00:32:54.950 --> 00:32:55.690
+fazendo no processo
+
+00:32:55.690 --> 00:32:57.210
+versus o processo
+
+00:32:57.210 --> 00:32:57.430
+B
+
+00:32:57.430 --> 00:32:58.030
+então
+
+00:32:58.030 --> 00:32:58.690
+acho que é uma
+
+00:32:58.690 --> 00:32:59.390
+questão de que
+
+00:32:59.390 --> 00:33:00.750
+o retorno
+
+00:33:00.750 --> 00:33:01.450
+virá
+
+00:33:01.450 --> 00:33:02.950
+em algum momento
+
+00:33:02.950 --> 00:33:04.390
+então acho que
+
+00:33:04.390 --> 00:33:04.910
+o entender
+
+00:33:04.910 --> 00:33:05.390
+se o retorno
+
+00:33:05.390 --> 00:33:06.030
+virá também
+
+00:33:06.030 --> 00:33:06.790
+é a chave
+
+00:33:06.790 --> 00:33:07.850
+não vai ser
+
+00:33:07.850 --> 00:33:08.190
+como se
+
+00:33:08.190 --> 00:33:08.630
+Emmanuel fosse
+
+00:33:08.630 --> 00:33:09.110
+ter todo
+
+00:33:09.110 --> 00:33:09.710
+sabe,
+
+00:33:09.790 --> 00:33:10.510
+valor de volta
+
+00:33:10.510 --> 00:33:11.370
+ou talvez
+
+00:33:11.370 --> 00:33:12.210
+em um mês
+
+00:33:12.210 --> 00:33:14.070
+então essa é a questão
+
+00:33:14.070 --> 00:33:14.770
+identificar o caso
+
+00:33:14.770 --> 00:33:15.350
+de uso correto
+
+00:33:15.350 --> 00:33:16.290
+acho que essas
+
+00:33:16.290 --> 00:33:17.210
+são as 4 ou 5
+
+00:33:17.210 --> 00:33:17.810
+coisas que são
+
+00:33:17.810 --> 00:33:18.510
+super importantes
+
+00:33:18.510 --> 00:33:19.150
+quando você é uma
+
+00:33:19.150 --> 00:33:19.710
+organização
+
+00:33:19.710 --> 00:33:20.970
+tentando implementar
+
+00:33:20.970 --> 00:33:21.510
+IAA
+
+00:33:21.510 --> 00:33:22.770
+então sim
+
+00:33:22.770 --> 00:33:23.670
+também ter uma
+
+00:33:23.670 --> 00:33:24.830
+ótima equipe certa
+
+00:33:24.830 --> 00:33:25.550
+porque ter as pessoas
+
+00:33:25.550 --> 00:33:25.970
+certas
+
+00:33:25.970 --> 00:33:26.790
+construindo a arquitetura
+
+00:33:26.790 --> 00:33:27.230
+certa
+
+00:33:27.230 --> 00:33:27.710
+é importante
+
+00:33:27.710 --> 00:33:28.570
+que você saberia
+
+00:33:28.570 --> 00:33:29.010
+certo
+
+00:33:29.010 --> 00:33:30.070
+como por exemplo
+
+00:33:30.070 --> 00:33:30.710
+se você é um arquiteto
+
+00:33:30.710 --> 00:33:31.450
+de plataforma de dados
+
+00:33:31.450 --> 00:33:32.730
+se você projeta
+
+00:33:32.730 --> 00:33:33.550
+a arquitetura certa
+
+00:33:33.550 --> 00:33:34.330
+por exemplo
+
+00:33:34.330 --> 00:33:34.970
+você está atendendo
+
+00:33:34.970 --> 00:33:35.650
+a 5 produtos
+
+00:33:35.650 --> 00:33:36.210
+diferentes
+
+00:33:36.210 --> 00:33:36.770
+certo
+
+00:33:36.770 --> 00:33:37.930
+em algumas áreas
+
+00:33:37.930 --> 00:33:37.950
+em algumas áreas
+
+00:33:37.950 --> 00:33:38.510
+a latência
+
+00:33:38.510 --> 00:33:39.050
+ou custo
+
+00:33:39.050 --> 00:33:40.010
+são mais importantes
+
+00:33:40.010 --> 00:33:41.350
+em alguns casos
+
+00:33:41.350 --> 00:33:42.210
+o streaming de dados
+
+00:33:42.210 --> 00:33:42.790
+em tempo real
+
+00:33:42.790 --> 00:33:43.310
+é importante
+
+00:33:43.310 --> 00:33:44.050
+você não pode
+
+00:33:44.050 --> 00:33:45.290
+ter as mesmas coisas
+
+00:33:45.290 --> 00:33:45.790
+no outro
+
+00:33:45.790 --> 00:33:46.850
+você tem que pensar
+
+00:33:46.850 --> 00:33:47.850
+em cada uma das sessões
+
+00:33:47.850 --> 00:33:48.950
+então é a mesma coisa
+
+00:33:48.950 --> 00:33:49.710
+quando falamos de
+
+00:33:49.710 --> 00:33:51.030
+como sua arquitetura
+
+00:33:51.030 --> 00:33:51.650
+o design
+
+00:33:51.650 --> 00:33:52.630
+e então
+
+00:33:52.630 --> 00:33:53.630
+qualquer investimento
+
+00:33:53.630 --> 00:33:54.630
+que você vai fazer
+
+00:33:54.630 --> 00:33:55.690
+em todo esse produto
+
+00:33:55.690 --> 00:33:57.510
+ou aplicativo
+
+00:33:57.510 --> 00:33:59.130
+que está construindo
+
+00:33:59.130 --> 00:34:00.310
+é realmente a chave
+
+00:34:00.310 --> 00:34:00.970
+para garantir
+
+00:34:00.970 --> 00:34:01.630
+qual problema
+
+00:34:01.630 --> 00:34:02.970
+ele resolverá
+
+00:34:02.970 --> 00:34:05.230
+então hoje você decide
+
+00:34:05.230 --> 00:34:06.270
+que vai ser tipo
+
+00:34:06.270 --> 00:34:06.870
+um assistente
+
+00:34:06.870 --> 00:34:07.830
+de codificação
+
+00:34:07.830 --> 00:34:08.330
+para você
+
+00:34:08.330 --> 00:34:10.190
+ou algum tipo de
+
+00:34:10.190 --> 00:34:11.210
+não sei
+
+00:34:11.210 --> 00:34:12.110
+talvez um assistente
+
+00:34:12.110 --> 00:34:12.770
+que te ajude
+
+00:34:12.770 --> 00:34:13.670
+a criar tickets
+
+00:34:13.670 --> 00:34:14.310
+de DevOps
+
+00:34:14.310 --> 00:34:15.410
+ou por exemplo
+
+00:34:15.410 --> 00:34:16.450
+tickets do Gira
+
+00:34:16.450 --> 00:34:17.430
+ou algo assim
+
+00:34:17.430 --> 00:34:18.950
+então
+
+00:34:18.950 --> 00:34:20.230
+qual é o meu esforço
+
+00:34:20.230 --> 00:34:21.070
+atual comparado
+
+00:34:21.070 --> 00:34:21.590
+com o esforço
+
+00:34:21.590 --> 00:34:22.150
+depois
+
+00:34:22.150 --> 00:34:23.330
+qual é o tempo
+
+00:34:23.330 --> 00:34:23.930
+que estou investindo
+
+00:34:23.930 --> 00:34:24.290
+agora
+
+00:34:24.290 --> 00:34:25.790
+qual é o tempo
+
+00:34:25.790 --> 00:34:27.070
+após implementar
+
+00:34:27.070 --> 00:34:27.350
+IA
+
+00:34:27.350 --> 00:34:28.890
+quanto dinheiro
+
+00:34:28.890 --> 00:34:29.870
+estava sendo investido
+
+00:34:29.870 --> 00:34:30.890
+neste produto antes
+
+00:34:30.890 --> 00:34:31.710
+comparado a quanto
+
+00:34:31.710 --> 00:34:32.630
+pretendo recuperar
+
+00:34:32.630 --> 00:34:33.750
+em um ou três anos
+
+00:34:33.750 --> 00:34:35.990
+e é assim
+
+00:34:35.990 --> 00:34:36.510
+que eles deveriam
+
+00:34:36.510 --> 00:34:37.190
+abordar isso
+
+00:34:37.190 --> 00:34:37.650
+em vez de
+
+00:34:37.650 --> 00:34:39.130
+que aconteça
+
+00:34:39.130 --> 00:34:40.370
+tudo de uma só vez
+
+00:34:40.370 --> 00:34:41.510
+e também
+
+00:34:41.510 --> 00:34:41.950
+um processo
+
+00:34:41.950 --> 00:34:42.590
+de melhoria
+
+00:34:42.590 --> 00:34:43.830
+como você precisa
+
+00:34:43.830 --> 00:34:44.530
+continuar melhorando
+
+00:34:44.530 --> 00:34:44.990
+a aplicação
+
+00:34:44.990 --> 00:34:45.890
+muitas vezes
+
+00:34:45.890 --> 00:34:46.490
+ela fica parada
+
+00:34:46.490 --> 00:34:47.030
+é construída
+
+00:34:47.030 --> 00:34:47.390
+e simplesmente
+
+00:34:47.390 --> 00:34:47.990
+fica lá
+
+00:34:47.990 --> 00:34:48.970
+mas sabe
+
+00:34:48.970 --> 00:34:49.830
+modelos de linguagem
+
+00:34:49.830 --> 00:34:50.330
+grandes
+
+00:34:50.330 --> 00:34:51.990
+precisam ser monitorados
+
+00:34:51.990 --> 00:34:52.470
+porque às vezes
+
+00:34:52.470 --> 00:34:53.110
+eles mudam
+
+00:34:53.110 --> 00:34:53.930
+eles podem alucinar
+
+00:34:53.930 --> 00:34:54.630
+mesmo depois
+
+00:34:54.630 --> 00:34:55.370
+de você ter feito
+
+00:34:55.370 --> 00:34:56.150
+tudo certo
+
+00:34:56.150 --> 00:34:57.310
+então você precisa
+
+00:34:57.310 --> 00:34:58.130
+continuar monitorando
+
+00:34:58.130 --> 00:34:58.630
+e rastreando
+
+00:34:58.630 --> 00:34:59.110
+como eles estão
+
+00:34:59.110 --> 00:34:59.730
+performando
+
+00:34:59.730 --> 00:35:01.190
+e se você achar
+
+00:35:01.190 --> 00:35:01.750
+que em algum momento
+
+00:35:01.750 --> 00:35:02.270
+há algo mais
+
+00:35:02.270 --> 00:35:02.890
+que possa fazer
+
+00:35:02.890 --> 00:35:03.370
+ou melhorar
+
+00:35:03.370 --> 00:35:04.090
+porque você sabe
+
+00:35:04.090 --> 00:35:04.690
+com o contexto
+
+00:35:04.690 --> 00:35:05.750
+que fornece os modelos
+
+00:35:05.750 --> 00:35:06.050
+certo
+
+00:35:06.050 --> 00:35:07.430
+você precisa eliminar
+
+00:35:07.430 --> 00:35:08.070
+os dados antigos
+
+00:35:08.070 --> 00:35:08.950
+se não estiver usando
+
+00:35:08.950 --> 00:35:10.270
+caso contrário
+
+00:35:10.270 --> 00:35:11.450
+será um desafio
+
+00:35:11.450 --> 00:35:12.330
+para alguém verificar
+
+00:35:12.330 --> 00:35:13.190
+cada aspecto
+
+00:35:13.190 --> 00:35:14.050
+daquela aplicação
+
+00:35:14.050 --> 00:35:17.150
+então acho que há muitas partes
+
+00:35:17.150 --> 00:35:18.670
+na construção do produto
+
+00:35:18.670 --> 00:35:19.630
+quando você entra
+
+00:35:19.630 --> 00:35:20.490
+nessa fase
+
+00:35:20.490 --> 00:35:21.570
+em que a equipe
+
+00:35:21.570 --> 00:35:22.050
+de produto
+
+00:35:22.050 --> 00:35:23.730
+precisa garantir
+
+00:35:23.730 --> 00:35:24.370
+que ele tenha
+
+00:35:24.370 --> 00:35:25.990
+o desempenho esperado
+
+00:35:25.990 --> 00:35:28.570
+e é basicamente
+
+00:35:28.570 --> 00:35:29.690
+aí que começa
+
+00:35:29.690 --> 00:35:30.230
+a gerar ROI
+
+00:35:30.230 --> 00:35:31.150
+porque é um ciclo
+
+00:35:31.150 --> 00:35:31.950
+completo
+
+00:35:31.950 --> 00:35:32.330
+eu diria
+
+00:35:32.330 --> 00:35:33.630
+do início ao fim
+
+00:35:33.630 --> 00:35:34.610
+sim
+
+00:35:34.610 --> 00:35:34.630
+sim
+
+00:35:34.630 --> 00:35:35.150
+você mencionou
+
+00:35:35.150 --> 00:35:35.750
+alucinação
+
+00:35:35.750 --> 00:35:37.570
+acho que
+
+00:35:37.570 --> 00:35:39.430
+para mim
+
+00:35:39.430 --> 00:35:40.770
+vejo que o modelo
+
+00:35:40.770 --> 00:35:41.590
+está melhorando
+
+00:35:41.590 --> 00:35:42.470
+cada vez mais
+
+00:35:42.470 --> 00:35:43.650
+mas agora também
+
+00:35:43.650 --> 00:35:44.590
+estamos em um mundo
+
+00:35:44.590 --> 00:35:45.430
+de agentes
+
+00:35:45.430 --> 00:35:46.210
+de IA
+
+00:35:46.210 --> 00:35:47.210
+onde um agente
+
+00:35:47.210 --> 00:35:47.850
+diz ao outro
+
+00:35:47.850 --> 00:35:48.610
+para fazer isso
+
+00:35:48.610 --> 00:35:49.490
+e assim por diante
+
+00:35:49.490 --> 00:35:52.540
+então eles
+
+00:35:52.540 --> 00:35:53.680
+muitos
+
+00:35:53.680 --> 00:35:54.180
+eu diria
+
+00:35:54.180 --> 00:35:55.120
+especialistas
+
+00:35:55.120 --> 00:35:55.720
+acho que isso
+
+00:35:55.720 --> 00:35:56.900
+ou especialistas
+
+00:35:56.900 --> 00:35:57.660
+ou ideia
+
+00:35:57.660 --> 00:35:59.200
+de construir
+
+00:35:59.200 --> 00:36:00.900
+diferentes especialistas
+
+00:36:00.900 --> 00:36:03.540
+mas
+
+00:36:03.540 --> 00:36:05.040
+como podemos
+
+00:36:05.040 --> 00:36:06.220
+monitorar os resultados
+
+00:36:06.220 --> 00:36:07.340
+e garantir
+
+00:36:07.340 --> 00:36:08.320
+que não tenhamos
+
+00:36:08.320 --> 00:36:08.860
+vieses
+
+00:36:08.860 --> 00:36:09.580
+ou alucinações
+
+00:36:09.580 --> 00:36:10.360
+nesses sistemas
+
+00:36:10.360 --> 00:36:13.430
+então
+
+00:36:13.430 --> 00:36:14.310
+quando falamos
+
+00:36:14.310 --> 00:36:15.310
+sobre alucinações
+
+00:36:15.310 --> 00:36:15.690
+certo
+
+00:36:15.690 --> 00:36:16.910
+eu sei
+
+00:36:16.910 --> 00:36:18.110
+que os modelos
+
+00:36:18.110 --> 00:36:18.850
+mais recentes
+
+00:36:18.850 --> 00:36:19.510
+que recebemos
+
+00:36:19.510 --> 00:36:20.010
+das diferentes
+
+00:36:20.010 --> 00:36:20.850
+empresas de IA
+
+00:36:20.850 --> 00:36:21.230
+eu diria
+
+00:36:21.230 --> 00:36:22.070
+que são um pouco melhores
+
+00:36:22.070 --> 00:36:23.650
+mas obviamente
+
+00:36:23.650 --> 00:36:25.990
+ainda estão presentes
+
+00:36:25.990 --> 00:36:27.190
+a alucinação
+
+00:36:27.190 --> 00:36:27.730
+ainda está lá
+
+00:36:27.730 --> 00:36:28.650
+agora as pessoas
+
+00:36:28.650 --> 00:36:29.590
+usam configurações
+
+00:36:29.590 --> 00:36:30.210
+de temperatura
+
+00:36:30.210 --> 00:36:31.430
+elas tem várias
+
+00:36:31.430 --> 00:36:32.430
+configurações disponíveis
+
+00:36:32.430 --> 00:36:32.990
+que podem usar
+
+00:36:32.990 --> 00:36:33.430
+para controlar
+
+00:36:33.430 --> 00:36:34.270
+as alucinações
+
+00:36:34.270 --> 00:36:35.550
+mas eu diria
+
+00:36:35.550 --> 00:36:36.590
+que ao testar
+
+00:36:36.590 --> 00:36:37.230
+sua aplicação
+
+00:36:37.230 --> 00:36:37.870
+deve haver
+
+00:36:37.870 --> 00:36:38.290
+uma linha
+
+00:36:38.290 --> 00:36:39.290
+de base
+
+00:36:39.290 --> 00:36:41.610
+qual o comportamento
+
+00:36:41.610 --> 00:36:42.190
+aceitável
+
+00:36:42.190 --> 00:36:42.650
+para a minha
+
+00:36:42.650 --> 00:36:43.530
+aplicação
+
+00:36:43.530 --> 00:36:44.850
+e qual é o comportamento
+
+00:36:44.850 --> 00:36:45.410
+esperado
+
+00:36:45.410 --> 00:36:47.070
+então se meu agente
+
+00:36:47.070 --> 00:36:47.690
+for alucinar
+
+00:36:47.690 --> 00:36:48.450
+e me der um desvio
+
+00:36:48.450 --> 00:36:49.230
+de por exemplo
+
+00:36:49.230 --> 00:36:50.430
+5 ou 10%
+
+00:36:50.430 --> 00:36:51.290
+provavelmente direi
+
+00:36:51.290 --> 00:36:52.010
+que não está pronto
+
+00:36:52.010 --> 00:36:52.530
+para a produção
+
+00:36:52.530 --> 00:36:53.470
+porque simplesmente
+
+00:36:53.470 --> 00:36:55.850
+não seria aceitável
+
+00:36:55.850 --> 00:36:58.350
+portanto
+
+00:36:58.350 --> 00:36:59.070
+acho que quando você
+
+00:36:59.070 --> 00:36:59.870
+cria uma aplicação
+
+00:36:59.870 --> 00:37:01.210
+especialmente com alucinações
+
+00:37:01.210 --> 00:37:02.130
+deveria haver casos
+
+00:37:02.130 --> 00:37:02.690
+diferentes
+
+00:37:02.690 --> 00:37:03.770
+nos quais você testou
+
+00:37:03.770 --> 00:37:04.730
+essas alucinações
+
+00:37:04.730 --> 00:37:05.470
+com que frequência
+
+00:37:05.470 --> 00:37:06.250
+elas ocorrem
+
+00:37:06.250 --> 00:37:07.290
+e qual é a linha
+
+00:37:07.290 --> 00:37:07.850
+de base
+
+00:37:07.850 --> 00:37:11.460
+se for por exemplo
+
+00:37:11.460 --> 00:37:12.260
+uma pontuação
+
+00:37:12.260 --> 00:37:13.100
+de confiança
+
+00:37:13.100 --> 00:37:14.380
+onde a sua pontuação
+
+00:37:14.380 --> 00:37:14.940
+de confiança
+
+00:37:14.940 --> 00:37:15.600
+de alucinação
+
+00:37:15.600 --> 00:37:16.580
+apresenta um leve
+
+00:37:16.580 --> 00:37:17.460
+desvio
+
+00:37:17.460 --> 00:37:18.380
+digamos algo como
+
+00:37:18.380 --> 00:37:20.420
+0,0001
+
+00:37:20.420 --> 00:37:21.400
+ou algo bem pequeno
+
+00:37:21.400 --> 00:37:22.440
+e a resposta
+
+00:37:22.440 --> 00:37:24.260
+ainda está correta
+
+00:37:24.260 --> 00:37:25.980
+acho que essa é uma coisa
+
+00:37:25.980 --> 00:37:26.820
+que você precisa garantir
+
+00:37:26.820 --> 00:37:27.960
+que está verificando sempre
+
+00:37:27.960 --> 00:37:28.960
+talvez testar
+
+00:37:28.960 --> 00:37:29.860
+muitas vezes
+
+00:37:29.860 --> 00:37:30.280
+para ver
+
+00:37:30.280 --> 00:37:31.300
+qual é a linha de base
+
+00:37:31.300 --> 00:37:31.940
+que você terá
+
+00:37:31.940 --> 00:37:32.860
+e qual é a porcentagem
+
+00:37:32.860 --> 00:37:33.620
+aceitável
+
+00:37:33.620 --> 00:37:33.960
+e
+
+00:37:33.960 --> 00:37:36.660
+você também pode criar
+
+00:37:36.660 --> 00:37:37.940
+pontuações de confiança
+
+00:37:37.940 --> 00:37:38.400
+por exemplo
+
+00:37:38.400 --> 00:37:39.100
+se minha aplicação
+
+00:37:39.100 --> 00:37:39.720
+sempre me dá
+
+00:37:39.720 --> 00:37:40.380
+uma confiança
+
+00:37:40.380 --> 00:37:41.640
+acima de 90%
+
+00:37:41.640 --> 00:37:42.660
+sei que estará correta
+
+00:37:42.660 --> 00:37:43.320
+e então
+
+00:37:43.320 --> 00:37:44.620
+automatizar algumas
+
+00:37:44.620 --> 00:37:45.160
+verificações
+
+00:37:45.160 --> 00:37:45.960
+em cada etapa
+
+00:37:45.960 --> 00:37:48.600
+não apenas
+
+00:37:48.600 --> 00:37:49.580
+na conversa inteira
+
+00:37:49.580 --> 00:37:50.620
+mas em cada turno
+
+00:37:50.620 --> 00:37:51.400
+toda vez que ela
+
+00:37:51.400 --> 00:37:52.100
+interagir
+
+00:37:52.100 --> 00:37:53.920
+acho que isso também
+
+00:37:53.920 --> 00:37:54.680
+é muito importante
+
+00:37:54.680 --> 00:37:55.120
+e
+
+00:37:55.120 --> 00:37:56.260
+se cair abaixo
+
+00:37:56.260 --> 00:37:57.060
+dessa linha de base
+
+00:37:57.060 --> 00:37:58.260
+então precisamos analisar
+
+00:37:58.260 --> 00:37:59.780
+portanto deve haver
+
+00:37:59.780 --> 00:38:00.280
+um processo
+
+00:38:00.280 --> 00:38:01.920
+acho que nesse processo
+
+00:38:01.920 --> 00:38:02.740
+você pode torná-lo
+
+00:38:02.740 --> 00:38:03.560
+semi-automatizado
+
+00:38:03.560 --> 00:38:04.140
+mas alguém ainda
+
+00:38:04.140 --> 00:38:04.800
+precisará verificar
+
+00:38:04.800 --> 00:38:06.600
+deve haver um humano
+
+00:38:06.600 --> 00:38:07.160
+no ciclo
+
+00:38:07.160 --> 00:38:08.180
+especialmente se você
+
+00:38:08.180 --> 00:38:09.000
+trabalha para setores
+
+00:38:09.000 --> 00:38:09.980
+muito sensíveis
+
+00:38:09.980 --> 00:38:10.640
+como por exemplo
+
+00:38:10.640 --> 00:38:11.180
+saúde
+
+00:38:11.180 --> 00:38:13.860
+então você tem que garantir
+
+00:38:13.860 --> 00:38:14.240
+que alguém
+
+00:38:14.240 --> 00:38:16.200
+esteja verificando
+
+00:38:16.200 --> 00:38:16.820
+essas coisas
+
+00:38:16.820 --> 00:38:17.920
+constantemente
+
+00:38:17.920 --> 00:38:18.600
+porque sim
+
+00:38:18.600 --> 00:38:19.920
+você não pode errar
+
+00:38:19.920 --> 00:38:21.360
+nos seus resultados
+
+00:38:21.360 --> 00:38:22.600
+quero dizer
+
+00:38:22.600 --> 00:38:23.500
+eu sempre defendo isso
+
+00:38:23.500 --> 00:38:24.340
+que você não pode errar
+
+00:38:24.340 --> 00:38:25.120
+com o que a ferramenta
+
+00:38:25.120 --> 00:38:25.600
+cria
+
+00:38:25.600 --> 00:38:26.180
+crê
+
+00:38:26.180 --> 00:38:27.700
+portanto temos que garantir
+
+00:38:27.700 --> 00:38:28.400
+que estejamos sempre
+
+00:38:28.400 --> 00:38:29.320
+verificando essas coisas
+
+00:38:29.320 --> 00:38:29.880
+passo a passo
+
+00:38:29.880 --> 00:38:30.560
+em cada processo
+
+00:38:30.560 --> 00:38:32.740
+então cria avaliações
+
+00:38:32.740 --> 00:38:33.360
+para verificar
+
+00:38:33.360 --> 00:38:34.380
+talvez a relevância
+
+00:38:34.380 --> 00:38:35.120
+a precisão
+
+00:38:35.120 --> 00:38:35.760
+o quão coerente
+
+00:38:35.760 --> 00:38:36.380
+é o resultado
+
+00:38:36.380 --> 00:38:37.960
+se a aderência é tarefa
+
+00:38:37.960 --> 00:38:38.840
+o que significa
+
+00:38:38.840 --> 00:38:39.580
+que ele faz
+
+00:38:39.580 --> 00:38:40.460
+o que deveria fazer
+
+00:38:40.460 --> 00:38:41.680
+e talvez também
+
+00:38:41.680 --> 00:38:42.600
+oferecer algum tipo
+
+00:38:42.600 --> 00:38:43.140
+de feedback
+
+00:38:43.140 --> 00:38:44.420
+como um ciclo de feedback
+
+00:38:44.420 --> 00:38:45.220
+para que o LM
+
+00:38:45.220 --> 00:38:46.440
+tente se aprimorar
+
+00:38:46.440 --> 00:38:47.240
+e também tente
+
+00:38:47.240 --> 00:38:48.420
+encontrar maneiras melhores
+
+00:38:48.420 --> 00:38:49.560
+de resolver o mesmo problema
+
+00:38:49.560 --> 00:38:50.980
+talvez veja
+
+00:38:50.980 --> 00:38:51.520
+se você recebeu
+
+00:38:51.520 --> 00:38:52.100
+um prompt melhor
+
+00:38:52.100 --> 00:38:53.080
+ele estruturado adequadamente
+
+00:38:53.080 --> 00:38:54.260
+eu acho que essas coisas
+
+00:38:54.260 --> 00:38:55.560
+ajudam a entender
+
+00:38:55.560 --> 00:38:56.520
+de onde a alucinação
+
+00:38:56.520 --> 00:38:57.100
+está vindo
+
+00:38:57.100 --> 00:38:58.020
+e como podemos
+
+00:38:58.020 --> 00:38:58.920
+corrigi-la
+
+00:38:58.920 --> 00:39:01.360
+não é só sobre as configurações
+
+00:39:01.360 --> 00:39:02.340
+é também sobre como você
+
+00:39:02.340 --> 00:39:03.500
+lida com os resultados
+
+00:39:03.500 --> 00:39:04.400
+assim que os obtém
+
+00:39:04.400 --> 00:39:07.000
+acho que
+
+00:39:07.000 --> 00:39:07.600
+agora
+
+00:39:07.600 --> 00:39:08.860
+vemos que
+
+00:39:08.860 --> 00:39:10.180
+todos os produtos
+
+00:39:10.180 --> 00:39:11.020
+domésticos
+
+00:39:11.020 --> 00:39:12.540
+incluem
+
+00:39:12.540 --> 00:39:13.280
+IA
+
+00:39:13.280 --> 00:39:17.760
+meu aspirador
+
+00:39:17.760 --> 00:39:19.160
+minha cafeteira
+
+00:39:19.160 --> 00:39:19.920
+todos
+
+00:39:19.920 --> 00:39:20.620
+agora
+
+00:39:20.620 --> 00:39:22.040
+tem IA
+
+00:39:22.040 --> 00:39:23.940
+e agora vi
+
+00:39:23.940 --> 00:39:25.180
+que esse é o novo termo
+
+00:39:25.180 --> 00:39:26.040
+da moda
+
+00:39:26.040 --> 00:39:27.700
+vejo um monitor
+
+00:39:27.700 --> 00:39:28.460
+e diz que é
+
+00:39:28.460 --> 00:39:29.560
+IA responsável
+
+00:39:29.560 --> 00:39:31.360
+não sei o que faz
+
+00:39:31.360 --> 00:39:32.180
+mas
+
+00:39:32.180 --> 00:39:33.720
+IA responsável
+
+00:39:33.720 --> 00:39:34.080
+é
+
+00:39:34.080 --> 00:39:34.860
+sim
+
+00:39:34.860 --> 00:39:35.840
+algo novo
+
+00:39:35.840 --> 00:39:36.380
+no LinkedIn
+
+00:39:36.380 --> 00:39:37.860
+está em todo lugar
+
+00:39:37.860 --> 00:39:38.480
+e
+
+00:39:38.480 --> 00:39:39.980
+o que isso realmente
+
+00:39:39.980 --> 00:39:40.960
+significa na prática
+
+00:39:40.960 --> 00:39:42.280
+IA responsável
+
+00:39:42.280 --> 00:39:45.980
+IA responsável
+
+00:39:45.980 --> 00:39:47.000
+é basicamente
+
+00:39:47.000 --> 00:39:48.320
+usar as aplicações
+
+00:39:48.320 --> 00:39:49.060
+de IA
+
+00:39:49.060 --> 00:39:49.700
+de uma maneira
+
+00:39:49.700 --> 00:39:50.780
+que elas realmente
+
+00:39:50.780 --> 00:39:51.380
+cumpram
+
+00:39:51.380 --> 00:39:52.080
+a tarefa
+
+00:39:52.080 --> 00:39:52.620
+que você
+
+00:39:52.620 --> 00:39:53.880
+designou
+
+00:39:53.880 --> 00:39:54.620
+para elas
+
+00:39:54.620 --> 00:39:57.560
+e se em algum momento
+
+00:39:57.560 --> 00:39:58.120
+por exemplo
+
+00:39:58.120 --> 00:39:59.220
+inicialmente
+
+00:39:59.220 --> 00:39:59.980
+quando o chat GPT
+
+00:39:59.980 --> 00:40:00.380
+surgiu
+
+00:40:00.380 --> 00:40:01.200
+sei que muitas pessoas
+
+00:40:01.200 --> 00:40:03.040
+apenas inseriam dados
+
+00:40:03.040 --> 00:40:05.120
+ou forneciam informações
+
+00:40:05.120 --> 00:40:05.840
+porque achavam
+
+00:40:05.840 --> 00:40:06.600
+que eles simplesmente
+
+00:40:06.600 --> 00:40:07.540
+absorveriam tudo
+
+00:40:07.540 --> 00:40:08.300
+e pronto
+
+00:40:08.300 --> 00:40:10.380
+mas você não pode
+
+00:40:10.380 --> 00:40:11.240
+colocar qualquer dado
+
+00:40:11.240 --> 00:40:12.220
+dados aleatórios
+
+00:40:12.220 --> 00:40:13.000
+nas aplicações
+
+00:40:13.000 --> 00:40:13.560
+porque sabe
+
+00:40:13.560 --> 00:40:14.520
+são grandes modelos
+
+00:40:14.520 --> 00:40:15.380
+de linguagem
+
+00:40:15.380 --> 00:40:16.960
+portanto
+
+00:40:16.960 --> 00:40:17.820
+usar a IA
+
+00:40:17.820 --> 00:40:18.760
+de forma eficaz
+
+00:40:18.760 --> 00:40:19.760
+é sempre importante
+
+00:40:19.760 --> 00:40:20.780
+para garantir que
+
+00:40:20.780 --> 00:40:22.640
+quando você recebe
+
+00:40:22.640 --> 00:40:23.380
+uma resposta
+
+00:40:23.380 --> 00:40:24.440
+se você é um usuário
+
+00:40:24.440 --> 00:40:26.200
+digamos que eu seja
+
+00:40:26.200 --> 00:40:26.860
+o usuário
+
+00:40:26.860 --> 00:40:28.100
+esperando uma resposta
+
+00:40:28.100 --> 00:40:28.940
+em certa medida
+
+00:40:28.940 --> 00:40:29.560
+eu saberia
+
+00:40:29.560 --> 00:40:30.560
+essa resposta
+
+00:40:30.560 --> 00:40:31.700
+está certa ou errada
+
+00:40:31.700 --> 00:40:33.260
+quer dizer
+
+00:40:33.260 --> 00:40:34.080
+como as pessoas sabem
+
+00:40:34.080 --> 00:40:34.400
+que a IA
+
+00:40:34.400 --> 00:40:35.360
+está dando uma resposta
+
+00:40:35.360 --> 00:40:35.820
+errada
+
+00:40:35.820 --> 00:40:36.480
+se elas não são
+
+00:40:36.480 --> 00:40:37.160
+especialistas
+
+00:40:37.160 --> 00:40:37.780
+naquele assunto
+
+00:40:37.780 --> 00:40:38.540
+específico
+
+00:40:38.540 --> 00:40:38.960
+certo
+
+00:40:38.960 --> 00:40:41.020
+então entender
+
+00:40:41.020 --> 00:40:42.060
+se posso confiar
+
+00:40:42.060 --> 00:40:43.640
+neste resultado
+
+00:40:43.640 --> 00:40:45.480
+então se você
+
+00:40:45.480 --> 00:40:46.060
+está gerando
+
+00:40:46.060 --> 00:40:46.780
+algum conteúdo
+
+00:40:46.780 --> 00:40:47.680
+por exemplo
+
+00:40:47.680 --> 00:40:48.480
+usando
+
+00:40:48.480 --> 00:40:49.680
+para um brainstorming
+
+00:40:49.680 --> 00:40:50.200
+você acha que
+
+00:40:50.200 --> 00:40:50.620
+aquela ideia
+
+00:40:50.620 --> 00:40:51.580
+será prática
+
+00:40:51.580 --> 00:40:52.840
+e por exemplo
+
+00:40:52.840 --> 00:40:53.380
+se você está
+
+00:40:53.380 --> 00:40:54.600
+perguntando
+
+00:40:54.600 --> 00:40:55.000
+ou buscando
+
+00:40:55.000 --> 00:40:55.540
+informações
+
+00:40:55.540 --> 00:40:56.080
+esses links
+
+00:40:56.080 --> 00:40:57.000
+são confiáveis
+
+00:40:57.000 --> 00:40:59.140
+eles são os links
+
+00:40:59.140 --> 00:40:59.560
+certos
+
+00:40:59.560 --> 00:41:00.140
+ou essa informação
+
+00:41:00.140 --> 00:41:00.820
+está correta
+
+00:41:00.820 --> 00:41:01.540
+então acho que
+
+00:41:01.540 --> 00:41:01.920
+testei
+
+00:41:01.920 --> 00:41:03.000
+recentemente
+
+00:41:03.000 --> 00:41:03.680
+um dos exemplos
+
+00:41:03.680 --> 00:41:04.080
+como se eu
+
+00:41:04.080 --> 00:41:04.700
+estivesse tentando
+
+00:41:04.700 --> 00:41:05.440
+criar um agente
+
+00:41:05.440 --> 00:41:06.260
+para saber apenas
+
+00:41:06.260 --> 00:41:06.960
+pagar meu imposto
+
+00:41:06.960 --> 00:41:07.460
+municipal
+
+00:41:07.460 --> 00:41:07.920
+certo
+
+00:41:07.920 --> 00:41:09.400
+e eu estava
+
+00:41:09.400 --> 00:41:09.900
+tentando ver
+
+00:41:09.900 --> 00:41:10.640
+como ele lidaria
+
+00:41:10.640 --> 00:41:11.080
+por exemplo
+
+00:41:11.080 --> 00:41:11.840
+com os dados
+
+00:41:11.840 --> 00:41:13.160
+então ele me deu
+
+00:41:13.160 --> 00:41:14.040
+um site inventado
+
+00:41:14.040 --> 00:41:14.480
+no início
+
+00:41:14.480 --> 00:41:14.980
+eu pensei
+
+00:41:14.980 --> 00:41:15.460
+ah esse link
+
+00:41:15.460 --> 00:41:16.180
+não me leva a lugar
+
+00:41:16.180 --> 00:41:16.480
+nenhum
+
+00:41:16.480 --> 00:41:16.860
+porque não é
+
+00:41:16.860 --> 00:41:17.220
+nem o site
+
+00:41:17.220 --> 00:41:17.640
+correto
+
+00:41:17.640 --> 00:41:18.260
+e as informações
+
+00:41:18.260 --> 00:41:19.220
+estavam incorretas
+
+00:41:19.220 --> 00:41:19.860
+e as informações
+
+00:41:19.860 --> 00:41:20.960
+estavam incorretas
+
+00:41:20.960 --> 00:41:22.180
+portanto medir e comparar
+
+00:41:22.180 --> 00:41:22.940
+que este é o resultado
+
+00:41:22.940 --> 00:41:23.700
+que estou obtendo
+
+00:41:23.700 --> 00:41:24.480
+e este é o resultado
+
+00:41:24.480 --> 00:41:24.920
+realista
+
+00:41:24.920 --> 00:41:25.900
+que eu deveria ter obtido
+
+00:41:25.900 --> 00:41:26.800
+é a maneira de garantir
+
+00:41:26.800 --> 00:41:27.700
+que você está usando
+
+00:41:27.700 --> 00:41:28.960
+de forma responsável
+
+00:41:28.960 --> 00:41:30.020
+especialmente
+
+00:41:30.020 --> 00:41:31.720
+não apenas confiando
+
+00:41:31.720 --> 00:41:32.840
+no que está sendo fornecido
+
+00:41:32.840 --> 00:41:33.520
+porque até mesmo
+
+00:41:33.520 --> 00:41:34.420
+nessas plataformas
+
+00:41:34.420 --> 00:41:34.900
+está escrito
+
+00:41:34.900 --> 00:41:35.540
+que ele pode gerar
+
+00:41:35.540 --> 00:41:36.660
+respostas incorretas
+
+00:41:36.660 --> 00:41:37.340
+na parte inferior
+
+00:41:37.340 --> 00:41:37.740
+da barra
+
+00:41:37.740 --> 00:41:38.460
+onde você insere
+
+00:41:38.460 --> 00:41:38.960
+o prompt
+
+00:41:38.960 --> 00:41:40.960
+então acho que
+
+00:41:40.960 --> 00:41:41.580
+tudo começa
+
+00:41:41.580 --> 00:41:42.180
+entendendo
+
+00:41:42.180 --> 00:41:43.220
+que você precisa
+
+00:41:43.220 --> 00:41:43.920
+garantir
+
+00:41:43.920 --> 00:41:44.900
+que está verificando tudo
+
+00:41:44.900 --> 00:41:46.280
+antes de usar
+
+00:41:46.280 --> 00:41:48.900
+e mesmo que não seja
+
+00:41:48.900 --> 00:41:49.820
+um tipo de aplicação
+
+00:41:49.820 --> 00:41:50.620
+organizacional
+
+00:41:50.620 --> 00:41:51.720
+especialmente se você
+
+00:41:51.720 --> 00:41:52.320
+estiver usando
+
+00:41:52.320 --> 00:41:52.800
+por exemplo
+
+00:41:52.800 --> 00:41:53.900
+o chat GPT
+
+00:41:53.900 --> 00:41:54.660
+ou qualquer outra
+
+00:41:54.660 --> 00:41:55.400
+ferramenta de AI
+
+00:41:55.400 --> 00:41:56.440
+disponível no mercado
+
+00:41:56.440 --> 00:41:57.260
+que hoje em dia
+
+00:41:57.260 --> 00:41:58.040
+são inúmeras
+
+00:41:58.040 --> 00:42:00.520
+e acho que ao usá-lo
+
+00:42:00.520 --> 00:42:01.140
+por exemplo
+
+00:42:01.140 --> 00:42:02.120
+no seu celular
+
+00:42:02.120 --> 00:42:03.240
+em sua vida diária
+
+00:42:03.240 --> 00:42:04.200
+ou algo assim
+
+00:42:04.200 --> 00:42:05.300
+ou algo assim
+
+00:42:05.300 --> 00:42:06.660
+então se você estiver
+
+00:42:06.660 --> 00:42:07.360
+criando digamos
+
+00:42:07.360 --> 00:42:08.380
+planejando um itinerário
+
+00:42:08.380 --> 00:42:08.960
+de viagem
+
+00:42:08.960 --> 00:42:09.460
+certo
+
+00:42:09.460 --> 00:42:11.020
+esse é creio eu
+
+00:42:11.020 --> 00:42:11.740
+um dos casos de uso
+
+00:42:11.740 --> 00:42:12.220
+mais comuns
+
+00:42:12.220 --> 00:42:12.540
+para os quais
+
+00:42:12.540 --> 00:42:13.240
+eu vi pessoas usando
+
+00:42:13.240 --> 00:42:14.520
+como garantir
+
+00:42:14.520 --> 00:42:15.080
+que ele lhe dê
+
+00:42:15.080 --> 00:42:16.080
+as opções certas
+
+00:42:16.080 --> 00:42:17.000
+de links de voos
+
+00:42:17.000 --> 00:42:19.000
+e depois verificar
+
+00:42:19.000 --> 00:42:20.060
+se esses links de voos
+
+00:42:20.060 --> 00:42:21.560
+estão realmente disponíveis
+
+00:42:21.560 --> 00:42:24.020
+basicamente tudo
+
+00:42:24.020 --> 00:42:24.740
+começa com esses
+
+00:42:24.740 --> 00:42:25.560
+pequenos passos
+
+00:42:25.560 --> 00:42:26.160
+e obviamente
+
+00:42:26.160 --> 00:42:27.520
+para o nível empresarial
+
+00:42:27.520 --> 00:42:28.100
+todos sabemos
+
+00:42:28.100 --> 00:42:28.700
+que precisaremos
+
+00:42:28.700 --> 00:42:29.640
+de mais testes
+
+00:42:29.640 --> 00:42:30.640
+e mais avaliações
+
+00:42:30.640 --> 00:42:31.220
+como usar
+
+00:42:31.220 --> 00:42:32.540
+LLM como juiz
+
+00:42:32.540 --> 00:42:33.020
+e garantir
+
+00:42:33.020 --> 00:42:33.860
+que todas essas coisas
+
+00:42:33.860 --> 00:42:34.820
+funcionem em conjunto
+
+00:42:34.820 --> 00:42:35.440
+para assegurar
+
+00:42:35.440 --> 00:42:37.120
+um uso mais responsável
+
+00:42:37.120 --> 00:42:39.260
+e então por exemplo
+
+00:42:39.260 --> 00:42:40.280
+se você estiver trabalhando
+
+00:42:40.280 --> 00:42:40.920
+em uma organização
+
+00:42:40.920 --> 00:42:42.120
+e descobrir que em algum ponto
+
+00:42:42.120 --> 00:42:42.640
+ele está dando
+
+00:42:42.640 --> 00:42:43.680
+respostas erradas
+
+00:42:43.680 --> 00:42:44.640
+por favor compartilhe
+
+00:42:44.640 --> 00:42:45.340
+com outras pessoas
+
+00:42:45.340 --> 00:42:45.940
+também para que elas
+
+00:42:45.940 --> 00:42:46.640
+fiquem mais cientes
+
+00:42:46.640 --> 00:42:47.500
+porque talvez você tenha
+
+00:42:47.500 --> 00:42:48.600
+identificado um caso de uso
+
+00:42:48.600 --> 00:42:49.640
+que outras pessoas
+
+00:42:49.640 --> 00:42:50.960
+ainda não encontraram
+
+00:42:50.960 --> 00:42:51.520
+assim elas também
+
+00:42:51.520 --> 00:42:52.240
+estarão cientes
+
+00:42:52.240 --> 00:42:52.720
+de que
+
+00:42:52.720 --> 00:42:54.040
+ah isso que pode acontecer
+
+00:42:54.040 --> 00:42:55.020
+posso obter um resultado
+
+00:42:55.020 --> 00:42:55.900
+errado com isso
+
+00:42:55.900 --> 00:42:56.840
+então acho que isso
+
+00:42:56.840 --> 00:42:58.060
+começa com um compartilhamento
+
+00:42:58.060 --> 00:42:58.980
+de mais conhecimento
+
+00:42:58.980 --> 00:43:00.380
+e obviamente com eventos
+
+00:43:00.380 --> 00:43:01.220
+como estes encontros
+
+00:43:01.220 --> 00:43:02.420
+da comunidade que estamos realizando
+
+00:43:02.420 --> 00:43:03.360
+muitas pessoas
+
+00:43:03.360 --> 00:43:04.060
+vêm compartilhar
+
+00:43:04.060 --> 00:43:04.800
+seus projetos
+
+00:43:04.800 --> 00:43:06.080
+e as coisas que descobriram
+
+00:43:06.080 --> 00:43:07.460
+então eu acho que
+
+00:43:07.460 --> 00:43:08.240
+ouvir outras pessoas
+
+00:43:08.240 --> 00:43:09.440
+e sabe aprender com elas
+
+00:43:09.440 --> 00:43:10.060
+ao longo do caminho
+
+00:43:10.060 --> 00:43:10.620
+também ajuda
+
+00:43:10.620 --> 00:43:11.220
+porque por exemplo
+
+00:43:11.220 --> 00:43:12.380
+elas podem ter encontrado
+
+00:43:12.380 --> 00:43:12.940
+um caso de uso
+
+00:43:12.940 --> 00:43:13.880
+que você ainda não viu
+
+00:43:13.880 --> 00:43:16.500
+então você também saberá agora
+
+00:43:16.500 --> 00:43:17.940
+ok talvez eu pense nisso
+
+00:43:17.940 --> 00:43:18.700
+da próxima vez
+
+00:43:18.700 --> 00:43:19.920
+que estiver criando algo novo
+
+00:43:19.920 --> 00:43:21.040
+que devo posso encontrar
+
+00:43:21.040 --> 00:43:21.960
+o mesmo cenário
+
+00:43:21.960 --> 00:43:23.360
+e tentarei de certa forma
+
+00:43:23.360 --> 00:43:24.400
+não cair
+
+00:43:24.400 --> 00:43:25.760
+na situação em que preciso
+
+00:43:25.760 --> 00:43:26.720
+fazer o trabalho braçal
+
+00:43:26.720 --> 00:43:28.180
+de sabe interpretar isso
+
+00:43:28.180 --> 00:43:29.100
+então acho que isso
+
+00:43:29.100 --> 00:43:30.400
+começa com múltiplas práticas
+
+00:43:30.400 --> 00:43:31.280
+para garantir que você
+
+00:43:31.280 --> 00:43:31.940
+esteja usando IA
+
+00:43:31.940 --> 00:43:33.020
+de forma responsável
+
+00:43:33.020 --> 00:43:34.040
+sim
+
+00:43:34.040 --> 00:43:36.200
+na verdade
+
+00:43:36.200 --> 00:43:37.220
+muitas empresas
+
+00:43:37.220 --> 00:43:37.880
+estão vendendo
+
+00:43:37.880 --> 00:43:39.000
+estruturas
+
+00:43:39.000 --> 00:43:40.260
+de governança
+
+00:43:40.260 --> 00:43:40.900
+de IA
+
+00:43:40.900 --> 00:43:42.940
+existem muitas delas
+
+00:43:42.940 --> 00:43:44.620
+as empresas realmente
+
+00:43:44.620 --> 00:43:45.680
+precisam de uma estrutura
+
+00:43:45.680 --> 00:43:46.500
+de governança de IA
+
+00:43:46.500 --> 00:43:47.020
+ou tudo bem
+
+00:43:47.020 --> 00:43:47.900
+ter apenas uma estrutura
+
+00:43:47.900 --> 00:43:48.380
+de governança
+
+00:43:48.380 --> 00:43:49.180
+de TI de dados
+
+00:43:49.180 --> 00:43:50.760
+qual é a sua opinião
+
+00:43:50.760 --> 00:43:51.160
+sobre isso?
+
+00:43:51.160 --> 00:43:52.800
+eu acho que a governança
+
+00:43:52.800 --> 00:43:53.280
+de IA
+
+00:43:53.280 --> 00:43:53.940
+deveria
+
+00:43:53.940 --> 00:43:55.520
+no grande esquema
+
+00:43:55.520 --> 00:43:55.980
+das coisas
+
+00:43:55.980 --> 00:43:56.840
+ser incorporada
+
+00:43:56.840 --> 00:43:57.540
+desde o início
+
+00:43:57.540 --> 00:43:58.700
+do processo
+
+00:43:58.700 --> 00:44:00.540
+porque eu acho que
+
+00:44:00.540 --> 00:44:00.880
+às vezes
+
+00:44:00.880 --> 00:44:02.360
+nós construímos tudo
+
+00:44:02.360 --> 00:44:03.260
+e depois pensamos
+
+00:44:03.260 --> 00:44:03.960
+na governança
+
+00:44:03.960 --> 00:44:04.440
+eu diria
+
+00:44:04.440 --> 00:44:04.800
+é
+
+00:44:04.800 --> 00:44:06.560
+então acho que
+
+00:44:06.560 --> 00:44:07.220
+deveria começar
+
+00:44:07.220 --> 00:44:07.980
+no início
+
+00:44:07.980 --> 00:44:08.460
+e é na verdade
+
+00:44:08.460 --> 00:44:09.180
+uma das razões
+
+00:44:09.180 --> 00:44:09.740
+para a sua IA
+
+00:44:09.740 --> 00:44:11.180
+estar verdadeiramente pronta
+
+00:44:11.180 --> 00:44:12.960
+porque se todos
+
+00:44:12.960 --> 00:44:13.840
+os seus diferentes
+
+00:44:13.840 --> 00:44:14.860
+processos
+
+00:44:14.860 --> 00:44:15.300
+que são
+
+00:44:15.300 --> 00:44:16.560
+importantes
+
+00:44:16.560 --> 00:44:17.220
+por exemplo
+
+00:44:17.220 --> 00:44:17.940
+você trabalha
+
+00:44:17.940 --> 00:44:18.460
+para uma empresa
+
+00:44:18.460 --> 00:44:19.040
+que é
+
+00:44:19.040 --> 00:44:20.000
+super sensível
+
+00:44:20.000 --> 00:44:21.060
+devido a dados
+
+00:44:21.060 --> 00:44:22.100
+sigilosos
+
+00:44:22.100 --> 00:44:23.040
+ou dados legais
+
+00:44:23.040 --> 00:44:24.140
+como NDAs
+
+00:44:24.140 --> 00:44:25.820
+e assim por diante
+
+00:44:25.820 --> 00:44:27.100
+então
+
+00:44:27.100 --> 00:44:28.200
+é super importante
+
+00:44:28.200 --> 00:44:28.880
+que você tenha
+
+00:44:28.880 --> 00:44:29.980
+cuidado da governança
+
+00:44:29.980 --> 00:44:30.840
+porque
+
+00:44:30.840 --> 00:44:32.880
+seria bem surpreendente
+
+00:44:32.880 --> 00:44:33.880
+se alguém fosse usar
+
+00:44:33.880 --> 00:44:34.340
+sabe
+
+00:44:34.340 --> 00:44:35.120
+porque esse tipo
+
+00:44:35.120 --> 00:44:35.700
+de informação
+
+00:44:35.700 --> 00:44:36.740
+e você sabe
+
+00:44:36.740 --> 00:44:37.240
+você não cuidou
+
+00:44:37.240 --> 00:44:37.780
+da ética
+
+00:44:37.780 --> 00:44:38.640
+e sabe
+
+00:44:38.640 --> 00:44:39.060
+garantiu
+
+00:44:39.060 --> 00:44:39.760
+que todos os dados
+
+00:44:39.760 --> 00:44:40.340
+sensíveis
+
+00:44:40.340 --> 00:44:41.460
+fossem tratados
+
+00:44:41.460 --> 00:44:42.460
+adequadamente
+
+00:44:42.460 --> 00:44:45.000
+eu acho que
+
+00:44:45.000 --> 00:44:46.000
+há muita importância
+
+00:44:46.000 --> 00:44:46.560
+nisso
+
+00:44:46.560 --> 00:44:48.160
+então
+
+00:44:48.160 --> 00:44:49.020
+acho que você
+
+00:44:49.020 --> 00:44:49.940
+deve tornar
+
+00:44:49.940 --> 00:44:50.340
+isso
+
+00:44:50.340 --> 00:44:51.500
+parte
+
+00:44:51.500 --> 00:44:52.660
+da arquitetura
+
+00:44:52.660 --> 00:44:53.700
+desde o início
+
+00:44:53.700 --> 00:44:54.380
+do processo
+
+00:44:54.380 --> 00:44:56.080
+não deveria ser
+
+00:44:56.080 --> 00:44:56.720
+algo pensado
+
+00:44:56.720 --> 00:44:57.580
+apenas depois
+
+00:44:57.580 --> 00:44:58.420
+que já construímos
+
+00:44:58.420 --> 00:44:58.920
+o produto
+
+00:44:58.920 --> 00:44:59.780
+deveria estar
+
+00:44:59.780 --> 00:45:00.240
+integrado
+
+00:45:00.240 --> 00:45:00.720
+desde o início
+
+00:45:00.720 --> 00:45:01.360
+do processo
+
+00:45:01.360 --> 00:45:02.800
+e
+
+00:45:02.800 --> 00:45:04.240
+tipo
+
+00:45:04.240 --> 00:45:04.660
+eu acho que
+
+00:45:04.660 --> 00:45:05.440
+se você é uma empresa
+
+00:45:05.440 --> 00:45:06.520
+B2B ou B2C
+
+00:45:06.520 --> 00:45:07.480
+sem governança
+
+00:45:07.480 --> 00:45:09.440
+eu não tenho certeza
+
+00:45:09.440 --> 00:45:09.780
+se
+
+00:45:09.780 --> 00:45:10.720
+as pessoas
+
+00:45:10.720 --> 00:45:11.220
+ficaram
+
+00:45:11.220 --> 00:45:12.300
+convencidas
+
+00:45:12.300 --> 00:45:13.160
+a comprar algo
+
+00:45:13.160 --> 00:45:13.700
+porque elas
+
+00:45:13.700 --> 00:45:14.660
+precisam passar
+
+00:45:14.660 --> 00:45:15.680
+por verificações
+
+00:45:15.680 --> 00:45:16.320
+de governança
+
+00:45:16.320 --> 00:45:17.060
+para garantir
+
+00:45:17.060 --> 00:45:17.680
+que o produto
+
+00:45:17.680 --> 00:45:18.960
+esteja realmente
+
+00:45:18.960 --> 00:45:19.600
+pronto
+
+00:45:19.600 --> 00:45:20.540
+para ser usado
+
+00:45:20.540 --> 00:45:21.300
+pelas pessoas
+
+00:45:21.300 --> 00:45:23.580
+então sim
+
+00:45:23.580 --> 00:45:23.940
+eu acho que
+
+00:45:23.940 --> 00:45:25.040
+é super importante
+
+00:45:25.040 --> 00:45:26.540
+digo em termos
+
+00:45:26.540 --> 00:45:27.080
+de estrutura
+
+00:45:27.080 --> 00:45:27.780
+muitas empresas
+
+00:45:27.780 --> 00:45:28.680
+vendem estruturas
+
+00:45:28.680 --> 00:45:29.620
+de governança
+
+00:45:29.620 --> 00:45:30.600
+governança
+
+00:45:30.600 --> 00:45:31.880
+depende de cada organização
+
+00:45:31.880 --> 00:45:32.440
+se elas realmente
+
+00:45:32.440 --> 00:45:33.260
+as utilizam
+
+00:45:33.260 --> 00:45:34.800
+eu diria que o melhor
+
+00:45:34.800 --> 00:45:35.920
+é tê-las integradas
+
+00:45:35.920 --> 00:45:36.600
+desde o início
+
+00:45:36.600 --> 00:45:37.600
+e ver se essa estrutura
+
+00:45:37.600 --> 00:45:38.320
+será realmente
+
+00:45:38.320 --> 00:45:38.780
+válida
+
+00:45:38.780 --> 00:45:39.920
+útil para o seu produto
+
+00:45:39.920 --> 00:45:40.660
+ou para a empresa
+
+00:45:40.660 --> 00:45:42.040
+em que você trabalha
+
+00:45:42.040 --> 00:45:43.580
+e se você tiver
+
+00:45:43.580 --> 00:45:44.000
+por exemplo
+
+00:45:44.000 --> 00:45:45.000
+suas próprias equipes
+
+00:45:45.000 --> 00:45:45.940
+internas de governança
+
+00:45:45.940 --> 00:45:46.920
+equipes de governança
+
+00:45:46.920 --> 00:45:47.680
+de IA por exemplo
+
+00:45:47.680 --> 00:45:48.340
+então elas podem
+
+00:45:48.340 --> 00:45:49.520
+te apoiar nesse processo
+
+00:45:49.520 --> 00:45:50.380
+então depende
+
+00:45:50.380 --> 00:45:51.140
+se você não tem
+
+00:45:51.140 --> 00:45:51.760
+equipes internas
+
+00:45:51.760 --> 00:45:52.200
+de governança
+
+00:45:52.200 --> 00:45:52.920
+que possam te apoiar
+
+00:45:52.920 --> 00:45:53.520
+então talvez você
+
+00:45:53.520 --> 00:45:54.300
+busque ajuda externa
+
+00:45:54.300 --> 00:45:54.880
+mas isso depende
+
+00:45:54.880 --> 00:45:56.100
+totalmente de empresa
+
+00:45:56.100 --> 00:45:56.620
+para empresa
+
+00:45:56.620 --> 00:45:57.400
+então eu não acho
+
+00:45:57.400 --> 00:45:58.040
+que existe uma solução
+
+00:45:58.040 --> 00:45:58.500
+única para tudo
+
+00:45:58.500 --> 00:45:59.420
+eu acho que depende
+
+00:45:59.420 --> 00:46:00.220
+de caso para caso
+
+00:46:00.220 --> 00:46:01.620
+porque empresas menores
+
+00:46:01.620 --> 00:46:02.520
+podem não ter uma
+
+00:46:02.520 --> 00:46:03.760
+grande equipe de governança
+
+00:46:03.760 --> 00:46:04.780
+então elas podem precisar
+
+00:46:04.780 --> 00:46:05.580
+de suporte externo
+
+00:46:05.580 --> 00:46:06.340
+para fazer isso
+
+00:46:06.340 --> 00:46:07.400
+mas algumas empresas
+
+00:46:07.400 --> 00:46:08.140
+tem uma grande equipe
+
+00:46:08.140 --> 00:46:08.640
+de governança
+
+00:46:08.640 --> 00:46:09.160
+então elas podem
+
+00:46:09.160 --> 00:46:10.120
+apoiá-las nesse processo
+
+00:46:10.120 --> 00:46:11.680
+sim
+
+00:46:11.680 --> 00:46:12.800
+o que você pensa
+
+00:46:12.800 --> 00:46:13.860
+sobre regulamentações
+
+00:46:13.860 --> 00:46:15.080
+eu acho que temos
+
+00:46:15.080 --> 00:46:16.000
+aqui também dois lados
+
+00:46:16.000 --> 00:46:17.760
+temos as pessoas
+
+00:46:17.760 --> 00:46:18.480
+que dizem que isso
+
+00:46:18.480 --> 00:46:19.620
+retarda a inovação
+
+00:46:19.620 --> 00:46:20.660
+e as outras dizendo
+
+00:46:20.660 --> 00:46:22.340
+que isso gera confiança
+
+00:46:22.340 --> 00:46:24.300
+o que você acha?
+
+00:46:25.780 --> 00:46:26.560
+bom, existem
+
+00:46:26.560 --> 00:46:28.080
+algumas indústrias
+
+00:46:28.080 --> 00:46:29.780
+onde isso é importante
+
+00:46:29.780 --> 00:46:32.380
+de certa forma
+
+00:46:32.380 --> 00:46:33.060
+é também
+
+00:46:33.060 --> 00:46:34.800
+uma maneira de garantir
+
+00:46:34.800 --> 00:46:35.560
+que tudo que você
+
+00:46:35.560 --> 00:46:36.160
+está criando
+
+00:46:36.160 --> 00:46:37.000
+seja confiável
+
+00:46:37.000 --> 00:46:37.600
+como eu disse
+
+00:46:37.600 --> 00:46:39.200
+e digno de confiança
+
+00:46:39.200 --> 00:46:41.240
+então são dois lados
+
+00:46:41.240 --> 00:46:42.220
+da mesma moeda
+
+00:46:42.220 --> 00:46:43.080
+de certa forma
+
+00:46:43.080 --> 00:46:44.440
+mas eu acho que
+
+00:46:44.440 --> 00:46:45.320
+se a sua indústria
+
+00:46:45.320 --> 00:46:46.080
+tem isso
+
+00:46:46.080 --> 00:46:46.620
+sabe?
+
+00:46:46.800 --> 00:46:47.580
+onde eles precisam
+
+00:46:47.580 --> 00:46:48.420
+passar por todos
+
+00:46:48.420 --> 00:46:49.300
+esses critérios
+
+00:46:49.300 --> 00:46:50.020
+então você tem que
+
+00:46:50.020 --> 00:46:50.880
+passar por isso
+
+00:46:50.880 --> 00:46:54.160
+e é melhor verificar
+
+00:46:54.160 --> 00:46:55.340
+todas essas coisas
+
+00:46:55.340 --> 00:46:55.980
+de antemão
+
+00:46:55.980 --> 00:46:56.840
+em vez de apenas
+
+00:46:56.840 --> 00:46:57.920
+lançar algo
+
+00:46:57.920 --> 00:46:59.420
+a inovação
+
+00:46:59.420 --> 00:47:00.660
+só é boa
+
+00:47:00.660 --> 00:47:02.420
+quando é usada
+
+00:47:02.420 --> 00:47:03.840
+de forma responsável
+
+00:47:03.840 --> 00:47:05.100
+e é segura
+
+00:47:05.100 --> 00:47:06.140
+para o uso
+
+00:47:06.140 --> 00:47:07.960
+então eu acho que são
+
+00:47:07.960 --> 00:47:08.900
+dois lados
+
+00:47:08.900 --> 00:47:09.640
+da mesma moeda
+
+00:47:09.640 --> 00:47:10.100
+eu diria
+
+00:47:10.100 --> 00:47:10.980
+então sim
+
+00:47:10.980 --> 00:47:11.900
+eu acho que algumas indústrias
+
+00:47:11.900 --> 00:47:12.740
+vão definitivamente
+
+00:47:12.740 --> 00:47:13.620
+precisar garantir
+
+00:47:13.620 --> 00:47:14.320
+que superem todas
+
+00:47:14.320 --> 00:47:14.960
+essas barreiras
+
+00:47:14.960 --> 00:47:15.760
+antes de na verdade
+
+00:47:15.760 --> 00:47:16.940
+chegar a um ponto
+
+00:47:16.940 --> 00:47:17.540
+em que seu produto
+
+00:47:17.540 --> 00:47:18.140
+esteja pronto
+
+00:47:18.140 --> 00:47:18.720
+para ser usado
+
+00:47:18.720 --> 00:47:19.760
+pelos consumidores
+
+00:47:19.760 --> 00:47:23.680
+e isso é incrível
+
+00:47:23.680 --> 00:47:25.200
+e quão importante
+
+00:47:25.200 --> 00:47:26.040
+você acha
+
+00:47:26.040 --> 00:47:26.840
+que é
+
+00:47:26.840 --> 00:47:27.480
+na verdade
+
+00:47:27.480 --> 00:47:28.500
+essa comunidade
+
+00:47:28.500 --> 00:47:30.000
+nessa área
+
+00:47:30.000 --> 00:47:31.680
+de IA
+
+00:47:31.680 --> 00:47:35.230
+acho comunidades
+
+00:47:35.230 --> 00:47:36.370
+digo existem muitas
+
+00:47:36.370 --> 00:47:36.870
+agora
+
+00:47:36.870 --> 00:47:37.250
+é
+
+00:47:37.250 --> 00:47:38.810
+quero dizer
+
+00:47:38.810 --> 00:47:40.370
+comunidades são importantes
+
+00:47:40.370 --> 00:47:41.230
+e acho importante
+
+00:47:41.230 --> 00:47:41.810
+ouvir também
+
+00:47:41.810 --> 00:47:42.770
+o que as outras pessoas
+
+00:47:42.770 --> 00:47:43.530
+estão trazendo
+
+00:47:43.530 --> 00:47:43.950
+por exemplo
+
+00:47:43.950 --> 00:47:44.610
+ou construindo
+
+00:47:44.610 --> 00:47:46.270
+porque
+
+00:47:46.270 --> 00:47:47.610
+acho que a colaboração
+
+00:47:47.610 --> 00:47:48.550
+e o compartilhamento
+
+00:47:48.550 --> 00:47:49.190
+de conhecimento
+
+00:47:49.190 --> 00:47:49.810
+são uma das melhores
+
+00:47:49.810 --> 00:47:50.690
+maneiras de aprender
+
+00:47:50.690 --> 00:47:51.990
+novas tecnologias
+
+00:47:51.990 --> 00:47:52.910
+ou qualquer tecnologia
+
+00:47:52.910 --> 00:47:53.550
+essencialmente
+
+00:47:53.550 --> 00:47:54.290
+acho que em muitos lugares
+
+00:47:54.290 --> 00:47:55.410
+que frequentei outros eventos
+
+00:47:55.410 --> 00:47:56.230
+aprendi muitas coisas
+
+00:47:56.230 --> 00:47:57.430
+que outras pessoas criaram
+
+00:47:57.430 --> 00:47:59.550
+e também despertou
+
+00:47:59.550 --> 00:48:00.190
+meu interesse
+
+00:48:00.190 --> 00:48:01.150
+no sentido de que você
+
+00:48:01.150 --> 00:48:01.950
+pode discutir
+
+00:48:01.950 --> 00:48:02.630
+com essas pessoas
+
+00:48:02.630 --> 00:48:03.610
+quais abordagens
+
+00:48:03.610 --> 00:48:04.790
+elas seguiram
+
+00:48:04.790 --> 00:48:05.770
+portanto
+
+00:48:05.770 --> 00:48:06.510
+cria uma plataforma
+
+00:48:06.510 --> 00:48:06.990
+para as pessoas
+
+00:48:06.990 --> 00:48:07.810
+se aperfeiçoarem
+
+00:48:07.810 --> 00:48:08.630
+por exemplo
+
+00:48:08.630 --> 00:48:10.210
+alguém vem da engenharia central
+
+00:48:10.210 --> 00:48:10.510
+sabe
+
+00:48:10.510 --> 00:48:11.350
+engenharia de software
+
+00:48:11.350 --> 00:48:12.330
+então agora eles sabem
+
+00:48:12.330 --> 00:48:13.490
+sobre codificação
+
+00:48:13.490 --> 00:48:14.470
+sabem como construir
+
+00:48:14.470 --> 00:48:15.490
+arquitetura de software
+
+00:48:15.490 --> 00:48:16.110
+ciclo de vida
+
+00:48:16.110 --> 00:48:16.730
+de desenvolvimento
+
+00:48:16.730 --> 00:48:17.190
+tudo mais
+
+00:48:17.190 --> 00:48:17.970
+e assim por diante
+
+00:48:17.970 --> 00:48:19.670
+mas talvez você
+
+00:48:19.670 --> 00:48:20.390
+queira entender mais
+
+00:48:20.390 --> 00:48:21.050
+sobre IA
+
+00:48:21.050 --> 00:48:21.890
+que é mais sobre
+
+00:48:21.890 --> 00:48:22.470
+você sabe
+
+00:48:22.470 --> 00:48:23.310
+IA generativa
+
+00:48:23.310 --> 00:48:24.190
+como grandes modelos
+
+00:48:24.190 --> 00:48:24.710
+de linguagem
+
+00:48:24.710 --> 00:48:25.750
+como são construídos
+
+00:48:25.750 --> 00:48:26.570
+como processam
+
+00:48:26.570 --> 00:48:27.490
+informações
+
+00:48:27.490 --> 00:48:28.870
+então agora
+
+00:48:28.870 --> 00:48:29.850
+obviamente existem
+
+00:48:29.850 --> 00:48:30.750
+muitos cursos online
+
+00:48:30.750 --> 00:48:31.590
+mas os encontros
+
+00:48:31.590 --> 00:48:32.070
+comunitários
+
+00:48:32.070 --> 00:48:33.190
+fornecem aquele tipo
+
+00:48:33.190 --> 00:48:34.110
+de ponto central
+
+00:48:34.110 --> 00:48:35.350
+para onde você pode ir
+
+00:48:35.350 --> 00:48:36.390
+e eu geralmente
+
+00:48:36.390 --> 00:48:36.950
+digo às pessoas
+
+00:48:36.950 --> 00:48:38.170
+você não precisa ir a todos
+
+00:48:38.170 --> 00:48:39.610
+você tem que escolher
+
+00:48:39.610 --> 00:48:40.070
+os eventos
+
+00:48:40.070 --> 00:48:40.970
+onde pode aprender mais
+
+00:48:40.970 --> 00:48:41.690
+porque cada evento
+
+00:48:41.690 --> 00:48:43.150
+tem coisas diferentes
+
+00:48:43.150 --> 00:48:45.190
+tipo alguns eventos
+
+00:48:45.190 --> 00:48:46.250
+tem IA avançada
+
+00:48:46.250 --> 00:48:47.170
+outros lugares
+
+00:48:47.170 --> 00:48:47.710
+tem tópicos
+
+00:48:47.710 --> 00:48:48.430
+que são tipo
+
+00:48:48.430 --> 00:48:49.150
+intermediários
+
+00:48:49.150 --> 00:48:50.110
+e outros são
+
+00:48:50.110 --> 00:48:52.170
+para quem está começando
+
+00:48:52.170 --> 00:48:53.770
+você sabe
+
+00:48:53.770 --> 00:48:54.570
+eles tem tópicos
+
+00:48:54.570 --> 00:48:54.970
+que são
+
+00:48:54.970 --> 00:48:55.810
+então você escolhe
+
+00:48:55.810 --> 00:48:56.410
+o que realmente
+
+00:48:56.410 --> 00:48:57.330
+está tentando aprender
+
+00:48:57.330 --> 00:48:57.890
+ou talvez
+
+00:48:57.890 --> 00:48:58.890
+seu trabalho
+
+00:48:58.890 --> 00:48:59.890
+que for mais relevante
+
+00:48:59.890 --> 00:49:00.930
+então você pode ir
+
+00:49:00.930 --> 00:49:01.410
+participar
+
+00:49:01.410 --> 00:49:02.470
+desses eventos
+
+00:49:02.470 --> 00:49:03.290
+aprender com eles
+
+00:49:03.290 --> 00:49:05.010
+e fazer perguntas
+
+00:49:05.010 --> 00:49:06.250
+porque a curiosidade
+
+00:49:06.250 --> 00:49:07.390
+é algo super importante
+
+00:49:07.390 --> 00:49:08.510
+especialmente no mundo
+
+00:49:08.510 --> 00:49:08.930
+de hoje
+
+00:49:08.930 --> 00:49:10.030
+para aprender
+
+00:49:10.030 --> 00:49:10.750
+e entender mais
+
+00:49:10.750 --> 00:49:11.310
+você deve fazer
+
+00:49:11.310 --> 00:49:11.730
+perguntas
+
+00:49:11.730 --> 00:49:12.370
+se tiver qualquer
+
+00:49:12.370 --> 00:49:12.870
+confusão
+
+00:49:12.870 --> 00:49:13.270
+ou dúvida
+
+00:49:13.270 --> 00:49:13.790
+sobre algo
+
+00:49:13.790 --> 00:49:14.450
+para que você
+
+00:49:14.450 --> 00:49:15.030
+aprenda ao longo
+
+00:49:15.030 --> 00:49:15.530
+do caminho
+
+00:49:15.530 --> 00:49:16.890
+então eu acho
+
+00:49:16.890 --> 00:49:17.270
+que encontros
+
+00:49:17.270 --> 00:49:17.790
+comunitários
+
+00:49:17.790 --> 00:49:18.270
+são realmente
+
+00:49:18.270 --> 00:49:19.090
+muito muito importantes
+
+00:49:19.090 --> 00:49:19.650
+na minha opinião
+
+00:49:19.650 --> 00:49:20.090
+porque eles
+
+00:49:20.090 --> 00:49:21.150
+oferecem aquele
+
+00:49:21.150 --> 00:49:21.770
+espaço livre
+
+00:49:21.770 --> 00:49:22.450
+para você
+
+00:49:22.450 --> 00:49:22.870
+sabe realmente
+
+00:49:22.870 --> 00:49:23.470
+aprender com outras
+
+00:49:23.470 --> 00:49:23.990
+pessoas
+
+00:49:23.990 --> 00:49:25.590
+e eu acho
+
+00:49:25.590 --> 00:49:26.270
+que seja você
+
+00:49:26.270 --> 00:49:26.950
+um participante
+
+00:49:26.950 --> 00:49:27.810
+um palestrante
+
+00:49:27.810 --> 00:49:28.750
+ou um organizador
+
+00:49:28.750 --> 00:49:29.450
+você aprenderá muito
+
+00:49:29.450 --> 00:49:29.790
+porque
+
+00:49:29.790 --> 00:49:31.550
+você terá
+
+00:49:31.550 --> 00:49:32.470
+perspectivas diferentes
+
+00:49:32.470 --> 00:49:33.230
+e diversas
+
+00:49:33.230 --> 00:49:34.130
+e por exemplo
+
+00:49:34.130 --> 00:49:34.770
+se eu sou cientista
+
+00:49:34.770 --> 00:49:35.130
+de dados
+
+00:49:35.130 --> 00:49:35.590
+eu venho com uma
+
+00:49:35.590 --> 00:49:36.310
+perspectiva de ciência
+
+00:49:36.310 --> 00:49:36.730
+de dados
+
+00:49:36.730 --> 00:49:37.050
+ou talvez
+
+00:49:37.050 --> 00:49:37.450
+outra pessoa
+
+00:49:37.450 --> 00:49:37.710
+que seja
+
+00:49:37.710 --> 00:49:38.410
+engenheira de software
+
+00:49:38.410 --> 00:49:38.790
+venha com uma
+
+00:49:38.790 --> 00:49:39.630
+perspectiva de engenharia
+
+00:49:39.630 --> 00:49:40.050
+de software
+
+00:49:40.050 --> 00:49:40.510
+venha com uma
+
+00:49:40.510 --> 00:49:41.870
+perspectiva analítica
+
+00:49:41.870 --> 00:49:42.610
+e alguém da área
+
+00:49:42.610 --> 00:49:42.950
+de análise
+
+00:49:42.950 --> 00:49:43.350
+venha com uma
+
+00:49:43.350 --> 00:49:44.330
+perspectiva analítica
+
+00:49:44.330 --> 00:49:45.150
+todos estão usando
+
+00:49:45.150 --> 00:49:46.030
+ferramentas diferentes
+
+00:49:46.030 --> 00:49:46.870
+e isso estará em toda
+
+00:49:46.870 --> 00:49:47.230
+parte
+
+00:49:47.230 --> 00:49:47.970
+então é bom saber
+
+00:49:47.970 --> 00:49:48.950
+o que está acontecendo
+
+00:49:48.950 --> 00:49:50.010
+por exemplo
+
+00:49:50.010 --> 00:49:50.650
+em análise
+
+00:49:50.650 --> 00:49:51.150
+estamos vendo
+
+00:49:51.150 --> 00:49:52.130
+a IA conversacional
+
+00:49:52.130 --> 00:49:52.910
+como um dos temas
+
+00:49:52.910 --> 00:49:53.650
+em discussão
+
+00:49:53.650 --> 00:49:54.870
+ou engenharia de software
+
+00:49:54.870 --> 00:49:55.530
+é mais como
+
+00:49:55.530 --> 00:49:55.950
+ei
+
+00:49:55.950 --> 00:49:57.390
+agora podemos usar
+
+00:49:57.390 --> 00:49:58.630
+IA para criar
+
+00:49:58.630 --> 00:49:59.490
+código
+
+00:49:59.490 --> 00:50:00.490
+ou fazer tipos
+
+00:50:00.490 --> 00:50:01.070
+de assistentes
+
+00:50:01.070 --> 00:50:02.070
+de programação
+
+00:50:02.070 --> 00:50:04.010
+e se você
+
+00:50:04.010 --> 00:50:04.470
+é um cientista
+
+00:50:04.470 --> 00:50:04.830
+de dados
+
+00:50:04.830 --> 00:50:05.390
+você pensaria
+
+00:50:05.390 --> 00:50:05.830
+por exemplo
+
+00:50:05.830 --> 00:50:06.510
+ah eu uso
+
+00:50:06.510 --> 00:50:07.130
+ML Ops
+
+00:50:07.130 --> 00:50:07.390
+agora
+
+00:50:07.390 --> 00:50:07.950
+talvez eu use
+
+00:50:07.950 --> 00:50:08.770
+LLM Ops
+
+00:50:08.770 --> 00:50:09.890
+ou use
+
+00:50:09.890 --> 00:50:10.510
+grandes modelos
+
+00:50:10.510 --> 00:50:10.930
+de linguagem
+
+00:50:10.930 --> 00:50:11.270
+para fazer
+
+00:50:11.270 --> 00:50:11.670
+modelagem
+
+00:50:11.670 --> 00:50:12.190
+preditiva
+
+00:50:12.190 --> 00:50:12.610
+como isso
+
+00:50:12.610 --> 00:50:13.150
+pode ajudar
+
+00:50:13.150 --> 00:50:13.510
+lá
+
+00:50:13.510 --> 00:50:14.450
+ou se você
+
+00:50:14.450 --> 00:50:15.310
+está em finanças
+
+00:50:15.310 --> 00:50:16.310
+ou marketing
+
+00:50:16.310 --> 00:50:16.850
+ou vendas
+
+00:50:16.850 --> 00:50:17.610
+como posso usar
+
+00:50:17.610 --> 00:50:18.210
+a IA
+
+00:50:18.210 --> 00:50:19.210
+por exemplo
+
+00:50:19.210 --> 00:50:20.310
+a IA será capaz
+
+00:50:20.310 --> 00:50:20.710
+de me ajudar
+
+00:50:20.710 --> 00:50:21.510
+a criar relatórios
+
+00:50:21.510 --> 00:50:22.230
+criar campanhas
+
+00:50:22.230 --> 00:50:22.890
+analisar meus dados
+
+00:50:22.890 --> 00:50:23.390
+de campanha
+
+00:50:23.390 --> 00:50:24.610
+então acho que
+
+00:50:24.610 --> 00:50:25.550
+existem perspectivas
+
+00:50:25.550 --> 00:50:26.070
+diferentes
+
+00:50:26.070 --> 00:50:26.690
+por isso é bom
+
+00:50:26.690 --> 00:50:27.670
+conhecer todas elas
+
+00:50:27.670 --> 00:50:28.070
+e aprender
+
+00:50:28.070 --> 00:50:28.610
+como as pessoas
+
+00:50:28.610 --> 00:50:29.370
+estão usando
+
+00:50:29.370 --> 00:50:30.190
+e se você tiver
+
+00:50:30.190 --> 00:50:31.670
+algo a compartilhar
+
+00:50:31.670 --> 00:50:32.250
+você deve
+
+00:50:32.250 --> 00:50:32.870
+definitivamente
+
+00:50:32.870 --> 00:50:33.530
+ir compartilhar
+
+00:50:33.530 --> 00:50:34.190
+essas informações
+
+00:50:34.190 --> 00:50:34.710
+também
+
+00:50:34.710 --> 00:50:36.990
+Silvani
+
+00:50:36.990 --> 00:50:37.670
+você também
+
+00:50:37.670 --> 00:50:38.970
+lidera uma comunidade
+
+00:50:38.970 --> 00:50:40.310
+a Women in Data
+
+00:50:40.310 --> 00:50:40.730
+London
+
+00:50:40.730 --> 00:50:42.510
+você pode contar
+
+00:50:42.510 --> 00:50:43.510
+um pouco sobre isso?
+
+00:50:45.210 --> 00:50:45.410
+Sim
+
+00:50:45.410 --> 00:50:46.010
+a Women in Data
+
+00:50:46.010 --> 00:50:46.770
+é uma organização
+
+00:50:46.770 --> 00:50:47.890
+sem fins lucrativos
+
+00:50:47.890 --> 00:50:48.390
+que começou
+
+00:50:48.390 --> 00:50:49.390
+em 2015
+
+00:50:49.390 --> 00:50:50.190
+nos Estados Unidos
+
+00:50:50.190 --> 00:50:51.250
+e temos este capítulo
+
+00:50:51.250 --> 00:50:51.710
+que agora
+
+00:50:51.710 --> 00:50:52.770
+tem eu acho
+
+00:50:52.770 --> 00:50:54.050
+quase 900 membros
+
+00:50:54.050 --> 00:50:56.090
+eu faço parte
+
+00:50:56.090 --> 00:50:56.730
+da comunidade
+
+00:50:56.730 --> 00:50:57.570
+há muito tempo
+
+00:50:57.570 --> 00:50:59.090
+e lidera o capítulo
+
+00:50:59.090 --> 00:50:59.850
+acho que organizei
+
+00:50:59.850 --> 00:51:01.690
+35 ou 40 eventos
+
+00:51:01.690 --> 00:51:02.110
+até agora
+
+00:51:02.110 --> 00:51:02.890
+para a comunidade
+
+00:51:02.890 --> 00:51:03.830
+e obviamente
+
+00:51:03.830 --> 00:51:04.450
+ele cresceu
+
+00:51:04.450 --> 00:51:05.590
+40, 50%
+
+00:51:05.590 --> 00:51:06.110
+agora
+
+00:51:06.110 --> 00:51:07.290
+então temos
+
+00:51:07.290 --> 00:51:07.910
+muitas mulheres
+
+00:51:07.910 --> 00:51:08.370
+diferentes
+
+00:51:08.370 --> 00:51:09.170
+de várias esferas
+
+00:51:09.170 --> 00:51:09.550
+da vida
+
+00:51:09.550 --> 00:51:10.890
+e organizamos eventos
+
+00:51:10.890 --> 00:51:11.550
+para ajudá-las
+
+00:51:11.550 --> 00:51:12.090
+com mentoria
+
+00:51:12.090 --> 00:51:13.170
+ou encontrar cargos
+
+00:51:13.170 --> 00:51:13.790
+por exemplo
+
+00:51:13.790 --> 00:51:15.050
+e acho que temos
+
+00:51:15.050 --> 00:51:16.610
+capítulos em 57 países
+
+00:51:16.610 --> 00:51:17.130
+ou algo assim
+
+00:51:17.130 --> 00:51:17.510
+agora
+
+00:51:17.510 --> 00:51:18.730
+e obviamente
+
+00:51:18.730 --> 00:51:19.650
+este é um dos maiores
+
+00:51:19.650 --> 00:51:20.670
+capítulos na Europa
+
+00:51:20.670 --> 00:51:21.330
+este que temos
+
+00:51:21.330 --> 00:51:22.290
+agora no Reino Unido
+
+00:51:22.290 --> 00:51:24.050
+sim, é um lugar
+
+00:51:24.050 --> 00:51:25.050
+super colaborativo
+
+00:51:25.050 --> 00:51:25.670
+e divertido
+
+00:51:25.670 --> 00:51:26.290
+qualquer um pode
+
+00:51:26.290 --> 00:51:26.970
+participar
+
+00:51:26.970 --> 00:51:29.430
+tipo qualquer pessoa
+
+00:51:29.430 --> 00:51:30.310
+independentemente
+
+00:51:30.310 --> 00:51:30.910
+de serem mulheres
+
+00:51:30.910 --> 00:51:31.330
+ou não
+
+00:51:31.330 --> 00:51:32.690
+e elas podem
+
+00:51:32.690 --> 00:51:33.390
+saber fazer parte
+
+00:51:33.390 --> 00:51:34.010
+da comunidade
+
+00:51:34.010 --> 00:51:35.090
+compartilhar suas sessões
+
+00:51:35.090 --> 00:51:35.790
+e também mentorar
+
+00:51:35.790 --> 00:51:36.570
+outras pessoas
+
+00:51:36.570 --> 00:51:38.290
+também estamos organizando
+
+00:51:38.290 --> 00:51:38.790
+um Datatom
+
+00:51:38.790 --> 00:51:39.630
+nos próximos meses
+
+00:51:39.630 --> 00:51:40.070
+eu acho
+
+00:51:40.070 --> 00:51:41.250
+então se alguém
+
+00:51:41.250 --> 00:51:41.870
+quiser montar
+
+00:51:41.870 --> 00:51:42.310
+uma equipe
+
+00:51:42.310 --> 00:51:42.930
+e participar
+
+00:51:42.930 --> 00:51:44.070
+tenho certeza
+
+00:51:44.070 --> 00:51:44.610
+de que haverá
+
+00:51:44.610 --> 00:51:45.150
+algum tópico
+
+00:51:45.150 --> 00:51:45.890
+de IA nele
+
+00:51:45.890 --> 00:51:47.230
+acho que o tema
+
+00:51:47.230 --> 00:51:47.650
+desta vez
+
+00:51:47.650 --> 00:51:47.990
+é o que está
+
+00:51:47.990 --> 00:51:48.510
+no forno
+
+00:51:48.510 --> 00:51:49.410
+então os dados
+
+00:51:49.410 --> 00:51:49.830
+serão todos
+
+00:51:49.830 --> 00:51:50.550
+sobre culinária
+
+00:51:50.550 --> 00:51:51.350
+mas você cria
+
+00:51:51.350 --> 00:51:52.210
+algo próprio
+
+00:51:52.210 --> 00:51:53.810
+e também existem
+
+00:51:53.810 --> 00:51:54.730
+projetos em grupo
+
+00:51:54.730 --> 00:51:55.530
+então se alguém
+
+00:51:55.530 --> 00:51:56.290
+quiser se juntar
+
+00:51:56.290 --> 00:51:56.850
+alguém e construir
+
+00:51:56.850 --> 00:51:57.370
+um projeto
+
+00:51:57.370 --> 00:51:57.850
+essa opção
+
+00:51:57.850 --> 00:51:58.690
+também existe
+
+00:51:58.690 --> 00:51:59.770
+então tem muita coisa
+
+00:51:59.770 --> 00:52:00.590
+que o grupo oferece
+
+00:52:00.590 --> 00:52:01.190
+e sim
+
+00:52:01.190 --> 00:52:02.850
+é sem fins lucrativos
+
+00:52:02.850 --> 00:52:04.510
+então você pode
+
+00:52:04.510 --> 00:52:05.690
+entrar de graça
+
+00:52:05.690 --> 00:52:07.450
+e aproveitar
+
+00:52:07.450 --> 00:52:07.910
+o valor
+
+00:52:07.910 --> 00:52:08.870
+que ele oferece
+
+00:52:08.870 --> 00:52:10.630
+e acho que você
+
+00:52:10.630 --> 00:52:11.190
+também tem
+
+00:52:11.190 --> 00:52:12.370
+outra comunidade
+
+00:52:12.370 --> 00:52:14.450
+é a Builders Foundry
+
+00:52:14.450 --> 00:52:15.710
+sim
+
+00:52:15.710 --> 00:52:17.330
+então a Builders Foundry
+
+00:52:17.330 --> 00:52:18.350
+eu comecei este ano
+
+00:52:18.350 --> 00:52:19.390
+e já temos
+
+00:52:19.390 --> 00:52:20.770
+mais de
+
+00:52:20.770 --> 00:52:22.430
+150 membros
+
+00:52:22.430 --> 00:52:24.350
+digo fizemos
+
+00:52:24.350 --> 00:52:25.050
+apenas dois
+
+00:52:25.050 --> 00:52:25.770
+ou três eventos
+
+00:52:25.770 --> 00:52:26.150
+este ano
+
+00:52:26.150 --> 00:52:26.910
+porque queríamos
+
+00:52:26.910 --> 00:52:27.890
+criar eventos
+
+00:52:27.890 --> 00:52:28.450
+de alta qualidade
+
+00:52:28.450 --> 00:52:30.550
+estamos fazendo
+
+00:52:30.550 --> 00:52:31.230
+um após
+
+00:52:31.230 --> 00:52:31.790
+o outro
+
+00:52:31.790 --> 00:52:33.390
+e um deles
+
+00:52:33.390 --> 00:52:33.950
+estou fazendo
+
+00:52:33.950 --> 00:52:34.610
+com outro
+
+00:52:34.610 --> 00:52:35.090
+MVP
+
+00:52:35.090 --> 00:52:36.470
+então estamos
+
+00:52:36.470 --> 00:52:36.990
+construindo
+
+00:52:36.990 --> 00:52:37.690
+essa comunidade
+
+00:52:37.690 --> 00:52:38.310
+juntos
+
+00:52:38.310 --> 00:52:40.070
+é focada
+
+00:52:40.070 --> 00:52:40.550
+principalmente
+
+00:52:40.550 --> 00:52:41.250
+em engenharia
+
+00:52:41.250 --> 00:52:41.750
+de software
+
+00:52:41.750 --> 00:52:42.510
+arquitetura
+
+00:52:42.510 --> 00:52:45.270
+e startups
+
+00:52:45.270 --> 00:52:45.830
+porque
+
+00:52:45.830 --> 00:52:46.870
+há muito mais
+
+00:52:46.870 --> 00:52:47.370
+startups
+
+00:52:47.370 --> 00:52:47.990
+em Londres
+
+00:52:47.990 --> 00:52:48.550
+agora do que
+
+00:52:48.550 --> 00:52:48.870
+antes
+
+00:52:48.870 --> 00:52:49.430
+especialmente
+
+00:52:49.430 --> 00:52:50.030
+por causa
+
+00:52:50.030 --> 00:52:50.350
+da IA
+
+00:52:50.350 --> 00:52:52.390
+então estamos
+
+00:52:52.390 --> 00:52:52.890
+procurando
+
+00:52:52.890 --> 00:52:53.690
+pessoas que queiram
+
+00:52:53.690 --> 00:52:54.250
+compartilhar
+
+00:52:54.250 --> 00:52:54.870
+sua experiência
+
+00:52:54.870 --> 00:52:55.570
+ou conhecimento
+
+00:52:55.570 --> 00:52:55.930
+do mundo
+
+00:52:55.930 --> 00:52:56.370
+real
+
+00:52:56.370 --> 00:52:57.890
+digo não tem problema
+
+00:52:57.890 --> 00:52:58.750
+se algo não deu certo
+
+00:52:58.750 --> 00:52:59.650
+isso também é aceitável
+
+00:52:59.650 --> 00:53:00.670
+só queremos saber
+
+00:53:00.670 --> 00:53:01.390
+o que está funcionando
+
+00:53:01.390 --> 00:53:02.010
+e o que não está
+
+00:53:02.010 --> 00:53:03.450
+e é uma comunidade
+
+00:53:03.450 --> 00:53:04.670
+liderada por praticantes
+
+00:53:04.670 --> 00:53:06.510
+por isso buscamos
+
+00:53:06.510 --> 00:53:07.270
+pessoas que sejam
+
+00:53:07.270 --> 00:53:08.350
+mais como profissionais
+
+00:53:08.350 --> 00:53:09.130
+da área
+
+00:53:09.130 --> 00:53:10.530
+e fizemos o evento
+
+00:53:10.530 --> 00:53:11.390
+de lançamento
+
+00:53:11.390 --> 00:53:12.630
+lá em abril
+
+00:53:12.630 --> 00:53:14.510
+depois fizemos
+
+00:53:14.510 --> 00:53:15.410
+um no mês passado
+
+00:53:15.410 --> 00:53:16.990
+e teremos um em setembro
+
+00:53:16.990 --> 00:53:19.620
+ok fantástico
+
+00:53:19.620 --> 00:53:20.500
+vamos pular
+
+00:53:20.500 --> 00:53:20.940
+para a rodada
+
+00:53:20.940 --> 00:53:22.120
+de perguntas rápidas
+
+00:53:22.120 --> 00:53:23.940
+diga a primeira coisa
+
+00:53:23.940 --> 00:53:24.440
+que vier
+
+00:53:24.440 --> 00:53:25.240
+à sua mente
+
+00:53:25.240 --> 00:53:28.100
+então café chá
+
+00:53:28.100 --> 00:53:29.180
+ou energético
+
+00:53:29.180 --> 00:53:31.020
+durante o desenvolvimento
+
+00:53:31.020 --> 00:53:36.720
+ok a terceira
+
+00:53:36.720 --> 00:53:38.440
+bebidas energéticas
+
+00:53:38.440 --> 00:53:39.720
+ok
+
+00:53:39.720 --> 00:53:40.720
+power bi
+
+00:53:40.720 --> 00:53:43.440
+ambos
+
+00:53:43.440 --> 00:53:47.760
+python ou sql
+
+00:53:47.760 --> 00:53:49.920
+ah eu acho que ambos
+
+00:53:49.920 --> 00:53:51.240
+porque eu uso os dois
+
+00:53:51.240 --> 00:53:51.820
+então
+
+00:53:51.820 --> 00:53:53.720
+sim
+
+00:53:53.720 --> 00:53:55.760
+prod ou fine tuning
+
+00:53:55.760 --> 00:54:00.560
+eu digo depende
+
+00:54:00.560 --> 00:54:01.840
+do caso
+
+00:54:01.840 --> 00:54:03.320
+então não dá para escolher
+
+00:54:03.320 --> 00:54:03.920
+um ou outro
+
+00:54:03.920 --> 00:54:04.900
+mas se eu tiver que escolher
+
+00:54:04.900 --> 00:54:05.820
+se for simples
+
+00:54:05.820 --> 00:54:06.360
+eu vou de
+
+00:54:06.360 --> 00:54:07.760
+fine tuning
+
+00:54:07.760 --> 00:54:09.180
+se não for um caso
+
+00:54:09.180 --> 00:54:09.820
+de uso simples
+
+00:54:09.820 --> 00:54:11.060
+eu talvez escolha o outro
+
+00:54:11.060 --> 00:54:13.120
+seu maior truque
+
+00:54:13.120 --> 00:54:14.120
+de produtividade
+
+00:54:14.120 --> 00:54:16.220
+foco
+
+00:54:16.220 --> 00:54:17.820
+produto favorito
+
+00:54:17.820 --> 00:54:18.540
+da microsoft
+
+00:54:18.540 --> 00:54:20.160
+produto favorito
+
+00:54:20.160 --> 00:54:20.700
+da microsoft
+
+00:54:20.700 --> 00:54:21.860
+ah tem tantos
+
+00:54:21.860 --> 00:54:23.400
+não acho que consigo
+
+00:54:23.400 --> 00:54:24.000
+escolher um só
+
+00:54:24.000 --> 00:54:24.820
+se a microsoft
+
+00:54:24.820 --> 00:54:25.860
+chegasse para você
+
+00:54:25.860 --> 00:54:26.860
+e dissesse
+
+00:54:26.860 --> 00:54:27.540
+que você
+
+00:54:27.540 --> 00:54:28.580
+tem todo o dinheiro
+
+00:54:28.580 --> 00:54:29.680
+e recursos necessários
+
+00:54:29.680 --> 00:54:30.460
+qual funcionalidade
+
+00:54:30.460 --> 00:54:31.540
+você desenvolveria
+
+00:54:31.540 --> 00:54:32.020
+é
+
+00:54:32.020 --> 00:54:36.270
+eu acho que
+
+00:54:36.270 --> 00:54:37.690
+provavelmente
+
+00:54:37.690 --> 00:54:38.730
+seria no fast track
+
+00:54:38.730 --> 00:54:39.730
+porque eu uso isso
+
+00:54:39.730 --> 00:54:40.090
+sabe
+
+00:54:40.090 --> 00:54:40.890
+sim
+
+00:54:40.890 --> 00:54:41.910
+eu provavelmente
+
+00:54:41.910 --> 00:54:43.270
+expandiria a funcionalidade
+
+00:54:43.270 --> 00:54:43.930
+de gerenciamento
+
+00:54:43.930 --> 00:54:44.430
+de memória
+
+00:54:44.430 --> 00:54:44.930
+para oferecer
+
+00:54:44.930 --> 00:54:45.810
+muito mais recursos
+
+00:54:45.810 --> 00:54:46.150
+é
+
+00:54:46.150 --> 00:54:49.840
+é então agora
+
+00:54:49.840 --> 00:54:50.380
+minhas perguntas
+
+00:54:50.380 --> 00:54:51.040
+principais
+
+00:54:51.040 --> 00:54:53.220
+primeira pergunta
+
+00:54:53.220 --> 00:54:53.520
+qual
+
+00:54:53.520 --> 00:54:54.460
+é o
+
+00:54:54.460 --> 00:55:03.290
+qual é o maior equívoco
+
+00:55:03.290 --> 00:55:03.970
+que as pessoas
+
+00:55:03.970 --> 00:55:04.790
+tem sobre
+
+00:55:04.790 --> 00:55:05.250
+IA
+
+00:55:05.250 --> 00:55:07.270
+tipo
+
+00:55:07.270 --> 00:55:08.290
+a IA
+
+00:55:08.290 --> 00:55:08.910
+a
+
+00:55:08.910 --> 00:55:10.730
+que ela pode
+
+00:55:10.730 --> 00:55:11.690
+resolver muitos problemas
+
+00:55:11.690 --> 00:55:12.750
+mas não é
+
+00:55:12.750 --> 00:55:14.050
+como se ela precisasse
+
+00:55:14.050 --> 00:55:14.850
+estar em tudo
+
+00:55:14.850 --> 00:55:17.370
+você precisa
+
+00:55:17.370 --> 00:55:17.990
+identificar
+
+00:55:17.990 --> 00:55:18.470
+o caso
+
+00:55:18.470 --> 00:55:19.450
+de uso
+
+00:55:19.450 --> 00:55:20.230
+para ela resolver
+
+00:55:20.230 --> 00:55:20.910
+aquele problema
+
+00:55:20.910 --> 00:55:21.470
+para você
+
+00:55:21.470 --> 00:55:23.590
+então ela só vai
+
+00:55:23.590 --> 00:55:23.930
+te ajudar
+
+00:55:23.930 --> 00:55:24.570
+se você souber
+
+00:55:24.570 --> 00:55:25.090
+onde usá-la
+
+00:55:25.090 --> 00:55:25.790
+de forma eficaz
+
+00:55:25.790 --> 00:55:26.470
+e também da maneira
+
+00:55:26.470 --> 00:55:27.070
+que você quer usar
+
+00:55:27.070 --> 00:55:27.890
+de forma eficaz
+
+00:55:27.890 --> 00:55:29.170
+incrível
+
+00:55:29.170 --> 00:55:30.870
+obrigado por se juntar
+
+00:55:30.870 --> 00:55:31.610
+a mim hoje
+
+00:55:31.610 --> 00:55:33.770
+eu realmente gostei
+
+00:55:33.770 --> 00:55:34.490
+desta conversa
+
+00:55:34.490 --> 00:55:35.150
+porque mostra
+
+00:55:35.150 --> 00:55:35.550
+que uma IA
+
+00:55:35.550 --> 00:55:36.350
+bem sucedida
+
+00:55:36.350 --> 00:55:37.310
+não é apenas
+
+00:55:37.310 --> 00:55:38.290
+um modelo de linguagem
+
+00:55:38.290 --> 00:55:38.990
+grande
+
+00:55:38.990 --> 00:55:40.150
+ou último anúncio
+
+00:55:40.150 --> 00:55:41.910
+é sobre combinar
+
+00:55:41.910 --> 00:55:42.810
+dados confiáveis
+
+00:55:42.810 --> 00:55:43.830
+governança responsável
+
+00:55:43.830 --> 00:55:44.570
+engenharia sólida
+
+00:55:44.570 --> 00:55:45.830
+mentalidade de negócio certa
+
+00:55:45.830 --> 00:55:47.450
+então
+
+00:55:47.450 --> 00:55:48.790
+obrigado por estar aqui
+
+00:55:48.790 --> 00:55:51.290
+e para todos os ouvintes
+
+00:55:51.290 --> 00:55:52.190
+vocês encontrarão
+
+00:55:52.190 --> 00:55:53.010
+todos os links
+
+00:55:53.010 --> 00:55:54.090
+nas notas do episódio
+
+00:55:54.090 --> 00:55:55.150
+para que possam
+
+00:55:55.150 --> 00:55:55.810
+se conectar
+
+00:55:55.810 --> 00:55:56.510
+com a Shragvi
+
+00:55:56.510 --> 00:56:00.760
+e se você gostou
+
+00:56:00.760 --> 00:56:01.360
+deste episódio
+
+00:56:01.360 --> 00:56:01.880
+por favor
+
+00:56:01.880 --> 00:56:03.200
+deixe uma avaliação
+
+00:56:03.200 --> 00:56:04.560
+e conte aos seus colegas
+
+00:56:04.560 --> 00:56:06.620
+e obrigado por ouvir
+
+00:56:06.620 --> 00:56:07.620
+e obrigado Shragvi
+
+00:56:07.620 --> 00:56:09.120
+por ter você aqui
+
+00:56:09.120 --> 00:56:10.620
+obrigado por me receber
+
+00:56:10.620 --> 00:56:11.440
+sim
+
+00:56:11.440 --> 00:56:12.280
+foi ótimo
+
+00:56:12.280 --> 00:56:12.960
+conversar com você
+
+00:56:12.960 --> 00:56:13.380
+sim
+
+00:56:13.380 --> 00:56:13.900
+adeus
+
+00:56:13.900 --> 00:56:14.480
+tchau

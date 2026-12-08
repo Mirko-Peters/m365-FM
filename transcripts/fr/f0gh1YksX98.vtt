@@ -1,0 +1,1477 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:06.060
+Bienvenue sur le podcast M365FM, où nous explorons les personnes, les idées et les technologies qui façonnent l'avenir du travail.
+
+00:00:07.240 --> 00:00:09.820
+Pourquoi l'analyse en temps réel semble plus complexe qu'elle ne l'est ?
+
+00:00:09.820 --> 00:00:13.480
+L'analyse en temps réel semble être un travail d'ingénieur de données, mais l'idée sous-jacente et sainte est simple.
+
+00:00:14.020 --> 00:00:18.420
+Au lieu d'attendre le rapport du lendemain matin, vos systèmes réagissent à ce qui se passe maintenant, hein ?
+
+00:00:18.420 --> 00:00:23.060
+Microsoft a intégré cette idée dans Fabrique sous la forme d'un ensemble d'outils appelés Grill Time Intelligence et GUE,
+
+00:00:23.460 --> 00:00:25.200
+dont les éléments s'enchaînent, comme dans un relais.
+
+00:00:25.900 --> 00:00:29.540
+Un signal arrive, il est nettoyé, stocké dans une base de données, affiché sur un tableau de bord,
+
+00:00:29.540 --> 00:00:30.800
+puis une règle décide de la suite.
+
+00:00:31.520 --> 00:00:35.180
+La configuration se fait principalement par glisser-déposer, donc inutile d'être développeur pour suivre.
+
+00:00:36.040 --> 00:00:38.480
+A la fin, vous saurez à quoi sert chaque pièce, où elle intervient concrètement,
+
+00:00:38.640 --> 00:00:40.640
+et quel est le coût réel que personne ne mentionne au départ.
+
+00:00:41.840 --> 00:00:42.760
+Ces deux termes ont du poids.
+
+00:00:43.540 --> 00:00:45.920
+Temps réel suggère des données défilant trop vite pour être lus,
+
+00:00:46.500 --> 00:00:50.260
+et analyse évoque des tableaux de bord, des formules, et un statisticien.
+
+00:00:50.900 --> 00:00:54.700
+Mettez-les ensemble, et nous supposons pour la plupart que cela est réservé aux équipes ayant un spécialiste des données.
+
+00:00:55.360 --> 00:00:56.580
+Ce nom dissimule une idée simple.
+
+00:00:57.040 --> 00:00:58.700
+Un rapport planifié vous indique que c'est déjà produit,
+
+00:00:58.700 --> 00:01:01.920
+tandis qu'un système en temps réel réagit à un événement pendant qu'il est encore temps d'agir.
+
+00:01:02.560 --> 00:01:03.400
+C'est tout le changement.
+
+00:01:03.740 --> 00:01:07.560
+Dans Microsoft Fabric, cet ensemble d'outils porte le nom de We Time Intelligence Go.
+
+00:01:08.260 --> 00:01:11.560
+Vous verrez toujours l'expression « analyse en temps réel » dans les articles et menus de Fabric,
+
+00:01:11.660 --> 00:01:12.760
+et cela désigne la même chose.
+
+00:01:14.020 --> 00:01:17.540
+Microsoft le décrit comme une solution complète pour répondre aux événements dès qu'ils surviennent,
+
+00:01:17.860 --> 00:01:19.740
+traiter des flux de données et analyser des journaux.
+
+00:01:20.740 --> 00:01:22.440
+Le sujet est donc moins complexe que l'étiquette ne l'est croire.
+
+00:01:22.740 --> 00:01:24.780
+Il suffit de connaître quelques composants et leur utilité,
+
+00:01:24.780 --> 00:01:26.560
+et le reste ressemble alors à de la tuyauterie.
+
+00:01:27.600 --> 00:01:29.380
+Ce que signifie réellement le temps réel ici ?
+
+00:01:29.380 --> 00:01:32.240
+Le moyen le plus rapide de comprendre est de comparer deux versions d'une même question.
+
+00:01:32.860 --> 00:01:35.380
+Imaginez un directeur de magasin voulant connaître l'évolution des ventes aujourd'hui.
+
+00:01:36.160 --> 00:01:38.060
+Un rapport planifié répond le lendemain à 9h00,
+
+00:01:38.440 --> 00:01:40.000
+après la compilation des chiffres durant la nuit.
+
+00:01:40.720 --> 00:01:43.020
+Un système en temps réel répond alors que le magasin est ouvert,
+
+00:01:43.360 --> 00:01:45.920
+permettant au directeur d'ajuster les stocks ou les prix avant la fin de la journée.
+
+00:01:46.680 --> 00:01:48.260
+Microsoft souligne un point qui surprend.
+
+00:01:48.260 --> 00:01:51.080
+Bien que les outils portent le nom de 4 temps réels à cœur,
+
+00:01:51.300 --> 00:01:52.800
+vos données n'ont pas besoin d'arriver en masse.
+
+00:01:53.360 --> 00:01:55.080
+Ce qui compte, c'est que le système réagisse aux événements
+
+00:01:55.080 --> 00:01:56.220
+plutôt que d'attendre une planification.
+
+00:01:56.780 --> 00:01:58.920
+Un capteur d'usine qui envoie des données toutes les quelques minutes
+
+00:01:58.920 --> 00:02:01.280
+constitue un excellent usage car la valeur provient du déclenchement
+
+00:02:01.280 --> 00:02:02.080
+plutôt que de la vitesse.
+
+00:02:03.120 --> 00:02:05.140
+Vient ensuite la question de savoir ce que signifie réellement le temps réel.
+
+00:02:05.740 --> 00:02:08.360
+En pratique, le temps réel implique généralement moins d'une seconde,
+
+00:02:08.720 --> 00:02:11.380
+et le temps quasi réel se situe entre quelques secondes et quelques minutes.
+
+00:02:12.340 --> 00:02:13.820
+Pour la plupart des décisions professionnelles,
+
+00:02:13.880 --> 00:02:15.260
+le temps quasi réel est largement suffisant.
+
+00:02:15.600 --> 00:02:17.620
+Il est rare de devoir connaître un problème en une demi-seconde,
+
+00:02:17.620 --> 00:02:20.380
+alors qu'il est presque toujours utile de le savoir avant la fin de la journée.
+
+00:02:21.120 --> 00:02:22.520
+Cette distinction est importante à retenir,
+
+00:02:22.600 --> 00:02:23.980
+car c'est là que naît une grande partie de la confusion.
+
+00:02:24.420 --> 00:02:26.800
+Quand les gens entendent temps réel qu'ils imaginent une salle de marché
+
+00:02:26.800 --> 00:02:29.080
+alors qu'il s'agit souvent d'un entrepôt, d'un itinéraire de livraison
+
+00:02:29.080 --> 00:02:30.040
+ou d'une machine en atelier.
+
+00:02:30.820 --> 00:02:33.040
+Le déclencheur est l'élément clé, et une fois qu'on le voit ainsi,
+
+00:02:33.460 --> 00:02:34.960
+le reste des outils devient beaucoup plus logique.
+
+00:02:35.320 --> 00:02:37.700
+Cet écart entre une réponse planifiée et une réponse en direct
+
+00:02:37.700 --> 00:02:39.360
+est la raison d'être de cette charge de travail dans Fabrique.
+
+00:02:40.560 --> 00:02:42.840
+Les briques de base que vous verrez dans chaque configuration temps réelle le ferait.
+
+00:02:43.440 --> 00:02:44.540
+Il y a cinq éléments à connaître,
+
+00:02:44.540 --> 00:02:47.900
+que l'on peut imaginer comme un relais où chacun transmet le témoin au suivant.
+
+00:02:48.720 --> 00:02:49.900
+Le premier est le hub temps réel.
+
+00:02:50.260 --> 00:02:52.660
+Il s'agit d'un catalogue de données en streaming pour toute votre organisation
+
+00:02:52.660 --> 00:02:54.540
+disponible automatiquement avec chaque tenant Fabrique.
+
+00:02:55.100 --> 00:02:56.660
+Il n'y a rien à activer ni à installer.
+
+00:02:57.140 --> 00:02:59.080
+Ainsi, si un flux existe quelque part dans votre entreprise,
+
+00:02:59.260 --> 00:03:01.260
+c'est dans ce hub que vous le trouverez pour décider de son usage.
+
+00:03:02.220 --> 00:03:04.040
+Vient ensuite l'Event Stream, qui sert de canal.
+
+00:03:04.540 --> 00:03:06.160
+Pour récupérer les événements depuis une source,
+
+00:03:06.280 --> 00:03:07.520
+les nettoyer et les acheminer,
+
+00:03:07.700 --> 00:03:09.580
+le tout en faisant glisser des blocs sur un canevas.
+
+00:03:09.580 --> 00:03:12.700
+Vous pouvez filtrer le bruit, renommer et reformater les champs,
+
+00:03:12.800 --> 00:03:15.340
+regrouper les événements par fenêtre temporelle ou fusionner deux flux.
+
+00:03:16.400 --> 00:03:18.320
+Si vous préférez coder, une option SQL existe.
+
+00:03:18.540 --> 00:03:19.800
+Et si votre équipe utilise déjà Kafka,
+
+00:03:20.080 --> 00:03:21.680
+l'Event Stream peut aussi parler ce langage.
+
+00:03:22.320 --> 00:03:24.260
+Le troisième élément est l'Event House qui stocke vos données
+
+00:03:24.260 --> 00:03:26.820
+et dans lequel vous créez ce que l'on appelle une base de données KQL.
+
+00:03:27.940 --> 00:03:28.700
+Selon Microsoft,
+
+00:03:29.340 --> 00:03:32.240
+une Event House peut interroger des milliards d'événements en quelques secondes
+
+00:03:32.240 --> 00:03:35.520
+en organisant les données automatiquement selon leur heure d'arrivée.
+
+00:03:35.520 --> 00:03:40.120
+Le langage de requête est le KQL pour Cousteau Query Language
+
+00:03:40.120 --> 00:03:41.060
+et comme ce n'est pas du SQL,
+
+00:03:41.200 --> 00:03:42.780
+cela déroute les utilisateurs le temps de s'adapter.
+
+00:03:43.920 --> 00:03:45.400
+Copilot peut rédiger une première requête pour vous
+
+00:03:45.400 --> 00:03:46.780
+à partir d'une simple demande en langage adieu.
+
+00:03:47.260 --> 00:03:48.340
+Après cela, vient l'écran,
+
+00:03:48.620 --> 00:03:51.000
+c'est-à-dire les tableaux de bord temps réel et les rapports Power BI.
+
+00:03:51.780 --> 00:03:53.880
+Un tableau de bord temps réel peut s'actualiser en continu
+
+00:03:53.880 --> 00:03:55.960
+via une minuterie ou à la demande,
+
+00:03:56.500 --> 00:03:59.800
+offrant à l'équipe une vision partagée sans refaire de tableur.
+
+00:04:00.980 --> 00:04:03.060
+Il y a Fabrique Activator qui est celui qui passe à l'action.
+
+00:04:03.060 --> 00:04:05.580
+Activator surveille vos données sans code
+
+00:04:05.580 --> 00:04:07.780
+et lorsqu'une règle que vous avez définie est respectée, elle se déclenche.
+
+00:04:08.480 --> 00:04:09.920
+Pour des règles simples sur des données en streaming,
+
+00:04:10.120 --> 00:04:12.020
+Microsoft mesure le délai en fraction de seconde.
+
+00:04:12.860 --> 00:04:15.900
+Il peut envoyer un message Teams, un email ou lancer un flux Power Automate.
+
+00:04:16.460 --> 00:04:17.880
+Vous n'utiliserez pas les 5 dès le premier jour,
+
+00:04:18.100 --> 00:04:19.140
+vous n'avez pas besoin de les mémoriser.
+
+00:04:19.700 --> 00:04:22.340
+L'essentiel est qu'ils s'assemblent et la section suivante montre comment.
+
+00:04:22.940 --> 00:04:24.880
+Une lecture passe d'un capteur à votre écran.
+
+00:04:25.760 --> 00:04:27.400
+Suivons une seule lecture à travers tout le système.
+
+00:04:28.060 --> 00:04:30.160
+Prenons l'exemple d'un envoi de médicaments en chaîne du froid
+
+00:04:30.160 --> 00:04:33.740
+où la température compte et une lecture arrive depuis un capteur dans la boîte.
+
+00:04:34.580 --> 00:04:35.740
+La lecture commence au niveau d'une source.
+
+00:04:36.100 --> 00:04:38.180
+Cela peut être un flux Azure Event Hub, un IoT Hub,
+
+00:04:38.400 --> 00:04:39.740
+un flux de modification de base de données
+
+00:04:39.740 --> 00:04:41.960
+qui signale chaque changement de ligne ou une application personnalisée
+
+00:04:41.960 --> 00:04:43.580
+envoyant des données vers un point de terminaison Fabrique.
+
+00:04:44.260 --> 00:04:45.660
+Fabrique prend en charge une longue liste de sources,
+
+00:04:45.740 --> 00:04:48.100
+des clusters Kafka, Amazon Kinesis, Google Pub, SageSub
+
+00:04:48.100 --> 00:04:49.360
+et même des données météo en direct.
+
+00:04:49.460 --> 00:04:51.220
+Le Hub temps réel est l'endroit où vous en choisissez une.
+
+00:04:52.340 --> 00:04:54.020
+Ensuite, la lecture circule dans un flux d'événements
+
+00:04:54.020 --> 00:04:54.940
+où elle est nettoyée.
+
+00:04:55.480 --> 00:04:56.780
+Peut-être que le capteur envoie des champs inutiles,
+
+00:04:56.780 --> 00:04:57.500
+vous les supprimez donc.
+
+00:04:58.260 --> 00:05:00.680
+Peut-être que la température arrive dans une unité que vous souhaitez convertir.
+
+00:05:01.120 --> 00:05:03.140
+Vous effectuez ce travail en connectant des boîtes sur un canevas
+
+00:05:03.140 --> 00:05:06.000
+et le flux d'événements achemine alors la lecture propre vers une destination.
+
+00:05:06.780 --> 00:05:08.080
+Cette destination est un Event House
+
+00:05:08.080 --> 00:05:10.720
+où la lecture atterrit dans une table au sein d'une base de données KQL.
+
+00:05:11.200 --> 00:05:13.300
+Comme les données de l'Event House sont organisées par ordre d'arrivée,
+
+00:05:13.380 --> 00:05:14.380
+les requêtes restent rapides,
+
+00:05:14.540 --> 00:05:16.720
+même lorsque la table atteint des millions de lignes.
+
+00:05:17.440 --> 00:05:19.340
+Si quelqu'un demande quelle a été la température de l'envoi
+
+00:05:19.340 --> 00:05:20.240
+au cours des trois dernières heures,
+
+00:05:20.320 --> 00:05:21.580
+la réponse arrive en quelques instants.
+
+00:05:22.420 --> 00:05:24.000
+A partir de là, la lecture s'affiche sur un écran,
+
+00:05:24.000 --> 00:05:25.140
+soit un tableau de bord en temps réel,
+
+00:05:25.140 --> 00:05:26.260
+soit un rapport Power BI.
+
+00:05:27.120 --> 00:05:28.580
+C'est la partie que la plupart des gens imaginent
+
+00:05:28.580 --> 00:05:30.200
+lorsqu'ils entendent parler d'analyse en temps réel.
+
+00:05:30.420 --> 00:05:31.720
+Et ce n'est que l'avant-dernière étape.
+
+00:05:32.280 --> 00:05:34.080
+La dernière étape est celle qui change les résultats.
+
+00:05:34.600 --> 00:05:37.000
+Activator contient une règle qui surveille la température moyenne
+
+00:05:37.000 --> 00:05:38.800
+de chaque colis sur une fenêtre de trois heures
+
+00:05:38.800 --> 00:05:41.320
+et alerte si cette moyenne dépasse 8 degrés Celsius.
+
+00:05:42.460 --> 00:05:43.980
+Activator regarde plus loin que la fenêtre elle-même
+
+00:05:43.980 --> 00:05:46.320
+afin qu'une lecture arrivant en retard soit tout de même prise en compte.
+
+00:05:47.160 --> 00:05:48.120
+Lorsque la règle se déclenche,
+
+00:05:48.220 --> 00:05:49.560
+elle envoie un message au technicien de service
+
+00:05:49.560 --> 00:05:52.200
+et l'envoie à vérifier avant que les médicaments ne soient perdus avant que deux.
+
+00:05:52.420 --> 00:05:53.640
+Un détail utile à connaître
+
+00:05:53.640 --> 00:05:55.380
+et qu'Activator peut vous montrer à quelle fréquence
+
+00:05:55.380 --> 00:05:57.440
+une règle se serait déclenchée sur vos données passées
+
+00:05:57.440 --> 00:05:59.440
+avant que vous ne l'activiez, avant que vous ne l'activiez.
+
+00:05:59.600 --> 00:06:01.580
+Cet aperçu vous permet d'éviter d'inonder une équipe d'alerte
+
+00:06:01.580 --> 00:06:02.620
+qu'ils apprendraient à ignorer.
+
+00:06:03.720 --> 00:06:04.600
+La météo apparaît dans le travail.
+
+00:06:05.040 --> 00:06:06.660
+Ces cas d'usage partagent tous une même structure.
+
+00:06:07.120 --> 00:06:09.000
+Quelque chose se produit que vous préférez savoir maintenant
+
+00:06:09.000 --> 00:06:10.840
+plutôt que plus tard et tout délai à un coût réel.
+
+00:06:11.520 --> 00:06:13.300
+Dans l'industrie, les équipes surveillent
+
+00:06:13.300 --> 00:06:15.120
+en permanence la température, les vibrations
+
+00:06:15.120 --> 00:06:16.280
+et le rendement des machines,
+
+00:06:16.560 --> 00:06:18.720
+car une heure d'arrêt imprévue sur une ligne de production
+
+00:06:18.720 --> 00:06:21.120
+représente souvent le poste de dépense le plus lourd.
+
+00:06:21.120 --> 00:06:23.980
+Une règle qui détecte une anomalie prématurément
+
+00:06:23.980 --> 00:06:25.120
+peut rentabiliser toute l'installation.
+
+00:06:25.440 --> 00:06:27.620
+En logistique, il vaut mieux connaître un retard d'expédition
+
+00:06:27.620 --> 00:06:29.580
+au moment où il survient, plutôt que l'endemain matin.
+
+00:06:30.420 --> 00:06:31.740
+Un statut qui cesse de se mettre à jour
+
+00:06:31.740 --> 00:06:33.580
+peut déclencher une enquête avant même qu'un client n'appelle
+
+00:06:33.580 --> 00:06:35.140
+pour demander où se trouve sa commande.
+
+00:06:35.920 --> 00:06:37.640
+Dans les services financiers, la détection des fraudes
+
+00:06:37.640 --> 00:06:39.420
+est plus efficace au moment même où la transaction a lieu.
+
+00:06:40.280 --> 00:06:41.680
+Un traitement par lot effectué en fin de journée
+
+00:06:41.680 --> 00:06:43.700
+laisse au fraudeur une journée entière de marge de manœuvre.
+
+00:06:44.580 --> 00:06:45.760
+Dans le commerce de détails et l'e-commerce,
+
+00:06:45.880 --> 00:06:47.620
+les équipes suivent les flux de clics et les signaux de stock
+
+00:06:47.620 --> 00:06:49.680
+pendant une promotion afin que les décisions de prix et d'approvisionnement
+
+00:06:51.120 --> 00:06:53.220
+sont terminées. Microsoft souligne également
+
+00:06:53.220 --> 00:06:54.660
+une nouvelle série de scénarios liés à l'IA.
+
+00:06:55.480 --> 00:06:57.000
+Lorsque vous utilisez un agent IA
+
+00:06:57.000 --> 00:06:59.060
+ou un chatbot, vous pouvez diffuser des signaux de sécurité
+
+00:06:59.060 --> 00:07:01.100
+et des événements de conversation dans Fabrique pour détecter
+
+00:07:01.100 --> 00:07:03.240
+les problèmes, ce qui est bien loin de l'usine mais repose
+
+00:07:03.240 --> 00:07:04.400
+sur le même principe.
+
+00:07:05.460 --> 00:07:07.100
+Vous n'avez pas besoin d'une gigantesque opération préférée.
+
+00:07:07.520 --> 00:07:09.080
+Un seul entrepôt, un seul cas d'expédition,
+
+00:07:09.240 --> 00:07:10.140
+une seule ligne de production suit.
+
+00:07:11.020 --> 00:07:13.300
+La liste des scénarios de Microsoft couvre l'automobile,
+
+00:07:13.300 --> 00:07:15.300
+l'industrie, l'IoT, les opérations commerciales
+
+00:07:15.920 --> 00:07:16.900
+et la détection d'anomalies.
+
+00:07:17.440 --> 00:07:19.320
+L'éventail est donc bien plus large qu'un seul secteur d'activité.
+
+00:07:19.320 --> 00:07:21.160
+Ce dont vous avez besoin, c'est d'une décision
+
+00:07:21.160 --> 00:07:22.640
+qui change lorsque vous apprenez quelque chose plus tôt,
+
+00:07:22.920 --> 00:07:24.480
+car c'est le seul test qui compte vraiment.
+
+00:07:25.720 --> 00:07:26.960
+Comment cela s'intègre avec Power BI,
+
+00:07:27.060 --> 00:07:29.220
+Microsoft 365, Azure ?
+
+00:07:29.220 --> 00:07:30.920
+Fabrique est une plateforme unique et cela compte plus
+
+00:07:30.920 --> 00:07:31.460
+qu'il n'y paraît.
+
+00:07:32.860 --> 00:07:34.920
+Les outils en temps réel partagent le stockage et la gouvernance
+
+00:07:34.920 --> 00:07:36.740
+avec le reste de Fabrique qu'il faudrait connecter à tout le reste.
+
+00:07:37.980 --> 00:07:39.240
+L'exemple le plus parlant est One Lake
+
+00:07:39.240 --> 00:07:41.020
+et constitue la couche de stockage unique de Fabrique.
+
+00:07:41.620 --> 00:07:43.040
+Vous pouvez rendre les données d'Eventhouse
+
+00:07:43.040 --> 00:07:44.560
+disponibles dans One Lake au format Delta,
+
+00:07:44.700 --> 00:07:46.600
+ce qui signifie que les autres moteurs de Fabrique peuvent les lire
+
+00:07:46.600 --> 00:07:47.620
+sans que vous ayez à les copier.
+
+00:07:47.620 --> 00:07:49.940
+Microsoft appelle cela une copie logique
+
+00:07:49.940 --> 00:07:51.980
+et c'est la raison pour laquelle un ingénieur de données
+
+00:07:51.980 --> 00:07:54.580
+et un développeur Power BI peuvent travailler à partir des mêmes données.
+
+00:07:55.380 --> 00:07:56.800
+Power BI reste la couche de reporting.
+
+00:07:57.320 --> 00:07:58.620
+Vous pouvez créer un rapport Power BI
+
+00:07:58.620 --> 00:08:01.100
+basé sur des données arrivant via l'intelligence en temps réel.
+
+00:08:01.880 --> 00:08:03.180
+Un activateur peut même vous notifier
+
+00:08:03.180 --> 00:08:05.160
+lorsqu'une nouvelle ligne apparaît dans un rapport publié.
+
+00:08:05.960 --> 00:08:07.360
+Pour les chiffres qui évoluent lentement
+
+00:08:07.360 --> 00:08:08.300
+et qui ne changent pas d'heure en heure,
+
+00:08:08.420 --> 00:08:10.820
+un rapport planifié classique reste l'outil approprié.
+
+00:08:11.540 --> 00:08:13.960
+Microsoft 365 est l'endroit où l'action aboutit généralement.
+
+00:08:13.960 --> 00:08:17.120
+Une règle et un activateur peuvent publier dans un canal Teams,
+
+00:08:17.520 --> 00:08:18.700
+envoyer un email via Outlook
+
+00:08:18.700 --> 00:08:20.400
+ou déclencher un flux Power Automate,
+
+00:08:20.700 --> 00:08:22.020
+ce qui signifie que la personne devant agir
+
+00:08:22.020 --> 00:08:24.320
+reçoit une notification dans l'application qu'elle utilise déjà.
+
+00:08:25.400 --> 00:08:26.680
+Azure est le point de départ de la plupart des données.
+
+00:08:27.240 --> 00:08:29.200
+Event Hubs, IoT Hub et Service Bus
+
+00:08:29.200 --> 00:08:30.240
+sont des sources prises en charge
+
+00:08:30.240 --> 00:08:32.380
+et Fabrique peut également accéder à d'autres clouds
+
+00:08:32.380 --> 00:08:35.600
+via Kafka, Amazon Kinesis et Google Pubs slash Sub.
+
+00:08:36.160 --> 00:08:37.300
+Il existe ici un réel chevauchement
+
+00:08:37.300 --> 00:08:38.000
+et il convient de le souligner.
+
+00:08:38.800 --> 00:08:40.380
+Azure vend ses propres services de streaming
+
+00:08:40.380 --> 00:08:41.800
+qui résolvent un problème similaire.
+
+00:08:42.320 --> 00:08:43.300
+La différence réside dans le modèle.
+
+00:08:43.880 --> 00:08:45.320
+Azure offre aux développeurs professionnels
+
+00:08:45.320 --> 00:08:47.040
+un contrôle maximal sur chaque étape,
+
+00:08:47.100 --> 00:08:48.800
+tandis que Fabrique regroupe le même type de travail
+
+00:08:48.800 --> 00:08:49.720
+dans une expérience unique
+
+00:08:49.720 --> 00:08:50.780
+ou un utilisateur métier,
+
+00:08:50.940 --> 00:08:53.160
+un analyste et un développeur peuvent tous intervenir.
+
+00:08:54.620 --> 00:08:55.880
+Les erreurs commises par les débutants
+
+00:08:55.880 --> 00:08:58.000
+La plupart des problèmes liés au projet en temps réel
+
+00:08:58.000 --> 00:08:59.260
+proviennent d'une poignée d'hypothèses
+
+00:08:59.260 --> 00:09:01.040
+et chacune est facile à éviter une fois qu'on les connaît.
+
+00:09:01.300 --> 00:09:01.960
+Une fois qu'on les connaît.
+
+00:09:02.440 --> 00:09:03.700
+La première erreur consiste à supposer
+
+00:09:03.700 --> 00:09:04.980
+que vous avez besoin d'énormes quantités de données.
+
+00:09:05.740 --> 00:09:07.820
+Microsoft affirme le contraire dans sa propre documentation.
+
+00:09:07.820 --> 00:09:09.480
+Car vos données n'ont pas besoin de circuler
+
+00:09:09.480 --> 00:09:10.660
+à des débits ou des volumes élevés
+
+00:09:10.660 --> 00:09:12.020
+pour que cela en vaille la peine.
+
+00:09:12.720 --> 00:09:13.380
+Ce qui compte, c'est de savoir
+
+00:09:13.380 --> 00:09:14.600
+si réagir à un événement vaut mieux
+
+00:09:14.600 --> 00:09:15.340
+que d'attendre un rapport.
+
+00:09:16.300 --> 00:09:17.540
+La suivante consiste à traiter cela
+
+00:09:17.540 --> 00:09:19.020
+comme un rapport Power BI plus rapide,
+
+00:09:19.280 --> 00:09:20.800
+alors que le système est piloté par les événements.
+
+00:09:21.240 --> 00:09:22.800
+Un signal arrive et quelque chose se produit en réponse.
+
+00:09:23.820 --> 00:09:25.120
+Si un chiffre qui change une fois par jour
+
+00:09:25.120 --> 00:09:26.120
+suffit pour votre décision,
+
+00:09:26.560 --> 00:09:28.320
+une actualisation planifiée fait toujours mieux la faire
+
+00:09:28.320 --> 00:09:29.400
+et coûte moins cher.
+
+00:09:30.080 --> 00:09:31.100
+Les gens oublient également de modifier
+
+00:09:31.100 --> 00:09:32.860
+les paramètres de rétention et de mise en cache par défaut.
+
+00:09:33.500 --> 00:09:34.700
+Une nouvelle base de données qu'actuelle
+
+00:09:34.700 --> 00:09:37.140
+conserve les données pendant 3,650 jours par défaut
+
+00:09:37.140 --> 00:09:38.980
+et les mettre en cache pour la même période.
+
+00:09:39.580 --> 00:09:40.960
+Ce sont des paramètres par défaut généreux
+
+00:09:40.960 --> 00:09:41.700
+et ils coûtent de l'argent,
+
+00:09:42.020 --> 00:09:43.500
+alors déterminez la durée réelle
+
+00:09:43.500 --> 00:09:44.660
+pendant laquelle vous avez besoin des données.
+
+00:09:45.080 --> 00:09:45.860
+Une autre erreur courante
+
+00:09:45.860 --> 00:09:47.220
+est d'oublier ce qu'il faut pour faire fonctionner le système.
+
+00:09:47.800 --> 00:09:48.920
+Les flux d'événements nécessitent au moins
+
+00:09:48.920 --> 00:09:50.060
+une capacité Fabrique F4
+
+00:09:50.060 --> 00:09:51.160
+et cette capacité est partagée
+
+00:09:51.160 --> 00:09:52.080
+entre toutes les charges de travail
+
+00:09:52.080 --> 00:09:53.120
+fabriques de votre organisation.
+
+00:09:53.780 --> 00:09:54.880
+Flux d'événements très actifs
+
+00:09:54.880 --> 00:09:55.620
+peuvent affecter les rapports
+
+00:09:55.620 --> 00:09:56.540
+dont dépendent d'autres équipes.
+
+00:09:57.000 --> 00:09:58.360
+De nombreuses équipes font aussi de la suringénier.
+
+00:09:58.700 --> 00:10:00.220
+Si un connecteur sans code déplace déjà vos données,
+
+00:10:00.300 --> 00:10:01.040
+vous n'avez pas besoin de mettre en place
+
+00:10:01.040 --> 00:10:02.720
+un cluster Kafka juste pour prouver que vous êtes sérieux,
+
+00:10:02.800 --> 00:10:03.620
+juste pour prouver que vous êtes sérieux.
+
+00:10:03.680 --> 00:10:04.900
+Il y a aussi le piège des alertes.
+
+00:10:05.000 --> 00:10:06.320
+Activez les notifications sans les vérifier
+
+00:10:06.320 --> 00:10:07.100
+par rapport à votre historique
+
+00:10:07.100 --> 00:10:08.100
+et la raison pour laquelle les équipes
+
+00:10:08.100 --> 00:10:09.360
+finissent par ignorer leurs propres alertes.
+
+00:10:10.020 --> 00:10:10.940
+Activator peut rejouer une règle
+
+00:10:10.940 --> 00:10:11.660
+sur des données passées
+
+00:10:11.660 --> 00:10:12.840
+et vous montrer à quel point
+
+00:10:12.840 --> 00:10:13.980
+elle aurait été bruyante.
+
+00:10:14.500 --> 00:10:15.720
+Le dernier est un piège de vocabulaire.
+
+00:10:16.000 --> 00:10:16.780
+Qu'AQL n'est pas SQL,
+
+00:10:16.860 --> 00:10:18.220
+le traiter comme du SQL vous ralentira
+
+00:10:18.220 --> 00:10:19.540
+tant que vous ne vous serez pas adapté.
+
+00:10:20.640 --> 00:10:22.360
+Les limites réelles et la discussion sur les coûts.
+
+00:10:22.960 --> 00:10:23.940
+Chaque outil a ses limites
+
+00:10:23.940 --> 00:10:25.420
+et les connaître est ce qui distingue
+
+00:10:25.420 --> 00:10:26.280
+un déploiement serein
+
+00:10:26.280 --> 00:10:27.440
+d'un déploiement stressant.
+
+00:10:28.460 --> 00:10:28.960
+La première limite
+
+00:10:28.960 --> 00:10:29.800
+est que la capacité Fabrique
+
+00:10:29.800 --> 00:10:30.720
+est un pool partagé.
+
+00:10:31.660 --> 00:10:33.260
+Les unités de capacité sont la monnaie
+
+00:10:33.260 --> 00:10:34.580
+et chaque charge de travail
+
+00:10:34.580 --> 00:10:36.020
+puise dans le même compte.
+
+00:10:37.140 --> 00:10:38.020
+Lorsque l'utilisation augmente
+
+00:10:38.020 --> 00:10:39.320
+et qu'Evna se bride pour se protéger
+
+00:10:39.320 --> 00:10:39.920
+au premier niveau,
+
+00:10:40.200 --> 00:10:40.840
+les requêtes ralentissent
+
+00:10:40.840 --> 00:10:41.900
+tandis que l'ingestion continue.
+
+00:10:42.920 --> 00:10:43.280
+Au deuxième,
+
+00:10:43.400 --> 00:10:44.180
+l'ingestion et les requêtes
+
+00:10:44.180 --> 00:10:44.820
+sont mises en pause
+
+00:10:44.820 --> 00:10:46.200
+bien qu'aucune donnée ne soit perdue.
+
+00:10:46.720 --> 00:10:47.220
+Au pire niveau,
+
+00:10:47.460 --> 00:10:48.220
+les données sont conservées
+
+00:10:48.220 --> 00:10:48.660
+pendant un temps
+
+00:10:48.660 --> 00:10:49.760
+et peuvent finir par être perdues.
+
+00:10:50.180 --> 00:10:51.020
+Fabrique a également ajouté
+
+00:10:51.020 --> 00:10:51.940
+une protection contre les recherches
+
+00:10:51.940 --> 00:10:52.660
+au niveau de l'espace de travail.
+
+00:10:52.900 --> 00:10:53.800
+Si un espace de travail
+
+00:10:53.800 --> 00:10:54.960
+dépasse un seuil d'utilisation
+
+00:10:54.960 --> 00:10:56.220
+sur une période glissante de 24 heures,
+
+00:10:56.320 --> 00:10:57.280
+il peut être bloqué automatiquement
+
+00:10:57.280 --> 00:10:58.300
+jusqu'à ce que l'utilisation baisse
+
+00:10:58.300 --> 00:10:59.140
+ou que le blocage soit élevé.
+
+00:10:59.920 --> 00:11:01.120
+Vous pouvez marquer un espace de travail
+
+00:11:01.120 --> 00:11:01.660
+comme critique
+
+00:11:01.660 --> 00:11:02.820
+pour l'exempter de ces règles.
+
+00:11:03.540 --> 00:11:04.700
+Il y a aussi un comportement mineur
+
+00:11:04.700 --> 00:11:05.340
+à anticiper.
+
+00:11:05.760 --> 00:11:06.660
+Un event house se suspend
+
+00:11:06.660 --> 00:11:07.580
+lorsqu'il n'est pas utilisé
+
+00:11:07.580 --> 00:11:08.500
+ce qui permet d'économiser
+
+00:11:08.500 --> 00:11:09.320
+mais la première requête
+
+00:11:09.320 --> 00:11:10.360
+après une période d'inactivité
+
+00:11:10.360 --> 00:11:11.300
+peut prendre quelques secondes
+
+00:11:11.300 --> 00:11:12.060
+pour se réactiver
+
+00:11:12.060 --> 00:11:12.860
+peut prendre réactif.
+
+00:11:13.440 --> 00:11:14.440
+Si votre processus
+
+00:11:14.440 --> 00:11:15.260
+ne tolère pas cette pause,
+
+00:11:15.420 --> 00:11:16.080
+un paramètre permet
+
+00:11:16.080 --> 00:11:17.020
+de le laisser toujours actif.
+
+00:11:17.560 --> 00:11:18.440
+Les flux d'événements
+
+00:11:18.440 --> 00:11:19.120
+ont leurs propres limites.
+
+00:11:19.120 --> 00:11:20.360
+Un message unique
+
+00:11:20.360 --> 00:11:21.340
+peut atteindre jusqu'à 1 mégaoctet.
+
+00:11:22.120 --> 00:11:22.760
+Les données d'événements
+
+00:11:22.760 --> 00:11:24.180
+sont conservées jusqu'à 90 jours
+
+00:11:24.180 --> 00:11:25.280
+et la livraison est assurée
+
+00:11:25.280 --> 00:11:25.880
+au moins une fois,
+
+00:11:26.020 --> 00:11:26.760
+ce qui est une façon polie
+
+00:11:26.760 --> 00:11:27.560
+de dire que vous pourriez voir
+
+00:11:27.560 --> 00:11:28.460
+le même événement deux fois.
+
+00:11:28.940 --> 00:11:29.540
+Concevez votre système
+
+00:11:29.540 --> 00:11:30.060
+pour gérer les doublants
+
+00:11:30.060 --> 00:11:30.460
+et tout iraille.
+
+00:11:31.340 --> 00:11:32.320
+Le stockage est facturé
+
+00:11:32.320 --> 00:11:33.440
+séparément de la capacité
+
+00:11:33.440 --> 00:11:34.760
+via un niveau de cache rapide
+
+00:11:34.760 --> 00:11:35.500
+et un niveau standard.
+
+00:11:35.700 --> 00:11:36.600
+La politique de mise en cache
+
+00:11:36.600 --> 00:11:37.340
+contrôle quelles données
+
+00:11:37.340 --> 00:11:38.880
+bénéficient du traitement rapide.
+
+00:11:39.820 --> 00:11:41.120
+Tout cela mène à un test de décision
+
+00:11:41.120 --> 00:11:42.320
+que je trouve vraiment utile.
+
+00:11:43.160 --> 00:11:44.100
+Si vous ne pouvez pas nommer
+
+00:11:44.100 --> 00:11:44.940
+la décision que quelqu'un
+
+00:11:44.940 --> 00:11:45.660
+prendrait différemment
+
+00:11:45.660 --> 00:11:46.460
+dans les cinq prochaines minutes
+
+00:11:46.460 --> 00:11:47.040
+grâce à ces données,
+
+00:11:47.120 --> 00:11:47.880
+vous n'avez probablement pas
+
+00:11:47.880 --> 00:11:48.820
+encore besoin du temps réel.
+
+00:11:49.980 --> 00:11:50.540
+Comment commencer
+
+00:11:50.540 --> 00:11:52.280
+sans se laisser submerger ?
+
+00:11:52.280 --> 00:11:52.700
+La bonne nouvelle
+
+00:11:52.700 --> 00:11:53.580
+est que vous pouvez tout essayer
+
+00:11:53.580 --> 00:11:54.560
+sans toucher à quoi que ce soit
+
+00:11:54.560 --> 00:11:54.980
+d'important.
+
+00:11:55.860 --> 00:11:57.120
+Commencez par le hub temps réel
+
+00:11:57.120 --> 00:11:58.020
+car il existe déjà
+
+00:11:58.020 --> 00:11:58.620
+dans votre tenant
+
+00:11:58.620 --> 00:11:59.820
+et vous n'avez rien à provisionner.
+
+00:12:00.560 --> 00:12:01.000
+A partir de là,
+
+00:12:01.060 --> 00:12:01.620
+vous pouvez importer
+
+00:12:01.620 --> 00:12:02.240
+des données d'exemple
+
+00:12:02.240 --> 00:12:02.740
+et vous exercer.
+
+00:12:03.820 --> 00:12:04.780
+Fabrique propose des sources
+
+00:12:04.780 --> 00:12:05.360
+prêtes à l'emploi
+
+00:12:05.360 --> 00:12:06.140
+comme les données de vélo
+
+00:12:06.140 --> 00:12:06.860
+en libre-service,
+
+00:12:07.000 --> 00:12:07.680
+les trajets en taxi,
+
+00:12:07.800 --> 00:12:08.300
+les cours de bourse
+
+00:12:08.300 --> 00:12:09.260
+et les itinéraires de bus
+
+00:12:09.260 --> 00:12:10.120
+qui se comportent
+
+00:12:10.120 --> 00:12:10.860
+comme de vrais flux.
+
+00:12:11.540 --> 00:12:12.560
+Construisez la plus petite boucle possible.
+
+00:12:12.560 --> 00:12:13.960
+Un flux, une destination,
+
+00:12:14.100 --> 00:12:14.620
+un tableau de bord
+
+00:12:14.620 --> 00:12:15.740
+et une alerte.
+
+00:12:16.120 --> 00:12:17.160
+Prouvez que la boucle fonctionne
+
+00:12:17.160 --> 00:12:17.720
+de bout en bout
+
+00:12:17.720 --> 00:12:18.900
+avant d'ajouter une seconde source
+
+00:12:18.900 --> 00:12:20.060
+ou une transformation complexe
+
+00:12:20.060 --> 00:12:21.000
+car une boucle simple
+
+00:12:21.000 --> 00:12:21.560
+qui fonctionne
+
+00:12:21.560 --> 00:12:22.560
+vaut mieux qu'une complexe
+
+00:12:22.560 --> 00:12:23.280
+qui ne tourne pas
+
+00:12:23.280 --> 00:12:24.180
+vaut mieux qu'une complexe
+
+00:12:24.180 --> 00:12:24.840
+qui ne tourne pas.
+
+00:12:25.280 --> 00:12:26.020
+Apprenez un peu de calcul
+
+00:12:26.020 --> 00:12:27.260
+sans trop vous mettre la pression.
+
+00:12:28.060 --> 00:12:28.860
+Copilot peut transformer
+
+00:12:28.860 --> 00:12:29.560
+une question simple
+
+00:12:29.560 --> 00:12:30.300
+en une première requête
+
+00:12:30.300 --> 00:12:31.840
+que vous pourrez ensuite affiner.
+
+00:12:32.940 --> 00:12:33.700
+Définissez volontairement
+
+00:12:33.700 --> 00:12:34.680
+vos paramètres de rétention
+
+00:12:34.680 --> 00:12:35.420
+et de mise en cache
+
+00:12:35.420 --> 00:12:36.000
+plutôt que d'accepter
+
+00:12:36.000 --> 00:12:36.620
+les valeurs par défaut
+
+00:12:36.620 --> 00:12:37.200
+et notez pourquoi
+
+00:12:37.200 --> 00:12:37.760
+vous les avez choisis.
+
+00:12:38.280 --> 00:12:38.880
+Cette habitude évite
+
+00:12:38.880 --> 00:12:39.840
+les surprises les plus courantes
+
+00:12:39.840 --> 00:12:40.880
+lors de la première configuration.
+
+00:12:41.480 --> 00:12:42.620
+Fin, identifiez le propriétaire
+
+00:12:42.620 --> 00:12:43.540
+de la capacité fabrique
+
+00:12:43.540 --> 00:12:44.560
+avant d'activer quoi que ce soit.
+
+00:12:45.000 --> 00:12:45.860
+L'intelligence en temps réel
+
+00:12:45.860 --> 00:12:47.140
+repose sur cette capacité partagée
+
+00:12:47.140 --> 00:12:48.140
+et 5 minutes de discussion
+
+00:12:48.140 --> 00:12:48.780
+avec le responsable
+
+00:12:48.780 --> 00:12:49.060
+valent mieux
+
+00:12:49.060 --> 00:12:50.180
+qu'un incident de limitation plus tard.
+
+00:12:50.860 --> 00:12:51.460
+Demandez quel est le coût
+
+00:12:51.460 --> 00:12:52.600
+d'exploitation de cette capacité
+
+00:12:52.600 --> 00:12:53.460
+avant de monter en charge
+
+00:12:53.460 --> 00:12:54.880
+ou pourrez développer le reste
+
+00:12:54.880 --> 00:12:55.880
+une fois qu'une décision réelle
+
+00:12:55.880 --> 00:12:56.320
+en dépendra.
+
+00:12:56.880 --> 00:12:58.080
+Si une actualisation planifiée
+
+00:12:58.080 --> 00:12:59.040
+répond déjà à vos besoins,
+
+00:12:59.340 --> 00:12:59.760
+conservez-la
+
+00:12:59.760 --> 00:13:00.460
+car le temps réel
+
+00:13:00.460 --> 00:13:01.160
+est un outil
+
+00:13:01.160 --> 00:13:02.180
+pour les décisions urgentes
+
+00:13:02.180 --> 00:13:03.600
+plutôt qu'un signe de maturité.
+
+00:13:05.040 --> 00:13:06.080
+Un bref récapitulatif
+
+00:13:06.080 --> 00:13:06.780
+est une question pour vous.
+
+00:13:06.780 --> 00:13:08.300
+Tous ces éléments convergent
+
+00:13:08.300 --> 00:13:08.880
+vers une seule idée.
+
+00:13:09.620 --> 00:13:10.460
+L'analyse en temps réel
+
+00:13:10.460 --> 00:13:11.740
+consiste à réagir aux événements
+
+00:13:11.740 --> 00:13:12.780
+plutôt qu'à attendre un planning
+
+00:13:12.780 --> 00:13:13.640
+et n'a rien à voir
+
+00:13:13.640 --> 00:13:15.100
+avec la vitesse de vos données.
+
+00:13:15.760 --> 00:13:16.720
+Fabrique intègre cette idée
+
+00:13:16.720 --> 00:13:17.160
+dans un hub
+
+00:13:17.160 --> 00:13:17.740
+pour trouver vos flux,
+
+00:13:17.880 --> 00:13:18.400
+un event stream
+
+00:13:18.400 --> 00:13:19.540
+pour les nettoyer et les acheminer
+
+00:13:19.540 --> 00:13:20.960
+ainsi qu'un event house
+
+00:13:20.960 --> 00:13:21.720
+avec une basque AQL
+
+00:13:21.720 --> 00:13:22.340
+pour les stocker
+
+00:13:22.340 --> 00:13:23.220
+et les interroger.
+
+00:13:24.060 --> 00:13:24.600
+A partir de là,
+
+00:13:24.820 --> 00:13:25.320
+un tableau de bord
+
+00:13:25.320 --> 00:13:26.180
+ou un rapport Power BI
+
+00:13:26.180 --> 00:13:27.020
+affiche les données
+
+00:13:27.020 --> 00:13:28.340
+et Activator intervient
+
+00:13:28.340 --> 00:13:29.360
+lorsqu'un seuil est franchi.
+
+00:13:30.020 --> 00:13:30.960
+Il s'intègre parfaitement
+
+00:13:30.960 --> 00:13:31.600
+avec Power BI,
+
+00:13:31.800 --> 00:13:33.360
+Microsoft 365 et Azure
+
+00:13:33.360 --> 00:13:35.200
+et repose sur une capacité fabrique
+
+00:13:35.200 --> 00:13:35.880
+que vous devez surveiller.
+
+00:13:35.880 --> 00:13:37.180
+Voici ma question pour vous.
+
+00:13:37.560 --> 00:13:38.240
+Si vous étiez informé
+
+00:13:38.240 --> 00:13:38.680
+d'un problème
+
+00:13:38.680 --> 00:13:39.600
+dans l'un de vos processus
+
+00:13:39.600 --> 00:13:40.060
+quelques minutes
+
+00:13:40.060 --> 00:13:40.780
+après son apparition
+
+00:13:40.780 --> 00:13:41.660
+plutôt qu'un jour plus tard,
+
+00:13:41.780 --> 00:13:42.240
+quelles décisions
+
+00:13:42.240 --> 00:13:43.900
+prendriez-vous différemment ?
+
+00:13:43.900 --> 00:13:44.780
+Si ce sujet vous semble
+
+00:13:44.780 --> 00:13:45.860
+désormais moins intimidant,
+
+00:13:46.120 --> 00:13:47.620
+abonnez-vous à M365FM
+
+00:13:47.620 --> 00:13:48.460
+pour maîtriser les outils
+
+00:13:48.460 --> 00:13:49.020
+et l'état d'esprit
+
+00:13:49.020 --> 00:13:50.160
+qui façonnent l'avenir du travail.

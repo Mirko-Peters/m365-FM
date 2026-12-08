@@ -1,0 +1,1051 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.860
+Stel dat je bedrijf een standaard Windows Server Image nodig heeft.
+
+00:00:03.040 --> 00:00:05.520
+De oude werkwijze begint meestal met een nieuwe virtuele machine.
+
+00:00:05.720 --> 00:00:07.240
+Je installeert Windows Updates.
+
+00:00:07.440 --> 00:00:08.920
+Je voegt de apps toe die mensen verwachten.
+
+00:00:09.120 --> 00:00:12.820
+Je plaatst een monitoring-agent, past wat instellingen aan, past beveiligingsregels toe,
+
+00:00:13.000 --> 00:00:15.580
+test alles, voert SysPrep uit en legt de machine vast als image.
+
+00:00:15.820 --> 00:00:19.240
+Dat kan werken, maar het hangt ervan af of iemand elke stap onthoudt.
+
+00:00:19.340 --> 00:00:21.560
+Een maand later zijn er nieuwe Windows Updates.
+
+00:00:21.780 --> 00:00:23.320
+Een team vraagt om een andere app.
+
+00:00:23.540 --> 00:00:26.200
+Beveiliging wil dat één registerinstelling wordt gewijzigd.
+
+00:00:26.300 --> 00:00:29.060
+Dus begint iemand opnieuw, vaak met verouderde aantekeningen,
+
+00:00:29.060 --> 00:00:32.940
+een script dat maar half werkt en een paar stappen die alleen in het hoofd van één beheerder zitten.
+
+00:00:33.120 --> 00:00:34.260
+Je weet hoe dit afloopt.
+
+00:00:34.480 --> 00:00:38.120
+Twee images met dezelfde naam kunnen verschillende apps, patches en instellingen hebben.
+
+00:00:38.340 --> 00:00:41.900
+De één test voor het vastleggen, de ander slaat een stap over vanwege een krappe deadline.
+
+00:00:42.160 --> 00:00:43.440
+Dat is geen menselijk probleem.
+
+00:00:43.600 --> 00:00:44.840
+Het is een procesprobleem.
+
+00:00:45.020 --> 00:00:47.280
+Ik ben Mirko Peters van M365FM
+
+00:00:47.280 --> 00:00:50.900
+en dit kennisfragment gaat over het omzetten van die handmatige routine in een herhaalbaar Azure-proces.
+
+00:00:51.080 --> 00:00:53.360
+Aan het einde weet je wat Azure Image Builder wel doet,
+
+00:00:53.520 --> 00:00:57.160
+wat het niet doet en waarom het je helpt om telkens hetzelfde goedgekeurde startpunt te creëren.
+
+00:00:57.160 --> 00:00:59.280
+Dus wat is Azure Image Builder precies?
+
+00:00:59.520 --> 00:01:01.260
+Wat is Azure Image Builder in feite?
+
+00:01:01.460 --> 00:01:05.460
+Azure Image Builder is een Azure service die aangepaste images voor virtuele machines maakt
+
+00:01:05.460 --> 00:01:07.480
+op basis van instructies die je zelf definieert.
+
+00:01:07.700 --> 00:01:09.180
+Dat is de simpele definitie.
+
+00:01:09.460 --> 00:01:12.080
+Denk aan een bedrijfslaptop die door IT al is voorbereid.
+
+00:01:12.260 --> 00:01:13.260
+Windows is geïnstalleerd,
+
+00:01:13.440 --> 00:01:15.380
+de juiste beveiligingsinstellingen zijn toegepast,
+
+00:01:15.600 --> 00:01:18.500
+goedgekeurde tools zijn toegevoegd en ongewenste software is verwijderd.
+
+00:01:18.600 --> 00:01:20.520
+In plaats van elke laptop met de hand voor te bereiden,
+
+00:01:20.740 --> 00:01:22.780
+maak je één masterkopie die je steeds opnieuw kunt gebruiken.
+
+00:01:22.940 --> 00:01:25.260
+Een image voor een virtuele machine werkt op dezelfde manier.
+
+00:01:25.260 --> 00:01:28.060
+Het is een voorbereide startkopie voor nieuwe virtuele machines.
+
+00:01:28.320 --> 00:01:31.800
+Je kunt beginnen met een schone Windows- of Linux-image uit de Azure Marketplace.
+
+00:01:32.020 --> 00:01:36.540
+Dat kan Windows Server, Windows 11, Ubuntu of een ander ondersteund besturingssysteem zijn.
+
+00:01:36.700 --> 00:01:39.340
+Je kunt ook beginnen met een image die je bedrijf al heeft gemaakt,
+
+00:01:39.600 --> 00:01:42.280
+zoals een managed image of een image in de Azure Compute Gallery.
+
+00:01:42.480 --> 00:01:44.140
+Je hoeft dus niet altijd bij nul te beginnen.
+
+00:01:44.420 --> 00:01:47.760
+Misschien heeft je organisatie al een veilige Windows-server basis-image.
+
+00:01:47.980 --> 00:01:49.600
+Azure Image Builder kan daar beginnen,
+
+00:01:49.600 --> 00:01:53.180
+de volgende reeks goedgekeurde wijzigingen toepassen en een nieuwe versie maken.
+
+00:01:53.360 --> 00:01:56.300
+Of misschien begin je met de nieuwste Windows 11-image van Microsoft
+
+00:01:56.300 --> 00:01:58.880
+en voeg je de standaardtools en instellingen van je bedrijf toe.
+
+00:01:59.040 --> 00:02:01.780
+Hoe dan ook, het idee blijft, je begint met een bekende bron.
+
+00:02:01.980 --> 00:02:03.580
+Je definieert wat er moet veranderen.
+
+00:02:03.740 --> 00:02:05.140
+Azure creëert een nieuwe image.
+
+00:02:05.420 --> 00:02:06.840
+Veel mensen horen het woord Builder
+
+00:02:06.840 --> 00:02:10.220
+en gaan ervan uit dat het virtuele machines maakt voor gebruikers of applicaties.
+
+00:02:10.480 --> 00:02:11.260
+Zo werkt het niet.
+
+00:02:11.400 --> 00:02:13.260
+Omdat de Image Builder eerst de image maakt,
+
+00:02:13.400 --> 00:02:17.840
+creëer je later 1 VM, 10 VM's of een veel grotere groep vanaf die voltooide image.
+
+00:02:17.840 --> 00:02:19.860
+Het hoort dus eerder in het proces thuis,
+
+00:02:20.100 --> 00:02:23.620
+zoals het voorbereiden van het master-exemplaar voordat men kopieën begint uit te delen.
+
+00:02:23.780 --> 00:02:25.640
+Dat onderscheid voorkomt veel verwarring.
+
+00:02:25.880 --> 00:02:29.160
+Azure Image Builder maakt achter de schermen ook gebruik van HashiCorp Packer.
+
+00:02:29.320 --> 00:02:31.860
+Packer is een tool die het maken van images automatiseert,
+
+00:02:32.100 --> 00:02:34.880
+maar Azure Image Builder voegt daar een door Azure beheerde laag aan toe.
+
+00:02:35.060 --> 00:02:38.780
+Je hoeft geen eigen Packer-server te draaien en onderhouden om de service te gebruiken.
+
+00:02:38.980 --> 00:02:40.940
+Azure regelt het meeste tijdelijke bouwwerk,
+
+00:02:41.180 --> 00:02:43.460
+terwijl jij je concentreert op de instructies voor je image.
+
+00:02:43.620 --> 00:02:45.440
+Je moet nog steeds definiëren wat je wilt.
+
+00:02:45.440 --> 00:02:48.000
+Je wilt bijvoorbeeld een image met de nieuwste Windows-updates,
+
+00:02:48.180 --> 00:02:52.280
+een browser, een monitoring-agent, een beveiligingsagent en enkele bedrijfsinstellingen.
+
+00:02:52.400 --> 00:02:55.060
+In plaats van elke maand in te loggen en dat werk handmatig te doen,
+
+00:02:55.260 --> 00:02:57.760
+leg je die vereisten eenmalig vast als onderdeel van de Image Build.
+
+00:02:57.980 --> 00:03:00.940
+Vervolgens worden bij de volgende build dezelfde instructies opnieuw uitgevoerd.
+
+00:03:01.140 --> 00:03:03.460
+Dat betekent dat elke nieuwe VM begint met dezelfde apps,
+
+00:03:03.640 --> 00:03:06.540
+dezelfde patches, dezelfde instellingen en dezelfde beveiligingsbasislijn.
+
+00:03:06.700 --> 00:03:09.480
+Als er iets moet veranderen, werk je de instructies bij en bouw je een nieuwe image
+
+00:03:09.480 --> 00:03:11.740
+in plaats van te hopen dat elke beheerder dezelfde lijst volgt.
+
+00:03:11.740 --> 00:03:14.060
+Dat is de echte reden om images te automatiseren.
+
+00:03:14.200 --> 00:03:16.220
+Je bespaart niet alleen tijd tijdens de configuratie.
+
+00:03:16.400 --> 00:03:19.480
+Je vervangt geheugen en handmatig werk door een proces dat je kunt herhalen.
+
+00:03:19.620 --> 00:03:23.160
+De definitie helpt, maar het volgende onderdeel maakt de hele service makkelijker te begrijpen.
+
+00:03:23.320 --> 00:03:27.320
+Een image build heeft een paar eenvoudige bouwstenen en elk daarvan heeft een duidelijke taak.
+
+00:03:27.440 --> 00:03:29.200
+De vijf bouwstenen van een image build.
+
+00:03:29.480 --> 00:03:33.060
+Laten we de image build voorstellen als het voorbereiden van een nieuw kantoor voordat een team erin trekt.
+
+00:03:33.260 --> 00:03:34.700
+Eerst heb je het lege kantoor nodig.
+
+00:03:34.960 --> 00:03:36.400
+Dat is je bron Image Source Image.
+
+00:03:36.620 --> 00:03:39.720
+De bron is het schone startpunt dat Azure Image Builder gebruikt voor de build.
+
+00:03:39.720 --> 00:03:42.020
+Misschien is het Windows Server voor een applicatieserver.
+
+00:03:42.220 --> 00:03:44.200
+Misschien is het Windows 11 voor een desktopomgeving.
+
+00:03:44.460 --> 00:03:46.180
+Of misschien is het Ubuntu voor een Linux workload.
+
+00:03:46.340 --> 00:03:49.480
+Je kiest de bron op basis van de taak die de toekomstige VM's moeten uitvoeren.
+
+00:03:49.640 --> 00:03:51.880
+Een webserver team kan bijvoorbeeld beginnen met Ubuntu.
+
+00:03:52.100 --> 00:03:54.800
+Een financiële applicatie heeft meestal Windows Server nodig.
+
+00:03:55.080 --> 00:03:58.260
+En een Azure Virtual Desktop team zal waarschijnlijk voor Windows 11 kiezen.
+
+00:03:58.460 --> 00:04:02.480
+De bron levert het besturingssysteem, maar bevat nog niet de configuratie van jouw bedrijf.
+
+00:04:02.640 --> 00:04:06.460
+Zie het als een leeg kantoor waar de muren, deuren, stroom en het netwerk al aanwezig zijn.
+
+00:04:06.640 --> 00:04:08.660
+De volgende bouwsteen is aanpassing customization.
+
+00:04:08.660 --> 00:04:10.840
+Dit is waar het installatieteam in beeld komt.
+
+00:04:11.000 --> 00:04:15.520
+Je geeft Azure Image Builder scripts en instructies die beschrijven wat er in het kantoor aanwezig moet zijn voordat mensen arriveren.
+
+00:04:15.640 --> 00:04:17.300
+Een script kan een applicatie installeren.
+
+00:04:17.500 --> 00:04:18.920
+Een ander kan Windows Updates toepassen.
+
+00:04:19.140 --> 00:04:21.820
+Weer een ander kan een taalpakket toevoegen voor gebruikers in een bepaald land.
+
+00:04:22.000 --> 00:04:26.280
+Je kunt ook een monitoring agent installeren zodat je operatieteam kan zien of de VM gezond is.
+
+00:04:26.460 --> 00:04:28.640
+Je kunt een beveiligingsagent toevoegen die op bedreigingen scant.
+
+00:04:28.840 --> 00:04:31.940
+Of je kunt beveiligingsinstellingen toepassen, zoals het uitschakelen van een oud protocol,
+
+00:04:32.180 --> 00:04:36.480
+het instellen van een bedrijfstijdzone, het verwijderen van ongewenste software of het toevoegen van een vereist certificaat.
+
+00:04:36.480 --> 00:04:41.600
+De volgorde is belangrijk. Als een applicatie een bepaalde Windows functie nodig heeft, installeer die functie dan eerst.
+
+00:04:41.780 --> 00:04:46.520
+Als een beveiligingsinstelling een installatieprogramma zou blokkeren, voeg de applicatie dan toe voordat je die instelling toepast.
+
+00:04:46.680 --> 00:04:50.080
+Azure Image Builder voert je aanpassingen uit in de door jou gedefinieerde volgorde,
+
+00:04:50.240 --> 00:04:52.800
+dus de image instructies moeten lezen als een logische takenlijst.
+
+00:04:52.920 --> 00:04:56.040
+En dit is waar mensen vaak proberen alles in één gigantisch script te stoppen.
+
+00:04:56.240 --> 00:04:58.700
+Dat is meestal lastig te testen en nog lastiger te repareren.
+
+00:04:58.900 --> 00:05:01.880
+Kleinere scripts werken beter omdat elk script één duidelijke taak heeft.
+
+00:05:01.880 --> 00:05:07.140
+Eén installeert de monitoringagent, een ander past beveiligingsinstellingen toe, een derde controleert of een vereiste app aanwezig is.
+
+00:05:07.320 --> 00:05:12.460
+Wanneer er iets misgaat, kun je zien welk onderdeel aandacht nodig heeft zonder honderden regels irrelevante code door te spitten.
+
+00:05:12.640 --> 00:05:15.200
+Nadat het installatieteam klaar is, heb je een inspectie nodig.
+
+00:05:15.440 --> 00:05:15.880
+Dat is validatie.
+
+00:05:16.740 --> 00:05:20.460
+Validatie betekent het controleren van de voltooide image voordat andere teams deze gaan gebruiken.
+
+00:05:20.680 --> 00:05:24.580
+Misschien test je of een applicatie succesvol is geïnstalleerd of bevestig je dat een service opstart.
+
+00:05:24.780 --> 00:05:27.780
+Misschien controleer je of een beveiligingsinstelling de verwachte waarde heeft.
+
+00:05:27.780 --> 00:05:32.160
+Het punt is simpel. Publiceer geen image alleen omdat de installatie geen foutmelding gaf.
+
+00:05:32.300 --> 00:05:35.100
+Een installatieprogramma kan voltooien terwijl de app alsnog niet opent.
+
+00:05:35.260 --> 00:05:36.880
+Een update kan een herstart vereisen.
+
+00:05:37.080 --> 00:05:39.340
+Een instelling kan anders uitpakken dan je had verwacht.
+
+00:05:39.700 --> 00:05:42.880
+Validatie biedt je de gelegenheid om die problemen op te vangen terwijl je nog maar één beeld hebt,
+
+00:05:43.080 --> 00:05:46.120
+in plaats van ze te ontdekken nadat vele nieuwe VM's vanuit die image zijn opgestart.
+
+00:05:46.340 --> 00:05:47.860
+Stel je opnieuw een nieuw kantoor voor.
+
+00:05:48.040 --> 00:05:51.280
+Het mobilaire staat op zijn plek, de computers zijn verbonden en de deuren sluiten.
+
+00:05:51.520 --> 00:05:55.600
+Voordat medewerkers erin trekken, controleert iemand de verlichting, het scherm in de vergaderuimte en de toegangspasjes.
+
+00:05:55.600 --> 00:05:58.120
+Die controle voorkomt een slechte eerste dag voor iedereen.
+
+00:05:58.360 --> 00:06:01.440
+Zodra de image de validatie doorstaat, heeft deze een thuis nodig.
+
+00:06:01.680 --> 00:06:02.680
+Dat is distributie.
+
+00:06:02.860 --> 00:06:08.900
+Azure Image Builder kan de voltooide image publiceren naar de Azure Compute Gallery als een beheerde image of als een VHD-bestand.
+
+00:06:09.080 --> 00:06:14.080
+Een VHD is een virtueel harde schijfbestand, nuttig wanneer je een imagebestand nodig hebt voor een ander ondersteund gebruik.
+
+00:06:14.240 --> 00:06:19.540
+Voor de meeste teams die images bouwen voor reguliere Azure VM-implementaties, is de Azure Compute Gallery de gebruikelijke plek.
+
+00:06:19.720 --> 00:06:22.680
+Zie het als de archiefkamer met goedgekeurde bouwtekeningen voor kantoren.
+
+00:06:22.680 --> 00:06:25.940
+Mensen lopen niet zomaar naar binnen om een willekeurige schets van iemands bureau te pakken.
+
+00:06:26.100 --> 00:06:28.480
+Ze gebruiken de goedgekeurde bouwtekening uit de archiefkamer.
+
+00:06:28.660 --> 00:06:34.440
+Een beheerde image kan nog steeds werken voor eenvoudigere gevallen, maar de galerie biedt een meer georganiseerde plek voor imagefamilies en hun releases.
+
+00:06:34.720 --> 00:06:39.200
+Hier zullen we straks meer tijd aan besteden, omdat dit de manier verandert waarop teams images delen over regio's en workloads.
+
+00:06:39.420 --> 00:06:41.120
+Het laatste bouwblok is versiebeheer.
+
+00:06:41.320 --> 00:06:43.420
+Elke nieuwe beeld zou een nieuwe versie moeten creëren.
+
+00:06:43.600 --> 00:06:46.000
+Dat klinkt klein, maar het verandert hoe je risico's beheert.
+
+00:06:46.000 --> 00:06:51.660
+Stel dat je image van april Windows updates, een browser update en versie 4.2 van een bedrijfsagent bevat.
+
+00:06:51.800 --> 00:06:55.520
+Je image van mij bevat de volgende sets, patches en versie 4.3 van die agent.
+
+00:06:55.700 --> 00:06:59.460
+Met versies kun je zien van welke release een VM afkomstig is en wanneer deze in gebruik werd genomen.
+
+00:06:59.640 --> 00:07:01.600
+Je houdt ook een duidelijk overzicht van wijzigingen bij.
+
+00:07:01.800 --> 00:07:06.000
+Als een nieuwe app update problemen veroorzaakt, kun je de eerdere goedgekeurde versie kiezen terwijl je onderzoek doet.
+
+00:07:06.220 --> 00:07:10.540
+Zonder versies overschrijven teams vaak de enige image die ze hebben en worstelen ze daarna om te achterhalen wat er is veranderd.
+
+00:07:10.540 --> 00:07:12.520
+Het volledige proces ziet er dus zo uit.
+
+00:07:12.680 --> 00:07:16.060
+Kies het lege kantoor, stuur de installatiegroep erheen, inspecteer de voltooide ruimte,
+
+00:07:16.200 --> 00:07:18.900
+archiveer de goedgekeurde bouwtekening waar mensen deze kunnen gebruiken
+
+00:07:18.900 --> 00:07:21.420
+en label elke goedgekeurde revisie als een herhaalbaar imagebeeld.
+
+00:07:21.640 --> 00:07:27.580
+Laten we vervolgens één image volgen vanaf een schoon Microsoft startpunt naar een bedrijfstandaard die steeds opnieuw kan worden gebruikt.
+
+00:07:27.800 --> 00:07:29.260
+Wat gebeurt er achter de schermen?
+
+00:07:29.380 --> 00:07:32.020
+Tot nu toe hebben we gekeken naar de onderdelen van een imagebeeld.
+
+00:07:32.240 --> 00:07:35.060
+Laten we nu kijken wat Azure daadwerkelijk doet wanneer je op beeld drukt.
+
+00:07:35.260 --> 00:07:36.700
+Alles begint met een image template.
+
+00:07:36.700 --> 00:07:39.760
+Zie de template als het instructieblad voor één herhaalbaar taak.
+
+00:07:39.760 --> 00:07:42.620
+Het vertelt Azure waar te beginnen, welk werk er moet worden gedaan,
+
+00:07:42.880 --> 00:07:45.960
+waar de voltooide image naartoe moet en wie toegang heeft tot de benodigde resources.
+
+00:07:46.300 --> 00:07:47.820
+De template bevat de bron image.
+
+00:07:48.060 --> 00:07:52.280
+Het bevat ook de aanpassingen, zoals PowerShell scripts voor Windows of Shell scripts voor Linux.
+
+00:07:52.500 --> 00:07:57.040
+Het kan beeldinstellingen bevatten, zoals de locatie en het netwerk die Azure moet gebruiken tijdens het maken van de image.
+
+00:07:57.260 --> 00:08:00.800
+Vervolgens benoemt het de bestemming misschien een Azure Compute Gallery Image versie.
+
+00:08:00.960 --> 00:08:02.980
+Er is ook een identiteit gekoppeld aan de template.
+
+00:08:03.280 --> 00:08:05.720
+Dit onderdeel kan technisch klinken, maar het idee is simpel.
+
+00:08:05.720 --> 00:08:08.580
+Azure heeft toestemming nodig om werk uit te voeren in jouw omgeving.
+
+00:08:08.580 --> 00:08:15.920
+Het moet bestanden uit opslag lezen, tijdelijke beeldresources maken, een netwerk gebruiken indien verstrekt en de voltooide image naar de bestemming schrijven.
+
+00:08:16.140 --> 00:08:17.920
+Die identiteit beheert die machtigingen.
+
+00:08:18.180 --> 00:08:21.400
+Zie een beheerde identiteit als de receptiebalie voor het beeldproces.
+
+00:08:21.600 --> 00:08:26.840
+Iemand komt aan en vraagt om het gebouw te betreden, een pakket op te halen of toegang te krijgen tot een afgeschermde ruimte.
+
+00:08:27.020 --> 00:08:29.480
+De receptie controleert wie ze zijn en wat ze mogen doen.
+
+00:08:29.680 --> 00:08:32.700
+Een beheerde identiteit doet hetzelfde werk voor Azure Resources.
+
+00:08:32.700 --> 00:08:38.560
+In plaats van een gebruikersnaam en wachtwoord in je scripts te zetten, geef je de beheerde identiteit de juiste toegang via Azure rollen.
+
+00:08:38.700 --> 00:08:44.420
+Het kan de benodigde installatiebestanden lezen, tijdelijke resources voor de beeld maken en het resultaat in de galerie publiceren.
+
+00:08:44.620 --> 00:08:46.700
+Het zou alleen toegang moeten hebben tot wat nodig is.
+
+00:08:46.900 --> 00:08:50.000
+Dat beperkt de schade als een script fout is of een account wordt misbruikt.
+
+00:08:50.200 --> 00:08:53.700
+De imagebeeld heeft geen toestemming nodig om elke resource in het abonnement te beheren.
+
+00:08:53.840 --> 00:08:56.720
+Het heeft alleen voldoende toestemming nodig om het toegewezen werk te voltooien.
+
+00:08:56.720 --> 00:09:00.620
+Nadat Azure het schabloon heeft geaccepteerd, maakt het tijdelijke resources aan voor de beeld.
+
+00:09:00.740 --> 00:09:02.640
+Een daarvan is een tijdelijke virtuele machine.
+
+00:09:02.920 --> 00:09:05.800
+Deze VM is niet de server die je gebruikers later zullen gebruiken.
+
+00:09:05.960 --> 00:09:08.580
+Het is de werkplaats waar Azure de image voorbereidt.
+
+00:09:08.680 --> 00:09:14.360
+Azure maakt ook ondersteunende resources aan, zoals schijven, netwerkonderdelen en opslag voor tijdens de beeld.
+
+00:09:14.500 --> 00:09:19.460
+Je ziet deze resources wellicht verschijnen in een staging resource groep, wat mensen de eerste keer kan verrassen.
+
+00:09:19.700 --> 00:09:25.100
+Ze maken één image schabloon en zien plotseling een VM, een schijf, netwerkresources en een opslagaccount.
+
+00:09:25.100 --> 00:09:26.520
+Er is niets misgegaan.
+
+00:09:26.520 --> 00:09:30.720
+Azure heeft een echte VM nodig om software te installeren, updates uit te voeren en je instellingen toe te passen.
+
+00:09:30.840 --> 00:09:34.440
+De tijdelijke VM geeft Azure een plek om dat werk te doen zonder je bronimage te wijzigen.
+
+00:09:34.660 --> 00:09:36.400
+Daarna beginnen de instructies te draaien.
+
+00:09:36.580 --> 00:09:39.640
+Azure voert je scripts uit in de volgorde waarin je ze in het schabloon hebt geplaatst.
+
+00:09:39.800 --> 00:09:45.460
+Het eerste script installeert misschien een bedrijfsbrowser, het volgende de beveiligingsagent en weer een ander voert Windows Update uit.
+
+00:09:45.620 --> 00:09:51.100
+Een later script kan een ingebouwde app verwijderen die je bedrijf niet wil of een instelling toepassen die een ouder beveiligingsprotocol blokkeert.
+
+00:09:51.260 --> 00:09:52.940
+De volgorde is onderdeel van het ontwerp.
+
+00:09:52.940 --> 00:09:56.620
+Stel dat een beveiligingsagent de nieuwste Windows Update nodig heeft om correct te kunnen installeren.
+
+00:09:56.780 --> 00:10:00.440
+Je updatescript moet eerst draaien of misschien dwingt een installatieprogramma een herstart af.
+
+00:10:00.560 --> 00:10:04.500
+Je volgende script moet wachten tot de machine terug is en bevestigt dat de eerdere stap is voltooid.
+
+00:10:04.720 --> 00:10:07.620
+Daarom moet een image scripts voorspelbaar en volledig automatisch zijn.
+
+00:10:07.800 --> 00:10:10.180
+Een script dat een venster opent en wacht tot iemand klikt.
+
+00:10:10.400 --> 00:10:12.320
+Dit kan vervolgens de hele beeld stopzetten.
+
+00:10:12.520 --> 00:10:14.160
+Er zit niemand voor de tijdelijke VM.
+
+00:10:14.420 --> 00:10:18.700
+Gebruik stille installatieopties, wacht tot commando's zijn voltooid en geef duidelijke resultaten van succes of falen.
+
+00:10:18.700 --> 00:10:20.700
+Stel je een eenvoudige maandelijkse beeld voor.
+
+00:10:20.880 --> 00:10:23.300
+Je begint met de huidige Windows Server bron image.
+
+00:10:23.540 --> 00:10:29.460
+De beeld installeert de Windows updates van de maand, werkt de goedgekeurde browser bij een installeert of updaten bedrijfsbeveiligingsagent.
+
+00:10:29.700 --> 00:10:32.640
+Vervolgens past het de bedrijfsinstellingen toe die op elke server horen.
+
+00:10:32.820 --> 00:10:33.780
+Je bouwt dat één keer.
+
+00:10:34.040 --> 00:10:38.120
+Daarna begint elke nieuwe VM die van de image wordt gemaakt met die wijzigingen al op zijn plek.
+
+00:10:38.260 --> 00:10:40.860
+Je hoeft niet te wachten tot elke VM dezelfde updates download.
+
+00:10:41.120 --> 00:10:44.640
+Je hoeft de installatie van de beveiligingsagent niet tien of honderd keer te herhalen.
+
+00:10:44.640 --> 00:10:47.100
+De voorbereiding vond plaats voordat de VM's bestonden.
+
+00:10:47.100 --> 00:10:51.140
+Zodra de scripts klaar zijn, bereidt Azure de voltoide VM voor om een image te worden.
+
+00:10:51.340 --> 00:10:54.740
+Voor Windows bevat dat procesgeneralisatie, vaak sysprep genoemd.
+
+00:10:55.180 --> 00:10:58.180
+Generalisatie verwijdert details die bij die ene tijdelijke machine horen.
+
+00:10:58.360 --> 00:11:03.400
+Een VM-naam, machinespecifieke identiteit en soortgelijke lokale details horen niet in elke toekomstige VM gekopieerd te worden.
+
+00:11:03.580 --> 00:11:04.840
+Je wilt een schoon startpunt.
+
+00:11:05.040 --> 00:11:08.800
+Anders kunnen nieuwe VM's aankomen met onderdelen van de tijdelijke beeldmachine er nog aan vast.
+
+00:11:09.260 --> 00:11:12.680
+Generalisatie laat elke nieuwe VM zijn eigen identiteit vormen wanneer deze opstart.
+
+00:11:12.680 --> 00:11:18.280
+Wanneer dat werk slaagt, legt Azure de voorbereide VM vast en publiceert de voltoide kopie naar de door jou gekozen bestemming.
+
+00:11:18.460 --> 00:11:22.100
+Daarna worden de tijdelijke beeld-VM en de meeste ondersteunende resources verwijderd.
+
+00:11:22.200 --> 00:11:24.820
+De beeldwerkruimte verdwijnt omdat je deze niet meer nodig hebt.
+
+00:11:24.980 --> 00:11:26.200
+De image blijft behouden.
+
+00:11:26.360 --> 00:11:29.520
+Azure bewaart ook beeldinformatie die je kunt inzien, inclusief logbestanden.
+
+00:11:29.720 --> 00:11:35.920
+Als een applicatieinstaller faalt of een validatiestap een probleem meldt, laten die logbestanden zien waar de beeld stopte en wat het script rapporteerde.
+
+00:11:36.080 --> 00:11:41.660
+Dat maakt het onderzoeken van imagebeelds makkelijker dan een handmatig proces waarbij iemand zich alleen herinnert dat het vorige maand werkte.
+
+00:11:41.660 --> 00:11:43.440
+De schabloon beschrijft dus het werk.
+
+00:11:43.640 --> 00:11:45.560
+Azure creëert een tijdelijke werkplaats.
+
+00:11:45.760 --> 00:11:48.740
+De beheerde identiteit opent alleen de deuren die de beeld nodig heeft.
+
+00:11:48.980 --> 00:11:50.380
+Scripts bereiden de machine voor.
+
+00:11:50.520 --> 00:11:53.440
+Azure generaliseert deze en de voltoide image wordt gepubliceerd.
+
+00:11:53.600 --> 00:12:01.560
+Maar een voltoide image helpt alleen als mensen de juiste release kunnen vinden, deze in de juiste Azure-regio kunnen gebruiken en terug kunnen keren naar een eerdere versie als een nieuwere problemen veroorzaakt.
+
+00:12:01.840 --> 00:12:03.660
+Azure Compute Gallery, de imagebibliotheek.
+
+00:12:04.420 --> 00:12:08.500
+Dus zodra Azure Image Builder zijn werk heeft gedaan, heb je een plek nodig om het resultaat te bewaren.
+
+00:12:08.660 --> 00:12:10.280
+Die plek is Azure Compute Gallery.
+
+00:12:10.280 --> 00:12:14.980
+Nu beschouwen veel mensen het als een opslagmap voor VM's, maar het is eigenlijk veel meer dan dat.
+
+00:12:15.180 --> 00:12:22.360
+Zie het als een bedrijfsbibliotheek voor goedgekeurde images, compleet met namen, releases, regionale kopieën en een duidelijke geschiedenis van wat mensen moeten implementeren.
+
+00:12:22.560 --> 00:12:26.760
+Laten we het hebben over het verschil tussen een map genaamd definitieve images en een echt bibliotheeksysteem.
+
+00:12:26.900 --> 00:12:33.120
+In een map vind je misschien bestanden met de naam definitief, definitief 2, definitief nieuw en echt definitief en niemand voelt zich zelfverzekerd genoeg om er één te kiezen.
+
+00:12:33.120 --> 00:12:36.900
+Een bibliotheek geeft elk item een duidelijk label en houdt verschillende edities bij elkaar.
+
+00:12:37.080 --> 00:12:39.880
+En Azure Compute Gallery werkt op dezelfde manier voor je VM-images.
+
+00:12:40.080 --> 00:12:43.880
+Het eerste onderdeel is de image definitie, wat vergelijkbaar is met de naam van een imagefamilie.
+
+00:12:44.020 --> 00:12:47.200
+Het beschrijft het type image dat je beheert, niet één specifieke beeld.
+
+00:12:47.340 --> 00:12:51.820
+Je zou bijvoorbeeld een image definitie kunnen maken genaamd, goedgekeurd Windows 11 bureaublad,
+
+00:12:51.940 --> 00:12:54.620
+en die definitie vertelt mensen naar welk type image ze kijken.
+
+00:12:54.860 --> 00:13:00.340
+Het kan een Windows 11 image voor Azure Virtual Desktop beschrijven of een Windows Server image voor interne toepassingsservices.
+
+00:13:00.340 --> 00:13:05.360
+Dit is het punt. De definitie blijft na verloop van tijd behouden, zelfs wanneer je nieuwere beelds uitbrengt.
+
+00:13:05.460 --> 00:13:09.600
+Onder die definitie maak je image versies aan, waarbij elke versie één exacte release is.
+
+00:13:09.800 --> 00:13:15.440
+Je beeld van april kan de Windows-updates van die maand, de huidige browserversie en de goedgekeurde bedrijfsagent bevatten,
+
+00:13:15.640 --> 00:13:20.040
+en dat wordt dan één versie. Je beeld van mij wordt een andere versie onder dezelfde image definitie.
+
+00:13:20.240 --> 00:13:24.400
+De definitie is dus de familienaam. De versie is de specifieke kopie die je implementeert.
+
+00:13:24.620 --> 00:13:28.920
+Deze scheiding houdt de zaak een overzichtelijk wanneer iemand een eenvoudige vraag stelt, welke image gebruiken we?
+
+00:13:28.920 --> 00:13:34.120
+Je kunt antwoorden met de image definitie en de exacte versie, wat veel beter is dan zeggen dat we de nieuwste hebben gebruikt,
+
+00:13:34.300 --> 00:13:35.900
+zeker als er later een probleem optreedt.
+
+00:13:35.980 --> 00:13:39.380
+Een galerie helpt ook wanneer je VM's in meer dan één Azure-regio staan.
+
+00:13:39.640 --> 00:13:45.260
+Stel je voor dat je hoofd 10 VM's implementeert in West-Europa, terwijl een ander 10 dezelfde standaard-image in Noord-Europa implementeert.
+
+00:13:45.420 --> 00:13:48.760
+Je wilt op dat moment niet wachten tot een groot image tussen regio's wordt verplaatst.
+
+00:13:48.920 --> 00:13:50.260
+Je moet veel VM's bouwen.
+
+00:13:50.260 --> 00:13:55.000
+In plaats daarvan kan je Compute Gallery image-versies repliceren naar de regio's waar je ze verwacht te gebruiken,
+
+00:13:55.180 --> 00:13:59.660
+wat betekent dat Azure kopieën van die goedgekeurde image-versie dichter bij de workloads plaatst die ze nodig hebben.
+
+00:13:59.840 --> 00:14:02.100
+Dat helpt bij de snelheid, maar het helpt ook bij de planning.
+
+00:14:02.340 --> 00:14:06.840
+Als je weet dat er een grote implementatie aankomt in een andere regio, kun je ervoor zorgen dat de image-versie daar al bestaat,
+
+00:14:07.020 --> 00:14:11.080
+zodat het implementatieproces een lokale kopie kan gebruiken in plaats van afhankelijk te zijn van een last-minute-overdracht.
+
+00:14:11.240 --> 00:14:13.120
+Het aantal replica's is ook belangrijk.
+
+00:14:13.320 --> 00:14:16.820
+Een replica is een andere beschikbare kopie van de image-versie binnen een regio.
+
+00:14:16.820 --> 00:14:21.800
+Wanneer je veel VM's tegelijk implementeert, heeft Azure voldoende image-capaciteit nodig om ze te kunnen leveren.
+
+00:14:21.920 --> 00:14:27.960
+Een kleine implementatie heeft misschien heel weinig nodig, maar een grote hostpool, een schaalvergroting of een hersteloefening heeft mogelijk meer nodig.
+
+00:14:28.180 --> 00:14:32.360
+Je kiest dus het aantal replica's op basis van hoeveel VM's je verwacht tegelijk te maken.
+
+00:14:32.600 --> 00:14:36.020
+Dit is een van die details die mensen pas opmerken als een implementatie vertraagt.
+
+00:14:36.160 --> 00:14:38.980
+Er is nog een reden waarom image-versies belangrijk zijn, rollback.
+
+00:14:39.140 --> 00:14:41.940
+Stel dat je een nieuwe image-versie publiceert met een browser-update.
+
+00:14:41.940 --> 00:14:46.540
+Het testen ging goed, maar gebruikers ontdekken later dat een bedrijfs-applicatie niet meer werkt met die browser-versie.
+
+00:14:46.540 --> 00:14:49.120
+Je hoeft de oude image niet uit je geheugen opnieuw op te bouwen.
+
+00:14:49.280 --> 00:14:53.720
+Je kunt de eerder bekende goede image-versie selecteren voor de volgende implementatie terwijl je de nieuwere onderzoekt,
+
+00:14:53.860 --> 00:14:56.920
+wat Teams een gecontroleerde weg teruggeeft in plaats van een overhaaste reparatie.
+
+00:14:57.060 --> 00:15:00.220
+Een beheerde image kan nog steeds nuttig zijn voor een eenvoudig lokaal scenario,
+
+00:15:00.560 --> 00:15:04.600
+maar Azure Compute Gallery voegt onderdelen toe die belangrijk worden naarmate het gebruik groeit,
+
+00:15:04.800 --> 00:15:10.040
+zoals imagefamilies, versies, regionale replicatie en breder hergebruik binnen Teams en implementaties.
+
+00:15:10.040 --> 00:15:15.020
+Het verandert een voltooide image in iets dat mensen kunnen identificeren, delen en met vertrouwen kunnen gebruiken.
+
+00:15:15.180 --> 00:15:20.160
+Het proces klinkt op papier overzichtelijk, maar in echte omgevingen treden fouten meestal op rondom machtigingen,
+
+00:15:20.420 --> 00:15:23.060
+netwerken, beleid en scripts in plaats van de image zelf.
+
+00:15:23.180 --> 00:15:24.820
+Dat zijn de onderdelen die meestal stuk gaan.
+
+00:15:25.040 --> 00:15:28.660
+De meeste problemen met Azure Image Builder komen niet voort uit het image-idee zelf.
+
+00:15:28.880 --> 00:15:30.700
+Ze komen voort uit de verbindingen eromheen.
+
+00:15:30.960 --> 00:15:32.900
+Machtigingen staan meestal bovenaan de lijst.
+
+00:15:32.900 --> 00:15:37.440
+De beheerde identiteit heeft toestemming nodig om tijdelijke resources te maken die tijdens de beeld worden gebruikt
+
+00:15:37.440 --> 00:15:42.400
+en moet ook toestemming hebben om de benodigde bestanden te lezen en de voltooide image naar de geselecteerde bestemming te publiceren.
+
+00:15:42.620 --> 00:15:45.280
+Maar geef geen brede toegang alleen omdat een beeld mislukt.
+
+00:15:45.460 --> 00:15:47.980
+Geef alleen de toegang die nodig is voor de taak en niets meer.
+
+00:15:48.200 --> 00:15:51.960
+Als er naar een Azure Compute Gallery moet worden gepubliceerd, geef dan de juiste toegang daar.
+
+00:15:52.140 --> 00:15:57.020
+Als er installatiebestanden uit een opslagaccount moeten worden gelezen, geef dan leestoegang tot die opslaglocatie.
+
+00:15:57.200 --> 00:16:00.560
+Een beeldidentiteit mag geen alles toegankelijk account voor je abonnement worden.
+
+00:16:00.560 --> 00:16:03.080
+Netwerktoegang is een ander veelvoorkomend probleem.
+
+00:16:03.260 --> 00:16:07.020
+De tijdelijke beeld-VM moet de zaken kunnen bereiken waarvan je instructies afhankelijk zijn,
+
+00:16:07.160 --> 00:16:13.660
+zoals een scriptlocatie, een applicatieinstaller, Windows Update, Linuxpakketbronnen of Azure Services die tijdens de beeld worden gebruikt.
+
+00:16:13.800 --> 00:16:18.460
+Een script kan er op papier perfect uitzien en toch falen omdat de VM het adres niet kan bereiken.
+
+00:16:18.720 --> 00:16:21.140
+Dit komt vaak voor in streng beveiligde omgevingen.
+
+00:16:21.300 --> 00:16:26.600
+Je normale bedrijfs-VM gebruikt wellicht een proxy, een privé-route of een firewall-regel die de beeld-VM niet gebruikt.
+
+00:16:26.800 --> 00:16:29.080
+Stel jezelf daarom voor je begint een simpele vraag.
+
+00:16:29.080 --> 00:16:33.180
+Kan de tijdelijke VM vanuit het beeldnetwerk elke locatie bereiken die deze image nodig heeft.
+
+00:16:33.340 --> 00:16:35.240
+Privé-opslag vereist iets meer aandacht.
+
+00:16:35.440 --> 00:16:39.920
+Het is verstandig om installatiebestanden, certificaten en scripts in een privé-opslagaccount te bewaren.
+
+00:16:40.040 --> 00:16:43.040
+Maar de beeld heeft nog steeds een goedgekeurde manier nodig om die bestanden te bereiken.
+
+00:16:43.240 --> 00:16:45.500
+Los dat niet op door gevoelige bestanden openbaar te maken.
+
+00:16:45.780 --> 00:16:47.680
+Stel in plaats daarvan het toegangspad correct in.
+
+00:16:47.840 --> 00:16:50.520
+De beheerde identiteit heeft mogelijk toestemming nodig om de bestanden te lezen
+
+00:16:50.520 --> 00:16:53.360
+en uw netwerkinstellingen moeten toestaan dat de beeld-VM het opslagaccount bereikt.
+
+00:16:53.500 --> 00:16:55.180
+Privé betekent niet onbereikbaar.
+
+00:16:55.180 --> 00:16:58.460
+Het betekent dat alleen goedgekeurde identiteiten en netwerken toegang hebben.
+
+00:16:59.220 --> 00:17:02.200
+Beveiligingsinstellingen kunnen ook voor een mismatch zorgen voordat het aanpassen zelfs begint.
+
+00:17:02.360 --> 00:17:05.660
+Een bronommage kan bijvoorbeeld een bepaalde generatie of beveiligingstype gebruiken,
+
+00:17:05.860 --> 00:17:07.260
+zoals ondersteuning voor Trusted Launch.
+
+00:17:07.440 --> 00:17:11.400
+De beeldconfiguratie en de instellingen van de doelimage moeten overeenkomen met wat die bron ondersteunt.
+
+00:17:11.600 --> 00:17:15.060
+Als ze niet overeenkomen, kan Azure stoppen voordat uw eerste script wordt uitgevoerd.
+
+00:17:15.300 --> 00:17:19.660
+Controleer daarom tijdig de details van de bronommage, de imagedefinitie en de instellingen van de beeld-VM.
+
+00:17:19.660 --> 00:17:24.080
+Een beveiligde bronommage is nog steeds bruikbaar, maar de rest van de beeld moet dezelfde regels volgen.
+
+00:17:24.320 --> 00:17:28.320
+Daarnaast zijn er controles buiten de schabloon, aangezien uw beleid een tijdelijk schijftype,
+
+00:17:28.560 --> 00:17:32.460
+netwerkinstelling of opslagkeuze kan blokkeren die Azure Image Builder probeert te maken.
+
+00:17:32.660 --> 00:17:36.580
+En een service provider die niet is geregistreerd, kan ook een deel van de beeld stoppen.
+
+00:17:36.800 --> 00:17:39.220
+Dit kan verwarrend zijn omdat uw schabloon correct kan zijn,
+
+00:17:39.360 --> 00:17:42.560
+maar de service simpelweg hem van de benodigde resources niet kan aanmaken.
+
+00:17:42.740 --> 00:17:46.340
+Voordat u uren besteedt aan het wijzigen van scripts, controleert u de beleidstoewijzingen
+
+00:17:46.340 --> 00:17:49.940
+en bevestigt u dat de benodigde Azure Resource Providers zijn geregistreerd in het abonnement.
+
+00:17:50.140 --> 00:17:51.740
+Scripts verdienen hun eigen discipline.
+
+00:17:52.020 --> 00:17:55.300
+Test elk script op een normale VM voordat u het toevoegt aan een image build.
+
+00:17:55.500 --> 00:17:59.900
+Zorg dat applicatieinstallaties op de achtergrond verlopen en dat het script wacht tot installatieprogramma's klaar zijn.
+
+00:18:00.120 --> 00:18:02.860
+Hou rekening met HerStarts, omdat updates en agents deze kunnen vereisen.
+
+00:18:03.120 --> 00:18:04.440
+Controleer ook de exitcodes.
+
+00:18:04.680 --> 00:18:08.400
+Een script dat succes meldt nadat een installatie is mislukt, creëert stilletjes een slechte image.
+
+00:18:08.580 --> 00:18:12.080
+Uw script moet stoppen en een fout melden wanneer een vereiste stap niet wordt voltooid.
+
+00:18:12.080 --> 00:18:16.560
+Wanneer een beeld mislukt, begin dan met de status van de laatste uitvoering die aangeeft waar Azure is gestopt.
+
+00:18:16.760 --> 00:18:20.620
+Bekijk daarna de logboeken in de container, Backlogs, in het stagingopslagaccount.
+
+00:18:20.840 --> 00:18:24.400
+Begin met het aanpassingslogboek als een script is mislukt en controleer het validatielogboek
+
+00:18:24.400 --> 00:18:27.780
+wanneer de beeld de wijzigingen heeft voltooid, maar daarna een controle niet heeft doorstaan.
+
+00:18:27.960 --> 00:18:31.560
+Die logboeken veranderen de mislukte image build in een specifiek antwoord.
+
+00:18:32.060 --> 00:18:36.080
+Met één kleine image, één bronomaasje, een of twee scripts en één uitvoerlocatie.
+
+00:18:37.080 --> 00:18:43.360
+Bewijs eerst dat proces en laat imageupdates daarna onderdeel worden van de normale werkzaamheden in plaats van elke maand een noodproject.
+
+00:18:43.560 --> 00:18:45.720
+Een eenvoudig eerste plan voor Image Builder.
+
+00:18:45.960 --> 00:18:49.280
+Dus wat is de eenvoudigste manier om aan de slag te gaan met Azure Image Builder?
+
+00:18:49.500 --> 00:18:50.440
+Zie het als een recept.
+
+00:18:50.720 --> 00:18:56.060
+Begin met één veelvoorkomend VM-type, één goedgekeurde basisimage en een korte lijst met wijzigingen die u elke keer herhaalt.
+
+00:18:56.240 --> 00:18:57.700
+Hou die eerste schabloon klein.
+
+00:18:57.960 --> 00:19:03.900
+Alleen een bronimage, je aanpassingen, één validatiecheck, je compute gallery als bestemming en een duidelijk versienummer.
+
+00:19:03.900 --> 00:19:09.540
+Sla je installatieprogramma's en scripts op een beheerde locatie op en gebruik Managed Identity om ze uit te lezen waar dit zinvol is.
+
+00:19:09.700 --> 00:19:11.760
+Een Managed Identity is als een veilige badge.
+
+00:19:11.980 --> 00:19:15.740
+Hiermee hebben je scripts toegang tot resources zonder dat je wachtwoorden in de code hoeft te zetten.
+
+00:19:15.920 --> 00:19:22.980
+Kies een familienaam die logisch is voor je team, zoals Windows 11 Standard, en gebruik een eenvoudig versiepatroon zoals 2026.07.1.
+
+00:19:23.200 --> 00:19:29.940
+Voordat je naar productie gaat, maak je één test-VM van die nieuwe versie en controleer je de app, agent-updates en instellingen in een echte omgeving.
+
+00:19:29.940 --> 00:19:33.640
+Zodra dat werkt, voeg je de beeld toe aan Azure DevOps of een andere pipeline.
+
+00:19:33.920 --> 00:19:38.700
+Draai deze regelmatig voor maandelijkse patches en voor hem opnieuw uit wanneer er een dringende beveiligingsupdate is.
+
+00:19:38.940 --> 00:19:43.840
+Bak de stabiele fundamenten in de image, maar lever snel veranderende apps apart als dat logischer is.
+
+00:19:44.020 --> 00:19:48.840
+Een herhaalbaar imageproces verandert niet alleen hoe je VM's bouwt, het verandert je hele aanpak.
+
+00:19:49.260 --> 00:19:51.100
+Dus, hoe zet je dit proces in werking?
+
+00:19:51.280 --> 00:19:55.440
+Azure Image Builder vervangt die handmatig gebouwde golden images door een herhaalbaar Azure proces.
+
+00:19:55.440 --> 00:20:01.780
+Je volgende taak is eenvoudig. Maak een lijst van elke app, instelling, update en controle die je team herhaalt bij het voorbereiden van een VM.
+
+00:20:02.020 --> 00:20:10.820
+Kies daarna één basis image, publiceer één geteste versie naar Azure Compute Gallery en leer hoe Compute Gallery, Managed Identities en Image Update Pipelines samenkomen.

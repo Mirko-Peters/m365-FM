@@ -1,0 +1,946 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:03.880
+Existe um risco oculto na sua configuração do Microsoft 365 do qual ninguém fala, e
+
+00:00:03.880 --> 00:00:05.680
+tudo começa com um tenant que sua própria equipe criou.
+
+00:00:06.080 --> 00:00:10.360
+Um tenant é uma ilha privada dentro da nuvem da Microsoft e as empresas acabam tendo várias
+
+00:00:10.360 --> 00:00:11.080
+sem perceber.
+
+00:00:12.020 --> 00:00:17.200
+Bem-vindo ao podcast M305FM, onde exploramos as pessoas, ideias e tecnologias que moldam
+
+00:00:17.200 --> 00:00:18.140
+o futuro do trabalho.
+
+00:00:18.880 --> 00:00:22.600
+Hoje falaremos sobre a governança de intra-tenant da Microsoft, explicada de forma simples para
+
+00:00:22.600 --> 00:00:23.000
+iniciantes.
+
+00:00:23.780 --> 00:00:27.020
+Ao final você entenderá o que é a governança de tenant e por que ela existe e como identificar
+
+00:00:27.020 --> 00:00:28.840
+os tenants que sua empresa esqueceu que tinha.
+
+00:00:30.000 --> 00:00:31.040
+É o que um tenant realmente é.
+
+00:00:31.680 --> 00:00:35.240
+Antes de prosseguirmos, precisamos concordar com um termo, pois ele é a base de todo este
+
+00:00:35.240 --> 00:00:35.360
+todo.
+
+00:00:36.180 --> 00:00:40.340
+Um tenant é uma instância do Microsoft EntryD, o diretório que contém os usuários, grupos,
+
+00:00:40.500 --> 00:00:42.920
+dispositivos e registros de aplicativos de uma organização.
+
+00:00:43.980 --> 00:00:45.960
+Se isso soa como um arquivo de documento, você chegou perto.
+
+00:00:46.380 --> 00:00:47.280
+A versão simples é essa.
+
+00:00:47.780 --> 00:00:51.340
+Um tenant é o espaço privado da sua empresa dentro da nuvem da Microsoft e tudo o que
+
+00:00:51.340 --> 00:00:53.000
+seu pessoal pode se conectar vive dentro dele.
+
+00:00:53.320 --> 00:00:54.420
+Um tenant desempenha duas funções.
+
+00:00:54.900 --> 00:00:59.280
+Ele comprova quem alguém ao entrar e decide o que essa pessoa pode acessar depois de logada
+
+00:01:00.000 --> 00:01:03.700
+Ambas as funções parecem simples e juntas moldam quase tudo o que acontece no Microsoft
+
+00:01:03.700 --> 00:01:04.500
+305.
+
+00:01:05.340 --> 00:01:07.420
+Uma maneira de sentir essa fronteira é essa fronteira de trabalho.
+
+00:01:08.100 --> 00:01:11.320
+Ao entrar numa segunda-feira de manhã, seu login é verificado em seu tenant e os aplicativos
+
+00:01:11.320 --> 00:01:13.180
+que abrem depois são aqueles que seu tenant permite.
+
+00:01:14.100 --> 00:01:17.820
+Um colega de outra empresa entra da mesma forma no próprio tenant e os dois diretórios
+
+00:01:17.820 --> 00:01:20.840
+nunca se misturam, a menos que alguém construa uma ponte entre eles.
+
+00:01:21.320 --> 00:01:24.580
+Esse alcance vai desde o e-mail que um novo contratado pode abrir no primeiro dia até os arquivos
+
+00:01:24.580 --> 00:01:26.660
+que um prestador de serviços nunca deveria tocar.
+
+00:01:26.660 --> 00:01:29.380
+O detalhe mais importante para iniciantes é que um tenant é uma fronteira.
+
+00:01:29.920 --> 00:01:32.300
+Trate-o como uma pasta e você não entenderá o que ele realmente faz.
+
+00:01:32.820 --> 00:01:35.820
+Ao abrir o Teams ou o Outlook, você pode encontrar e trabalhar com pessoas dentro do
+
+00:01:35.820 --> 00:01:36.300
+seu próprio tenant.
+
+00:01:36.620 --> 00:01:39.100
+Todos em qualquer outro tenant são invisíveis para você por padrão.
+
+00:01:39.720 --> 00:01:43.180
+Essa separação é intencional, porque os tenants contêm os dados mais sensíveis
+
+00:01:43.180 --> 00:01:47.280
+de uma empresa e mantê-los isolados é como a Microsoft impede que as informações
+
+00:01:47.280 --> 00:01:49.460
+de uma organização cheguem à outra.
+
+00:01:50.680 --> 00:01:53.960
+Algumas empresas chegam a colocar um tenant em uma região ou nuvem específica para cumprir
+
+00:01:53.960 --> 00:01:54.940
+regras de residência de dados.
+
+00:01:55.520 --> 00:01:58.580
+É por isso que dois tenants pertencentes ao mesmo negócio podem parecer completamente
+
+00:01:58.580 --> 00:01:59.480
+diferentes por dentro.
+
+00:02:00.240 --> 00:02:01.180
+Portanto, é uma ilha privada.
+
+00:02:01.980 --> 00:02:05.120
+Seus usuários vivem lá, seus dados vivem lá e as paredes permanecem altas por design.
+
+00:02:05.580 --> 00:02:09.080
+Isso parece organizado até você lembrar que uma empresa nem sempre é uma ilha só.
+
+00:02:09.820 --> 00:02:12.100
+Muitas organizações acabam com várias sem nunca ter planejado isso.
+
+00:02:12.960 --> 00:02:14.460
+Por que uma empresa tem muitos tenants?
+
+00:02:15.300 --> 00:02:18.760
+Comecemos pelos motivos pelos quais uma empresa acaba com mais de um tenant, pois a lista é mais
+
+00:02:18.760 --> 00:02:19.740
+longa do que você imagina.
+
+00:02:19.740 --> 00:02:23.500
+Quando duas organizações se fundem, a empresa adquirida geralmente traz seu próprio tenant
+
+00:02:23.500 --> 00:02:23.960
+consigo.
+
+00:02:24.920 --> 00:02:28.500
+Desvendar isso leva anos e vezes semanas, e até que seja concluído, ambos os tenants
+
+00:02:28.500 --> 00:02:29.620
+continuam operando lado a lado.
+
+00:02:30.420 --> 00:02:33.540
+Quando um grupo possui vários subsidiários que operam de forma independente, cada uma
+
+00:02:33.540 --> 00:02:36.360
+costuma manter seu próprio tenant, suas regras e seus administradores.
+
+00:02:37.380 --> 00:02:41.020
+A empresa controladora é dona de todas no papel, mas dentro do Microsoft 365 elas continuam
+
+00:02:41.020 --> 00:02:41.640
+separadas.
+
+00:02:42.780 --> 00:02:44.740
+Depois há os motivos estruturais e eles são igualmente comuns.
+
+00:02:44.740 --> 00:02:48.340
+Uma empresa pode dividir parte de si mesma e entregar essa parte a um novo tenant.
+
+00:02:48.960 --> 00:02:52.200
+Pode ser exigido por lei manter dados dentro de uma região específica, então ela cria
+
+00:02:52.200 --> 00:02:54.180
+um tenant lá e deixa o restante do negócio como está.
+
+00:02:54.660 --> 00:02:59.160
+Ela também pode criar tenants separados para testes e staging, para que um experimento falho
+
+00:02:59.160 --> 00:03:01.880
+nunca chegue a um ambiente onde as pessoas realmente trabalham.
+
+00:03:02.600 --> 00:03:05.180
+Nenhum desses casos é um acidente, cada um adiciona mais uma ilha ao mapa.
+
+00:03:05.920 --> 00:03:09.120
+Um tenant de teste criado para um projeto de duas semanas tem o hábito de sobreviver ao projeto
+
+00:03:09.120 --> 00:03:09.420
+por ano.
+
+00:03:09.420 --> 00:03:11.520
+O último motivo é o que surpreende as pessoas.
+
+00:03:12.420 --> 00:03:15.220
+Departamentos e funcionários individuais criam seus próprios tenants, muitas vezes
+
+00:03:15.220 --> 00:03:18.100
+para um piloto rápido ou demonstração de produto e fazem isso sem avisar ninguém.
+
+00:03:18.860 --> 00:03:23.340
+A Microsoft chama esses tenants de TI Sombra, porque a TI Central não os administra e, muitas
+
+00:03:23.340 --> 00:03:24.800
+vezes, nem sabe que existem.
+
+00:03:25.840 --> 00:03:29.100
+Um gerente com cartão corporativo pode ter um tenant funcional operando até o final
+
+00:03:29.100 --> 00:03:29.500
+da tarde.
+
+00:03:30.160 --> 00:03:32.800
+Esse tenant vem com caixas de correio de usuários e armazenamento de arquivos.
+
+00:03:33.040 --> 00:03:35.940
+O resultado é um tipo de dispersão que cresce silenciosamente.
+
+00:03:35.940 --> 00:03:40.340
+Cada aquisição, nova região e projeto paralelo ambicioso pode deixar um para trás.
+
+00:03:40.700 --> 00:03:42.420
+Ninguém planeja construir isso, mas acontece de qualquer maneira.
+
+00:03:43.440 --> 00:03:45.780
+Agora, imagine o que isso representa em toda uma organização.
+
+00:03:46.580 --> 00:03:50.440
+A empresa onde você trabalha pode ter cinco tenants, ou cinquenta, e não existe uma lista
+
+00:03:50.440 --> 00:03:52.480
+única que diga quais existem ou quem cuida deles.
+
+00:03:53.460 --> 00:03:57.620
+Os tenants que você já conhece provavelmente estão seguros porque alguém os monitora e
+
+00:03:57.620 --> 00:04:00.740
+ninguém conhece são os interessantes, e um deles é um problema que a maioria das empresas
+
+00:04:00.740 --> 00:04:01.320
+ainda não notou.
+
+00:04:02.180 --> 00:04:03.480
+O tenant é que ninguém está monitorando.
+
+00:04:03.480 --> 00:04:06.800
+Agora chegamos à parte difícil, e isso não tem nada a ver com tecnologia.
+
+00:04:07.520 --> 00:04:09.960
+Você não pode verificar as configurações de um tenant que não sabe que existe.
+
+00:04:10.240 --> 00:04:13.340
+Se ninguém na TI central ouviu falar de um tenant, então ninguém revisou suas configurações
+
+00:04:13.340 --> 00:04:16.660
+de segurança, seu acesso de convidado, ou quem detém sua função de administrador,
+
+00:04:16.840 --> 00:04:18.380
+ou quem detém sua função de administrador.
+
+00:04:18.800 --> 00:04:22.100
+O tenant continua funcionando silenciosamente, fora de todos os processos que você criou para
+
+00:04:22.100 --> 00:04:22.580
+manter a segurança.
+
+00:04:22.900 --> 00:04:24.360
+É tentador apontar para o perigo errado aqui.
+
+00:04:25.020 --> 00:04:27.500
+Pergunte a um grupo de iniciantes o que os preocupa sobre identidade.
+
+00:04:27.500 --> 00:04:30.620
+Eles dirão um invasor externo, uma senha roubada, ou uma senha roubada, ou um e-mail
+
+00:04:30.620 --> 00:04:31.320
+de ficha inteligente.
+
+00:04:31.320 --> 00:04:34.340
+Essas ameaças são reais, e recebem muita atenção e orçamento.
+
+00:04:35.140 --> 00:04:38.120
+O problema mais silencioso é um tenant que seu próprio pessoal criou, configurou as
+
+00:04:38.120 --> 00:04:39.080
+pressas e depois esqueceu.
+
+00:04:39.780 --> 00:04:42.760
+Um invasor não precisa arrombar sua porta da frente quando uma entrada lateral está
+
+00:04:42.760 --> 00:04:43.780
+destrancada há dois anos.
+
+00:04:44.540 --> 00:04:45.720
+Pense no que isso significa na prática.
+
+00:04:46.560 --> 00:04:49.000
+O tenant que ninguém observa é também o tenant que ninguém corrigiu.
+
+00:04:49.500 --> 00:04:51.340
+Ninguém revisou e ninguém deu a mínima atenção.
+
+00:04:51.960 --> 00:04:55.060
+É a lacuna entre o que sua organização acredita que executa e o que ela realmente executa.
+
+00:04:55.400 --> 00:04:59.100
+Nada disso é algo pequeno para ignorar, pois o risco recai diretamente sobre seus objetivos
+
+00:04:59.100 --> 00:05:00.180
+de segurança e conformidade.
+
+00:05:00.180 --> 00:05:04.200
+Um tenant que ninguém administra pode ser mal configurado de maneiras que expõem dados.
+
+00:05:04.980 --> 00:05:08.420
+E, como ele fica fora de seus processos normais, não aparecerá na revisão que você faz
+
+00:05:08.420 --> 00:05:09.180
+a cada trimestre.
+
+00:05:09.820 --> 00:05:12.580
+Um auditor perguntando quem pode acessar um conjunto específico de arquivos não ficará
+
+00:05:12.580 --> 00:05:13.520
+satisfeito com um simples adião.
+
+00:05:13.940 --> 00:05:16.780
+Você só pode corrigir o que pode ver, e agora a lista com a qual você está trabalhando
+
+00:05:16.780 --> 00:05:17.320
+está incompleta.
+
+00:05:17.320 --> 00:05:21.580
+A boa notícia é que a Microsoft criou uma maneira de encontrar esses tenants, baseando-se em
+
+00:05:21.580 --> 00:05:23.420
+pistas que seu ambiente vem emitindo o tempo todo.
+
+00:05:23.420 --> 00:05:27.660
+Encontrar os tenants que você esqueceu é o trabalho para o qual a governança de
+
+00:05:27.660 --> 00:05:30.940
+tenant Microsoft entra e foi criada e começa com algo chamado tenants relacionados.
+
+00:05:31.520 --> 00:05:32.220
+A ideia é simples.
+
+00:05:32.740 --> 00:05:35.800
+Em vez de pedir para você destacar cada tenant que sua empresa possui, o Microsoft
+
+00:05:35.800 --> 00:05:37.560
+estuda as conexões que seu tenant já tem.
+
+00:05:38.380 --> 00:05:40.360
+Então ele mostra os outros tenants que estão na outra ponta delas.
+
+00:05:41.020 --> 00:05:42.340
+Ele se baseia em três sinais para fazer isso.
+
+00:05:42.340 --> 00:05:47.260
+É a atividade business-to-business, que abrange logins de convidados, registros de convidados
+
+00:05:47.260 --> 00:05:50.200
+e acesso administrativo fluindo entre seu tenant e outros fluindo.
+
+00:05:50.740 --> 00:05:54.640
+O segundo sinal são os aplicativos multi-tenants, que cobrem apps registrados em seu tenant
+
+00:05:54.640 --> 00:05:58.580
+que alcançam outros tenants e apps de outros tenants que possuem permissões dentro do seu.
+
+00:05:59.140 --> 00:06:01.860
+Terceiro sinal é o faturamento, e esse é o que pega as pessoas desprevenidas.
+
+00:06:02.380 --> 00:06:05.220
+Dois tenants podem estar conectados por nenhum outro motivo além de uma conta de faturamento
+
+00:06:05.220 --> 00:06:05.700
+compartilhada.
+
+00:06:06.040 --> 00:06:08.920
+Ninguém precisa convidar ninguém, e ninguém precisa entrar em lugar nenhum.
+
+00:06:08.920 --> 00:06:12.660
+Se outro tenant está pagando por serviços através da sua conta de faturamento, ou
+
+00:06:12.660 --> 00:06:15.400
+o seu está pagando através da deles, a conexão já existe para o sistema encontrar.
+
+00:06:16.240 --> 00:06:17.940
+Isso aparece na lista sem que você precise fazer errado.
+
+00:06:18.420 --> 00:06:20.280
+A beleza descoberta é que ela não exige nada de você.
+
+00:06:20.800 --> 00:06:23.940
+Você não precisa se lembrar do nome do locatário nem encontrar a pessoa que o configurou.
+
+00:06:24.560 --> 00:06:27.940
+Essas conexões fazem o trabalho, e a lista se monta a partir de evidências que estavam
+
+00:06:27.940 --> 00:06:28.660
+lá o tempo todo.
+
+00:06:29.040 --> 00:06:30.540
+Uma correção é o que mais importa aqui, no entanto.
+
+00:06:30.960 --> 00:06:33.300
+Um locatário relacionado não é a mesma coisa que um locatário que você possui.
+
+00:06:33.940 --> 00:06:36.540
+Isso simplesmente significa que é uma conexão ativa ou histórica e vale a pena examinar.
+
+00:06:36.540 --> 00:06:40.540
+Muitos locatários relacionados acabaram sendo um parceiro, um fornecedor, ou um projeto
+
+00:06:40.540 --> 00:06:42.160
+de anos atrás que terminou discretamente.
+
+00:06:42.840 --> 00:06:46.440
+Vê-los na lista é o objetivo principal, porque você não pode tomar uma decisão sensata
+
+00:06:46.440 --> 00:06:47.980
+sobre uma conexão que nem sabia que tinha.
+
+00:06:48.560 --> 00:06:51.960
+Saber com quais locatários você está lidando é o primeiro passo, e agir com base
+
+00:06:51.960 --> 00:06:56.360
+nessa lista acaba sendo mais simples do que parece, reunindo locatários sob o mesmo
+
+00:06:56.360 --> 00:06:56.580
+tempo.
+
+00:06:57.080 --> 00:07:00.280
+Assim que você puder ver os locatários, o próximo passo é decidir o que fazer com aqueles
+
+00:07:00.280 --> 00:07:01.080
+que deseja manter.
+
+00:07:01.680 --> 00:07:05.260
+É aí que entram os relacionamentos de governança, e o nome os faz parecer mais pesados do que
+
+00:07:05.260 --> 00:07:05.660
+realmente são.
+
+00:07:06.260 --> 00:07:08.880
+Um relacionamento de governança é um link direcional entre dois locatários.
+
+00:07:09.500 --> 00:07:12.720
+Um locatário governa, o outro é governado, e isso não é uma fusão, pois o locatário
+
+00:07:12.720 --> 00:07:15.840
+governado mantém seus próprios usuários e seus próprios dados o tempo todo.
+
+00:07:16.460 --> 00:07:18.160
+Configurar um requer um aperto de mão de três etapas.
+
+00:07:18.960 --> 00:07:21.700
+O locatário que será governado envia um convite ao outro.
+
+00:07:22.540 --> 00:07:26.080
+O outro locatário responde com uma solicitação, e essa solicitação carrega um modelo de política
+
+00:07:26.080 --> 00:07:28.140
+detalhando exatamente o que deseja ter permissão para fazer.
+
+00:07:28.780 --> 00:07:31.560
+O locatário governado então analisa e aceita, e o link entra em funcionamento.
+
+00:07:31.560 --> 00:07:35.880
+O que você obtém com isso é acesso administrativo a partir de um único local, usando contas
+
+00:07:35.880 --> 00:07:36.860
+no locatário governante.
+
+00:07:37.360 --> 00:07:40.460
+Isso é melhor do que criar e manter contas de administradores separadas em cada locatário
+
+00:07:40.460 --> 00:07:43.480
+que você gerencia e significa menos conjuntos de credenciais para perder o controle.
+
+00:07:43.980 --> 00:07:45.820
+Isso importa, porque a alternativa é sombria.
+
+00:07:46.660 --> 00:07:50.740
+Sem um relacionamento, gerenciar vários locatários significa manter um conjunto separado de credenciais
+
+00:07:50.740 --> 00:07:51.820
+de administrador para cada um.
+
+00:07:52.280 --> 00:07:55.900
+Cada conjunto extra é mais uma coisa para proteger, rotacionar e eventualmente perder.
+
+00:07:56.440 --> 00:07:58.700
+Existem limites que vale a pena conhecer antes de planejar qualquer coisa.
+
+00:07:58.700 --> 00:08:03.160
+Um locatário pode governar, muitos e vários locatários podem governar um, mas um locatário
+
+00:08:03.160 --> 00:08:05.180
+não pode ser um locatário governante governado ao mesmo tempo.
+
+00:08:05.540 --> 00:08:09.520
+Portanto, você não criará uma cadeia onde o locatário A governa o locatário B e o locatário
+
+00:08:09.520 --> 00:08:11.920
+B governa o locatário C, e isso pode parecer unilateral.
+
+00:08:12.360 --> 00:08:14.280
+Mas não é porque um locatário governado sempre pode ir embora.
+
+00:08:14.940 --> 00:08:18.660
+Ele pode encerrar o relacionamento sempre que quiser, e o locatário governante recebe um
+
+00:08:18.660 --> 00:08:20.020
+e-mail informando que isso aconteceu.
+
+00:08:20.580 --> 00:08:21.600
+Mais duas peças completam.
+
+00:08:21.900 --> 00:08:25.780
+O monitoramento de configuração permite que você anote configurações que espera e tire um instantâneo
+
+00:08:25.780 --> 00:08:26.660
+do que você realmente tem.
+
+00:08:26.660 --> 00:08:30.920
+O monitor, então, compara os dois a cada seis horas em mais de 200 tipos de recursos.
+
+00:08:31.880 --> 00:08:35.900
+Esses tipos abrangem seis serviços Microsoft, incluindo Entry into an Exchange Online Teams,
+
+00:08:36.340 --> 00:08:37.060
+Purview e Defender.
+
+00:08:37.620 --> 00:08:41.100
+A criação segura de locatários permite controlar quem pode iniciar um novo locatário
+
+00:08:41.100 --> 00:08:44.420
+e estabelece automaticamente uma relação de governança para que ele nunca comece sem
+
+00:08:44.420 --> 00:08:45.140
+gerenciamento.
+
+00:08:45.300 --> 00:08:46.700
+Para que ele nunca comece sem gerenciamento.
+
+00:08:47.400 --> 00:08:48.540
+Quem entra e quem sai.
+
+00:08:49.220 --> 00:08:51.460
+A governança de locatários abrange os locatários que sua empresa busca.
+
+00:08:51.800 --> 00:08:54.580
+As configurações de acesso entre locatários cobrem aqueles que você não possui,
+
+00:08:54.580 --> 00:08:56.500
+o que geralmente significa parceiros, clientes e fornecedores.
+
+00:08:56.940 --> 00:09:00.680
+Essas configurações definem como seu locatário trabalha com outras organizações do Microsoft
+
+00:09:00.680 --> 00:09:02.460
+e entra e se resume a duas direções.
+
+00:09:03.340 --> 00:09:05.360
+Entrada é quem de fora pode acessar seus recursos.
+
+00:09:06.120 --> 00:09:08.100
+Saída é o que seu pessoal pode acessar no exterior.
+
+00:09:09.240 --> 00:09:13.280
+Você pode definir ambas para todos ou restringi-las a usuários, grupos e aplicativos específicos.
+
+00:09:13.280 --> 00:09:17.640
+Há também uma configuração de confiança que permite aceitar a autenticação multifator
+
+00:09:17.640 --> 00:09:19.600
+e as verificações de dispositivo de outra organização.
+
+00:09:20.300 --> 00:09:23.860
+Um parceiro que já se conectou com segurança em casa não precisa repetir todo o processo
+
+00:09:23.860 --> 00:09:25.000
+dentro do seu locatário.
+
+00:09:26.200 --> 00:09:28.540
+Vale a pena lembrar do padrão aqui, pois ele pega muita gente desprevenida.
+
+00:09:29.080 --> 00:09:32.340
+Por padrão, qualquer organização externa do Microsoft entra ou pode colaborar com a
+
+00:09:32.340 --> 00:09:35.800
+sua por meio da colaboração business to business enquanto uma forma de conexão mais direta
+
+00:09:35.800 --> 00:09:36.680
+permanece bloqueada.
+
+00:09:37.320 --> 00:09:41.220
+Esse padrão é amigável e aberto, e é exatamente por isso que tantas organizações o restringem
+
+00:09:41.220 --> 00:09:41.720
+posteriormente.
+
+00:09:42.260 --> 00:09:45.960
+Esses padrões existem para facilitar a colaboração e a facilidade é exatamente o problema quando
+
+00:09:45.960 --> 00:09:47.040
+ninguém revisa as configurações.
+
+00:09:47.700 --> 00:09:50.760
+Uma regra que era perfeita para um projeto de três semanas pode silenciosamente se tornar
+
+00:09:50.760 --> 00:09:52.520
+na forma como sua empresa se comunica com o mundo exterior.
+
+00:09:53.000 --> 00:09:54.940
+Existem três maneiras de os locatários trabalharem juntos.
+
+00:09:55.380 --> 00:09:58.580
+A colaboração business to business adiciona pessoas externas ao seu diretório como objetos
+
+00:09:58.580 --> 00:10:00.240
+de convidado que você pode rastrear e gerenciar.
+
+00:10:00.620 --> 00:10:04.240
+A conexão direta business to business estabelece uma confiança mútua para canais compartilhados
+
+00:10:04.240 --> 00:10:06.660
+do Teams, e esses usuários nunca aparecem no seu diretório.
+
+00:10:07.380 --> 00:10:10.540
+A sincronização entre locatários vai mais longe, mantendo as contas de convidados
+
+00:10:10.540 --> 00:10:14.380
+criadas, atualizadas, removidas automaticamente à medida que as pessoas entram e saem da
+
+00:10:14.380 --> 00:10:14.900
+organização.
+
+00:10:15.820 --> 00:10:17.680
+Depois é um controle voltado para seus próprios usuários.
+
+00:10:18.080 --> 00:10:21.620
+As restrições de locatário impedem que pessoas em seus dispositivos e redes gerenciadas
+
+00:10:21.620 --> 00:10:24.460
+entrem em locatários desconhecidos ou em contas fornecidas por outra empresa.
+
+00:10:24.940 --> 00:10:27.560
+A maneira mais clara de fixar tudo isso na mente são três linhas curtas.
+
+00:10:28.240 --> 00:10:31.120
+Entrada é pessoal de fora acessando seus aplicativos, e saída é pessoal acessando
+
+00:10:31.120 --> 00:10:31.940
+aplicativos externos.
+
+00:10:32.460 --> 00:10:35.460
+Restrições de locatário são contas externas acessando aplicativos externos.
+
+00:10:36.020 --> 00:10:37.420
+Um aviso antes de você alterar qualquer coisa.
+
+00:10:37.420 --> 00:10:40.760
+Restringir esses padrões pode interromper uma colaboração real da qual as pessoas dependem
+
+00:10:40.760 --> 00:10:41.240
+todos os dias.
+
+00:10:41.640 --> 00:10:44.760
+Verifique quem depende do acesso atualmente antes de mudar qualquer coisa, e lembre-se
+
+00:10:44.760 --> 00:10:46.960
+de que os logs de entrada podem remontar apenas 30 dias.
+
+00:10:47.980 --> 00:10:49.320
+Restringindo poderes dentro de um tenant.
+
+00:10:50.040 --> 00:10:52.460
+Tudo até agora foi sobre mover-se entre tenants.
+
+00:10:52.940 --> 00:10:56.340
+Há um conjunto separado de ferramentas para controlar o que acontece dentro de um único,
+
+00:10:56.400 --> 00:10:58.160
+e a primeira delas é a unidade administrativa.
+
+00:10:58.160 --> 00:11:02.260
+Uma unidade administrativa é um container que armazena usuários, grupos ou dispositivos
+
+00:11:02.260 --> 00:11:04.940
+e limita a função de administrador apenas àquela parte da organização.
+
+00:11:04.940 --> 00:11:08.220
+Imagine uma empresa com equipe de suporte distribuída em três regiões.
+
+00:11:08.940 --> 00:11:12.580
+Sem nada configurado, dar a um deles a função de administrador de helpdesk que concede a
+
+00:11:12.580 --> 00:11:14.400
+essa pessoa poder sobre todos os usuários da empresa.
+
+00:11:15.140 --> 00:11:18.100
+Com uma unidade administrativa, você coloca os usuários da região dentro do container
+
+00:11:18.100 --> 00:11:19.440
+e limita a função a esse container.
+
+00:11:20.180 --> 00:11:22.540
+A pessoa então só pode ajudar as pessoas que ela realmente dá suporte.
+
+00:11:23.000 --> 00:11:26.000
+Uma armadilha para iniciantes se esconde nessa configuração e afasta o cair nela.
+
+00:11:26.000 --> 00:11:29.640
+Se você atribuir uma função a alguém que não é membro da unidade administrativa,
+
+00:11:29.980 --> 00:11:32.060
+o escopo dessa função torna-se o tenante inteiro.
+
+00:11:32.740 --> 00:11:35.600
+Um membro ausente transforma uma permissão cuidadosa e restrita em uma permissão para
+
+00:11:35.600 --> 00:11:36.100
+toda a empresa.
+
+00:11:36.620 --> 00:11:38.540
+Dois limites menores também valem a pena serem lembrados.
+
+00:11:39.020 --> 00:11:41.780
+Unidades administrativas não podem ser linhadas, e adicionar um grupo a um traz
+
+00:11:41.780 --> 00:11:43.720
+o grupo para o escopo, mas não as pessoas dentro dele.
+
+00:11:44.300 --> 00:11:47.520
+A outra ferramenta nessa sessão é a governança de convidados, e ela decide quem pode entrar
+
+00:11:47.520 --> 00:11:48.320
+no seu tenante vindo de fora.
+
+00:11:48.620 --> 00:11:51.960
+Aqui o padrão é mais aberto do que você imagina, porque todo usuário na sua organização,
+
+00:11:51.960 --> 00:11:54.960
+incluindo convidados existentes, pode convidar os existentes, pode convidar os externos,
+
+00:11:54.960 --> 00:11:59.120
+você pode restringir isso a usuários membros, a funções administrativas específicas
+
+00:11:59.120 --> 00:11:59.420
+ou a ninguém.
+
+00:11:59.900 --> 00:12:02.140
+Você também pode decidir o que um convidado pode ver sem que entrar.
+
+00:12:03.040 --> 00:12:06.720
+Isso varia desde o mesmo acesso de um membro até apenas o próprio perfil, e você pode
+
+00:12:06.720 --> 00:12:08.880
+permitir ou bloquear domínios inteiros de serem convidados.
+
+00:12:09.980 --> 00:12:12.860
+A ideia por trás de ambas as ferramentas é a mesma e vale a pena dizer claramente.
+
+00:12:13.400 --> 00:12:15.580
+Você não entrega o mesmo poder a todos esperando pelo melhor.
+
+00:12:16.200 --> 00:12:18.980
+Decide quem precisa do que, dá-lhes exatamente isso e deixa o resto em paz.
+
+00:12:19.800 --> 00:12:22.840
+Duas configurações, e a diferença entre um diretório organizado e um que se enche
+
+00:12:22.840 --> 00:12:23.860
+lentamente de estranhos.
+
+00:12:23.860 --> 00:12:27.140
+Nomenclatura, propriedade e erros de iniciantes.
+
+00:12:27.700 --> 00:12:31.520
+Antes de encerrarmos, ajuda a transformar tudo isso em alguns hábitos práticos e nomear
+
+00:12:31.520 --> 00:12:32.860
+os erros que atrapalham os iniciantes.
+
+00:12:33.460 --> 00:12:34.640
+Comece com a nomenclatura e a propriedade.
+
+00:12:35.080 --> 00:12:38.180
+Dê a cada tenente um nome que indique para que serve, porque uma lista de nomes vagos
+
+00:12:38.180 --> 00:12:39.760
+não ajuda ninguém às 12 da manhã.
+
+00:12:40.300 --> 00:12:41.380
+A propriedade importa ainda mais.
+
+00:12:41.740 --> 00:12:44.760
+O ativo de faturamento de um tenente é o registro que mostra quem realmente o possui
+
+00:12:44.760 --> 00:12:45.800
+e está vinculado a um tenente.
+
+00:12:46.240 --> 00:12:48.880
+Isso é o que verificar quando ninguém tem certeza de onde um tenente vem.
+
+00:12:49.400 --> 00:12:52.260
+O erro que aguarda aqui é um tenente que apenas uma pessoa pode administrar.
+
+00:12:52.260 --> 00:12:55.960
+Quando essa pessoa sai, seu acesso vai junto e recuperá-lo torna-se um projeto em vez
+
+00:12:55.960 --> 00:12:56.580
+de uma tarefa.
+
+00:12:57.040 --> 00:12:59.160
+Partir daí, mas alguns erros pegam as pessoas de surpresa.
+
+00:12:59.880 --> 00:13:03.640
+Assumir que uma empresa significa um tenente deixa todos os outros tenentes invisíveis.
+
+00:13:04.640 --> 00:13:07.380
+Ignorar os tenentes fantasmas porque não estão em nenhuma lista é o próximo, embora
+
+00:13:07.380 --> 00:13:09.720
+sejam os tenentes com maior probabilidade de estarem mal configurados.
+
+00:13:10.780 --> 00:13:13.900
+Limitar uma função de administrador, mas esquecer de colocar a pessoa dentro da unidade
+
+00:13:13.900 --> 00:13:16.540
+administrativa e entrega silenciosamente a ela todo o tenente.
+
+00:13:16.540 --> 00:13:20.920
+Deixar convite e convidado abertos para todos é fácil de fazer, pois é o padrão e raramente
+
+00:13:20.920 --> 00:13:22.220
+recebe uma segunda análise.
+
+00:13:22.780 --> 00:13:26.420
+Bloquear o acesso entre tenentes às pressas interrompe a colaboração da qual as pessoas
+
+00:13:26.420 --> 00:13:30.240
+dependiam, e esperar que um tenente governe e seja governado esbarra em um limite que o
+
+00:13:30.240 --> 00:13:31.500
+sistema não permite cruzar.
+
+00:13:32.140 --> 00:13:33.480
+Observe o que esses erros têm em comum.
+
+00:13:34.000 --> 00:13:35.360
+Nenhum deles vem de tecnologia avançada.
+
+00:13:35.840 --> 00:13:39.100
+Eles vêm de suposições, padrões e pontas soltas, e cada um deles se torna mais fácil
+
+00:13:39.100 --> 00:13:40.900
+de evitar quando você consegue ver o cenário completo.
+
+00:13:41.760 --> 00:13:43.780
+Nenhum desses erros exige uma pessoa descuidada também.
+
+00:13:43.780 --> 00:13:47.380
+A maioria deles acontece porque um padrão foi deixado como estava, ou porque uma tarefa
+
+00:13:47.380 --> 00:13:49.600
+foi concluída antes que alguém perguntasse quem seria o responsável depois.
+
+00:13:50.080 --> 00:13:53.200
+Um erro que você consegue identificar cedo é apenas um item a fazer, e esse é o valor
+
+00:13:53.200 --> 00:13:54.280
+real de ver o cenário completo.
+
+00:13:55.280 --> 00:13:56.900
+A recapitulação é uma pergunta para você.
+
+00:13:57.440 --> 00:13:58.380
+Vamos voltar a uma ideia central.
+
+00:13:58.860 --> 00:14:02.360
+É uma ilha privada dentro da nuvem da Microsoft, e as empresas acabam com vários deles por
+
+00:14:02.360 --> 00:14:03.780
+razões que faziam sentido na época.
+
+00:14:04.740 --> 00:14:08.020
+A governança de Tenan é o conjunto de ferramentas para encontrar essas ilhas, conectar as que
+
+00:14:08.020 --> 00:14:09.980
+vale a pena manter e manter suas configurações corretas.
+
+00:14:10.600 --> 00:14:12.200
+O objetivo nunca foi bloquear tudo.
+
+00:14:12.200 --> 00:14:15.580
+O objetivo é saber o que você realmente tem, porque você não pode governar o que
+
+00:14:15.580 --> 00:14:16.160
+não consegue ver.
+
+00:14:16.680 --> 00:14:18.240
+Aqui está a única pergunta com a qual quero deixar você.
+
+00:14:18.600 --> 00:14:22.020
+De todos os tenants aos quais sua empresa está conectada, quais você realmente possui?
+
+00:14:22.640 --> 00:14:25.280
+Qual deles o surpreenderia mais se aparecesse na lista amanhã?
+
+00:14:26.120 --> 00:14:29.260
+Pense nisso por um minuto, porque a resposta geralmente diz mais sobre seu ambiente do que
+
+00:14:29.260 --> 00:14:30.500
+qualquer relatório de auditoria.
+
+00:14:31.480 --> 00:14:33.840
+Nada disso precisa ser assustador e nada disso requer um orçamento inóvel.
+
+00:14:34.460 --> 00:14:37.560
+Começa com uma lista, algumas perguntas e a disposição de olhar para os tenants sobre
+
+00:14:37.560 --> 00:14:38.920
+os quais ninguém pergunta há algum tempo.
+
+00:14:38.920 --> 00:14:44.240
+Se isso tornou a governança de Tenan um pouco menos misteriosa, inscreva-se no M365FM,
+
+00:14:44.360 --> 00:14:48.140
+onde continuamos transformando os tópicos mais confusos do Microsoft em linguagem simples.
+
+00:14:48.440 --> 00:14:48.980
+Obrigado por assistir.

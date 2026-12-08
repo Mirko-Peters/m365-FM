@@ -1,8 +1,8 @@
 ---
 title: "Migration waves and cutover for SharePoint"
 summary: "A SharePoint migration works best in sequenced waves with a planned cutover window. This article explains how to group content, rehearse, and switch users over with a way back."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-06
 topics: [migration-cutover, migration-wave, sharepoint-migration]

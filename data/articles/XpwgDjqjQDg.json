@@ -1,0 +1,139 @@
+{
+ "en": {
+  "html": "<p>Your home router has been using subnets for years, and nobody ever mentioned it. Every device on your home network sits inside a block of 256 addresses, and that block is what people mean when they talk about a subnet. It may feel like a topic for network specialists, but the moment you create a virtual network in Azure, you type one of these ranges in yourself.</p>\n<p>The idea behind subnetting is simple. The notation is what scares people. This guide walks through what an address like 10.0.1.0/24 actually means, how the arithmetic works, and why one specific mistake is behind so many failing hybrid networks.</p>\n\n<h2>What Is a Subnet? A Look at Your Home Router</h2>\n<p>Your home router hands out addresses that all begin with the same numbers, for example 192.168.1, and gives each device its own ending. Your laptop gets one, your phone gets one, the printer and the TV get one each. Together these addresses form a block of 256 addresses, and that block is a subnet.</p>\n<p><strong>Subnetting</strong> is the practice of taking a large block of addresses and carving out a smaller block for a group of devices. A company might create one block for laptops, another for phones, a third for storage and a fourth for cameras, with guests getting their own block as well. Each of these blocks is a subnet, and each is a piece of something larger.</p>\n<p>One catch matters here: a block has a size, and size is where people tend to get lost. You cannot simply pick any start and end address, because a block has to sit on certain boundaries. The notation that describes those boundaries is what we decode next.</p>\n\n<h2>How an IPv4 Address Is Built: Octets, Bits and the Subnet Mask</h2>\n<p>An IPv4 address consists of four numbers separated by dots, and each number is called an <strong>octet</strong>. An octet holds 8 bits, and 8 bits can express any value from 0 to 255. That is why you never see a larger number inside an address. Picture eight light switches in a row, where each switch is worth twice as much as the one before it. Flip all eight and you get the maximum the octet can hold.</p>\n<p>Four octets of 8 bits each give 32 bits, and 32 bits of possibilities add up to roughly 4.3 billion addresses. That is the entire IPv4 internet, and it is fewer addresses than most people expect.</p>\n\n<h3>Network part and host part</h3>\n<p>A single address does two jobs at once: one part names the network, and another part names the device inside that network. Take the address 192.168.123.132, which appears in Microsoft's own documentation. The first three octets, 192.168.123, describe the network, and the last octet, 132, describes the device.</p>\n<p>A second number, the <strong>subnet mask</strong>, tells you where the network part stops and the host part begins. Without it, an address is just four numbers and you cannot tell which digits are the street and which are the house number.</p>\n<p>This split matters because routers do not memorize where every individual machine lives. A router only needs to know which network a device belongs to. It keeps a table of routes to steer traffic toward that network, and once a packet arrives there, the last leg of delivery is straightforward. That is why the mask is not optional: it is the instruction that says which part of the address is fixed and which is free. Change the mask and you change how many devices a network can hold. Change it enough and two machines sitting side by side can believe they are on different networks.</p>\n\n<h2>CIDR Notation Explained: What the Slash Number Means</h2>\n<p>A subnet mask looks like an address, four numbers with dots between them. The most common one is 255.255.255.0. To read it, line it up with the address above it. Wherever the mask shows 255, the matching part of the address is locked as network. Wherever it shows 0, the matching part is free for hosts.</p>\n<p>In binary, 255 is eight ones, so 255.255.255.0 is really 24 ones followed by 8 zeros. Count the ones and you get the shorthand everyone uses: a slash followed by the number of ones. That is why 255.255.255.0 and /24 are the same thing written two ways. <strong>The slash number is simply a size.</strong></p>\n<ul>\n<li><strong>/24</strong> locks 24 bits for the network and leaves 8 free, so the block holds 256 addresses.</li>\n<li><strong>/23</strong> locks 23 bits and leaves 9 free, giving 512 addresses.</li>\n<li><strong>/16</strong> locks 16 bits and leaves 16 free, giving 65,536 addresses.</li>\n<li><strong>/29</strong> gives 8 addresses, <strong>/32</strong> is a single machine, and <strong>/0</strong> covers the entire internet.</li>\n</ul>\n<p>The whole trick fits in one sentence: a bigger slash number means a smaller network, and a smaller slash number means a bigger network. Each step down the list doubles the number of devices you can fit.</p>\n\n<h2>Usable Addresses and Block Boundaries</h2>\n<p>Every block has two addresses that cannot be given to a device. The first address is the network address, and the last is the broadcast address. A /24 therefore contains 256 addresses, of which only 254 are usable. This is the first mistake beginners make when calculating, and it will not be the last.</p>\n<p>There is one honest exception. Modern point-to-point links between two routers use a /31, which is just two addresses, and the old reservation is set aside so both can be used. For everything a beginner touches, the first and last addresses stay reserved.</p>\n<p>A block also has to start where it starts, because size and starting point are linked. A block of 256 can only begin at a multiple of 256, a block of 64 only at a multiple of 64, and so on. This is the rule that makes subnetting feel arbitrary until the pattern shows up: block sizes simply keep doubling.</p>\n\n<h2>Why Split a Network? Noise, Separation and the Default Gateway</h2>\n<p>If one big block works, why break it up? There are three practical reasons.</p>\n<h3>Noise</h3>\n<p>Devices sharing a network hear each other. A device that chatters constantly competes for attention with every other device in the block, whether it is a backup server, a misbehaving printer or a phone syncing photos all afternoon. Splitting the network keeps that chatter inside its own group.</p>\n<h3>Separation</h3>\n<p>If guest Wi-Fi and the file server share one block, a guest device can try to reach the file server directly. Put them in separate blocks and a connection becomes a deliberate act rather than an accident. That is exactly the property you want around phones, cameras and machines that handle money.</p>\n<h3>Manageability</h3>\n<p>It is easier to hand out separate blocks and write them down than to track one giant pile of addresses. When a new office opens, you assign it a block instead of redesigning everything.</p>\n\n<h3>The default gateway</h3>\n<p>One more puzzle piece is the default gateway. When a device wants to talk to something outside its own block, it does not shout into the void. It hands the traffic to the router, and the router forwards it. The device decides whether a destination is local or remote by comparing its own address and mask with the destination. The mask is therefore not just bookkeeping: it decides, thousands of times a minute, whether a device talks directly to its neighbors or goes through the gateway. It is also why a wrong mask can leave a device able to reach the other side of the world but not the printer in the next room.</p>\n\n<h2>Subnetting Math Without the Fear</h2>\n<p>Most explanations lose people at this point, so here is the smallest possible version. Subnetting means borrowing bits from the host part of an address and giving them to the network part. Every bit you borrow doubles the number of networks and halves the number of devices each one can hold.</p>\n<p>Take Microsoft's example. Start with a block of 256 addresses and apply the mask 255.255.255.192. In the last octet, that mask means two bits are borrowed. Two borrowed bits give four networks, and the six remaining bits give 62 usable addresses per network, since the first and last in each are reserved. You have turned one block of 256 into four blocks of 64, each good for 62 devices. Nothing was added and nothing was lost; you simply drew new fences inside one field.</p>\n<p>Now apply it. Imagine a small office with 50 employees today and a second site planned for next year. You could pick a block that fits exactly 50 devices and move on, but if you outgrow it later you will have to renumber your devices, which makes for a bad afternoon. Choose a block with room to spare instead.</p>\n<p>Two facts cover most real situations:</p>\n<ul>\n<li>The usable count in a block is the block size minus two.</li>\n<li>Block sizes always double: 8, 16, 32, 64, 128, 256 and upward.</li>\n</ul>\n<p>If you can double a number and subtract two, you can size a network. There is no hidden layer underneath. What trips people up is the notation, not the idea.</p>\n\n<h2>From Classful Addressing to CIDR: A Short History</h2>\n<p>The original addressing plan divided addresses into classes. Class A used the first octet for the network and gave each network about 16 million addresses. Class B used the first two octets and gave each network 65,536 addresses. Class C used the first three octets and gave each network 256.</p>\n<p>Read those three sizes again and the problem is obvious: 16 million, 65,536 or 256, with nothing in between. A company needing a few thousand addresses had to accept 65,536 and waste most of them, while a company needing 40,000 addresses was handed the same 65,536 block or an even larger one. Multiply that waste across the whole internet and the supply of roughly 4.3 billion addresses drains quickly.</p>\n<p>The networking world abandoned classes. A specification published in September 1993 introduced Classless Inter-Domain Routing, known today as <strong>CIDR</strong>. It dropped the fixed sizes and allowed a block to be any power-of-two size: 8, 16, 32, 128, 256, 512 and upward. That single change is why a modern network can be sized to fit, instead of being squeezed into the nearest oversized box, and why you can request a block with the addresses you need and not many more.</p>\n<p>One honest caveat: some organizations still hold huge blocks handed out under the old system, and older documentation still talks about Class C even though those classes are long gone. You will run into both.</p>\n\n<h2>Subnetting in Real Life: Home, Office and VPN</h2>\n<p>Your home router probably broadcasts two networks, one for you and one for guests. That guest network is a separate block, which is why a visitor can get online without seeing your printer, your laptop or the folder you accidentally shared.</p>\n<p>In an office the same idea runs at larger scale. Employee computers live in one block, phones in another, security cameras in a third and guest access somewhere else entirely. This is not about tidiness. It means a camera with a default password cannot wander over to the finance server, because the two do not share a network.</p>\n<p>A subtle point surprises people: two departments can share a floor and plug into the same switch while still sitting in different blocks. A block is a logical decision, not a physical one. The cable does not decide where a device lives; the address and the mask do.</p>\n<p>Then there is the connection to the cloud. When your office links to a data center over a private connection, that link needs an address block that does not collide with ranges already in use. Two networks in the same range are like two families sharing one street address: the postman has no idea which door to knock on. It sounds like a harmless rule, but it causes enormous headaches later.</p>\n<p>At home you do not have to worry about any of this, because your router ships with sensible defaults. Once you build something in the cloud, though, the defaults stop being invisible and you have to choose. At home, someone else decides for you; in the cloud, you decide and you live with it. Most Azure networking problems trace back to a range someone chose in a hurry at the first deployment.</p>\n\n<h2>Subnetting in Azure: Virtual Networks and Reserved Addresses</h2>\n<p>In Azure, subnetting stops being abstract. A virtual network is a network you define in software and assign a private address range when you create it. Azure uses the standard private ranges for this: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. These ranges are reserved for private use, so they never collide with the public internet. Once you have set the range, you carve subnets out of it exactly as before, using the same masks and slash numbers. The arithmetic does not change; only the place where you enter it does, now a portal or a template rather than a router.</p>\n<p>The usable count shrinks in Azure. <strong>Azure reserves five addresses in every subnet</strong>: the network identifier, the default gateway, two addresses used for Azure's internal DNS, and the broadcast address. A /24 that gives you 254 usable addresses at home gives you 251 in Azure. The smallest subnet Azure supports is a /29, which leaves three usable addresses.</p>\n<p>Microsoft's three-tier example shows how this plays out. The web servers sit in 10.0.1.0/24, the application logic in 10.0.2.0/24 and the data tier in 10.0.3.0/24. That gives you three subnets, each with its own traffic rules, so the data tier can accept connections from the application tier and from nothing else.</p>\n\n<h2>The Mistake That Breaks Hybrid Networks: Overlapping Ranges</h2>\n<p>This is the pitfall promised at the start. If the range you choose for your virtual network overlaps with a range your office already uses, routing breaks. Traffic can end up at the wrong destination or vanish without any error message, and it is hard to diagnose because nothing looks obviously broken.</p>\n<p>Microsoft recommends planning one large range and dividing it so that each subnet keeps at least 30% headroom for growth, with blocks that do not overlap across environments. Some Azure services also need their own subnet with a required name and a fixed minimum size, which is why a real-world design includes a gateway subnet and a firewall subnet alongside your workload subnets.</p>\n<p>And what about Microsoft 365? It is a service you connect to over the internet, not a network you place in a subnet, and nothing about using Teams, Outlook or SharePoint requires it. Microsoft's documentation even advises against ExpressRoute for Microsoft 365 in most cases, because a private connection is not the better path for most customers and requires authorization from Microsoft. For most organizations, the internet is the right route. Subnets show up in the Azure networks behind your apps and in the office network that reaches them, which is where those two worlds meet.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>The slash number is a size: a bigger number means a smaller network.</li>\n<li>The usable count in a block is its size minus two, because the first and last addresses are reserved.</li>\n<li>Block sizes double: 8, 16, 32, 64, 128, 256 and upward, and a block must start at a multiple of its own size.</li>\n<li>Azure reserves five addresses per subnet, so a /24 gives you 251 usable addresses there.</li>\n<li>Plan one large range and leave at least 30% headroom per subnet.</li>\n<li>Never let your cloud range overlap with a range already used on-premises.</li>\n<li>Ask yourself which network in your environment is still one big flat block where printers and cameras share a range with everything else.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Subnetting looks intimidating mostly because of its notation. Underneath, it is a matter of doubling and subtracting: pick a block size, subtract two reserved addresses (five in Azure), and keep your ranges from overlapping. Once you read a slash number as a size, an entry like 10.0.1.0/24 stops looking like code, and the one mistake that breaks hybrid networks becomes easy to avoid.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Subnetting and CIDR at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Subnet = address block",
+     "text": "A subnet is a smaller block carved out of a larger one for a group of devices."
+    },
+    {
+     "kopf": "Mask splits the address",
+     "text": "The subnet mask shows where the network part ends and the host part begins."
+    },
+    {
+     "kopf": "Slash number is size",
+     "text": "A bigger slash number means a smaller network; each step down doubles the addresses."
+    },
+    {
+     "kopf": "Subtract reserved addresses",
+     "text": "Two addresses per block are reserved; Azure reserves five, so a /24 gives 251."
+    },
+    {
+     "kopf": "Avoid overlapping ranges",
+     "text": "Overlapping cloud and office ranges break routing, so plan one range with 30% headroom."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What does /24 mean in an IP address like 10.0.1.0/24?",
+    "a": "The slash number counts how many bits are locked for the network part. A /24 locks 24 bits and leaves 8 free for devices, so the block holds 256 addresses. A bigger slash number means a smaller network, and each step down doubles the size."
+   },
+   {
+    "q": "How many usable IP addresses are in a /24 subnet?",
+    "a": "A /24 contains 256 addresses, but the first (network address) and last (broadcast address) are reserved, leaving 254 usable. In Azure, five addresses are reserved per subnet, so a /24 gives 251 usable addresses."
+   },
+   {
+    "q": "Why do overlapping IP ranges break hybrid networks?",
+    "a": "If an Azure virtual network uses a range that overlaps with your office network, routing breaks. Traffic can reach the wrong destination or vanish without any error message, which makes the problem hard to diagnose. Plan non-overlapping ranges before your first deployment."
+   },
+   {
+    "q": "Why split a network into subnets?",
+    "a": "Subnets reduce noise by keeping chatty devices within their own group, improve separation so guest devices cannot directly reach file servers or finance systems, and make management easier because you can assign each office or device group its own block."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Subnet Sizes at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "/24",
+      "text": "Locks 24 bits for the network and holds 256 addresses."
+     },
+     {
+      "wert": "/23",
+      "text": "Locks 23 bits and gives 512 addresses."
+     },
+     {
+      "wert": "/16",
+      "text": "Locks 16 bits and gives 65,536 addresses."
+     },
+     {
+      "wert": "254",
+      "text": "Usable addresses in a /24 at home, since network and broadcast are reserved."
+     },
+     {
+      "wert": "251",
+      "text": "Usable addresses in an Azure /24, because Azure reserves five per subnet."
+     }
+    ]
+   },
+   {
+    "titel": "Avoiding Overlapping Ranges in Azure",
+    "typ": "checkliste",
+    "punkte": [
+     "Check which address ranges your office network already uses before choosing one.",
+     "Never pick a virtual network range that overlaps with an existing one.",
+     "Plan one large range and divide it into subnets that do not overlap.",
+     "Keep at least 30% headroom for growth in each subnet.",
+     "Avoid overlapping ranges across different environments.",
+     "Reserve separate subnets for services like gateway and firewall.",
+     "Remember Azure reserves five addresses per subnet when sizing."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How many addresses does a /24 block contain, and how many are usable in a standard network?",
+    "opts": [
+     "256 addresses, 254 usable",
+     "256 addresses, 256 usable",
+     "512 addresses, 510 usable",
+     "254 addresses, 252 usable"
+    ],
+    "a": 0,
+    "why": "A /24 leaves 8 host bits, giving 256 addresses. The first (network) and last (broadcast) are reserved, leaving 254 usable."
+   },
+   {
+    "q": "How many addresses does Azure reserve in every subnet?",
+    "opts": [
+     "Two addresses",
+     "Three addresses",
+     "Five addresses",
+     "Eight addresses"
+    ],
+    "a": 2,
+    "why": "Azure reserves five: network identifier, default gateway, two for internal DNS, and broadcast. A /24 therefore offers 251 usable addresses."
+   },
+   {
+    "q": "What was the main problem with the original classful addressing system?",
+    "opts": [
+     "Class sizes were too small for any company",
+     "Only three fixed sizes existed, wasting many addresses",
+     "Classes could not be used on home routers",
+     "Addresses had to be assigned by the Azure portal"
+    ],
+    "a": 1,
+    "why": "Networks came only as about 16 million, 65,536 or 256 addresses, so organizations wasted large amounts of the roughly 4.3 billion addresses."
+   },
+   {
+    "q": "What happens if an Azure virtual network range overlaps with an office's existing range?",
+    "opts": [
+     "Azure automatically renumbers the overlapping addresses",
+     "Traffic simply becomes slower but still arrives",
+     "Microsoft 365 services stop working entirely",
+     "Routing breaks and traffic may vanish without errors"
+    ],
+    "a": 3,
+    "why": "Overlapping ranges confuse routing, so traffic can reach the wrong destination or disappear silently, making the problem hard to diagnose."
+   }
+  ],
+  "h": "b52b85bd7790222a"
+ }
+}

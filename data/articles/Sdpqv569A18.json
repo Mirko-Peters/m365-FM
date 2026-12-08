@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>The Copilot on your screen can now do more than answer questions: it can take action. A Copilot agent is the Copilot you already know, extended with instructions, knowledge, and tools. Microsoft ships ready-made versions, and you can build your own without writing a line of code.</p>\n<p>This guide explains what Copilot agents are, how they work, which ones are available out of the box, how to build your first one, and where the pitfalls lie. By the end, you will know which tasks to hand over and which to keep.</p>\n\n<h2>What Are Copilot Agents? Why They Are Not Just Smarter Chatbots</h2>\n<p>The first thing to clear up is the point almost everyone stumbles over: a Copilot agent is not a smarter chatbot. A chatbot talks; an agent acts. That single difference changes how you should use it.</p>\n<p>Ask regular Copilot how to submit an expense report and it explains the steps. That helps, but the work stays with you. Ask an agent, and it can open the form, take the figures from your receipt, fill everything in, and present it to you for approval.</p>\n<p>Microsoft describes an agent in four easy-to-remember elements. An agent:</p>\n<ul>\n<li>holds conversations and completes tasks,</li>\n<li>follows the instructions you give it,</li>\n<li>uses the knowledge sources you connect, and</li>\n<li>uses tools to take action.</li>\n</ul>\n<p>The most important word is <em>acting</em>, which is why the topic calls for some caution. A chatbot can be wrong and you lose a few minutes. An agent can be wrong and something real changes, such as a sent email or an updated record. That is no reason to avoid agents, but it is a reason to understand exactly what you are handing over.</p>\n\n<h3>A spectrum of autonomy</h3>\n<p>Microsoft places agents on a broad spectrum, from simple prompt-and-response at one end to fully autonomous systems that run a process from start to finish at the other. You do not need to operate at the far end. The most useful work tends to happen in the middle, where an agent takes on a specific task and a person remains accountable for the result.</p>\n<p>The shift is moving fast. Microsoft points to IDC research forecasting 1.3 billion AI agents by 2028. That figure is a forecast, not a fact, but it shows where the industry is heading. Knowing what an agent can and cannot do is becoming a foundational skill, much like spreadsheets were a generation ago. In the end, it is less about technology and more about deciding which of your tasks to hand off.</p>\n\n<h2>How Copilot Agents Work: Knowledge, Processing, and Tools</h2>\n<p>From the outside an agent looks complicated, but it consists of only a few moving parts. Microsoft boils them down to three questions: What does it know? What does it process? What can it do? Every agent you meet is an answer to these questions.</p>\n\n<h3>What it knows: instructions and knowledge</h3>\n<p>An agent's knowledge comes from two sources, both under your control. The first is the instructions you write, like a job description for the agent. The second is the knowledge you connect, the material it is allowed to read. Instructions tell the agent who it is; knowledge tells it what is true.</p>\n<p>Instructions matter more than beginners expect, because vague instructions produce vague answers. Tell an agent to help with HR questions and it will guess its role and drift off topic. Tell it to answer parental leave questions based on the official policy and to admit when the document does not cover something, and it behaves like a careful colleague. The only thing that changed was your wording.</p>\n\n<h3>What it processes: the hidden middle</h3>\n<p>The middle piece is the logic that decides which knowledge to use and which tool to call. You cannot see it directly, which is why the same agent can seem brilliant one day and uncertain the next. You cannot tune it directly either, so you shape it through clear instructions and clean sources.</p>\n\n<h3>What it can do: tools and triggers</h3>\n<p>A tool is any action the agent is allowed to perform, such as sending an email, updating a record, or pulling live data from another system. Knowledge lets an agent answer; tools let it act.</p>\n<p>Then there is the trigger, which defines how the agent knows when to start. Most agents begin when someone types something in the chat. Some start on their own when an event occurs, such as a new order arriving. Microsoft gives some agents their own account for exactly this reason, so they can work proactively, for example when onboarding new employees or coordinating recurring meetings.</p>\n<p>For tasks that need a fixed sequence, you can create a topic: a scripted conversation the agent follows step by step. Collecting a name and email address before a registration is a good example, because the order of those questions matters. It gives you precise control where a free-flowing conversation might wander off the path.</p>\n\n<h3>Think of it as onboarding a new colleague</h3>\n<p>A useful way to understand all this is to imagine a new team member joining. You would give them a clear job description, the right reference materials, a badge that opens only the necessary doors, and a fixed process. An agent works the same way, except you configure it once and it never forgets the details.</p>\n<p>One honest warning belongs here: an agent sounds just as confident when it is wrong as when it is right. The grounding you give it keeps it anchored to the truth. Microsoft's own training advises developers to disable both web search and ungrounded answers, which makes fabricated responses far less likely. When you link a document, give it a few minutes to index before you test. Copilot Studio also lets you choose the AI model for the agent. A more capable model handles more complex requests better, but the trade-off is speed and cost, so the right choice depends on how demanding the task is.</p>\n\n<h2>Ready-Made Agents in Microsoft 365 Copilot</h2>\n<p>Because Copilot agents are built into Microsoft 365, you do not have to develop anything yourself. Microsoft already provides several finished agents:</p>\n<ul>\n<li><strong>Researcher</strong> searches your work data and the web to produce a report.</li>\n<li><strong>Analyst</strong> turns a messy spreadsheet into charts and clear answers.</li>\n<li><strong>Facilitator</strong> joins your team meetings to take notes and keep things on track.</li>\n<li><strong>Interpreter</strong> translates in real time so everyone can speak their preferred language.</li>\n<li><strong>Learning Agent</strong> coaches you through new skills.</li>\n</ul>\n<p>Each of these is included in a Copilot license. They are easy to find because an agent store is built right into Copilot and Teams. You browse it like an app store, sorted by the task you want to accomplish.</p>\n\n<h2>How to Build a Copilot Agent Without Code: Three Paths</h2>\n<p>When you are ready to build your own agents, there are three routes, ranging from simple to advanced.</p>\n\n<h3>Agent Builder</h3>\n<p>The simplest is Agent Builder, integrated directly into Copilot. You describe the agent in plain language, connect a few knowledge sources, test it, and share it with your team, all without leaving the browser. It has limits worth knowing: it cannot call external services on its own, and it does not work in group or one-on-one chats in Teams. If you need an agent that reaches into other systems, copy it into Copilot Studio.</p>\n\n<h3>Copilot Studio</h3>\n<p>The second path is Copilot Studio, Microsoft's low-code environment for building and managing agents and workflows. It is called low-code because you still describe what you want in plain language and assemble elements with drag and drop. The difference is that you can connect it to far more data and systems. From there you publish to Teams, to Copilot on a website, or to a mobile app, so the agent lands where people already work.</p>\n\n<h3>The pro-code path with Azure</h3>\n<p>The third door is the pro-code route, and this is where Azure comes in. It is meant for teams that want full control over the engine behind the agent. These custom builds typically run on cloud services such as Azure, and Microsoft offers tools like Microsoft Foundry for this work. Reach for them only when a simpler agent genuinely cannot handle the job.</p>\n\n<h3>Declarative agents versus custom engine agents</h3>\n<p>Microsoft divides custom agents into two types, and the distinction is worth remembering. A declarative agent uses Copilot's own engine and models, which keeps it simple and means it inherits Microsoft's security and compliance. A custom engine agent brings its own setup, which makes it far more flexible and lets it act independently. That flexibility has a price: you carry a larger share of the risk yourself. Declarative agents wait for your request, whereas custom engine agents can trigger action without anyone typing a word.</p>\n<p>Beneath all of this sits a layer Microsoft calls WorkIQ. It gives agents the context of your work, your team, and your company, so their answers fit your actual work rather than the general internet.</p>\n\n<h3>Keeping agents under control with Microsoft Agent 365</h3>\n<p>Once agents multiply, someone has to keep track. That is the job of Microsoft Agent 365, the control plane where IT can see every agent in the company and give each one an identity. It can also restrict what an agent may access and shut down agents nobody approved. It became generally available in May 2026 as a paid add-on, and it exists because unmanaged agents pile up unnoticed.</p>\n\n<h2>Real-World Examples: What Agents Do on a Normal Workday</h2>\n<p>None of the following examples is exotic, and that is the point.</p>\n<ul>\n<li><strong>Onboarding:</strong> A new hire on day one is drowning in questions about where to find things. An onboarding agent answers them from the team's own documents and guides the person through their first tasks. The newcomer gets an answer in seconds, and the team does not answer the same question five times.</li>\n<li><strong>HR and helpdesk:</strong> An agent can answer policy questions from official documents and, when it truly does not know, hand the conversation to a person. That handover matters: the agent takes the simple, repetitive questions and leaves the hard cases to humans.</li>\n<li><strong>Meeting follow-up:</strong> A facilitator agent can take notes during a Teams meeting and turn them into a summary with clear action items. You still review the notes and decide what gets done.</li>\n<li><strong>Order processing:</strong> Some agents run fully autonomously. When a new order arrives, an agent can check product availability, determine the delivery window, request approval, and email the customer the details. Nobody types a prompt; a trigger creates the work.</li>\n<li><strong>Customer support:</strong> An agent can answer questions about returns and products from the manuals you provide, handle hundreds of conversations a day, and escalate tricky cases to a person.</li>\n</ul>\n<p>In every example the structure is the same: a narrowly defined task, a clear source of information, and a human who remains responsible for the outcome. Each one also starts with a task someone already does by hand. The agent simply takes over the repetitive part.</p>\n<p>Demos always look smooth, and the real value lies in getting the boring tasks right. If the returns policy document is outdated, the agent will confidently give outdated answers. A good agent depends above all on the details you feed it.</p>\n\n<h2>Building Your First Agent: A Practical Approach</h2>\n<p>Building your first agent is less about technology and more about choosing well. The best first project is a small, recurring task with a clear, correct answer. That is where an agent shines, and you can see whether it works. Pick the task that makes you sigh when it lands in your inbox, and keep the first version small enough to finish in an afternoon.</p>\n<ol>\n<li><strong>Write the instructions as if onboarding a new colleague.</strong> Say who the agent is, what it should help with, and what to do when it is unsure. Use plain language. A specific job description is the biggest lever you have for quality.</li>\n<li><strong>Give it a small set of trusted documents</strong> rather than your entire documentation. Fewer sources make it easier for the agent to know what is true and for you to keep them current. When a document changes, the agent follows the new version, so someone needs to own that task.</li>\n<li><strong>Add a tool only if the agent needs to act.</strong> If it only needs to explain, knowledge is enough. Extra tools you do not need only increase the potential for error. When you add one, start with a single action and test it thoroughly.</li>\n<li><strong>Test it properly.</strong> Ask the questions real people would ask, including the awkward ones, and try phrasings a confused colleague might choose.</li>\n<li><strong>Publish it where people work and tell them about it.</strong> An agent nobody knows about helps nobody.</li>\n</ol>\n\n<h3>Understand the costs before you scale</h3>\n<p>Usage is billed through Copilot credits. Light use is cheap, but heavy use adds up quickly. A simple answer costs about one credit, a generated answer two, an action five, and grounding in your enterprise data ten. Pay-as-you-go costs roughly one cent per credit, and a prepaid pack of 25,000 credits costs 200 dollars per month. A complex request can quietly consume a dozen credits in one go. Microsoft also disables custom agents when a tenant exceeds its prepaid capacity by just 25 percent. It pays to monitor usage rather than be surprised by it.</p>\n\n<h2>Common Mistakes Beginners Make</h2>\n<p>Most agent projects do not fail because of the technology. They fail for a handful of predictable reasons, and knowing them in advance puts you a step ahead.</p>\n<ul>\n<li><strong>Wanting the dream agent before building the small one.</strong> People try to automate an entire department at once, and the project collapses under its own weight. One specialized agent that does one thing well teaches you more in a week than a grand plan in a quarter.</li>\n<li><strong>Vagueness.</strong> Instructions that say little more than \"be helpful\" leave the agent to fill the gaps with guesses. Clarity is mandatory, not optional.</li>\n<li><strong>Connecting everything.</strong> It feels generous but creates confusion. If an agent can read ten contradictory sources, it does not know which one is right, and its answers get vaguer. Fewer, better sources usually win.</li>\n<li><strong>Too much access.</strong> If an agent only answers questions about a policy, it probably does not need permission to edit the entire site. The principle of least privilege keeps small mistakes small.</li>\n<li><strong>Skipping testing.</strong> Without it, your first real user becomes your first tester.</li>\n<li><strong>Building in secret.</strong> An agent nobody hears about stays unused.</li>\n<li><strong>Forgetting maintenance.</strong> Documents keep changing, even after an agent has been published.</li>\n</ul>\n\n<h2>Limits to Know Before You Invest Time</h2>\n<p>Every tool has its quirks, and agents have a few you should know about up front.</p>\n<ul>\n<li><strong>Confident errors.</strong> An agent can be confidently wrong, sounding just as sure when it errs as when it is right. Your only real protection is grounding it in trusted sources and keeping a human involved in anything consequential.</li>\n<li><strong>Costs.</strong> Because usage is billed in credits, a popular agent can become expensive quickly. Microsoft shuts down custom agents once a tenant hits its capacity limit, so a heavily used agent can hit that limit and simply stop responding until billing is sorted out.</li>\n<li><strong>Licensing.</strong> The simplest development happens in Copilot, while more complex applications require more. That is a planning step rather than an obstacle, and it is worth checking what your organization already owns before buying anything.</li>\n<li><strong>Governance.</strong> This is the hurdle nobody warns you about. Gartner warned in 2026 that treating every agent the same, regardless of how much it is allowed to do, tends to lead to failure. It also expects many companies to rein in their autonomous agents again by 2027. Autonomy is a dial, not a switch, and for beginners it is usually better to keep a human in the loop.</li>\n</ul>\n<p>None of this means you should wait. It means starting small, grounding your agent well, and treating autonomy as something you earn step by step.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>A Copilot agent is Copilot plus a job description, your company's knowledge, and tools it can use to act.</li>\n<li>Pick a small, recurring task with a clear, correct answer as your first project.</li>\n<li>Write instructions like a job description: who the agent is, what it helps with, and what to do when unsure.</li>\n<li>Connect a few trusted documents instead of everything, and assign someone to keep them current.</li>\n<li>Add tools only when the agent must act, and start with a single action.</li>\n<li>Test with real, awkward questions before publishing, then tell people the agent exists.</li>\n<li>Grant only the access the task requires.</li>\n<li>Keep a human responsible for consequential outcomes and monitor credit usage.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>A Copilot agent is simply Copilot with a job description, your company's knowledge, and tools it can use to take action. That is the whole concept; everything else is detail work. Three habits carry you most of the way: start small, ground the agent in real sources, and keep a person involved in anything that matters. Do that, and the tasks you hand over come back finished rather than half done. So ask yourself: which one repetitive task would you hand off first, if you trusted the result?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building Your First Copilot Agent",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Pick a small task",
+     "text": "Choose a recurring task with a clear, correct answer that you can finish in an afternoon."
+    },
+    {
+     "kopf": "Write clear instructions",
+     "text": "Describe who the agent is, what it helps with, and what to do when unsure."
+    },
+    {
+     "kopf": "Connect trusted sources",
+     "text": "Give it a few reliable documents instead of everything, and keep them up to date."
+    },
+    {
+     "kopf": "Add tools sparingly",
+     "text": "Add a tool only if the agent must act, starting with one action."
+    },
+    {
+     "kopf": "Test and publish",
+     "text": "Try real, awkward questions first, then publish where people work and announce it."
+    },
+    {
+     "kopf": "Keep humans involved",
+     "text": "Limit access, monitor credit usage, and keep a person responsible for important outcomes."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between a Copilot agent and a regular chatbot?",
+    "a": "A chatbot talks, while an agent acts. Regular Copilot explains how to submit an expense report; an agent can open the form, fill it in from your receipt, and present it for approval. Because agents change real things, you should understand what you hand over."
+   },
+   {
+    "q": "What are the main building blocks of a Copilot agent?",
+    "a": "An agent consists of instructions (its job description), knowledge sources it may read, and tools that let it take action, such as sending an email or updating a record. A trigger defines when it starts, for example a chat message or a new order."
+   },
+   {
+    "q": "How can I build a Copilot agent without writing code?",
+    "a": "Use Agent Builder inside Copilot: describe the agent in plain language, connect knowledge sources, test it, and share it. For more data and systems, use Copilot Studio, a low-code environment. Pro-code builds on Azure are only needed when simpler options cannot handle the job."
+   },
+   {
+    "q": "How much do Copilot agents cost to run?",
+    "a": "Usage is billed in Copilot credits: about one credit for a simple answer, two for a generated answer, five for an action, and ten for grounding in enterprise data. Pay-as-you-go costs roughly one cent per credit; a prepaid pack of 25,000 credits costs 200 dollars per month."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Chatbot vs. Copilot Agent",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Chatbot",
+     "punkte": [
+      "Talks and explains steps",
+      "The work stays with you",
+      "A wrong answer costs a few minutes",
+      "Only answers when asked"
+     ]
+    },
+    "rechts": {
+     "titel": "Copilot Agent",
+     "punkte": [
+      "Acts using tools and connected knowledge",
+      "Fills in forms and sends emails",
+      "A wrong action can change something real",
+      "Can start on its own through a trigger"
+     ]
+    }
+   },
+   {
+    "titel": "Copilot Agents: Key Facts",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "1.3 billion",
+      "text": "AI agents forecast by IDC for 2028"
+     },
+     {
+      "wert": "3 paths",
+      "text": "Agent Builder, Copilot Studio, or pro-code with Azure"
+     },
+     {
+      "wert": "10 credits",
+      "text": "Cost of one answer grounded in enterprise data"
+     },
+     {
+      "wert": "$200/month",
+      "text": "Prepaid pack of 25,000 Copilot credits"
+     },
+     {
+      "wert": "May 2026",
+      "text": "Microsoft Agent 365 became generally available as a paid add-on"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the key difference between a regular Copilot chatbot and a Copilot agent?",
+    "opts": [
+     "An agent can take action, while a chatbot only talks and explains",
+     "An agent only works on mobile devices, while a chatbot works everywhere",
+     "An agent never makes mistakes, while a chatbot frequently does",
+     "An agent requires programming skills, while a chatbot is entirely no-code"
+    ],
+    "a": 0,
+    "why": "The article stresses that a chatbot talks while an agent acts, such as filling in forms or sending emails."
+   },
+   {
+    "q": "Which tool should you use if you need an agent that connects to external services?",
+    "opts": [
+     "Agent Builder, because it calls external services automatically",
+     "Copilot Studio, by copying the agent over from Agent Builder",
+     "Teams group chat, because it supports all integrations natively",
+     "WorkIQ, because it replaces the need for any building tool"
+    ],
+    "a": 1,
+    "why": "Agent Builder cannot call external services on its own; the article advises copying the agent into Copilot Studio."
+   },
+   {
+    "q": "What distinguishes a custom engine agent from a declarative agent?",
+    "opts": [
+     "It uses Copilot's own models and inherits Microsoft's compliance automatically",
+     "It only responds when a user types a request in chat",
+     "It brings its own setup, can act independently, but shifts more risk onto you",
+     "It is limited to answering questions from a single document"
+    ],
+    "a": 2,
+    "why": "Custom engine agents are more flexible and can trigger actions without a prompt, but you carry a larger share of the risk."
+   },
+   {
+    "q": "What does the article recommend as the best first agent project?",
+    "opts": [
+     "Automating an entire department's workflow in one large project",
+     "Connecting all company documentation so the agent knows everything",
+     "A fully autonomous agent with many tools and broad system access",
+     "A small, recurring task with a clear, correct answer"
+    ],
+    "a": 3,
+    "why": "The article recommends starting small with a recurring task that has a clear answer, so you can see whether it works."
+   }
+  ],
+  "h": "6dd433176ac63058"
+ }
+}

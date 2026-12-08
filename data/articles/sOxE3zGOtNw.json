@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Almost everyone has heard of MCP, yet few can explain it clearly. It is often described as \"the HTTP for AI agents,\" but what does that actually mean? This article explains what the Model Context Protocol is, what the Azure MCP Server does, and why a standard way of connecting AI tools to your data matters.</p>\n\n<p>We start with the big picture, then look at the protocol itself, Microsoft's implementation, and finally a practical troubleshooting example you can try yourself.</p>\n\n<h2>Why MCP Matters Now: The Problem With Custom AI Integrations</h2>\n\n<p>Everyone is building AI agents today, not just technology companies but also banks, hospitals, manufacturers and small businesses. They all want AI assistants that do real work rather than just answer questions: updating a record, checking inventory, deploying code or fixing a broken server.</p>\n\n<p>To do that, agents need to connect to real tools and real data: databases, storage accounts, ticketing systems, CRM platforms and more. Most teams still solve this the hard way. They write custom integration code for every tool, every API and every data source. One connector for the database, another for file storage, a third for the monitoring system. Each one needs its own authentication, its own error handling and its own way of formatting requests and responses.</p>\n\n<p>This approach is fragile, time-consuming and does not scale. Every AI assistant you build needs its own pile of glue code. Switch from one AI platform to another and you have to rebuild everything from scratch. Many AI demos look impressive in isolation, but they fall apart the moment they have to touch a real system.</p>\n\n<p>MCP changes that. It gives AI a standardized way to reach the tools and data it needs: one protocol, one way of talking to tools. Any AI assistant that speaks MCP can use any MCP server. Think of the difference between a separate remote control for every device in your home and a universal remote that works with everything.</p>\n\n<h2>What Is MCP? The Model Context Protocol Explained</h2>\n\n<p>MCP stands for Model Context Protocol. It is an open standard that tells AI agents how to communicate with external tools, APIs and data sources. Think of it as a shared language for AI. Before MCP, every assistant had to learn a separate \"language\" for each tool it wanted to use. MCP says: let's agree on one language, so every tool only has to speak that one.</p>\n\n<p>Technically, MCP is built on JSON-RPC 2.0, a simple message format for requests and responses that has existed for years. What MCP adds is structure. It defines three core things an AI agent can do with an MCP server:</p>\n\n<ul>\n<li><strong>Tools:</strong> actions the AI can perform, such as creating a record or running a query.</li>\n<li><strong>Resources:</strong> pieces of data the AI can read, such as a customer profile or a log file.</li>\n<li><strong>Prompts:</strong> templates that guide how the AI should behave in particular situations.</li>\n</ul>\n\n<p>You build an MCP server that exposes your tools and data, and any MCP-compatible AI agent can use it. GitHub Copilot, Claude, ChatGPT and custom agents all speak the same protocol. One protocol, many tools.</p>\n\n<h3>An Open Standard, Not a Vendor Lock-In</h3>\n\n<p>MCP is not a proprietary Microsoft technology. It was originally developed by Anthropic, the company behind Claude, and has since been adopted by OpenAI, Google, Microsoft and many others. It is becoming the standard way for AI agents to connect with the outside world: an open standard that anyone can use.</p>\n\n<h2>The Problems MCP Solves: Integration Effort, Security and Fragmentation</h2>\n\n<p>Before MCP, every AI integration was a custom project. Say your assistant needs to check inventory in your database. You have to write code, handle authentication (how does the system know the AI is allowed to read this data?), deal with errors (what happens when the database is down?) and format the response so the AI can understand it. That can mean weeks of development for a single connection.</p>\n\n<p>Now multiply that by every tool your AI needs to reach: the CRM, the ticketing system, file storage, monitoring logs. Each requires its own code, its own authentication pattern and its own error handling, and none of it works with the others.</p>\n\n<h3>The Security Problem</h3>\n\n<p>Every custom integration brings its own authentication. Some use API keys, others OAuth, certificates or basic auth. You end up with a dozen different paths for AI to reach your data and no unified way to manage them. Who has access? What are they allowed to do? Where are the logs? Most organizations cannot answer these questions for their AI integrations, because those integrations were built by different teams at different times with different standards.</p>\n\n<h3>The Fragmentation Problem</h3>\n\n<p>Suppose you build your assistant on OpenAI and write all your integrations for its function-calling format. Six months later your company decides to switch to Claude, or to use both. Now you must rebuild every integration: same tools, same data, different format.</p>\n\n<p>The costs add up quickly. According to IDC, the average enterprise already runs 47 AI agents, each with its own pile of custom connectors. And 68% of CIOs cannot even name their total spending on AI agents, because the effort is scattered across teams, projects and budgets.</p>\n\n<p>MCP turns this model upside down. Instead of writing custom code for every AI tool, you build one MCP server that exposes your tools and data through a standard interface. Then any MCP-compatible agent can use it. Write once, use everywhere.</p>\n\n<h2>What Is the Azure MCP Server?</h2>\n\n<p>The Azure MCP Server is Microsoft's official implementation of MCP. Think of it as a bridge that lets AI agents access and manage your Azure resources. It is not a new Azure service; it is an open-source server that sits between your AI assistant and your Azure environment.</p>\n\n<p>It works with GitHub Copilot's agent mode, with Claude Desktop and with any custom MCP agent. Any client that speaks MCP can connect to it. Once connected, the agent can work with your Azure resources in natural language. You don't need to know the exact API call or remember the SDK method. You simply ask.</p>\n\n<p>Azure offers dozens of services, such as storage, databases, monitoring, configuration and containers. Each has its own SDK, its own API and its own authentication pattern. The Azure MCP Server brings them together behind a single interface: one server, one protocol, all tools.</p>\n\n<p>Imagine building an agent that has to check Azure Monitor logs, update an app configuration and deploy a new container version. That normally means three SDKs, three authentication flows and three kinds of error handling. The Azure MCP Server reduces this to one session, one authentication and one consistent way of working.</p>\n\n<p>This is not only for developers. Someone who does not know PowerShell or the Azure CLI can ask their AI assistant to show the errors from the last hour for the payment service and get an answer. The MCP server handles the translation: it turns the natural-language request into the right API call, runs it against Azure Monitor and returns the result.</p>\n\n<p>The Azure MCP Server is integrated directly into Visual Studio 2026, available as open source on GitHub and actively maintained by the Azure SDK team at Microsoft. It is in public preview, so you can use it right away while new features keep arriving.</p>\n\n<h2>Which Azure Services Can the Azure MCP Server Reach?</h2>\n\n<p>The list keeps growing, but these are the services currently supported:</p>\n\n<ul>\n<li><strong>Azure Storage:</strong> list storage accounts, manage blob containers and query tables, all in natural language. Instead of writing a script, you ask to see the containers in your production storage account.</li>\n<li><strong>Azure Cosmos DB:</strong> query databases, manage containers and run SQL queries against your NoSQL data. For an agent that needs customer data or order histories, this removes the need for a custom connector or SDK code.</li>\n<li><strong>Azure Monitor:</strong> query logs with KQL, the Kusto Query Language, without writing a single KQL statement yourself. List workspaces, check available tables and ask for the errors of the last 24 hours; the server translates this into the right query, runs it in Log Analytics and returns the results.</li>\n<li><strong>Azure App Configuration:</strong> manage key-value pairs, activate configurations and lock or unlock settings. Your agent can check values, update them and verify changes within a conversation.</li>\n<li><strong>Azure CLI and Azure Developer CLI (azd):</strong> your agent can run Azure CLI commands directly, provisioning resources, deploying applications and managing infrastructure, triggered by natural language instead of typed in a terminal.</li>\n</ul>\n\n<p>In practice, a single MCP server can replace dozens of SDKs and API calls. You no longer need to install the Storage, Cosmos DB and Monitor SDKs and learn three different authentication patterns. You install one MCP server, authenticate once and get all of these capabilities through a single interface.</p>\n\n<p>Consider a typical troubleshooting scenario: your application throws errors, and you need to check logs, review configuration, verify that the storage account is reachable and test the database connection. Before MCP, that meant four tools, four logins and four ways of getting information. With the Azure MCP Server it is one conversation.</p>\n\n<h2>How the Azure MCP Server Works: Authentication, Security and Sessions</h2>\n\n<h3>Authentication and Authorization</h3>\n\n<p>Authentication uses Entra ID, formerly Azure Active Directory, through the Azure Identity library. When your AI agent makes a request, it authenticates with your Azure identity, the same credentials you use for the Azure portal. There are no separate API keys and no shared service accounts.</p>\n\n<p>Authorization respects Azure RBAC, role-based access control. The MCP server grants no new permissions; it only allows what your account is already permitted to do. If you can read storage accounts in the portal, the MCP server can read them too. If you cannot delete databases, neither can the MCP server. It adopts Azure's existing security model and adds no new attack surface.</p>\n\n<h3>Transport Options</h3>\n\n<p>There are two options. Streamable HTTP is for remote connections, when your AI assistant runs in the cloud or on another device. STDIO is for local development, when everything runs on your own machine. Microsoft recommends streamable HTTP for production because it works well with load balancers and proxies.</p>\n\n<h3>Sessions and Reliability</h3>\n\n<p>The MCP server maintains state during a conversation. If your agent asks a question, gets an answer and then asks a follow-up, the server remembers what came before. Tools can build on earlier steps: query logs, identify a problem, create a fix and deploy it, all within one session without losing context.</p>\n\n<p>Behind the scenes the server uses Azure SDKs, so it inherits their built-in retry logic and error handling. If a request fails because of a transient network problem, it is retried automatically.</p>\n\n<h3>On-Behalf-Of Authentication and Governance</h3>\n\n<p>The security model uses on-behalf-of authentication, or OBO. When your AI agent calls a tool, the MCP server passes your identity on to the downstream service. The storage account sees your identity, not the server's. The database sees your identity, not a shared service account. This means every action can be attributed to you, and every audit log shows who did what.</p>\n\n<p>Organizations that need even more control can place Azure API Management in front of MCP servers. It provides governance policies, rate limiting, audit trails and content checks at the protocol level. You can control which tools are available, who can use them and how often. It is the same API Management you may already use for REST APIs, now applied to MCP tools.</p>\n\n<p>The key insight: the Azure MCP Server does not invent new security mechanisms. It uses the ones Azure already has: Entra ID for authentication, RBAC for authorization, SDKs for reliability and API Management for governance.</p>\n\n<h2>A Real-World Example: Fixing a Broken Container App With MCP</h2>\n\n<p>Imagine you run a container app in Azure. You open its URL and get a 404 error. The app does not start. The Azure portal shows an activation error but no useful logs.</p>\n\n<h3>The Old Way</h3>\n\n<p>You open the portal, dig through container settings, check deployment logs, write CLI commands to retrieve diagnostics, compare configuration files between environments and manually trace the startup sequence. That takes hours, and it assumes you already know what to look for.</p>\n\n<h3>The Way With the Azure MCP Server</h3>\n\n<p>You copy the error message, paste it into Copilot, enable the Azure MCP tools and let the agent run the diagnosis. The agent reads your project files, checks your app settings and the container app configuration, and identifies the problem: your connection string for Azure App Configuration is only a placeholder. It was never configured for production. When the container app tries to start, it cannot connect to App Configuration, throws an exception and fails.</p>\n\n<p>The agent also proposes a solution:</p>\n\n<ol>\n<li>Create a real App Configuration store.</li>\n<li>Set the environment variables in the container app.</li>\n<li>Update the code to use environment variables instead of hardcoded placeholders.</li>\n<li>Redeploy.</li>\n</ol>\n\n<p>It guides you through each step and asks for permission before making changes. Along the way it orchestrates several Azure operations in sequence: it queries Azure Resource Graph to find the container apps belonging to your project, identifies the resource group, creates the App Configuration store in the same group, updates the container app with the new environment variable, makes the code changes in your project, triggers the deployment and verifies that the endpoint works.</p>\n\n<p>The whole thing takes only a few minutes. You did not write a single CLI command or navigate the portal. You described the problem and approved the steps. Complex troubleshooting becomes a conversation instead of a manual process. The agent supplies the expertise; you supply the context and the approval. All you need to try it is an Azure subscription and an MCP-compatible AI assistant.</p>\n\n<h2>The Bigger Picture: MCP as the Universal Integration Layer for AI</h2>\n\n<p>MCP is the standard protocol, the Azure MCP Server is Microsoft's implementation, and Azure services are the tools it connects to. The real value lies in how they work together over one protocol.</p>\n\n<p>Picture a single agent that can query Azure Monitor logs, check app configurations, create new resources and deploy updated code, all in one session. That is not four separate integrations; it is one MCP server doing four things in sequence, with context preserved at every step. The output of one tool becomes the input for the next, and session state ties it all together.</p>\n\n<p>A network effect applies as well. The more MCP servers are built, the more capabilities every AI assistant gains. Microsoft already offers MCP servers for Azure DevOps, Playwright and document processing, and third parties are building them too. Each new server adds tools that any MCP-compatible agent can use.</p>\n\n<p>Looking ahead, the Azure MCP Server is already built into Visual Studio 2026, the Azure DevOps MCP Server is generally available and Azure API Management now supports MCP, so companies can manage and secure their MCP tools the same way they do their APIs. At Build 2026, Microsoft also announced the Agent Orchestrator, a managed service for load balancing, health monitoring and cost allocation across thousands of agents. Early adopters reduced compute costs per agent by 30 to 45 percent through intelligent model routing.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>MCP (Model Context Protocol) is an open standard that gives AI agents one common way to talk to external tools, APIs and data sources.</li>\n<li>It defines three building blocks: tools (actions), resources (readable data) and prompts (behavior templates).</li>\n<li>Custom integrations are fragile, hard to secure and tied to a single AI platform. With MCP you write once and use everywhere.</li>\n<li>The Azure MCP Server is Microsoft's open-source implementation. It is not a new Azure service but a bridge between your AI assistant and Azure.</li>\n<li>It reaches Azure Storage, Cosmos DB, Monitor, App Configuration and the Azure CLI and Azure Developer CLI, all through one interface.</li>\n<li>Security builds on what Azure already has: Entra ID, RBAC, on-behalf-of authentication and optionally API Management.</li>\n<li>Streamable HTTP is recommended for production; STDIO suits local development.</li>\n<li>To get started you need only an Azure subscription and an MCP-compatible AI assistant.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>MCP gives AI agents a standard way to communicate with tools, replacing a patchwork of custom connectors with one protocol that any compatible assistant can use. The Azure MCP Server brings that idea to your Azure environment, making storage, databases, monitoring and configuration accessible through natural language while relying on the security model you already trust. If you work with AI on Azure, now is a good time to start exploring MCP.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "MCP and the Azure MCP Server at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "The Problem",
+     "text": "Custom connectors for every tool mean fragile code, mixed authentication and rebuilds when switching AI platforms."
+    },
+    {
+     "kopf": "The Standard",
+     "text": "MCP is an open protocol with tools, resources and prompts, built on JSON-RPC 2.0."
+    },
+    {
+     "kopf": "Azure MCP Server",
+     "text": "Microsoft's open-source bridge giving AI agents natural-language access to Azure resources."
+    },
+    {
+     "kopf": "Built-In Security",
+     "text": "Entra ID, Azure RBAC and on-behalf-of authentication keep every action attributable to you."
+    },
+    {
+     "kopf": "Many Services",
+     "text": "Storage, Cosmos DB, Monitor, App Configuration and the CLIs through one interface."
+    },
+    {
+     "kopf": "Write Once",
+     "text": "Any MCP-compatible agent can use the same server, from Copilot to Claude."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the Model Context Protocol (MCP)?",
+    "a": "MCP is an open standard that defines how AI agents communicate with external tools, APIs and data sources. Built on JSON-RPC 2.0, it exposes tools, resources and prompts, so any MCP-compatible AI assistant can use any MCP server without custom integration code."
+   },
+   {
+    "q": "What problems does MCP solve compared to custom AI integrations?",
+    "a": "MCP replaces fragile, custom glue code for every tool. It reduces integration effort, unifies authentication and security, and avoids fragmentation. Instead of rebuilding connectors when switching AI platforms, you build one MCP server that any MCP-compatible agent can use."
+   },
+   {
+    "q": "What is the Azure MCP Server and which Azure services does it support?",
+    "a": "The Azure MCP Server is Microsoft's open-source MCP implementation that lets AI agents manage Azure resources in natural language. It supports Azure Storage, Cosmos DB, Azure Monitor, App Configuration, and the Azure CLI and Azure Developer CLI (azd)."
+   },
+   {
+    "q": "How does the Azure MCP Server handle authentication and security?",
+    "a": "It authenticates through Entra ID using the Azure Identity library and respects Azure RBAC, so it grants no new permissions. With on-behalf-of authentication, downstream services see your identity, making every action attributable. Azure API Management can add governance, rate limiting and audit trails."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Custom Integrations vs. MCP",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Custom AI Integrations",
+     "punkte": [
+      "Separate connector code for every tool, API and data source",
+      "Each integration has its own authentication and error handling",
+      "Switching AI platforms means rebuilding everything from scratch",
+      "Scattered access paths make auditing and governance difficult",
+      "Weeks of development for a single connection"
+     ]
+    },
+    "rechts": {
+     "titel": "Model Context Protocol",
+     "punkte": [
+      "One MCP server exposes tools and data through a standard interface",
+      "Any MCP-compatible agent can use any MCP server",
+      "Write once, use everywhere across AI platforms",
+      "Unified authentication and access management",
+      "One protocol instead of a pile of glue code"
+     ]
+    }
+   },
+   {
+    "titel": "Azure MCP Server Security Model",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Entra ID",
+      "text": "Authentication runs through your Azure identity, with no separate API keys."
+     },
+     {
+      "wert": "Azure RBAC",
+      "text": "The server grants no new permissions beyond what your account already has."
+     },
+     {
+      "wert": "OBO",
+      "text": "On-behalf-of authentication passes your identity on, so every action is attributable."
+     },
+     {
+      "wert": "Azure SDKs",
+      "text": "Built-in retry logic and error handling handle transient network failures automatically."
+     },
+     {
+      "wert": "API Management",
+      "text": "Optional governance with rate limiting, audit trails and tool-level access control."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which three core capabilities does MCP define for an AI agent working with a server?",
+    "opts": [
+     "Tools, resources and prompts",
+     "Agents, models and datasets",
+     "Queries, scripts and pipelines",
+     "Tokens, endpoints and schemas"
+    ],
+    "a": 0,
+    "why": "MCP structures interaction around tools (actions), resources (readable data) and prompts (templates guiding AI behavior), built on JSON-RPC 2.0."
+   },
+   {
+    "q": "How does the Azure MCP Server decide what actions a user's AI agent may perform?",
+    "opts": [
+     "It uses a separate permission list maintained inside the MCP server",
+     "It relies on Azure RBAC, so only the user's existing permissions apply",
+     "It grants administrator rights to every connected AI agent by default",
+     "It requires shared service accounts with long-lived API keys"
+    ],
+    "a": 1,
+    "why": "The server grants no new permissions. It authenticates via Entra ID and respects Azure RBAC, so agents can only do what the user already can."
+   },
+   {
+    "q": "What major problem arises when a company switches AI platforms without using MCP?",
+    "opts": [
+     "All integrations must be rebuilt for the new platform's format",
+     "The Azure subscription must be migrated to a new tenant",
+     "Natural-language requests stop working entirely",
+     "All stored data must be converted to JSON-RPC"
+    ],
+    "a": 0,
+    "why": "Without a shared standard, integrations are tied to one platform's format, so switching from OpenAI to Claude means rebuilding every integration."
+   },
+   {
+    "q": "In the container app example, what caused the 404 error and startup failure?",
+    "opts": [
+     "The container registry had exceeded its storage quota",
+     "The Entra ID token had expired during deployment",
+     "The App Configuration connection string was only an unconfigured placeholder",
+     "The resource group had been deleted by mistake"
+    ],
+    "a": 2,
+    "why": "The agent found that the connection string for Azure App Configuration was just a placeholder, so the app threw an exception on startup."
+   }
+  ],
+  "h": "6568e28e748750b7"
+ }
+}
