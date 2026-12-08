@@ -9,7 +9,7 @@
 | Search intent | Informational and practical: "I know Excel formulas. Why does DAX in Power BI or a Fabric semantic model give me numbers I don't expect, and how do I switch my thinking?" Audience: Excel power users and analysts who start building semantic models in Power BI or Microsoft Fabric |
 | Secondary keywords | DAX basics, DAX filter context, calculated column vs measure, CALCULATE function, SUMX iterator, DAX time intelligence, date table, DAX for Excel users, visual calculations, DAX query view |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,584 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,576 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -43,9 +43,9 @@ Checked on December 8, 2026 with a web search for "DAX vs Excel formulas". Page 
 
 ## Where DAX runs and why Excel users trip over it
 
-Microsoft defines DAX as "a formula expression language used in Analysis Services, Power BI, and Power Pivot in Excel" [1]. In Microsoft Fabric, the same language runs in semantic models, including Direct Lake models [11]. You write DAX in four places: measures, calculated columns, calculated tables and row-level security rules [1]. The last one matters for the next unit of this course.
+Microsoft defines DAX as "a formula expression language used in Analysis Services, Power BI, and Power Pivot in Excel" [1]. In Microsoft Fabric, the same language runs in semantic models, including Direct Lake models [11]. You write DAX in four places: measures, calculated columns, calculated tables and row-level security rules [1].
 
-The video for this unit, "DAX vs Excel Formulas: Power BI DAX Basics Explained", opens with the claim that most people treat DAX as Excel formulas under another name and then wonder why the numbers are wrong. Microsoft's Power Pivot documentation explains the trap: "many DAX functions have the same name and the same general behavior as Excel functions" [2][3]. SUM, IF and DATE look familiar, so you expect them to behave the same way. They don't, because they operate on something different.
+The video for this unit, "DAX vs Excel Formulas: Power BI DAX Basics Explained", opens with the claim that most people treat DAX as Excel formulas under another name and then wonder why the numbers are wrong. Microsoft's Power Pivot documentation explains the trap: "many DAX functions have the same name and the same general behavior as Excel functions" [2][3]. SUM, IF and DATE look familiar, but they operate on something different.
 
 In Excel, every formula lives in a cell and points at other cells. In a semantic model there is no grid. There are tables connected by relationships, usually in a star schema (see [unit 12](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-star-schema-modeling/)). A visual sends a query to the model, and the model computes each number for the exact combination of filters in that spot. One measure returns hundreds of different values on one report page.
 
@@ -123,7 +123,7 @@ There is one more rule that confuses Excel users. When you call CALCULATE inside
 
 ## CALCULATE: changing the question, not the data
 
-Microsoft's one-line definition is short: CALCULATE "evaluates an expression in a modified filter context" [4]. The syntax is `CALCULATE ( <expression>, <filter1>, <filter2>, ... )`. The video calls it the most important DAX function, and that is fair. It is the only standard way to say "compute this measure, but with different filters than the visual gave you".
+Microsoft's definition: CALCULATE "evaluates an expression in a modified filter context" [4]. The syntax is `CALCULATE ( <expression>, <filter1>, <filter2>, ... )`. It is the only standard way to say "compute this measure, but with different filters than the visual gave you".
 
 The filter arguments can be of three kinds [4]:
 
@@ -201,17 +201,17 @@ RETURN
     DIVIDE ( CurrentSales - PriorSales, PriorSales )
 ```
 
-The VAR keyword stores an intermediate result under a name [1]. Variables make measures easier to read and avoid computing the same expression twice. The video lists "not using variables" as a typical beginner mistake.
+The VAR keyword stores an intermediate result under a name [1], much like Excel's LET function. Variables make measures easier to read and avoid computing the same expression twice. The video lists "not using variables" as a typical beginner mistake.
 
 **Step 4: test in several contexts.** Put all three measures in a matrix by year and month, then in a card, then with a region slicer. Check three things:
 
 | Check | Expected result |
 |---|---|
-| First year in the data | Sales PY blank, Sales Growth % blank (not an error, not 0 %) |
+| First year in the data | Sales PY blank, Sales Growth % blank (not infinity, not 0 %) |
 | A month with sales in both years | Growth matches a manual calculation for that month |
 | Total row of the matrix | Growth for the whole year, not the sum of monthly percentages |
 
-An error in the first-year row means someone used the `/` operator. A total that equals the sum of monthly percentages points to a calculated column in disguise.
+Infinity in the first-year row means someone used the `/` operator: dividing by a BLANK denominator returns infinity, not an error. A total that equals the sum of monthly percentages points to a calculated column in disguise.
 
 ## Worked example 2: rebuilding an Excel "share of total" sheet
 
@@ -284,7 +284,7 @@ The video's best advice: if the model is right, the DAX becomes almost obvious.
 
 - DAX itself is part of Power BI Desktop, the Power BI service, Fabric semantic models, Analysis Services and Power Pivot in Excel [1]. What you can publish and share depends on your Power BI and Fabric licensing, which [unit 7](https://www.m365.fm/learn/course/fabric-analytics-professional/power-bi-premium-vs-fabric/) covers.
 - Calendar-based time intelligence is in preview and needs a preview feature switch in Power BI Desktop. Microsoft notes that preview performance "isn't representative of the end product" [6].
-- DAX query view in the web needs the workspace setting for editing data models in the service, which is marked preview, and write permission on the model. Query results are limited to 15 MB or 1,000,000 values per query [10].
+- DAX query view results are limited to 15 MB or 1,000,000 values per query [10].
 - Row-level security is not available in Power Pivot in Excel [1]. If your Excel workbook needs per-user data, it belongs in a semantic model.
 
 ## A one-week practice plan
@@ -322,6 +322,10 @@ Because the total row is a separate evaluation of the measure in a wider filter 
 ### When should I use CALCULATE?
 
 Whenever the measure needs different filters than the visual provides: a fixed category, all channels for a share, the prior year or an inactive relationship. CALCULATE evaluates an expression in a modified filter context [4].
+
+### Can I use DAX in Excel?
+
+Yes, in the Excel Data Model with Power Pivot, where you create measures and calculated columns [1][3]. Power Pivot doesn't support row-level security [1]. Shared models with security belong in Power BI or Fabric.
 
 ### Do I need to mark a date table in Power BI?
 
@@ -385,3 +389,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - DAX UDFs: GA "starting with the June 2026 release" confirmed [8]; added Model view and service web modeling as places to define or edit UDFs.
 - DAX query view: preview workspace setting, write permission, 15 MB and 1,000,000 values limits, Update model with changes confirmed [10].
 
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer and key takeaways before the first H2; prev (unit 12) and next (unit 14) links, course page (2x) checked against `artikel-slugs.txt`. Meta title 49, description 145 characters.
+- Expert fix: the growth check said `/` produces an error in the first-year row; DAX returns infinity when dividing by BLANK. Check table and explanation corrected.
+- Added FAQ "Can I use DAX in Excel?" (Power Pivot, no RLS) [1][3]; VAR compared to Excel's LET.
+- Trimmed a repeated DAX query view bullet in the limits list and two filler sentences. No overlap with units 12 and 14 beyond links.
+- Word count: 4,576.

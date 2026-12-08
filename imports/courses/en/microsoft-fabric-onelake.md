@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "What is OneLake, how does the one copy idea work in practice, how do we connect to it, secure it and pay for it?" Audience: Power BI developers, data engineers and Fabric admins planning their first workspaces |
 | Secondary keywords | what is OneLake, OneLake one copy, OneLake vs ADLS Gen2, OneLake security, OneLake file explorer, OneLake catalog, OneLake storage cost, OneLake endpoint, OneLake Delta Parquet, OneLake disaster recovery |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,451 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,441 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -195,7 +195,7 @@ On status: Microsoft announced at FabCon 2026 that OneLake security would become
 - **Audit.** OneLake diagnostics, enabled per workspace, streams data access events into a lakehouse you choose. Control-plane changes, such as role or shortcut changes, go to the Fabric audit log [1][3].
 - **Encryption.** Data is encrypted at rest with Microsoft-managed keys by default, with customer-managed keys as an option. Data in transit uses at least TLS 1.2 [3].
 
-The first OneLake video mentions Purview lineage and labels and managed private endpoints as answers to the "single point of failure" worry. That matches the documentation in principle. Its phrase that "Synapse" analyzes the lake uses older branding. Today these are the Fabric Data Engineering and Data Science workloads [9]. The same video says the Fabric tenant switch is off by default. The current documentation gives no default, so check your own tenant, as described in [unit 1](https://www.m365.fm/learn/course/fabric-analytics-professional/what-is-microsoft-fabric/).
+The first OneLake video mentions Purview lineage and labels and managed private endpoints as answers to the "single point of failure" worry. That matches the documentation in principle. Its phrase that "Synapse" analyzes the lake uses older branding. Today these are the Fabric Data Engineering and Data Science workloads [9]. Its claim that the Fabric tenant switch is off by default is checked in [unit 1](https://www.m365.fm/learn/course/fabric-analytics-professional/what-is-microsoft-fabric/).
 
 ## Find and govern data: the OneLake catalog
 
@@ -217,7 +217,7 @@ OneLake has two cost dimensions, and they are billed differently [6][7].
 
 **Transactions.** Reads, writes and listings "consume Fabric Capacity Units" from the capacity of the workspace [6][7]. OneLake counts a transaction per 4 MB block for larger files. The rate table lists, for example, 104 CU seconds per 10,000 hot reads [6]. The table also shows hot, cool and cold rates, so storage tier affects transaction cost.
 
-**Shortcuts and paused capacities.** When you read through a shortcut, the transaction is charged to the capacity of the workspace that holds the shortcut, while storage stays with the capacity where the data lives [6][7]. Paused capacities still pay for storage, but all transactions to them are rejected [6]. Data in a paused capacity remains readable through a shortcut from an active capacity [7].
+**Paused capacities.** Paused capacities still pay for storage, but all transactions to them are rejected [6]. Data in a paused capacity remains readable through a shortcut from an active capacity, because shortcut reads are billed to the reader's capacity [7]. [Unit 3](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-shortcuts-mirroring/) covers that cost split.
 
 **Monitoring.** Use the **Storage** tab of the Fabric Capacity Metrics app for totals per workspace, and **Workspace settings > OneLake > Storage report** for per-item sizes [6]. Since May 2026 the metrics app reports OneLake compute at workspace level under one **OneLake** item; use OneLake diagnostics for item detail [7].
 
@@ -243,7 +243,7 @@ For most analytics workloads, ZRS plus soft delete is enough. Turn on disaster r
 
 **Step 3: data.** The engineer loads ERP extracts into a schema-enabled lakehouse *SalesLakehouse* and builds silver and gold Delta tables with a notebook [10].
 
-**Step 4: data-plane security.** The engineer edits the DefaultReader role so it no longer covers everything. A new OneLake security role *Sales-Gold-Read* grants Read on the gold schema to the report developers. A second role *Finance-Margin* grants Read on the margin table, with column-level security that hides purchase cost from everyone outside finance [3][10].
+**Step 4: data-plane security.** The engineer edits the DefaultReader role so it no longer covers everything. A new OneLake security role *Sales-Gold-Read* grants the report developers Read on the gold schema, with column-level security that hides the purchase cost column of the margin table. A second role *Finance-Margin* grants the finance analyst Read on the full margin table [3][10]. Keep the two groups separate, because a user in both roles gets the combined access.
 
 **Step 5: consumption.** The report developers build a Direct Lake semantic model in *Sales-Reports* on the gold tables. The finance analyst opens the same tables from Excel through the OneLake catalog [4].
 
@@ -363,3 +363,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - OneLake security status corrected: the FabCon 2026 post [12] says GA "in the coming weeks", not that GA was declared at FabCon. Text now says that and cites the missing preview label in [3][10]. A separate Fabric blog post "OneLake security (Generally Available)" exists in search results but could not be opened, so no GA date is given.
 - No prices in this article.
 - Word count (`wc -w`, H1 to end of conclusion): 4,451.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered before the first H2; keyword in H1, intro and H2s; meta title 51, description 150 characters; previous (unit 1) and next (unit 3) links correct; course page linked.
+- Expert fix: worked example step 4 described column-level security backwards (a Read role on the margin table "hiding" cost from non-members). Now the report developers' role carries the CLS and finance gets a separate full-read role, with a note that roles combine for users in both.
+- Repetition with unit 3: shortcut cost split condensed to one sentence with a link; repeated "tenant switch off by default" discussion reduced to a pointer to unit 1.
+- Word count (`wc -w`, H1 to end of conclusion): 4,441.

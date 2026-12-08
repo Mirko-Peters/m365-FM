@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Prepare a Semantic Model for Copilot: Prep Data for AI (55 characters) |
-| Meta description | How to prepare a Power BI semantic model for Copilot and Fabric data agents: AI data schema, verified answers, AI instructions, descriptions and Fabric IQ. (154 characters) |
+| Meta title | Prepare a Semantic Model for Copilot: Prep Data for AI (54 characters) |
+| Meta description | How to prepare a Power BI semantic model for Copilot and Fabric data agents: AI data schema, verified answers, AI instructions, descriptions and Fabric IQ. (155 characters) |
 | Slug | `https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-semantic-model-for-copilot/` |
 | Main keyword | prepare semantic model for Copilot |
 | Search intent | Practical how-to: "Copilot gives wrong or inconsistent answers on our Power BI and Fabric data. What do I change in the semantic model so it answers correctly?" Audience: Power BI model authors, Fabric analytics engineers and BI leads who roll out Copilot or data agents |
 | Secondary keywords | Prep data for AI, Power BI AI data schema, Power BI verified answers, Power BI AI instructions, Approved for Copilot, Copilot hallucinations Power BI, Fabric IQ, Fabric ontology, Power BI Q&A retirement, semantic model descriptions |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,590 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,537 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -299,8 +299,7 @@ The example is illustrative. It shows the order of work, not a guaranteed outcom
 
 ## Limits, licensing and status (as of December 2026)
 
-- **Capacity:** Copilot in Fabric and Power BI needs a paid Fabric capacity F2 or higher, or a P SKU, and Copilot is enabled by default for tenants with paid capacities [10]. Power BI Desktop users need access to a workspace on Fabric capacity or a Fabric Copilot capacity [10]. Pricing details are in [unit 6 on Fabric pricing and capacity](https://www.m365.fm/learn/course/fabric-analytics-professional/microsoft-fabric-pricing-capacity/).
-- **Consumption:** Copilot requests are billed in capacity units per 1,000 tokens: 100 CU seconds for input, 10 for cached input and 400 for output [11]. Better schemas and focused instructions keep prompts smaller, but rates can change [11].
+- **Capacity and cost:** Testing needs Copilot, which runs only on a paid F2 or higher or a P SKU capacity [10]. Every test prompt is billed in tokens [11]. Requirements and rates are in unit 18; sizing is in [unit 6 on Fabric pricing and capacity](https://www.m365.fm/learn/course/fabric-analytics-professional/microsoft-fabric-pricing-capacity/).
 - **Status:** The Prep data for AI page carries a preview label [1]. The verified answers page refers to preview for its RLS and OLS behavior [3]. Ontology and the IQ workload are in preview [7][8].
 - **Permissions:** Creating verified answers needs authoring permission on the model and a Copilot-enabled workspace [1]. Fabric data agents need only Read on the model to query it, but Prep for AI changes need Build or Write [6].
 - **Connection types in Desktop:** Import, DirectQuery and composite (local). In the service, all model types can use Prep data for AI [1].
@@ -397,3 +396,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Q&A retirement: blog [9] says December 2026; message center MC1218421 (January 2026) says fully retired by the end of December 2026; [6] says December 2026; the verified answers page [3] says February 2027. Text keeps both dates and the advice to check the message center. No change.
 - Added: Fabric IQ toggle in the report Copilot pane turns off verified answers [3][12]; resolves the open note from Round 1.
 - Parser check passed. Word count (H1 to end of conclusion): 4,590.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Removed repetition of unit 18: the capacity and token-rate bullets in the limits section are now one short bullet that points to unit 18 and unit 6 (sources [10] and [11] still cited).
+- SEO: meta title count corrected to 54, description to 155 characters. Short answer answers the how-to intent before the first H2. Prev (unit 18) and next (unit 20) links correct; course page linked twice.
+- Expert: no factual corrections needed.
+- Parser check passed. Word count (H1 to end of conclusion): 4,537.

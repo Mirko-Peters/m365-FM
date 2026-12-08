@@ -9,7 +9,7 @@
 | Search intent | Commercial and informational: "What does Microsoft Fabric cost, which licenses do people need, and how do I keep the capacity bill and throttling under control?" Audience: Fabric and Power BI admins, data team leads, finance partners who approve the budget |
 | Secondary keywords | Fabric capacity units, Fabric F64 pricing, Fabric F SKU price, Fabric reservation discount, Fabric smoothing and throttling, Fabric capacity overage, Fabric pause capacity, Fabric free license, Fabric on-demand billing, Fabric Capacity Metrics app |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4126 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4143 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -290,9 +290,9 @@ Yes, F SKUs can be paused in the Azure portal or with a runbook. Billing stops, 
 
 For production, often yes, as a safety net. It costs three times pay-as-you-go and its threshold is not a hard cap [3]. If overage runs every day, buy a bigger SKU instead.
 
-### Does Premium Per User include Fabric?
+### Is there a free version of Microsoft Fabric?
 
-No. PPU gives Premium features for Power BI but does not provision a Fabric capacity, so you cannot create lakehouses or notebooks with it [1].
+Partly. Every user gets a free Fabric license, but compute always comes from a capacity. The Fabric trial gives 60 days on an F4 or F64-sized trial capacity at no cost; after that you need a paid F SKU [1][16].
 
 ## Conclusion and next steps
 
@@ -360,3 +360,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Confirmed: on-demand billing and F0 in preview (ms.date November 6, 2026) [5]; P capacities only on an active Enterprise Agreement [1]; azure.microsoft.com still shows "$-" without a region, ~41% reservation text present [12].
 - Consistency: unit 7 now uses the same F16/F64 figures and break-even numbers.
 - Word count (`wc -w`, H1 to end of conclusion): 4126.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer (prices, licenses, cost drivers) before the first H2; meta title 55, description 154 characters; 7 FAQ; course page 2x; prev (unit 5) and next (unit 7) links correct.
+- Cross-unit consistency: F SKU prices, reservation, break-even (451 / 268 viewers), overage $0.54 and on-demand $0.36 identical in units 5, 6, 7 and 8. This unit stays the home for pause, scale, smoothing and throttling.
+- Replaced the FAQ "Does Premium Per User include Fabric?" (duplicated unit 7) with "Is there a free version of Microsoft Fabric?" [1][16].
+- Word count (`wc -w`, H1 to end of conclusion): 4143.

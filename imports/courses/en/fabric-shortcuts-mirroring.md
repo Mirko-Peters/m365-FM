@@ -9,7 +9,7 @@
 | Search intent | Decision with practical follow-up: "Should I use a OneLake shortcut or mirroring to get this data into Fabric, and what breaks if I pick wrong?" Audience: data engineers, BI developers and Fabric admins who connect existing data to Fabric |
 | Secondary keywords | OneLake shortcuts, Fabric mirroring, metadata mirroring, open mirroring, shortcut caching, shortcut permissions, delegated shortcut, mirroring cost, mirrored database limitations, zero-copy Fabric |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,506 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,515 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -159,7 +159,7 @@ Mirroring runs vacuum automatically to remove old Delta files. For mirrored data
 | Compute cost | Reads count against the capacity holding the shortcut; external transactions are billed by the external provider [5] | Replication compute is free; queries are billed normally [3] |
 | Storage cost | Paid where the data is stored [5] | Free up to 1 TB per capacity unit, then OneLake storage rates [3] |
 | If the source moves or is renamed | Shortcut breaks [1] | Replication fails until fixed |
-| If the Fabric capacity is paused | Data at source unaffected | No replication; storage billed while paused [3] |
+| If the Fabric capacity is paused | Reads through the shortcut fail until it resumes; source data unaffected | No replication; storage billed while paused [3] |
 | Security from the source | Passthrough can enforce target permissions [2] | Source RLS, column permissions and masking are not propagated (Azure SQL) [4] |
 
 ## Permissions: who can see what
@@ -213,8 +213,8 @@ OneLake storage itself is billed pay-as-you-go per GB and does not consume capac
 Answer these questions in order. The first clear "yes" usually decides.
 
 1. **Is the data already in Fabric (another lakehouse, warehouse, mirrored database, semantic model)?** Use an internal shortcut. Copying inside OneLake only creates a second version.
-2. **Is the data in ADLS Gen2, S3, Google Cloud Storage or SharePoint, in Delta or Iceberg?** Use an external shortcut in Tables. Turn on caching for S3 and Google Cloud Storage.
-3. **Is it raw files (CSV, JSON, images) in a lake?** Use a shortcut in Files, then transform with Spark or a pipeline into a Delta table. Microsoft's medallion guidance recommends exactly this for the bronze layer: "create a shortcut in the bronze layer instead of copying the data across" [7].
+2. **Is the data in ADLS Gen2, S3 or Google Cloud Storage, in Delta or Iceberg?** Use an external shortcut in Tables. Turn on caching for S3 and Google Cloud Storage.
+3. **Is it raw files (CSV, JSON, images) in a lake, SharePoint or OneDrive?** Use a shortcut in Files, then transform with Spark or a pipeline into a Delta table. Microsoft's medallion guidance recommends exactly this for the bronze layer: "create a shortcut in the bronze layer instead of copying the data across" [7].
 4. **Is the data in Azure SQL, SQL Server, Cosmos DB, PostgreSQL, Oracle, Snowflake, BigQuery or SAP?** Use database mirroring. Check the source limitations first.
 5. **Is the data in Azure Databricks Unity Catalog?** Use metadata mirroring, which keeps the data in Databricks and gives you the catalog in Fabric [3].
 6. **Is the source not on any list, but you control the application?** Use open mirroring and write change files into the landing zone [3].
@@ -368,3 +368,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Added that user-assigned managed identity for Azure SQL mirroring is in preview [4].
 - No prices in this article.
 - Word count (`wc -w`, H1 to end of conclusion): 4,506.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent (shortcut or mirroring) answered with a rule in the short answer before the first H2; keyword in H1, intro and H2s; meta title 48, description 153 characters; previous (unit 2) and next (unit 4) links correct; course page linked.
+- Expert fixes: comparison table row "capacity paused" for shortcuts now says reads through the shortcut fail until the capacity resumes (transactions on a paused capacity are rejected); decision checklist no longer suggests SharePoint holds Delta or Iceberg tables, SharePoint and OneDrive moved to the raw-files step.
+- Overlap check: OneLake cost basics and medallion design stay in units 2 and 4.
+- Word count (`wc -w`, H1 to end of conclusion): 4,515.

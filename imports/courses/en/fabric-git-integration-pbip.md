@@ -9,7 +9,7 @@
 | Search intent | Practical how-to: "How do I put my Fabric workspace and Power BI content under Git, review changes with pull requests and release them safely?" Audience: Fabric developers, BI developers and platform owners who move from manual publishing to version control |
 | Secondary keywords | Microsoft Fabric Git integration, Fabric source control, PBIP Git, Power BI project, TMDL, PBIR, branch out workspace, Fabric pull request, Fabric deployment pipelines, fabric-cicd, Azure DevOps Fabric, GitHub Fabric |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,952 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,030 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -101,6 +101,8 @@ Each item gets its own folder named `{display name}.{type}`, for example `Sales.
 | Notebook | a `.py` file |
 | Paginated report | an `.rdl` file |
 | User data functions | `function-app.py`, `definitions.json` |
+
+Git holds item definitions, not data. Microsoft warns that reverting a data item, such as a lakehouse or warehouse, to an older version can break existing data, so check before you revert [10]. In practice, a semantic model that arrives in a new workspace from Git needs its data source credentials set and a refresh before reports show numbers.
 
 Unsupported items in a workspace are ignored: not saved, not synced, not deleted [1]. The supported list is long and still marks several items as preview, as of December 2026. Semantic models are listed with exceptions (push datasets, live connections to Analysis Services, model v1) and a preview tag; check the current list before you promise full coverage [1].
 
@@ -243,7 +245,7 @@ A team of five maintains a sales semantic model, 12 reports and two lakehouses i
 1. The Fabric admin enables Git sync and, because the team uses GitHub, the GitHub switch [7].
 2. The workspace admin creates `Sales-Dev`, `Sales-Test` and `Sales-Prod` workspaces on capacity and a deployment pipeline with three stages [11].
 3. She connects `Sales-Dev` to the `main` branch, folder `/fabric`, and commits the workspace into the empty branch [2][3].
-4. She adds a branch protection rule: pull request required, one approval minimum, build check required.
+4. She adds a branch protection rule: pull request required, one approval minimum, build check required. From now on nobody edits `Sales-Dev` directly; it only receives merged changes through **Update**.
 
 **Week 2: first changes.**
 
@@ -378,3 +380,9 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Rechecked against fabric-docs source files: Git limitations include (ms.date December 6, 2026: commit size limits, 1,000 items, 244/250 characters, 25 MB files, February 28, 2027 read-write rule), tenant setting defaults [7], supported items and providers [1], deployment pipeline limits, 300 items, enhanced metadata retirement and Dataflow preview [11][12], deployment plan (preview) and fabric-cicd wording [8]. SHA-256 limit narrowed to GitHub, as the source lists it.
 - Not verified as Microsoft-official: the Message Center item on developer mode GA (only third-party mirrors reachable); not cited.
 
+### Round B: critic/SEO/expert 2026-12-08
+
+- Added what a practitioner misses: Git holds definitions, not data; reverting data items can break data [10]; a semantic model synced into a new workspace needs credentials and a refresh (our recommendation).
+- Worked example: added that the protected `Sales-Dev` workspace only receives merged changes through Update.
+- Search intent answered before the first H2; prev (unit 15), next (unit 17), course page (2x) correct. Meta title 56, description 149 characters. No overlap with unit 15 beyond the impact analysis link.
+- Word count: 4,030.

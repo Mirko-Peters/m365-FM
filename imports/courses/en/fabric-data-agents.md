@@ -9,7 +9,7 @@
 | Search intent | Practical how-to: "How do I build a Fabric data agent that answers questions about our data correctly, and how do people use it in Teams, Microsoft 365 Copilot or Copilot Studio?" Audience: Fabric analytics engineers, Power BI developers, data platform owners and Copilot Studio makers |
 | Secondary keywords | Microsoft Fabric data agent, create Fabric data agent, data agent instructions, data agent example queries, Fabric data agent Copilot Studio, Fabric data agent Microsoft 365 Copilot, Fabric data agent MCP server, Fabric data agent permissions, Fabric data agent limitations, Fabric data agent vs Copilot |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,152 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,173 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -124,6 +124,7 @@ An agent supports up to five sources in any combination [1]. Each source type ge
 | KQL database (Eventhouse) | KQL | Yes | Live and historical events; can use KQL user-defined functions [1] |
 | Ontology (preview) | Source-native SQL, KQL or DAX | Yes, on mounted underlying sources | Context source, not a query endpoint [15] |
 | Graph model (preview) | GQL | Yes | Runs on the Fabric graph item and uses graph consumption [14] |
+| Microsoft Graph | Microsoft Graph queries | Not documented | Organizational data; outbound access protection can block it [1] |
 | Azure AI Search index (preview) | Search over documents | No | The only route to unstructured content such as PDFs [14] |
 
 Rules for scoping:
@@ -406,3 +407,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Pricing: replaced source 13 (Copilot consumption) with the data agent consumption page; text now names the AI Query operation, separate billing of generated queries and the Fabric Copilot capacity option below F64 [17].
 - "Tracer view": still not found in [6] or the other pages opened; kept as flagged. Note: the Copilot release status page still marks the Data Science row (including data agents) as preview, while [1] says GA; unit 18 states both.
 - Parser check passed (the `## Objective` lines sit inside a code block). Word count (H1 to end of conclusion): 4,152.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert: the source table omitted Microsoft Graph, which the short answer and [1] list as a source; row added (configuration options not documented in [14]).
+- Overlap with unit 19 limited to the DAX-instruction rule and the example-query FAQ, both with a link to unit 19; kept because they answer data agent searches.
+- SEO: meta title 53, description 155 characters, keyword in H1, intro and H2s, 8 FAQs. Prev link (unit 19) correct; last unit, so the course page and final test replace the next link. Course page linked twice.
+- Parser check passed. Word count (H1 to end of conclusion): 4,173.

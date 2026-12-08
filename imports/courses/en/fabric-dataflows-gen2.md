@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "How do I build a Dataflow Gen2 in Fabric that stays fast, cheap and reliable, and what goes wrong?" Audience: Power BI and data analysts who know Power Query and now build in Microsoft Fabric |
 | Secondary keywords | Fabric Dataflow Gen2, Dataflow Gen2 staging, Dataflow Gen2 data destination, Dataflow Gen2 incremental refresh, Dataflow Gen2 pricing, Dataflow Gen1 vs Gen2, Dataflow Gen2 CI/CD, fast copy, query folding, Power Query in Fabric |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,581 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,584 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -102,7 +102,7 @@ When you publish, the dataflow creates a definition that runs during refresh. Th
 
 Folding means Power Query translates your steps into work the source does itself, for example a SQL `WHERE` clause. The first video uses a good example: a SQL Server source where you filter orders of the last 30 days, remove unused columns and keep active customers. If those steps fold, Fabric sends the work back to SQL Server and only receives the result. Excel files, many APIs and loose files fold little or not at all.
 
-Folding reduces data over the wire, shortens Mashup engine time, which is what you pay for [2], and is required for incremental refresh [4].
+Folding reduces data over the wire and shortens Mashup engine time, which is what you pay for [2]. Incremental refresh works best with a folding source [4].
 
 Check the folding indicators in the applied steps list. Put folding steps (filters, column selection, simple type changes) first and non-folding steps (custom columns with complex M, merges with local data) last.
 
@@ -234,7 +234,7 @@ The same 2,131-second query in a classic dataflow costs 2,131 × 16 = 34,096 CU 
 
 ### Worked example 2: one wide dataflow vs a reference design
 
-A finance team builds a dataflow with eight output queries. Each one reads the same 2 GB Excel export from SharePoint and takes about 4 minutes in the Mashup engine (illustrative numbers).
+A finance team builds a dataflow with eight output queries. Each one reads the same 300 MB CSV export from SharePoint and takes about 4 minutes in the Mashup engine (illustrative numbers).
 
 - Eight queries × 240 seconds × 12 CU = 23,040 CU seconds per refresh.
 - With 4 refreshes a day: 92,160 CU seconds.
@@ -398,4 +398,12 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Rechecked all CU rates, limits and preview statuses against the current fabric-docs source files (pricing November 3, 2026; destinations November 4, 2026; refresh October 12, 2026; limitations July 30, 2026; fast copy, Modern Evaluator, partitioned compute, incremental refresh, migration, staged data options). Rates confirmed: CI/CD 12 CU per second for 10 minutes then 1.5; non-CI/CD 16; staging 6; fast copy 1.5; MDF Core 1.0 per vCore-hour; VNet gateway 4. Preview confirmed: BigQuery and S3 destinations, partitioned compute; PostgreSQL destination GA; Modern Evaluator default in new CI/CD items. April 2026 end of classic creation confirmed.
 - Corrections: incremental refresh folding is recommended, not required [4]; vacuum must stay off for tables with incremental refresh [3]; rates do not apply to trial capacities [2].
 - Word count (`wc -w`, H1 to end of conclusion): 4,581.
+- No exam codes, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent: short answer and key takeaways answer "what is Dataflow Gen2 and what decides speed and cost" before the first H2. Keyword in H1, intro and four H2s; meta title 53 and description 150 characters; FAQ 6; course page 2x; previous (unit 8) and next (unit 10) links correct.
+- Expert fixes: removed the leftover claim that folding is required for incremental refresh (contradicted the Round A correction; now "works best with a folding source"); worked example 2 now uses a 300 MB CSV instead of an unrealistic 2 GB Excel file.
+- Overlap check: V-Order, capacity sizing and Git stay linked to units 11, 6 and 16; no repetition with units 10 to 12.
+- Word count (`wc -w`, H1 to end of conclusion): 4,584.
 - No exam codes, no em dashes, no YouTube links.

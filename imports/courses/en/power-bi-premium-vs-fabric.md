@@ -9,7 +9,7 @@
 | Search intent | Commercial and informational: "We pay for Power BI Premium (or plan to). What is the difference to Fabric capacity, what changes when our P SKU ends, and what do we buy instead?" Audience: Power BI admins, BI leads and the people who sign the capacity bill |
 | Secondary keywords | Power BI Premium retirement, P SKU to F SKU, F64 free viewers, Premium per capacity end of sale, Fabric capacity migration, Premium Per User vs Fabric, P1 equals F64, Power BI Premium grace period, Fabric autoscale |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,501 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,448 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -72,7 +72,7 @@ Here is the comparison most search results skip. It is based on Microsoft's lice
 | Change size | Fixed for the term | Resize in the Azure portal when needed [6] |
 | Autoscale | Optional, adds v-cores in 24-hour blocks [7] | Not available; scale manually, use surge protection and overage settings [1][2] |
 | Free users can view Power BI content | Yes, with Viewer role [4] | Yes on F64 and larger, with Viewer role [4] |
-| Embedding | Separate EM or A SKUs for some scenarios | Included in every F SKU [1] |
+| Embedding | Included; smaller setups used separate EM or A SKUs | Included in every F SKU, no separate EM or A SKU needed [1] |
 | Azure consumption commitment (MACC) | Not listed | F spend counts toward MACC [1] |
 | Managed private endpoints, Azure tags, Cost Management | No | Yes [1][4] |
 | Fabric items (lakehouse, warehouse, notebook, pipeline) | Yes, once Fabric is enabled [4] | Yes |
@@ -148,9 +148,9 @@ Microsoft lists four groups that the retirement does not touch [1]:
 
 ### Gains
 
-**Pause and resume.** An F capacity can be paused in the Azure portal when nobody needs it, and billing stops until you resume it [5]. P capacities could not be paused [2]. Pausing has a side effect worth knowing: any remaining smoothed usage and overages are summed and added to your Azure bill at the moment you pause, and a paused capacity serves no content [5]. Pausing also ends throttling immediately, which Microsoft describes as a self-service way out of a throttled state [5]. You can schedule pause and resume with Azure Automation runbooks or call the Fabric REST API [5].
+**Pause and resume.** An F capacity can be paused in the Azure portal when nobody needs it, and billing stops until you resume it [5]. P capacities could not be paused [2]. A paused capacity serves no content, and remaining smoothed usage is billed at the moment you pause [5]. For a P1 replacement that serves reports all day, pausing is rarely an option; it pays off for development and test capacities.
 
-**Resize at any time.** You change the size under **Scale > Change size** in the Azure portal. Scaling up from below F64 to a larger size happens almost immediately, but license updates "usually take up to a day" [6]. During that time free users may still be asked for a Pro license. Resizes across the boundary between F256 and F512 can briefly interrupt the capacity and cancel running jobs, so Microsoft recommends a maintenance window [6].
+**Resize at any time.** You change the size under **Scale > Change size** in the Azure portal [6]. One detail matters for a P to F move: if you start below F64 and scale up, license updates "usually take up to a day", so free viewers may briefly be asked for Pro [6]. Start at F64 if free viewers must work on day one. Unit 6 covers pause schedules and the other scaling rules.
 
 **Azure billing.** F capacities are billed per second with a one-minute minimum [4]. Pricing is regional. The Azure pricing page states that a one- or three-year reservation can "save ~41% when compared to pay-as-you-go," and the Power BI pricing page lists the annual reservation at 40.5% savings, as of December 2026 [12][13]. Fabric spend counts toward your Microsoft Azure Consumption Commitment, and you can tag capacities for chargeback [1].
 
@@ -186,7 +186,7 @@ Microsoft's migration overview gives five stages. Here they are with the practic
 - Baseline your CU usage in the Microsoft Fabric Capacity Metrics app for the longest period available, including autoscale consumption [3]. If you relied on autoscale, your steady-state F size may need to be larger.
 - Use the Fabric SKU Estimator (preview) for new workloads you plan to add [9].
 - Register the `Microsoft.Fabric` resource provider in the Azure subscription. It is required before the first capacity can be created [10].
-- Pick one pilot workspace. Microsoft also suggests a trial capacity for testing [1].
+- Pick one pilot workspace. Microsoft also suggests a trial capacity for testing; a trial runs 60 days [1][8].
 
 ### Step 3: Provision
 
@@ -245,7 +245,6 @@ This example is illustrative. Your own break-even depends on your region, your r
 - **PPU:** 48 refreshes per day, models over 1 GB, XMLA endpoint; no Fabric capacity [4].
 - **List prices:** Power BI Pro $14 and PPU $24 per user per month with an annual commitment, according to the Power BI pricing page; Microsoft notes the shown prices may differ from the actual checkout price [12].
 - **Reservation discount:** about 41% compared with pay-as-you-go for one- or three-year reservations [13].
-- **Trial:** a Fabric trial capacity lasts 60 days and is either F4 or F64 in size. Some trials can be increased from 4 to 64 CUs. When it ends, workspaces return to Pro and non-Power BI items become inaccessible unless reassigned to a paid capacity [8].
 - **Sovereign clouds:** P SKUs remain supported because Fabric is not available there yet [1].
 
 ## FAQ
@@ -258,9 +257,9 @@ Power BI Premium per capacity (P SKUs) is being retired. Microsoft no longer sel
 
 F64. Both have 64 capacity units, which equals the 8 v-cores of P1 [3]. Microsoft calls this a compute match, not a guarantee of identical behavior [3].
 
-### Do report viewers need a license on Fabric capacity?
+### Can I replace P1 with a smaller F SKU?
 
-On F64 and larger, free users with the Viewer role can view Power BI content. On F2 to F32, every viewer needs Pro, PPU or an individual trial [4].
+Yes, if your measured usage fits, but two things change below F64. Every viewer then needs Pro, PPU or an individual trial, and the maximum memory per semantic model drops from 25 GB on F64 to 10 GB on F32 [4][7].
 
 ### Does Fabric capacity have autoscale like Power BI Premium?
 
@@ -349,3 +348,12 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - P SKU renewal rules and grace period (30 days, throttled from day 31, rejected from day 91) re-checked on the migration overview (last updated July 22, 2026): unchanged. No "free capacity during grace period" wording there; text already flags it.
 - Round 1 open items closed.
 - Word count (`wc -w`, H1 to end of conclusion): 4,501.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer before the first H2; meta title 53, description 136 characters; 8 FAQ; course page 2x; prev (unit 6) and next (unit 8) links correct.
+- Removed repetition of unit 6: pause and resize paragraphs cut to what matters for a P to F move (start at F64 if free viewers must work on day one); trial bullet removed from limits, trial now cited once in Step 2 [1][8].
+- Replaced FAQ "Do report viewers need a license on Fabric capacity?" (duplicated unit 6) with "Can I replace P1 with a smaller F SKU?" [4][7].
+- Expert fix: comparison table said P SKUs needed separate EM or A SKUs for embedding; P SKUs include embedding, EM/A were for smaller setups.
+- Prices and break-even identical to unit 6.
+- Word count (`wc -w`, H1 to end of conclusion): 4448.

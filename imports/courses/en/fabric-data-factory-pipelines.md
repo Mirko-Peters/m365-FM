@@ -214,7 +214,7 @@ A retail team loads 20 tables from an on-premises SQL Server into a lakehouse ev
 
 **Orchestration cost:** Lookup (1) + ForEach (1) + Notebook (1) + Semantic model refresh (1) + Teams (1) = 5 non-copy activity runs. At 0.0056 CU hours each, that is 0.028 CU hours per night [4]. The 20 copy activities are metered as data movement instead. Their CU use depends on duration and throughput, so read it from the Capacity Metrics app after the first runs [4]. For scale: an F64 provides 64 CUs, so one hour of the capacity is 64 CU hours [9]. The orchestration overhead is tiny. The copies and the notebook are what you size for.
 
-**Why a pipeline and not a copy job?** A copy job could keep the 20 tables in sync on its own, with incremental or CDC copy built in [10][9]. The team still needs a pipeline because the notebook, the model refresh and the Teams message must run in order and only after all copies succeed. A common pattern is to run the copy job as one step inside the pipeline, using the **Copy job** activity [3]. The next unit shows where Dataflow Gen2 fits as an alternative to the notebook step.
+**Why a pipeline and not a copy job?** A copy job could keep the 20 tables in sync on its own, with incremental or CDC copy built in [9][10]. The team still needs a pipeline because the notebook, the model refresh and the Teams message must run in order and only after all copies succeed. A common pattern is to run the copy job as one step inside the pipeline, using the **Copy job** activity [3]. The next unit shows where Dataflow Gen2 fits as an alternative to the notebook step.
 
 This example is illustrative. Your source system, gateway sizing and table volumes decide the real numbers.
 
@@ -355,3 +355,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - SSIS: Invoke SSIS Package activity still preview [8]; the comparison page still says "to be determined" [2]. The 1.35 CU hours per vCore figure comes from [4], not [8]; citations corrected.
 - Confirmed: 0.0056 CU hours per non-copy activity run [4]; limits 1,000 pipelines, 120 activities, 50 parameters, ForEach 100,000 items and parallelism 20/50, Lookup 5,000, 24-hour timeout, ITO 256 per run and 400 per workspace [5]; SLA 99.9% and four minutes [1]; about 90% activity parity and separate roadmaps [2].
 - Word count (`wc -w`, H1 to end of conclusion): 4,261.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer before the first H2; meta title 57, description 145 characters; 7 FAQ; course page 2x; prev (unit 7) and next (unit 9) links correct.
+- No overlap with units 5 to 7 beyond a link to unit 6 for smoothing and throttling; $0.18 per CU hour matches unit 6.
+- Citation order fixed in the worked example ([9][10]).
+- Word count (`wc -w`, H1 to end of conclusion): 4261.

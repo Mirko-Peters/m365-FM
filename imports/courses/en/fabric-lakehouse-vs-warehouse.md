@@ -9,7 +9,7 @@
 | Search intent | Decision: "Should my team build a lakehouse or a warehouse in Fabric, and what can the SQL analytics endpoint do so we maybe need neither twice?" Audience: data engineers, SQL developers and BI developers starting a Fabric project |
 | Secondary keywords | Fabric Data Warehouse, Fabric lakehouse, SQL analytics endpoint, Delta tables Fabric, medallion architecture Fabric, multi-table transactions, metadata sync, T-SQL in Fabric, warehouse vs lakehouse vs data lake |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,773 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 3,823 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -30,7 +30,7 @@ Checked on December 8, 2026 with a web search for "Fabric lakehouse vs warehouse
 
 *Updated: December 2026 · Reading time: about 18 minutes*
 
-> **Short answer:** In Microsoft Fabric, a lakehouse and a warehouse both store data as Delta tables in OneLake and both use the same SQL engine [1]. Choose the **lakehouse** when your team develops with Spark (Python, Scala, Spark SQL, R), when you have unstructured or mixed data, or when you are not sure yet. Choose the **warehouse** when your team works in T-SQL, needs multi-table transactions and only has structured data [1]. Every lakehouse gets a free read-only SQL analytics endpoint, so many teams need only a lakehouse for reporting, and add a warehouse when they need T-SQL writes [3][4].
+> **Short answer:** In Microsoft Fabric, a lakehouse and a warehouse both store data as Delta tables in OneLake and both use the same SQL engine [1]. Choose the **lakehouse** when your team develops with Spark (Python, Scala, Spark SQL, R), when you have unstructured or mixed data, or when you are not sure yet. Choose the **warehouse** when your team works in T-SQL, needs multi-table transactions and only has structured data [1]. Every lakehouse automatically gets a read-only SQL analytics endpoint, so many teams need only a lakehouse for reporting, and add a warehouse when they need T-SQL writes [3][4].
 
 > **Key takeaways**
 > - Microsoft's decision guide uses three questions: development approach, multi-table transactions and data type [1].
@@ -38,7 +38,7 @@ Checked on December 8, 2026 with a web search for "Fabric lakehouse vs warehouse
 > - The lakehouse SQL analytics endpoint is read-only for data. You can create views, functions, stored procedures and SQL permissions on it, but no `INSERT`, `UPDATE` or `DELETE` [4].
 > - SQL security on the endpoint applies only to queries through the endpoint, not to Spark or other paths [4].
 > - The warehouse offers full DDL and DML with ACID transactions across tables, using table-level locking [1][6].
-> - Since September 5, 2025, Fabric no longer creates default semantic models automatically for new lakehouses; you build your own [3].
+> - New lakehouse data can look missing in SQL until metadata sync catches up; new metadata sync and a manual refresh fix that [5].
 > - Microsoft recommends the medallion architecture (bronze, silver, gold) and explicitly allows a lakehouse for bronze and silver with a warehouse for gold [8].
 
 > **About this unit:** This is unit 4 of 20 in **[Fabric Analytics Professional](https://www.m365.fm/learn/course/fabric-analytics-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covered [shortcuts and mirroring](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-shortcuts-mirroring/), the ways to get data into OneLake without copying. This unit is about where curated data should live once it is there. The next unit covers [SQL database in Fabric](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-sql-database/) for operational data.
@@ -145,10 +145,8 @@ In a lakehouse, each Delta table write is atomic on its own, because of the Delt
 
 ## Security: where your rules apply
 
-This is the section most comparisons skip.
-
 - **SQL analytics endpoint security is endpoint-only.** Rules you set there, including row-level and object-level security, apply when data is read through the endpoint. They do not apply when the same data is read through Spark or other tools [4]. Users with workspace access can still reach the files through those other paths, so you also need [workspace roles and item permissions](https://www.m365.fm/entity/fabric-workspace/) or OneLake security [4].
-- **Warehouse security** works with the same SQL permission model, and because the warehouse is the only writer, it is easier to keep one rule set for SQL users.
+- **Warehouse security** uses the same SQL permission model, and because the warehouse is the only writer, one rule set covers SQL users. It has the same gap: SQL permissions don't apply to the Delta files underneath. Workspace Admins, Members and Contributors, and anyone you share the warehouse with **Read all data using Apache Spark** (ReadAll), can read those files in OneLake without SQL filters [12]. Grant ReadAll only to people who may see every row.
 - **Semantic model security** in Power BI is a separate layer again, covered in [unit 14 on row-level security](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-row-level-security/).
 
 Practical rule: if business users should only ever see curated data with row filters, give them access to a gold warehouse or a semantic model, not to the lakehouse workspace.
@@ -195,7 +193,7 @@ A wholesale company wants daily sales reporting. Sources: an ERP on Azure SQL Da
 
 **Step 4: Security.** Report builders get access only to `wh_gold` (item permissions plus SQL permissions), not to the lakehouse workspace. Engineers keep the lakehouses.
 
-**Step 5: Freshness.** Both lakehouse endpoints use new metadata sync. The SQL developer adds `sys.sp_dw_refresh_ext_table` calls at the start of the gold load to make sure silver changes from the last minutes are visible [5].
+**Step 5: Freshness.** Both lakehouse endpoints use new metadata sync. Before the gold load starts, the SQL developer runs `sys.sp_dw_refresh_ext_table` on the silver SQL analytics endpoint for the tables the load reads, so silver changes from the last minutes are visible [5].
 
 **Step 6: Reporting.** The report builders build one semantic model on the gold warehouse. Whether that model uses Direct Lake or Import is a separate decision covered in [unit 11 on Direct Lake](https://www.m365.fm/learn/course/fabric-analytics-professional/power-bi-direct-lake/).
 
@@ -288,6 +286,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 9. Query the SQL analytics endpoint or Warehouse in Microsoft Fabric (last updated January 6, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse (S)
 10. Microsoft Fabric decision guide: choose a data store (last updated September 15, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store (S)
 11. Limitations of Fabric Data Warehouse (last updated July 29, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/data-warehouse/limitations (S)
+12. Share your warehouse and manage permissions (last updated July 14, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Redgate Simple Talk "Fabric Lakehouse vs Warehouse: How to Choose" and "Choosing Between the Lakehouse and Warehouse in Microsoft Fabric", Microsoft Learn training module "Evaluate lakehouse capabilities", Fabric Community threads "Fabric Warehouse vs Lakehouse", several LinkedIn posts "How to Decide Between Lakehouse vs Warehouse".
 
@@ -314,3 +313,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Unverified video claims (Gartner "80% of data lakes", "data lake" blog date) stay clearly labelled as unverified background.
 - No corrections needed. No prices in this article.
 - Word count (`wc -w`, H1 to end of conclusion): 3,773.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered before the first H2; keyword in H1, intro and H2s; meta title 44, description 150 characters; previous (unit 3) and next (unit 5) links correct; course page linked.
+- Expert fixes: "free" SQL analytics endpoint changed to "automatic" (endpoint queries use capacity); warehouse security bullet now states that SQL permissions don't cover OneLake file access by Contributors and above or users with ReadAll (new source [12]); worked example step 5 runs `sp_dw_refresh_ext_table` on the silver endpoint.
+- Repetition: default semantic model takeaway (already in unit 1) replaced by a metadata sync takeaway; filler sentence removed from the security section.
+- Word count (`wc -w`, H1 to end of conclusion): 3,823.

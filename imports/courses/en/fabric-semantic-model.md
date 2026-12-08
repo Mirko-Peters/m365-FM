@@ -35,7 +35,7 @@ Checked on December 8, 2026 with a web search for "what is a semantic model in P
 > **Key takeaways**
 > - A semantic model is "a source of data that's ready for reporting and visualization" [3]. Reports only draw; the model defines what "revenue" means.
 > - In Fabric you create semantic models yourself. Default semantic models are no longer created since September 5, 2025 and were decoupled from their items by November 30, 2025 [1].
-> - A model stores data in Import, DirectQuery, Direct Lake or a mix (composite). Only Import needs a data refresh [8][11].
+> - A model stores data in Import, DirectQuery, Direct Lake or a mix (composite). Only Import copies data on refresh; a Direct Lake refresh only updates metadata [8][11].
 > - Editing needs write permission; building reports needs Build permission. Contributors and above have Build on all models in their workspace [5][7].
 > - Endorse the model that should be reused: promoted by owners, certified by reviewers your admin names [6].
 > - Size and refresh depend on the license: 8 scheduled refreshes a day on shared capacity, 48 on Premium, PPU or Fabric capacity; 1 GB default model size limit without large model format, as of December 2026 [8][9].
@@ -124,7 +124,7 @@ Fabric adds **Direct Lake**, which reads Delta tables in OneLake directly into m
 | Direct Lake | OneLake Delta tables, loaded into memory on demand | No full data copy; a refresh only updates metadata ("framing") [11] | Large Fabric lakehouses and warehouses |
 | Composite | Mix per table | For the Import tables | Import dimensions plus DirectQuery or Direct Lake facts |
 
-Microsoft is clear that Import and DirectQuery "are still relevant in Fabric, and they're the right choice of semantic model for some scenarios", for example a self-service analyst who needs agility without IT [11]. Direct Lake's two flavors, its framing and its fallback rules are the topic of the [Direct Lake unit](https://www.m365.fm/learn/course/fabric-analytics-professional/power-bi-direct-lake/). This unit stays with what applies to every model.
+When to pick which mode, the two Direct Lake options, framing and fallback are the topic of the [Direct Lake unit](https://www.m365.fm/learn/course/fabric-analytics-professional/power-bi-direct-lake/). This unit stays with what applies to every model.
 
 ## Create a semantic model in Fabric
 
@@ -226,7 +226,7 @@ How to use it: certify only models with an owner, documentation, a refresh sched
 
 ### Refresh
 
-"The most significant point is that only Import mode semantic models require a source data refresh" [8]. DirectQuery, Direct Lake and live connections to Analysis Services query the data on each interaction [8]. A Direct Lake refresh only updates metadata and "can take a few seconds to complete" [11].
+"The most significant point is that only Import mode semantic models require a source data refresh" [8]. DirectQuery and live connections to Analysis Services query the source on each interaction [8]. Direct Lake picks up new data through framing, which runs automatically when Delta tables change unless you turn automatic updates off. A Direct Lake refresh only updates metadata and "can take a few seconds to complete" [11].
 
 For Import models, as of December 2026 [8]:
 
@@ -330,7 +330,7 @@ Build permission. You get it through the Contributor role or higher in the model
 
 ### How often can a semantic model refresh?
 
-Import models can be scheduled up to 8 times a day on shared capacity and up to 48 times a day on Premium, PPU or Fabric capacity, as of December 2026 [8]. DirectQuery and Direct Lake models do not need a data refresh for new data [8][11].
+Import models can be scheduled up to 8 times a day on shared capacity and up to 48 times a day on Premium, PPU or Fabric capacity, as of December 2026 [8]. DirectQuery models need no data refresh. Direct Lake models only reframe, which takes seconds and runs automatically by default [8][11].
 
 ### How big can a Power BI semantic model be?
 
@@ -394,5 +394,13 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Default semantic model retirement rechecked in the fabric-docs include file: no automatic creation since September 5, 2025; all existing ones decoupled by November 30, 2025. Correct.
 - Power BI pages rechecked with WebFetch (refresh limits 8/48 and 2/5 hours, inactivity after two months, 1 GB default size and 10 GB upload, Build permission paths, web modeling limits, ownership, storage mode quotes). All correct.
 - Corrections: "a fifth path" changed (the list already had five items); added the Fabric Master data endorsement badge and the Fabric-wide endorsement scope with new source [12] Endorsement overview.
+- Word count (`wc -w`, H1 to end of conclusion): 4,322.
+- No exam codes, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent: definition of a semantic model in the short answer before the first H2. Keyword in H1, intro and H2s; meta title 51 and description 135 characters; FAQ 7; course page 2x; previous (unit 9) and next (unit 11) links correct.
+- Expert fixes: "only Import needs a data refresh" was misleading for Direct Lake; takeaway, refresh section and FAQ now say Direct Lake reframes (metadata only, automatic by default).
+- Overlap: removed the "still relevant in Fabric" quote and mode-choice text that the Direct Lake unit repeats; storage modes stay a short table with a link to unit 11.
 - Word count (`wc -w`, H1 to end of conclusion): 4,322.
 - No exam codes, no em dashes, no YouTube links.

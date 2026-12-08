@@ -9,7 +9,7 @@
 | Search intent | Informational and evaluative: "What is SQL database in Microsoft Fabric, how does its data reach OneLake, what does it cost on my capacity, and should I use it instead of Azure SQL Database?" Audience: data engineers, Power BI developers and app developers who already work with Fabric or plan to |
 | Secondary keywords | Fabric SQL database vs Azure SQL Database, SQL database mirroring OneLake, SQL analytics endpoint, translytical Fabric, Fabric SQL database pricing, Fabric SQL database limitations, max vCore limit, Fabric SQL database backup |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4591 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4582 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -193,7 +193,7 @@ A support team runs a ticketing app on a SQL database in Fabric. The workspace s
 
 The rules come from [5]; the workload is our own illustration. If short bursts keep waking the database, each adds up to 15 minutes of minimum-memory billing, and a job that touches it every 10 minutes prevents it from ever pausing.
 
-If the same work ran on on-demand billing (preview), the "SQL database in Microsoft Fabric OD On-Demand Usage CU" meter lists at $0.36 per CU hour in East US, twice the $0.18 per CU hour of the provisioned capacity meter [11][14]. On-demand billing is a newer, consumption-based model where selected categories, SQL Database among them, run outside the capacity's shared CU limit [14]. As of December 2026 it is in preview; unit 6 covers it.
+If the same work ran on on-demand billing (preview), the "SQL database in Microsoft Fabric OD On-Demand Usage CU" meter lists at $0.36 per CU hour in East US, twice the $0.18 per CU hour of the provisioned capacity meter [11][14]. On-demand billing runs SQL Database outside the capacity's shared CU limit; it is in preview as of December 2026, and unit 6 explains the model [14].
 
 ### Guardrails: the max vCore limit
 
@@ -267,7 +267,7 @@ Data at rest is encrypted with Microsoft-managed keys. For customer-managed keys
 | Putting a vector or json column in a core table | The whole table stops mirroring [3] | Separate table for embeddings and JSON |
 | Building reports on views in the database | Views are not mirrored [3] | Recreate the views on the SQL analytics endpoint |
 | Ignoring collation | Endpoint is case-sensitive by default [9] | Set the workspace collation before creating the database |
-| Leaving dev databases at 32 vCores on a production capacity | A test load test can throttle reports [6] | Max vCore 2 or 4 for non-production |
+| Leaving dev databases at 32 vCores on a production capacity | A load test can throttle reports [6] | Max vCore 2 or 4 for non-production |
 | Polling jobs every few minutes | The database never pauses; each wake adds a 15-minute tail [5] | Batch jobs, or accept the cost knowingly |
 | Treating Viewer as read-only for reports | Viewer can read all data in the database [13] | Use item permissions for broad audiences |
 | Expecting SQL Server Agent | Not available [4] | Schedule with Data Factory pipelines (unit 8) |
@@ -372,3 +372,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Confirmed: backup retention 7 days default, 1 to 35 days configurable, short-term retention only [7]; on-demand billing in preview with SQL Database as a category [14]; Retail Prices API East US: SQL database capacity meter $0.18, on-demand meter $0.36, SQL Backup Storage $0.10 per GB/month [11] (queried today via WebFetch; curl to prices.azure.com is blocked by the proxy).
 - Removed two unsourced sentences (restore duration "hours, not minutes", "exit path") to stay within the word limit.
 - Word count (`wc -w`, H1 to end of conclusion): 4591.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer before the first H2; meta title 51 and description 151 characters; keyword in H1, intro and H2s; 6 FAQ; course page 2x; prev (unit 4) and next (unit 6) links correct.
+- Overlap with unit 6: shortened the on-demand billing explanation to one sentence with a pointer to unit 6; figures ($0.18, $0.36 per CU hour) identical across units 5, 6 and 8.
+- Fixed wording in the common mistakes table ("A test load test").
+- Word count (`wc -w`, H1 to end of conclusion): 4582.

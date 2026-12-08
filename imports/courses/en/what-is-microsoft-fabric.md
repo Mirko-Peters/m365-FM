@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "What is Microsoft Fabric, how is it built, what does it mean for our Power BI setup, and how do we try it safely?" Audience: Power BI developers, BI leads and Microsoft 365 or data admins who meet Fabric for the first time |
 | Secondary keywords | Microsoft Fabric workloads, Fabric capacity, Fabric workspace, Fabric items, Fabric vs Power BI, enable Microsoft Fabric, Fabric tenant setting, Fabric trial, Fabric free license, F SKU |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,357 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,410 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -270,7 +270,7 @@ The third video warns that trials "often have similar-sounding names", such as a
 - **Region availability.** Fabric availability is restricted in some regions [4], and Fabric isn't available in sovereign clouds, which is why P SKUs remain supported there [6].
 - **P SKUs are on the way out.** No new P SKUs are sold, and each subscription ends with its agreement term [6].
 - **Fabric IQ is preview.** The workload and some of its items are labeled preview on the overview page [1].
-- **Product names change often.** Workloads were renamed several times since 2023 (for example, the older "Synapse" prefix on data engineering and data science [2]). The first video also describes Azure Synapse as a room in the Fabric building; Azure Synapse Analytics is a separate Azure service, not a Fabric workload. Check current names on Microsoft Learn.
+- **Product names change often.** Workloads were renamed several times since 2023 (for example, the older "Synapse" prefix on data engineering and data science [2]). The first video also describes Azure Synapse as a room in the Fabric building, which is outdated (see the FAQ). Check current names on Microsoft Learn.
 
 ## FAQ
 
@@ -297,6 +297,10 @@ A capacity is the compute pool you pay for. A workspace is the container where p
 ### Why can't I create a lakehouse in my workspace?
 
 Three usual reasons. The tenant setting **Users can create Fabric items** is off for you [4]. The workspace runs on the shared capacity or a Pro or PPU workspace type instead of F, P or trial capacity [3]. Or your workspace role is Viewer. Check them in that order.
+
+### Is Microsoft Fabric the same as Azure Synapse Analytics?
+
+No. Azure Synapse Analytics is a separate Azure service with its own workspaces and billing. Fabric is a SaaS platform that reuses ideas such as Spark and T-SQL engines, and early Fabric workloads carried the "Synapse" name [2]. [Unit 4](https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-lakehouse-vs-warehouse/) compares the Fabric warehouse with Synapse dedicated SQL pools.
 
 ### How long is the Microsoft Fabric free trial?
 
@@ -365,3 +369,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Unverified video claim (36 percent performance gain) stays labelled as unverified.
 - No prices in this article; nothing to check against the Azure Retail Prices API.
 - Word count (`wc -w`, H1 to end of conclusion): 4,357.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer before the first H2; keyword in H1, intro and H2s; meta title 55, description 142 characters; course page linked 2x in the body plus the about box pattern; next unit link (unit 2) correct, no previous unit.
+- Added FAQ "Is Microsoft Fabric the same as Azure Synapse Analytics?" (8 FAQs now), linking unit 4; shortened the Synapse note in the limits list so it does not repeat the FAQ.
+- Overlap check with units 2 to 4: OneLake, shortcuts, mirroring and lakehouse topics are only introduced and linked. No other changes needed.
+- Word count (`wc -w`, H1 to end of conclusion): 4,410.

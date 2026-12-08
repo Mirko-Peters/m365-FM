@@ -29,7 +29,7 @@ Checked on December 8, 2026 with a web search for "row-level security Microsoft 
 
 *Updated: December 2026 · Reading time: about 18 minutes*
 
-> **Short answer:** In Microsoft Fabric you can define row-level security in three places: as DAX roles in a Power BI semantic model, as T-SQL security policies in a warehouse or SQL analytics endpoint, or as OneLake security roles on the data item [1][3][4]. Semantic model RLS only protects that model. OneLake security applies its rules across Fabric engines such as Spark, the SQL analytics endpoint and Direct Lake on OneLake [7]. In every layer, workspace Admins, Members and Contributors are not filtered, so RLS only protects Viewers and users with item permissions [1][4].
+> **Short answer:** In Microsoft Fabric you can define row-level security in three places: as DAX roles in a Power BI semantic model, as T-SQL security policies in a warehouse or SQL analytics endpoint, or as OneLake security roles on the data item [1][3][4]. Semantic model RLS only protects that model. OneLake security applies its rules across Fabric engines such as Spark, the SQL analytics endpoint and Direct Lake on OneLake [7]. In semantic model and OneLake security RLS, workspace Admins, Members and Contributors are not filtered, so those rules only protect Viewers and users with item permissions [1][4]. Warehouse RLS is the exception: its policies apply to every user [3].
 
 > **Key takeaways**
 > - Pick the layer by the paths users have to the data. If users can query the lakehouse or warehouse directly, model-only RLS is not enough [7].
@@ -63,7 +63,7 @@ Microsoft's recommendation for Direct Lake models is to enforce data-access rule
 
 ## Who RLS filters and who it ignores
 
-This is the most common reason for "RLS doesn't work" tickets, and it is the same in all three layers.
+This is the most common reason for "RLS doesn't work" tickets, and the warehouse behaves differently from the other two layers.
 
 **Semantic models.** "RLS only restricts data access for users with Viewer permissions. It doesn't apply to workspace Admin, Member, or Contributor roles" [1]. These roles have Write permission on the model, and model data-access rules "aren't enforced for users who have Write permission" [7]. Viewers stay filtered even when they get Build permission, for example when they use Analyze in Excel [1].
 
@@ -120,7 +120,7 @@ Microsoft's guidance says it is "often more efficient to enforce RLS filters on 
 
 The video warns that a filter that works in Desktop can break after publishing. The documentation confirms the cause: in Power BI Desktop, USERNAME() returns DOMAIN\User and USERPRINCIPALNAME() returns user@contoso.com. In the Power BI service, both return the user's UPN [1][11]. A mapping table with `CONTOSO\jdoe` values matches in Desktop and fails in the service. Store UPNs and use USERPRINCIPALNAME().
 
-Two more identity details matter in 2026:
+Two more identity details:
 
 - **B2B guests.** USERPRINCIPALNAME() can return `user@partner.com` or a `#EXT#` format, depending on tenant configuration, and "the exact format isn't guaranteed" [14]. Microsoft's workaround: add a test measure that shows USERPRINCIPALNAME() in a card, have the guest open the report and store exactly that value. Entra security groups with guest members may also not be evaluated correctly; add guests directly by email in that case [1].
 - **UPN is not always the email.** The value is the sign-in name, which can differ from the mail address when users have aliases. Build the mapping table from the UPN, not from the `mail` attribute [1].
@@ -147,7 +147,7 @@ The data-access options Microsoft lists for Direct Lake [7]:
 | Semantic model and SQL endpoint | Supported | Not applicable | Extra overhead; fixed identity |
 | Semantic model and OneLake security | Not applicable | Supported | OneLake rules first, then model rules; consider consolidating |
 
-Some limits to plan for [7]: bidirectional relationships aren't supported in a Direct Lake model if the source relies on OneLake security RLS, Direct Lake models that rely on OneLake security don't support backup operations, and after OneLake security changes you must refresh Direct Lake on OneLake models manually or through the refresh API. The Power BI RLS page adds that RLS filters still apply when a Direct Lake query falls back to DirectQuery, but performance changes [1].
+Some limits to plan for [7]: bidirectional relationships aren't supported in a Direct Lake model if the source relies on OneLake security RLS, Direct Lake models that rely on OneLake security don't support backup operations, and after OneLake security changes you must refresh Direct Lake on OneLake models manually or through the refresh API.
 
 ## Warehouse and SQL analytics endpoint RLS with T-SQL
 
@@ -192,7 +192,7 @@ To create a role with RLS [12]:
 
 The rule syntax is a SQL `SELECT` with the filter in the `WHERE` clause, for example `SELECT * FROM Sales WHERE Amount > 50000 AND State='CA'`. Rules can have at most 1,000 characters, compare strings case-insensitively and must match the table name exactly, or users see no rows [13].
 
-Know the limits before you choose this layer:
+Limits:
 
 - **Static only.** No USERPRINCIPALNAME(), no joins to a mapping table [4]. Per-user rules therefore mean one role per group of users.
 - **One role per user.** RLS and CLS must sit in a single role. A user in one role with RLS and another with CLS on the same table gets query errors [4]. Microsoft also recommends consolidating RLS and OLS into one role per user for Direct Lake [7].
@@ -204,7 +204,7 @@ Know the limits before you choose this layer:
 
 **Situation.** A distributor has a gold lakehouse with Sales, Region, Product and Date tables. Twelve regional managers must see only their region in Power BI. Two controllers query the same tables in SQL. A data scientist uses notebooks for forecasting across all regions. The BI team are workspace Members.
 
-**Decision.** The managers use only reports. The controllers need all rows. The data scientist needs all rows. Nobody outside the BI team needs filtered SQL or Spark access today. So the paths that need filtering are only the reports.
+**Decision.** The managers use only reports. The controllers and the data scientist need all rows. Nobody outside the BI team needs filtered SQL or Spark access today. So the paths that need filtering are only the reports.
 
 **Design.**
 
@@ -229,7 +229,7 @@ Know what Test as role can't show [1][14]:
 - It doesn't work for DirectQuery models with SSO, or for paginated reports, and only shows reports in the model's workspace.
 - Q&A, quick insights and Copilot can't be validated with it.
 
-The video's advice to test in the cloud with real accounts is therefore correct. Keep a few Viewer-level test accounts, plus one guest account if you share externally.
+So test in the cloud with real accounts, as the video advises. Keep a few Viewer-level test accounts, plus one guest account if you share externally.
 
 **Embedded and service principals.** With app-owns-data embedding, USERPRINCIPALNAME() returns the service principal's application ID or an empty string. Pass an `EffectiveIdentity` with username and roles in the embed token instead [14].
 
@@ -270,7 +270,7 @@ Plan for latency in OneLake security: a group change can take up to about two ho
 
 ### Does row-level security apply to workspace members in Fabric?
 
-No. Semantic model RLS only filters users with Viewer permissions. Admins, Members and Contributors have Write permission on the model and see all rows [1][7]. OneLake security roles don't restrict them either [4].
+Not in semantic models or OneLake security. Semantic model RLS only filters users with Viewer permissions, because Admins, Members and Contributors have Write permission on the model [1][7]. OneLake security roles don't restrict them either [4]. Warehouse RLS policies apply to all users unless the predicate allows them [3].
 
 ### Where should I define RLS in Microsoft Fabric?
 
@@ -298,7 +298,7 @@ No. RLS filters rows. Use object-level security in the semantic model or column-
 
 ## Conclusion: decide the layer, then write the rule
 
-Row-level security in Fabric starts with a map of access paths, not with DAX. Reports-only users can be covered by semantic model RLS with a fixed identity. Users who also reach the lakehouse or warehouse need rules in OneLake security or SQL. Direct Lake then decides whether your queries stay fast. In every layer, Admins, Members and Contributors see everything, and membership drifts unless someone owns the review.
+Row-level security in Fabric starts with a map of access paths, not with DAX. Reports-only users can be covered by semantic model RLS with a fixed identity. Users who also reach the lakehouse or warehouse need rules in OneLake security or SQL. Direct Lake then decides whether your queries stay fast. In the model and OneLake layers, Admins, Members and Contributors see everything, and membership drifts unless someone owns the review.
 
 Next steps:
 
@@ -357,3 +357,9 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - OneLake security GA: the GA post [10] shows no publish date; it says the rollout "will be completed by the end of May" and that security is on by default for supported item types. The FabCon and SQLCon 2026 OneLake post (March or April 2026) still said GA "in the coming weeks". Wording changed from "rollout completed" to the announced timing, dated spring 2026.
 - Rechecked against fabric-docs source files: Direct Lake security integration [7] (fallback, union then intersect, bidirectional and backup limits, manual refresh), Direct Lake on OneLake recommended for new models [8], delegated identity mode as default for new SQL analytics endpoints [9], OneLake RLS static only [4], DefaultReader warning and Read-only roles for RLS/CLS [12], 1,000-character rules and case-insensitive collation [13], 250 roles and latencies [5], third-party engines preview [6]. All confirmed; no other changes.
 
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert fix: the short answer, the "who RLS filters" intro, the first FAQ and the conclusion said workspace Admins, Members and Contributors are unfiltered "in every layer", which contradicted the warehouse section [3]. Now limited to semantic model and OneLake security RLS; warehouse policies apply to every user.
+- Search intent answered before the first H2; prev (unit 13), next (unit 15) and course page (2x) links correct. Meta title 57, description 148 characters.
+- Trimmed a fallback sentence that repeated the Direct Lake section and some filler.
+- Word count: 4,579.

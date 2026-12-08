@@ -9,7 +9,7 @@
 | Search intent | Informational and practical: "How do I organize my Fabric estate with domains, trace where data comes from, and keep access under control?" Audience: Fabric admins, data platform owners, BI leads and data stewards who inherit a growing tenant |
 | Secondary keywords | Microsoft Fabric domains, Fabric lineage view, Fabric impact analysis, domain admin, domain contributor, OneLake catalog Govern, Fabric governance, endorsement certified, domain default sensitivity label, Fabric audit log, Fabric permissions |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,505 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,539 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -195,7 +195,7 @@ OneLake security lets you define roles inside a lakehouse that grant read access
 
 ### Correcting the "permissions flow downstream" claim
 
-The first video says that when a lakehouse table is restricted, Fabric automatically enforces the same restriction in every Power BI dataset and dashboard built on it. The documentation does not support that as a general rule. Workspace roles apply to all items in that workspace, item permissions apply to one item, and RLS lives in the semantic model [10][11]. An import-mode semantic model holds its own copy of the data, so a report reader sees whatever that model allows. Direct Lake reports read from the lake and need data permissions there [11]. Treat each layer as its own decision and use lineage to check that the decisions line up.
+The first video says that when a lakehouse table is restricted, Fabric automatically enforces the same restriction in every Power BI dataset and dashboard built on it. The documentation does not support that as a general rule. Workspace roles apply to all items in that workspace, item permissions apply to one item, and semantic model RLS applies only within that model [10][11][16]. An import-mode semantic model holds its own copy of the data, so a report reader sees whatever that model allows. The closest thing to downstream enforcement is OneLake security: Direct Lake on OneLake models apply its roles for the current user, or for the fixed identity if the model uses one [16], and SQL analytics endpoints apply them only in user identity mode [17]. Treat each layer as its own decision and use lineage to check that the decisions line up.
 
 ## Audit, tags and the Govern section
 
@@ -344,6 +344,8 @@ Next steps:
 13. Track user activities in Microsoft Fabric (last updated February 12, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/admin/track-user-activities (S)
 14. Tags in Microsoft Fabric (last updated March 11, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/governance/tags-overview (S)
 15. Metadata scanning overview (last updated June 10, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/governance/metadata-scanning-overview (S)
+16. Integrate Direct Lake security (last updated September 22, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration (S)
+17. SQL analytics endpoint and OneLake security (last updated July 22, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/onelake/security/sql-analytics-endpoint-onelake-security (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn training module "Govern data in Fabric" and its lab, Cloud Adoption Framework "Governance and security baselines with Purview", Atlan "Microsoft Fabric governance".
 
@@ -371,3 +373,9 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Rechecked against fabric-docs source files: contributor default "everyone in the organization" [2], reassignment tenant setting (preview, on by default) and its Govern path [4], domain default label (preview; no deployment pipelines or Git) [5], impact analysis write permission and Limited access [7], Govern limits and Pro license note [8], three endorsement badges [9], workspace role table [10], tag limits (10 per workspace, 10 per item, 10,000 per tenant) [14], metadata scanning needs no special license [15]. All confirmed; no text changes.
 - Consistency with unit 14 and 16: workspace roles, OneLake security and Admin-only Git connection described the same way.
 
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert fix: the permissions correction said "RLS lives in the semantic model", which conflicts with unit 14 (three RLS layers). Now: semantic model RLS applies only within that model, and OneLake security is the one layer that carries downstream (Direct Lake on OneLake for the user or fixed identity, SQL endpoint only in user identity mode). Sources 16 and 17 added and opened today (fabric-docs source files).
+- Removed a sentence that repeated the item permissions section.
+- Search intent answered before the first H2; prev (unit 14), next (unit 16), course page (3x) correct. Meta title 50, description 153 characters.
+- Word count: 4,539.

@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Star Schema in Power BI and Fabric: Facts and Dimensions (55 characters) |
+| Meta title | Star Schema in Power BI and Fabric: Facts and Dimensions (56 characters) |
 | Meta description | How to build a star schema for Power BI and Microsoft Fabric: grain, fact and dimension tables, surrogate keys and relationships that keep totals right. (152 characters) |
 | Slug | `https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-star-schema-modeling/` |
 | Main keyword | star schema Power BI |
 | Search intent | How-to with a design decision: "How do I turn my tables into a star schema so Power BI and Fabric give correct, fast numbers, and where in Fabric do I build it?" Audience: Power BI developers, analytics engineers and data engineers who model data for semantic models in Fabric |
 | Secondary keywords | star schema Fabric, fact table vs dimension table, Power BI data modeling, surrogate key Power BI, one-to-many relationship Power BI, bidirectional filter Power BI, snowflake schema vs star schema, role-playing dimension, slowly changing dimension Power BI, dimensional modeling Fabric warehouse |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,268 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,288 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -227,7 +227,7 @@ Many tiny flags, such as order status or payment type, can be combined into one 
 
 **1. Grain.** One row per sales order line.
 
-**2. Fact table `f_Sales`.** Keys: `OrderDate_FK`, `ShipDate_FK` (integers in `YYYYMMDD` format), `Customer_FK`, `Product_FK`, `SalesRep_FK`. Attributes: order number and line number (degenerate dimension). Measures: `Quantity`, `UnitPrice`, `DiscountAmount` (computed from the percentage, so it stays additive [6]).
+**2. Fact table `f_Sales`.** Keys: `OrderDate_FK`, `ShipDate_FK` (integers in `YYYYMMDD` format), `Customer_FK`, `Product_FK`, `SalesRep_FK`. Attributes: order number and line number (degenerate dimension). Measures: `Quantity`, `SalesAmount` (quantity times unit price) and `DiscountAmount` (computed from the percentage, so it stays additive [6]). Unit price is non-additive and is never summed.
 
 **3. Dimensions.** `d_Customer` (city, country and segment as columns, not a separate geography table), `d_Product` (subcategory and category flattened into the product table), `d_SalesRep` with region as an SCD type 2 attribute because finance reports by historical region, and one `d_Date` generated for 2015 to 2030.
 
@@ -235,7 +235,7 @@ Many tiny flags, such as order status or payment type, can be combined into one 
 
 **5. Build location.** The team uses a Fabric warehouse and T-SQL procedures, because SCD type 2 needs an upstream build [1][5].
 
-**6. Semantic model.** Direct Lake on OneLake, three date tables for order, ship and fiscal reporting (role-playing by separate tables [1]), all relationships one-to-many and single direction. The "only show products with sales" slicer uses a visual-level filter instead of a bidirectional relationship [3].
+**6. Semantic model.** Direct Lake on OneLake, with `d_OrderDate` and `d_ShipDate` built in the warehouse from `d_Date` (role-playing by separate tables [1]; fiscal periods are columns in both), all relationships one-to-many and single direction. The "only show products with sales" slicer uses a visual-level filter instead of a bidirectional relationship [3].
 
 **Result.** The finance mismatch had two causes: sales reps who changed region and orphan product codes. Both are now visible and correct. The model also lost columns no report used, which is the first and simplest data reduction step [4].
 
@@ -370,4 +370,12 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Rechecked the Fabric dimensional modeling pages (April 6, 2025) and the Direct Lake overview (September 2, 2026) from fabric-docs, and the model relationships page with WebFetch. Quotes and rules confirmed (prerequisite for enterprise models, unenforced foreign keys, special members, `YYYYMMDD` date key, refresh failure on one-side duplicates, blank virtual row, GUID and binary unsupported in Direct Lake, calculated columns preview on OneLake only). Consistent with the Direct Lake and semantic model units.
 - No corrections needed.
 - Word count (`wc -w`, H1 to end of conclusion): 4,268.
+- No exam codes, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent: the short answer before the first H2 defines facts, dimensions and relationship rules. Keyword in H1, intro and H2s; meta title count corrected to 56, description 152; FAQ 7; course page 2x (Round 1 note said 3x); previous (unit 11) and next (unit 13) links correct.
+- Expert fixes in the worked example: `UnitPrice` replaced by an additive `SalesAmount` (unit price is non-additive, as the article itself says); the role-playing date tables now match the fact keys (order and ship date, built in the warehouse because Direct Lake tables cannot be copied in the model), fiscal periods are columns, not a role.
+- Overlap: the Direct Lake unit no longer repeats the outdated calculated-column note; this unit keeps it.
+- Word count (`wc -w`, H1 to end of conclusion): 4,288.
 - No exam codes, no em dashes, no YouTube links.

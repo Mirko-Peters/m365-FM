@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Fabric Activator: Real-Time Alerts, Rules and Actions (53 characters) |
-| Meta description | How Fabric Activator turns Power BI and eventstream data into alerts and actions: rules, conditions, Teams, Power Automate, limits and capacity cost. (151 characters) |
+| Meta description | How Fabric Activator turns Power BI and eventstream data into alerts and actions: rules, conditions, Teams, Power Automate, limits and capacity cost. (149 characters) |
 | Slug | `https://www.m365.fm/learn/course/fabric-analytics-professional/fabric-activator-real-time/` |
 | Main keyword | Fabric Activator |
 | Search intent | Practical and informational: "What is Fabric Activator, how do I set up real-time alerts and automated actions on my data, and what will it cost and break?" Audience: Power BI and Fabric developers, analytics engineers and Fabric admins |
 | Secondary keywords | Activator rules, Fabric real-time alerts, Power BI set alert, Activator Power Automate, eventstream Activator destination, Activator capacity consumption, Activator limitations, Data Activator |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,554 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,559 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -83,7 +83,7 @@ A **stateless** rule checks each event on its own, such as `value < 50`. A **sta
 
 This difference decides whether users trust the alerts. Microsoft says stateless filters "might be too noisy" and recommends `DECREASES` or `BECOMES` "to reduce false positives and spam" [2]. The video makes the same point: alerts that all look the same get ignored.
 
-## Where Activator gets its data
+## Where Fabric Activator gets its data
 
 Activator treats every source as a stream of events [1]. The sources fall into two groups, and the group decides how fast and how expensive your rule is.
 
@@ -236,7 +236,7 @@ If an action exceeds a limit, Activator "might throttle or cancel the action" [5
 
 Activator items work with Git integration and deployment pipelines, except when they use Azure Blob Storage events or Power BI as a source, or User Data Functions as an action. In those cases deploy or commit fails with an error [5]. If you followed unit 16 and run every workspace through Git, put Power BI-based alerts in a separate workspace that is not Git-connected, or document them as manual configuration.
 
-## Capacity and cost
+## Fabric Activator capacity and cost
 
 Activator bills against your [Fabric capacity](https://www.m365.fm/entity/fabric-capacity/) in capacity units (CU). Microsoft publishes four background meters, as of December 2026 [6]:
 
@@ -294,7 +294,7 @@ The averages stop a single spike, for example when the door opens at a delivery,
 | "Is greater than" on every event | Fires on each event; users mute the channel; limits throttle actions [2][5] | Use change conditions or summarization |
 | Alerts on a report that refreshes daily with a 5-minute query frequency | Capacity cost without faster results [10] | Match query frequency to refresh |
 | Stopping test rules instead of deleting them | Rule uptime keeps billing [6] | Delete what you do not need |
-| One personal account owns all Power BI alerts | Ingestion stops when that user leaves [5] | Use a team-owned account and document owners |
+| One person owns all Power BI alerts | Ingestion stops when that user leaves [5] | Spread and document owners; recreate alerts before an owner leaves |
 | Sending to guests or external addresses | Activator does not allow it [5] | Use Power Automate for external notifications |
 | Treating Activator as a workflow engine | It fires and forgets; it does not wait for results [1] | Put multi-step logic in a pipeline or flow |
 
@@ -387,3 +387,10 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Recalculated the F2 and cold-chain numbers from [6]: correct.
 - Fixed: the FAQ sentence on classic dashboard alerts cited [5]; now cites [7], which links dashboard alerts as a separate feature, and the unsupported "own limits" was removed.
 - Parser check passed. Word count (H1 to end of conclusion): 4,554.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer before the first H2; no overlap with units 16 and 18 beyond links. Prev (unit 16) and next (unit 18) links correct; course page linked twice.
+- SEO: meta description count corrected to 149 characters; main keyword added to two H2s ("Where Fabric Activator gets its data", "Fabric Activator capacity and cost").
+- Expert: the "team-owned account" advice for Power BI alert ownership replaced with spreading and documenting owners and recreating alerts before an owner leaves (shared accounts conflict with most security policies). Cost math rechecked.
+- Parser check passed. Word count (H1 to end of conclusion): 4,559.

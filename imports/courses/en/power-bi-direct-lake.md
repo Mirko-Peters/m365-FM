@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Direct Lake vs Import vs DirectQuery: Fallback Rules (52 characters) |
-| Meta description | How Power BI Direct Lake works, how it compares to Import and DirectQuery, when it falls back to DirectQuery and how to keep models fast. (138 characters) |
+| Meta description | How Power BI Direct Lake works, how it compares to Import and DirectQuery, when it falls back to DirectQuery and how to keep models fast. (137 characters) |
 | Slug | `https://www.m365.fm/learn/course/fabric-analytics-professional/power-bi-direct-lake/` |
 | Main keyword | Direct Lake vs Import vs DirectQuery |
 | Search intent | Decision and how-to: "Should my Fabric semantic model use Direct Lake, Import or DirectQuery, and what makes Direct Lake fall back or fail?" Audience: Power BI and Fabric developers, BI leads and data engineers who build or inherit semantic models on Fabric capacity |
 | Secondary keywords | Power BI Direct Lake, Direct Lake fallback, DirectLakeBehavior, Direct Lake on OneLake, Direct Lake on SQL, Direct Lake framing, Direct Lake guardrails, Direct Lake transcoding, Direct Lake licensing, Direct Lake composite model |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,559 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,521 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -266,7 +266,6 @@ Use these questions in order. The first "yes" usually decides.
 - **License:** Direct Lake requires a Fabric capacity subscription. Import and DirectQuery work with any Fabric or Power BI license [1].
 - **Viewers:** On F64 and larger, users with a Fabric free license and a viewer role can view Power BI content. On F SKUs below F64, each viewer needs Pro or PPU [8].
 - **One-side uniqueness:** Queries fail if a one-side column of a relationship contains duplicates [1].
-- **Older material:** Microsoft's Fabric warehouse dimensional modeling page (April 2025) still says Direct Lake models "don't support calculated columns". Today that statement only holds for Direct Lake on SQL; on OneLake calculated columns are in preview [10][1].
 
 ## FAQ
 
@@ -321,7 +320,6 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 7. Integrate Direct Lake security (last updated September 22, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration (S)
 8. Microsoft Fabric concepts and licenses (last updated June 15, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/enterprise/licenses (S)
 9. Cross-workload table maintenance and optimization (last updated August 25, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/fundamentals/table-maintenance-optimization (S)
-10. Dimensional modeling in Microsoft Fabric Warehouse: Dimension tables (last updated April 6, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): SQLBI "What is the right choice between Direct Lake and Import mode in Power BI?" and decision PDF, Coeo "Import mode vs Direct Lake in Power BI" (June 2026), Texas A&M Power BI and Fabric learning path (query modes), Fabric community threads, personal blogs and Medium tests.
 
@@ -331,7 +329,6 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Boundaries: semantic model basics (unit 10), star schema (unit 12), DAX (unit 13), RLS (unit 14), capacity pricing (unit 6), PBIP and Git (unit 16) are only linked.
 - Volatile: preview status of calculated columns and calculated tables on Direct Lake on OneLake; guardrail values per SKU; P SKU retirement wording; licensing threshold F64. Recheck quarterly.
 - Our recommendation, not from a source: the order of the decision guide questions, the common mistakes table, the worked example (illustrative numbers).
-- Microsoft's Fabric dimensional modeling page [10] still says Direct Lake models don't support calculated columns; noted as partly outdated in the limits section.
 
 ## Review log
 
@@ -348,4 +345,12 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Rechecked against fabric-docs source files: Direct Lake overview (September 2, 2026), How Direct Lake works, Develop, Power BI Desktop, security integration, query performance, table maintenance. Confirmed: Direct Lake on OneLake never falls back (DirectLakeOnly) and is the recommended option for new models; fallback conditions, DirectLakeBehavior values, TABLETRAITS, guardrail table per SKU, creation paths, calculated columns on OneLake preview and user context only, calculated tables preview, none on SQL. The April 2025 dimension table page is still outdated on calculated columns, as stated.
 - Correction: Report view is removed while live editing unless you live edit through a PBIP [4].
 - Word count (`wc -w`, H1 to end of conclusion): 4,559.
+- No exam codes, no em dashes, no YouTube links.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent: the short answer before the first H2 gives the mode choice and the fallback rule. Keyword in H1, intro and an H2; meta title 52 characters, description count corrected to 137; FAQ 5; course page 2x (Round 1 note said 3x); previous (unit 10) and next (unit 12) links correct.
+- Overlap: removed the "Older material" bullet on the outdated calculated-column statement, which the star schema unit covers; source 10 removed with it (it was the last number, numbering stays consistent).
+- Expert check: guardrail note "other limits per query" confirmed against the overview source file.
+- Word count (`wc -w`, H1 to end of conclusion): 4,521.
 - No exam codes, no em dashes, no YouTube links.
