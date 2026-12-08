@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-03
 topics: [azure-reservations, azure-savings-plans]
+video: 3daSbq9-Aa4
+video_title: "Azure Savings Plans vs Reservations: Which Saves You More?"
+video_date: 2026-12-03
 keypoints:
   - "A reservation commits to a specific resource product or configuration. A savings plan commits to a fixed hourly spend on eligible services across Azure regions."
   - "Choose a reservation for continuously running, stable workloads. Choose a savings plan for dynamic or evolving workloads, especially across services or regions."
