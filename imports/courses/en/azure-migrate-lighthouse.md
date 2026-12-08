@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "How do I plan and run a migration to Azure, and how does a partner or central IT team manage the migrated resources across tenants?" Audience: Azure administrators, managed service providers and central IT teams after mergers |
 | Secondary keywords | Azure Catalyst, Azure Migrate appliance, Azure Migrate assessment, performance-based sizing, comfort factor, agentless dependency analysis, agentless vs agent-based migration, migration waves, Azure Lighthouse delegated resource management, registration definition, eligible authorizations, Lighthouse limitations, Microsoft Entra Tenant Governance |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,570 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,556 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -272,7 +272,7 @@ In July 2026, a Microsoft Tech Community post compared Azure Lighthouse with the
 | Licensing | No extra charge | Free, basic and premium capabilities; a multitenant app registration needs an Entra ID Governance license [15][18] |
 | Data plane | Not delegated | Not delegated |
 
-Source: Tech Community comparison, July 2026 [15]. The post calls Tenant Governance "newly available" without stating preview or general availability. On Microsoft Learn, the Entra release notes list tenant governance relationships as public preview (March 2026), the documentation hub is titled "(preview)", and the FAQ still marks several parts, such as multi-tier governance and resource policy, as preview [18][19]. Treat it as preview unless Microsoft Learn says otherwise. The post's advice: Lighthouse for operating Azure resources across many customers, Tenant Governance when you also need identity administration, and both together when you need both [15].
+Source: Tech Community comparison, July 2026 [15]. The post calls Tenant Governance "newly available" without stating preview or general availability. On Microsoft Learn, the Entra release notes list tenant governance relationships and related tenants as generally available since August 2026; relationship expiration, multi-tier governance, cross-tenant drift reporting and resource policy are still in preview [18][19]. The post's advice: Lighthouse for operating Azure resources across many customers, Tenant Governance when you also need identity administration, and both together when you need both [15].
 
 ## Worked example: a partner migrates and runs three customers
 
@@ -375,8 +375,8 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 15. Should you use the new Microsoft Entra Tenant Governance or Azure Lighthouse? (July 2026). Microsoft Tech Community, Core Infrastructure and Security blog. https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/should-you-use-the-new-microsoft-entra-tenant-governance-or/ba-p/4532297 (S)
 16. Business case calculation (last updated November 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/azure/migrate/concepts-business-case-calculation (S)
 17. Azure Monitor Logs cost calculations and options (last updated September 2, 2026; free dependency visualization data for 180 days). Microsoft Learn. https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cost-logs (S)
-18. Microsoft Entra tenant governance FAQ (last updated November 17, 2026) and documentation hub "Microsoft Entra tenant governance documentation (preview)". Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/faq and https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/ (S, December 8, 2026)
-19. What's new in Microsoft Entra (March 2026 entries "Public preview - Tenant governance relationships" and related items). Microsoft Learn. https://learn.microsoft.com/en-gb/entra/fundamentals/whats-new (S, December 8, 2026)
+18. Microsoft Entra tenant governance FAQ (last updated November 17, 2026) and documentation hub "Microsoft Entra tenant governance documentation" (ms.date November 11, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/faq and https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/ (S, December 8, 2026)
+19. What's new in Microsoft Entra (ms.date December 2, 2026; August 2026 entries "General Availability - Tenant governance relationships" and "General Availability - Related tenants", November 2026 preview entries for relationship enhancements and cross-tenant drift reporting). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/whats-new (S, December 8, 2026)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn "Manage migration projects at scale with Azure Lighthouse", Microsoft Tech Community "Manage migration projects at scale with Azure Lighthouse and Azure Migrate" (2020), InfoQ and VentureBeat Lighthouse launch news (2019), Azure blog "Announcing Azure Migrate".
 
@@ -384,7 +384,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 
 - Course: Azure Administration Professional (`azure-administration-professional`), unit 20 "Azure Migrate and Lighthouse". Videos: yMjVM1P8UkE "Azure Migrate Tutorial: How to Plan Your Cloud Move for Free" (14:52; no English summary; full German transcript read) and tFvR23Z8Bi4 "Azure Lighthouse Simply Explained" (14:44; no English summary; full German transcript read).
 - Video statements flagged in the text: the service was renamed Azure Catalyst in November 2026, after the video [2]; the 0 to 100 wave priority score with confidence level is not in the current wave planning documentation [7]. Not repeated: the video's tool list (Data Migration Assistant, Database Migration Service, App Service Migration Assistant) and partner list, which now appear only in the classic view of the overview page [1], and partner names were garbled in the transcript. Confirmed: appliance limits [3], sampling intervals, percentiles and comfort factor example [4], agentless dependency polling every five minutes [5], four agent-based criteria [6], Lighthouse free, one-direction delegation, 15-minute portal delay, Owner and DataActions not supported, Delete role, locks gap, Conditional Access gap, hidden IAM assignments, national clouds, Microsoft 365 Lighthouse distinction [9]-[14].
-- Entra Tenant Governance: comparison from a Tech Community post [15]; Round A added Microsoft Learn status (public preview in March 2026 release notes, docs hub labeled preview, parts still preview in the FAQ) [18][19]. Third-party news reports GA in August 2026, not confirmed on Microsoft Learn; recheck.
+- Entra Tenant Governance: comparison from a Tech Community post [15]; Round A added Microsoft Learn status (public preview in March 2026 release notes, docs hub labeled preview, parts still preview in the FAQ) [18][19]. Corrected on December 8, 2026: Microsoft Learn release notes confirm GA of governance relationships and related tenants in August 2026; some features remain preview.
 - Boundaries: VM sizing families (unit 7), Site Recovery (unit 17), Backup (unit 18), RBAC basics (unit 2), Arc onboarding (unit 11), workspaces and alerts (unit 19) only linked.
 - Our recommendation, not from a source: wave order list (based on the video and the planning guidance), the partner worked example (illustrative), comfort factor 1.3 in the example, mistakes table selection.
 - Volatile: Azure Catalyst naming and portal layout, preview features (wave planning, agent, Arc-based discovery, network assessments), classic view deprecation date, Tenant Governance status. Recheck quarterly.
@@ -411,3 +411,8 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - About box now says there is no next unit and the course page has the final test; prev link (unit 19) correct; course page 3x; FAQ 7.
 - Expert: eligible authorization license (Entra ID Governance with PIM) and the permanent Reader requirement re-checked on Learn [13]. Removed two filler sentences (target audience repeat, "not a step back").
 - Word count (`wc -w`, H1 to end of conclusion): 4,570.
+
+### Round A: fact check 2026-12-08
+
+- Corrected (cross-check from the Azure Architecture Professional unit 4 fact check): Entra Tenant Governance is not preview overall. Microsoft Learn release notes (What's new, ms.date December 2, 2026) list governance relationships and related tenants as generally available since August 2026; relationship expiration, multi-tier governance and cross-tenant drift reporting (November 2026) and resource policy remain preview. Status sentence, sources [18][19] and the editorial note updated; the docs hub no longer carries "(preview)" in its title.
+- Word count (`wc -w`, H1 to end of conclusion): 4,556.
