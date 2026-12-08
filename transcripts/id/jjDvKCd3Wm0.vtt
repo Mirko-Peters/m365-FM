@@ -1,0 +1,1132 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:05.520
+Selamat datang di podcast M365FM, tempat kami menjelajahi orang, ide, dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:06.260 --> 00:00:08.300
+Membuka dinding kode bukanlah masalah yang sebenarnya.
+
+00:00:09.040 --> 00:00:15.080
+Bayangkan membuka notebook fabric untuk pertama kalinya, dan melihat kode, data, kesalahan aneh, dan kata-kata yang belum pernah Anda gunakan sebelumnya.
+
+00:00:15.480 --> 00:00:20.340
+Rasanya seperti Anda memasuki ruangan yang dibangun untuk pengembang, sementara tugas Anda hanyalah mendapatkan data yang bisa dipercaya.
+
+00:00:20.840 --> 00:00:24.560
+Namun laporan dan alat E Anda tidak bisa mempercayai data hanya karena data tersebut sudah ada di fabric.
+
+00:00:24.560 --> 00:00:30.080
+Oke, seseorang perlu meriksanya, menemukan apa yang salah, mengubah bentuknya, dan meninggalkan sesuatu yang bisa digunakan orang berikutnya.
+
+00:00:30.360 --> 00:00:33.020
+Anda mungkin berpikir hambatannya dalam mempelajari Python, tetapi biasanya bukan ada masalah.
+
+00:00:33.200 --> 00:00:35.360
+Ketegangan yang sebenarnya di sini adalah karena tidak mengetahui alur kerja.
+
+00:00:35.760 --> 00:00:41.480
+Selamat datang di podcast M365FM, tempat kami menjelajahi orang, ide, dan teknologi yang membentuk masa depan pekerjaan.
+
+00:00:42.160 --> 00:00:45.960
+Hari ini kita akan berbicara tentang notebook fabric spike dan bagaimana non-pengembang dapat menggunakannya,
+
+00:00:46.120 --> 00:00:48.440
+tanpa menjadikan pekerjaan data sebagai permainan tebak-tebakan.
+
+00:00:49.160 --> 00:00:50.440
+Kita akan menggunakan satu silus yang dapat diulang.
+
+00:00:50.440 --> 00:00:53.420
+Bungkan, periksa, ubah, simpan, otomatisasi.
+
+00:00:54.920 --> 00:00:56.920
+Apa sebenarnya notebook fabric spike itu?
+
+00:00:57.720 --> 00:01:01.620
+Notebook fabric spike adalah area kerja berbasis web tempat Anda menulis potongan kode kecil,
+
+00:01:01.960 --> 00:01:05.980
+menambahkan catatan dalam bahasa yang mudah, menjalankan kode dan melihat hasilnya tepat di bawahnya.
+
+00:01:06.520 --> 00:01:11.380
+Hasil itu bisa berupa tabel, pesan, kesalahan, atau bagian cepat yang memberitahu Anda jika ada sesuatu yang terlihat tidak beres.
+
+00:01:11.680 --> 00:01:14.060
+Ini adalah dokumen kerja untuk data, bukan laporan yang sudah jadi.
+
+00:01:14.300 --> 00:01:19.420
+Anda dapat memuat file, mengajukan pertanyaan tentang file tersebut, menguji aturan pembersihan, dan langsung melihat apakah aturan tersebut berhasil.
+
+00:01:19.420 --> 00:01:26.640
+Notebook ini menyimpan pertanyaan, kode, dan jawaban secara bersamaan yang membuatnya berguna saat Anda perlu memahami data sebelum membangun sesuatu di atasnya.
+
+00:01:27.360 --> 00:01:34.660
+Notebook Spark berada di dalam pekerjaan rekayasa data dan sains data fabric yang dibangun untuk eksplorasi, persiapan data, transformasi, dan pembelajaran mesin.
+
+00:01:36.000 --> 00:01:41.800
+Anda dapat membaca tabel CSV, JSON, Parquet, dan Delta menyiapkan data untuk model Power BI jika pekerjaan Anda mengarah ke sana.
+
+00:01:41.800 --> 00:01:45.560
+Spark adalah hal yang memberikan notebook kekuatan prosesannya.
+
+00:01:46.040 --> 00:01:48.920
+Alih-alih, satu komputer menangani setiap baris dalam kumpulan data yang sangat besar.
+
+00:01:49.120 --> 00:01:54.840
+Spark membagi pekerjaan ke beberapa pekerja, memproses potongan secara paralel, lalu menyatukan hasilnya kembali, lalu menyatukan hasilnya kembali.
+
+00:01:55.200 --> 00:01:56.960
+Untuk file kecil, itu tidak terasa drastis.
+
+00:01:57.060 --> 00:02:00.840
+Tetapi untuk pekerjaan data yang besar, itu mengubah seberapa banyak data yang bisa Anda proses dengan wajar.
+
+00:02:01.400 --> 00:02:03.860
+Anda tidak perlu menjadi insinyur Spark sebelum bisa menggunakan notebook.
+
+00:02:04.180 --> 00:02:06.020
+Tetapi Anda perlu memahami mengapa Spark ada di sana.
+
+00:02:06.420 --> 00:02:07.200
+Tipuan utama yang menyenangkan.
+
+00:02:07.200 --> 00:02:09.100
+Ini bukan tentang menguasai komputasi teripsi.
+
+00:02:09.560 --> 00:02:14.020
+Ini adalah tentang membiarkan Fabric memproses data dalam skala besar sementara Anda bekerja dengan polo informasi.
+
+00:02:14.540 --> 00:02:17.480
+Muat data, periksa, ubah, lalu cek hasilnya.
+
+00:02:18.160 --> 00:02:20.740
+Spreadsheet sangat bagus untuk meninjau sedikit data secara manual,
+
+00:02:20.940 --> 00:02:25.820
+tetapi menjadi rapuh saat aturan pembersihan harus dijalankan lagi minggu depan, bulan depan, atau pada jutaan baris.
+
+00:02:26.460 --> 00:02:28.360
+Notebook mengubah aturan tersebut menjadi langkah-langkah yang dapat.
+
+00:02:28.960 --> 00:02:34.140
+Jika pekerjaan Anda mengikuti alur visual yang jelas, hubungkan ke sumber, terapkan langkah pembersihan standar, lalu muat hasilnya.
+
+00:02:34.140 --> 00:02:37.980
+Power Query dan Data Flagon 2 seringkali menjadi pilihan pertama yang lebih baik.
+
+00:02:38.460 --> 00:02:42.460
+Keduanya lebih mudah untuk pekerjaan berbasis konektor karena Anda dapat melihat setiap langkah tanpa melihat sebanyak kode.
+
+00:02:43.500 --> 00:02:44.940
+Data Pipeline memiliki tugas yang berbeda.
+
+00:02:45.280 --> 00:02:50.300
+Ia mengordinasikan pekerjaan, menyalin data, menjalankan notebook, menunggu proses, dan menangani bagian keberhasilan atau kegagalan.
+
+00:02:50.780 --> 00:02:54.640
+Pipeline mengontrol urutan, dan notebook melakukan pekerjaan data khusus di dalam urutan tersebut.
+
+00:02:55.440 --> 00:03:00.740
+Laporan Power BI menjawab pertanyaan bisnis setelah data siap, tetapi notebook membantu menyiapkan data tersebut sejak awal.
+
+00:03:01.200 --> 00:03:02.860
+Keduanya bekerjasama dan memecahkan masalah yang berbeda.
+
+00:03:02.860 --> 00:03:05.620
+Anda beralih ke notebook saat alat visual mulai menyulitkan Anda.
+
+00:03:06.060 --> 00:03:12.700
+Itu terjadi saat file CSV datang dengan kolom yang tidak konsisten, apa yang memerlukan logika khusus, data JSON bersarang-bersarang beberapa tingkat dalam.
+
+00:03:13.220 --> 00:03:16.220
+Atau Anda butuh aturan yang terlalu spesifik untuk dinyatakan hanya dengan klik.
+
+00:03:17.100 --> 00:03:18.140
+Fleksibilitas itu ada harganya.
+
+00:03:19.160 --> 00:03:21.100
+Notebook memerlukan beberapa keterampilan kode dan disini.
+
+00:03:21.740 --> 00:03:26.320
+Jika data flow dapat menyelesaikan tugas dengan jelas menggunakan konektor bawaan dan langkah yang terlihat gunakan data flow,
+
+00:03:26.760 --> 00:03:28.400
+jangan nulis kode hanya untuk membuktikan Anda bisnis.
+
+00:03:28.400 --> 00:03:32.880
+Notebook menjadi jauh lebih tidak mengintimidasi setelah Anda berhenti melihatnya sebagai satu blok kode raksasa
+
+00:03:32.880 --> 00:03:36.160
+dan mulai melihatnya sebagai urutan keputusan kecil masing-masing dengan hasil yang terlihat.
+
+00:03:37.440 --> 00:03:43.980
+Siklus berulang yang kita mulai tadi, hubungkan, periksa, ubah, simpan, otomatisasi, adalah pola persis yang akan Anda ikuti di dalam notebook.
+
+00:03:44.940 --> 00:03:50.100
+Lima bagian layar notebook, kita semua pernah mengalaminya, menatap notebook kosong, bertanya-tanya, di mana harus memulai.
+
+00:03:51.040 --> 00:03:51.880
+Taruhannya sederhana.
+
+00:03:52.400 --> 00:03:54.560
+Tulis satu baris kode yang salah dan semuanya akan rusak.
+
+00:03:55.220 --> 00:03:56.000
+Tapi inilah tipuannya.
+
+00:03:56.560 --> 00:03:57.560
+Anda tidak harus menulis sekaligus.
+
+00:03:57.960 --> 00:04:00.760
+Cell adalah unit kerja terkecil dan mereka menghilangkan sebagian besar setak.
+
+00:04:01.060 --> 00:04:03.160
+Cell adalah satu langkah kecil yang dapat Anda jalankan sendiri.
+
+00:04:03.560 --> 00:04:08.320
+Alih-alih menulis satu skrip panjang dan berharap semuanya berhasil dari atas ke bawah Anda menggi pekerjaan menjadi beberapa bagian.
+
+00:04:08.820 --> 00:04:12.380
+Satu cell membaca file, cell berikutnya meriksa nama kolom, dan cell lain yang menguji aturan pembersih.
+
+00:04:12.840 --> 00:04:14.800
+Jika ada yang gagal, Anda tahu persis di mana letak kegagakan.
+
+00:04:15.140 --> 00:04:15.980
+Itu mengubah cara Anda bekerja.
+
+00:04:15.980 --> 00:04:18.780
+Anda tidak perlu menulis kode yang sempurna sebelum menekan tombol jalankan.
+
+00:04:19.140 --> 00:04:21.700
+Anda mengajukan satu pertanyaan yang jelas setiap kalinya lalu melihat jauh.
+
+00:04:22.180 --> 00:04:26.120
+Sebagian besar cell adalah cell kode tempat Anda merintakan fabric untuk membaca data,
+
+00:04:26.460 --> 00:04:28.560
+memfilter baris, mengubah kolom, atau menyimpan tabel.
+
+00:04:29.100 --> 00:04:30.760
+Tetapi Anda dapat menambahkan cell markdown di antara.
+
+00:04:31.080 --> 00:04:32.900
+Markdown adalah teks biasa di dalam notebook.
+
+00:04:33.700 --> 00:04:38.460
+Gunakan untuk menyatakan dari mana data berasal, mengapa Anda menghapus kolom, atau apa yang diharapkan oleh cell selanjutnya.
+
+00:04:39.180 --> 00:04:41.040
+Saat seseorang membuka notebook tiga bulan kemudian,
+
+00:04:41.040 --> 00:04:43.320
+markdown mencegah mereka menebak-nebak apa yang Anda pikirkan.
+
+00:04:43.320 --> 00:04:47.360
+Ini memberikan surah terima yang rapi bagi orang berikutnya daripada jejak kode yang tidak dijelaskan.
+
+00:04:47.960 --> 00:04:49.700
+Di balik semua ini terdapat sesi Spark.
+
+00:04:50.140 --> 00:04:52.260
+Komputasi yang dijalankan fabric agar notebook Anda benar-benar.
+
+00:04:52.640 --> 00:04:55.220
+Sebelum sesi itu dimulai, kode hanyalah teks di layar.
+
+00:04:55.840 --> 00:04:59.580
+Cell pertama yang Anda jalankan mungkin membutuhkan waktu lebih lama karena fabric perlu mulai komputasi tersebut.
+
+00:05:00.000 --> 00:05:02.640
+Jeda itu seringkali mengejutkan banyak dari kita, tetapi tidak ada yang rusak.
+
+00:05:03.100 --> 00:05:05.240
+Fabric sedang menyiapkan mesin yang akan memproses data Anda.
+
+00:05:06.220 --> 00:05:08.340
+Setelah sesi aktif, cell-cell berikutnya akan berjalan lebih cepat.
+
+00:05:08.340 --> 00:05:13.360
+Anda juga dapat menghentikan sesi setelah selesai karena komputasi Spark menggunakan kapasitas fabric saat berjalan.
+
+00:05:13.940 --> 00:05:15.840
+Di bagian atas notebook, Anda memilih bahasa default.
+
+00:05:16.540 --> 00:05:19.780
+Notebook Spark mendukung PySpark, Spark SQL, Scala, dan Spark R.
+
+00:05:20.180 --> 00:05:22.180
+PySpark adalah Python yang digunakan dengan Spark,
+
+00:05:22.620 --> 00:05:26.640
+dan inilah akar yang digunakan banyak pengguna fabric untuk memulai karena memberikan serangkaian alat yang luas.
+
+00:05:26.960 --> 00:05:29.880
+Spark SQL memungkinkan Anda membuat query dan membentuk data dengan sintak SQL.
+
+00:05:30.520 --> 00:05:32.400
+Bagi seorang pemula, keduanya adalah yang paling penting.
+
+00:05:32.880 --> 00:05:34.480
+PySpark membantu saat Anda membutuhkan logika program.
+
+00:05:34.480 --> 00:05:38.540
+Spark SQL membantu saat Anda sudah terbiasa berpikir dengan select, where, join, dan group.
+
+00:05:38.960 --> 00:05:40.200
+Anda tidak harus memiliki satu untuk selang.
+
+00:05:40.500 --> 00:05:44.200
+Notebook dapat menggunakan bahasa default, lalu beralih untuk satu sel dengan perintah ajaib.
+
+00:05:44.780 --> 00:05:46.740
+Anda mungkin memuat dan menyiapkan data di PySpark,
+
+00:05:46.840 --> 00:05:50.100
+lalu menggunakan sel SQL untuk memeriksa hasil dengan cara yang terasa lebih familiar.
+
+00:05:50.500 --> 00:05:53.300
+Notebook memungkinkan sebagian pekerjaan menggunakan alat yang paling cepat.
+
+00:05:53.800 --> 00:05:58.660
+Di sebelah kiri, Anda dapat melampirkan leghouse yang memberikan akses langsung ke file leghouse dan tabel data Anda di notebook.
+
+00:05:58.660 --> 00:06:05.140
+Daripada mencari jalur penyimpanan yang panjang setiap saat, Anda dapat menelusuri file dan tabel dari notebook dan membawanya ke dalam pekerjaan Anda.
+
+00:06:05.700 --> 00:06:09.600
+Jika Anda mengubah leghouse default, mulai ulang sesi Spark agar notebook menggunakan koneksi yang baru.
+
+00:06:10.040 --> 00:06:11.380
+Lalu ada output di bawah setiap sel.
+
+00:06:11.860 --> 00:06:14.580
+Di sini, notebook mulai menunjukkan kepada Anda apa yang dilakukan oleh data tersebut.
+
+00:06:15.140 --> 00:06:21.180
+Sebuah sel dapat menampilkan tabel berisi baris, jumlah baris, pesan konfirmasi tugas selesai, atau galat yang menunjukkan di mana asumsi Anda keliru.
+
+00:06:21.660 --> 00:06:24.400
+Anda juga bisa membuat grafik cepat untuk menemukan pola saat Anda berekspload.
+
+00:06:24.400 --> 00:06:26.320
+Ini bukanlah visual power biaya yang sudah dipoles.
+
+00:06:26.800 --> 00:06:32.280
+Ini adalah pemeriksaan cepat untuk melihat lonjakan tak terduga, kategori kosong, atau nilai yang tidak seharusnya ada sebelum masuk ke laporan.
+
+00:06:32.800 --> 00:06:35.740
+Begitu Anda bisa membeceh kelima bagian ini, lalu tidak lagi terlihat seperti sekadar konfirmasi.
+
+00:06:36.780 --> 00:06:38.560
+Alur kerja yang sebenarnya dimulai dengan satu pertanyaan.
+
+00:06:38.840 --> 00:06:40.060
+Apa sebenarnya isi data ini?
+
+00:06:41.340 --> 00:06:44.120
+Alur kerja non-pengembang jelajahi sebelum Anda mentransformasi.
+
+00:06:44.720 --> 00:06:47.260
+Cara tercepat untuk menusak laporan adalah dengan buatkan eksplorasi.
+
+00:06:47.740 --> 00:06:52.180
+Risikonya, Anda mentransformasi data yang tidak Anda pahami dan kesalahan akan menumpuk di tahap setanjutnya.
+
+00:06:52.180 --> 00:06:55.360
+Namun nilai jebakan ini, Anda tidak perlu menjadi pengembang untuk melakukan eksplorasi.
+
+00:06:55.660 --> 00:06:59.960
+Mulainya dengan satu file CSV kecil atau satu tabel lakehouse yang mana bisnisnya sudah Anda pahami.
+
+00:07:00.760 --> 00:07:05.260
+Anda membutuhkan tempat yang aman untuk bertanya, membuat kesalahan, dan melihat perubahan dari setiap baris kode.
+
+00:07:05.700 --> 00:07:08.360
+Ekstrak penjualan kecil, daftar pelanggan, atau file produk sudah cukup.
+
+00:07:08.680 --> 00:07:10.920
+Tugas pertama Anda adalah membaca sumber tersebut ke dalam data frame.
+
+00:07:11.680 --> 00:07:14.180
+Data frame adalah versi kerja dari data Anda di dalam SPAC.
+
+00:07:14.180 --> 00:07:23.100
+Tampilannya seperti tabel dengan baris dan kolom, tetapi Anda bisa memfilter, membentuk ulang, menguji, dan membuat versi baru tanpa membuka Excel atau mengubah file sumber aslinya.
+
+00:07:23.780 --> 00:07:24.900
+Berikan nama yang jelas pada data pribadi.
+
+00:07:25.300 --> 00:07:27.860
+Jika Anda muat data pelanggan, beri nama seperti Customer's Rock.
+
+00:07:28.300 --> 00:07:31.340
+Nama itu memberitahu Anda dan orang yang membuka notebook ini nantinya tentang dua hal.
+
+00:07:31.800 --> 00:07:34.300
+Data itu berisi informasi pelanggan dan belum dibersihkan oleh siapa.
+
+00:07:34.760 --> 00:07:35.900
+Periksa sebelum Anda mengubah apa.
+
+00:07:35.900 --> 00:07:43.220
+Cek nama kolom dan tipe data, lihat contoh barisnya, hitung rekamannya, periksa letak data kosong, dan cari kategori yang seharusnya cocok tapi tidak.
+
+00:07:44.660 --> 00:07:47.140
+Langkah ini terasa lambat sampai akhirnya menyelamatkan Anda dari laporan.
+
+00:07:47.580 --> 00:07:50.320
+Gunakan output tampilan untuk melihat data dalam bentuk tabel.
+
+00:07:50.740 --> 00:07:53.220
+Anda tidak perlu membaca setiap baris. Anda sudah mencari petunjuk.
+
+00:07:53.540 --> 00:07:57.600
+Apakah ID pelanggan terlihat seperti ID atau Spark membacanya sebagai angka dan menghapus angka 0 di depan?
+
+00:07:58.180 --> 00:07:59.920
+Apakah tanggal terlihat seperti format tanggal atas?
+
+00:08:00.260 --> 00:08:04.160
+Apakah harga berupa angka atau mengandung simbol mata uang dan koma yang menghambat perhitungan?
+
+00:08:04.600 --> 00:08:05.620
+Grafik cepat juga sangat memban.
+
+00:08:05.900 --> 00:08:07.620
+Grafik tersebut tidak ada untuk menyentikan petunjuk.
+
+00:08:07.620 --> 00:08:10.340
+Grafik membantu Anda menemukan pola saat data masih di bawah mikroskop.
+
+00:08:10.660 --> 00:08:13.700
+Grafik batang sederhana bisa menunjukkan 10 versi dari nama wilayah sana.
+
+00:08:14.020 --> 00:08:16.520
+Penghitungan bisa menunjukkan kategori dengan jumlah baris yang jauh lebih banyak.
+
+00:08:16.800 --> 00:08:18.620
+Itu cukup untuk memberitahu Anda di mana harus mencari tinggi.
+
+00:08:19.020 --> 00:08:21.200
+Bayangkan file pelanggan yang terlihat bersih pada pandangan pertama.
+
+00:08:21.900 --> 00:08:27.540
+Berisi nama, ID pelanggan, tanggal pendaftaran, dan Anda memuatnya menampilkan beberapa baris dan semuanya tampak baik-baik saja.
+
+00:08:27.800 --> 00:08:30.640
+Namun saat Anda memeriksa tipe data, ternyata tanggal pendaftaran berformat.
+
+00:08:30.980 --> 00:08:32.000
+Hal itu menimbulkan masalah.
+
+00:08:32.000 --> 00:08:37.740
+Teks yang terlihat seperti tanggal tidak dapat diandalkan untuk filter tanggal, tren waktu, atau perhitungan sampai Anda mengonversinya dengan benar.
+
+00:08:38.280 --> 00:08:39.480
+Kemudian Anda memeriksa nilai wilayah.
+
+00:08:39.800 --> 00:08:40.860
+Anda mengharapkan empat wilayah.
+
+00:08:41.340 --> 00:08:44.820
+Sebaliknya, Anda menemukan utara-utara dengan spasi tambahan, bahan.
+
+00:08:45.220 --> 00:08:46.980
+Bagi komputer, itu adalah empat nilai yang berbeda.
+
+00:08:47.320 --> 00:08:51.840
+Laporan Anda akan membagi satu wilayah menjadi empat kelompok dan tidak ada yang akan menyadarinya sampai angkanya tidak cocok.
+
+00:08:51.940 --> 00:08:53.260
+Itulah mengapa eksplorasi harus dihurungan.
+
+00:08:53.600 --> 00:08:57.860
+Anda tidak hanya meriksa apakah file sudah dimuat, Anda meriksa apakah data tersebut bermakna seperti yang Anda kira.
+
+00:08:57.860 --> 00:09:01.120
+Jika SQL terasa lebih alami, buatlah tampilan sementara yang berreview dari kerangka data tersebut.
+
+00:09:01.480 --> 00:09:05.780
+Hal itu memberikan nama pada kerangka data agar bisa diquery oleh Spark SQL selama sesi Anda berlangsung.
+
+00:09:06.440 --> 00:09:08.720
+Lalu Anda bisa menulis sel SQL dan mengajukan pertanyaan serang.
+
+00:09:09.160 --> 00:09:10.200
+Nilai wilayah mana saja yang ada?
+
+00:09:10.840 --> 00:09:11.940
+Berapa banyak tanggal yang kosong?
+
+00:09:12.460 --> 00:09:13.940
+Atau catatan mana yang muncul lebih dari sekali?
+
+00:09:14.480 --> 00:09:15.820
+Tampilan sementara bukan letak berpermanen.
+
+00:09:16.340 --> 00:09:18.700
+Itu adalah cara singkat untuk memeriksa data kerja Anda dengan SQL.
+
+00:09:19.220 --> 00:09:21.260
+Saat sesi Spark berakhir, tampilan tersebut akan hilang.
+
+00:09:21.520 --> 00:09:23.860
+Itu tidak masalah karena tugasnya adalah investigasi, bukan penyimpanan.
+
+00:09:24.660 --> 00:09:26.120
+Buat setiap sel fokus pada satu pertanyaan saja.
+
+00:09:26.120 --> 00:09:30.360
+Satu sel memuat file, sel lain memeriksa skema, sel berikutnya menghitung nilai kosong,
+
+00:09:30.460 --> 00:09:33.360
+dan sel lainnya menguji apakah menghapus spasi memperbaiki masalah wilayah.
+
+00:09:33.740 --> 00:09:38.480
+Kemudian Anda memverifikasi hasilnya, memuat file, memeriksanya, menguji asumsi Anda, dan memverifikasi hasilnya kemudian.
+
+00:09:39.100 --> 00:09:41.740
+Gunakan markdown di antara langkah-langkah tersebut untuk mencatat temuan Anda.
+
+00:09:41.920 --> 00:09:46.260
+Tulis dari mana file berasal, kapan Anda menerimanya, apa yang Anda harapkan, dan aturan apa yang Anda pilih.
+
+00:09:46.960 --> 00:09:50.220
+Contohnya, nilai wilayah mengandung format huruf yang tidak konsisten dan spasi tambahan.
+
+00:09:50.720 --> 00:09:52.060
+Lakukan standar di sesi sebelum membuat laporan.
+
+00:09:52.060 --> 00:09:56.840
+Catan kecil itu dapat mencegah kebingungan selama berjam-jam saat orang lain menggunakan notebookan.
+
+00:09:57.440 --> 00:09:59.680
+Eksplorasi menemukan masalah tetapi tidak memperbaiki data.
+
+00:10:00.360 --> 00:10:04.740
+Langkah berikutnya, menentukan apakah tanggal yang berantakan dan wilayah ganda tersebut menjadi tabel terpercaya,
+
+00:10:04.920 --> 00:10:07.260
+atau secara diam-diam berlanjut dan menciptakan masalah yang lebih besar.
+
+00:10:08.420 --> 00:10:10.900
+Transformasikan data tanpa membuat notebook menjadi misterius.
+
+00:10:11.260 --> 00:10:12.140
+Anda telah menemukan masalah.
+
+00:10:12.140 --> 00:10:17.280
+Sekarang saatnya mengubah hasil pemeriksaan tersebut menjadi data yang benar-benar bisa digunakan orang lain tanpa harus memperbaikinya lagi, sir.
+
+00:10:17.400 --> 00:10:18.100
+Tapi inilah intinya.
+
+00:10:18.500 --> 00:10:20.040
+Tujuannya bukan menulis kode yang rumit.
+
+00:10:20.460 --> 00:10:24.640
+Tujuannya adalah membangun tabel yang bisa dipercaya oleh mode laporan atau rekan tim saat mereka membukanya minggu.
+
+00:10:24.820 --> 00:10:26.600
+Mulailah dengan perubahan yang menghilangkan kebingungan.
+
+00:10:27.020 --> 00:10:28.900
+Ubah nama kolom agar mengikuti satu pola yang jelas.
+
+00:10:29.160 --> 00:10:30.560
+Pilih hanya kolom yang benar-benar Anda perlukan.
+
+00:10:31.420 --> 00:10:36.220
+Filter baris yang tidak valid seperti data, tanpa ID pelanggan atau jumlah pesanan negatif.
+
+00:10:36.920 --> 00:10:39.640
+Standar di sesi teks dengan menghapus spasi dan menyamakan format huruf.
+
+00:10:39.640 --> 00:10:43.740
+Ubah teks menjadi format tanggal, angka, atau nilai true, flat, false yang sebenarnya.
+
+00:10:44.120 --> 00:10:45.180
+Kemudian hapus duplikat.
+
+00:10:45.460 --> 00:10:48.160
+Tetapi hanya setelah Anda menentukan apa yang dianggap sebagai duplikat.
+
+00:10:48.740 --> 00:10:52.400
+Masalah duplikat adalah jebakan karena dua baris bisa terlihat sama namun keduanya adalah kejadiannya.
+
+00:10:52.720 --> 00:10:54.720
+Jadi jangan hapus hanya karena terlalu repetitif.
+
+00:10:55.160 --> 00:10:56.940
+Tentukan kolom yang menjadi identitas unik.
+
+00:10:56.940 --> 00:11:00.040
+Periksa hasilnya dan catat aturan tersebut di notebook.
+
+00:11:00.620 --> 00:11:02.220
+Jaga data mentanda tetap terpisah sepenuhnya.
+
+00:11:02.320 --> 00:11:04.480
+File tersebut adalah bukti dari apa yang sebenarnya datang dari sumber.
+
+00:11:04.760 --> 00:11:05.340
+Jangan lupa file itu.
+
+00:11:05.640 --> 00:11:08.880
+Buat data frame baru untuk setiap tahap dengan nama yang bercerita dengan jelas.
+
+00:11:08.880 --> 00:11:13.240
+Pemisahan ini memberi Anda jejak audit.
+
+00:11:13.820 --> 00:11:18.660
+Saat pengguna bisnis bertanya mengapa data hilang, Anda bisa membandingkan data bersih dengan sumber untuk menemukan aturannya.
+
+00:11:19.100 --> 00:11:22.580
+Tanpa itu, pembersihan yang terburu-buru bisa menghapus satu-satunya salinan masalah aslinya.
+
+00:11:22.880 --> 00:11:28.400
+Anda bisa menulis perubahan ini dengan operasi data frame di PySpark atau menggunakan Spark SQL jika aturannya lebih rapi sebagai query.
+
+00:11:29.020 --> 00:11:30.300
+Kedua pilihan tersebut sama baiknya.
+
+00:11:30.720 --> 00:11:32.080
+Gunakan apapun yang bisa dibaca di barat.
+
+00:11:32.080 --> 00:11:37.500
+Memilih kolom, mengganti nama, atau menerapkan rangkaian perubahan terasa lebih alami di data frame.
+
+00:11:38.020 --> 00:11:40.980
+Filter, join, atau pemeriksaan grup seringkali lebih jelas jika dibaca di scan.
+
+00:11:41.360 --> 00:11:44.960
+Jika sel SKL memudahkan tim Anda membaca aturan bisnis dalam hitungan detik, gunakan SKL.
+
+00:11:45.300 --> 00:11:47.300
+Jika PySpark membuat pengujian lebih mudah, gunakan PySpark.
+
+00:11:47.840 --> 00:11:51.020
+Anda sudah membangun proses yang dapat diulang, bukan membela bahasa pemrograman tertentu.
+
+00:11:52.220 --> 00:11:53.020
+Pola kerjanya sederhana.
+
+00:11:53.760 --> 00:11:56.120
+Ubah satu aturan, jalankan sel tersebut, dan periksa hasilnya.
+
+00:11:56.820 --> 00:11:59.560
+Pastikan hasilnya sesuai dengan harapan Anda, lalu lanjutkan.
+
+00:11:59.940 --> 00:12:03.260
+Sebenarnya Anda merapikan dan menandasasi komula, jangan tumpuk lima perubahan lagi di bawah.
+
+00:12:03.640 --> 00:12:05.380
+Jalankan sel tersebut dan periksa daftar wilayah.
+
+00:12:05.840 --> 00:12:09.500
+Jika North, North, dan North sekarang muncul sebagai satu nilai, Anda sudah selesai dengan masalah itu.
+
+00:12:10.300 --> 00:12:13.420
+Jika masih ada nilai aneh, Anda menemukan masalah berikutnya sebelum masuk ke tabel final.
+
+00:12:14.340 --> 00:12:16.760
+Pemeriksaan kecil memang terasa lebih lambat di awal,
+
+00:12:16.900 --> 00:12:19.000
+tapi jauh lebih cepat daripada memperbaiki transformasi besar,
+
+00:12:19.120 --> 00:12:21.560
+di mana 10 perubahan digabung dan tidak ada yang tahu mana yang rusak.
+
+00:12:21.880 --> 00:12:25.060
+Setelah data yang dibersihkan terlihat benar, simpan ke lighthouse Anda sebagai tabel Delta.
+
+00:12:25.060 --> 00:12:27.880
+Delta adalah format yang digunakan Fabric di Lighthouse,
+
+00:12:28.100 --> 00:12:30.740
+memberikan tempat yang stabil bagi alat Fabric lainnya untuk membacanya.
+
+00:12:31.240 --> 00:12:32.540
+Gunakan skema dan nama tabel yang jelas.
+
+00:12:33.020 --> 00:12:35.200
+Nama seperti Sales Customer Clean memberitahu orang apa isinya.
+
+00:12:35.780 --> 00:12:37.640
+Nama seperti Final New V2 tidak memberitahu apapun.
+
+00:12:38.480 --> 00:12:40.920
+Sebelum menulis, tentukan apa yang terjadi jika tabel sudah ada.
+
+00:12:41.420 --> 00:12:43.120
+Override mengganti target dengan hasil yang baru.
+
+00:12:43.960 --> 00:12:46.100
+Bagus saat setiap proses membangun ulang tabel secara lengkap.
+
+00:12:46.760 --> 00:12:47.760
+Apa yang menambahkan baris baru?
+
+00:12:48.160 --> 00:12:51.960
+Bagus saat setiap proses membawa batch baru dan Anda memastikan baris tersebut belum ada.
+
+00:12:52.500 --> 00:12:54.140
+Pilihan ini lebih penting dari kelihatannya.
+
+00:12:54.140 --> 00:12:56.820
+Override bisa menghapus riwayat jika Anda hanya memuat satu hari
+
+00:12:56.820 --> 00:12:59.840
+dan apa yang bisa menduplikasi setiap baris jika Anda menjalankan file yang sama lagi.
+
+00:13:00.660 --> 00:13:03.700
+Mode tulis adalah bagian dari aturan bisnis yang dinyatakan dalam markdown
+
+00:13:03.700 --> 00:13:06.740
+dan ujilah dengan sampel kecil sebelum menyentuh tabel yang diandalkan orang lain.
+
+00:13:07.320 --> 00:13:10.000
+Satu masalah lagi yang sering terlambat disadari pemula, schema drift.
+
+00:13:10.660 --> 00:13:13.040
+Itu terjadi saat file sumber berubah bentuk, kolom baru muncul,
+
+00:13:13.260 --> 00:13:15.860
+kolom menghilang, atau kolom angka tiba-tiba terbaca sebagai teks.
+
+00:13:16.220 --> 00:13:18.660
+Kolom sumber baru bisa menyebabkan kegagalan penulisan
+
+00:13:18.660 --> 00:13:21.680
+atau masuk ke target dengan cara yang tidak diduga oleh pekerjaan hilir Anda.
+
+00:13:21.680 --> 00:13:24.420
+Tentukan di awal kolom mana saja yang diterima oleh prosesan.
+
+00:13:25.020 --> 00:13:27.120
+Anda bisa memilih hanya kolom yang disetujui dari sumber
+
+00:13:27.120 --> 00:13:28.600
+atau menentukan skema yang diharapkan.
+
+00:13:29.460 --> 00:13:31.260
+Pilihan yang tepat bergantung pada pekerjaannya,
+
+00:13:31.400 --> 00:13:32.620
+tetapi keputusannya harus eksplisit.
+
+00:13:33.080 --> 00:13:35.260
+Sering dianggap bahwa lebih banyak kode berarti lebih banyak kontrol.
+
+00:13:35.640 --> 00:13:36.620
+Padahal sel yang mudah dibaca,
+
+00:13:36.760 --> 00:13:37.980
+nama yang jujur, catatan markdown,
+
+00:13:38.060 --> 00:13:39.620
+dan pemeriksaan yang terlihatlah yang memberi Anda kendali.
+
+00:13:40.280 --> 00:13:42.520
+Kode hanyalah satu bagian dari notebook yang bisa dipercaya orang.
+
+00:13:42.680 --> 00:13:45.480
+Notebook bisa mengubah input yang berantakan menjadi tabel yang bersih.
+
+00:13:45.880 --> 00:13:48.960
+Tantangan berikutnya adalah menjaga proses itu tetap aman saat berjalan tanpa pengawasan.
+
+00:13:48.960 --> 00:13:52.700
+Dari eksperimen pribadi menjadi proses fabrik yang dapat diulang,
+
+00:13:52.880 --> 00:13:53.980
+notebook dimulai sebagai sandbox.
+
+00:13:54.980 --> 00:13:55.820
+Anda menjalankan sel,
+
+00:13:55.960 --> 00:13:56.400
+meriksa output,
+
+00:13:56.540 --> 00:13:56.960
+mengubah aturan,
+
+00:13:57.080 --> 00:13:57.600
+menjalankan lagi,
+
+00:13:57.700 --> 00:13:59.740
+dan tetap lakukan secara manual selama Anda masih buktikan logika.
+
+00:14:00.160 --> 00:14:01.800
+Disitulah Anda menangkap asumsi yang salah
+
+00:14:01.800 --> 00:14:03.860
+sebelum menjadi masalah otomatis pada jam 2 pagi.
+
+00:14:04.460 --> 00:14:06.460
+Setelah notebook menghasilkan hasil yang tepat dengan andal,
+
+00:14:06.600 --> 00:14:09.200
+Anda bisa menjatuhakannya atau menggunakan jalur data fabrik.
+
+00:14:10.100 --> 00:14:12.540
+Jadwal berfungsi untuk satu notebook yang berjalan pada waktu tertentu.
+
+00:14:12.540 --> 00:14:15.260
+Pipeline berfungsi saat notebook menjadi bagian dari proses yang lebih besar.
+
+00:14:15.600 --> 00:14:16.620
+Pipeline mengontrol alurnya.
+
+00:14:17.140 --> 00:14:18.300
+Pipeline dapat menyalin file,
+
+00:14:18.300 --> 00:14:20.120
+menjalankan notebook setelah penyalinan selesai,
+
+00:14:20.220 --> 00:14:20.900
+memeriksa kondisi,
+
+00:14:21.020 --> 00:14:21.720
+memicu tugas lain,
+
+00:14:21.820 --> 00:14:23.500
+atau mengambil jalur kegagalan jika ada yang rusak.
+
+00:14:24.040 --> 00:14:25.600
+Notebook menangani pekerjaan data custom,
+
+00:14:25.860 --> 00:14:27.280
+dan Pipeline menentukan apa yang berjalan,
+
+00:14:27.400 --> 00:14:28.300
+kapan, dan apa yang terjutnya.
+
+00:14:28.920 --> 00:14:31.220
+Jangan buat 10 salinan notebook yang sama untuk 10 file.
+
+00:14:31.480 --> 00:14:32.240
+Gunakan cell parameter.
+
+00:14:32.560 --> 00:14:34.460
+Parameter adalah input yang berubah setiap kali di jalanan.
+
+00:14:34.660 --> 00:14:36.860
+Notebook Anda bisa menerima nama file, tanggal,
+
+00:14:37.120 --> 00:14:38.640
+lokasi sumber, atau nama tabel target.
+
+00:14:39.080 --> 00:14:40.500
+Logikanya tetap di satu tempat,
+
+00:14:40.740 --> 00:14:43.320
+sementara Pipeline meneruskan nilai untuk eksekusi tersebut.
+
+00:14:44.380 --> 00:14:47.020
+Hal itu mengubah satu notebook menjadi proses yang dapat digunakan kemana.
+
+00:14:47.020 --> 00:14:48.820
+Hari ini memproses data Januari,
+
+00:14:49.000 --> 00:14:52.020
+besok Februari dengan notebook yang sama dan parameter berbeda.
+
+00:14:52.880 --> 00:14:55.420
+Pada akhirnya, notebook dapat mengirim nilai keluar kembali ke Pipeline,
+
+00:14:55.640 --> 00:14:56.640
+berupa pesan status singkat.
+
+00:14:57.360 --> 00:14:59.020
+Bisa berupa konfirmasi pemuatan tabel,
+
+00:14:59.120 --> 00:15:01.060
+laporan jumlah baris, atau sinyal jalur berbeda.
+
+00:15:01.520 --> 00:15:03.760
+Pipeline membaca hasil tersebut dan memutuskan apa yang harus dilakukan.
+
+00:15:04.300 --> 00:15:06.660
+Otomatisasi memunculkan pertanyaan keamanan yang sering dilawatkan, Pak.
+
+00:15:06.860 --> 00:15:07.700
+Saat Anda menjalankan notebook,
+
+00:15:07.760 --> 00:15:08.700
+notebook tersebut menggunakan identitas.
+
+00:15:08.840 --> 00:15:10.260
+Saat Pipeline menjalankannya,
+
+00:15:10.520 --> 00:15:13.180
+ia menggunakan identitas orang terakhir yang mengubah Pipeline tersebut.
+
+00:15:13.980 --> 00:15:15.000
+Saat jadwal menjalankannya,
+
+00:15:15.000 --> 00:15:18.060
+ia menggunakan identitas orang yang membuat atau terakhir memperbarui jadwal.
+
+00:15:18.660 --> 00:15:20.960
+Identitas tersebut mengontrol apa yang dapat diakses oleh notebook.
+
+00:15:21.300 --> 00:15:22.740
+Jadi, jika eksekusi manual berhasil,
+
+00:15:22.960 --> 00:15:24.100
+namun eksekusi terjadwal gagal,
+
+00:15:24.220 --> 00:15:25.440
+jangan berasumsi kodenya berubah.
+
+00:15:25.920 --> 00:15:27.040
+Periksa siapa yang menjalankannya
+
+00:15:27.040 --> 00:15:30.160
+dan apakah mereka memiliki akses ke lighthouse sistem sumber secret atau API.
+
+00:15:30.800 --> 00:15:32.000
+Seiring berkembangnya pekerjaan,
+
+00:15:32.120 --> 00:15:34.080
+jangan paksakan setiap fungsi dalam satu notebook yang besar.
+
+00:15:34.360 --> 00:15:36.280
+Simpan tugas umum dalam notebook pembantu yang digunakan bersama.
+
+00:15:36.720 --> 00:15:38.940
+Gunakan cuplikan kode fabrik sebagai titik awal yang aman.
+
+00:15:39.420 --> 00:15:41.320
+Utilitas notebook dapat menangani tindakan file,
+
+00:15:41.320 --> 00:15:43.060
+membaca secret, dan menjalankan notebook lain.
+
+00:15:43.420 --> 00:15:45.200
+Alat-alat ini mengurangi pengaturan berulang,
+
+00:15:45.340 --> 00:15:47.980
+tetapi tidak menghilangkan kebutuhan untuk memahami proses yang Anda bangun.
+
+00:15:48.360 --> 00:15:49.860
+Tim Anda di masa depan membutuhkan perhatian yang sama.
+
+00:15:50.360 --> 00:15:51.680
+Gunakan markdown untuk tujuan,
+
+00:15:51.860 --> 00:15:53.420
+komentar untuk pilihan yang tidak biasa,
+
+00:15:53.780 --> 00:15:55.020
+nama yang menjelaskan fungsi notebook,
+
+00:15:55.160 --> 00:15:57.120
+dan kontrol versi agar perubahan tidak hilang.
+
+00:15:57.740 --> 00:15:59.480
+Notebook yang lebih kecil dengan satu tugas yang jelas
+
+00:15:59.480 --> 00:16:02.200
+lebih mudah diuji, ditinjau, dan diperbaiki daripada komputasi Anda.
+
+00:16:02.680 --> 00:16:04.480
+Sesi Spark menghabiskan kapasitas saat berjalan.
+
+00:16:04.820 --> 00:16:06.560
+Jangan berikan pengaturan tugas yang besar untuk file kecil,
+
+00:16:06.660 --> 00:16:07.440
+hanya karena Anda bisa melakukan.
+
+00:16:07.440 --> 00:16:09.880
+Sesuaikan sesi dan pemprosesan dengan ukuran data,
+
+00:16:10.080 --> 00:16:11.680
+lalu hentikan sesi saat pekerjaan selesai.
+
+00:16:12.360 --> 00:16:15.140
+Pertanyaan terakhir bukanlah apakah notebook menggantikan setiap alat fabrik,
+
+00:16:15.640 --> 00:16:17.400
+melainkan di mana notebook dapat menghilangkan hambatan
+
+00:16:17.400 --> 00:16:19.020
+yang tidak bisa dihilangkan dengan rapi oleh alat lain.
+
+00:16:20.160 --> 00:16:21.860
+Kapan Anda harus menggunakan notebook dan kapan tidak?
+
+00:16:22.600 --> 00:16:24.820
+Masalahnya adalah kebanyakan tim menggunakan notebook secara default
+
+00:16:24.820 --> 00:16:25.600
+untuk setiap tugas data.
+
+00:16:26.240 --> 00:16:26.780
+Inilah cepatannya.
+
+00:16:27.140 --> 00:16:29.400
+Notebook memang kuat, tetapi tidak selalu menjadi alat yang tepat.
+
+00:16:29.400 --> 00:16:32.620
+Gunakan notebook saat pekerjaan data memerlukan logika khusus,
+
+00:16:32.960 --> 00:16:34.800
+CSV yang berantakan, JSON bertingkat,
+
+00:16:35.140 --> 00:16:36.320
+API dengan aturannya sendiri,
+
+00:16:36.520 --> 00:16:38.820
+atau tugas pemprosesan besar di mana Anda perlu beksplorasi
+
+00:16:38.820 --> 00:16:40.280
+sebelum memutuskan cara membentuknya.
+
+00:16:41.140 --> 00:16:43.260
+Memberi Anda ruang untuk bekerja saat sumber tidak berperilaku
+
+00:16:43.260 --> 00:16:44.420
+seperti tabel bisnis yang bersih,
+
+00:16:44.620 --> 00:16:46.200
+namun jangan mengubah setiap tugas menjadi kode.
+
+00:16:46.600 --> 00:16:49.060
+Jika data flow gen 2 menyediakan konektor yang Anda butuhkan
+
+00:16:49.060 --> 00:16:51.140
+dan langkah power query menangani pembersihan dengan jelas,
+
+00:16:51.260 --> 00:16:52.020
+gunakanlah data flow.
+
+00:16:52.400 --> 00:16:55.300
+Proses visual yang dapat dipahami seluruh tim seringkali lebih baik
+
+00:16:55.300 --> 00:16:57.100
+karena menjaga kompleksitas tetap terlihat.
+
+00:16:57.100 --> 00:16:59.520
+Sekarang, pipeline memiliki perannya sendiri,
+
+00:16:59.820 --> 00:17:02.500
+mengordinasikan tugas, dependensi, kondisi, dan penanganan kegagalan.
+
+00:17:03.040 --> 00:17:05.560
+Jangan memaksa yang menjadi tempat untuk melakukan pembersihan data yang mendetail.
+
+00:17:06.260 --> 00:17:07.660
+Biarkan pipeline mengontrol prosesnya,
+
+00:17:07.840 --> 00:17:10.520
+lalu panggil notebook atau data flow tempat transformasi seharusnya berada.
+
+00:17:11.180 --> 00:17:12.860
+Begitulah cara setiap alat menjalankan fungsi terbaik.
+
+00:17:13.360 --> 00:17:14.180
+Untuk pekerjaan SQL,
+
+00:17:14.440 --> 00:17:16.340
+langsung yang tidak memerlukan pemprosesan skala Spark
+
+00:17:16.340 --> 00:17:18.220
+gunakan endpoint SQL atau pengalaman warehouse.
+
+00:17:18.980 --> 00:17:20.480
+Anda mungkin hanya perlu query memeriksa
+
+00:17:20.480 --> 00:17:21.980
+atau memudahkan tabel relasional.
+
+00:17:22.980 --> 00:17:25.080
+Notebook menambah komputasi dan kode pada SQL
+
+00:17:25.080 --> 00:17:26.920
+sudah bisa menangani pekerjaan tersebut tidak gratis.
+
+00:17:27.460 --> 00:17:28.120
+Jika Anda pemula,
+
+00:17:28.260 --> 00:17:29.400
+buatlah notebook pertama yang sesederhana.
+
+00:17:29.720 --> 00:17:30.760
+Mulailah dengan satu lake house,
+
+00:17:30.840 --> 00:17:32.120
+satu file kecil, dan satu data frame.
+
+00:17:32.740 --> 00:17:33.920
+Periksa kolom dan tipe datanya,
+
+00:17:34.140 --> 00:17:35.740
+lalu cari nilai kosong atau kategori yang aneh.
+
+00:17:36.620 --> 00:17:36.980
+Setelah itu,
+
+00:17:37.080 --> 00:17:38.380
+buatlah satu tabel data yang sudah dibersih.
+
+00:17:38.760 --> 00:17:39.980
+Itu sudah cukup untuk membangun kebiasaan.
+
+00:17:40.360 --> 00:17:42.940
+Rasa percaya diri tidak datang dari menghafal setiap perintah PISPAR.
+
+00:17:43.480 --> 00:17:45.260
+Itu datang dari mengulangi alur kerja yang sama,
+
+00:17:45.540 --> 00:17:46.440
+hingga notebook tidak lagi,
+
+00:17:46.680 --> 00:17:47.280
+terasa asing.
+
+00:17:49.500 --> 00:17:50.980
+Mulai dengan suatu pertanyaan bukan pengembangan besar.
+
+00:17:51.660 --> 00:17:53.980
+Notebook Fabric mengubah kode menjadi alur kerja yang terlihat
+
+00:17:53.980 --> 00:17:55.160
+dan dapat diuji untuk menemukan,
+
+00:17:55.160 --> 00:17:57.540
+serta membentuk kembali data yang harus dipercaya oleh bisnis Anda.
+
+00:17:58.160 --> 00:18:00.180
+Namun, kemenangan sesungguhnya bukanlah pada notebook itu sendiri,
+
+00:18:00.600 --> 00:18:02.200
+melainkan mengetahui kapan harus menggunakannya
+
+00:18:02.200 --> 00:18:03.280
+dan kapan harus memilih sederhana.
+
+00:18:03.880 --> 00:18:05.480
+Perlanggananlah ke M365FM,
+
+00:18:05.620 --> 00:18:06.920
+lalu tonton panduan Fabric berikutnya
+
+00:18:06.920 --> 00:18:09.360
+untuk mendapatkan terangkat dan pola pikir yang membentuk masa depan kerja
+
+00:18:09.360 --> 00:18:10.920
+karena laporan yang rusak biasanya berawal
+
+00:18:10.920 --> 00:18:12.560
+dari aturan data yang tidak dicatat oleh siapapun.
+
+00:18:12.560 --> 00:18:13.560
+Terima kasih.
+
+00:18:13.560 --> 00:18:14.560
+Terima kasih.

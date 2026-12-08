@@ -1,0 +1,565 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.300
+Witajcie w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:06.520 --> 00:00:08.220
+Czym właściwie jest analiza logów?
+
+00:00:08.360 --> 00:00:12.440
+Analiza logów to szafka na dokumenty dla wszystkiego, co Wasze systemy szepczą do siebie nawzajem.
+
+00:00:12.640 --> 00:00:18.820
+Każde logowanie, otwarcie pliku i błąd stają się rekordem w tej szafce, a pojedynczy rekord jest niemal bezużyteczny.
+
+00:00:19.060 --> 00:00:24.240
+Zgromadźcie ich miliony, a pojawią się wzorce jak logowanie do konta z dwóch krajów w odstępie pięciu minut.
+
+00:00:24.420 --> 00:00:29.540
+To właśnie ta ukryta część i dlatego trafiają tu zarówno zespoły do spraw, bezpieczeństwa, jak i programiści.
+
+00:00:29.540 --> 00:00:34.780
+Nie musicie być programistami, aby to śledzić, ponieważ istnieje tryb wskaż i kliknij dla osób, które nigdy nie pisały zapytań.
+
+00:00:34.920 --> 00:00:40.360
+Witajcie w podcaście M365FM, gdzie zgłębiamy ludzi, pomysły i technologie kształtujące przyszłość pracy.
+
+00:00:40.600 --> 00:00:44.760
+Rekord to jedna linijka, która mówi, że coś wydarzyło się w konkretnym momencie i nic więcej.
+
+00:00:45.040 --> 00:00:49.000
+Ktoś się zalogował, ktoś otworzył plik, a strona ładowała się cztery sekundy.
+
+00:00:49.220 --> 00:00:51.640
+Usługa zrestartowała się sama o trzeciej nad ranem.
+
+00:00:51.880 --> 00:00:55.300
+Każda linijka z osobna jest nudna, dlatego nikt nie czyta ich pojedynczo.
+
+00:00:55.480 --> 00:00:58.980
+Istnieje rozróżnienie, które sprawia ludziom trudność i warto je wyjaśnić na samym początku.
+
+00:00:58.980 --> 00:01:01.680
+Azure Monitor obserwuje Wasze systemy na dwa sposoby.
+
+00:01:01.880 --> 00:01:06.060
+Metryki to liczby na pulpicie, jak serwer, który aktualnie zużywa 80% pamięci.
+
+00:01:06.300 --> 00:01:11.120
+Logi to szczegółowa historia tego, co się stało, kto się zalogował, co otworzył i co zepsuło się zaraz potem.
+
+00:01:11.340 --> 00:01:14.140
+Metryki mówią, że coś jest nie tak, a logi mówią dlaczego.
+
+00:01:14.480 --> 00:01:16.160
+Warto zatrzymać się przy samej skali.
+
+00:01:16.360 --> 00:01:22.500
+Te rekordy napływają zewsząd, w tym z zasobów Azure, innych chmur, Waszych aplikacji i serwerów stojących w szafie w biurze.
+
+00:01:22.660 --> 00:01:27.600
+Pojedyncza zajęta usługa potrafi wygenerować tysiące linii na godzinę, a cała firma miliony dziennie.
+
+00:01:27.600 --> 00:01:30.980
+Jedno nieudane logowanie to zdarzenie, którego nigdy byście nie zauważyli.
+
+00:01:31.180 --> 00:01:37.820
+10 tysięcy nieudanych logowań w ciągu godziny posortowanych według kraju to już historia, którą przeczytacie tylko wtedy, gdy rekordy są w jednym miejscu.
+
+00:01:38.000 --> 00:01:39.660
+Na tym polega rola analizy logów.
+
+00:01:39.860 --> 00:01:43.700
+Zbiera ona rozproszone rekordy zewsząd i umieszcza je tam, gdzie możecie je przeszukiwać.
+
+00:01:43.700 --> 00:01:50.180
+A oto szczera prawda, log jest tylko tak użyteczny, jak Wasza zdolność do jego przeszukiwania, a szafka pełna rekordów, których nigdy nie otwieracie.
+
+00:01:50.280 --> 00:01:51.520
+To tylko kosztowny magazyn danych.
+
+00:01:51.680 --> 00:01:57.700
+Ten koszt jest realny i zajmiemy się nim później, bo to ile danych przesyłacie i jak długo je przechowujecie, czyni tę sprawę interesującą.
+
+00:01:58.660 --> 00:02:00.360
+Skąd biorą się wszystkie te logi?
+
+00:02:00.620 --> 00:02:04.720
+Skoro są surowce, coś musi je zebrać, ponieważ nic nie przychodzi samo z siebie.
+
+00:02:04.980 --> 00:02:08.320
+Po stronie Azure tym czymś jest zazwyczaj agent Azure Monitor.
+
+00:02:08.320 --> 00:02:14.400
+Instalujesz go na maszynie wirtualnej lub klastrze kontenerów, a on łączy się z Azure, by sprawdzić, co ma monitorować.
+
+00:02:14.580 --> 00:02:20.300
+Odpowiedź pochodzi z reguły zbierania danych, która jest zestawem instrukcji tworzonym raz i używanym na wielu maszynach.
+
+00:02:20.480 --> 00:02:24.780
+Określa ona, jakie zdarzenia zbierać, jaki mają mieć format i do której tabeli mają trafić.
+
+00:02:24.780 --> 00:02:30.600
+Jeśli kiedykolwiek ustawiałeś reguły sortowania e-maili do folderów, zasada jest ta sama, tylko dotyczy usług, a nie wiadomości.
+
+00:02:30.800 --> 00:02:33.440
+Reguły te mogą również czyścić dane w trakcie ich przesyłania.
+
+00:02:33.640 --> 00:02:37.880
+Potrafią usunąć nieistotny szum i przekształcić resztę tak, by idealnie pasowała do tabeli.
+
+00:02:37.880 --> 00:02:41.840
+Samo przekształcanie zapisuje się w tym samym języku zapytań, który poznasz za chwilę.
+
+00:02:42.020 --> 00:02:46.180
+Zapamiętaj to, bo wczesne filtrowanie to najlepszy sposób na kontrolowanie późniejszych kosztów.
+
+00:02:46.360 --> 00:02:48.660
+Nie wszystko żyje w Azure i to jest w porządku.
+
+00:02:48.660 --> 00:02:57.760
+Jeśli stworzyłeś własną aplikację, Interface Logs Ingestion API pozwala przesyłać rekordy bezpośrednio zastępując starszą, wycofaną już metodę Microsoftu.
+
+00:02:58.280 --> 00:03:03.420
+Ten sam agent dociera do innych chmur i serwerów lokalnych, więc środowisko mieszane nie stanowi problemu.
+
+00:03:03.420 --> 00:03:08.460
+Jeśli Twoim światem jest Microsoft 365, a nie Azure, już generujesz te dane.
+
+00:03:08.660 --> 00:03:13.640
+Każda wiadomość w Teams, dokument SharePoint czy logowanie zapisuje rekord audytu w tak zwanej.
+
+00:03:13.760 --> 00:03:20.800
+U jednoliconym dzienniku audytu Defender dodaje własne zdarzenia bezpieczeństwa, więc rekordy powstają niezależnie od tego, czy ktoś nimi zarządza.
+
+00:03:20.960 --> 00:03:27.100
+Pytanie brzmi, czy trafiają tam, gdzie możesz je użyć, czy tam, gdzie piętrzą się, dopóki ktoś nie zada pytania, na które nie znasz już odpowiedzi.
+
+00:03:27.100 --> 00:03:32.920
+Wewnątrz obszaru roboczego i jego tabel wszystkie te rekordy potrzebują miejsca w Azure nazywamy to obszarem roboczym Workspace.
+
+00:03:33.140 --> 00:03:39.300
+Wyobraź go sobie jako pojemnik, do którego wszystko trafia, a tabele w środku jako szuflady z etykietami sortujące rekordy według typu.
+
+00:03:39.480 --> 00:03:43.720
+Rekordy logowania trafiają do jednej szuflady, wyniki wydajności do drugiej, a błędy do trzeciej.
+
+00:03:43.840 --> 00:03:48.500
+Azure automatycznie tworzy potrzebne szuflady, a Ty możesz dodać własne dla danych, których jeszcze nie rozpoznaje.
+
+00:03:48.680 --> 00:03:53.120
+Tabele niestandardowe są warte wzmianki, bo pozwalają wprowadzać dane, których Microsoft nigdy nie widział.
+
+00:03:53.120 --> 00:03:59.280
+Opisujesz strukturę swoich rekordów raz, a od tego momentu wszystko, co pasuje, może płynąć do środka i być przeszukiwane jak reszta.
+
+00:03:59.500 --> 00:04:03.120
+Każdy rekord posiada również znacznik czasu, czyli dokładny moment, w którym wystąpił.
+
+00:04:03.260 --> 00:04:09.400
+Ten jeden szczegół sprawia, że na pytanie o to, co zmieniło się zeszłej nocy, można odpowiedzieć, ponieważ zawsze można zawęzić wyszukiwanie do danego przedziału czasowego.
+
+00:04:09.620 --> 00:04:12.680
+Niewielka decyzja podjęta na początku przekłada się tu na realne pieniądze.
+
+00:04:12.900 --> 00:04:19.380
+Do każdej tabeli przypisany jest plan, który decyduje o koszcie przechowywania danych, szybkości ich przeszukiwania oraz czasie ich przechowywania.
+
+00:04:19.380 --> 00:04:23.040
+Analityka przeznaczona jest dla danych, które stale monitorujesz i do których potrzebujesz natychmiastowego dostępu.
+
+00:04:23.200 --> 00:04:25.900
+Jeśli zaglądasz do czegoś tylko wtedy, gdy ulegnie awarii, to jest to plan podstawowy.
+
+00:04:26.040 --> 00:04:29.140
+Plan pomocniczy służy do danych o dużej objętości, które przechowujesz głównie dla celów archiwalnych.
+
+00:04:29.340 --> 00:04:34.200
+Jeden obszar roboczy może łączyć wszystkie trzy, co oznacza, że możesz traktować mało istotne logi i te krytyczne zupełnie inaczej w tym samym miejscu.
+
+00:04:34.360 --> 00:04:37.200
+Różnica cen między tymi planami jest większa niż mogłoby się wydawać.
+
+00:04:37.300 --> 00:04:42.860
+Ten sam gigabajt danych kosztuje około 2,3 dolara w planie analitycznym, 50 centów w podstawowym i 5 centów w pomocniczym.
+
+00:04:42.860 --> 00:04:48.280
+To około 46 razy taniej w najniższej opcji i jest to różnica, która decyduje o tym, czy projekt jest w ogóle opłacalny.
+
+00:04:48.420 --> 00:04:51.340
+Haczyk w tym, że nie można po prostu wrzucić wszystkiego do najtańszego worka.
+
+00:04:51.500 --> 00:04:55.820
+Tańsze plany są wolniejsze w przeszukiwaniu i nie są stworzone do wykrywania zdarzeń w czasie rzeczywistym, na których polegają zespoły do spraw.
+
+00:04:56.320 --> 00:04:56.720
+Bezpieczeństwa.
+
+00:04:56.900 --> 00:05:00.880
+Każda tabela to kompromis między szybkością, kosztem a częstotliwością, z jaką zaglądasz do jej zawartości.
+
+00:05:01.080 --> 00:05:06.240
+Jeśli źle dobierzesz plan albo przepłacisz zadane, do których rzadko zaglądasz, albo spowolnisz zapytanie, które uruchamiasz każdego ranka.
+
+00:05:06.240 --> 00:05:08.820
+Zadawanie pytań za pomocą kilku linijek KQL.
+
+00:05:09.040 --> 00:05:17.220
+Kontener pełen rekordów jest przydatny tylko wtedy, gdy możesz zadawać mu pytania, a język, w którym to robisz, nazywa się KQL, co jest skrótem od Kusto Query Language.
+
+00:05:17.420 --> 00:05:20.300
+Niech nazwa cię nie odstrasza, bo nie brzmi to jak programowanie.
+
+00:05:20.540 --> 00:05:24.280
+Czyta się to jak krótką listę kroków, które zleciłbyś bardzo cierpliwemu asystentowi.
+
+00:05:24.520 --> 00:05:27.040
+Jeden z takich kroków w prostym języku wygląda tak.
+
+00:05:27.220 --> 00:05:31.420
+Zacznij od tabeli logowań, zostaw tylko te nieudane i pokaż mi dziesięciu najnowszych.
+
+00:05:31.420 --> 00:05:37.700
+W KQL to trzy lub cztery linijki, każda oddzielona znakiem potoku, który po prostu oznacza weź to, co miałeś i przekaż dalej.
+
+00:05:37.900 --> 00:05:41.040
+Czasowniki, których będziesz używać najczęściej, łatwo rozpoznać, gdy już je zobaczysz.
+
+00:05:41.240 --> 00:05:45.740
+Jest jeden do filtrowania, jeden do sortowania, jeden do liczenia, jeden do grupowania i jeden do ograniczenia liczby wyników.
+
+00:05:45.880 --> 00:05:49.800
+Połącz kilka z nich, a przejdziesz od miliona rekordów do tej garstki, która naprawdę ma znaczenie.
+
+00:05:50.040 --> 00:05:54.200
+Jeśli pisanie czegokolwiek brzmi dla ciebie przerażająco, Microsoft przygotował drugi sposób.
+
+00:05:54.440 --> 00:06:00.880
+Prosty tryb pozwala klikać przez filtry, sortowanie i grupowanie bez wpisywania ani jednej linijki, a wyniki aktualizują się na bieżąco.
+
+00:06:00.880 --> 00:06:05.300
+Zaawansowany edytor znajduje się tuż obok, więc możesz z niego skorzystać, gdy tylko poczujesz się gotowy.
+
+00:06:05.520 --> 00:06:07.060
+Warto wiedzieć o dwóch drobiazgach.
+
+00:06:07.240 --> 00:06:12.880
+Język KQL rozróżnia wielkość liter w nazwach tabel i kolumn, więc przypadkowa mała litera może bez wyraźnego powodu przerwać działanie zapytania.
+
+00:06:13.040 --> 00:06:19.260
+Ponadto zapytanie przeszukujące wszystko naraz działa z założenia wolno, dlatego warto wyrobić sobie nawyk zaczynania od odpowiedniej tabeli i zawężania zakresu.
+
+00:06:19.380 --> 00:06:22.180
+Pocieszające jest to, że tę umiejętność można wykorzystać w wielu miejscach.
+
+00:06:22.280 --> 00:06:25.900
+Ten sam język pojawia się w funkcji zaawansowanego wyszukiwania Advanced Hunting w usłudze Microsoft Defender.
+
+00:06:25.900 --> 00:06:30.540
+Gdy już nauczysz się zadawać pytania jednemu narzędziu Microsoft, będziesz mógł w ten sam sposób odpytywać wiele innych.
+
+00:06:30.780 --> 00:06:34.460
+Wszystkie oparte są na tym samym silniku, dlatego nabyte nawyki przenoszą się tak płynnie.
+
+00:06:34.660 --> 00:06:38.060
+Gdy zapytanie w końcu dostarczy ci użytecznych wyników, nie musisz zachowywać ich tylko dla siebie.
+
+00:06:38.320 --> 00:06:42.740
+Możesz przypiąć wynik do pulpitu nawigacyjnego, zapisać go na później lub przekazać współpracownikowi jako punkt wyjścia.
+
+00:06:42.940 --> 00:06:44.660
+Do czego zespoły faktycznie go wykorzystują?
+
+00:06:44.660 --> 00:06:48.480
+W praktyce ludzie używają go do znajdowania odpowiedzi na pytania, które spędzają im sen z powiek.
+
+00:06:48.660 --> 00:06:52.120
+Załóżmy, że strona internetowa zwalnia każdej nocy około drugiej nad ranem i nikt nie wie dlaczego.
+
+00:06:52.420 --> 00:06:58.420
+Zamiast zgadywać, pobierasz rekordy z tej godziny, grupujesz je według elementu, który zawodzi i zazwyczaj w ciągu kilku minut znajdujesz winowajcę.
+
+00:06:58.620 --> 00:07:02.820
+Albo z udostępnionej witryny znika ważny plik i ktoś musi wiedzieć, kto go dotykał i kiedy.
+
+00:07:03.100 --> 00:07:06.900
+Rekordy audytu zawierają odpowiedź wraz z informacją o koncie, czasie i urządzeniu.
+
+00:07:07.160 --> 00:07:08.000
+Zespoły do spraw.
+
+00:07:08.420 --> 00:07:10.700
+Bezpieczeństwa wykorzystują te same dane do innych celów.
+
+00:07:10.700 --> 00:07:16.680
+Wypatrują logowań z krajów, których nikt z zespołu nigdy nie odwiedził, lub kont, które nagle zaczynają pobierać znacznie więcej danych niż zwykle.
+
+00:07:16.880 --> 00:07:24.160
+Microsoft Sentinel, produkt zabezpieczający zbudowany na tym samym obszarze roboczym, monitoruje te wzorce przez całą dobę i generuje alert, gdy coś wygląda niepokojąco.
+
+00:07:24.340 --> 00:07:29.120
+Analitycy mogą następnie sami przeszukiwać surowe rekordy, używając tego samego języka KQL, o którym właśnie rozmawialiśmy.
+
+00:07:29.320 --> 00:07:31.560
+Zespoły operacyjne również polegają na tym rozwiązaniu.
+
+00:07:31.780 --> 00:07:37.920
+Chcą wiedzieć, czy usługa stale się restartuje, czy zużycie pamięci rośnie tydzień po tygodniu, lub czy wdrożenie nie zepsuło czegoś o 4 rano.
+
+00:07:37.920 --> 00:07:43.820
+Microsoft udostępnia gotowe widoki o nazwie Insights, które odpowiadają na wiele z tych pytań, zanim jeszcze napiszesz pierwsze zapytanie.
+
+00:07:44.020 --> 00:07:48.040
+Istnieje również inteligentniejsza warstwa dla przypadków, dla których nikt nie pomyślał o napisaniu reguły.
+
+00:07:48.220 --> 00:07:54.820
+Wbudowane wykrywanie anomalii może oznaczyć wzorzec, który po prostu wygląda podejrzanie na tle zwykłego rytmu pracy, co pozwala wychwycić problem, którego nie przewidziałeś.
+
+00:07:54.940 --> 00:08:02.040
+Jeśli twoja firma opiera się na pulpitach nawigacyjnych, wyniki zapytań można eksportować bezpośrednio do Power BI, dzięki czemu osoby, które nigdy nie otwierają platformy Azure, mogą również śledzić sytuację.
+
+00:08:02.040 --> 00:08:07.840
+Istnieją również alerty, czyli po prostu zapisane zapytania, które sprawdzają się według harmonogramu i powiadamiają, gdy pojawi się określony wzorzec.
+
+00:08:07.920 --> 00:08:09.700
+To realne korzyści i faktyczne zyski.
+
+00:08:09.920 --> 00:08:16.740
+Każde z tych pytań opiera się na rekordach, które zostały zebrane i zachowane, co prowadzi nas do części, o której nikt nie lubi myśleć, gdzie faktycznie trafiają pieniądze.
+
+00:08:16.920 --> 00:08:20.500
+Log Analytics nie jest darmowe i udawanie, że jest inaczej, byłoby stratą czasu.
+
+00:08:20.780 --> 00:08:22.020
+Model jest jednak prosty.
+
+00:08:22.180 --> 00:08:26.380
+Płacisz za ilość gromadzonych danych i czas ich przechowywania, a tworzenie obszaru roboczego nic nie kosztuje.
+
+00:08:26.380 --> 00:08:30.580
+Każdy wysłany gigabajt pojawia się na rachunku, niezależnie od tego, czy ktoś kiedykolwiek na niego spojrzy.
+
+00:08:30.740 --> 00:08:32.760
+To właśnie w tym wolumenie kryją się niespodzianki.
+
+00:08:33.020 --> 00:08:39.260
+Gadać źródło, jak rozbudowany dziennik aplikacji lub agent zgłaszający każdy sygnał aktywności, może wygenerować ogromną ilość danych, której nikt nie zauważy.
+
+00:08:39.420 --> 00:08:43.680
+Pomnóż to przez kilkaset maszyn, a rachunek może rosnąć szybciej niż monitorowane systemy.
+
+00:08:43.860 --> 00:08:45.860
+Dwa fakty są tu sprzeczne z intuicją.
+
+00:08:46.120 --> 00:08:53.780
+Rozmiar, za który płacisz, jest zazwyczaj o około 1 czwartą mniejszy od surowego zdarzenia, ponieważ Microsoft usuwa zbędne dane przed naliczeniem opłaty.
+
+00:08:53.780 --> 00:09:00.340
+Kilka tabel, w tym Heartbeat i Azure Activity, pozwala na darmowe przesyłanie danych, więc nie każdy gigabajt ma tę samą cenę.
+
+00:09:00.500 --> 00:09:05.820
+Ceny są również ustalane według regionu, więc te same dane mogą kosztować różnie w zależności od lokalizacji obszaru roboczego.
+
+00:09:06.020 --> 00:09:09.000
+To szczegół, który warto sprawdzić przed wdrożeniem na dużą skalę.
+
+00:09:09.140 --> 00:09:11.020
+Pułapka wynika z naturalnego instynktu.
+
+00:09:11.180 --> 00:09:14.200
+Gdy czujemy niepewność, gromadzenie większej ilości danych wydaje się bezpieczniejsze.
+
+00:09:14.420 --> 00:09:18.360
+Jednak większość zebranych informacji nigdy nie jest przeglądana, a ty płacisz za przechowywanie każdego bajta.
+
+00:09:18.360 --> 00:09:21.920
+Zespoły, które traktują obszar roboczy jak szufladę na śmieci, w końcu płacą za tę szufladę.
+
+00:09:22.060 --> 00:09:26.200
+Właściwym rozwiązaniem jest to, o którym wspomnieliśmy wcześniej, filtrowanie i przekształcanie danych przed ich zapisaniem.
+
+00:09:26.380 --> 00:09:28.640
+Jeśli linia logu jest szumem, nigdy jej nie odpytasz.
+
+00:09:28.800 --> 00:09:30.760
+Odrzuć ją na wstępie i nigdy za nią nie płać.
+
+00:09:30.940 --> 00:09:35.800
+Microsoft udostępnia również dzienny limit, twarde ograniczenie, które zatrzymuje zbieranie danych po osiągnięciu progu.
+
+00:09:36.020 --> 00:09:40.560
+Brzmi to jak siatka bezpieczeństwa i nią jest, ale wytyczne Microsoftu ostrzegają przed poleganiem wyłącznie na niej.
+
+00:09:40.560 --> 00:09:45.880
+Gdy limit zostanie osiągnięty, zbieranie danych całkowicie ustaje i tracisz wgląd w systemy do końca dnia.
+
+00:09:46.060 --> 00:09:49.280
+To gorszy scenariusz niż rachunek, jeśli coś zepsuje się w nocy.
+
+00:09:49.500 --> 00:09:55.160
+Czas przechowywania danych i koszty są ze sobą powiązane, dlatego warto zrozumieć, jak długo faktycznie żyje rekord.
+
+00:09:55.360 --> 00:10:00.400
+Każda tabela oferuje okno szybkiej, interaktywnej retencji, w którym możesz natychmiast wyszukiwać dane.
+
+00:10:00.620 --> 00:10:08.040
+W przypadku danych analitycznych okno to wynosi domyślnie 31 dni i wydłuża się do 90 dni, jeśli w obszarze roboczym włączono usługę Microsoft Sentinel.
+
+00:10:08.040 --> 00:10:10.340
+Po zamknięciu tego okna dane nie znikają.
+
+00:10:10.560 --> 00:10:15.220
+Są przenoszone do pamięci długoterminowej, gdzie są tanio przechowywane, a Ty pobierasz je tylko wtedy, gdy są potrzebne.
+
+00:10:15.380 --> 00:10:21.560
+Utrzymywanie danych w stanie gotowym do zapytań kosztuje około 10 centów za gigabajt miesięcznie, a pamięć długoterminowa około 2 centy za gigabajt miesięcznie.
+
+00:10:21.780 --> 00:10:26.180
+Możesz przechowywać dane nawet przez 12 lat, co jest istotną wartością, jeśli odpowiadasz przed audytorem.
+
+00:10:26.420 --> 00:10:29.900
+Odzyskanie starych danych nie jest natychmiastowe i na to właśnie musisz przystać.
+
+00:10:30.060 --> 00:10:36.760
+Uruchamiasz zadanie wyszukiwania, które sięga do archiwum i wyciąga żądane rekordy do nowej tabeli, gdzie można je przeszukiwać jak każde inne.
+
+00:10:36.760 --> 00:10:43.620
+Zegar Microsoft 365 działa inaczej. Jego ujednolicony dziennik inspekcji przechowuje rekordy domyślnie przez 180 dni.
+
+00:10:43.820 --> 00:10:47.360
+Wcześniej było to 90 dni, a zmiana nastąpiła w październiku 2023 roku.
+
+00:10:47.560 --> 00:10:52.400
+Tymczasem zaawansowane wyszukiwanie w usłudze Defender sięga wstecz tylko do około 30 dni surowych danych dotyczących bezpieczeństwa.
+
+00:10:52.620 --> 00:10:56.800
+Możesz więc mieć trzy różne zegary działające jednocześnie dla rekordów, które wydają się dotyczyć tego samego.
+
+00:10:56.980 --> 00:11:01.360
+Praktycznym rozwiązaniem jest decyzja tabela po tabeli, jak długo każdy rodzaj rekordu musi być przechowywany.
+
+00:11:01.360 --> 00:11:05.840
+Dane dotyczące zgodności mogą wymagać lat, podczas gdy obszerny dziennik debugowania może potrzebować tylko tygodnia.
+
+00:11:06.040 --> 00:11:11.840
+Szczera prawda jest taka, że ustawienie domyślne nie trwa wiecznie, a późniejsze znalezienie czegoś zadziała tylko wtedy, gdy skonfigurujesz retencję, zanim będzie Ci potrzebna.
+
+00:11:12.000 --> 00:11:16.360
+Zanim zaczniesz szukać rekordu sprzed 8 miesięcy, decyzja, która pozwoliłaby go zachować, będzie już dawno nieaktualna.
+
+00:11:17.040 --> 00:11:19.860
+Jak to pasuje do Microsoft 365 i Azure?
+
+00:11:20.100 --> 00:11:27.520
+Spójrzmy szerzej. Ponieważ elementy pasują do siebie lepiej niż się wydaje Azure Monitor, to parasol, który nadzoruje wszystko w Azure, dzieląc to zadanie na dwie części.
+
+00:11:27.520 --> 00:11:32.700
+Pierwszą połowę stanowią metryki, czyli szybkie liczby. Drugą połowę stanowią dzienniki, czyli log analytics.
+
+00:11:33.000 --> 00:11:37.560
+Więc kiedy ktoś mówi log analytics, w rzeczywistości odnosi się do części dzienników większego systemu monitorowania.
+
+00:11:37.840 --> 00:11:40.080
+Warto pamiętać o powiązaniu z Microsoft Sentinel.
+
+00:11:40.420 --> 00:11:47.520
+Wygląda to na osobny produkt z własną nazwą i ekranami, ale jego obszar roboczy to ten sam log analytics, tylko włączony pod kątem bezpieczeństwa.
+
+00:11:47.680 --> 00:11:53.840
+To samo miejsce, które przechowuje dzienniki aplikacji, może również przechowywać sygnały bezpieczeństwa, a analitycy odpytują oba te źródła w tym samym języku.
+
+00:11:53.840 --> 00:11:58.460
+Microsoft 365 ma swoją własną wersję tego rozwiązania, zwaną ujednoliconym dziennikiem inspekcji.
+
+00:11:58.580 --> 00:12:01.480
+To tam znajduje się aktywność w Teams, SharePoint i logowania.
+
+00:12:01.740 --> 00:12:09.980
+Gdy zespół musi przechowywać te dane dłużej niż przez domyślny okres, mogą one zostać przesłane do narzędzia bezpieczeństwa za pomocą interfejsu API Office 365 Management Activity.
+
+00:12:10.220 --> 00:12:12.160
+W tym wszystkim kryje się pewien kompromis.
+
+00:12:12.320 --> 00:12:17.940
+Umieszczanie danych bezpieczeństwa w tym samym obszarze roboczym, co resztę może przynieść oszczędności, ponieważ większy wolumen kwalifikuje się do rabatu.
+
+00:12:17.940 --> 00:12:21.640
+Rabat ten nazywany jest poziomem zobowiązania i działa jak oferta hurtowa.
+
+00:12:21.880 --> 00:12:28.300
+Zadeklaruj dzienną ilość od 100 GB, a Microsoft obniży ceny za GB nawet o około 30%.
+
+00:12:28.300 --> 00:12:35.360
+Dane dla usługi Sentinel są jednak budowane inaczej, dlatego wiele zespołów kończy rozdzielając bezpieczeństwo i operacje na osobne obszary robocze.
+
+00:12:35.580 --> 00:12:39.940
+Wszystko to ma znaczenie, ponieważ koncepcja, którą dziś poznałeś, nie ogranicza się do jednego produktu.
+
+00:12:40.060 --> 00:12:46.400
+Ten sam obszar roboczy, te same tabele i ten sam język zapytań pojawiają się w narzędziach Microsoftu, więc nauka raz procentuje wszędzie.
+
+00:12:46.400 --> 00:12:51.980
+Więc gdy następnym razem narzędzie Microsoftu poprosi Cię o wskazanie obszaru roboczego, będziesz dokładnie wiedzieć, o co chodzi.
+
+00:12:52.200 --> 00:12:56.140
+Nie uczysz się czterech oddzielnych produktów, uczysz się jednej idei, która ciągle powraca.
+
+00:12:56.400 --> 00:13:03.600
+Szczere ograniczenia i jedno pytanie do Ciebie przed końcem ograniczenia zasługują na uwagę, bo zrozumienie limitów narzędzia chroni Cię przed kłopotami.
+
+00:13:03.840 --> 00:13:06.600
+Log Analytics pokaże Ci tylko to, co zostało zebrane.
+
+00:13:06.820 --> 00:13:12.920
+Jeśli system nigdy nie wysłał swoich rekordów, żadne zapytanie ich nie wymyśli, a spryt nie znajdzie tego, co nie zostało zapisane.
+
+00:13:12.920 --> 00:13:17.620
+Nie jest to też miejsce na darmowe gromadzenie wszystkiego, ponieważ zarówno wolumen, jak i czas mają swoją cenę.
+
+00:13:17.820 --> 00:13:22.260
+Może nawet pokazać to samo zdarzenie dwa razy, ponieważ potok danych ponawia próby, by zapewnić ich bezpieczne dotarcie.
+
+00:13:22.460 --> 00:13:26.020
+Duplikat to zazwyczaj efekt ostrożności systemu, a nie błędu w Twoim zapytaniu.
+
+00:13:26.280 --> 00:13:28.200
+Warto pamiętać o jeszcze dwóch ograniczeniach.
+
+00:13:28.340 --> 00:13:32.500
+Przeszukiwanie każdej tabeli naraz jest wolne, dlatego wiedza, od czego zacząć, to prawdziwa umiejętność.
+
+00:13:32.720 --> 00:13:35.840
+Dzienny limit to z kolei twarde zatrzymanie, a nie delikatne hamowanie.
+
+00:13:35.840 --> 00:13:41.280
+Po jego osiągnięciu zbieranie danych ustaje do końca dnia, co oznacza, że nocny problem może pozostać całkowicie niezauważony.
+
+00:13:41.500 --> 00:13:43.700
+Dobrym pierwszym krokiem jest zacząć od małej skali.
+
+00:13:43.940 --> 00:13:49.660
+Wybierz jeden ważny system, włącz dla niego zbieranie danych i sprawdź, co faktycznie się pojawia, zanim otworzysz tamę dla całej reszty.
+
+00:13:49.840 --> 00:13:51.040
+Krótka wersja jest prosta.
+
+00:13:51.320 --> 00:13:53.260
+Dziennik to zapis czegoś, co się wydarzyło.
+
+00:13:53.420 --> 00:13:56.820
+Obszar roboczy to miejsce przechowywania tych rekordów, a tabele sortują je według typu.
+
+00:13:56.960 --> 00:14:00.700
+KQL to sposób zadawania pytań i nie musisz pisać żadnego kodu, aby z niego korzystać.
+
+00:14:00.700 --> 00:14:06.040
+Dwie decyzje, które faktycznie kształtują twój rachunek i poziom bezpieczeństwa, to co zbierasz i jak długo to przechowujesz.
+
+00:14:06.260 --> 00:14:08.820
+Zostaje więc jedno pytanie, nad którym warto się zastanowić.
+
+00:14:08.980 --> 00:14:12.800
+Gdzieś w twoim środowisku system już zapisuje wszystko, co robi, więc kto właściwie to czyta?
+
+00:14:12.980 --> 00:14:20.300
+Jeśli dzięki temu temat wydaje się mniej przytłaczający, zasubskrybuj M365FM, aby opanować narzędzia i sposób myślenia kształtujące przyszłość pracy.
