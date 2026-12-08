@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<h2>Copilot vs. RAG: Why Fast Answers Are Not Always Accurate Answers</h2>\n<p>Everyone wants quick answers, but in many organizations a quick answer that is wrong is worse than no answer at all. Microsoft 365 Copilot is fast, friendly and good at summarizing what you can already see. It is not designed to pull verified truth out of every corner of your company's knowledge. Retrieval Augmented Generation (RAG) is.</p>\n<p>This article explains where Copilot is enough, when you need your own knowledge pipeline, and why teams that get this decision wrong pay for it in rework, support tickets and lost trust.</p>\n\n<h2>What Large Language Models and Copilot Actually Do</h2>\n<p>Large language models (LLMs) speak fluently because they were trained on an ocean of public text. They learn patterns and predict the next word. They do not \"know\" things; they forecast likely text. That prediction is powerful for drafts, summaries, code sketches and cleaning up meeting notes.</p>\n<p>The weakness is your own, specific and messy information: an HR policy dated last year, a procurement form that changed last month, a baseline buried in a PDF on a forgotten SharePoint library. A plain LLM cannot see any of that. It only knows what you feed it at the moment you ask, not what was hidden away years ago or what changed yesterday.</p>\n<p>Copilot bridges part of that gap inside Microsoft 365. Think of it as a well-informed guide who can walk through Outlook, Teams, SharePoint and OneDrive. It reads what you are allowed to read, respects your permissions, drafts replies, writes meeting summaries and pulls up related files you already have rights to. Your identity controls the door, and your data stays within the tenant.</p>\n\n<h2>Where Copilot Shines: Everyday Work Inside Microsoft 365</h2>\n<p>Copilot is at its best in the daily flow of work. When your inbox is flooded, you need a clean summary. When a meeting is coming up, you want a short briefing built from files on your team site. When a document needs rewording, you want it in your own voice. All of this happens in Microsoft 365, with no custom data pipelines, no special retrieval logic and no extra tools.</p>\n<p>Typical strengths include:</p>\n<ul>\n<li>Turning cold emails into warm replies and rough notes into clean minutes</li>\n<li>Rewriting text in your tone, fixing spelling and trimming clutter</li>\n<li>Surfacing related documents from your OneDrive and SharePoint footprint</li>\n<li>Summarizing long chat threads into clear bullet points</li>\n</ul>\n<p>Sometimes \"good enough\" is exactly what you need: a passable draft, a summary to get your bearings, a quick check on what changed in a folder. Those are errands, not court cases, and Copilot handles errands well. One project manager used it to prepare for a call: 30 messages and four files went in, a one-page briefing with open items and decisions came out in under a minute, and she tweaked three lines.</p>\n\n<h2>The Limits of Copilot: When Speed Makes You Blind</h2>\n<p>Copilot is bound by your tenant's native graph and its own product surface. That is great for speed and governance, but the walls close in when you need cross-system truth, strict grounding or repeatable answers tied to versioned sources.</p>\n<p>Copilot cannot:</p>\n<ul>\n<li>Reach into ERP or CRM systems outside Microsoft 365, or old file shares that live beyond its reach</li>\n<li>Build a custom index across SharePoint, file shares, websites and business systems</li>\n<li>Let you tune chunk sizes for a complex SOP or run retrieval evaluations</li>\n<li>Force answers to be cited, or call a live API mid-answer to fetch a value</li>\n</ul>\n<p>It can retrieve what is visible in your Microsoft 365 footprint, which is useful but not surgical.</p>\n\n<h2>Common Mistakes: Treating Copilot as a Compliance Oracle</h2>\n<p>The most frequent error is expecting Copilot to know the shop-floor SOP, the onboarding maze and the footnote on device compliance from a PDF that never made it into the right library. People also ask it to reconcile ERP fields or explain a CRM status code that lives outside Microsoft 365, then blame the model when the answer is too generic. The tool is not at fault; it is a messenger working in a single district.</p>\n<p>One team asked Copilot to untangle a device hardening policy. The document was split across three PDFs: one outdated, one on a detail server, and one holding the only correct baseline. Copilot did its best with what it could see. The answer sounded right and was wrong. Service desk tickets spiked, effort was wasted and trust eroded.</p>\n<p>The pattern is consistent: asking Copilot about a policy that changed last month in a PDF it cannot see produces a smooth, generic and incorrect answer. You only notice the damage when the ticket queue swells.</p>\n\n<h2>What RAG Is and How the Pipeline Works</h2>\n<p>RAG is not a model trick; it is an information supply chain. The model has a short memory and limited prompts, so at query time you retrieve exactly the right chunks of data, hand them to the model and instruct it to answer only from them. The result is grounded output with evidence. When your data changes, you re-index. No retraining, no long cycles, just fresher information.</p>\n\n<h3>Retrieval: Build Your Private Library</h3>\n<p>You start with your real sources: PDFs, wikis, pages, tables, tickets, change logs and SOP folders. You do not throw them at a model. You process them: cut them into small, useful chunks, tag them with metadata (owner, version, date, system) and vectorize them. Embeddings turn text into numbers that capture intent, so meaning survives paraphrase even when the words do not match.</p>\n\n<h3>Augmentation: Package the Right Context</h3>\n<p>When a question arrives, it is converted into a vector and matched against the closest chunks in your index. You pull the most relevant ones and package them as context: not all your data, just the right fragments, dated and attributed. You add instructions: answer only from these pages, cite the source, and if it is not there, say you do not know.</p>\n\n<h3>Generation: A Grounded Answer With Receipts</h3>\n<p>Now the model speaks, but it stands on your sources rather than reaching for memory. The answer comes with citations instead of bluffing. If nothing matches, it says so, and hallucinations drop while trust rises.</p>\n\n<h2>Building a RAG Pipeline on Azure</h2>\n<p>Azure AI Foundry provides the scaffolding. You ingest data from SharePoint, web crawls, file shares and, via exports, databases. You split content with strategies that fit the format: headings matter for SOPs, and tables need careful parsing. You add metadata, then vectorize with embeddings and store the vectors in Azure AI Search or a compatible vector store. That is your index, searchable and ready the moment a question lands.</p>\n<p>At query time the retriever finds the best matches by meaning, not just keywords. You can also run hybrid search, combining semantic and text matching, because precision is critical. Retrieval strictness is a dial: loose retrieval finds more and invites noise, strict retrieval finds less and builds confidence. Set it according to your risk. You can also filter, for example by version, owner or region, so a question about a specific revision only draws on matching sources.</p>\n\n<h3>Guardrails and Measurement</h3>\n<p>Add a \"don't know\" behavior, cap answer length, require citations in the output and log which chunks were used. Track latency, hit rates and null results, because a pipeline you cannot measure is a pipeline you cannot trust. Azure AI Foundry also supplies identity through Entra, role-based access, versioned indexes, monitoring and responsible AI hooks, so you can trace why an answer said what it said.</p>\n\n<h2>Pitfalls When Building RAG</h2>\n<ul>\n<li><strong>Chunks too large:</strong> the model gets lost in sprawl.</li>\n<li><strong>Chunks too small:</strong> context shatters.</li>\n<li><strong>No metadata:</strong> you cannot filter between outdated and current.</li>\n<li><strong>Wrong embeddings for your language or domain:</strong> retrieval returns pretty but wrong passages.</li>\n<li><strong>No evaluation loop:</strong> nobody checks whether the top results actually answer the question.</li>\n</ul>\n<p>The deciding factor few people mention is the feedback loop. Let users flag bad answers, fix the chunk or source, and re-index. Quality rises and so does trust. RAG is a discipline, not a feature you switch on one Tuesday. Someone must own the pipeline, run evaluations weekly, keep sources current, measure retrieval hit rate, check top-k quality and track \"don't know\" responses to close gaps.</p>\n<p>Cost and complexity are manageable if you plan for them. Azure AI Search runs the index layer, and hybrid search helps accuracy. Embeddings are billed per 1,000 tokens, so batch at ingestion and re-embed only changed chunks. Model hosting depends on traffic and context size, so keep prompts lean and cite only what is needed. Storage is cheap; bad indexing is not, so plan your fields, filters and grounding rules up front.</p>\n\n<h2>Real-World Results: A Global Manufacturer</h2>\n<p>A global manufacturer with plants on three continents had 4,800 policy files scattered across SharePoint, old file servers and email attachments. Many were unlabeled, duplicated or outdated. Employees kept asking the same twelve questions about security, devices, onboarding and travel allowances. The service desk fielded twelve to fifteen of these hits a day, and each cost five to seven minutes of searching.</p>\n<p>Copilot helped with lightweight tasks, but the correct baseline sat in a PDF on a file share, the update lived in an unpublished wiki and a meeting note contradicted both. The consequences were wrong hardening steps, onboarding detours and exceptions issued against the wrong revision. The cost was rework, repeat tickets and risk.</p>\n<p>The team built a RAG solution on Azure AI Search. Sources were crawled, documents were split by heading and clause, tables were preserved and every chunk was tagged with owner, version, effective date, system and sensitivity. Embeddings and hybrid search followed, and a Teams agent became the front door. The retriever matched by meaning, filtered by version and owner and returned top passages with evidence. Strict prompt rules required citations and an honest \"I don't know.\"</p>\n<p>Answers took two seconds instead of seven minutes, and desk load fell by a third, not because answers were flashy but because they were consistent. Conflicting PDFs surfaced as warnings, owners were notified and fixing a source changed tomorrow's answers with no retraining loop. Users trusted the system because it was verifiable, and their reports of gaps made the library sharper.</p>\n\n<h2>Why RAG Wins on Trust and Accuracy</h2>\n<p>Speed without proof is theater, and tone is not truth. RAG makes citations the contract: when an answer points to a specific clause and revision owned by security, the debate ends. People stop arguing with each other and start checking the source.</p>\n<p>Quality also becomes measurable. You can test whether the top passages actually answered the question and fix chunks or tags when they did not. Compared with fine-tuning, RAG fits policy work better: policies and SOPs change, and with RAG the engine stays put while the fuel changes. You re-index changed sections instead of waiting on long model cycles. In that project, IT did not retrain a single model; it structured its data.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use Copilot for drafts, summaries, rewrites and quick lookups inside Outlook, Teams, SharePoint and OneDrive.</li>\n<li>Build a RAG pipeline when answers must be correct, cited and drawn from systems beyond Microsoft 365.</li>\n<li>Split documents by structure (headings, steps, clauses) and keep tables intact.</li>\n<li>Tag every chunk with owner, version, date, system and sensitivity so you can filter out outdated content.</li>\n<li>Use hybrid search and tune retrieval strictness to your risk level.</li>\n<li>Require citations and make \"I don't know\" an explicit, acceptable answer.</li>\n<li>Log used chunks and track latency, hit rates and null results.</li>\n<li>Let users flag bad answers, fix the source and re-index.</li>\n<li>Assign ownership and run evaluations regularly; RAG is a discipline, not a one-time setup.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Copilot is the runner for your Microsoft 365 streets: fast, local and respectful of your time. RAG is the librarian for your law: slower to set up, but built to deliver correct, cited and repeatable answers from every system you own. Use Copilot when the task is an errand inside its district, and build the pipeline when the stakes demand evidence. Speed matters, but in the end the truth wins.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building an Accurate RAG Knowledge Pipeline",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Ingest sources",
+     "text": "Collect PDFs, wikis, SharePoint, file shares and exports into your private library."
+    },
+    {
+     "kopf": "Chunk and tag",
+     "text": "Split by headings and clauses, keep tables, add owner, version, date and system metadata."
+    },
+    {
+     "kopf": "Vectorize and index",
+     "text": "Create embeddings and store them in Azure AI Search for fast, meaning-based retrieval."
+    },
+    {
+     "kopf": "Retrieve and filter",
+     "text": "Use hybrid search and filters by version or owner to fetch only the right chunks."
+    },
+    {
+     "kopf": "Answer with citations",
+     "text": "Instruct the model to answer only from sources, cite them, and say when it doesn't know."
+    },
+    {
+     "kopf": "Measure and improve",
+     "text": "Track hit rates and nulls, let users flag bad answers, fix sources and re-index."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between Microsoft 365 Copilot and RAG?",
+    "a": "Copilot is fast and works inside Microsoft 365, summarizing and drafting from content you can already access. RAG is a custom pipeline that retrieves verified, versioned chunks from any source and forces the model to answer only from them, with citations."
+   },
+   {
+    "q": "When is Microsoft 365 Copilot good enough?",
+    "a": "Copilot suits everyday errands inside Outlook, Teams, SharePoint and OneDrive: summarizing emails and chats, drafting replies, rewriting text in your tone, preparing meeting briefings and surfacing related files. A passable draft or quick overview is enough, so no custom pipeline is needed."
+   },
+   {
+    "q": "Why does Copilot sometimes give confident but wrong answers about company policies?",
+    "a": "Copilot only sees what is visible in your Microsoft 365 footprint. If the correct policy sits in a PDF on a file share or an unpublished wiki, it answers from outdated or incomplete sources, producing smooth, generic but incorrect responses that cause rework and support tickets."
+   },
+   {
+    "q": "How does a RAG pipeline produce accurate, trustworthy answers?",
+    "a": "RAG splits your documents into tagged chunks, indexes them as embeddings and retrieves the best matches at query time. The model answers only from those chunks, cites sources and says \"I don't know\" when nothing matches. Updating a source requires re-indexing, not retraining."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Copilot vs. RAG: Choosing the Right Tool",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Microsoft 365 Copilot",
+     "punkte": [
+      "Fast drafts, summaries and rewrites inside Outlook, Teams, SharePoint, OneDrive",
+      "Respects your permissions; data stays within the tenant",
+      "No custom pipelines or retrieval logic needed",
+      "Cannot reach ERP, CRM or file shares outside Microsoft 365",
+      "Cannot force citations or tune retrieval"
+     ]
+    },
+    "rechts": {
+     "titel": "RAG Pipeline",
+     "punkte": [
+      "Indexes SharePoint, file shares, websites and business systems",
+      "Answers grounded in your sources, with citations",
+      "Honest \"I don't know\" when nothing matches",
+      "Re-index changed sources instead of retraining a model",
+      "Slower to set up and needs an owner"
+     ]
+    }
+   },
+   {
+    "titel": "Manufacturer Case: What RAG Delivered",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "4,800",
+      "text": "policy files scattered across SharePoint, old file servers and email attachments"
+     },
+     {
+      "wert": "5–7 min",
+      "text": "of searching per question at the service desk before RAG"
+     },
+     {
+      "wert": "2 seconds",
+      "text": "to get a cited answer after the RAG solution went live"
+     },
+     {
+      "wert": "One third",
+      "text": "reduction in service desk load through consistent answers"
+     },
+     {
+      "wert": "Zero",
+      "text": "models retrained; IT only structured its data"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why can a plain large language model not answer questions about your company's current policies?",
+    "opts": [
+     "It only sees what you feed it at the moment you ask",
+     "It refuses to process documents containing internal company data",
+     "It can only read documents that were written in the past year",
+     "It requires a retrained model for every single new policy document"
+    ],
+    "a": 0,
+    "why": "The article states an LLM only knows what you provide when you ask, not what is hidden away or changed recently."
+   },
+   {
+    "q": "What went wrong when a team asked Copilot about a device hardening policy?",
+    "opts": [
+     "Copilot refused to answer because the PDFs were encrypted",
+     "Copilot saw only part of the sources and gave a plausible but wrong answer",
+     "Copilot translated the policy incorrectly into another language",
+     "Copilot answered correctly but users ignored the cited sources"
+    ],
+    "a": 1,
+    "why": "The policy was split across three PDFs, only one correct; Copilot's answer sounded right but was wrong, causing a ticket spike."
+   },
+   {
+    "q": "In a RAG pipeline, what is the purpose of tagging each chunk with metadata?",
+    "opts": [
+     "It makes the embeddings cheaper to calculate at ingestion",
+     "It automatically retrains the language model on new documents",
+     "It lets you filter out outdated content by version, owner or date",
+     "It increases the chunk size so the model keeps more context"
+    ],
+    "a": 2,
+    "why": "Metadata such as owner, version and date allows filtering, so questions about a specific revision draw only on matching sources."
+   },
+   {
+    "q": "How does RAG handle changing policies better than fine-tuning a model?",
+    "opts": [
+     "You re-index changed sections instead of waiting on long model cycles",
+     "You retrain the model weekly with the newest policy documents",
+     "You disable citations so outdated sources no longer appear in answers",
+     "You limit the model to answering only questions about old policies"
+    ],
+    "a": 0,
+    "why": "The article says the engine stays put while the fuel changes: changed sections are re-indexed, with no retraining needed."
+   }
+  ],
+  "h": "52a728e14d6f44b0"
+ }
+}

@@ -1,0 +1,1150 @@
+WEBVTT
+
+00:00:00.380 --> 00:00:02.720
+Katakanlah perusahaan Anda membutuhkan image Windows Server Standard.
+
+00:00:03.120 --> 00:00:05.140
+Cara lama biasanya dimulai dengan mesin virtual baru.
+
+00:00:05.660 --> 00:00:06.700
+Anda menginstal pembaraan Windows.
+
+00:00:07.180 --> 00:00:08.460
+Anda menambahkan aplikasi yang diharapkan penguat.
+
+00:00:08.820 --> 00:00:11.320
+Anda memasang agen pemantauan, mengubah berapa pengaturan,
+
+00:00:11.500 --> 00:00:13.400
+menerapkan aturan keamanan, menguji semuanya,
+
+00:00:13.620 --> 00:00:15.540
+menjalankan syscribe, lalu menangkap mesin tersebut sebagainya.
+
+00:00:15.700 --> 00:00:18.780
+Itu bisa berhasil, tetapi bergantung pada seseorang yang mengingat setiap langkah.
+
+00:00:19.720 --> 00:00:21.360
+Sepuluh bulan kemudian pembaraan Windows baru muncul.
+
+00:00:21.800 --> 00:00:22.940
+Seberatnya meminta aplikasi yang berbeda.
+
+00:00:23.360 --> 00:00:25.580
+Bagian keamanan ingin satu pengaturan registri diubah.
+
+00:00:25.960 --> 00:00:27.500
+Jadi seseorang mulai dari awal,
+
+00:00:30.000 --> 00:00:32.540
+dan beberapa langkah yang hanya ada di kepala seorang admin.
+
+00:00:33.240 --> 00:00:34.140
+Anda tahu bagaimana akhirnya?
+
+00:00:34.560 --> 00:00:37.880
+Dua image dengan nama yang sama bisa memiliki aplikasi, patch, dan pengaturan yang berbeda.
+
+00:00:38.480 --> 00:00:39.860
+Seseorang menguji sebelum menangkap,
+
+00:00:40.080 --> 00:00:42.180
+yang lain melewatkan langkah karena tenggat waktu yang ketat.
+
+00:00:42.440 --> 00:00:43.140
+Itu bukan masalah orang.
+
+00:00:43.440 --> 00:00:44.200
+Itu adalah masalah proses.
+
+00:00:44.620 --> 00:00:46.500
+Saya Mirko Peters dari MTK65FM,
+
+00:00:46.720 --> 00:00:49.400
+dan agar pengetahuan ini adalah tentang mengubah rutinitas buat tentang itu
+
+00:00:49.400 --> 00:00:50.700
+menjadi proses Azure yang dapat diulang.
+
+00:00:50.820 --> 00:00:53.280
+Pada akhirnya, Anda akan tahu apa yang dilakukan Azure Image Builder,
+
+00:00:53.380 --> 00:00:54.220
+apa yang tidak dilakukannya,
+
+00:00:54.220 --> 00:00:56.940
+dan mengapa itu membantu Anda membuat titik awal yang disetujui yang sama setiap saat.
+
+00:00:57.400 --> 00:00:58.960
+Jadi apa sebenarnya Azure Image Builder itu?
+
+00:00:58.960 --> 00:01:00.900
+Apa sebenarnya Azure Image Builder itu?
+
+00:01:01.740 --> 00:01:04.640
+Azure Image Builder adalah layanan Azure yang membuat image mesin virtual
+
+00:01:04.640 --> 00:01:06.720
+yang disesuaikan dari serangkaian instruksi yang Anda tentukan.
+
+00:01:07.420 --> 00:01:08.400
+Itu definisi sederhananya.
+
+00:01:09.680 --> 00:01:11.920
+Bayangkan laptop perusahaan yang sudah disiapkan oleh IT.
+
+00:01:12.520 --> 00:01:13.940
+Laptop tersebut sudah menginstall Windows,
+
+00:01:14.060 --> 00:01:15.100
+pengaturan keamanan yang tepat,
+
+00:01:15.220 --> 00:01:15.940
+alat yang disetujui,
+
+00:01:16.000 --> 00:01:17.880
+dan perangkat lunak yang tidak diinginkan sudah dihapus.
+
+00:01:18.800 --> 00:01:20.660
+Daripada menyiapkan setiap laptop secara manual,
+
+00:01:20.660 --> 00:01:22.920
+Anda membuat satu salin utama yang bisa Anda gunakan berulang.
+
+00:01:23.080 --> 00:01:24.780
+Image mesin virtual bekerja dengan sama.
+
+00:01:25.180 --> 00:01:27.600
+Ini adalah salin awal yang disiapkan untuk mesin virtual baru.
+
+00:01:27.600 --> 00:01:31.240
+Anda bisa mulai dengan image Windows atau Linux bersih dari Azure Marketplace.
+
+00:01:31.920 --> 00:01:34.100
+Itu bisa berupa Windows Server, Windows 11, Ubuntu,
+
+00:01:34.300 --> 00:01:35.740
+atau sistem operasi lain yang didukung.
+
+00:01:36.880 --> 00:01:39.340
+Anda juga bisa memulai dengan image yang sudah dibuat perusahaan Anda
+
+00:01:39.340 --> 00:01:42.140
+seperti image terkelola atau yang disimpan di Azure Compute Gallery.
+
+00:01:42.580 --> 00:01:43.800
+Jadi Anda tidak salah mulai dari nol.
+
+00:01:43.800 --> 00:01:47.240
+Mungkin organisasi Anda sudah memiliki image dasar Windows Server yang aman.
+
+00:01:48.060 --> 00:01:49.700
+Azure Image Builder bisa mulai dari sana,
+
+00:01:50.080 --> 00:01:51.840
+menerapkan rangkaian perubahan yang disetujui,
+
+00:01:52.040 --> 00:01:53.060
+dan membuat versi yang lebih baru.
+
+00:01:53.380 --> 00:01:56.020
+Atau mungkin Anda mulai dengan image Windows 11 terbaru dari Microsoft,
+
+00:01:56.220 --> 00:01:58.600
+dan menambahkan alat serta pengaturan standar perusahaan Anda.
+
+00:01:59.120 --> 00:02:00.300
+Bagaimanapun, idenya tetap.
+
+00:02:00.780 --> 00:02:01.940
+Anda mulai dengan sumber yang ketahui.
+
+00:02:02.260 --> 00:02:03.260
+Anda tentukan apa yang harus diubah.
+
+00:02:03.720 --> 00:02:04.740
+Azure membuat image baru.
+
+00:02:05.220 --> 00:02:07.320
+Banyak orang mendengar kata builder dan berasumsi bahwa
+
+00:02:07.320 --> 00:02:09.660
+alat ini membuat mesin virtual untuk pengguna atau aplikasi.
+
+00:02:10.160 --> 00:02:11.080
+Cara kerja tidak seperti itu.
+
+00:02:11.080 --> 00:02:13.360
+Karena image builder Anda membuat image terlebih dahulu.
+
+00:02:13.740 --> 00:02:15.240
+Nantinya Anda membuat 1 VM, 10 VM,
+
+00:02:15.340 --> 00:02:17.300
+atau grup yang lebih besar dari image yang sudah jadi tersebut.
+
+00:02:18.080 --> 00:02:19.680
+Jadi prosesnya dilakukan lebih awal,
+
+00:02:19.840 --> 00:02:23.220
+seperti menyiapkan salinan utama sebelum ada yang mulai membagikan salinannya.
+
+00:02:23.840 --> 00:02:25.300
+Perbedaan itu akan menghindari banyak kebingungan.
+
+00:02:25.960 --> 00:02:28.500
+Azure Image Builder juga menggunakan hash core packer di balik layar.
+
+00:02:29.180 --> 00:02:31.360
+Packer adalah alat yang mengotomatiskan pembuatan image.
+
+00:02:31.540 --> 00:02:34.440
+Tetapi Azure Image Builder menambahkan lapisan terkelola Azure di sekitar pekerjaan tersebut.
+
+00:02:35.180 --> 00:02:37.520
+Anda tidak perlu menjalankan dan memelihara server packer sendiri
+
+00:02:37.520 --> 00:02:38.660
+hanya untuk menggunakan layan ini.
+
+00:02:38.660 --> 00:02:41.200
+Azure menangani sebagian besar pekerjaan build sementara,
+
+00:02:41.320 --> 00:02:43.120
+sementara Anda fokus pada instruksi untuk image Anda.
+
+00:02:43.560 --> 00:02:45.140
+Anda tetap perlu menentukan apa yang Anda inginkan.
+
+00:02:45.700 --> 00:02:48.440
+Misalnya, Anda mungkin menginginkan image dengan pembaruan Windows terbaru,
+
+00:02:48.680 --> 00:02:51.720
+browser, akin pemantau, akin keamanan, dan beberapa pengaturan perusahaan.
+
+00:02:52.480 --> 00:02:54.760
+Alih-alih masuk dan melakukan pekerjaan itu secara manual setiap bulan,
+
+00:02:55.040 --> 00:02:57.720
+Anda menuliskan persyaratan tersebut sekali sebagai bagian dari build image.
+
+00:02:58.220 --> 00:03:00.440
+Kemudian instruksi yang sama dijalankan lagi pada build berikutnya.
+
+00:03:00.660 --> 00:03:03.260
+Itu berarti setiap VM baru dimulai dengan aplikasi yang sama,
+
+00:03:03.500 --> 00:03:06.000
+patch yang sama, pengaturan yang sama, dan dasar keamanan yang sama.
+
+00:03:06.000 --> 00:03:09.680
+Jika ada sesuatu yang perlu diubah, Anda memperbarui instruksi dan membangun image baru.
+
+00:03:09.840 --> 00:03:12.080
+Alih-alih berharap setiap administrator mengikuti daftar yang sama.
+
+00:03:12.300 --> 00:03:13.900
+Itulah alasan sebenarnya untuk mengutematiskan ini.
+
+00:03:14.220 --> 00:03:15.820
+Anda tidak hanya menghemat waktu sama pengaturan.
+
+00:03:16.160 --> 00:03:19.060
+Anda mengganti ingatan dan pekerjaan manual dengan proses yang bisa Anda ulang.
+
+00:03:19.660 --> 00:03:22.820
+Definisi ini membantu, tetapi bagian selanjutnya membuat keseluruhan layanan lebih mudah dipanggap.
+
+00:03:23.300 --> 00:03:25.220
+Build image memiliki beberapa blok penyusun sederhana,
+
+00:03:25.480 --> 00:03:26.820
+dan masing-masing memiliki tugas yang jelas.
+
+00:03:27.580 --> 00:03:29.200
+Lima blok penyusun dari sebuah build image.
+
+00:03:29.740 --> 00:03:32.860
+Mari kita bayangkan build image seperti menyiapkan kantor baru sebelum tim pindah ke dalamnya.
+
+00:03:32.860 --> 00:03:35.840
+Pertama, Anda membutuhkan kantor yang kosong adalah image sumber Anda.
+
+00:03:36.220 --> 00:03:39.440
+Sumber tersebut adalah titik awal bersih yang digunakan Azure Image Builder untuk proses build.
+
+00:03:39.820 --> 00:03:41.680
+Mungkin itu Windows Server untuk server aplikasi.
+
+00:03:42.080 --> 00:03:43.860
+Mungkin itu Windows 11 untuk lingkungan desktop.
+
+00:03:44.120 --> 00:03:45.700
+Atau mungkin Ubuntu untuk beban kerja Linux.
+
+00:03:46.240 --> 00:03:48.820
+Anda membeli sumber berdasarkan tugas yang perlu dilakukan oleh VMD Masjid.
+
+00:03:49.220 --> 00:03:51.360
+Misalnya tim server web mungkin memulai dengan Ubuntu.
+
+00:03:52.020 --> 00:03:54.160
+Aplikasi keuangan biasanya memerlukan Windows Server.
+
+00:03:54.700 --> 00:03:57.480
+Dan tim Azure Virtual Desktop kemungkinan akan memilih Windows 11.
+
+00:03:58.320 --> 00:04:02.140
+Sumber tersebut memberi Anda sistem operasi, tetapi belum berisi pengaturan perusahaan Anda.
+
+00:04:02.140 --> 00:04:06.440
+Anggap saja itu sebagai kantor kosong dengan dinding, pintu, listrik, dan jaringan sudah terpasang.
+
+00:04:07.160 --> 00:04:08.880
+Blok penyusun berikutnya adalah penyesuaian atau kustomisahan.
+
+00:04:09.160 --> 00:04:10.180
+Disinilah tim penyiap berperan.
+
+00:04:10.600 --> 00:04:15.160
+Anda memberikan skrip dan instruksi Azure Image Builder yang menjelaskan apa saja yang perlu ada di kantor sebelum orang raf.
+
+00:04:15.500 --> 00:04:18.440
+Satu skrip bisa menginstall aplikasi yang lain menerapkan pembaruan Windows.
+
+00:04:18.700 --> 00:04:21.160
+Atau menambahkan paket bahasa bagi pengguna di negara tertentu.
+
+00:04:21.840 --> 00:04:26.140
+Anda juga bisa menginstall agen pemantauan agar tim operasional Anda dapat melihat apakah VM dalam kondisinya.
+
+00:04:26.140 --> 00:04:30.660
+Anda mungkin menambahkan agen keamanan yang memeriksa ancaman atau menerapkan pengaturan keamanan.
+
+00:04:30.760 --> 00:04:36.500
+Seperti mematikan protokol lama, mengatur zona waktu perusahaan, menghapus perangkat lunak yang tidak diinginkan, atau menambahkan seri tipikat yang diperlukan.
+
+00:04:36.940 --> 00:04:37.580
+Urutannya sangat penting.
+
+00:04:38.060 --> 00:04:41.060
+Jika aplikasi memerlukan fitur Windows tertentu, install fitur tersebut terlebih dahulu.
+
+00:04:41.700 --> 00:04:45.900
+Jika pengaturan keamanan menghalangi penginstall, tambahkan aplikasi tersebut sebelum menerapkan pengaturan itu.
+
+00:04:46.760 --> 00:04:50.800
+Azure Image Builder menjalankan kustomisasi Anda sesuai urutan yang Anda tetapkan, jadi instruksi gambar.
+
+00:04:50.800 --> 00:04:52.620
+Harus dibaca seperti daftar kerja yang logis.
+
+00:04:53.060 --> 00:04:55.860
+Dan disinilah orang sering mencoba memasukkan semuanya ke dalam satu skrip raksasa.
+
+00:04:56.360 --> 00:04:58.340
+Hal itu biasa menjadi sulit untuk diuji dan untuk diperbaiki.
+
+00:04:58.800 --> 00:05:01.820
+Grab yang lebih kecil bekerja lebih baik karena setiap skrip memiliki satu tugas yang jatuh.
+
+00:05:01.920 --> 00:05:06.920
+Satu skrip menginstall agen pemantauan yang lain menerapkan pengaturan keamanan yang ketiga memeriksa keberadaan aplikasi yang diperlukan.
+
+00:05:07.260 --> 00:05:12.340
+Saat terjadi kegagalan, Anda bisa melihat bagian mana yang perlu diperbaiki tanpa harus membaca ratusan baris kode yang tidak relevan.
+
+00:05:12.940 --> 00:05:15.100
+Setelah tim penyiap selesai, Anda memerlukan pemeriksaan.
+
+00:05:15.440 --> 00:05:15.980
+Telah validasi.
+
+00:05:15.980 --> 00:05:19.920
+Validasi berarti memeriksa gambar yang sudah selesai sebelum tim lain mulai menggunakannya.
+
+00:05:20.600 --> 00:05:24.420
+Mungkin Anda menguji apakah aplikasi berhasil diinstal atau memastikan suatu layanan berjalan.
+
+00:05:24.960 --> 00:05:27.700
+Mungkin Anda memeriksa apakah pengaturan keamanan memiliki nilai yang diharapkan.
+
+00:05:27.960 --> 00:05:28.600
+Intinya sederhana.
+
+00:05:29.100 --> 00:05:32.120
+Jangan menerbitkan gambar hanya karena penginstallan tidak melaporkan adanya kesalahan.
+
+00:05:32.520 --> 00:05:34.760
+Menginstall bisa selesai meskipun aplikasi tetap gagal dibuka.
+
+00:05:35.160 --> 00:05:36.220
+Pemerukan proses mulai ulang.
+
+00:05:36.800 --> 00:05:39.080
+Pengaturan bisa diterapkan dengan cara yang berbeda dari yang Anda harapkan.
+
+00:05:39.580 --> 00:05:43.080
+Validasi memberi Anda kesempatan untuk menangkap masalah tersebut saat masih dalam satu build.
+
+00:05:43.080 --> 00:05:45.980
+Alih-alih menemukannya setelah banyak VM baru dijalankan dari gambar tersebut.
+
+00:05:46.600 --> 00:05:47.520
+Bayangkan kembali kantor bank.
+
+00:05:47.920 --> 00:05:50.880
+Perebutan sudah di tempatnya, komputer terhubung, dan pintu terkunci.
+
+00:05:51.580 --> 00:05:55.180
+Sebelum karyawan pindah, seseorang memeriksa lampu, layar ruang rapat, dan kartu akses.
+
+00:05:55.800 --> 00:05:57.940
+Pemeriksaan itu menghindari hari pertama yang buruk bagi orang lain.
+
+00:05:58.440 --> 00:06:00.660
+Setelah gambar loss validasi, gambar tersebut butuh tempat penyimpan.
+
+00:06:01.540 --> 00:06:02.180
+Tua distribusi.
+
+00:06:03.080 --> 00:06:06.580
+Azure Image Builder dapat menerbitkan gambar yang sudah selesai ke Azure Compute Gallery
+
+00:06:06.580 --> 00:06:08.680
+sebagai gambar terkelua atau sebagai file VHD.
+
+00:06:08.680 --> 00:06:14.200
+VHD adalah file hard disk virtual yang berguna saat Anda memerlukan file gambar untuk penggunaan lain yang didukung.
+
+00:06:14.240 --> 00:06:17.180
+Bagi sebagian besar tim yang membangun gambar untuk penyebaran VM Azure Regular,
+
+00:06:17.300 --> 00:06:19.420
+Azure Compute Gallery adalah tempat penyimpanan yang lazim digunakan.
+
+00:06:19.660 --> 00:06:22.640
+Anggap saja ini sebagai ruang arsip yang menyimpan cetak biru kantor yang disetujui.
+
+00:06:23.120 --> 00:06:25.740
+Orang tidak masuk begitu saja dan mengambil sketsa acak dari meja sesuatu.
+
+00:06:26.000 --> 00:06:28.120
+Mereka menggunakan cetak biru yang disetujui dari ruang arsip.
+
+00:06:28.120 --> 00:06:30.360
+Citra terkelola, manajer image, mungkin masih berfungsi.
+
+00:06:30.660 --> 00:06:34.700
+Untuk kasus yang lebih sederhana, tetapi galeri memberi Anda tempat yang lebih terorganisir untuk menyimpan keluarga citra naris.
+
+00:06:34.700 --> 00:06:39.440
+Kita akan membahasnya lebih lanjut sebentar lagi, karena hal itu mengubah cara tim berbagi citra diberbagi citra dibebankan.
+
+00:06:39.600 --> 00:06:41.060
+Blok bangunan terakhir adalah pembuatan versi.
+
+00:06:41.420 --> 00:06:42.880
+Setiap build baru harus membuat versi baru.
+
+00:06:43.280 --> 00:06:45.420
+Kedengarannya kecil, tetapi ini mengubah cara Anda mengelar risiko.
+
+00:06:45.820 --> 00:06:51.340
+Misalkan citra Anda dari bulan April berisi pembarang Windows, pembarang browser, dan versi 4.2 dari agen perusahaan.
+
+00:06:51.960 --> 00:06:55.420
+Citra bulan Mei Anda menyertakan set patch berikutnya dan versi 4.3 dari agen tersebut.
+
+00:06:55.860 --> 00:06:59.460
+Dengan versi, Anda dapat mengetahui dari rilis mana sebuah VM berasal dan kapan mulai digunakan.
+
+00:06:59.860 --> 00:07:01.360
+Anda juga menyebabkan catatan perubahan yang cerah.
+
+00:07:01.360 --> 00:07:06.060
+Jika pembarang merikasi baru menimbulkan masalah, Anda dapat memilih versi yang disetujui sebelumnya saat Anda melakukan investasi.
+
+00:07:06.180 --> 00:07:10.340
+Tanpa versi, tim seringkali menimpa satu-satunya citra yang mereka miliki lalu kesulitan mencari tahu apa yang buruk.
+
+00:07:10.680 --> 00:07:11.980
+Jadi proses lengkapnya ternyata seperti ini.
+
+00:07:12.420 --> 00:07:17.380
+Pedi kantor kosong, kirim tim penyiapan, periksa ruangnya sudah selesai, simpan cetak biru yang disetujui agar dapat digunakan,
+
+00:07:17.720 --> 00:07:21.000
+lalu beri label pada setiap revisi yang disetujui yang merupakan build citra yang dapat diulang.
+
+00:07:21.680 --> 00:07:26.740
+Selanjutnya, mari kita ikuti satu citra dari titik awal Microsoft yang bersih hingga menjadi standar perusahaan yang dapat digunakan berulang kali.
+
+00:07:26.740 --> 00:07:28.940
+Jadi, apa yang terjadi di balik layar?
+
+00:07:29.800 --> 00:07:31.900
+Sejauh ini, kita telah melihat bagian-bagian dari build citra.
+
+00:07:32.180 --> 00:07:34.700
+Sekarang mari kita lihat apa yang sebenarnya dilakukan Azure saat Anda menekan.
+
+00:07:35.080 --> 00:07:36.400
+Semuanya dimulai dengan templat citra.
+
+00:07:36.740 --> 00:07:39.320
+Anggap templat tersebut sebagai lembar instruksi untuk satu pekerjaan.
+
+00:07:39.580 --> 00:07:42.660
+Templat ini memberitahu Azure di mana harus memulai pekerjaan apa yang harus dilakukan,
+
+00:07:42.820 --> 00:07:46.400
+kemana citra yang sudah selesai harus pergi, dan siapa yang diizinkan mengakses sumber yang diperlukan selama proses tersebut.
+
+00:07:46.540 --> 00:07:47.700
+Templat tersebut mencakup citra sumber.
+
+00:07:48.060 --> 00:07:52.180
+Templat ini juga mencantumkan penyesuaian seperti script power cell untuk Windows atau script cell untuk Linux.
+
+00:07:52.180 --> 00:07:56.780
+Templat ini dapat menyertakan pengaturan build seperti lokasi dan jaringan yang harus digunakan Azure saat membuat citra.
+
+00:07:57.240 --> 00:07:58.840
+Kemudian, templat ini menyebutkan tujuannya.
+
+00:07:58.960 --> 00:08:00.440
+Mungkin versi citra Azure Compute Gallery.
+
+00:08:01.040 --> 00:08:02.980
+Ada juga identitas yang dilampirkan pada templat tersebut.
+
+00:08:03.300 --> 00:08:05.360
+Bagian ini mungkin terdengar teknis, tetapi idenya sederhana.
+
+00:08:05.760 --> 00:08:08.020
+Azure memerlukan izin untuk melakukan pekerjaan di lingkungan.
+
+00:08:08.400 --> 00:08:11.520
+Azure perlu membaca file dari penyimpanan, membuat sumber daya build sementara,
+
+00:08:11.820 --> 00:08:15.480
+menggunakan jaringan saat Anda menyediakannya, dan menulis citra yang sudah selesai ketujuannya.
+
+00:08:16.200 --> 00:08:17.780
+Identitas itulah yang mengontrol izin tersebut.
+
+00:08:18.120 --> 00:08:21.080
+Anggap identitas terkelola, manajer identiti sebagai manajer resepsionis untuk proses.
+
+00:08:22.180 --> 00:08:26.440
+Anda datang dan meminta izin untuk masuk ke gedung, mengambil paket, atau mengakses ruangan terbatas.
+
+00:08:27.080 --> 00:08:29.340
+Meja resepsionis memeriksa siapa mereka dan apa saja yang diizinkan.
+
+00:08:29.780 --> 00:08:32.620
+Identitas terkelola, manajer identiti melakukan pekerjaan yang sama untuk sumber daya.
+
+00:08:33.020 --> 00:08:35.300
+Alih-halih menaruh nama pengguna dan kata sandi dalam skrip,
+
+00:08:35.440 --> 00:08:38.100
+Anda memberikan identitas terkelola akses yang tepat melalui peran Azure.
+
+00:08:38.780 --> 00:08:41.100
+Identitas ini dapat membaca berkas penginstal yang diperlukan,
+
+00:08:41.240 --> 00:08:44.300
+membuat sumber daya sementara untuk build, dan memublikasikan hasilnya ke galeri.
+
+00:08:44.820 --> 00:08:46.700
+Identitas ini memiliki akses yang memang diperlukan.
+
+00:08:46.700 --> 00:08:49.760
+Hal itu membatasi kerusakan jika skrip salah atau sebuah akun diserhana.
+
+00:08:49.760 --> 00:08:53.560
+Proses build gambar tidak perlu izin untuk mengandalkan setiap sumber daya dalam langat.
+
+00:08:54.000 --> 00:08:56.340
+Dia hanya membutuhkan izin yang cukup untuk menyelesaikan tugas yang diberi.
+
+00:08:56.780 --> 00:09:00.300
+Setelah Azure menerima template, Azure membuat sumber daya sementara untuk proses build.
+
+00:09:00.940 --> 00:09:02.540
+Salah satunya adalah mesin virtual sementara.
+
+00:09:02.840 --> 00:09:04.940
+VM ini bukanlah server yang nantinya akan dijalankan oleh pengguna Anda.
+
+00:09:05.660 --> 00:09:07.860
+Ini adalah bengkel tempat Azure menyiapkan gambar tersebut.
+
+00:09:08.560 --> 00:09:11.620
+Azure juga membuat sumber daya pendukung seperti disk, bagian jaringan,
+
+00:09:11.620 --> 00:09:13.740
+dan penyimpanan yang digunakan selama build.
+
+00:09:14.420 --> 00:09:19.060
+Anda mungkin melihat sumber daya ini muncul di grup sumber daya staging yang bisa mengejutkan bagi pengguna baru.
+
+00:09:19.060 --> 00:09:25.080
+Mereka membuat satu template gambar, lalu tiba-tiba melihat VM, disk, sumber daya jaringan, dan akun penyimpanan.
+
+00:09:25.560 --> 00:09:26.480
+Tidak ada yang salah dengan hal itu.
+
+00:09:26.700 --> 00:09:30.340
+Azure membutuhkan VM nyata untuk menginstal perangkat lunak, menjalankan pembaruan, dan menerapkan.
+
+00:09:30.740 --> 00:09:34.240
+VM sementara memberi Azure tempat untuk melakukan pekerjaan itu tanpa mengubah gambar sumberan.
+
+00:09:34.840 --> 00:09:35.980
+Kemudian instruksi mulai dijalankan.
+
+00:09:36.640 --> 00:09:39.040
+Azure menjalankan skrip Anda sesuai urutan yang Anda tetapkan di tempat.
+
+00:09:39.040 --> 00:09:45.040
+Skrip pertama mungkin menginstal perambahan perusahaan, berikutnya mungkin menginstal agen keamanan, dan lainnya mungkin menjalankan pembaruan Windows.
+
+00:09:45.040 --> 00:09:51.120
+Skrip selanjutnya bisa menghapus aplikasi bawaan yang tidak diinginkan perusahaan atau menerapkan pengaturan yang memblokir protokol keamanan lama.
+
+00:09:51.580 --> 00:09:52.580
+Urutan adalah bagian dari Zen.
+
+00:09:52.980 --> 00:09:56.240
+Misalkan agen keamanan membutuhkan pembaruan Windows terbaru agar dapat terinstal dengan benar.
+
+00:09:56.580 --> 00:09:59.940
+Skrip pembaruan Anda harus berjalan terlebih dahulu, atau mungkin penginstal mengaksa untuk memulai.
+
+00:10:00.100 --> 00:10:04.500
+Drip Anda berikutnya harus menunggu hingga mesin kembali aktif dan memanfirmasi bahwa langkah sebelumnya telah sesuai.
+
+00:10:04.500 --> 00:10:07.500
+Itulah sebabnya skrip gambar harus dapat diprediksi dan sepenuhnya otomatis.
+
+00:10:07.780 --> 00:10:09.840
+Sebuah skrip yang munggu jendela dan menunggu seseorang untuk mengeklik.
+
+00:10:10.360 --> 00:10:11.820
+Selanjutnya dapat menghentikan seluruh proses.
+
+00:10:12.360 --> 00:10:14.260
+VM sementara tidak memiliki siapapun yang duduk di panik.
+
+00:10:14.560 --> 00:10:18.740
+Gunakan opsi instalasi senyap, tunggu perintah selesai, dan kembalikan hasil keberhasilan atau kegagalan yang selesai.
+
+00:10:18.860 --> 00:10:19.880
+Bayangkan sebuah bulanan yang sedana.
+
+00:10:20.560 --> 00:10:22.980
+Anda memulai dengan gambar sumber Windows Server yang terbaru.
+
+00:10:23.620 --> 00:10:27.060
+Build tersebut menginstal pembaruan Windows bulanan, memperbarui browser yang disetujui,
+
+00:10:27.200 --> 00:10:29.420
+serta menginstal atau memperbarui agen keamanan perusahaan.
+
+00:10:29.420 --> 00:10:32.380
+Kemudian sistem menerapkan pengaturan perusahaan yang seharusnya ada di step-step.
+
+00:10:32.740 --> 00:10:33.480
+Anda membuat diseksi saja.
+
+00:10:33.780 --> 00:10:37.860
+Setelah itu, setiap VM baru yang dibuat dari gambar tersebut sudah memiliki perubahan tersebut.
+
+00:10:38.500 --> 00:10:40.520
+Anda tidak perlu menunggu setiap VM mengunduh pembaruan yang sama.
+
+00:10:41.100 --> 00:10:44.300
+Anda tidak perlu mengulangi instalasi agen keamanan 10 atau 100 kali.
+
+00:10:44.920 --> 00:10:46.580
+Persiapan dilakukan sebelum VM tersebut ada.
+
+00:10:47.420 --> 00:10:50.640
+Setelah skrip selesai, Azure menyiapkan VM yang sudah jadi untuk menjadi sebuah gambar.
+
+00:10:50.840 --> 00:10:54.440
+Untuk Windows, proses tersebut mencakup generalisasi yang sering disebut sysprek.
+
+00:10:55.000 --> 00:10:57.940
+Generalisasi menghapus detail yang hanya berkaitan dengan mesin sementara tersebut.
+
+00:10:57.940 --> 00:11:03.140
+Nama VM identitas khusus mesin dan detail lokal serupa sebaiknya tidak disaling ke setiap VM di masa mendatang.
+
+00:11:03.580 --> 00:11:04.560
+Anda menginginkan titik awal yang bersih.
+
+00:11:04.880 --> 00:11:08.340
+Jika tidak, VM baru bisa muncul dengan bagian dari mesin build sementara yang masih menempel.
+
+00:11:09.260 --> 00:11:12.140
+Generalisasi memungkinkan setiap VM baru membentuk identitasnya sendiri saat dimulai.
+
+00:11:12.800 --> 00:11:17.980
+Setelah kerjaan itu berhasil, Azure mengambil VM yang telah disiapkan dan memplikasikan salinan akhirnya ke tujuan yang Anda pilih.
+
+00:11:18.680 --> 00:11:21.800
+Kemudian, VM build sementara dan sebagian besar sumber daya pendukung akan dihapus.
+
+00:11:22.480 --> 00:11:24.660
+Ruang kerja build menghilang karena Anda tidak lagi memerlukannya.
+
+00:11:25.020 --> 00:11:25.800
+Gambar tersebut tetap aduk.
+
+00:11:25.800 --> 00:11:28.900
+A juga menyimpan informasi build yang dapat Anda tinjau termasuk log.
+
+00:11:29.560 --> 00:11:35.480
+Jika penginstal aplikasi gagal atau langkah validasi melaporkan masalah, log tersebut menunjukkan di mana build berhenti dan apa yang dilaporkan skrip.
+
+00:11:35.940 --> 00:11:41.260
+Hal ini membuat pembangunan gambar lebih mudah diselidiki daripada proses manual, di mana seseorang hanya ingat bahwa itu berhasil bulan lalu.
+
+00:11:42.020 --> 00:11:43.340
+Jadi tempat menjelaskan pekerjaannya.
+
+00:11:43.820 --> 00:11:45.220
+Azure membuat bengkel sementara.
+
+00:11:45.880 --> 00:11:48.120
+Identitas terkelola hanya membuka akses yang diperlukan oleh proses.
+
+00:11:48.460 --> 00:11:52.820
+Skrip menyiapkan mesin, Azure menggeneralisasinya, dan gambar akhir dipublikasikan.
+
+00:11:52.820 --> 00:12:00.820
+Namun, gambar akhir hanya berguna jika orang dapat menemukan rilis yang tepat, menggunakannya di wilayah Azure yang benar, dan kembali ke rilis sebelumnya saat rilis sebelumnya saat rilis sebelumnya saat rilis sebelumnya saat rilis sebelumnya saat rilis sebelumnya.
+
+00:12:02.120 --> 00:12:03.980
+Azure Compute Gallery, pustaka gambar.
+
+00:12:04.740 --> 00:12:07.940
+Jadi setelah Azure Image Builder menyelesaikan pekerjaannya, Anda merupakan tempat untuk menyimpan hasil.
+
+00:12:08.220 --> 00:12:09.700
+Tempat itu adalah Azure Compute Gallery.
+
+00:12:10.380 --> 00:12:14.700
+Banyak orang memperlakukannya seperti folder penyimpanan untuk VM, tetapi sebenarnya lebih dari itu.
+
+00:12:14.700 --> 00:12:21.820
+Anggaplah ini sebagai pustaka perusahaan untuk gambar yang disetujui, lengkap dengan nama, rilis, salinan regional, dan riwayat yang jelas tentang apa yang harus dideploy.
+
+00:12:22.680 --> 00:12:26.340
+Mari kita bahas perbedaan antara folder bernama gambar akhir dan sistem pustaka yang layak.
+
+00:12:26.980 --> 00:12:32.480
+Di dalam folder, Anda mungkin menemukan file bernama final, final 2, final baru, dan benar-benar final, sehingga tidak ada yang yakin untuk memilih salah satu.
+
+00:12:32.480 --> 00:12:39.900
+Perpustakaan memberikan label yang jelas untuk setiap item dan menyatukan edisi yang berbeda, dan Azure Compute Gallery bekerja dengan cara yang sama untuk gambar VM Anda.
+
+00:12:40.320 --> 00:12:43.460
+Bagian pertama adalah definisi gambar yang seperti nama untuk keluarga gambar.
+
+00:12:43.880 --> 00:12:46.540
+Definisi ini menjelaskan jenis gambar yang Anda kelola, bukan satu build spesifik.
+
+00:12:47.200 --> 00:12:54.580
+Misalnya, Anda dapat membuat definisi gambar bernama desktop Windows 11 yang disetujui, dan definisi tersebut memberitahu orang-orang jenis gambar apa yang mereka lihat.
+
+00:12:55.120 --> 00:13:00.160
+Definisi ini bisa menjelaskan gambar Windows 11 untuk Azure Virtual Desktop atau gambar Windows Server untuk layanan aplikasi internal.
+
+00:13:00.160 --> 00:13:04.860
+Begini intinya, definisi tetap ada seiring berjalannya waktu bahkan saat Anda merilis build yang lebih baru.
+
+00:13:05.260 --> 00:13:09.020
+Di bawah definisi tersebut, Anda membuat versi gambar, di mana setiap versi adalah satu rilis yang tepat.
+
+00:13:09.880 --> 00:13:16.440
+Build bulan April Anda mungkin menyertakan pembaruan Windows bulan itu, versi browser saat ini, dan akin perusahaan yang disetujui, dan itu menjadi satu versi.
+
+00:13:17.180 --> 00:13:19.980
+Build bulan Mei Anda menjadi versi lain di bawah definisi gambar yang sama.
+
+00:13:20.480 --> 00:13:21.800
+Jadi definisi adalah nama keluarganya.
+
+00:13:22.180 --> 00:13:23.840
+Versi adalah salinan spesifik yang Anda sebarkan.
+
+00:13:24.240 --> 00:13:28.400
+Misalnya ini menjaga semuanya, tetap jelas ketika seseorang mengajukan pertanyaan sederhana gambar mana yang kita gunakan.
+
+00:13:28.400 --> 00:13:35.160
+Dan Anda dapat menjawab dengan definisi gambar dan versi yang tepat, yang jauh lebih baik daripada mengatakan kita menggunakan yang terbaru, terutama ketika masalah muncul nantinya.
+
+00:13:35.740 --> 00:13:39.200
+Sekarang, galeri juga membantu ketika VM Anda berada di lebih dari satu wilayah Azure.
+
+00:13:40.040 --> 00:13:44.900
+Bayangkan tim utama Anda menyebarkan VM di Eropa Barat, sementara tim lain menyebarkan gambar standar yang sama di Eropa Utara.
+
+00:13:45.660 --> 00:13:48.340
+Anda tidak ingin menunggu gambar besar berpindah antar wilayah saat itu dulu.
+
+00:13:48.740 --> 00:13:49.800
+Anda perlu membangun banyak VM.
+
+00:13:49.800 --> 00:13:55.080
+Sebaliknya, karena Compit Gallery, Anda dapat mereplikasi versi gambar ke wilayah tempat Anda berencana menggunakannya.
+
+00:13:55.200 --> 00:13:59.420
+Artinya, Azure menempatkan salinan versi gambar yang disetujui tersebut lebih dekat ke beban kerja yang membutuhkannya.
+
+00:13:59.820 --> 00:14:01.900
+Itu membantu dalam hal kecepatan tetapi juga membantu melakukan cara.
+
+00:14:02.380 --> 00:14:06.640
+Jika Anda tahu penyebaran besar akan datang di wilayah lain, Anda dapat memastikan versi gambar sudah ada di sana,
+
+00:14:06.860 --> 00:14:10.880
+sehingga proses penyebaran dapat menggunakan salinan lokal daripada bergantung pada transfer minute terakhir.
+
+00:14:11.760 --> 00:14:12.680
+Jumlah replika juga penting.
+
+00:14:13.160 --> 00:14:16.300
+Replika adalah salinan lain yang tersedia dari versi gambar di dalam suatu wilayah.
+
+00:14:16.300 --> 00:14:21.300
+Saat Anda menyebarkan banyak VM secara bersamaan, Azure memerlukan kapasitas gambar yang cukup untuk menyediakannya.
+
+00:14:21.900 --> 00:14:24.900
+Penyebaran kecil mungkin memerlukan sangat sedikit tetapi kumpulan host yang besar,
+
+00:14:25.020 --> 00:14:27.520
+peristiwa scale-out, atau latihan pemulihan mungkin memerlukan lebih banyak.
+
+00:14:28.100 --> 00:14:32.200
+Jadi, Anda memilih jumlah replika berdasarkan berapa banyak VM yang Anda harapkan untuk dibuat sekaligus.
+
+00:14:32.780 --> 00:14:35.800
+Ini adalah salah satu detail yang tidak diperhatikan orang sampai penyebaran melambat.
+
+00:14:36.360 --> 00:14:38.560
+Ada alasan lain mengapa versi gambar penting, yaitu rollback.
+
+00:14:39.120 --> 00:14:41.600
+Katakanlah Anda menerbitkan versi image baru dengan pembaruan pram.
+
+00:14:41.800 --> 00:14:44.780
+Pengujian terlihat lancar, namun pengguna kemudian mendapati aplikasi bisnis
+
+00:14:44.780 --> 00:14:46.460
+tidak lagi berfungsi dengan rilis pram tersebut.
+
+00:14:46.760 --> 00:14:48.620
+Anda tidak perlu membangun ulang image selama dari ingatan.
+
+00:14:49.080 --> 00:14:52.460
+Anda dapat memilih versi image sebelumnya yang sudah teruji untuk deployment berikutnya
+
+00:14:52.460 --> 00:14:56.220
+saat menyelidiki versi baru, memberikan tim cara kembali yang terkendali daripada perbaikan yang terburu-buru.
+
+00:14:57.200 --> 00:15:00.320
+Managed image mungkin berguna untuk kasus penggunaan lokal yang sederhana,
+
+00:15:00.600 --> 00:15:04.280
+tetapi Azure Compute Gallery menambahkan komponen penting seiring bertambahnya penggunaan
+
+00:15:04.280 --> 00:15:06.560
+seperti keluarga image, versi replikasi regional,
+
+00:15:06.560 --> 00:15:09.740
+serta penggunaan kembali yang lebih luas di berbagai tim dan deployment dan deployment.
+
+00:15:10.460 --> 00:15:14.500
+Ini mengubah image yang sudah jadi menjadi sesuatu yang dapat diidentifikasi, dibagikan, dan digunakan orang yang bersai diri.
+
+00:15:15.200 --> 00:15:16.960
+Proses ini terdengar rapi di atas kertas,
+
+00:15:17.140 --> 00:15:21.600
+tetapi di lingkungan nyata, kegagalan biasanya terjadi pada izin, jaringan, kebijakan, dan skrip,
+
+00:15:21.880 --> 00:15:24.540
+bukan pada image itu sendiri, bagian yang biasanya bermasalah.
+
+00:15:25.280 --> 00:15:28.560
+Sebagian besar masalah Azure Image Builder tidak berasal dari konsep image itu sendiri.
+
+00:15:29.000 --> 00:15:30.460
+Masalah tersebut muncul dari koneksi di sekitar.
+
+00:15:30.860 --> 00:15:32.300
+Biasanya berada di urutan pertama dan draft-an.
+
+00:15:32.660 --> 00:15:37.060
+Managed Identity memerlukan izin untuk membuat sumber daya sementara yang digunakan selama build,
+
+00:15:37.300 --> 00:15:41.800
+serta izin untuk membaca file yang diperlukan dan menerbitkan image jadi ketujuan yang Anda pilih.
+
+00:15:41.800 --> 00:15:45.140
+Namun, jangan berikan akses luas hanya karena build gagal.
+
+00:15:45.400 --> 00:15:47.880
+Berikan akses yang diperlukan untuk tugasnya saja dan tidak lebih.
+
+00:15:48.420 --> 00:15:51.340
+Jika perlu menerbitkan ke Azure Compute Gallery, berikan akses yang tepat di sana.
+
+00:15:52.020 --> 00:15:56.620
+Jika perlu membaca installer dari akun penyimpanan, berikan akses baca ke lokasi penyimpanan tersebut.
+
+00:15:56.620 --> 00:16:00.420
+Identitas build tidak boleh menjadi akun dengan akses penuh untuk langganan Anda.
+
+00:16:00.920 --> 00:16:02.300
+Akses jaringan adalah masalah umumnya.
+
+00:16:03.120 --> 00:16:06.420
+VM build sementara perlu menjangkau hal-hal yang diandalkan oleh instruksi Anda,
+
+00:16:06.680 --> 00:16:10.460
+termasuk lokasi skrip, penginstal aplikasi, Windows Update, sumber paket Linux,
+
+00:16:10.600 --> 00:16:12.860
+atau layanan Azure yang digunakan selama build.
+
+00:16:13.900 --> 00:16:18.280
+Bisa terlihat sempurna di atas kertas namun tetap gagal karena VM tidak dapat menjangkau alamat tersebut.
+
+00:16:18.940 --> 00:16:20.860
+Hal ini sering terjadi di lingkungan yang terkunci ketat.
+
+00:16:20.860 --> 00:16:26.280
+VM perusahaan Anda yang biasa mungkin menggunakan proxy, rute pribadi, atau aturan firewall yang tidak digunakan oleh VM build.
+
+00:16:26.800 --> 00:16:28.600
+Jadi sebelum memulai, acukan pertanyaan sederhana.
+
+00:16:29.300 --> 00:16:32.860
+Dari jaringan build, bisakah VM sementara menjangkau setiap tempat yang dibutuhkan image ini?
+
+00:16:33.280 --> 00:16:34.880
+Penyimpanan pribadi memerlukan pertimbangan api.
+
+00:16:34.960 --> 00:16:39.900
+Anda mungkin menyimpan installer, sertifikat, dan skrip di akun penyimpanan pribadi yang merupakan tindakan bijak.
+
+00:16:40.280 --> 00:16:42.880
+Namun build tetap memerlukan cara resmi untuk menjangkau file-file tersebut.
+
+00:16:43.340 --> 00:16:45.360
+Jangan selesaikan masalah itu dengan buat file sensitif menjadi publik.
+
+00:16:45.620 --> 00:16:47.360
+Sebagai gantinya, siapkan jalur akses dengan berat.
+
+00:16:47.360 --> 00:16:53.220
+Identitas terkelola mungkin memerlukan izin untuk membaca file dan pengaturan jaringan Anda harus mengizinkan VM build untuk menjangkau akun penyimpanan.
+
+00:16:53.700 --> 00:16:55.000
+Pribadi bukan berarti tidak dapat diakses.
+
+00:16:55.500 --> 00:16:58.020
+Artinya hanya identitas dan jaringan yang disetujui yang dapat masuk.
+
+00:16:58.480 --> 00:17:01.740
+Pengaturan keamanan juga dapat menimbulkan ketidakcocokan bahkan sebelum penyesuaian dimulai.
+
+00:17:02.360 --> 00:17:07.100
+Contohnya, image sumber mungkin menggunakan generasi atau jenis keamanan tertentu seperti dukungan trusted launch.
+
+00:17:07.600 --> 00:17:10.860
+Pengaturan build dan pengaturan image tujuan harus sesuai dengan apa yang didukung oleh sumber tersebut.
+
+00:17:11.580 --> 00:17:14.680
+Jika tidak cocok, Azure dapat berhenti sebelum skrip pertama Anda dijalankan.
+
+00:17:14.680 --> 00:17:19.200
+Jadi periksa detail image sumber sejak awal, periksa definisi image, dan periksa pengaturan VM build.
+
+00:17:19.760 --> 00:17:23.500
+Image sumber yang aman tetap dapat digunakan tetapi bagian build lainnya harus mengikuti aturan yang satu.
+
+00:17:24.060 --> 00:17:28.340
+Lalu ada kontrol reward template karena kebijakan Anda dapat memblokir jenis disk sementara,
+
+00:17:28.760 --> 00:17:32.040
+pengaturan jaringan, atau pilihan penyimpanan yang coba dibuat oleh Azure Image Builder.
+
+00:17:32.620 --> 00:17:35.980
+Dan penyedia layanan Anda yang belum terdaftar juga dapat menghentikan sebagian build.
+
+00:17:36.920 --> 00:17:39.360
+Hal ini bisa membingungkan karena template Anda mungkin sudah benar,
+
+00:17:39.480 --> 00:17:42.220
+tetapi layan tersebut tidak dapat membuat salah satu sumber daya yang dibutuhkannya.
+
+00:17:42.220 --> 00:17:45.040
+Sebelum menghabiskan waktu berjam-jam mengubah skrip,
+
+00:17:45.240 --> 00:17:49.880
+periksa penugasan kebijakan, dan pastikan penyedia sumber daya Azure yang diperlukan telah terdaftar di langganan.
+
+00:17:50.280 --> 00:17:51.480
+Skrip memerlukan disiplinnya sendiri.
+
+00:17:52.020 --> 00:17:55.100
+Uji setiap skrip pada VM normal sebelum Anda menambahkannya ke build image.
+
+00:17:55.480 --> 00:17:57.820
+Pastikan penginstalan aplikasi berjalan secara senyap,
+
+00:17:57.880 --> 00:17:59.840
+dan pastikan skrip menunggu penginstal selesai.
+
+00:18:00.260 --> 00:18:02.960
+Rencanakan untuk memulai ulang karena pembaruan dan agen mungkin memblok.
+
+00:18:02.960 --> 00:18:04.020
+Periksa juga kode keluar.
+
+00:18:04.400 --> 00:18:07.820
+Skrip yang melaporkan keberhasilan setelah penginstal gagal akan membuat image yang buruk secara diam-diam.
+
+00:18:07.820 --> 00:18:11.740
+Skrip Anda harus berhenti dan melaporkan kesalahan saat langkah yang diperlukan tidak selesai.
+
+00:18:12.220 --> 00:18:16.360
+Jika build gagal, mulailah dengan status proses terakhir yang memberitahu Anda di mana Azure berhenti.
+
+00:18:16.840 --> 00:18:19.820
+Setelah itu, lihat log di penampung pack logs di akun penyimpanan staging.
+
+00:18:20.780 --> 00:18:22.700
+Mulailah dengan log penyesuaian saat skrip gagal,
+
+00:18:23.020 --> 00:18:25.140
+dan periksa log validasi saat build menyelesaikan perubahannya,
+
+00:18:25.260 --> 00:18:26.780
+tetapi gagal dalam pemeriksaan setelahnya.
+
+00:18:27.780 --> 00:18:31.040
+Log tersebut mengubah kegagalan build image menjadi jawaban yang spesifik.
+
+00:18:31.040 --> 00:18:36.320
+Dengan satu image kecil, satu image sumber, satu atau dua skrip, dan satu lokasi output.
+
+00:18:37.360 --> 00:18:38.740
+Buktikan proses tersebut terlebih dahulu,
+
+00:18:38.920 --> 00:18:43.080
+lalu jadikan pembaruan image sebagai bagian dari operasi normal alih-alih proyek darurat setiap bulan.
+
+00:18:43.960 --> 00:18:45.320
+Rencana awal image builder yang sederhana.
+
+00:18:46.060 --> 00:18:48.700
+Jadi apa cara termudah untuk memulai dengan Azure Image Builder?
+
+00:18:49.500 --> 00:18:50.260
+Anggap saja seperti, cep.
+
+00:18:50.540 --> 00:18:53.500
+Mulailah dengan satu jenis VM umum, satu image dasar yang disetujui,
+
+00:18:53.680 --> 00:18:55.660
+dan daftar singkat perubahan yang Anda ulangi setiap saat.
+
+00:18:56.160 --> 00:18:56.960
+Jaga tab tetap kecil.
+
+00:18:56.960 --> 00:19:01.040
+Cukup gunakan satu gambar sumber, kustomisasi Anda, satu pemeriksaan validasi,
+
+00:19:01.220 --> 00:19:03.640
+galeri komputasi sebagai tujuan, serta nomor versi yang jelas,
+
+00:19:03.800 --> 00:19:06.600
+dan simpan penginstal dan skrip Anda di lokasi terkontrol,
+
+00:19:06.700 --> 00:19:09.300
+dan gunakan identitas terkelola untuk membacanya jika diperlukan.
+
+00:19:09.780 --> 00:19:11.420
+Identitas terkelola ibarat sebuah rencana keaman.
+
+00:19:11.880 --> 00:19:15.400
+Ini memungkinkan skrip Anda mengakses sumber daya tanpa perlu menuliskan kata sandis secara menarik.
+
+00:19:15.880 --> 00:19:17.560
+Pilih nama keluarga yang dipahami tim Anda,
+
+00:19:17.560 --> 00:19:21.560
+seperti Windows 11 standar, dan gunakan pola versi sederhana seperti 202677.1.
+
+00:19:22.760 --> 00:19:24.060
+Sebelum masuk ke produksi,
+
+00:19:24.060 --> 00:19:27.160
+buat satu VM uji dari versi baru tersebut dan periksa aplikasi,
+
+00:19:27.520 --> 00:19:29.600
+pembaruan agen, serta pengaturan di lingkungan nyata.
+
+00:19:30.460 --> 00:19:33.440
+Telah berhasil masukkan build tersebut ke dalam Azure DevOps atau pipeline lainnya.
+
+00:19:33.960 --> 00:19:35.640
+Jalankan secara rutin untuk patch bulanan,
+
+00:19:35.740 --> 00:19:38.320
+dan jalankan kembali setiap kali ada pembaruan keamanan mendesak.
+
+00:19:38.620 --> 00:19:40.200
+Sematkan fondasi stabil ke dalam gambar,
+
+00:19:40.320 --> 00:19:43.620
+tetapi kirimkan aplikasi yang cepat berubah secara terpisah jika dirasa lebih masuk akal.
+
+00:19:43.620 --> 00:19:46.860
+Proses pembuatan gambar yang dapat diulang tidak hanya mengubah cara Anda membuat VM,
+
+00:19:47.020 --> 00:19:48.740
+tetapi juga mengubah pendekatan Anda secara keseluruh.
+
+00:19:49.560 --> 00:19:51.040
+Lalu bagaimana cara Anda menakukan proses ini?
+
+00:19:51.040 --> 00:19:55.560
+Azure Image Builder menggantikan golden image yang dibuat secara manual dengan proses yang dapat diulang di Azure.
+
+00:19:55.860 --> 00:19:56.800
+Tugas Anda berikutnya sederhana.
+
+00:19:57.140 --> 00:20:01.260
+Daftarkan setiap aplikasi, pengaturan, pembaruan, dan pemiksaan yang diulang oleh tim Anda saat menyiapkan VM.
+
+00:20:01.580 --> 00:20:02.700
+Kemudian pilih satu gambar.
+
+00:20:03.020 --> 00:20:05.780
+Dasar, publikasikan satu versi yang telah diuji ke Azure Compute Gallery,
+
+00:20:05.940 --> 00:20:08.500
+dan mulailah mempelajari bagaimana galeri komputasi, identitas terkola,
+
+00:20:08.500 --> 00:20:10.320
+dan pipeline pembaruan gambar saling integrasi.

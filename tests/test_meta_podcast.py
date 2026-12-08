@@ -118,6 +118,70 @@ class UnitTest(unittest.TestCase):
             self.assertTrue(d.startswith(core), d)
             self.assertTrue(100 <= M.wlen(d) <= 155 and not d.endswith("…"), d)
 
+    def test_desc_arabic_question_mark_ends_sentence(self):
+        # episodes/Un5r4dw7Q_E.json (ar): '؟' trennte keine Saetze, Frage + Kernsatz galten als ein Satz ueber DESC_MAX; uebrig blieb nur der Schlusssatz (68 Zeichen)
+        text = ("لماذا تصل تحديثات Windows دائمًا في أسوأ توقيت؟ تعرض هذه الحلقة كيف يتيح لك Windows Update for Business أن تقرر ما الذي يُثبَّت ومتى، "
+                "دون خادم تحديثات خاص ودون تكلفة إضافية. وهكذا يتحول التصحيح من مقامرة إلى روتين مخطط.")
+        self.assertEqual(len(M._sentences(text)), 3)
+        d = M.episode_desc("ar", text, prefer_answer=True, has_video=True)
+        self.assertTrue(d.startswith("تعرض هذه الحلقة كيف يتيح لك Windows Update for Business"), d)
+        self.assertTrue(120 <= M.wlen(d) <= 155 and not d.endswith("…"), d)
+        # episodes/mAg-uTC27LU.json (ar): Frage + zu langer Kernsatz; bisher (ohne Trennung) 'Frage؟ Kernsatz bis zum Doppelpunkt.', das bleibt so
+        q = "هل وصلت إلى حدود تطبيقات Canvas: لا CSS مخصص، ولا مكتبات JavaScript، وتقريبًا لا رسوم متحركة؟"
+        text = (f"{q} تشرح هذه الحلقة ما هي Code Apps في Power Apps: تطبيقات تكتبها بلغة JavaScript وReact في Visual Studio Code، "
+                "ومع ذلك تستضيفها Power Platform وتتولى مصادقتها وحوكمتها.")
+        self.assertEqual(M.episode_desc("ar", text, prefer_answer=True, has_video=True), f"{q} تشرح هذه الحلقة ما هي Code Apps في Power Apps.")
+
+    def test_desc_arabic_comma_wa_is_clause_boundary(self):
+        # episodes/4EtOVPmWRF8.json (ar): wo de ' – ' / ', und wie' hat, steht '، وكيف'; ohne diese Grenze blieb nur der Aufhaenger + Zusatz (92 Zeichen)
+        hook = "سيتوقف Project Online نهاية سبتمبر، وبعدها تصبح البيانات للقراءة فقط."
+        ans = ("يشرح Joe Griffin، خبير Microsoft MVP والرئيس التنفيذي لشركة ProMX UK، لماذا يُعد Dynamics 365 Project Operations البديل الأفضل "
+               "لكثير من الشركات، وكيف يغيّر وكلاء الذكاء الاصطناعي طريقة تنفيذ المشاريع.")
+        d = M.episode_desc("ar", f"{hook} {ans}", prefer_answer=True, has_video=True)
+        self.assertEqual(d, "يشرح Joe Griffin، خبير Microsoft MVP والرئيس التنفيذي لشركة ProMX UK، لماذا يُعد Dynamics 365 Project Operations البديل الأفضل لكثير من الشركات.")
+        self.assertTrue(120 <= M.wlen(d) <= 155, d)
+        # nicht vor einem Einschub ('، وهو جزء من …') oder einer Aufzaehlung mit Artikel ('، والتدفقات'): der Rest waere kein ganzer Satz
+        app = ("تشرح هذه الحلقة كيف يجمع Dynamics 365 Asset Management، وهو جزء من Dynamics 365 Supply Chain Management، "
+               "المعدات والصيانة والتكاليف وسجل الخدمة في مكان واحد ومن دون أي جداول بيانات إضافية أو رسائل بريد متفرقة بين الفرق.")
+        self.assertNotEqual(M._clause_cut(app, "ar"), "تشرح هذه الحلقة كيف يجمع Dynamics 365 Asset Management.")
+        lst = ("تعرض هذه الحلقة ما تقدمه أدوات الإدارة في Microsoft 365 لفرق تقنية المعلومات الصغيرة: لوحة المعلومات المركزية، والتقارير، "
+               "والتنبيهات، والسياسات، والتراخيص، والأذونات، والنسخ الاحتياطي.")
+        self.assertGreater(M.wlen(lst), 155)
+        self.assertEqual(M._clause_cut(lst, "ar"), "تعرض هذه الحلقة ما تقدمه أدوات الإدارة في Microsoft 365 لفرق تقنية المعلومات الصغيرة.")   # an ': ', nicht mitten in der Aufzaehlung
+        # die Grenze gilt nur fuer Arabisch
+        self.assertEqual(M._CLAUSE.search("، وكيف"), None)
+
+    def test_desc_arabic_list_and_open_bracket_are_no_clause_boundary(self):
+        # Gegenpruefung 8.12.: '، و' mitten in einer Aufzaehlung oder in einer offenen Klammer ist keine Teilsatzgrenze (Podpage-Folgenseiten,
+        # site_podpage.py: MP.episode_desc(l, ls) mit data/podpage_i18n/ar.json, Verlaengerung um den naechsten Satz per _clause_cut)
+        siem = ("نظام SIEM الخاص بك ليس أعمى، بل يومض بتحذيرات خادعة. فالموصّلات الجاهزة تتجاهل سجلات Microsoft 365 المهمة (مثل إعادة توجيه صناديق البريد، "
+                "وتفاصيل مشاركة SharePoint الدقيقة، وإجراءات Teams وPower Platform)، لذا فإن الضوء الأخضر الذي يقول إن كل شيء على ما يرام قد يضللك.")
+        gl = ("يوفر Dynamics 365 General Ledger السجل المالي المركزي خلف Dynamics 365 Finance. فالدفعات المستلمة من العملاء، وفواتير الموردين، وحركات المخزون، "
+              "والرواتب، والمعاملات المصرفية، والضرائب، والمستحقات، وغيرها من الأحداث المالية، تؤثر في نهاية المطاف على المركز المالي للشركة.")
+        fab = ("توقف عن التخمين حول مصير بياناتك. في Microsoft Fabric، يحوّل تتبع الأصل التلقائي، والأذونات المرتكزة على مساحات العمل، وكتالوج Purview للمؤسسات، "
+               "خطوط البيانات المعتمة إلى تدفقات قابلة للتدقيق من البداية إلى النهاية، من الاستيعاب إلى التحويل وصولاً إلى التقرير.")
+        # bisher: '… (مثل إعادة توجيه صناديق البريد.' / '… فالدفعات المستلمة من العملاء، وفواتير الموردين.' / '… يحوّل تتبع الأصل التلقائي، والأذونات المرتكزة على مساحات العمل.'
+        self.assertEqual(M.episode_desc("ar", siem), "نظام SIEM الخاص بك ليس أعمى، بل يومض بتحذيرات خادعة.")
+        self.assertEqual(M.episode_desc("ar", gl), "يوفر Dynamics 365 General Ledger السجل المالي المركزي خلف Dynamics 365 Finance.")
+        self.assertEqual(M.episode_desc("ar", fab), "توقف عن التخمين حول مصير بياناتك.")
+        for t in (siem, gl, fab):   # auch mit kleinerer Mindestlaenge kein Schnitt in der Klammer oder nach dem ersten/zweiten Glied der Aufzaehlung
+            c = M._clause_cut(M._sentences(t)[1], "ar", lo=20)
+            self.assertTrue(c.endswith("…"), c)
+        # Dub-Pfad: von drei angekuendigten Agenten nach dem Doppelpunkt nicht nur den ersten nennen
+        noir = ("تتحول صناديق البريد المشتركة إلى مسرح جريمة: الحالات تتعفن، ولا أحد يتحمل المسؤولية، والتوجيه يتم حسب المزاج. في هذه الحلقة بأسلوب أفلام النوار، "
+                "ينظف ثلاثة وكلاء مستقلين المدينة: ماسح الحالات (Email-to-Case)، ومراقب المرور (Unified Routing)، والمشغل الخفي (Copilot Studio). "
+                "مع عرض توضيحي وثلاثة ملفات حالات حقيقية وخطة من ثماني خطوات.")
+        d = M.episode_desc("ar", noir, prefer_answer=True, has_video=True, has_transcript=True)
+        self.assertTrue(d.startswith("في هذه الحلقة بأسلوب أفلام النوار، ينظف ثلاثة وكلاء مستقلين المدينة."), d)
+        self.assertNotIn("Email-to-Case", d)
+        # echte Teilsaetze mit '، و' bleiben Grenzen (Verb statt Listenglied, keine weitere Aufzaehlung)
+        ot = ("تشرح هذه الحلقة كيف تقيّم فرق الأمن ومسؤولو المصنع حوادث التقنيات التشغيلية (OT) معًا، وتكتشف الأصول بشكل موثوق، "
+              "وتعزل الأنظمة المصابة دون إيقاف الإنتاج في المصنع بأكمله أو تعريض سلامة العاملين للخطر.")
+        self.assertEqual(M._clause_cut(ot, "ar"), "تشرح هذه الحلقة كيف تقيّم فرق الأمن ومسؤولو المصنع حوادث التقنيات التشغيلية (OT) معًا، وتكتشف الأصول بشكل موثوق.")
+        # Klammer-Regel gilt fuer alle Sprachen
+        en = "This episode covers the logs that connectors skip (mailbox forwarding; SharePoint sharing details; Teams actions; Power Platform events) and the detections you need instead."
+        self.assertFalse(M._clause_cut(en, "en", lo=20).endswith("forwarding."))
+
     def test_desc_boilerplate_and_emoji_removed(self):
         d = M.episode_desc("en", "In this episode of the m365.fm podcast, we look at Copilot adoption 😵‍💫 in large tenants and what to measure first.")
         self.assertFalse(d.lower().startswith("in this episode"))

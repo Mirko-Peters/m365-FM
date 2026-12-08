@@ -1,8 +1,8 @@
 ---
 title: "Coexistence while you migrate"
 summary: "Migration coexistence keeps old and new environments linked while users move in batches. This article explains what to plan, what to test, and how SharePoint content migration fits into a phased move."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-07
 topics: [migration-coexistence, sharepoint-migration]

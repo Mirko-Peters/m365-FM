@@ -1,0 +1,1144 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.700
+cosa possono vedere esattamente degli estranei quando guardano la vostra azienda online potreste
+
+00:00:03.700 --> 00:00:07.940
+pensare al sito web aziendale magari alla pagina linkedin pubblica o all'indirizzo email ma la
+
+00:00:07.940 --> 00:00:11.760
+visione pubblica è molto più ampia potrebbe esserci un vecchio sito di testa ancora online
+
+00:00:11.760 --> 00:00:15.500
+un sottodominio dimenticato di un progetto passato un servizio cloud creato da un team
+
+00:00:15.500 --> 00:00:20.100
+che ormai non c'è più o un server pubblico che nessuno ha mai annotato queste sono porte
+
+00:00:20.100 --> 00:00:24.100
+finestre digitali sono già esposte su internet che significa che chiunque può vederle non solo
+
+00:00:24.100 --> 00:00:27.640
+il vostro team e team la maggior parte degli strumenti di sicurezza parte dall'interno
+
+00:00:27.640 --> 00:00:32.620
+dell'azienda protegge dispositivi utenti e file noti un attaccante parte dell'estate non ha bisogno
+
+00:00:32.620 --> 00:00:35.960
+della mappa della vostra azienda o di credenzia di deciso deve solo cercare ciò che è visibile
+
+00:00:35.960 --> 00:00:41.320
+sono mirko peters dm 365.m in questa pillola informativa esamineremo microsoft defender
+
+00:00:41.320 --> 00:00:45.700
+external attack surface management o esm in parole semplici vedrete come trova le risorse
+
+00:00:45.700 --> 00:00:49.860
+esposte al pubblico perché quell'elenco cambia nel tempo e come un piccolo indizio che già conoscete
+
+00:00:49.860 --> 00:00:53.720
+possa conoscete possa condurre a qualcosa di cui il vostro team migliorava l'esistenza per me che non
+
+00:00:53.720 --> 00:00:57.420
+si può chiudere a chiave ciò che non si vede immaginate la vostra azienda come un edificio per uffici
+
+00:00:57.420 --> 00:01:01.740
+all'interno potreste avere la sicurezza alla reception personale usa i badge le stanze
+
+00:01:01.740 --> 00:01:04.640
+importanti hanno delle serate le telecamere sorvegliano il corridoio principale un buon
+
+00:01:04.640 --> 00:01:08.660
+inizio ma qualcuno che gira all'esterno potrebbe trovare un ingresso laterale che nessuno controlla
+
+00:01:08.660 --> 00:01:13.360
+più forse apparteneva a un vecchio team o era usato da un appaltatore anni fa l'insegna è sbiadita ma
+
+00:01:13.360 --> 00:01:17.980
+la porta si apre la sicurezza online presenta lo stesso problema il vostro team it potrebbe tenere un
+
+00:01:17.980 --> 00:01:23.140
+elenco di laptop account utente applicazioni approvate server aziendali il team marketing tiene un elenco
+
+00:01:23.140 --> 00:01:28.000
+separato di siti web un team cloud traccia i propri servizi un fornitore gestisce un altro
+
+00:01:28.000 --> 00:01:31.940
+sito pubblico per una campagna ogni elenco può essere corretto di per sé problemi nascono negli
+
+00:01:31.940 --> 00:01:36.640
+spazi tra questi line key un progetto finisce ma il suo sito di test resta online qualcuno crea
+
+00:01:36.640 --> 00:01:41.060
+un sottodominio per un evento a breve termine dimentica di rimuovere un indirizzo ip pubblico
+
+00:01:41.060 --> 00:01:45.040
+passa da un servizio all'altro mentre i vecchi record non vengono mai aggiornati un certificato
+
+00:01:45.040 --> 00:01:48.520
+raggiunge la data di scadenza improvvisamente un sito web smette di funzionare quando i clienti cercano
+
+00:01:48.520 --> 00:01:52.660
+di usare a internet non interessa se il servizio appartiene al marketing all'at a uno sviluppatore
+
+00:01:52.660 --> 00:01:56.560
+a un fornitore star se risponde a una richiesta proveniente dalla rete pubblica può attirare
+
+00:01:56.560 --> 00:02:00.740
+l'attenzione e gli attaccanti non hanno bisogno di rompere nei vostri uffici per farlo possono
+
+00:02:00.740 --> 00:02:04.460
+cercare nei registri pubblici esaminare i nomi di dominio e dettagli di siti web e spezzonare
+
+00:02:04.460 --> 00:02:09.700
+certificati indirizzi ip pubblici servizi attivi su internet costruiscono un quadro partendo da indizi
+
+00:02:09.700 --> 00:02:14.120
+già visibili probabilmente ne avrai già visto una piccola versione a versione cerchi il nome della tua azienda
+
+00:02:14.120 --> 00:02:18.320
+trovi una vecchia pagina che appare ancora nei risultati magari elenca un numero di telefono
+
+00:02:18.320 --> 00:02:22.560
+che nessuno usa più o fa riferimento a un prodotto che non esiste mai da tempo per un team di sicurezza
+
+00:02:22.560 --> 00:02:26.600
+la stessa cosa può accadere con elementi molto più tecnici un dominio può portare a un sottodominio
+
+00:02:26.600 --> 00:02:31.260
+che può puntare a un host rivelando un servizio pubblico nulla di tutto questo significa che ci sia
+
+00:02:31.260 --> 00:02:34.880
+automatico un problema i siti web pubblici devono essere pubblici i sistemi mail devono accettare
+
+00:02:34.880 --> 00:02:38.980
+messaggi e l'accesso remoto magari esiste per una buona ragione il problema è la titolarità
+
+00:02:38.980 --> 00:02:44.100
+consapevole qualcuno sa dirti chi possiede quella risorsa sanno perché pubblica è ancora necessario
+
+00:02:44.100 --> 00:02:47.020
+se emerge una vulnerabilità la persona giusta sa che deve correggerla
+
+00:02:47.020 --> 00:02:50.600
+tutto ciò diventa più difficile perché l'impronta pubblica di un'azienda non è mai statica
+
+00:02:50.600 --> 00:02:54.460
+le persone lanciano nuovi siti i team provano servizi cloud le aziende ne acquisiscono altri
+
+00:02:54.460 --> 00:02:57.640
+i fornitori che hanno portali i fornitori che hanno portali i sviluppatori realizzano sistemi di test
+
+00:02:57.640 --> 00:03:02.060
+poi le persone cambiano lavoro i progetti chiudono e la ragione originale di una risorsa svanisce
+
+00:03:02.060 --> 00:03:04.040
+questo è spesso chiamato shadow IT
+
+00:03:04.040 --> 00:03:09.400
+lo shadow IT indica uno strumento un servizio un sistema che opera al di fuori del normale inventario aziendale
+
+00:03:09.400 --> 00:03:11.520
+non nasce sempre da scelta sbagliata
+
+00:03:11.520 --> 00:03:14.000
+spesso qualcuno aveva semplicemente bisogno di completare il lavoro rapido
+
+00:03:14.000 --> 00:03:16.420
+ma se nessuno sa che esiste nessuno controlla se sia sicuro
+
+00:03:16.420 --> 00:03:20.540
+quindi un foglio di calcolo annuale delle risorse pubbliche può diventare obsoleto molto in fretta
+
+00:03:20.540 --> 00:03:24.760
+vecchio metodo dipendeva dal chiedere ogni team raccogliere le risposte e sperare di non aver dimenticato nulla
+
+00:03:24.760 --> 00:03:27.760
+questo ti offre una visione interna ma non prova ciò che internet può effettivamente vedere
+
+00:03:27.760 --> 00:03:30.580
+Microsoft Defender e ASM parte della direzione opposta
+
+00:03:30.580 --> 00:03:35.000
+inizia con un piccolo indizio sulla tua azienda poi segue il percorso pubblico verso l'esterno
+
+00:03:35.000 --> 00:03:37.180
+cos'è in realtà Microsoft Defender e ASM
+
+00:03:37.180 --> 00:03:39.500
+Microsoft Defender External Attack Surface Management
+
+00:03:39.500 --> 00:03:43.980
+è il servizio Microsoft per trovare mappare e monitorare le parti della tua azienda esposte a internet
+
+00:03:43.980 --> 00:03:47.040
+è una definizione complessa quindi semplifichiamolo in termini chiari
+
+00:03:47.040 --> 00:03:49.920
+esterna significa al di fuori della tua rete aziendale
+
+00:03:49.920 --> 00:03:51.720
+su internet dove chiunque può vedere
+
+00:03:51.720 --> 00:03:53.800
+superficie di attacco
+
+00:03:53.800 --> 00:03:55.920
+si riferisce a ogni punto pubblico che qualcuno o qualcosa
+
+00:03:55.920 --> 00:03:58.460
+potrebbe raggiungere, ispezionare, ispezionare o tentare di abusare
+
+00:03:58.460 --> 00:04:00.580
+e gestione significa mantenere quel quadro aggiornato
+
+00:04:00.580 --> 00:04:03.480
+così il tuo team può esaminarlo e intervenire quando qualcosa richiede attenzione
+
+00:04:03.480 --> 00:04:04.980
+mettendo insieme queste tre parole
+
+00:04:04.980 --> 00:04:08.180
+e ASM ti offre una visione esterna dell'impronta pubblica della tua azienda
+
+00:04:08.180 --> 00:04:11.520
+immagina un ispettore immobiliare che cammina lungo una fila di unità commerciale
+
+00:04:11.520 --> 00:04:13.980
+non entri in ogni stanza né leggi ogni file all'interno
+
+00:04:13.980 --> 00:04:16.540
+controlla invece solo le parti visibili dalla strada
+
+00:04:16.540 --> 00:04:19.200
+quali ingressi esistono, quali insegni indicano l'attività
+
+00:04:19.200 --> 00:04:21.560
+quali finestre sono rotte e quali vecchie porte
+
+00:04:21.560 --> 00:04:24.980
+di magazzino hanno ancora una serratura ma nessuno che se ne occupi
+
+00:04:25.500 --> 00:04:28.100
+Defender e ASM funziona allo stesso modo online
+
+00:04:28.100 --> 00:04:32.600
+Puoi trovare domini e sottodomini come contoso.com ed eventi.contoso.com
+
+00:04:32.600 --> 00:04:35.840
+identificare host ovvero sistemi nominativi collegati a quegli indirizzi
+
+00:04:35.840 --> 00:04:40.500
+e mappare indirizzi più pubblici, pagine web, certificati e servizi internet legati alla tua azienda
+
+00:04:40.500 --> 00:04:42.580
+Prendiamo i certificati come esempio
+
+00:04:42.580 --> 00:04:44.540
+Quando visiti un sito web sicuro
+
+00:04:44.540 --> 00:04:46.460
+il tuo browser controlla un certificato digitale
+
+00:04:46.460 --> 00:04:48.940
+per verificare quale sito è raggiunto e proteggere la connessione
+
+00:04:48.940 --> 00:04:52.720
+Ma i certificati lasciano anche inizi pubblici sui nomi collegati a un'azienda
+
+00:04:52.720 --> 00:04:53.260
+ed è ASM
+
+00:04:53.260 --> 00:04:55.100
+Usa questi indizi come parte della sua visione
+
+00:04:55.860 --> 00:04:57.100
+Può anche mostrare connessioni importanti
+
+00:04:57.100 --> 00:05:00.560
+Il dominio di un'azienda può puntare a un sito web che si collega a un host
+
+00:05:00.560 --> 00:05:04.000
+il quale utilizza un indirizzo IP pubblico dove un servizio potrebbe essere inascolto
+
+00:05:04.000 --> 00:05:06.440
+Guardare ogni elemento singolarmente ti dà un elenco
+
+00:05:06.440 --> 00:05:08.100
+ma vedere come si collegano ti dà il contesto
+
+00:05:08.660 --> 00:05:11.380
+Molte persone sentono la parola defender
+
+00:05:11.380 --> 00:05:14.320
+e presumono che ASM protegga ogni dispositivo o blocchi ogni attacco
+
+00:05:14.320 --> 00:05:15.460
+ma non funziona così
+
+00:05:15.460 --> 00:05:17.620
+E ASM non sostituisce un firewall
+
+00:05:17.620 --> 00:05:19.000
+non corregge software obsoleti
+
+00:05:19.000 --> 00:05:20.880
+e non prende il posto dell'antivirus sui portatili
+
+00:05:20.880 --> 00:05:23.000
+della protezione email o delle impostazioni di sicurezza cloud
+
+00:05:23.000 --> 00:05:24.920
+Questi strumenti gestiscono compiti dei
+
+00:05:24.920 --> 00:05:26.740
+un firewall controlla il traffico
+
+00:05:26.740 --> 00:05:28.440
+il patching risolve i problemi software
+
+00:05:28.440 --> 00:05:31.220
+e Microsoft Defender for Endpoint protegge i dispositivi
+
+00:05:31.220 --> 00:05:34.440
+e ASM ti aiuta a vedere ciò che l'internet pubblico può trovare
+
+00:05:34.440 --> 00:05:36.780
+prima che tu decida cosa correggere, rimuovere o monitorare
+
+00:05:36.780 --> 00:05:38.100
+Hai bisogno dell'ambe le prospettive
+
+00:05:38.100 --> 00:05:42.100
+Gli strumenti all'interno della tua azienda possono parlarti di dispositivi e servizi che già gestisci
+
+00:05:42.100 --> 00:05:43.980
+ma ASM parte dall'esterno e pone una domanda diversa
+
+00:05:43.980 --> 00:05:46.880
+Se qualcuno non sapesse nulla della tua azienda
+
+00:05:46.880 --> 00:05:48.640
+a parte il suo nome pubblico, cosa potrebbe scoprire?
+
+00:05:49.720 --> 00:05:52.960
+Quella visione esterna può rivelare un servizio che il tuo inventario interno ha perso
+
+00:05:52.960 --> 00:05:56.380
+e può anche confermare che un'applicazione rivolta a internet che già conosci
+
+00:05:56.380 --> 00:05:58.860
+appaia ancora come ti aspetti dal lato pubblico
+
+00:05:58.860 --> 00:06:00.300
+Questa differenza è importante
+
+00:06:00.300 --> 00:06:02.860
+Un lungo elenco di risorse da solo può sembrare più lavoro
+
+00:06:02.860 --> 00:06:03.860
+o non maggiore sicurezza
+
+00:06:03.860 --> 00:06:06.400
+L'aspetto utile deriva da come Defender e ASM
+
+00:06:06.400 --> 00:06:08.440
+trasforma gli indizi pubblici in un quadro connesso
+
+00:06:08.440 --> 00:06:10.460
+aiutandoti poi a separare le risorse che ti appartengono
+
+00:06:10.460 --> 00:06:11.460
+da quelle che non ti appartengono
+
+00:06:11.460 --> 00:06:15.000
+Come funziona la scoperta? Da un singolo indizio nota una mappa
+
+00:06:15.000 --> 00:06:17.200
+Quindi come fa a defendere ASM a trovare cose
+
+00:06:17.200 --> 00:06:18.840
+che la tua azienda non ha mai inserito in un elenco?
+
+00:06:19.220 --> 00:06:20.120
+Tutto inizia con SIDMS
+
+00:06:20.120 --> 00:06:23.720
+Un SID è un'informazione pubblica nota che indirizza eASM verso la tua azienda
+
+00:06:23.720 --> 00:06:25.620
+Può trattarsi di un dominio
+
+00:06:25.620 --> 00:06:27.100
+come contoso.com
+
+00:06:27.100 --> 00:06:28.720
+un indirizzo intervallo IP pubblico
+
+00:06:28.720 --> 00:06:30.460
+un nome host, un contatto email
+
+00:06:30.460 --> 00:06:32.840
+un numero di sistema autonomo o ASN in breve
+
+00:06:32.840 --> 00:06:35.380
+oppure un nome aziendale trovato nei dettagli di registrazione
+
+00:06:35.380 --> 00:06:36.760
+di domini pubblici
+
+00:06:36.760 --> 00:06:38.880
+ASN suona tecnico ma il concetto è semplice
+
+00:06:38.880 --> 00:06:41.160
+Provider internet e le grandi organizzazioni
+
+00:06:41.160 --> 00:06:43.440
+usano gli ASN per identificare le reti che gestiscono
+
+00:06:43.440 --> 00:06:45.820
+Quindi se la tua azienda possiede parte di una rete pubblica
+
+00:06:45.820 --> 00:06:47.600
+quel numero può aiutare a indirizzare l'individuazione
+
+00:06:47.600 --> 00:06:48.320
+verso il posto gioco
+
+00:06:48.320 --> 00:06:50.160
+Non serve avere ogni SID prima di iniziare
+
+00:06:50.160 --> 00:06:51.960
+Anzi, non avrebbe senso
+
+00:06:51.960 --> 00:06:54.620
+Fornisce a defendere ASM gli indizi di cui ti fidi già
+
+00:06:54.620 --> 00:06:56.680
+e sistema a usare connessioni pubbliche attorno a essi
+
+00:06:56.680 --> 00:06:57.900
+per costruire un quadro più ampio
+
+00:06:57.900 --> 00:07:00.660
+Immagina di conoscere l'indirizzo di un sito web pubblico
+
+00:07:00.660 --> 00:07:02.340
+Quell'indirizzo potrebbe rivelare un sottodominio
+
+00:07:02.340 --> 00:07:03.900
+come portal.contoso.com
+
+00:07:03.900 --> 00:07:06.120
+e un certificato pubblico collegato a tale sottodominio
+
+00:07:06.120 --> 00:07:07.160
+potrebbe contenere altri nomi
+
+00:07:07.160 --> 00:07:12.120
+Uno di quei nomi può puntare a un host che potrebbe connettersi a un indirizzo IP pubblico
+
+00:07:12.120 --> 00:07:15.040
+dove risponde a un servizio web o un altro servizio esposto su internet
+
+00:07:15.040 --> 00:07:16.720
+Ogni indizio porta un altro indizio
+
+00:07:16.720 --> 00:07:18.820
+Microsoft definisce questo processo in ricorsiva
+
+00:07:18.820 --> 00:07:21.460
+In parole povere e ASAM trova una relazione pubblica
+
+00:07:21.460 --> 00:07:22.320
+verifica dove porta
+
+00:07:22.320 --> 00:07:24.340
+quindi continua a seguire le informazioni collegate
+
+00:07:24.340 --> 00:07:26.240
+per capire cosa appartiene verosimilmente alla tua azienda
+
+00:07:26.240 --> 00:07:28.680
+Non richiede un account utente aziendale
+
+00:07:28.680 --> 00:07:31.240
+Utilizza informazioni già presenti su internet
+
+00:07:31.240 --> 00:07:34.900
+come record di dominio, certificati, nomi host, contenuti web
+
+00:07:34.900 --> 00:07:37.120
+e comportamento pubblico dei servizi
+
+00:07:37.120 --> 00:07:39.820
+Si tratta dello stesso tipo di indizi
+
+00:07:39.820 --> 00:07:40.720
+che un ricercatore esterno
+
+00:07:40.720 --> 00:07:42.500
+un attaccante può usare per costruire una mappa
+
+00:07:42.500 --> 00:07:45.280
+ma trovare una connessione non prova automaticamente la proprietà
+
+00:07:45.280 --> 00:07:46.780
+e questo aspetto è molto importante
+
+00:07:46.780 --> 00:07:50.180
+Un indirizzo IP pubblico potrebbe appartenere a un provider cloud condiviso
+
+00:07:50.180 --> 00:07:52.720
+Un certificato potrebbe includere i nomi di diversi clienti
+
+00:07:52.720 --> 00:07:55.780
+e un sito web potrebbe utilizzare un servizio gestito da un fornitore
+
+00:07:55.780 --> 00:07:59.060
+Defendere ASAM ti aiuta a indagare su queste relazioni
+
+00:07:59.060 --> 00:08:02.820
+ma aspetta comunque al tuo team decidere cosa appartiene effettivamente alla tua azienda
+
+00:08:02.820 --> 00:08:06.480
+Pensa a un'attività che si serve di un'agenzia web per una breve campagna
+
+00:08:06.480 --> 00:08:09.920
+Il domino della campagna potrebbe puntare a sistemi di proprietà dell'agenzia
+
+00:08:09.920 --> 00:08:11.920
+quindi alcune parti sono tue, altre dell'agenzia
+
+00:08:11.920 --> 00:08:15.140
+altre ancora sono servizi condivisi usati da molti clienti
+
+00:08:15.140 --> 00:08:17.100
+Trattare ogni elemento correlato come un tuo asset
+
+00:08:17.100 --> 00:08:18.280
+creerebbe rumore e confusione
+
+00:08:18.280 --> 00:08:21.340
+perciò EASAM ti fornisce un punto di partenza per valutare la proprietà
+
+00:08:21.340 --> 00:08:24.140
+Puoi creare gruppi di individuazione per mantenere la ricerca mirata
+
+00:08:24.140 --> 00:08:27.640
+Un gruppo di individuazione potrebbe coprire il nome principale della tua azienda
+
+00:08:27.640 --> 00:08:29.320
+un altro concentrarsi su un nuovo brand
+
+00:08:29.320 --> 00:08:32.800
+unità operativa e puoi anche costruire un gruppo attorno a domini e intervalli più pubblici noti
+
+00:08:32.800 --> 00:08:36.640
+Questo approccio è utile quando una grande azienda ha team distinti e servizi pubblici separati
+
+00:08:36.640 --> 00:08:40.460
+Invece di un'enorme mole di risultati puoi porre domande più mirate
+
+00:08:40.460 --> 00:08:43.480
+Cosa mostra internet riguarda questo brand?
+
+00:08:43.940 --> 00:08:45.120
+Cosa è cambiato in questa unità azienda?
+
+00:08:45.880 --> 00:08:48.920
+E quali asset sono collegati ai domini usati da questo team di prodotto?
+
+00:08:49.460 --> 00:08:52.260
+Puoi anche escludere gli elementi che sai già non appartenere all'inventario
+
+00:08:52.260 --> 00:08:54.560
+Ciò non cancella il record pubblico
+
+00:08:54.900 --> 00:08:56.880
+Semplicemente mantiene la tua visuale di lavoro più pulita
+
+00:08:56.880 --> 00:08:59.280
+Così il team può concentrarsi sugli asset gestibili
+
+00:08:59.280 --> 00:09:01.020
+L'attività di scoperta non si esaurisce in una sola volta
+
+00:09:01.020 --> 00:09:03.120
+Un'azienda può lanciare un servizio pubblico lunedì
+
+00:09:03.120 --> 00:09:05.000
+Cambiare un'impostazione cloud mercoledì
+
+00:09:05.000 --> 00:09:07.280
+E ritirare un sito venerdì senza rimuovere ogni riferimento pubblico
+
+00:09:07.960 --> 00:09:10.460
+L'impronta pubblica cambia perché l'azienda evolve
+
+00:09:10.460 --> 00:09:14.100
+Quindi una pianificazione settimanale di scoperta è un buon punto di partenza per molte organizzazioni
+
+00:09:14.100 --> 00:09:17.700
+Puoi eseguire la scoperta anche solo una volta per un'istantanea
+
+00:09:17.700 --> 00:09:20.380
+O una regolare scansione antiene l'inventario commesso alla realtà
+
+00:09:20.380 --> 00:09:22.980
+Un nuovo input può portare a nuove informazioni pubbliche
+
+00:09:22.980 --> 00:09:26.520
+E improvvisamente è qui che i team trovano spesso qualcosa di inaspettato
+
+00:09:26.520 --> 00:09:28.720
+Non perché defendere ASAM crei l'asset
+
+00:09:28.720 --> 00:09:32.300
+Ma perché collega indizi che esistevano separatamente finché qualcuno non li ha esaminati insieme
+
+00:09:32.300 --> 00:09:35.180
+Tuttavia la scoperta ti fornisce solo una mappa
+
+00:09:35.180 --> 00:09:38.840
+Una mappa può mostrare centinaia di domini, indirizzi IP, certificati e servizi
+
+00:09:38.840 --> 00:09:40.380
+La domanda successiva è più come
+
+00:09:40.380 --> 00:09:42.840
+Quali di questi risultati richiedono attenzione per prima?
+
+00:09:43.120 --> 00:09:44.880
+E cosa dovrebbe fare concretamente il tuo team riguardo?
+
+00:09:45.560 --> 00:09:47.980
+Dall'inventare l'azione, cosa ti aiuta a individuare ASAM?
+
+00:09:47.980 --> 00:09:52.320
+Quindi una volta che defendere ASAM e crea un inventario devi trattarlo come un registro dinamico
+
+00:09:52.320 --> 00:09:53.580
+Non è la risposta definitiva
+
+00:09:53.580 --> 00:09:58.120
+Alcuni elementi sono recenti e mostrano ciò che ASAM ha rilevato nella tua attuale impronta pubblica
+
+00:09:58.120 --> 00:09:59.620
+Altri sono storici
+
+00:09:59.620 --> 00:10:01.240
+Erano visibili a un certo punto
+
+00:10:01.240 --> 00:10:03.680
+Ma potrebbero non rispondere o connettersi per lo stesso modo
+
+00:10:03.680 --> 00:10:05.560
+Nonostante ciò quel vecchio record ha uno scopo
+
+00:10:05.560 --> 00:10:08.720
+Immagina che un incidente inizi con un nome di dominio sospetto
+
+00:10:08.720 --> 00:10:10.380
+O un indirizzo IP trovato in un registro
+
+00:10:10.380 --> 00:10:15.320
+Un record storico può dirti che quell'indirizzo era collegato a un vecchio servizio aziendale
+
+00:10:15.320 --> 00:10:17.220
+Anche se è scomparso mesi fa
+
+00:10:17.220 --> 00:10:20.700
+Ciò aiuta il team a capire chi lo usava, cosa faceva
+
+00:10:20.700 --> 00:10:22.760
+E se un sistema correlato potrebbe ancora esistere
+
+00:10:22.760 --> 00:10:26.020
+L'inventario mantiene anche visibili i collegamenti tra gli elementi
+
+00:10:26.020 --> 00:10:27.880
+Un nome di dominio può connettersi a un certificato
+
+00:10:27.880 --> 00:10:30.020
+Quel certificato può collegarsi a diversi nomi host
+
+00:10:30.020 --> 00:10:33.100
+Quegli host possono portare indirizzi IP pubblici e servizi
+
+00:10:33.100 --> 00:10:37.220
+Quando vedi quella catena smetti di trattare ogni risultato come un dettaglio tecnico casuale
+
+00:10:37.220 --> 00:10:38.080
+E poi le domande migliori
+
+00:10:38.080 --> 00:10:41.520
+Questa pagina di accesso pubblico appartiene allo stesso team del sito web principale
+
+00:10:41.520 --> 00:10:43.780
+Questo certificato punta al nome di un vecchio prodotto?
+
+00:10:43.780 --> 00:10:48.960
+Questo servizio esposto fa parte di una configurazione cloud approvata o è stato abbandonato dopo un test?
+
+00:10:49.520 --> 00:10:50.520
+È qui che entra in gioco l'osservazione
+
+00:10:50.520 --> 00:10:53.960
+Un'osservazione è qualcosa che Defenderias ma è rilevato e che potrebbe richiedere una revisione
+
+00:10:53.960 --> 00:10:56.100
+Potrebbe trattarsi di un sottodominio dimenticato
+
+00:10:56.100 --> 00:10:57.660
+Di una vecchia pagina web ancora online
+
+00:10:57.660 --> 00:10:59.680
+Di un servizio di accesso remoto esposto su internet
+
+00:10:59.680 --> 00:11:02.180
+Il metodo di una scelta di configurazione non conforme alle regole aziendali
+
+00:11:02.180 --> 00:11:03.740
+Anche i certificati richiedono attenzione
+
+00:11:03.740 --> 00:11:07.980
+Un certificato scaduto può impedire il corretto caricamento di un sito web e generare avvisi per gli utenti
+
+00:11:07.980 --> 00:11:11.060
+Un certificato in scadenza dà al proprietario il tempo di rinnovarlo
+
+00:11:11.060 --> 00:11:14.420
+Prima che i clienti o il personale riscontrino un disservizio
+
+00:11:14.420 --> 00:11:16.480
+MyASM non raccoglie solo nomi tecnici date
+
+00:11:16.480 --> 00:11:19.300
+Microsoft utilizza una tecnologia di utenti virtuali
+
+00:11:19.300 --> 00:11:22.660
+Per rivisitare i contenuti web pubblici e verificare il comportamento di una pagina da restare
+
+00:11:22.660 --> 00:11:25.420
+Pensalo come a un nuovo visitatore che arriva sul sito
+
+00:11:25.420 --> 00:11:28.000
+Invece di basarsi solo su vecchi record risalenti a mesi prima
+
+00:11:28.000 --> 00:11:30.320
+Ciò permette di vedere se una pagina è cambiata
+
+00:11:30.320 --> 00:11:33.240
+Se si garica ancora e quali contenuti o comportamenti espone pubblicamente
+
+00:11:33.240 --> 00:11:35.420
+Questo fornisce team di sicurezza prove aggiornate
+
+00:11:35.420 --> 00:11:37.060
+Quando indagano su una risorsa esposta sul web
+
+00:11:37.060 --> 00:11:38.320
+Ma c'è un punto mentale
+
+00:11:38.320 --> 00:11:39.620
+La maggior parte delle persone sbaglia prova
+
+00:11:39.620 --> 00:11:42.740
+Vede una lunga lista dei risultati e tratta ogni elemento come ugualmente urgente
+
+00:11:42.740 --> 00:11:45.600
+Questo crea una coda che nessuno può realisticamente smaltire
+
+00:11:45.600 --> 00:11:48.460
+Una risorsa pubblica necessita di contesto prima di diventare una
+
+00:11:48.460 --> 00:11:50.360
+Innanzitutto chiediti quanto è esposta
+
+00:11:50.360 --> 00:11:53.900
+Una pagina di amministrazione pubblica richiede più attenzione di una semplice pagina informativa
+
+00:11:53.900 --> 00:11:57.340
+Poi chiediti se esiste una vulnerabilità nota o una configurazione o sì
+
+00:11:57.340 --> 00:11:59.200
+Dopodiché valuta l'importanza per il business
+
+00:11:59.200 --> 00:12:01.940
+Un portale clienti pubblico e una pagina di un evento dimenticata
+
+00:12:01.940 --> 00:12:04.220
+Non comportano lo stesso rischio anche se sono entrambi su internet
+
+00:12:04.220 --> 00:12:05.560
+Trova un proprietario
+
+00:12:05.560 --> 00:12:07.260
+Senza un proprietario disegnato
+
+00:12:07.260 --> 00:12:10.180
+Il risultato viene spesso spostato da un team all'altro finché nessuno lo risolve
+
+00:12:10.180 --> 00:12:13.200
+La titolarità trasforma un'osservazione tecnica in un compito
+
+00:12:13.200 --> 00:12:15.820
+Che qualcuno può accettare, modificare, rimuovere o spiegare
+
+00:12:15.820 --> 00:12:17.180
+Facciamo un esempio comune
+
+00:12:17.180 --> 00:12:19.520
+Team Marketing lancia un sito di campagna per un nuovo prodotto
+
+00:12:19.520 --> 00:12:22.340
+La campagna termina dopo un mese ma il sito rimane online
+
+00:12:22.340 --> 00:12:24.420
+L'agenzia che lo ha creato è passata ad Alt
+
+00:12:24.420 --> 00:12:26.320
+Responsabile all'interno del progetto Ruovo
+
+00:12:26.320 --> 00:12:28.720
+Il sito esegue una versione precedente del software web
+
+00:12:28.720 --> 00:12:30.600
+E mostra ancora una pagina di login pubblica
+
+00:12:30.600 --> 00:12:32.260
+Forse non è ancora successo nulla di gara
+
+00:12:32.260 --> 00:12:34.820
+Tuttavia questo è il tipo di risorsa che merita una decisione
+
+00:12:34.820 --> 00:12:35.500
+È ancora necessario
+
+00:12:35.500 --> 00:12:36.480
+Chi è il proprietario?
+
+00:12:36.740 --> 00:12:37.640
+Software può essere aggiornato
+
+00:12:37.640 --> 00:12:40.860
+La pagina di login deve restare pubblica o il sito dovrebbe essere rimosso completamente
+
+00:12:40.860 --> 00:12:42.400
+Il percorso d'azione può rimanere semplice
+
+00:12:42.400 --> 00:12:44.000
+Conferma chi possiede l'asset
+
+00:12:44.000 --> 00:12:47.260
+Decidi se appartiene alla tua azienda e se ha ancora uno scopo commerciale
+
+00:12:47.260 --> 00:12:51.420
+Poi risolve il problema, rimuovi l'asset o continua a monitorarlo se deve restare pubblico
+
+00:12:51.420 --> 00:12:55.800
+Registra la decisione in modo che la persona successiva non debba ricominciare la stessa indagine
+
+00:12:55.800 --> 00:12:57.780
+Non ogni scoperta è un'emergenza
+
+00:12:57.780 --> 00:13:00.220
+E non ogni servizio pubblico deve sparire
+
+00:13:00.220 --> 00:13:04.920
+Il tuo sito web, il portale clienti, il servizio email pubblico esistono perché le persone devono potervi accedere
+
+00:13:04.920 --> 00:13:06.460
+L'obiettivo è il controllo
+
+00:13:06.460 --> 00:13:09.540
+Vuoi che ogni asset visibile abbia una ragione per esistere
+
+00:13:09.540 --> 00:13:11.140
+Una persona o un team responsabile
+
+00:13:11.140 --> 00:13:12.680
+E il giusto livello di protezione
+
+00:13:12.680 --> 00:13:16.920
+Una volta che quel record esterno esiste può fare molto più che supportare una singola revisione di sicurezza
+
+00:13:16.920 --> 00:13:21.420
+Può alimentare i team che già rispondono agli avvisi e gestiscono i rischi attraverso gli strumenti di sicurezza Microsoft
+
+00:13:21.420 --> 00:13:24.260
+Come si inserisce ASM e Microsoft Security
+
+00:13:24.260 --> 00:13:28.700
+Defendere ASM diventa più utile quando si connette al lavoro di sicurezza che i tuoi team svolgono già
+
+00:13:28.700 --> 00:13:31.020
+Pensalo come una pattuglia esterna attorno alla tua azienda
+
+00:13:31.020 --> 00:13:33.780
+Osserva ciò che internet pubblico può raggiungere
+
+00:13:33.780 --> 00:13:39.780
+Mentre altri strumenti di sicurezza Microsoft aiutano a proteggere persone, dispositivi, email e servizi cloud dietro quei servizi esposti
+
+00:13:39.780 --> 00:13:44.760
+Microsoft Defender for Endpoint si concentra sui dispositivi come laptop e server
+
+00:13:44.760 --> 00:13:48.840
+Microsoft Defender for Office 365 aiuta a proteggere email e collaborazione
+
+00:13:48.840 --> 00:13:54.080
+Microsoft Defender for Cloud aiuta i team a trovare e gestire i problemi di sicurezza nei carichi di lavoro cloud
+
+00:13:54.080 --> 00:13:56.460
+Defendere ASM aggiunge una prospettiva diversa
+
+00:13:56.460 --> 00:13:59.780
+Si chiede cosa sia visibile prima che un attaccante raggiunga uno o qualsiasi di quei sistemi
+
+00:13:59.780 --> 00:14:01.760
+Anche l'identità rientra in questo quadro
+
+00:14:01.760 --> 00:14:04.640
+Entra ID e la reception per la tua identità digitale
+
+00:14:04.640 --> 00:14:09.180
+Gestisce chi accede, a cosa può accedere e come il suo account dimostra chi è
+
+00:14:09.180 --> 00:14:12.380
+Se un'applicazione esposta utilizza l'accesso aziendale
+
+00:14:12.380 --> 00:14:15.220
+I team di sicurezza potrebbero dover comprendere entrambi i lati
+
+00:14:15.220 --> 00:14:19.600
+L'applicazione pubblica accessibile e i controlli di identità che proteggono l'accesso dopo l'arrivo
+
+00:14:19.600 --> 00:14:21.680
+Questi strumenti non sono in competizione tra loro
+
+00:14:21.680 --> 00:14:23.400
+Coprono diverse parti della stessa azienda
+
+00:14:23.400 --> 00:14:27.220
+Microsoft Security Exposure Management avvicina queste visualizzazioni
+
+00:14:27.220 --> 00:14:31.640
+Offre ai team di sicurezza un quadro più ampio dell'esposizione nei prodotti Microsoft
+
+00:14:31.640 --> 00:14:36.020
+Consentendo di guardare oltre un singolo avviso o dispositivo per vedere come i rischi si collegano
+
+00:14:36.020 --> 00:14:39.500
+Ad esempio, un server pubblico potrebbe apparire in Defender ESM
+
+00:14:39.500 --> 00:14:42.540
+Mentre i dati di sicurezza cloud mostrano come quel server è configurato
+
+00:14:42.540 --> 00:14:46.460
+Un team di sicurezza può utilizzare entrambe le informazioni per decidere cosa risolvere per primo
+
+00:14:46.460 --> 00:14:51.500
+ESM può anche inviare i propri risultati dove i team cercano e analizzano i dati di sicurezza
+
+00:14:51.500 --> 00:14:53.280
+Tramite le connessioni dati
+
+00:14:53.280 --> 00:14:56.480
+Puoi esportare dati sugli asset approfondimenti sulla superficie di attacco a entrambi
+
+00:14:56.480 --> 00:15:01.940
+I dati sugli asset indicano gli elementi scoperti come domini, host, indirizzi IP e servizi e servizi
+
+00:15:01.940 --> 00:15:06.460
+Le informazioni sulla superficie di attacco indicano le osservazioni e i rischi connessi a tali elementi
+
+00:15:06.460 --> 00:15:07.980
+Una destinazione è Log Analytics
+
+00:15:07.980 --> 00:15:11.980
+Log Analytics è un luogo in cui archiviare e cercare dati provenienti dai servizi Microsoft
+
+00:15:11.980 --> 00:15:17.900
+I team di sicurezza possono usarlo per interrogare molteplici fonti invece di aprire uno strumento diverso per ogni risposta
+
+00:15:17.900 --> 00:15:20.300
+Un'altra destinazione è Azure Data Explorer
+
+00:15:20.300 --> 00:15:24.960
+È progettato per team che devono archiviare ed eseguire query su grandi quantità di dati rapidamente
+
+00:15:24.960 --> 00:15:28.220
+Soprattutto per creare report personalizzati o combinare i dati ISM con altri record
+
+00:15:28.220 --> 00:15:30.880
+Anche Microsoft Sentinel può utilizzare tali dati esportati
+
+00:15:30.880 --> 00:15:33.300
+Sentinel è la piattaforma di operazioni di sicurezza di Microsoft
+
+00:15:33.300 --> 00:15:35.060
+Raccoglie segnali di sicurezza
+
+00:15:35.060 --> 00:15:38.660
+Aiuta gli analisti a indagare sugli incidenti e può attivare azioni di follow-up tramite playbook
+
+00:15:38.660 --> 00:15:42.760
+Quando i risultati ISM appaiono insieme ad avvisi e log
+
+00:15:42.760 --> 00:15:47.380
+Un analista può verificare rapidamente se un incidente coinvolge una risorsa pubblica a cosa vi è connesso
+
+00:15:47.380 --> 00:15:49.580
+E se la risorsa presentava già un problema noto
+
+00:15:49.580 --> 00:15:52.000
+Ciò può ridurre le congetture durante un'indagine
+
+00:15:52.000 --> 00:15:55.380
+Security Copilot aggiunge un altro modo per lavorare con questi dati
+
+00:15:55.380 --> 00:15:58.620
+Invece di cercare manualmente tra gli elenchi puoi porre domande in linguaggio semplice
+
+00:15:58.620 --> 00:16:02.420
+Potresti chiedere quali risorse rivolte a internet si connettono a un dominio
+
+00:16:02.420 --> 00:16:05.180
+Quali osservazioni esistono per un servizio pubblico
+
+00:16:05.180 --> 00:16:08.040
+O dove si colloca un host appena trovato nell'impronta pubblica aziendale
+
+00:16:08.040 --> 00:16:11.600
+Copilot non sostituisce la necessità di una revisione umana
+
+00:16:11.600 --> 00:16:14.300
+Aiuta i team a formulare le domande giuste più velocemente
+
+00:16:14.300 --> 00:16:18.760
+Mentre i responsabili della sicurezza decidono cosa significano i risultati e quali azioni intraprendere
+
+00:16:18.760 --> 00:16:20.720
+Non serve avere ogni connessione già dal primo giorno
+
+00:16:20.720 --> 00:16:23.900
+Inizia integrando la visione esterna nella tua routine di sicurezza
+
+00:16:23.900 --> 00:16:26.800
+Poi lascia che il processo diventi più utile man mano che migliorano l'inventario
+
+00:16:26.800 --> 00:16:29.140
+Registri di proprietà e flussi di lavoro sugli incidenti
+
+00:16:29.140 --> 00:16:30.140
+Un semplice piano iniziale
+
+00:16:30.140 --> 00:16:31.960
+Inizia con ciò che già conosci
+
+00:16:31.960 --> 00:16:34.700
+I domini aziendali principali in intervalli più pubblici e approvati
+
+00:16:34.700 --> 00:16:37.960
+Se conosci i nomi pubblici usati da un marchio, prodotto o unità aziendale
+
+00:16:37.960 --> 00:16:38.880
+Aggiungi anche quelli
+
+00:16:38.880 --> 00:16:42.320
+Crea un gruppo di rilevamento e lascia che l'inventario si costruisca nel tempo
+
+00:16:42.320 --> 00:16:45.620
+I primi risultati includeranno elementi che il tuo team riconosce subito
+
+00:16:45.620 --> 00:16:47.740
+E alcune risorse che richiede un esame più approfondito
+
+00:16:47.740 --> 00:16:50.060
+Ora coinvolge le persone giuste in tale revisione
+
+00:16:50.060 --> 00:16:51.720
+Il tuo team web conosce le pagine pubbliche
+
+00:16:53.900 --> 00:16:55.580
+Il personale di rete può identificare gli indirizzi IP
+
+00:16:55.580 --> 00:16:57.540
+La sicurezza aiuta a valutare l'esposizione
+
+00:16:57.540 --> 00:17:00.600
+Un fornitore potrebbe dover confermare se gestisce parte del servizio
+
+00:17:00.600 --> 00:17:01.980
+Etichetta il risultato chiaramente
+
+00:17:01.980 --> 00:17:05.900
+Contrassegna come posseduto o condiviso non più necessario fuori dal controllo aziendale
+
+00:17:05.900 --> 00:17:10.540
+Questa semplice decisione impedisce che la stessa risorsa sconosciuta ritorni a essere un mistero ogni pochi mesi
+
+00:17:10.540 --> 00:17:13.980
+Dabilisci un programma di rilevamento e una riunione di revisione periodici
+
+00:17:13.980 --> 00:17:15.780
+Ma trasforma i risultati in piccole azioni
+
+00:17:15.780 --> 00:17:18.520
+Chiudi un servizio esposto che non dovrebbe essere pubblico
+
+00:17:18.520 --> 00:17:20.260
+Rinnova un certificato prima che scada
+
+00:17:20.260 --> 00:17:22.280
+O rimuovi un sito che non deve più essere online
+
+00:17:22.280 --> 00:17:25.080
+Col tempo il tuo team avrà meno sorprese
+
+00:17:25.080 --> 00:17:28.060
+Quando appare un nuovo servizio pubblico inizia un incidente
+
+00:17:28.060 --> 00:17:32.240
+Microsoft Defender e ASM ti aiuta a vedere le parti della tua azienda rivolte al pubblico
+
+00:17:32.240 --> 00:17:34.940
+Prima che un attaccante trasformi una risorsa trascurata in un obiettivo
+
+00:17:34.940 --> 00:17:37.220
+Immaginalo come se dovessi sorvegliare l'esterno del video
+
+00:17:37.220 --> 00:17:39.560
+Vuoi sapere cosa è esposto prima che lo faccia qualcun altro?
+
+00:17:39.920 --> 00:17:40.800
+Ecco una sfida semplice
+
+00:17:40.800 --> 00:17:43.300
+Scrivi tre domini pubblici utilizzati dalla tua azienda
+
+00:17:43.300 --> 00:17:45.420
+Per ognuno chiediti chi lo possiede
+
+00:17:45.420 --> 00:17:48.860
+Perché deve restare online e chi lo sistemerebbe se qualcosa cambiasse domani
+
+00:17:48.860 --> 00:17:51.000
+Questo esercizio rivela dove si trovano le lacune
+
+00:17:51.000 --> 00:17:52.700
+Per la prossima pilar di conoscenza
+
+00:17:52.700 --> 00:17:54.940
+Continua a costruire il quadro completo della sicurezza Microsoft
+
+00:17:54.940 --> 00:17:57.080
+Con Defender e Microsoft Security Exposure Management
+
+00:17:57.080 --> 00:17:59.980
+La visuale pubblica ti dice cosa possono trovare gli estrani
+
+00:17:59.980 --> 00:18:03.320
+Gli strumenti di analisi ti aiutano a capire cosa possono raggiungere quei servizi pubblici

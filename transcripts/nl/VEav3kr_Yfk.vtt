@@ -1,0 +1,4696 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.880
+10 apparaten werken. Je ziet ze autopilot doorlopen, inloggen, wachten, bureaublad.
+
+00:00:04.020 --> 00:00:05.840
+Iedereen is blij, dus je schaalt op.
+
+00:00:05.940 --> 00:00:09.160
+En 10.000 apparaten gaan zich gedragen op manieren die niemand had voorzien.
+
+00:00:09.360 --> 00:00:12.240
+Als je wilt begrijpen waarom dat gebeurt, abonneer je dan op deze podcast.
+
+00:00:12.540 --> 00:00:16.500
+We ontleden waarom Intune en Autopilot uithol mislukt na de pilot en wat je eraan kunt doen.
+
+00:00:16.700 --> 00:00:17.980
+Dit is de stelling voor vandaag.
+
+00:00:18.340 --> 00:00:21.680
+Autopilot faalt niet door bugs. Het faalt door het model erachter.
+
+00:00:21.860 --> 00:00:25.920
+De aanname dat een apparaat iets is dat je configureert in plaats van een reeks die je orkestreert.
+
+00:00:26.100 --> 00:00:27.620
+We lopen daar op volgorde doorheen.
+
+00:00:27.620 --> 00:00:34.960
+Inschrijvingspade, app-volgorde, de statuspagina voor inschrijving, updateringen, probleemoplossing, rapportage en de gewoontes die een vloot gezond houden.
+
+00:00:35.100 --> 00:00:37.140
+Maar eerst een korte mededeling van de sponsor.
+
+00:00:37.860 --> 00:00:40.220
+Sponsorsegment Stella Migrator for Exchange
+
+00:00:40.220 --> 00:00:42.320
+Apparaatuitrol gebeurt zelden alleen.
+
+00:00:42.520 --> 00:00:47.720
+In de meeste organisaties, terwijl het ene team laptops via Autopilot push, verplaatst een ander team wheelboxen.
+
+00:00:47.880 --> 00:00:51.500
+Dezelfde gebruikers, dezelfde weken, dezelfde helpdesk die de telefoontjes beantwoord.
+
+00:00:51.500 --> 00:00:55.780
+En wanneer beide golven samenkomen bij dezelfde persoon, kan niemand zeggen welke verandering hun ochtend verpesten.
+
+00:00:55.780 --> 00:00:59.280
+Stella Migrator for Exchange is gebouwd voor de mailboxkant van dat probleem.
+
+00:00:59.420 --> 00:01:06.720
+Het is een migratietool die mailboxen tussen exchange omgevingen verplaatst, inclusief naar Microsoft 365, en je laat badges plannen en bepalen wanneer elk proces draait.
+
+00:01:06.880 --> 00:01:08.120
+Die controle is hier belangrijk.
+
+00:01:08.440 --> 00:01:11.980
+Je kunt mailboxverplaatsingen inplannen rondom je apparaatgolven in plaats van erbovenop.
+
+00:01:12.100 --> 00:01:14.480
+Nu terug naar het kernprobleem waarom de pilot liegt.
+
+00:01:14.740 --> 00:01:16.120
+Waarom de pilot tegen je liegt?
+
+00:01:16.380 --> 00:01:18.320
+Denk na over waar een pilot daadwerkelijk draait.
+
+00:01:18.320 --> 00:01:24.940
+Een schoon netwerk, hardware die je zelf hebt gekozen, gebruikers die vrijwillig meededen, die je naam kennen en die geduldig wachten als het scherm 20 minuten blijft hangen.
+
+00:01:25.100 --> 00:01:25.980
+Dat is niet je float.
+
+00:01:26.220 --> 00:01:28.080
+Dat is de best mogelijke versie van je float.
+
+00:01:28.240 --> 00:01:28.940
+En het is klein.
+
+00:01:29.160 --> 00:01:30.620
+50 apparaten, misschien 100.
+
+00:01:30.860 --> 00:01:32.080
+Wat test een groep van die omvang?
+
+00:01:32.240 --> 00:01:33.240
+Het ideale scenario.
+
+00:01:33.560 --> 00:01:36.820
+Eén route door de reeks, 50 keer doorlopen onder omstandigheden die jij controleerde.
+
+00:01:36.960 --> 00:01:39.820
+Het test niet de distributie van falen, want falen is niet één ding.
+
+00:01:39.980 --> 00:01:40.880
+Het is een spreiding.
+
+00:01:41.120 --> 00:01:45.280
+Een paar apparaten met een oude firmwareversie, een paar achter een proxy die certificaten herschrijft,
+
+00:01:45.280 --> 00:01:49.980
+een paar gebruikers die op het verkeerde moment de klep dichtdelen of de netwerkkabel eruit trokken omdat het scherm bevroren leek.
+
+00:01:50.120 --> 00:01:51.480
+Elke oorzaak is zeldzaam.
+
+00:01:51.680 --> 00:01:53.380
+Geen van hen duikt op bij 50 apparaten.
+
+00:01:53.560 --> 00:01:54.780
+Kijk nu naar wat schaal toevoegt.
+
+00:01:54.960 --> 00:01:55.720
+Hardware modellen.
+
+00:01:55.920 --> 00:01:56.800
+Je pilot had er twee.
+
+00:01:57.020 --> 00:01:58.020
+Je float heeft er elf.
+
+00:01:58.200 --> 00:02:02.340
+Gekocht over vier jaar tijd van drie leveranciers, elk met eigen firmware en eigen gillen in de drivers.
+
+00:02:02.700 --> 00:02:03.100
+Netwerken.
+
+00:02:03.320 --> 00:02:04.720
+Je pilot gebruikte het kantoor.
+
+00:02:04.880 --> 00:02:10.660
+Je float logt in vanaf nevenvestigingen, thuis routers, hotel, wifi en magazijnen waar de verbinding elke paar minuten wegvalt.
+
+00:02:10.920 --> 00:02:11.360
+Locaties.
+
+00:02:11.580 --> 00:02:12.440
+Verschillende regio's.
+
+00:02:12.580 --> 00:02:13.240
+Verschillende talen.
+
+00:02:13.240 --> 00:02:14.300
+Verschillende tijdzones.
+
+00:02:14.520 --> 00:02:16.100
+Verschillende lokale regels en gebruikers.
+
+00:02:16.320 --> 00:02:17.580
+Sommigen wachten, anderen niet.
+
+00:02:17.820 --> 00:02:21.240
+Sommigen herstarten het apparaat halverwege omdat mensen dat nu eenmaal doen als een scherm niet meer beweegt.
+
+00:02:21.380 --> 00:02:24.640
+Elk van deze punten is een variabele en de pilot heeft die bijna allemaal weggenomen.
+
+00:02:24.860 --> 00:02:27.760
+Dit is dus de aanname die ten grondslag ligt aan de meeste uitholplannen.
+
+00:02:27.940 --> 00:02:30.300
+Als het tien keer werkt, werkt het ook tienduizend keer.
+
+00:02:30.540 --> 00:02:34.520
+Die aanname klopt niet, niet omdat de tools onbetrouwbaar zijn, maar vanwege de rekenkunde.
+
+00:02:34.800 --> 00:02:36.580
+Stel dat je foutmarge 1% is.
+
+00:02:36.800 --> 00:02:37.580
+Dat klinkt prima.
+
+00:02:37.860 --> 00:02:39.860
+Bij een pilot van 50 verwacht je een halve fout.
+
+00:02:39.860 --> 00:02:42.300
+Misschien zie je er helemaal geen en roep je de overwinning uit.
+
+00:02:42.300 --> 00:02:50.200
+Bij tienduizend apparaten is 1% gelijk aan 100 apparaten, 100 mensen zonder werkende laptop, 100 tickets, 100 gesprekken waarin iemand vraagt waarom de pilot zo goed ging.
+
+00:02:50.360 --> 00:02:52.120
+En 1% is het optimistische scenario.
+
+00:02:52.500 --> 00:02:56.940
+Veel uitholtrajecten zien meer problemen zodra de tweede en derde golf hardware en locaties bereiken die de pilot nooit heeft geraakt.
+
+00:02:57.080 --> 00:02:58.460
+De pilot heeft niet bewust gelogen.
+
+00:02:58.640 --> 00:03:00.220
+Hij beantwoordde de vraag die je stelde.
+
+00:03:00.420 --> 00:03:01.520
+Werkt het ideale scenario?
+
+00:03:01.840 --> 00:03:04.340
+Ja, hij beweerde nooit de moeilijkere vraag te beantwoorden.
+
+00:03:04.340 --> 00:03:06.120
+Hoe ziet de rest van de verdeling eruit?
+
+00:03:06.320 --> 00:03:07.480
+Dus hoe zie je die verdeling?
+
+00:03:07.720 --> 00:03:10.360
+Dat vind je niet door meer apparaten op hetzelfde pad te testen.
+
+00:03:10.560 --> 00:03:12.300
+Dat vind je door naar het pad zelf te kijken.
+
+00:03:12.540 --> 00:03:18.300
+Elke stap die het apparaat zet, elke overdracht, elke afhankelijkheid en elke plek waar 1 op de 100 apparaten mis kan gaan.
+
+00:03:18.520 --> 00:03:20.540
+Dat betekent dat je de reeks in kaart moet brengen.
+
+00:03:20.700 --> 00:03:21.920
+De reeks die niemand tekent.
+
+00:03:22.160 --> 00:03:24.940
+Vraag een team om hun autopilot proces op een whiteboard te tekenen.
+
+00:03:25.140 --> 00:03:29.640
+De meesten tekenen 1 vakje met autopilot, misschien een pijl naar een tweede vakje met bureaublad.
+
+00:03:29.840 --> 00:03:30.700
+Dat is het probleem.
+
+00:03:31.040 --> 00:03:33.020
+Autopilot is geen functie die je zomaar aanzet.
+
+00:03:33.020 --> 00:03:36.260
+Het is een keten van gebeurtenissen, waarbij elke stap afhangt van de voorrige.
+
+00:03:36.460 --> 00:03:38.460
+Als een schakel breekt, buigt de keten niet.
+
+00:03:38.620 --> 00:03:39.200
+Hij stopt.
+
+00:03:39.440 --> 00:03:42.260
+Laten we het dus langzaam uittekenen, want de volgorde is belangrijk.
+
+00:03:42.560 --> 00:03:46.560
+Eerst de hardware hash, een vingerafdruk van het apparaat die van de machine zelf wordt gehaald.
+
+00:03:46.700 --> 00:03:49.680
+Dan de registratie waarbij die vingerafdruk naar je tenant wordt geüpload.
+
+00:03:49.840 --> 00:03:52.820
+Dan de profieltoewijzing waarbij de tenant bepaalt wat dit apparaat moet worden.
+
+00:03:53.060 --> 00:03:56.100
+Daarna gaat het apparaat aan en heeft het een netwerk nodig, dan koppelt het aan intrat.
+
+00:03:56.280 --> 00:03:58.300
+Dan schrijft het zich in bij intoon als beheerdapparaat.
+
+00:03:58.300 --> 00:04:02.280
+Dan start de inschrijvingstatuspagina en haalt het apparaat beleidsregels op, gevolgd door apps.
+
+00:04:02.440 --> 00:04:05.800
+En pas daarna ziet een persoon een inlogscherm dat ze daadwerkelijk kunnen gebruiken.
+
+00:04:05.960 --> 00:04:08.500
+Tien schakels, tien plekken waar het stilletjes mis kan gaan.
+
+00:04:08.680 --> 00:04:10.940
+Kijk nu eens naar wie verantwoordelijk is voor elk onderdeel.
+
+00:04:11.100 --> 00:04:15.300
+De hardware hash valt vaak onder inkoop, een leverancier of degene die het apparaat uitpakte.
+
+00:04:15.820 --> 00:04:18.460
+Registratie is voor degene die die week de juiste beheerdersrol heeft.
+
+00:04:19.000 --> 00:04:20.560
+Profieltoewijzing hoort bij het endpoint team.
+
+00:04:20.740 --> 00:04:23.960
+Het netwerk valt onder het netwerkteam dat wellicht niet is weet dat autopilot bestaat.
+
+00:04:24.120 --> 00:04:26.080
+Entra-koppeling valt onder het identiteitsteam.
+
+00:04:26.280 --> 00:04:29.340
+Inschrijving en beleid vallen weer onder endpoint, maar misschien bij een ander persoon.
+
+00:04:29.520 --> 00:04:32.480
+Apps horen bij degene die ze heeft verpakt, die persoon is misschien al uit dienst.
+
+00:04:32.660 --> 00:04:36.640
+Zes of zeven eigenaren, één gebruiker bij een scherm, en elke schakel loopt op zijn eigen tempo.
+
+00:04:37.120 --> 00:04:38.680
+Registratie kan minuten of uren duren.
+
+00:04:39.300 --> 00:04:40.840
+Groepslidmaatschappen werken volgens hun eigen planning.
+
+00:04:41.060 --> 00:04:43.060
+Een netwerkverzoek krijgt binnen seconden een time-out.
+
+00:04:43.060 --> 00:04:45.440
+Een app-installatie duurt precies zo lang als nodig is.
+
+00:04:45.620 --> 00:04:49.400
+Niets in de keten wacht netjes tot het traagste onderdeel klaar is, tenzij je dat hebt ingesteld.
+
+00:04:49.560 --> 00:04:51.560
+Elke schakel faalt ook op zijn eigen manier.
+
+00:04:51.760 --> 00:04:53.820
+Een foute hash ziet eruit alsof er niets gebeurt.
+
+00:04:53.960 --> 00:04:56.000
+Een slecht netwerk ziet eruit als een rondrijd icoontje.
+
+00:04:56.140 --> 00:04:57.700
+Een foute koppeling geeft een foutcode.
+
+00:04:57.880 --> 00:05:00.020
+Een foute app zorgt voor een scherm dat op 60% blijft hangen.
+
+00:05:00.140 --> 00:05:02.240
+Dezelfde gebruiker, dezelfde klacht, vier verschillende oorzaken.
+
+00:05:02.400 --> 00:05:03.560
+Dit is dus wat er meestal gebeurt.
+
+00:05:03.740 --> 00:05:04.960
+Elk team beheert één schakel.
+
+00:05:05.140 --> 00:05:06.280
+Ze testen hun eigen schakel.
+
+00:05:06.460 --> 00:05:08.280
+Die werkt en ze gaan ervan uit dat de rest ook werkt.
+
+00:05:08.280 --> 00:05:10.160
+Het identiteitsteam controleerde de koppeling.
+
+00:05:10.320 --> 00:05:12.080
+Het endpointteam controleerde het profiel.
+
+00:05:12.260 --> 00:05:14.000
+Het verpakkingsteam controleerde de app.
+
+00:05:14.160 --> 00:05:19.040
+Iedereen heeft gelijk over zijn eigen deel, maar het apparaat bereikt het bureaublad niet omdat niemand te volgorde beheert.
+
+00:05:19.240 --> 00:05:22.380
+Daar gaat het mis, niet in een losse schakel, maar bij de overdracht daartussen.
+
+00:05:22.560 --> 00:05:24.840
+Dus ik wil je een simpele manier geven om dit te begrijpen.
+
+00:05:25.060 --> 00:05:27.620
+Drie woorden, gebeurtenis, redenering, orkestratie.
+
+00:05:27.920 --> 00:05:29.220
+Gebeurtenis is wat er feitelijk gebeurt.
+
+00:05:29.400 --> 00:05:30.360
+Het apparaat start op.
+
+00:05:30.520 --> 00:05:31.460
+De hash wordt gekoppeld.
+
+00:05:31.640 --> 00:05:33.000
+Het koppelingsverzoek wordt verstuurd.
+
+00:05:33.180 --> 00:05:34.480
+Dit zijn feiten die je kunt waarnemen.
+
+00:05:34.700 --> 00:05:36.520
+Redenering is de reden waarom de volgende stap plaatsvindt.
+
+00:05:36.580 --> 00:05:39.140
+De tenant ziet een overeenkomende hash, dus zoekt naar een toegewezen profiel.
+
+00:05:39.280 --> 00:05:42.260
+Het profiel zegt koppel aan entra, dus het apparaat vraagt een token aan.
+
+00:05:42.420 --> 00:05:45.340
+Elke stap volgt uit de voorrige en achter elke stap zit een regel.
+
+00:05:45.940 --> 00:05:47.360
+Orkestratie is het deel dat niemand doet.
+
+00:05:47.540 --> 00:05:49.080
+Het is bewust de volgorde bepalen.
+
+00:05:49.320 --> 00:05:51.540
+Welke gebeurtenissen moeten klaar zijn voordat de volgende begint?
+
+00:05:51.700 --> 00:05:53.120
+Wie houdt toezicht op elke overdracht?
+
+00:05:53.300 --> 00:05:54.980
+Wat gebeurt er als één schakelvertraging oploopt?
+
+00:05:55.140 --> 00:05:56.960
+De meeste uitholtrajecten hebben genoeg gebeurtenissen.
+
+00:05:57.200 --> 00:05:59.120
+Sommigen hebben redeneringen begraven in documentatie.
+
+00:05:59.320 --> 00:06:02.940
+Bijna geen enkele heeft orkestratie en dit is het modelprobleem dat zich op kleine schaal openbaart.
+
+00:06:03.080 --> 00:06:06.100
+Als je een apparaat ziet als iets dat je configureert, dan maak je een lijst met instellingen.
+
+00:06:06.240 --> 00:06:09.300
+Als je het ziet als een reeks, dan lijst je afhankelijkheden, eigenaren en timing op.
+
+00:06:09.380 --> 00:06:10.940
+Dat zijn zeer verschillende documenten.
+
+00:06:11.120 --> 00:06:13.800
+Het ene vertelt je hoe het apparaat eruit moet zien als het klaar is.
+
+00:06:13.980 --> 00:06:16.780
+Het andere vertelt je wat er op elk moment onderweg waar moet zijn.
+
+00:06:17.040 --> 00:06:18.900
+Laten we de keten vanaf het begin doorlopen,
+
+00:06:18.900 --> 00:06:23.680
+want de eerste schakel is waar een apparaat überhaupt je systeem binnenkomt en er is meer dan één deur.
+
+00:06:24.580 --> 00:06:26.140
+Inschrijvingspaden, het kiezen van de deur.
+
+00:06:26.140 --> 00:06:30.240
+Vier deuren naar autopilot, door gebruiker aangestuurd, zelf uit Rolland.
+
+00:06:30.420 --> 00:06:33.580
+Pre-previsioning, de meeste mensen noemen het nog steeds white glove.
+
+00:06:33.740 --> 00:06:37.680
+En bestaande apparaten, de exemplaren die al in het veld staan en die je toevoegt zonder ze te wissen.
+
+00:06:37.900 --> 00:06:39.480
+Elk beantwoordt een andere vraag.
+
+00:06:39.700 --> 00:06:41.240
+Wie raakt het apparaat aan en wanneer?
+
+00:06:41.460 --> 00:06:43.140
+Begin bij door gebruiker aangestuurd.
+
+00:06:43.320 --> 00:06:45.380
+Het apparaat wordt verzonden naar een persoon of een bureau.
+
+00:06:45.380 --> 00:06:49.160
+Ze openen de doos, maken verbinding met een netwerk en melden zich aan met een werkaccount.
+
+00:06:49.320 --> 00:06:51.220
+Het apparaat leert op dat moment van wie het is.
+
+00:06:51.440 --> 00:06:52.700
+Dat is de aantrekkingskracht.
+
+00:06:52.880 --> 00:06:54.460
+Niemand van IT hoeft het aan te raken.
+
+00:06:54.460 --> 00:06:59.340
+De prijs is dat elke instapstap nu voor de neus van de gebruiker plaatsvindt, op hun netwerk, in hun tijd.
+
+00:06:59.520 --> 00:07:01.480
+Als iets traag is, zien zij het traag zijn.
+
+00:07:01.720 --> 00:07:03.160
+Zelf uit Holland draait dat om.
+
+00:07:03.300 --> 00:07:04.940
+Er meldt zich helemaal geen gebruiker aan.
+
+00:07:05.120 --> 00:07:09.480
+Het apparaat start op, bereikt de cloud, koppelt en configureert zichzelf zonder dat er iemand aan verbonden is.
+
+00:07:09.700 --> 00:07:13.900
+Dat werkt voor kiosken, gedeelde machines en alles wat bij een plek hoort in plaats van bij een persoon.
+
+00:07:14.080 --> 00:07:16.120
+De ruil is dat je gebruikerscontext opgeeft.
+
+00:07:16.360 --> 00:07:21.280
+Geen gebruiker betekent geen op gebruikersgerichte beleidsregels, geen persoonlijke apps en strengere hardware-eisen,
+
+00:07:21.440 --> 00:07:23.180
+omdat het apparaat zelf moet bewijzen wat het is.
+
+00:07:23.180 --> 00:07:25.980
+Pre-previsioning verplaatst het zware werk naar een eerder moment.
+
+00:07:26.160 --> 00:07:31.000
+Een technicus of een partner in een magazijn voert de instellingen aan de apparaatzijde uit voordat het de gebruiker bereikt.
+
+00:07:31.180 --> 00:07:33.360
+De zware apps en het beleid worden eerst geplaatst.
+
+00:07:33.560 --> 00:07:36.400
+Wanneer de gebruiker het eindelijk krijgt, doen zij alleen het laatste deel.
+
+00:07:36.600 --> 00:07:40.960
+Minder wachten voor hen, meer werk en meer verantwoordelijkheid voor wie die eerste fase uitvoert.
+
+00:07:41.140 --> 00:07:43.920
+En bestaande apparaten, dat is de deur die mensen vergeten.
+
+00:07:44.120 --> 00:07:48.060
+Machines die al op de oude manier zijn uitgerold en die je onderin toen wilt hebben zonder een reset.
+
+00:07:48.060 --> 00:07:53.560
+Het is een migratiepad, geen pad voor nieuwe apparaten, en het heeft zijn eigen regels over wat wordt overgedragen en wat niet.
+
+00:07:53.740 --> 00:07:54.760
+Dus dit is het patroon.
+
+00:07:54.920 --> 00:07:57.300
+Elke deur ruilt controle in voor snelheid of vice versa.
+
+00:07:57.560 --> 00:08:00.140
+Door gebruiker aangestuurd is snel te starten en lastig te controleren.
+
+00:08:00.260 --> 00:08:02.900
+Pre-previsioning is langzaam te starten en eenvoudig te controleren.
+
+00:08:03.100 --> 00:08:06.400
+Zelf uit Holland is zeer gecontroleerd, maar alleen voor een beperkt soort apparaat.
+
+00:08:06.500 --> 00:08:08.000
+Er is geen deur die je beide biedt.
+
+00:08:08.160 --> 00:08:10.980
+Daarom is de echte beslissing niet, welke functie schakelen we in?
+
+00:08:10.980 --> 00:08:16.900
+Het is een vraag over wie het apparaat fysiek of digitaal zal aanraken voordat het bruikbaar is en op welk punt in het proces.
+
+00:08:17.260 --> 00:08:21.420
+Beantwoord dat en de route wijst zichzelf, maar in werkelijkheid stellen de meeste teams die vraag niet.
+
+00:08:21.580 --> 00:08:23.100
+Wat er meestal gebeurt, is dit.
+
+00:08:23.300 --> 00:08:27.080
+Ze bouwen één route, meestal gebruikers gestuurd, omdat die in de snelstartrit staat.
+
+00:08:27.280 --> 00:08:31.960
+Het werkt in de pilot, dus het wordt de standaard en vervolgens wordt het op elk type apparaat in het bedrijf toegepast.
+
+00:08:32.160 --> 00:08:33.280
+Dat is waar het misgaat.
+
+00:08:33.400 --> 00:08:36.280
+Een magazijnscanner heeft geen persoon aan een bureau met snelle wifi.
+
+00:08:36.520 --> 00:08:38.980
+Een receptiekiosk heeft geen gebruiker om in te loggen.
+
+00:08:38.980 --> 00:08:44.380
+Een verkoper die een laptop naar een klantlocatie stuurt, wil niet veertig minuten wachten op de installatie in een hotelkamer.
+
+00:08:44.580 --> 00:08:47.980
+Eén route, vier heel verschillende populaties en steeds weer hetzelfde storingsbericht.
+
+00:08:48.780 --> 00:08:50.200
+Koppel dus de deuren aan de mensen.
+
+00:08:50.840 --> 00:08:54.760
+Kantoorpersoneel, degene met een bureau en een stabiel netwerk, kunnen vaak de gebruikers gestuurde route volgen.
+
+00:08:54.920 --> 00:08:56.880
+Het is eenvoudig en de belasting is acceptabel.
+
+00:08:57.080 --> 00:09:00.360
+Als de installatie zwaar is, zorgt pre-provisioning voor een snellere eerste dag.
+
+00:09:00.540 --> 00:09:05.800
+Gedeelde apparaten, die tussen gebruikers wisselen tijdens een dienst, passen vaak bij zelfimplementatie of een profiel voor gedeelde apparaten.
+
+00:09:05.940 --> 00:09:08.200
+Het apparaat hoort bij de locatie, niet bij de persoon.
+
+00:09:08.200 --> 00:09:10.200
+Kiosken zijn het meest duidelijke voorbeeld voor zelfimplementatie.
+
+00:09:10.960 --> 00:09:13.120
+Vast doel, geen gebruiker, geen persoonlijke gegevens.
+
+00:09:13.400 --> 00:09:15.200
+Configureer de reeks één keer en laat deze zijn werk doen.
+
+00:09:15.800 --> 00:09:17.060
+Buitendienstmedewerkers zijn een lastige categorie.
+
+00:09:17.480 --> 00:09:20.460
+Onvoorspelbare netwerken, geen IT in de buurt, geen geduld voor een lange eerste opstart.
+
+00:09:20.680 --> 00:09:22.840
+Dit is waar pre-provisioning zijn kosten terugverdient.
+
+00:09:23.060 --> 00:09:26.420
+Doe het langdurige werk op een gecontroleerde plek en stuur ze een apparaat dat bijna klaar is.
+
+00:09:26.620 --> 00:09:28.960
+Vier populaties, vaak drie of vier verschillende deuren.
+
+00:09:29.200 --> 00:09:30.640
+Dat is geen extra complexiteit.
+
+00:09:30.860 --> 00:09:33.480
+Het is de werkelijke vorm van je machinepark eerlijk in kaart gebracht.
+
+00:09:33.480 --> 00:09:41.120
+En zodra je een deur hebt gekozen, duikt er direct een nieuwe vraag op, want geen enkele route werkt tenzij het apparaat al in je tenant bestaat met een identiteit die de cloud herkent.
+
+00:09:41.340 --> 00:09:43.700
+Hardware hashregistratie en identiteitsafwijking.
+
+00:09:44.000 --> 00:09:45.960
+Autopilot kan niets met een apparaat dat het niet kent.
+
+00:09:46.140 --> 00:09:48.780
+Dus voordat een deur opent, moet het apparaat een record hebben in je tenant.
+
+00:09:49.020 --> 00:09:51.020
+Dat record wordt opgebouwd uit de hardware hash.
+
+00:09:51.180 --> 00:09:57.120
+Een lange reeks gegevens die uit de machine zelf wordt gehaald, samengesteld uit details zoals het serienummer, de hardware opbouw en de identificatiegegevens erin.
+
+00:09:57.260 --> 00:09:59.480
+De cloud leest die reeks en zegt, deze ken ik.
+
+00:09:59.660 --> 00:10:00.740
+Waar komt de hash vandaan?
+
+00:10:00.740 --> 00:10:03.160
+Drie plekken. Ten eerste, de fabrikant.
+
+00:10:03.360 --> 00:10:08.080
+Veel OEM's kunnen apparaten voor je registreren bij het verkooppunt, zodat het record al bestaat voordat de doos wordt verzonden.
+
+00:10:08.280 --> 00:10:10.020
+Ten tweede, een reseller of partner.
+
+00:10:10.280 --> 00:10:13.740
+Zij doen hetzelfde namens jou, meestal via een portaal en een inkooporder.
+
+00:10:13.960 --> 00:10:15.620
+Ten derde, handmatig verzamelen.
+
+00:10:15.840 --> 00:10:20.340
+Iemand voert een script uit op een machine die al aanwezig is, exporteert een bestand en uploadt dit handmatig.
+
+00:10:20.480 --> 00:10:22.960
+Elke bron heeft zijn eigen timing en zijn eigen kwaliteit.
+
+00:10:23.160 --> 00:10:27.540
+Het leverancierstraject is schoon als het werkt, maar het hangt ervan af of de order bij aankoop correct is getagd.
+
+00:10:27.540 --> 00:10:30.560
+Het partnertraject is afhankelijk van een persoon die eraan denkt het in te dienen.
+
+00:10:30.740 --> 00:10:33.600
+Het handmatige traject is afhankelijk van een persoon die alles onthoudt.
+
+00:10:33.660 --> 00:10:35.060
+En dit is wat er doorgaans gebeurt.
+
+00:10:35.280 --> 00:10:38.440
+Records stapelen zich jarenlang op vanuit alle drie de bronnen en niemand controleert ze.
+
+00:10:38.580 --> 00:10:39.800
+Je krijgt dubbele gegevens.
+
+00:10:40.080 --> 00:10:45.440
+Hetzelfde serienummer verschijnt twee keer, één keer van de leverancier en één keer van een handmatige upload voor de zekerheid.
+
+00:10:45.620 --> 00:10:51.480
+Je krijgt verouderde records, apparaten die twee jaar geleden zijn afgedankt en gerecycled, maar nog steeds in de lijst staan met een profiel.
+
+00:10:51.480 --> 00:10:56.920
+En je krijgt onjuist getagde records waarbij het apparaat met het verkeerde label is geregistreerd, waardoor het stilletjes op de verkeerde plek belandt.
+
+00:10:57.020 --> 00:10:58.460
+Geen van deze geeft een foutmelding.
+
+00:10:58.460 --> 00:11:00.440
+Ze staan er gewoon en zien er prima uit.
+
+00:11:00.620 --> 00:11:03.120
+Voeg daar hergebruik aan toe, want vlootbeheer staat nooit stil.
+
+00:11:03.260 --> 00:11:05.580
+Een laptop komt terug van een medewerker die vertrokken is.
+
+00:11:05.760 --> 00:11:08.920
+Je wist hem, geeft hem aan iemand anders en verwacht dat de reeks schoon begint.
+
+00:11:09.140 --> 00:11:14.120
+Vaak gebeurt dat ook, maar soms verwijst het oude record nog naar het oude doel en gedraagt het apparaat zich als de voorrige gebruiker.
+
+00:11:14.320 --> 00:11:15.860
+Dan is er nog hardware reparatie.
+
+00:11:16.040 --> 00:11:17.560
+Een technicus vervangt het moederboord.
+
+00:11:17.760 --> 00:11:21.920
+Voor de gebruiker is het dezelfde laptop, dezelfde klep, dezelfde sticker, hetzelfde Activa label.
+
+00:11:22.140 --> 00:11:26.740
+Voor de cloud is het een andere machine omdat de hash is opgebouwd uit componenten die net zijn veranderd.
+
+00:11:26.740 --> 00:11:31.880
+Het oude record beschrijft nu een apparaat dat niet meer bestaat en het werkelijke apparaat heeft helemaal geen record.
+
+00:11:32.080 --> 00:11:33.380
+Dat is identiteitsverloop.
+
+00:11:33.580 --> 00:11:38.660
+Het ding in je hand komt langzaam niet meer overeen met het ding in je tenant en dat is makkelijk te missen omdat elk onderdeel op zich redelijk lijkt.
+
+00:11:38.820 --> 00:11:39.880
+Het apparaat gaat aan.
+
+00:11:40.060 --> 00:11:41.020
+Het record bestaat.
+
+00:11:41.220 --> 00:11:42.720
+Ze verwijzen alleen niet meer naar elkaar.
+
+00:11:42.920 --> 00:11:45.420
+Dus hoe bepaalt de cloud wat een geregistreerd apparaat moet worden?
+
+00:11:45.660 --> 00:11:46.820
+Meestal via groeptags.
+
+00:11:47.040 --> 00:11:49.400
+Een groeptag is een kort label dat je aan het record koppelt.
+
+00:11:49.580 --> 00:11:53.240
+Het ziet er klein uit, bijna als een notitie, maar het is het echte routeringsmechanisme.
+
+00:11:53.240 --> 00:11:58.660
+Dynamische groepen lezen die tag en het lidmaatschap van die groepen bepaalt welk implementatieprofiel het apparaat krijgt.
+
+00:11:58.820 --> 00:12:01.060
+Tag het als sales en het valt in de verkoopgroep.
+
+00:12:01.200 --> 00:12:03.320
+Tag het als kiosk en het valt in de kioskgroep.
+
+00:12:03.480 --> 00:12:06.020
+Tag het verkeerd of vergeten te taggen en het valt nergens in.
+
+00:12:06.180 --> 00:12:07.400
+Dus de tag is geen metadata.
+
+00:12:07.780 --> 00:12:08.240
+Het is een instructie.
+
+00:12:08.980 --> 00:12:14.900
+En omdat het slechts tekst is die is ingevoerd door degene die het apparaat registreerde, is dit een van de makkelijkste punten waar het misgaat.
+
+00:12:15.020 --> 00:12:19.360
+Een hoofdletter, een spatie aan het einde, een tag die nog op de oude manier is gespeld na een naamswijziging.
+
+00:12:19.560 --> 00:12:22.140
+Elk van deze betekent dat een apparaat aan geen enkele regel voldoet.
+
+00:12:22.140 --> 00:12:25.520
+Het gaat mis op het moment dat het apparaat wel bestaat, maar er niets aan is toegewezen.
+
+00:12:25.720 --> 00:12:27.600
+Stel je dat voor vanuit het perspectief van de gebruiker.
+
+00:12:27.780 --> 00:12:31.080
+Ze pakken de laptop uit, maken verbinding met wifi en verwachten de installatieervaring.
+
+00:12:31.280 --> 00:12:36.160
+In plaats daarvan zien ze de gewone Windows-installatie, de consumentenversie die vraagt om een persoonlijk account aan te maken.
+
+00:12:36.340 --> 00:12:40.740
+Er is niets in de reeks gestart, want voor de tenant is het onduidelijk wat dit apparaat moest zijn.
+
+00:12:41.060 --> 00:12:45.340
+Geen foutmelding, geen logboekvermelding die zegt dat je tag verkeerd was, alleen afwezigheid.
+
+00:12:45.560 --> 00:12:50.320
+Daarom verdient registratie een eigenaar, niet als eenmalige import, maar als een overzicht dat je toetst aan de realiteit.
+
+00:12:50.320 --> 00:12:53.340
+Komen de serienummers in de tenant overeen met de apparaten die je daadwerkelijk hebt?
+
+00:12:53.500 --> 00:12:55.280
+Komen de tags overeen met je huidige naamgeving?
+
+00:12:55.500 --> 00:12:57.480
+Zijn buitengebruik gestelde apparaten verwijderd?
+
+00:12:57.540 --> 00:12:59.520
+Want registratie beantwoordt slechts één vraag.
+
+00:12:59.740 --> 00:13:01.300
+Weet de cloud dat dit apparaat bestaat?
+
+00:13:01.460 --> 00:13:03.300
+Het beantwoordt de moeilijkere vraag niet.
+
+00:13:03.540 --> 00:13:05.120
+Weet de cloud wat dit apparaat moet worden?
+
+00:13:05.360 --> 00:13:07.240
+Dat tweede antwoord zit in het implementatieprofiel.
+
+00:13:07.460 --> 00:13:12.280
+En het koppelen van een apparaat aan dat profiel hangt af van een klok waarvan de meeste teams aannemen dat die sneller loopt dan in werkelijkheid.
+
+00:13:13.100 --> 00:13:15.040
+Implementatieprofielen en vertragingen in dynamische groepen.
+
+00:13:15.040 --> 00:13:17.440
+Een implementatieprofiel is een reeks instructies.
+
+00:13:17.600 --> 00:13:23.520
+Koppelen aan entra, schermen overslaan, het apparaat een naam geven, de taal en regio instellen, het accounttype van de gebruiker bepalen.
+
+00:13:23.720 --> 00:13:29.800
+Maar het profiel koppelt niet direct aan het apparaat, het koppelt aan een groep en het apparaat krijgt het profiel alleen als het lid is van die groep.
+
+00:13:29.920 --> 00:13:31.260
+De keten ziet er dus zo uit.
+
+00:13:31.440 --> 00:13:33.680
+Het record heeft een tag, een dynamische groep leest de tag.
+
+00:13:33.860 --> 00:13:37.420
+De groep voegt het apparaat toe als lid, het profiel ziet het lid en past drie stappen toe.
+
+00:13:37.560 --> 00:13:40.220
+De laatste twee gebeuren volgens het schema van de tenant, niet dat van jou.
+
+00:13:40.400 --> 00:13:42.420
+Dit is de aanname die teams in de problemen brengt.
+
+00:13:42.420 --> 00:13:44.700
+Ze denken dat dynamische groepen direct worden bijgewerkt.
+
+00:13:44.880 --> 00:13:45.580
+Dat doen ze niet.
+
+00:13:45.760 --> 00:13:47.740
+Het lidmaatschap wordt op de achtergrond verwerkt.
+
+00:13:47.960 --> 00:13:55.100
+Soms is het binnen een paar minuten klaar, soms duurt het veel langer, vooral wanneer de tenant veel dynamische groepen heeft of wanneer iemand net een regel heeft gewijzigd en de hele groep opnieuw wordt berekend.
+
+00:13:55.260 --> 00:14:01.040
+Er is geen garantie dat een apparaat dat om negen uur is geregistreerd, om vijf over negen ook lid is, en dat is prima totdat het apparaat al is ingeschakeld.
+
+00:14:01.240 --> 00:14:02.260
+Stel je de timing voor.
+
+00:14:02.440 --> 00:14:04.120
+Iemand uploadt ochtends zijn batch hashes.
+
+00:14:04.380 --> 00:14:07.760
+Ze labelen ze en versturen diezelfde middag nog een paar laptops omdat de gebruikers wachten.
+
+00:14:07.760 --> 00:14:08.780
+De laptops komen aan.
+
+00:14:08.780 --> 00:14:12.840
+De gebruiker maakt verbinding met het netwerk en start de installatie, maar de groep is nog niet bijgewerkt.
+
+00:14:13.000 --> 00:14:19.860
+De tenant bekijkt het apparaat en zegt geen profiel gevonden, dus krijgt de gebruiker de standaard Windows installatie, vragen om een persoonlijk account, geen bedrijfsbranding, helemaal geen volgorde.
+
+00:14:20.080 --> 00:14:21.140
+Dat is een raceconditie.
+
+00:14:21.280 --> 00:14:24.260
+Twee dingen draaien tegelijkertijd en de uitkomst hangt af van wat als eerste klaar is.
+
+00:14:24.420 --> 00:14:26.560
+Het opstarten van het apparaat of het bijwerken van de groep.
+
+00:14:26.660 --> 00:14:28.000
+Wanneer de groep wint, werkt alles.
+
+00:14:28.260 --> 00:14:29.800
+Wanneer het apparaat wint, krijg je een ticket.
+
+00:14:29.980 --> 00:14:32.340
+En het is krankzinnig om te diagnostiseren omdat het niet consistent is.
+
+00:14:32.340 --> 00:14:34.300
+De helft van de batch werkt, de andere helft niet.
+
+00:14:34.460 --> 00:14:38.760
+Dan controleer je een uur later, elk apparaat toont de juiste groep en het juiste profiel en je kunt niets reproduceren.
+
+00:14:38.860 --> 00:14:41.240
+Het bewijs is verdwenen omdat de vertraging zelf is verdwenen.
+
+00:14:41.360 --> 00:14:42.980
+De gebruikelijke oplossing is een stille.
+
+00:14:43.100 --> 00:14:44.900
+Iemand reset het apparaat en probeert het opnieuw.
+
+00:14:45.020 --> 00:14:46.180
+De tweede keer werkt het wel.
+
+00:14:46.420 --> 00:14:47.400
+Niemand schrijft op waarom.
+
+00:14:47.640 --> 00:14:50.220
+Stel nu dat de timing in orde is, het profiel wordt toegepast.
+
+00:14:50.380 --> 00:14:53.680
+Er is nog een tweede reeks verrassingen en die bevinden zich in de profielinstellingen.
+
+00:14:54.120 --> 00:14:54.960
+Naamsjablonen bijvoorbeeld.
+
+00:14:54.960 --> 00:14:59.580
+Je stelt een patroon in zodat elk apparaat een naam krijgt zoals het bedrijfsvoorvoegsel plus het serienummer.
+
+00:14:59.760 --> 00:15:04.260
+Klinkt eenvoudig, maar computernamen hebben lengtelimieten en serienummers op sommige modellen zijn lang.
+
+00:15:04.420 --> 00:15:11.500
+Het schabloon wordt ingekort of de naam mislukt of twee apparaten van verschillende leveranciers zien er uiteindelijk ongerelateerd uit, ook al wilde je dat ze overeen kwamen.
+
+00:15:11.680 --> 00:15:14.800
+Niemand merkt het totdat iemand op naam naar een machine zoekt en niets vindt.
+
+00:15:14.880 --> 00:15:16.340
+Taal en regio voor een ander.
+
+00:15:16.580 --> 00:15:19.320
+Het profiel kan beide instellen of de gebruiker laten kiezen.
+
+00:15:19.320 --> 00:15:27.000
+Als je het openlaat bij een float die landen omspant, kan een gebruiker in het ene land eindigen met de verkeerde toetsenbordindeling en de verkeerde datumnotatie zonder te weten hoe dit te herstellen.
+
+00:15:27.180 --> 00:15:31.580
+Als je het afdwingt, kun je een gebruiker in een ander land een taal geven die ze op het eerste scherm niet kunnen lezen.
+
+00:15:31.760 --> 00:15:37.640
+En dan zijn er nog de overslaan instellingen, privacy schermen verbergen, licentievoorwaarden overslaan, wijzigingsopties voor accounts verbergen.
+
+00:15:37.820 --> 00:15:40.500
+Elke optie verwijdert het scherm dat de gebruiker anders had gezien.
+
+00:15:40.720 --> 00:15:44.700
+Dat is goed voor de snelheid, maar het ontneemt de gebruiker ook de mogelijkheid om een fout te corrigeren.
+
+00:15:44.700 --> 00:15:48.640
+Als het apparaat naar de verkeerde persoon gaat, is er geen scherm meer over waar iemand het kan stoppen.
+
+00:15:48.820 --> 00:15:49.900
+Niets hiervan zijn bugs.
+
+00:15:50.160 --> 00:15:52.560
+Iedere instelling doet precies wat je haar hebt opgedragen.
+
+00:15:52.820 --> 00:15:54.700
+Dat is het patroon in deze hele keten.
+
+00:15:54.880 --> 00:15:56.020
+Het gedrag is correct.
+
+00:15:56.260 --> 00:15:57.980
+De aannames erachter zijn onjuist.
+
+00:15:58.200 --> 00:15:59.580
+Dus waar hoort deze kennis thuis?
+
+00:15:59.820 --> 00:16:03.240
+Niet in een gesprek op de gang, niet in het hoofd van de beheerder die erbij was toen het misging.
+
+00:16:03.420 --> 00:16:04.660
+Het hoort in het draaiboek.
+
+00:16:04.860 --> 00:16:05.780
+Noteer het als timing.
+
+00:16:06.040 --> 00:16:08.780
+Hoe lang wachten we naar registratie voordat we een apparaat verzenden?
+
+00:16:08.960 --> 00:16:11.880
+Hoe controleren we of de groep het apparaat heeft voordat het het pand verlaat?
+
+00:16:11.880 --> 00:16:14.500
+Wie bevestigt dat het profiel is toegewezen en waar kijken ze?
+
+00:16:14.640 --> 00:16:17.840
+Wat is de regel voor het NA-aamgevingsschabloon en wie keurt de wijziging daarvan goed?
+
+00:16:18.000 --> 00:16:20.600
+Dat zijn kleine vragen, maar ze veranderen een race in een checklist.
+
+00:16:20.820 --> 00:16:22.140
+De vertraging verdwijnt niet.
+
+00:16:22.260 --> 00:16:25.740
+Je stopt alleen met ertegenwedden, want zelfs als het apparaat is geregistreerd, gelabeld,
+
+00:16:25.940 --> 00:16:28.260
+gegroepeerd en van een profiel voorzien, is er nog niets gebeurd.
+
+00:16:28.400 --> 00:16:29.840
+De instructies staan in de cloud.
+
+00:16:30.020 --> 00:16:34.100
+Het apparaat is nog steeds een doos op een bureau en om die te volgen, moet het eerst de cloud bereiken.
+
+00:16:34.320 --> 00:16:37.200
+Dus netwerkrealiteit, de stille oorzaak van de meeste fouten.
+
+00:16:37.200 --> 00:16:40.920
+De meeste autopilotfouten die op in toen problemen lijken, zijn netwerkproblemen.
+
+00:16:41.060 --> 00:16:43.160
+Niet allemaal, maar wel meer dan wie dan ook verwacht.
+
+00:16:43.340 --> 00:16:44.500
+En de reden is simpel.
+
+00:16:44.740 --> 00:16:48.160
+Het apparaat maakt tijdens de installatie vele malen verbinding met de cloud
+
+00:16:48.160 --> 00:16:52.180
+en elk van die verzoeken moet langs alles komen wat tussen de machine en het internet staat.
+
+00:16:52.400 --> 00:16:54.020
+In een labnetwerk staat daar niets.
+
+00:16:54.240 --> 00:16:55.960
+In een echt netwerk staat daar heel veel.
+
+00:16:56.220 --> 00:16:57.200
+Begin bij de proxy.
+
+00:16:57.520 --> 00:16:59.200
+Veel bedrijven leiden verkeer hier langs
+
+00:16:59.200 --> 00:17:03.020
+en het apparaat moet weten hoe het daarmee moet communiceren voordat een gebruiker is ingelogd.
+
+00:17:03.020 --> 00:17:06.680
+Als de proxy een inloggegevens of instelling vereist die pas met beleid binnenkomt,
+
+00:17:06.740 --> 00:17:09.160
+kan het apparaat de service die dat beleid moet sturen niet bereiken.
+
+00:17:09.340 --> 00:17:10.820
+Het is een lus zonder ingang.
+
+00:17:10.900 --> 00:17:12.140
+Dan SSL inspectie.
+
+00:17:12.300 --> 00:17:16.320
+De firewall opent versleuteld verkeer, leest het en ondertekent het opnieuw met zijn eigen certificaat.
+
+00:17:16.480 --> 00:17:20.220
+Een nieuw apparaat kent dat certificaat niet, dus het ziet het antwoord en concludeert dat er iets mis is.
+
+00:17:20.380 --> 00:17:21.500
+De verbinding wordt verbroken.
+
+00:17:21.780 --> 00:17:23.900
+Vanuit de gebruiker gezien blijft het scherm gewoon aan staan.
+
+00:17:24.100 --> 00:17:24.800
+Even geduld.
+
+00:17:25.020 --> 00:17:26.500
+En firewalls in het algemeen.
+
+00:17:26.680 --> 00:17:29.800
+Iemand heeft ooit een regel geschreven die verkeer blokkeert dat ze niet herkende.
+
+00:17:29.800 --> 00:17:32.920
+Autopilot verkeer ziet er onbekend uit, dus het werd geblokkeerd.
+
+00:17:33.100 --> 00:17:37.320
+Dan de captive portal, de pagina die vraagt om voorwaarden te accepteren voordat de wifi werkt.
+
+00:17:37.480 --> 00:17:38.620
+Een mens ziet het en klikt.
+
+00:17:38.820 --> 00:17:41.920
+Een apparaat bij de eerste opstart ziet niets omdat er nog geen browser is.
+
+00:17:42.100 --> 00:17:44.360
+Het blijft verbonden staan zonder daadwerkelijk internet.
+
+00:17:44.580 --> 00:17:46.220
+Kijk, dit is waar teams de mist in gaan.
+
+00:17:46.420 --> 00:17:50.120
+Er is een lijst met eindpunten die Autopilot nodig heeft, gepubliceerd, specifiek en lang.
+
+00:17:50.320 --> 00:17:54.940
+Namen voor de inschrijvingsservice, entra aanmelding, update levering, app downloads en de tijdservice.
+
+00:17:55.240 --> 00:17:57.920
+Maar in de praktijk wordt meestal een kortere lijst toegestaan.
+
+00:17:57.920 --> 00:18:03.120
+Iemand opende de belangrijkste Microsoft-adressen, testte een apparaat, zag dat het werkte en sloot de ticket.
+
+00:18:03.320 --> 00:18:05.420
+Het apparaat doorliep de eerste paar stappen.
+
+00:18:05.600 --> 00:18:13.040
+De ontbrekende eindpunten spelen pas later een rol bij een specifieke app download, beleid of controle, dus de fout is er in het begin nog niet.
+
+00:18:13.220 --> 00:18:16.680
+Het treedt op bij 60% op één apparaatmodel in één gebouw.
+
+00:18:16.860 --> 00:18:21.140
+Dat is het verschil tussen de eindpunten die de leverancier vereist en de eindpunten die iemand heeft toegestaan.
+
+00:18:21.140 --> 00:18:28.500
+Ze overlappen, maar het is niet dezelfde lijst en niemand is verantwoordelijk voor het gat ertussen omdat het netwerkteam de vereisten nooit zag en het eindpunt team nooit de firewall.
+
+00:18:28.800 --> 00:18:29.960
+Verplaats nu het apparaat.
+
+00:18:30.160 --> 00:18:32.440
+Niet elke eerste opstart vindt plaats in jullie gebouw.
+
+00:18:32.600 --> 00:18:34.600
+Iemand verstuurt een laptop naar een nieuwe medewerker.
+
+00:18:34.820 --> 00:18:37.580
+Ze sluiten hem aan thuis, in een hotel of op een klantlocatie.
+
+00:18:37.800 --> 00:18:41.060
+Ze verbinden met gast wifi, het type met een welkomstpagina en een tijdslimiet.
+
+00:18:41.220 --> 00:18:43.620
+Het apparaat heeft geen manier om die pagina te accepteren.
+
+00:18:43.780 --> 00:18:48.400
+De provisioning start, stokt en faalt stilletjes wanneer de verbinding halverwege een lange download wordt gereset.
+
+00:18:48.640 --> 00:18:50.180
+Zelfs thuis is het niet probleemloos.
+
+00:18:50.180 --> 00:18:53.820
+Een goedkope router, een overvol signaal, een kind dat streamt in de kamer ernaast.
+
+00:18:54.120 --> 00:18:58.760
+Autopilot download veel en een zwakke verbinding verandert een installatie van 20 minuten in 2 uur of een time-out.
+
+00:18:58.940 --> 00:19:05.020
+En de VPN, veel bedrijven gaan ervan uit dat de gebruiker daarmee verbindt, maar bij de eerste opstart is er nog geen VPN-client.
+
+00:19:05.300 --> 00:19:14.140
+Dat is een van de apps die nog moet worden geïnstalleerd, dus het apparaat probeert interne bronnen te bereiken via een tunnel die niet bestaat en de reeks wacht op iets dat pas later kan komen.
+
+00:19:14.400 --> 00:19:16.260
+Nog een laag en het is de stilste van allemaal.
+
+00:19:16.600 --> 00:19:16.880
+Tijd.
+
+00:19:17.380 --> 00:19:19.500
+Certificaten werken alleen binnen een bepaald datumbereik.
+
+00:19:19.500 --> 00:19:22.640
+Het apparaat controleert de klok om te zien of een certificaat geldig is.
+
+00:19:22.780 --> 00:19:26.640
+Als die klok verkeerd staat, zelfs maar een beetje, faalt alles wat op vertrouwen is gebouwd.
+
+00:19:26.840 --> 00:19:33.900
+Sign-ins en tokens worden geweigerd, beveiligde verbindingen openen niet en een vers apparaat uit de doos met een lege accu kan opstarten in de veronderstelling dat het de verkeerde dag is.
+
+00:19:34.020 --> 00:19:35.940
+De foutmelding zegt certificaatprobleem.
+
+00:19:36.100 --> 00:19:38.900
+De oorzaak is een klok, twee verschillende lagen, één verwarrende boodschap.
+
+00:19:39.000 --> 00:19:40.040
+Dus wat doe je met dit alles?
+
+00:19:40.040 --> 00:19:43.880
+Je behandelt het netwerk als onderdeel van de reeks, niet als de basis waarop alles rust.
+
+00:19:44.060 --> 00:19:50.100
+Test de eerste opstart vanaf een gastnetwerk, vanaf een thuisverbinding en achter een echte proxy met volledige inspectie ingeschakeld.
+
+00:19:50.260 --> 00:19:57.220
+Vergelijk de firewall regels regel voor regel met de volledige gepubliceerde lijst, want als het apparaat de cloud niet kan bereiken, doet niets na die stap er nog toe.
+
+00:19:57.420 --> 00:19:59.260
+Geen profiel, geen beleid, geen app.
+
+00:19:59.460 --> 00:20:04.960
+Maar stel dat het netwerk in orde is, het apparaat online is, de dienst heeft bereikt en klaar is voor de volgende beslissing.
+
+00:20:04.960 --> 00:20:06.320
+Van wie is dit apparaat?
+
+00:20:06.660 --> 00:20:09.800
+Koppeltypes, Entra Join, Hybride Join en de kosten van Hybride.
+
+00:20:09.980 --> 00:20:12.820
+Twee manieren om die vraag te beantwoorden, alleen cloud of hybride.
+
+00:20:12.980 --> 00:20:14.380
+Een pure cloud join is schoon.
+
+00:20:14.560 --> 00:20:19.300
+Het apparaat koppelt direct met Entra, communiceert met de cloud, de cloud antwoordt en er komt niets in uw gebouw aan te pas.
+
+00:20:19.460 --> 00:20:22.960
+Een laptop aan een keukentafel in het buitenland gedraagt zich hetzelfde als een op uw hoofdkantoor.
+
+00:20:23.640 --> 00:20:25.300
+Eén baas en die baas woont in de cloud.
+
+00:20:25.480 --> 00:20:26.760
+Een Hybride Join is anders.
+
+00:20:27.000 --> 00:20:27.740
+Het is een brug.
+
+00:20:27.900 --> 00:20:31.880
+Het apparaat koppelt eerst met uw on-premises Active Directory en wordt daarna ook geregistreerd in Entra.
+
+00:20:31.880 --> 00:20:33.920
+Het bestaat dus in twee mappen tegelijk.
+
+00:20:33.920 --> 00:20:39.300
+Bedrijven kiezen hiervoor omdat ze nog afhankelijk zijn van de oude wereld, best-end shares met domeinreferenties,
+
+00:20:39.480 --> 00:20:43.320
+apps die groepsbeleid lezen, surfers die alleen machines vertrouwen die ze in AD zien.
+
+00:20:43.560 --> 00:20:47.120
+Dat is een gegronde reden, maar een brug heeft aan beide kanten ondersteuning nodig.
+
+00:20:47.380 --> 00:20:50.500
+Dit is wat Hybride vereist en de lijst is langer dan de meeste mensen verwachten.
+
+00:20:50.720 --> 00:20:53.920
+Het apparaat heeft direct zicht nodig op een domeincontroller, niet pas later.
+
+00:20:54.120 --> 00:20:59.380
+Tijdens de installatie kan een laptop aan een keukentafel zonder VPN uw domeincontroller niet zien en kan de koppeling niet worden voltooid.
+
+00:20:59.640 --> 00:21:03.720
+Hetzelfde VPN-probleem als bij het netwerkgedeelte, maar nu onderdeel van de identiteitsstap.
+
+00:21:03.920 --> 00:21:10.020
+Dan is er nog de Intune connector, een stuk software op een server in uw omgeving dat namens het apparaat het computerobject in AD aanmaakt.
+
+00:21:10.260 --> 00:21:12.740
+Zonder dat heeft de cloud geen manier om uw directory te bereiken.
+
+00:21:12.980 --> 00:21:16.940
+Die server moet aanstaan, gepatcht zijn, beide kanten kunnen bereiken en de oopplanning moet kloppen.
+
+00:21:17.100 --> 00:21:21.140
+De connector moet weten in welke organisatie-eenheid het nieuwe computerobject moet worden geplaatst.
+
+00:21:21.320 --> 00:21:26.420
+Kies de verkeerde of we met een dwaalbeleid eraan vast en het apparaat belandt ergens met instellingen die niemand wilde.
+
+00:21:26.420 --> 00:21:32.760
+Kies er een waar het service-account niet naar kan schrijven en het object wordt nooit aangemaakt, wat leidt tot de meest voorkomende foutmelding.
+
+00:21:32.760 --> 00:21:37.900
+Het connector-service-account, wachtwoorden verlopen, rechten worden ingeperkt tijdens een beveiligingsopschoning.
+
+00:21:38.120 --> 00:21:42.380
+Iemand hernoemt een OE of verplaatst deze en het account verliest de rechten zonder dat iemand het merkt.
+
+00:21:42.560 --> 00:21:49.180
+De connector blijft draaien dus de server lijkt gezond, maar elk joinverzoek faalt stilletjes op de achtergrond en het probleem komt bij de gebruiker terecht.
+
+00:21:49.400 --> 00:21:54.480
+Een apparaat dat blijft hangen bij de joinstap en vervolgens een foutcode geeft die niets zegt over AD-machtigingen.
+
+00:21:54.480 --> 00:21:58.380
+Dat is het patroon. Hybride voegt niet slechts één nieuw onderdeel toe dat kapot kan gaan.
+
+00:21:58.560 --> 00:22:06.600
+Het voegt een volledige tweede keten toe naast de eerste een domeincontroller, een netwerkpad, een connector, een service-account, een OE, een synchronisatie-cyclus tussen de twee directories.
+
+00:22:06.800 --> 00:22:10.540
+Waarom hybride het aantal potentiële storingspunten verdubbeld, is simpel rekenwerk.
+
+00:22:10.740 --> 00:22:19.360
+Elke schakel in de cloud-only-keten bestaat nog steeds en nu is er een bijpassende set on-premises, beheerd door andere mensen, draaiend op andere tijden met andere ideeën over wat gezond is.
+
+00:22:19.360 --> 00:22:23.080
+De echte vraag is dus niet welk model beter is, maar waarom je voor één van beide kiest.
+
+00:22:23.260 --> 00:22:32.860
+Kies hybride om afhankelijkheidsredenen, een specifieke app die een domein-gejoined machine nodig heeft, een specifieke dienst die AD controleert, een specifiek beleid dat je nog niet kunt vervangen, schrijf de afhankelijkheid op met de naam erbij.
+
+00:22:33.080 --> 00:22:35.120
+Vraag daarna wat er nodig is om niet te verwijderen.
+
+00:22:35.300 --> 00:22:38.300
+Kies niet voor hybride uitgewoonten, want dat is wat er meestal gebeurt.
+
+00:22:38.480 --> 00:22:46.340
+Het bedrijf heeft al AD, iedereen weet al hoe een machine daaraan moet worden toegevoegd, dus hybride wordt de standaard en niemand vraagt zich af of de afhankelijkheid nog bestaat.
+
+00:22:46.340 --> 00:22:51.460
+Jaren later is de afhankelijkheid verdwenen en betaalt het bedrijf nog steeds voor een brug die nergens heen leidt.
+
+00:22:51.540 --> 00:22:55.240
+Als je voor een bepaalde groep cloud-only kunt gaan, doe dat dan eerst voor die groep.
+
+00:22:55.360 --> 00:22:58.020
+Hou hybride alleen aan waar iets reëls het op zijn plek houdt.
+
+00:22:58.120 --> 00:23:00.100
+Hoe dan ook, het apparaat heeft nu een identiteit.
+
+00:23:00.300 --> 00:23:04.260
+Het hoort bij iemand, het is geregistreerd en staat op het punt instructies te krijgen voor wat er geïnstalleerd moet worden.
+
+00:23:04.420 --> 00:23:07.660
+En dat is het moment waarop inschrijving overgaat in het deel waar iedereen bang voor is.
+
+00:23:07.840 --> 00:23:10.520
+De pagina met inschrijvingstatus, wat die eigenlijk doet.
+
+00:23:10.740 --> 00:23:12.640
+De meeste mensen noemen het het voortgangsscherm.
+
+00:23:12.640 --> 00:23:17.680
+Dat is de eerste fout. De inschrijvingstatus pagina is er niet om voortgang te tonen, maar om de deur dicht te houden.
+
+00:23:17.820 --> 00:23:21.320
+Een poort die gesloten blijft totdat de zaken die je als vereist hebt gemarkeerd, zijn afgerond.
+
+00:23:21.460 --> 00:23:25.520
+De voortgangsbalk en de lijst met stappen zijn een vriendelijk gebaar, geschilderd over een slot heen.
+
+00:23:25.700 --> 00:23:29.100
+Zodra je het als een slot ziet, begint verwarrend gedrag ineens logisch te worden.
+
+00:23:29.320 --> 00:23:30.280
+Dus wat bewaakt het?
+
+00:23:30.420 --> 00:23:35.100
+Een apparaat dat nog in opbouw is, beleidsregels worden toegepast, certificaten komen binnen, apps worden geïnstalleerd.
+
+00:23:35.240 --> 00:23:39.420
+Als de gebruiker midden in dat proces op het bureaublad zou komen, zouden ze werken op een machine die nog niet klaar is.
+
+00:23:39.420 --> 00:23:42.900
+Nog geen beveiligingsagent, geen VP en client, geen gekoppelde schijven.
+
+00:23:43.040 --> 00:23:46.360
+De pagina zegt dus, wacht hier tot de configuratie klaar is, daarna kun je verder.
+
+00:23:46.600 --> 00:23:48.140
+Dat wachten gebeurt in twee fasen.
+
+00:23:48.340 --> 00:23:51.540
+Eerst de apparaatfase. Deze wordt uitgevoerd voordat iemand inlogt.
+
+00:23:51.700 --> 00:23:56.380
+Het apparaat identificeert zichzelf, koppelt en haalt alles op wat bij de machine hoort, niet bij de persoon.
+
+00:23:56.900 --> 00:24:00.800
+Apparaatgerichte beleidsregels, apparaatgerichte apps, certificaten, beveiligingstools.
+
+00:24:01.040 --> 00:24:04.160
+Dit is het deel dat zelfs gebeurt op een kiosk zonder dat er een gebruiker aanwezig is.
+
+00:24:04.360 --> 00:24:05.480
+Dan de gebruikersfase.
+
+00:24:05.740 --> 00:24:08.780
+Deze start nadat de persoon inlogt en verwerkt alles wat aan hen gekoppeld is.
+
+00:24:08.780 --> 00:24:11.920
+Hun apps, hun profielinstellingen, hun gebruikersgerichte beleidsregels.
+
+00:24:12.100 --> 00:24:15.880
+Twee fasen, twee sets zaken om op te wachten en twee afzonderlijke kansen om vast te lopen.
+
+00:24:16.060 --> 00:24:17.140
+Hier wordt het complexer.
+
+00:24:17.300 --> 00:24:19.760
+Teams weten vaak niet bij welke fase een item hoort.
+
+00:24:19.960 --> 00:24:23.840
+Ze wijzen een app toe aan een gebruikersgroep en verwachten dat deze tijdens de configuratie wordt geïnstalleerd,
+
+00:24:24.020 --> 00:24:26.900
+maar de apparaatfase is al voorbij tegen de tijd dat de gebruiker verschijnt.
+
+00:24:26.960 --> 00:24:30.380
+Dus de app komt later aan in de gebruikersfase of nadat de poort is geopend.
+
+00:24:30.620 --> 00:24:34.540
+Dezelfde app, andere timing, afhankelijk van de doelgroepkeuze die iemand maanden geleden maakte.
+
+00:24:34.540 --> 00:24:38.900
+Nu het belangrijke deel, de poort blokkeert de gebruiker, niet zomaar een beetje, echt volledig.
+
+00:24:39.020 --> 00:24:42.740
+Totdat elk item dat je als vereist hebt gemarkeerd klaar is, kan de persoon niet verder.
+
+00:24:43.000 --> 00:24:47.700
+Ze kunnen het niet overslaan, ze kunnen geen browser openen, ze kunnen niet hun e-mail op hun telefoon checken en terugkomen.
+
+00:24:47.900 --> 00:24:50.340
+Ze staan voor een scherm dat zegt, we werken eraan.
+
+00:24:50.360 --> 00:24:52.540
+En dat is waarom één trage app verandert in een uitrolprobleem.
+
+00:24:53.440 --> 00:24:55.400
+Denk na over wat de pagina je niet kan vertellen.
+
+00:24:55.600 --> 00:24:57.080
+Het zegt niet waarom iets traag is.
+
+00:24:57.260 --> 00:24:59.020
+Het maakt geen onderscheid tussen een download die traag verloopt,
+
+00:24:59.160 --> 00:25:01.560
+een installatie die is vastgelopen of een beleidsregel die nooit is aangekomen.
+
+00:25:01.560 --> 00:25:04.720
+Het toont gewoon hetzelfde scherm op hetzelfde percentage zolang het duurt.
+
+00:25:04.900 --> 00:25:07.260
+Dus voor de gebruiker ziet elke vertraging er hetzelfde uit.
+
+00:25:07.420 --> 00:25:09.160
+De balk beweegt niet, dus is het kapot.
+
+00:25:09.320 --> 00:25:11.320
+En voor de helpdesk die alleen het telefoontje krijgt,
+
+00:25:11.420 --> 00:25:14.280
+is een grote app op een trage verbinding niet te onderscheiden van een echte fout.
+
+00:25:14.480 --> 00:25:15.400
+Dat is de valstrik.
+
+00:25:15.560 --> 00:25:17.520
+De pagina laat geduld eruit zien als een storing.
+
+00:25:17.740 --> 00:25:19.400
+En mensen reageren zoals mensen dat doen.
+
+00:25:19.620 --> 00:25:21.860
+Ze wachten 10 minuten en drukken dan op de aan-uit knop.
+
+00:25:21.980 --> 00:25:25.660
+Dan proberen ze het opnieuw en beginnen de hele reeks vanaf het begin, wat ons bij de timer brengt.
+
+00:25:25.780 --> 00:25:29.040
+De pagina met de inschrijvingstatus heeft een time-out, een aantal minuten dat je zelf kiest.
+
+00:25:29.040 --> 00:25:32.780
+Als de vereiste items tegen die tijd niet klaar zijn, stop de pagina met wachten en doet iets anders.
+
+00:25:33.000 --> 00:25:34.800
+Wat er dan gebeurt, hangt af van hoe je het instelt.
+
+00:25:34.980 --> 00:25:36.820
+Je kunt de gebruiker alsnog laten doorgaan.
+
+00:25:36.840 --> 00:25:39.460
+Je kunt een foutmelding tonen en ze het apparaat laten resetten.
+
+00:25:39.580 --> 00:25:42.400
+Of je blokkeert ze volledig en geeft ze enkel een foutmelding.
+
+00:25:42.620 --> 00:25:43.940
+Elke keuze heeft een prijs.
+
+00:25:44.180 --> 00:25:47.260
+Laat ze doorgaan en ze krijgen een apparaat dat slechts gedeeltelijk is geconfigureerd.
+
+00:25:47.520 --> 00:25:50.660
+Ontbrekende apps, ontbrekende beleidsregels en geen duidelijk teken van wat er mist.
+
+00:25:50.840 --> 00:25:54.740
+Toon de fout met een reset en je hebt een trage installatie veranderd in een herstart vanaf nul.
+
+00:25:54.920 --> 00:25:57.400
+Blokkeer ze volledig en je bent verzekerd van een support ticket.
+
+00:25:57.600 --> 00:25:59.960
+En de standaard time-out is korter dan veel teams aannemen.
+
+00:26:00.220 --> 00:26:02.260
+Deze was afgesteld op een slanke configuratie.
+
+00:26:02.260 --> 00:26:06.480
+Voeg daar een dozijn verplichte apps, een paar grote installateurs en een trage verbinding aan toe.
+
+00:26:06.680 --> 00:26:08.780
+En de timer verloopt voordat het werk ooit af had kunnen zijn.
+
+00:26:08.960 --> 00:26:13.580
+De time-out meet dus geen falen, maar of jouw reeks past binnen een door iemand gekozen getal.
+
+00:26:13.880 --> 00:26:15.740
+Maar merk op waar dit allemaal van afhangt.
+
+00:26:15.860 --> 00:26:17.100
+De poort zelf is simpel.
+
+00:26:17.320 --> 00:26:19.860
+Hij wacht op een lijst en die lijst is wat jij erin zet.
+
+00:26:19.860 --> 00:26:24.560
+Een pagina die wacht op tien kleine dingen werkt heel anders dan een pagina die wacht op veertig grote.
+
+00:26:24.800 --> 00:26:27.400
+De poort doet er alleen toe vanwege wat je erachter plaatst.
+
+00:26:27.620 --> 00:26:29.760
+Esp-fouten en de anatomie van een time-out.
+
+00:26:29.960 --> 00:26:32.000
+Elke esp-fout begint op dezelfde manier.
+
+00:26:32.200 --> 00:26:35.900
+Een scherm stopt met bewegen en dat scherm vertelt je precies in welke fase het is gestopt.
+
+00:26:36.100 --> 00:26:40.260
+De meeste teams negeren deze aanwijzing, maar het is het eerste bruikbare stukje informatie dat je hebt.
+
+00:26:40.480 --> 00:26:41.900
+Blijft hangen bij identificatie.
+
+00:26:42.040 --> 00:26:45.220
+Het apparaat probeert te achterhalen wie het is en welk profiel van toepassing is.
+
+00:26:45.440 --> 00:26:48.680
+Dit wijst terug naar de eerdere links, het record, de groep, het netwerk.
+
+00:26:48.680 --> 00:26:54.020
+Er is nog niets geïnstalleerd, dus de pagina heeft nergens op te wachten behalve een conversatie die nooit is voltooid.
+
+00:26:54.200 --> 00:27:02.340
+Blijft hangen bij apparaatinstellingen, de machine is toegevoegd en ingeschreven en nu haalt hij alles op wat bij het apparaat hoort, beleidsregels, certificaten, de apps die je als vereist hebt gemarkeerd.
+
+00:27:02.520 --> 00:27:05.260
+Dit is de langste fase en hier haken de meeste gebruikers af.
+
+00:27:05.460 --> 00:27:09.840
+Blijft hangen bij accountinstellingen, de gebruiker is ingelogd en de pagina wacht op alles wat aan hen is gekoppeld.
+
+00:27:10.060 --> 00:27:15.320
+Meestal weinig items, maar ze zijn afhankelijk van het token van de gebruiker, hun licentie en het feit dat de apparaatfase daadwerkelijk is voltooid.
+
+00:27:15.320 --> 00:27:19.840
+Drie labels, drie verschillende plaatsen om te zoeken, maar de gebruiker meldt ze alle drie op dezelfde manier.
+
+00:27:20.000 --> 00:27:22.700
+Het loopt vast, laten we het nu hebben over de time-out.
+
+00:27:22.960 --> 00:27:27.160
+Wanneer de timer afloopt, toont de pagina een fout en die fout voelt als het antwoord.
+
+00:27:27.320 --> 00:27:30.280
+Er staat dat de installatie is mislukt of dat iets te lang duurde.
+
+00:27:30.480 --> 00:27:33.540
+Dus het team begint te vragen wat er misging op het moment van de time-out.
+
+00:27:33.760 --> 00:27:35.300
+Dat is de verkeerde vraag om te stellen.
+
+00:27:35.480 --> 00:27:37.500
+Een time-out is geen oorzaak, het is een symptoom.
+
+00:27:37.640 --> 00:27:41.660
+Het vertelt je dat de reeks niet binnen een bepaald aantal minuten is voltooid, maar het zegt niets over het waarom.
+
+00:27:41.660 --> 00:27:46.340
+De download kan traag zijn geweest, een installatie kan zijn vastgelopen of een beleid is nooit aangekomen.
+
+00:27:46.480 --> 00:27:48.900
+Alle drie eindigen met dezelfde melding op dezelfde minuut.
+
+00:27:49.060 --> 00:27:51.740
+Het echte werk begint dus voor de time-out, niet op het moment zelf.
+
+00:27:51.980 --> 00:27:53.840
+Waarop wachtte de pagina toen de tijd om was?
+
+00:27:54.060 --> 00:27:55.540
+Welk item meldde zich als laatste?
+
+00:27:55.700 --> 00:27:57.220
+Dat is het draadje waar je aan moet trekken.
+
+00:27:57.360 --> 00:27:59.060
+En hier schuilt een onopgemerkte fout.
+
+00:27:59.300 --> 00:28:02.460
+ESP wacht op de items die je hebt toegewezen, niet op de items die je beoogde.
+
+00:28:02.660 --> 00:28:04.400
+Dat klinkt hetzelfde, maar dat is het niet.
+
+00:28:04.400 --> 00:28:12.640
+Je denkt misschien dat de pagina vijf apps bijhoudt, de vijf waar het jou om gaat, maar de pagina volgt alles wat daadwerkelijk is toegewezen aan dat apparaat of die gebruiker en is gemarkeerd als blokkerend.
+
+00:28:12.820 --> 00:28:14.460
+Na verloop van tijd groeit de lijst.
+
+00:28:14.660 --> 00:28:16.580
+Iemand voegt een verplichte app toe voor 1 team.
+
+00:28:16.780 --> 00:28:20.420
+Een ander wijst een tool toe aan een brede groep omdat dat sneller was dan een nieuwe groep maken.
+
+00:28:20.580 --> 00:28:24.120
+Een beveiligingsagent wordt naar alle apparaten gepush en niemand zegt er iets over.
+
+00:28:24.360 --> 00:28:28.820
+Nu wacht de pagina op 15 dingen, terwijl degene die het profiel heeft gebouwd denkt dat hij op 5 wacht.
+
+00:28:28.820 --> 00:28:30.420
+Het omgekeerde gebeurt ook.
+
+00:28:30.520 --> 00:28:35.700
+Je verwachtte dat een app tijdens de setup zou installeren, maar deze was niet ingesteld als blokkerend of was toegewezen aan de verkeerde fase.
+
+00:28:35.920 --> 00:28:40.460
+De poort gaat dus open zonder die app, de gebruiker komt op het bureaublad en de app verschijnt 20 minuten later.
+
+00:28:40.720 --> 00:28:42.940
+Niemand kan zeggen waarom die er in eerste instantie niet was.
+
+00:28:43.180 --> 00:28:45.020
+Beide gevallen hebben dezelfde hoofdoorzaak.
+
+00:28:45.120 --> 00:28:49.680
+De beoogde lijst zit in iemands hoofd, de toegewezen lijst zit in de tenant en slechts 1 van beide beheert de poort.
+
+00:28:49.880 --> 00:28:51.040
+Dan is er nog de foutcode.
+
+00:28:51.300 --> 00:28:56.160
+Wanneer er iets misgaat, krijg je een code, een hexadecimaal getal meestal met een kort bericht en dat voelt precies aan.
+
+00:28:56.160 --> 00:29:00.400
+Dus het team zoekt ernaar, vindt een pagina en begint te repareren wat de pagina beschrijft.
+
+00:29:00.540 --> 00:29:04.960
+Maar de code wijst vaak naar de laag waar de fout werd opgemerkt, niet de laag waar deze begon.
+
+00:29:05.120 --> 00:29:11.580
+Een certificaatfout kan een verkeerde klok zijn, een beleidsfout kan een geblokkeerd eindpunt zijn, een appfout kan een afhankelijkheid zijn die nooit is geïnstalleerd.
+
+00:29:11.740 --> 00:29:14.340
+De code benoemt het oppervlak, maar de oorzaak ligt daaronder.
+
+00:29:14.560 --> 00:29:19.140
+Je kunt een hele middag besteden aan het repareren van wat de code beschrijft en het apparaat faalt nog steeds op dezelfde manier.
+
+00:29:19.320 --> 00:29:21.680
+En ondertussen doet de gebruiker wat gebruikers altijd doen.
+
+00:29:21.840 --> 00:29:23.440
+De balk beweegt niet, dus ze wachten.
+
+00:29:23.440 --> 00:29:25.180
+Dan drukken ze op de aan-uit knop.
+
+00:29:25.460 --> 00:29:29.540
+Vervolgens, afhankelijk van het profiel, hervat het apparaat waar het stopte of begint het opnieuw.
+
+00:29:29.700 --> 00:29:36.220
+Als het opnieuw begint, reset de klok, kunnen voltooide apps opnieuw installeren en is de reeks die je probeert te diagnostiseren nu een compleet andere reeks.
+
+00:29:36.460 --> 00:29:42.220
+Sommigen proberen een tweede apparaat, sommigen bellen de helpdesk, sommigen trekken de netwerkkabel eruit omdat het scherm vast leek te lopen op een download.
+
+00:29:42.420 --> 00:29:44.320
+Elke actie verandert het bewijsmateriaal.
+
+00:29:44.520 --> 00:29:48.840
+Dus tegen de tijd dat een technicus ernaar kijkt, is de oorspronkelijke fout overschreven door drie nieuwe pogingen.
+
+00:29:48.840 --> 00:29:55.780
+Let echter op het patroon. Wanneer je deze vastlopers terugvervolgt, eindigen de meesten niet bij een slecht beleid of een slecht certificaat, ze eindigen op dezelfde plek.
+
+00:29:55.900 --> 00:30:01.420
+De pagina wachtte op een app en iets aan die app, of de volgorde waarin deze draaide, hield de hele poort gesloten.
+
+00:30:01.640 --> 00:30:04.300
+App implementatie volgorde, het afhankelijkheidsprobleem.
+
+00:30:04.560 --> 00:30:07.280
+App implementatie volgorde, het afhankelijkheidsprobleem.
+
+00:30:07.440 --> 00:30:10.240
+In Toen begrijp je afhankelijkheden niet, tenzij je het vertelt.
+
+00:30:10.480 --> 00:30:12.980
+Jij weet dat de VPN-client eerst een runtime nodig heeft.
+
+00:30:13.240 --> 00:30:16.260
+Jij weet dat de beveiligingsagent moet landen voordat er iets het netwerk aanraakt.
+
+00:30:16.260 --> 00:30:19.680
+Jij weet dat de bedrijfsapplicatie de VPN nodig heeft om de server te bereiken.
+
+00:30:19.880 --> 00:30:22.300
+Dat alles zit in je hoofd of in een document dat niemand opent.
+
+00:30:22.460 --> 00:30:26.080
+De tenant ziet een lijst met apps die aan een apparaat zijn toegewezen, een lijst, geen volgorde, geen redenen.
+
+00:30:26.160 --> 00:30:27.240
+En dat is de tekortkoming.
+
+00:30:27.480 --> 00:30:31.140
+Mensen gaan ervan uit dat als ze dingen in een logische volgorde toewijzen, ze in die volgorde zullen installeren.
+
+00:30:31.360 --> 00:30:32.100
+Dat zullen ze niet.
+
+00:30:32.860 --> 00:30:34.680
+Installatievolgorde is niet gelijk aan toewijzingsvolgorde.
+
+00:30:34.940 --> 00:30:38.100
+Wanneer je een app toewijst, vertel je de tenant wat er op het apparaat moet staan.
+
+00:30:38.320 --> 00:30:39.900
+Je vertelt het niet wanneer of na wat.
+
+00:30:40.080 --> 00:30:43.300
+Het apparaat meldt zich aan, haalt de lijst op en begint deze af te werken.
+
+00:30:43.300 --> 00:30:46.120
+Sommige apps draaien naast elkaar, anderen wachten op hun beurt.
+
+00:30:46.280 --> 00:30:51.940
+Welke als eerste gaan, kan per apparaat verschillen, afhankelijk van downloadsnelheid, grote en hoede beheeragenten besluiten groeperen.
+
+00:30:52.120 --> 00:30:55.940
+Dus dezelfde toewijzing kan twee verschillende resultaten opleveren op twee identieke laptops.
+
+00:30:56.160 --> 00:30:57.500
+De een had geluk, de ander niet.
+
+00:30:57.700 --> 00:31:00.160
+Voeg daar nu aan toe dat apps niet allemaal van hetzelfde soort zijn.
+
+00:31:00.360 --> 00:31:05.760
+Win32 apps zijn het zware werk, verpakte installatieprogramma's met detectieregels, retourcodes en installatiecommando's.
+
+00:31:06.460 --> 00:31:09.960
+Bedrijfsapplicaties zijn meestal een enkel MSI of MSX bestand dat je zelf uploadt.
+
+00:31:09.960 --> 00:31:13.000
+Store apps komen uit een katalogus en updaten op hun eigen schema.
+
+00:31:13.300 --> 00:31:15.340
+Dan zijn er nog de gemengde installatieprogramma's.
+
+00:31:15.560 --> 00:31:20.340
+Degenen die een MSI verpakken in een EXE die een tweede installatieprogramma start dat stilletjes iets anders downloadt.
+
+00:31:20.420 --> 00:31:26.840
+Elk type loopt via een ander pad op het apparaat, elk rapporteert de status anders en elk heeft zijn eigen idee van wat voltooid betekent.
+
+00:31:27.020 --> 00:31:29.840
+Dus als je ze op één lijst zet, stapel je geen vergelijkbare dingen.
+
+00:31:30.040 --> 00:31:33.220
+Je stapelt vier verschillende mechanismen op elkaar in de hoop dat ze samenwerken.
+
+00:31:33.420 --> 00:31:35.760
+Dan volgt het onderdeel dat de meeste schade aanricht.
+
+00:31:35.760 --> 00:31:38.640
+Verrijste, een runtime die drie andere apps nodig hebben.
+
+00:31:38.800 --> 00:31:43.340
+Een VP en client die moet draaien voordat bij de eerste aanmelding een interne server wordt benaderd.
+
+00:31:43.520 --> 00:31:49.580
+Een beveiligingsagent die aanwezig moet zijn voor de compliance check, anders wordt het apparaat op dag één als non-compliant gemarkeerd en geblokkeerd voor e-mail.
+
+00:31:49.800 --> 00:31:52.420
+Dit zijn geen exotische zaken, maar gewone bouwstenen.
+
+00:31:52.540 --> 00:31:55.300
+Maar als de app die ze nodig heeft eerst wordt geïnstalleerd, mislukt het.
+
+00:31:55.300 --> 00:31:59.280
+Of erger nog, het installeert, lijkt in orde en crasht die zodra iemand het opent.
+
+00:31:59.420 --> 00:32:01.420
+En de fout manifesteert zich ergens anders.
+
+00:32:01.640 --> 00:32:05.940
+De runtime ontbrak, maar de fout verschijnt in de app die het nodig had in een andere fase op een andere dag.
+
+00:32:06.120 --> 00:32:07.300
+Welke tools heb je dan eigenlijk?
+
+00:32:07.480 --> 00:32:09.440
+Twee, afhankelijkheden en supersedentie.
+
+00:32:09.620 --> 00:32:12.920
+Een afhankelijkheid zegt, installeer deze app pas als die andere aanwezig is.
+
+00:32:13.060 --> 00:32:16.800
+Je koppelt de vereisten aan de app die het nodig heeft en in toen installeert eerst de vereisten.
+
+00:32:17.100 --> 00:32:20.040
+Dat is het dichtste bij echte volgordebeheersing dat het platform biedt.
+
+00:32:20.660 --> 00:32:21.820
+Supersedentie regelt vervanging.
+
+00:32:21.820 --> 00:32:24.500
+Het zegt dat deze nieuwe versie de oude vervangt.
+
+00:32:24.500 --> 00:32:27.680
+De oude app wordt bijgewerkt of verwijderd en de nieuwe wordt geplaatst.
+
+00:32:27.840 --> 00:32:31.020
+Zo voorkom je dat je drie versies van dezelfde tool in het hele wagenpark hebt.
+
+00:32:31.260 --> 00:32:32.920
+Beide zijn nuttig, beide hebben grenzen.
+
+00:32:33.360 --> 00:32:35.340
+Afhankelijkheden werken alleen met Win32 apps.
+
+00:32:35.520 --> 00:32:38.860
+Je store apps en line of business installers kunnen geen deel uitmaken van de keten.
+
+00:32:39.020 --> 00:32:41.340
+De relaties blijven in de praktijk ook oppervlakkig.
+
+00:32:41.500 --> 00:32:45.240
+Een keten van vier of vijf afhankelijkheden is lastig te lezen en moeilijker te debuggen,
+
+00:32:45.260 --> 00:32:47.960
+omdat een fout onderaan de keten alles daarboven stopt zonder reden.
+
+00:32:48.140 --> 00:32:50.180
+En een afhankelijkheid bepaalt alleen de volgorde.
+
+00:32:50.180 --> 00:32:53.600
+Het garandeert niet dat de vereisten in orde is, alleen dat deze is uitgevoerd.
+
+00:32:53.600 --> 00:32:55.760
+Supercedent C heeft zijn eigen rand gevallen.
+
+00:32:55.980 --> 00:32:59.420
+Verwijder de oude versie op het verkeerde moment en je maakt iets kapot dat nog in gebruik was.
+
+00:32:59.640 --> 00:33:03.300
+Sla de de installatie over en je krijgt twee versies die vechten om dezelfde bestandskoppeling.
+
+00:33:03.560 --> 00:33:04.660
+Deze tools helpen dus.
+
+00:33:04.860 --> 00:33:09.500
+Ze vervangen niet het kennen van je eigen volgorde, want zelfs als de volgorde klopt, wacht er een tweede probleem.
+
+00:33:09.680 --> 00:33:12.320
+Apps zijn niet alleen afhankelijk van elkaar, ze concurreren ook.
+
+00:33:12.320 --> 00:33:21.660
+Elke installer wil op hetzelfde moment hetzelfde bandbreedte, schijf, CPU, een reboot, een lak op de installatie-engine of win 32 appfouten, detectieregels en stille installaties.
+
+00:33:21.880 --> 00:33:24.700
+Strijden om dezelfde resources is slechts het halve verhaal.
+
+00:33:24.920 --> 00:33:27.560
+Veel appfouten hebben helemaal niets met de volgorde te maken.
+
+00:33:27.820 --> 00:33:31.100
+De app zelf is slecht verpakt en de tenant rapporteert alleen wat hij ziet.
+
+00:33:31.320 --> 00:33:32.740
+Begin bij de detectieregel.
+
+00:33:32.980 --> 00:33:38.480
+Het is de ene regel die in toen vertelt of een app is geïnstalleerd, een best-NS-pad, een registersleutel, een versienummer.
+
+00:33:38.480 --> 00:33:43.040
+Nadat het installatieprogramma is uitgevoerd, controleert het apparaat die regel en het antwoord bepaalt alles.
+
+00:33:43.220 --> 00:33:45.940
+Als de regel in de ene richting fout is, krijg je een eindeloze lus.
+
+00:33:46.120 --> 00:33:48.980
+De app wordt prima geïnstalleerd, maar de regel kijkt op de verkeerde plek.
+
+00:33:49.120 --> 00:33:51.700
+Het apparaat controleert, vindt niets en installeert het opnieuw.
+
+00:33:51.840 --> 00:33:57.480
+En nog eens, gebruikers zien elk uur hetzelfde installatieprogramma verschijnen, logboekenvol succesmeldingen die het systeem niet gelooft.
+
+00:33:57.640 --> 00:34:00.320
+Als het in de andere richting fout is, krijg je een vals succes.
+
+00:34:00.520 --> 00:34:04.520
+De regel controleert op een map die een oude versie of een mislukte installatie al had achtergelaten.
+
+00:34:04.520 --> 00:34:07.120
+Het apparaat zegt dat het is geïnstalleerd, terwijl dat niet zo is.
+
+00:34:07.280 --> 00:34:10.740
+De pagina opent de poort, de gebruiker komt op het bureaublad en de app is er niet.
+
+00:34:10.960 --> 00:34:14.460
+Dezelfde fout, twee tegengestelde symptomen en beide lijken op een intoon probleem.
+
+00:34:14.520 --> 00:34:15.900
+Dan is er nog de stille installatie.
+
+00:34:16.100 --> 00:34:19.420
+Elk win 32 pakket heeft een opdracht nodig die draait zonder iemand iets te vragen.
+
+00:34:19.560 --> 00:34:23.740
+Er zit niemand om op volgende te klikken, dus voeg je een schakeloptie toe zoals een quiet flag en test je deze één keer.
+
+00:34:23.900 --> 00:34:26.040
+Maar veel installatieprogramma's respecteren die niet.
+
+00:34:26.180 --> 00:34:29.200
+De schakeloptie werkt in versie 4 en wordt genegeerd in versie 5.
+
+00:34:29.200 --> 00:34:35.160
+Of het verbergt het hoofdvenster en opent toch een licentiemelding, een stuurprogramma waarschuwing of een klein dialoogvenster achter alles.
+
+00:34:35.360 --> 00:34:37.500
+Op je testmachine zou je het zien en wegklikken.
+
+00:34:37.700 --> 00:34:41.800
+Op een apparaat in setup ziet niemand het, dus de installatie wacht zolang de time-out toestaat.
+
+00:34:41.980 --> 00:34:44.020
+Dat is een stille installatie die niet stil is.
+
+00:34:44.220 --> 00:34:49.640
+De opdracht geeft niets terug, de pagina toont 60% en het echte antwoord is een dialoogvenster op een scherm dat niemand kan bereiken.
+
+00:34:50.080 --> 00:34:51.060
+Vervolgens, context.
+
+00:34:51.320 --> 00:34:56.300
+Win 32 apps installeren als systeem of als gebruiker en de keuze verandert wat het installatieprogramma kan doen.
+
+00:34:56.300 --> 00:35:04.860
+Installeer als systeem en de app kan naar beschermde plaatsen schrijven, services toevoegen en machinebrede instellingen bereiken, maar kan het profiel, beschrijven of het register van de gebruiker niet zien.
+
+00:35:05.100 --> 00:35:09.500
+Installeer als gebruiker en het kan het profiel aanraken, maar heeft mogelijk niet de rechten om iets groots te installeren.
+
+00:35:09.720 --> 00:35:10.980
+Dit is wat er meestal gebeurt.
+
+00:35:11.160 --> 00:35:15.020
+Het pakket werkt perfect wanneer een beheerder erop dubbelklikt omdat een beheerder beide heeft.
+
+00:35:15.260 --> 00:35:20.300
+Dan draait het onder het systeemaccount tijdens de setup en het faalt stilletjes om een map te vinden die pas bestaat als iemand zich aanmeldt.
+
+00:35:20.300 --> 00:35:22.060
+De foutmelding zegt bestand niet gevonden.
+
+00:35:22.280 --> 00:35:23.440
+De oorzaak is de context.
+
+00:35:23.800 --> 00:35:25.120
+Retourcodes zijn net zo belangrijk.
+
+00:35:25.120 --> 00:35:27.660
+Wanneer een installatieprogramma klaar is, geeft het een nummer terug.
+
+00:35:27.800 --> 00:35:29.160
+Nul betekent meestal succes.
+
+00:35:29.400 --> 00:35:33.160
+Anderen betekenen succes met een noodzakelijke herstart, een allopende herstart of een harde fout.
+
+00:35:33.400 --> 00:35:36.080
+Intune heeft een tabel hiervoor en je kunt je eigen waarde toevoegen.
+
+00:35:36.280 --> 00:35:40.440
+Als de tabel niet overeenkomt met wat je installatieprogramma teruggeeft, leest de tenant het resultaat verkeerd.
+
+00:35:40.600 --> 00:35:44.060
+Een installatieprogramma dat aangeeft dat een herstart is vereist, wordt gelogd als een fout.
+
+00:35:44.280 --> 00:35:47.020
+Een die crashtie met een vreemde code wordt gelogd als geslaagd.
+
+00:35:47.120 --> 00:35:49.620
+En het gedrag bij herstarten stapelt zich daar bovenop.
+
+00:35:49.620 --> 00:35:56.100
+Als de app om een herstart vraagt tijdens de setup, eindig je misschien met een apparaat dat herstart in een reeks die nu halverwege iets anders is.
+
+00:35:56.280 --> 00:35:57.260
+Dus hoe stop je dit?
+
+00:35:57.460 --> 00:35:58.300
+Vooral met discipline.
+
+00:35:58.660 --> 00:36:00.340
+En de eerste regel is, waar test je?
+
+00:36:00.500 --> 00:36:09.720
+Test op een schoon apparaat, een verse image, niets geïnstalleerd, geen aanpassingen, niet je eigen machine waar de runtime jaren geleden is geïnstalleerd, de proxy is ingesteld en jouw account rechten heeft die niemand anders heeft.
+
+00:36:09.720 --> 00:36:12.740
+Een aangepaste machine verbergt elk ontbrekend vereiste onderdeel.
+
+00:36:12.860 --> 00:36:14.980
+Een schone machine vindt ze bij de eerste uitvoering.
+
+00:36:15.160 --> 00:36:19.800
+Test het zoals de vloot het zal ervaren onder het systeemaccount, zonder ingelogde gebruiker, op een normaal netwerk.
+
+00:36:19.960 --> 00:36:23.980
+Als het daar slaagt, is het pakket waarschijnlijk in orde, maar een goed pakket kan nog steeds falen.
+
+00:36:24.180 --> 00:36:27.800
+Soms is de app perfect en is het de omgeving van de tenant die voor problemen zorgt.
+
+00:36:28.040 --> 00:36:35.000
+Beleid dat vanuit andere plekken wordt gepush, overlappende instellingen, regels die elkaar stilletjes opheffen, beleidsconflicten en configuratie wildgroei.
+
+00:36:35.000 --> 00:36:46.080
+Stel dat de app perfect is, het pakket schoon, correct gedetecteerd, stil geïnstalleerd, het kan nog steeds falen en de reden ligt buiten de app, omdat een Windows-apparaat in Intune instellingen niet van één plek haalt, maar van meerdere tegelijk.
+
+00:36:46.880 --> 00:36:49.380
+Configuratieprofielen, de oudere op sjablonen gebaseerde varianten.
+
+00:36:49.500 --> 00:36:53.420
+De instellingen-catalogus, de nieuwere manier waarbij je individuele instellingen uit een lange lijst kiest.
+
+00:36:54.280 --> 00:36:56.740
+Beveiligingsbaselines die honderden instellingen in één pakket pushen.
+
+00:36:56.920 --> 00:37:01.500
+En daaronder, soms nog verouderd groepsbeleid dat binnenkomt vanuit een domein op een hybride machine.
+
+00:37:01.760 --> 00:37:03.880
+Vier bronnen, één apparaat en veel overlap.
+
+00:37:03.880 --> 00:37:06.320
+Neem iets kleins, de time-out voor het schermvergrendeling.
+
+00:37:06.500 --> 00:37:08.160
+Een baseline zet deze op vijf minuten.
+
+00:37:08.320 --> 00:37:11.060
+Een profiel dat vorig jaar door iemand is gemaakt, zet het op vijftien.
+
+00:37:11.220 --> 00:37:13.540
+Een groepsbeleidsobject uit de oude doos zet het op tien.
+
+00:37:13.780 --> 00:37:16.140
+Drie eigenaren, drie antwoorden, één instelling.
+
+00:37:16.360 --> 00:37:18.740
+Dus welke winter? Dit is waar het ongemakkelijk wordt.
+
+00:37:18.920 --> 00:37:20.880
+Intune vertelt het je niet, niet in duidelijke woorden.
+
+00:37:20.880 --> 00:37:25.120
+Wat je krijgt is een status, in behandeling, omdat het apparaat niet heeft bevestigd dat de instelling is toegepast.
+
+00:37:25.260 --> 00:37:29.440
+Of een foutmelding omdat twee profielen verschillende waarden vroegen en het apparaat niet aan beide kon voldoen.
+
+00:37:29.600 --> 00:37:31.620
+Of, op een goede dag, een conflictmelding.
+
+00:37:31.620 --> 00:37:36.940
+Dat is de hele boodschap. Er staat nooit dat deze baseline niet overeenkomt met dat profiel en dit is degene die verloren heeft.
+
+00:37:37.120 --> 00:37:38.960
+De status toont het symptoom op het apparaat.
+
+00:37:39.100 --> 00:37:42.780
+De uitleg staat ergens waar je naar moet graven, instelling voor instelling, profiel voor profiel.
+
+00:37:42.960 --> 00:37:44.540
+En in behandeling is de ergste van allemaal.
+
+00:37:44.780 --> 00:37:46.500
+Het kan betekenen dat het apparaat nog niet is aangemeld.
+
+00:37:46.660 --> 00:37:48.480
+Het kan betekenen dat de instelling geruisloos is mislukt.
+
+00:37:48.480 --> 00:37:50.080
+Het kan betekenen dat het wacht op een herstart.
+
+00:37:50.260 --> 00:37:51.800
+Hetzelfde wordt drie verschillende problemen.
+
+00:37:51.940 --> 00:37:52.760
+Nu prioriteit.
+
+00:37:53.000 --> 00:37:54.320
+Welke bron staat boven welke?
+
+00:37:54.500 --> 00:37:56.140
+Standaard is het een voor de hand liggend groepsbeleid.
+
+00:37:56.140 --> 00:38:01.280
+NMDM-instellingen hebben hun eigen regel voor wie wint op een hybride apparaat en dat hangt af van een instelling waar de meeste mensen nooit naar kijken.
+
+00:38:01.520 --> 00:38:03.960
+Binnen in Toon zelf is er geen rangschikking tussen profielen.
+
+00:38:04.140 --> 00:38:07.780
+Twee profielen die dezelfde waarde anders instellen, sluiten niet netjes aan in de rij.
+
+00:38:08.000 --> 00:38:11.380
+Ze botsen en wanneer ze botsen, past het apparaat ze vaak allebei niet toe.
+
+00:38:11.380 --> 00:38:16.160
+Dus de volgorde die je verwacht, nieuwste wind of strengste wind, bestaat niet tenzij je die zelf opbouwt.
+
+00:38:16.560 --> 00:38:18.340
+Prioriteit is iets dat je bewust ontwerpt.
+
+00:38:18.500 --> 00:38:19.920
+Het platform doet dit niet voor je.
+
+00:38:20.120 --> 00:38:22.140
+Wat leidt tot de vraag hoe een tenant zo eindigt?
+
+00:38:22.140 --> 00:38:24.080
+Niemand is van plan om een puinhoop te creëren.
+
+00:38:24.240 --> 00:38:25.980
+Het groeit één redelijke beslissing per keer.
+
+00:38:26.160 --> 00:38:27.380
+Er vindt een incident plaats.
+
+00:38:27.560 --> 00:38:29.160
+Printen werkt niet voor het financiële team.
+
+00:38:29.360 --> 00:38:33.820
+Iemand vindt de instelling en de snelste oplossing is een nieuw profiel voor finance dat de instelling inschakelt.
+
+00:38:33.980 --> 00:38:34.780
+Ticket gesloten.
+
+00:38:35.060 --> 00:38:38.020
+Niemand controleert of een bestaand profiel die instelling al heeft aangepast.
+
+00:38:38.020 --> 00:38:41.340
+Een maand later vraagt een beveiligingsbeoordeling om strengere aanmeldregels.
+
+00:38:41.500 --> 00:38:42.160
+Een nieuw profiel.
+
+00:38:42.360 --> 00:38:45.720
+Dan sluit een nieuwe regio zich aan bij het bedrijf en heeft andere taalinstellingen nodig.
+
+00:38:45.880 --> 00:38:46.700
+Een nieuw profiel.
+
+00:38:46.940 --> 00:38:49.360
+Dan beveelt een leverancier een aanpassing aan voor een driver.
+
+00:38:49.360 --> 00:38:56.220
+Nog een elk incident voegt een profiel toe en niets verwijdert er ooit een, want een profiel verwijderen voelt riskant en het behouden ervan voelt gratis.
+
+00:38:56.440 --> 00:39:02.920
+Na twee jaar heb je 140 profielen met namen als test 2, finance fix, tijdelijk niet verwijderen en nieuw beleid 1.
+
+00:39:03.900 --> 00:39:05.920
+Niemand weet nog waarom de helft ervan bestaat.
+
+00:39:06.140 --> 00:39:08.760
+Niemand durft ze aan te raken omdat niemand weet wat er kapot gaat.
+
+00:39:08.980 --> 00:39:11.800
+Dat is configuratie wildgroei en het is geen configuratie probleem.
+
+00:39:11.940 --> 00:39:13.160
+Het is een geheugen probleem.
+
+00:39:13.340 --> 00:39:15.600
+De tenant onthoudt elke fix en vergeet elke reden.
+
+00:39:15.800 --> 00:39:16.700
+Dus wat vervangt dit?
+
+00:39:16.840 --> 00:39:18.780
+Eén regel, één instelling, één eigenaar.
+
+00:39:18.780 --> 00:39:21.580
+Elke instelling die ertoe doet, wordt op precies één plek ingesteld.
+
+00:39:21.720 --> 00:39:23.560
+Eén profiel, één baseline, één bron.
+
+00:39:23.740 --> 00:39:27.120
+Als de time-out voor schermvergrendeling in de baseline staat, verschijnt deze nergens anders.
+
+00:39:27.320 --> 00:39:31.200
+Als een team een uitzondering nodig heeft, voeg je geen tweede profiel toe dat het eerste tegenwerkt.
+
+00:39:31.340 --> 00:39:33.760
+Je verandert de eigenaar of je wijst de eigenaar anders toe.
+
+00:39:33.940 --> 00:39:38.120
+Een eigenaar betekent twee dingen, de plek die de waarde instelt en de persoon die er verantwoording voor aflegt.
+
+00:39:38.360 --> 00:39:41.640
+Wanneer er een conflict is, zou er één naam moeten zijn om te vragen, niet 140.
+
+00:39:41.920 --> 00:39:43.120
+Het vergt vooraf werk.
+
+00:39:43.120 --> 00:39:48.800
+Je controleert wat er bestaat, vindt de overlappingen en kiest een winnaar voor elk, maar het maakt van een conflict een zoekopdracht in plaats van een mysterie.
+
+00:39:48.900 --> 00:39:52.000
+En die discipline is belangrijker naarmate het wagenpark van vorm verandert.
+
+00:39:52.160 --> 00:39:54.920
+Een tenant vol identieke laptops kan wat wildgroei overleven.
+
+00:39:55.080 --> 00:39:59.260
+Een tenant vol verschillende apparaten, verschillende rollen en verschillende manieren van aanmelden kan dat niet.
+
+00:39:59.420 --> 00:40:02.820
+Elk nieuw soort apparaat vermenigvuldigt de plekken waar instellingen kunnen botsen.
+
+00:40:03.200 --> 00:40:05.520
+Scenario's voor pre-provisioning en gedeelde hardware.
+
+00:40:05.720 --> 00:40:09.680
+Tot nu toe komt elke storing die we hebben besproken terecht bij de persoon die de laptop vasthoudt.
+
+00:40:09.760 --> 00:40:11.740
+Pre-provisioning verandert wie die persoon is.
+
+00:40:11.960 --> 00:40:13.580
+Microsoft noemt het pre-provisioning.
+
+00:40:13.740 --> 00:40:15.620
+De meeste mensen zeggen nog steeds, white glove.
+
+00:40:15.780 --> 00:40:16.700
+Het idee is simpel.
+
+00:40:16.920 --> 00:40:20.340
+Een technicus voert de apparaatfase van de configuratie uit voordat de gebruiker de doos ooit ziet.
+
+00:40:20.500 --> 00:40:25.160
+Het zware werk, de apparaat policies, de certificaten, de grote vereiste apps, wordt aan een bureau voltooid.
+
+00:40:25.340 --> 00:40:29.820
+De gebruiker doet alleen de accountfase, die kort is, en dat verplaatst de fout niet, maar verschuift deze alleen opzij.
+
+00:40:29.820 --> 00:40:34.140
+Een vastgelopen installatie betekende vroeger dat een nieuwe medewerker op de eerste ochtend naar een bevroren scherm staarde.
+
+00:40:34.320 --> 00:40:39.320
+Nu is het een technicus die op een dinsdagmiddag naar hetzelfde scherm staart, met een reserveapparaat binnen handbereik en een ticketwachtrij die ze zelf beheren.
+
+00:40:39.420 --> 00:40:41.380
+Dat is een betere plek om een fout te laten optreden.
+
+00:40:41.500 --> 00:40:45.580
+Het publiek is kleiner, de belangen zijn lager en iemands eerste indruk van het bedrijf is geen voortgangsbalk.
+
+00:40:45.780 --> 00:40:48.660
+Waar werkt die technicus nu? Vaak helemaal niet in jouw gebouw.
+
+00:40:48.860 --> 00:40:52.160
+Veel bedrijven hebben deze stap overgedragen aan een partner of de fabrikant.
+
+00:40:52.160 --> 00:40:58.440
+Een magazijn ergens ontvangt de hardware, een medewerker scant elk apparaat, verbindt het met een bekabeld netwerk en start het pre-provisioning proces.
+
+00:40:58.620 --> 00:41:02.020
+Honderden laptops, de enade ander, op een plank met een ethernetkabel.
+
+00:41:02.260 --> 00:41:05.400
+Wat daar werkelijk gebeurt is fragiler dan de brochure suggereert.
+
+00:41:05.580 --> 00:41:09.740
+Het magazijnnetwerk is een eigen netwerk met een eigen proxy en eigen firewall regels.
+
+00:41:10.000 --> 00:41:13.400
+Jouw zorgvuldig geteste endpointlijst bestaat wellicht niet aan die kant van de muur.
+
+00:41:13.560 --> 00:41:18.920
+De medewerker volgt een checklist en wanneer een apparaat vastloopt, zegt de checklist meestal resetten en opnieuw proberen.
+
+00:41:18.920 --> 00:41:23.640
+Dus een vastgelopen installatie wordt stilletjes opnieuw geprobeerd totdat het lukt en niemand noteert dat het vastliep.
+
+00:41:23.700 --> 00:41:25.200
+Daarna worden de apparaten verzonden.
+
+00:41:25.460 --> 00:41:27.980
+Ze liggen in een vrachtwagen, dan in een lade en vervolgens op een bureau.
+
+00:41:28.200 --> 00:41:29.900
+En hier is een detail dat mensen vergeten.
+
+00:41:30.060 --> 00:41:33.120
+Het werk werd op één moment gedaan en de gebruiker meldt zich op een ander moment aan.
+
+00:41:33.320 --> 00:41:36.420
+Weken kunnen verstrijken, policies zijn veranderd, apps hebben nieuwe versies.
+
+00:41:36.620 --> 00:41:40.140
+De apparaatfase werd voltooid tegen een tenant die in die exacte vorm niet meer bestaat.
+
+00:41:40.320 --> 00:41:41.660
+Nu de hardware beperkingen.
+
+00:41:41.780 --> 00:41:44.780
+Pre-provisioning heeft niet alleen het netwerk nodig, maar ook de TPM.
+
+00:41:45.040 --> 00:41:47.420
+De TPM is een beveiligingsschip op het moederbord.
+
+00:41:47.420 --> 00:41:51.640
+Tijdens Pre-provisioning bewijst het apparaat aan de cloud dat het een echt werkende chip heeft.
+
+00:41:51.880 --> 00:41:53.820
+Dat bewijs wordt attestation genoemd.
+
+00:41:53.960 --> 00:41:58.360
+Het voorkomt dat iemand de identiteit van een apparaat vervalst en het faalt vaker dan verwacht.
+
+00:41:58.520 --> 00:42:02.800
+Oudere hardware wordt geleverd met een TPM van de verkeerde versie of een die in de firmware is uitgeschakeld.
+
+00:42:03.020 --> 00:42:06.120
+Sommige modellen hebben een firmware update nodig voordat attestation werkt.
+
+00:42:06.320 --> 00:42:09.340
+Virtuele machines kunnen dit helemaal niet, wat labtests onmogelijk maakt.
+
+00:42:09.480 --> 00:42:11.240
+En de foutmelding die je krijgt is vaag.
+
+00:42:11.360 --> 00:42:15.600
+Een code die zegt dat attestation is mislukt, zonder informatie over welke chip, instelling of model.
+
+00:42:15.600 --> 00:42:19.040
+Dus je ontdekt het apparaat voor apparaat, meestal bij het derde model in een bestelling.
+
+00:42:19.220 --> 00:42:22.000
+Er is een tweede modus die de moeite waard is voor een ander probleem.
+
+00:42:22.240 --> 00:42:23.060
+Self-deploying.
+
+00:42:23.220 --> 00:42:25.920
+In self-deploying modus meldt er helemaal geen gebruiker aan.
+
+00:42:26.100 --> 00:42:29.560
+Het apparaat schrijft zichzelf in, past beleid toe en is daarna klaar voor gebruik.
+
+00:42:29.720 --> 00:42:33.940
+Dat is precies wat je wilt voor kiosken, digitale borden en gedeelde machines in een fabriek.
+
+00:42:34.060 --> 00:42:38.320
+Niemand is de eigenaar, dus niemand zou moeten inloggen voor de installatie, maar het vraagt meer van de hardware.
+
+00:42:38.320 --> 00:42:43.480
+TPM-attestation is verplicht zonder omweg en zonder gebruiker merkt niemand dat het proces stopt.
+
+00:42:43.600 --> 00:42:47.720
+Een kiosk kan urenlang in een achterkamer blijven hangen terwijl iedereen denkt dat het in orde is.
+
+00:42:47.920 --> 00:42:49.400
+Dus wanneer helpt dit alles eigenlijk?
+
+00:42:49.920 --> 00:42:54.460
+Pre-provisioning bespaart uren wanneer de installatiefase lang is, gebruikers op afstand werken en de eerste dag belangrijk is.
+
+00:42:54.640 --> 00:42:57.960
+Een installatie van 40 minuten gaat van de tijd van de gebruiker naar die van de technicus.
+
+00:42:58.160 --> 00:43:01.880
+Het verbergt problemen wanneer de omgeving van de technicus schoner is dan de werkelijke situatie.
+
+00:43:01.880 --> 00:43:05.880
+Een apparaat dat werkt op een ethernetkabel in een magazijn zegt niets over een thuisrouter.
+
+00:43:06.080 --> 00:43:09.400
+De fout is niet verdwenen, die wacht alleen op de gebruiker bij de voordeur.
+
+00:43:09.580 --> 00:43:12.360
+Hoe dan ook, het apparaat is geconfigureerd en dat gebeurt één keer.
+
+00:43:12.560 --> 00:43:15.800
+Windows staat daarna niet stil, want de updates beginnen dezelfde dag nog.
+
+00:43:15.960 --> 00:43:17.940
+Update ringen, de uitrol binnen de uitrol.
+
+00:43:18.120 --> 00:43:22.680
+Updates zijn een tweede implementatie, hetzelfde wagenpark, hetzelfde risico en bijna niemand behandelt het zo.
+
+00:43:22.820 --> 00:43:24.800
+De tool hiervoor is Windows Update for Business.
+
+00:43:25.020 --> 00:43:26.860
+Hiermee worden patches niet handmatig gepush.
+
+00:43:27.000 --> 00:43:29.640
+Je stelt regels in en elk apparaat volgt deze zelfstandig.
+
+00:43:29.640 --> 00:43:32.440
+Die regels bestaan uit drie delen, ringen, uitstel en deadlines.
+
+00:43:32.700 --> 00:43:35.420
+Een ring is een groep apparaten die dezelfde update instellingen ontvangt.
+
+00:43:35.460 --> 00:43:36.740
+Een uitstel is een vertraging.
+
+00:43:36.940 --> 00:43:39.820
+Je vertelt de ring om een aantal dagen te wachten voordat een update wordt aangeboden.
+
+00:43:40.000 --> 00:43:41.880
+Een deadline is het punt waarop het wachten eindigt.
+
+00:43:42.080 --> 00:43:45.340
+Na die datum installeert en herstart het apparaat, of de gebruiker dat nu wil of niet.
+
+00:43:45.480 --> 00:43:46.700
+Het patroon is dus simpel.
+
+00:43:46.960 --> 00:43:49.360
+Vroege ringen krijgen de update eerst, latere ringen wachten.
+
+00:43:49.580 --> 00:43:53.040
+Als de update iets kapot maakt, ontdek je dat bij een paar honderd machines, niet bij allemaal.
+
+00:43:53.300 --> 00:43:55.200
+Maar eerst moet je weten wat je precies uitstelt.
+
+00:43:55.400 --> 00:43:57.340
+Windows verstuurt niet slechts één soort update.
+
+00:43:57.340 --> 00:44:01.640
+Kwaliteitsupdates zijn de maandelijkse fixes, beveiligingspatches, bakfixes en kleine wijzigingen.
+
+00:44:01.840 --> 00:44:04.080
+Ze komen vaak voor en je kunt ze niet lang negeren.
+
+00:44:04.540 --> 00:44:07.680
+Functieupdates zijn de grote, een nieuwe versie van Windows één keer per jaar.
+
+00:44:07.920 --> 00:44:11.200
+Ze wijzigen instellingen, verplaatsen menu's en vervangen systeembestanden.
+
+00:44:11.400 --> 00:44:14.040
+Een functieupdate lijkt meer op een herinstallatie dan op een patch.
+
+00:44:14.260 --> 00:44:15.100
+Dan zijn er nog drivers.
+
+00:44:15.240 --> 00:44:19.260
+Firmware en hardware drivers kunnen via hetzelfde kanaal binnenkomen en zijn de stille probleemveroorzakers.
+
+00:44:19.500 --> 00:44:21.420
+Een slechte driver laat de update niet crashen.
+
+00:44:21.420 --> 00:44:25.860
+Het laat een week later één hardware model crashen en de foutmelding zegt niets over een update.
+
+00:44:26.080 --> 00:44:27.420
+Drie types, drie risiconiveaus.
+
+00:44:28.180 --> 00:44:31.820
+Toch hanteren veel tenants één schema, dezelfde vertraging, deadline en ring.
+
+00:44:31.960 --> 00:44:35.300
+Een kleine maandelijkse patch en een volledige OS-upgrade worden gelijk behandeld.
+
+00:44:35.460 --> 00:44:36.800
+Hoe moeten die ringen er dan uitzien?
+
+00:44:37.000 --> 00:44:37.660
+Begin klein.
+
+00:44:37.840 --> 00:44:40.400
+Een testring, misschien 50 apparaten, voornamelijk IT.
+
+00:44:40.700 --> 00:44:43.840
+Zij ontvangen updates vrijwel direct en het is hun taak om als eerste problemen te vinden.
+
+00:44:44.080 --> 00:44:48.540
+Vervolgens een pilotring, een paar honderd apparaten iets later met echte gebruikers voor echt werk dan de brede ring.
+
+00:44:48.740 --> 00:44:52.360
+Het grootste deel van het wagenpark, dat wacht tot de vroege ringen hebben bewezen dat de update veilig is.
+
+00:44:52.560 --> 00:44:55.500
+En tot slot een laatste ring voor de machines waar je het meest bang voor bent.
+
+00:44:55.720 --> 00:45:00.440
+Laptops van directieleden, machines die een fabriek aansturen, alles waarbij een slechte herstart echt geld kost.
+
+00:45:00.660 --> 00:45:02.800
+Vier ringen, elke poortwachter voor de volgende.
+
+00:45:03.040 --> 00:45:05.380
+Dit is de fout die in bijna elke tenant opduikt.
+
+00:45:05.580 --> 00:45:07.600
+De ringen bevatten hetzelfde type gebruiker.
+
+00:45:07.820 --> 00:45:12.320
+Men bouwt de testring met de IT-afdeling en vult de pilotring met mensen die zich vrijwillig aanmelden.
+
+00:45:12.320 --> 00:45:19.180
+Die mensen zijn hetzelfde type, technisch, geduldig, werken op hetzelfde laptopmodel op het kantoornetwerk met dezelfde korte lijstapps.
+
+00:45:19.320 --> 00:45:22.080
+De update doorloopt dus twee ringen en er gaat niets kapot.
+
+00:45:22.280 --> 00:45:29.380
+Dan bereikt het de brede ring en treft het een financieel team met een verouderde plugin, een buitendienst met een andere driver en een magazijn met tien jaar oude scanners.
+
+00:45:29.680 --> 00:45:31.140
+De fouten waren er altijd al.
+
+00:45:31.360 --> 00:45:33.940
+De ringen bevatten alleen nooit iets dat die fouten kon activeren.
+
+00:45:34.060 --> 00:45:36.560
+Een ring die niet op het hele wagenpark lijkt, is geen vangnet.
+
+00:45:36.700 --> 00:45:38.600
+Het is een repetitie voor een ander publiek.
+
+00:45:38.600 --> 00:45:43.920
+Bouw daarom ringen op basis van varianten, verschillende hardware modellen, locaties, apps en netwerktypen.
+
+00:45:44.060 --> 00:45:49.080
+Een kleine ring die de chaos in het netwerk weerspiegelt, vangt meer op dan een grote ring die alleen je eigen werkplek spiegelt.
+
+00:45:49.260 --> 00:45:52.740
+Dat roept de echte vraag op, wat bepaalt wanneer een update naar de volgende ring gaat.
+
+00:45:52.960 --> 00:45:53.900
+Meestal een kalender.
+
+00:45:54.160 --> 00:45:56.540
+Veertien dagen voorbij, dus de volgende ring gaat open.
+
+00:45:56.760 --> 00:45:58.300
+Dat is een timer, geen beslissing.
+
+00:45:58.480 --> 00:46:00.100
+Een betere graadmeter is bewijs.
+
+00:46:00.880 --> 00:46:06.960
+Installatiesucces, mislukte hearststarts, crash rapporten, support tickets over de update, echte telemetrie uit de ring die je net hebt afgerond.
+
+00:46:06.960 --> 00:46:08.880
+Controleer dit voordat de volgende begint.
+
+00:46:09.060 --> 00:46:11.160
+Als de cijfers er normaal uitzien, gaat de poort open.
+
+00:46:11.360 --> 00:46:14.080
+Zo niet, dan blijft deze dicht en ziet de rest van het netwerk het probleem nooit.
+
+00:46:14.260 --> 00:46:16.220
+Maar dat werkt alleen als je de cijfers ook kunt lezen.
+
+00:46:16.400 --> 00:46:19.840
+Een ring die stilzwijgend slaagt, ziet er precies zo uit als een ring die stilzwijgend faalt.
+
+00:46:20.080 --> 00:46:21.860
+Beiden laten een tijd lang geen tickets zien.
+
+00:46:22.100 --> 00:46:24.840
+Ringen beschermen je alleen als je kunt zien wat er binnenin gebeurt.
+
+00:46:25.380 --> 00:46:28.080
+Updatefouten, hearstarts, deadlines en gebruikersvertrouwen.
+
+00:46:28.240 --> 00:46:29.880
+Updates falen zelden luidruchtig.
+
+00:46:30.040 --> 00:46:31.500
+Ze falen midden in een vergadering.
+
+00:46:31.500 --> 00:46:32.760
+Stel je een deadline voor.
+
+00:46:32.940 --> 00:46:38.220
+Je stelt deze in op zeven dagen nadat een update beschikbaar is en op dag zeven installeert het apparaat en start het opnieuw op.
+
+00:46:38.280 --> 00:46:39.960
+Het vraagt niet of dit een goed moment is.
+
+00:46:40.140 --> 00:46:42.480
+Het heeft geen idee dat iemand zijn scherm deelt met een klant.
+
+00:46:42.680 --> 00:46:45.540
+De laptop telt gewoon de dagen, bereikt de limiet en herstart.
+
+00:46:45.780 --> 00:46:46.940
+Dat is wat een deadline is.
+
+00:46:47.100 --> 00:46:50.460
+Een belofte aan het netwerk dat het wachten voorbij is, maar de gebruiker heeft die belofte nooit gezien.
+
+00:46:50.620 --> 00:46:52.780
+Dus voor hen voelt het alsof de machine hen in de steek laat.
+
+00:46:52.960 --> 00:46:55.840
+Twee instellingen verzachten dit, maar de meeste tenants stellen er geen van beide bewust in.
+
+00:46:55.980 --> 00:46:58.560
+Actieve uren vertellen Windows wanneer iemand waarschijnlijk aan het werk is.
+
+00:46:58.560 --> 00:47:00.940
+Tijdens dat venster zal het apparaat niet uit zichzelf herstarten.
+
+00:47:01.160 --> 00:47:03.880
+Stel ze in op de echte werkdag, dan vinden de meeste herstarts nachts plaats.
+
+00:47:04.040 --> 00:47:06.460
+Laat je de standaardinstelling staan, dan heb je een laptop die maar wat gokt.
+
+00:47:07.040 --> 00:47:08.000
+Uitstelperiodes werken anders.
+
+00:47:08.260 --> 00:47:10.160
+Ze voegen tijd toe nadat de deadline is verstreken.
+
+00:47:10.340 --> 00:47:15.420
+De update wordt geïnstalleerd, maar de gedwongen herstart wacht een aantal uur, zodat de gebruiker werk kan opslaan en het moment kan kiezen.
+
+00:47:15.540 --> 00:47:17.780
+Een korte uitstelperiode kost je een beetje snelheid.
+
+00:47:18.000 --> 00:47:20.000
+Geen uitstelperiode kost je een verloren document.
+
+00:47:20.300 --> 00:47:23.020
+Zo weet de gebruiker dat er een herstart aankomt en heeft hij inspraak in het wanneer.
+
+00:47:23.140 --> 00:47:24.200
+Dat is het hele verschil.
+
+00:47:24.200 --> 00:47:26.280
+Nu de fouten die niets met timing te maken hebben.
+
+00:47:26.500 --> 00:47:29.340
+Sommige updates installeren simpelweg niet en de redenen zijn saai.
+
+00:47:29.680 --> 00:47:31.080
+Schijfruimte komt op de eerste plaats.
+
+00:47:31.260 --> 00:47:36.800
+Een functieupdate heeft vele gigabytes aan vrije ruimte nodig voor de nieuwe bestanden en een kopie van het oude systeem, voor het geval er een terugdraaiing nodig is.
+
+00:47:36.960 --> 00:47:42.280
+Een machine met een bijna volle schijf downloadt de update, start de installatie en loopt vast op 60%.
+
+00:47:42.280 --> 00:47:44.740
+Dan probeert hij het de volgende nacht opnieuw en nog eens.
+
+00:47:45.360 --> 00:47:46.740
+Stuurprogramma's komen op de tweede plaats.
+
+00:47:46.920 --> 00:47:51.560
+Een verouderd stuurprogramma komt niet overeen met de nieuwe Windows-versie en de update stopt liever dan de hardware te beschadigen.
+
+00:47:51.560 --> 00:47:57.440
+Sommige apparaten worden volledig geblokkeerd en blijven maandenlang op een oude beeld staan zonder dat iemand het merkt, omdat er geen foutmelding komt.
+
+00:47:57.660 --> 00:47:58.900
+Ze komen gewoon niet vooruit.
+
+00:47:59.260 --> 00:48:01.060
+Geblokkeerde services komen op de derde plaats.
+
+00:48:01.300 --> 00:48:05.700
+De levering van updates is afhankelijk van een paar achtergrondservices en netwerkpaden naar de update-survers.
+
+00:48:05.880 --> 00:48:10.960
+Een beveiligingstol die er een uitschakelt of een firewall-regel die de download tegenhoudt zorgt dat het apparaat vastloopt.
+
+00:48:11.140 --> 00:48:14.360
+Het zoekt naar updates, vindt niets dat bereikbaar is en meldt dat alles in orde is.
+
+00:48:14.580 --> 00:48:16.720
+Drie oorzaken, geen van alle in de update zelf.
+
+00:48:16.720 --> 00:48:20.720
+De patch was in orde. Het apparaat was er nog niet klaar voor, maar soms kun je niet wachten op de ringen.
+
+00:48:20.840 --> 00:48:23.380
+Er wordt op dit moment een ernstige kwetsbaarheid misbruikt bij aanvallen.
+
+00:48:23.540 --> 00:48:26.560
+Je normale schema zegt dat de brede ring de oplossing pas over twee weken krijgt.
+
+00:48:26.720 --> 00:48:29.720
+Twee weken is te lang. Daar zijn versnelde beleidsregels voor.
+
+00:48:29.900 --> 00:48:35.620
+Een versneld beleid dwingt apparaten om een specifieke kwaliteitsupdate zo snel mogelijk te installeren, waarbij de uitstelinstellingen worden overgeslagen.
+
+00:48:35.840 --> 00:48:39.380
+Het wordt bij de volgende check-in uitgevoerd en herstart sneller dan je normale regels zouden toestaan.
+
+00:48:39.600 --> 00:48:42.480
+Gebruik hetzelfde. Het negeert de veiligheid die je hebt ingebouwd.
+
+00:48:42.480 --> 00:48:47.280
+Een versnelde update gaat naar iedereen die je targett, zonder het bewijs uit de ringen dat je normaal gesproken eerst zou verzamelen.
+
+00:48:47.480 --> 00:48:51.900
+Bewaar het dus voor echte dreigingen, target het zorgvuldig en laat mensen van tevoren weten dat er een herstart aankomt.
+
+00:48:52.020 --> 00:48:56.600
+Het voor het gemak gebruiken verandert een veiligheidsklep in een gewoonte, want dit is wat al deze maatregelen beschermen.
+
+00:48:56.900 --> 00:49:00.240
+Vertrouwen. Teamupdates worden op de achtergrond geïnstalleerd zonder dat iemand het merkt.
+
+00:49:00.440 --> 00:49:04.260
+Niemand bedankt het systeem daarvoor. Dan wist één herstart een onopgeslagen presentatie.
+
+00:49:04.260 --> 00:49:12.040
+Dat is degene die mensen onthouden. Ze vertellen het hun team en onthouden het woord, update, de volgende keer dat het op het scherm verschijnt en die herinnering verandert hun gedrag.
+
+00:49:12.240 --> 00:49:17.540
+Mensen gaan alles uitstellen, sluiten de herstartmeldingen en houden laptops in de slaapstand zodat updates niet kunnen draaien.
+
+00:49:17.720 --> 00:49:21.660
+Het machinepark loopt achter met patches, precies de uitkomst die de ringen moesten voorkomen.
+
+00:49:21.860 --> 00:49:24.840
+Eén slechte herstart kost meer dan tien goede updates kunnen goedmaken.
+
+00:49:25.000 --> 00:49:29.780
+Dus wanneer er fouten optreden, en dat zullen ze, is het eerste instinct om de logboeken te openen en te gaan lezen.
+
+00:49:29.780 --> 00:49:35.420
+Dat instinct stuurt de meeste teams in de verkeerde richting. Voordat je naar enig bewijs kijkt, moet je weten waar je moet zoeken.
+
+00:49:36.600 --> 00:49:40.300
+Probleemoplossingsmethode. Begin bij de laag, niet bij de fout. Er komt een ticket binnen.
+
+00:49:40.760 --> 00:49:46.440
+Autopilot is mislukt op mijn laptop. De meeste engineers openen een logboek, zoeken de foutcode of vragen de gebruiker het opnieuw te proberen.
+
+00:49:46.580 --> 00:49:50.620
+Alle drie slaan ze een stap over. Voor al die dingen, één vraag. Welke laag is defect?
+
+00:49:50.800 --> 00:49:54.260
+Er zijn er vier. Identiteit, netwerk, beleid, applicatie.
+
+00:49:54.600 --> 00:49:56.820
+Identiteit is wie het apparaat is en wie de gebruiker is.
+
+00:49:56.820 --> 00:50:00.860
+Het hardware record, de groepstack, de koppeling, het token, de licentie.
+
+00:50:01.000 --> 00:50:03.800
+Als deze laag faalt, kan het apparaat niet bewijzen van wie het is.
+
+00:50:04.040 --> 00:50:05.260
+Niets anders komt aan de beurt.
+
+00:50:05.500 --> 00:50:08.780
+Netwerk is of het apparaat kan bereiken wat het nodig heeft, wanneer het dat nodig heeft.
+
+00:50:08.960 --> 00:50:12.100
+Entpoints, proxies, DNS, tijd, certificaten op de lijn.
+
+00:50:12.280 --> 00:50:13.680
+Deze laag faalt geruisloos.
+
+00:50:13.840 --> 00:50:16.440
+Een apparaat dat de cloud niet kan bereiken, kan niet altijd vertellen waarom.
+
+00:50:16.620 --> 00:50:18.780
+Beleid is wat de tenant het apparaat heeft opgedragen te worden.
+
+00:50:18.980 --> 00:50:21.820
+Profielen, baselines, compliance regels, de portinstellingen op de inschrijfpagina.
+
+00:50:22.580 --> 00:50:28.200
+Wanneer deze laag faalt, is het apparaat bereikbaar en bekend, maar heeft het instructies gekregen die het niet kan volgen of twee zet die niet overeen komen.
+
+00:50:28.660 --> 00:50:30.060
+Applicatie is de software zelf.
+
+00:50:30.260 --> 00:50:33.660
+Het pakket, de detectieregel, de installatievolgorde, de afhankelijkheid.
+
+00:50:33.880 --> 00:50:36.400
+Deze laag faalt luidruchtig in laks en dat is de valstrik.
+
+00:50:36.560 --> 00:50:38.540
+Het leidt de aandacht af van de onderliggende lagen.
+
+00:50:38.760 --> 00:50:41.660
+Vier lagen, elk ticket in deze hele reeks belandt in een van hen.
+
+00:50:41.820 --> 00:50:42.880
+En dit is de discipline.
+
+00:50:43.100 --> 00:50:45.800
+Benoem eerst de laag, lees dan het logboek, niet andersom.
+
+00:50:46.040 --> 00:50:47.280
+Waarom maakt de volgeorde uit?
+
+00:50:47.460 --> 00:50:50.240
+Omdat het logboek groot is en vol staat met zaken die op problemen lijken.
+
+00:50:50.380 --> 00:50:52.600
+Een apparaat tijdens de setup schrijft constant waarschuwingen.
+
+00:50:52.700 --> 00:50:54.240
+Een herpoging die uiteindelijk werkt.
+
+00:50:54.400 --> 00:50:55.820
+Een instelling die nog niet klaar was.
+
+00:50:56.040 --> 00:51:00.040
+Als je het logboek opent zonder theorie, vind je iets roods en besluit je dat het de oorzaak is.
+
+00:51:00.280 --> 00:51:01.160
+Vaak is het dat niet.
+
+00:51:01.360 --> 00:51:03.340
+Het is ruis die toevallig bij de fout hoorde.
+
+00:51:03.560 --> 00:51:05.760
+Een laag geeft je een vraag om aan het logboek te stellen.
+
+00:51:06.020 --> 00:51:06.380
+Netwerk?
+
+00:51:06.380 --> 00:51:10.460
+Dan zoek je naar mislukte verbindingen en certificaatfouten en negeer je de appberichten.
+
+00:51:10.820 --> 00:51:11.220
+Identiteit?
+
+00:51:11.460 --> 00:51:12.980
+Dan kijk je naar de koppeling en het token.
+
+00:51:13.180 --> 00:51:15.000
+Het logboek is niet langer een muur van tekst.
+
+00:51:15.160 --> 00:51:17.040
+Het wordt een antwoord op een specifieke vraag.
+
+00:51:17.280 --> 00:51:19.120
+Waarom jagen teams dan toch op foutcodes?
+
+00:51:19.340 --> 00:51:20.900
+Omdat een code voelt als vooruitgang.
+
+00:51:21.080 --> 00:51:21.800
+Het is een getal.
+
+00:51:21.980 --> 00:51:22.800
+Je kunt het opzoeken.
+
+00:51:22.980 --> 00:51:24.840
+Er verschijnt een pagina met een titel en een oplossing.
+
+00:51:25.100 --> 00:51:26.120
+Dat voelt als een antwoord.
+
+00:51:26.280 --> 00:51:30.600
+Maar zoals we zagen bij de timeout, benoemt een code vaak waar de fout werd opgemerkt, niet waar deze begon.
+
+00:51:30.840 --> 00:51:33.940
+Beschouw het als een wegwijzer naar een laag, nooit als de diagnose zelf.
+
+00:51:33.940 --> 00:51:36.560
+Een certificaatfout wijst naar het netwerk of de klok.
+
+00:51:36.680 --> 00:51:38.860
+Een beleidsfout kan een geblokkeerd endpoint zijn.
+
+00:51:39.080 --> 00:51:41.540
+Zie de code als een aanwijzing voor welke laag je moet onderzoeken.
+
+00:51:41.540 --> 00:51:44.240
+Hier is een triage volgorde die voor bijna elk ticket werkt.
+
+00:51:44.360 --> 00:51:45.560
+Ten eerste, identiteit.
+
+00:51:45.760 --> 00:51:48.880
+Bestaat het apparaat in Autopilot met de juiste group tag en is er een profiel toegewezen?
+
+00:51:49.060 --> 00:51:51.600
+Het is de eenvoudigste controle en sluit de meeste problemen uit.
+
+00:51:51.760 --> 00:51:52.860
+Ten tweede, netwerk.
+
+00:51:53.080 --> 00:51:54.340
+Waar was het apparaat toen het misging?
+
+00:51:54.540 --> 00:51:55.080
+Welk netwerk?
+
+00:51:55.220 --> 00:51:55.640
+Welke proxy?
+
+00:51:55.800 --> 00:51:56.600
+Was er een VPN nodig?
+
+00:51:56.780 --> 00:51:58.580
+Kon het de inschrijvingsservices überhaupt wel bereiken?
+
+00:51:58.720 --> 00:51:59.680
+Ten derde, beleid.
+
+00:51:59.840 --> 00:52:01.960
+Is het apparaat ingeschreven en zijn de instellingen opgehaald?
+
+00:52:02.160 --> 00:52:04.260
+Staat er iets in conflict of blokkeert er iets de voortgang?
+
+00:52:04.420 --> 00:52:05.760
+Ten vierde, applicatie.
+
+00:52:05.940 --> 00:52:08.100
+Op welke app wachtte de pagina toen het proces stopte?
+
+00:52:08.100 --> 00:52:10.260
+En gedroegen de regels van die app zich zoals verwacht?
+
+00:52:10.440 --> 00:52:13.620
+Altijd in die volge orde, omdat elke laag op de voorgaande laag rust.
+
+00:52:13.800 --> 00:52:17.160
+Een defecte app kan niet de oorzaak zijn als het apparaat de cloud nooit bereikte.
+
+00:52:17.400 --> 00:52:19.120
+Dan nog één stap die bijna niemand zet.
+
+00:52:19.340 --> 00:52:20.420
+Noteer de laag op het ticket.
+
+00:52:20.600 --> 00:52:23.580
+Een woord, identiteit, netwerk, beleid of applicatie.
+
+00:52:23.780 --> 00:52:27.500
+Het kost vijf seconden en na een paar maanden is het de meest waardevolle data die je hebt.
+
+00:52:27.700 --> 00:52:28.520
+Je kunt ze tellen.
+
+00:52:28.680 --> 00:52:31.220
+60% netwerk, dan ligt je probleem niet bij Intune.
+
+00:52:31.440 --> 00:52:33.200
+Dan is het je netwerkverbinding op de vestiging.
+
+00:52:33.200 --> 00:52:37.360
+Een cluster aan identiteitsfouten na elke hardware bestelling betekent dat je registratieproces lekt.
+
+00:52:37.520 --> 00:52:39.600
+De tickets zijn dan niet langer op zichzelf staande gebeurtenissen.
+
+00:52:39.800 --> 00:52:41.240
+Ze beginnen een patroon te vertonen.
+
+00:52:41.400 --> 00:52:43.080
+Zonder dat label is elke fout nieuw.
+
+00:52:43.200 --> 00:52:45.400
+Met het label blijven dezelfde fouten zich herhalen.
+
+00:52:45.540 --> 00:52:46.940
+Maar een laag is slechts een richting.
+
+00:52:47.120 --> 00:52:48.340
+Je moet het nog steeds bewijzen.
+
+00:52:48.560 --> 00:52:51.420
+Dat vereist bewijslast en de vraag is welk bewijs je eerst verzamelt.
+
+00:52:51.620 --> 00:52:52.580
+Logs en bewijs.
+
+00:52:52.760 --> 00:52:53.820
+Wat verzamel je eerst?
+
+00:52:54.020 --> 00:52:55.120
+Je hebt de laag benoemd.
+
+00:52:55.300 --> 00:52:56.340
+Nu heb je bewijs nodig.
+
+00:52:56.540 --> 00:52:59.340
+En het belangrijkste is om te weten waar dat bewijs staat, op het apparaat zelf.
+
+00:52:59.520 --> 00:53:00.060
+Niet in de portal.
+
+00:53:00.060 --> 00:53:02.440
+De portal laat zien wat de tenant denkt dat er is gebeurd.
+
+00:53:02.640 --> 00:53:04.680
+Het apparaat bevat wat er daadwerkelijk is gebeurd.
+
+00:53:04.880 --> 00:53:06.980
+Begin met de verzameling die in Intune is ingebouwd.
+
+00:53:07.180 --> 00:53:10.320
+Vanaf de apparaatpagina in het beheercentrum kun je diagnostiek aanvragen.
+
+00:53:10.540 --> 00:53:13.560
+De tenant vraagt het apparaat om zijn eigen laags te bundelen en te uploaden.
+
+00:53:13.720 --> 00:53:15.720
+Niemand hoeft erheen te lopen met een USB-stick.
+
+00:53:15.900 --> 00:53:18.240
+Je wacht een paar minuten en download dan een zip-bestand.
+
+00:53:18.400 --> 00:53:22.060
+In die zip staan de meest bruikbare onderdelen van de Intune Management Extension.
+
+00:53:22.380 --> 00:53:25.780
+Dat is de agent op het apparaat die win 32 apps en scripts afhandelt.
+
+00:53:25.780 --> 00:53:32.740
+De logs leggen elke app vast die het zag, elke detectieregel die het uitvoerde, elk installatiecommando en elke retourcode.
+
+00:53:32.940 --> 00:53:39.660
+Als je triage wees op de applicatielaag, dan vind je hier het antwoord, chronologisch genoteerd met tijdstempels, zodat je het kunt lezen als een kassabon.
+
+00:53:39.860 --> 00:53:44.060
+Welke app startte op welk moment, hoe lang deze draaide en wat de detectieregel daarna aangaf.
+
+00:53:44.180 --> 00:53:47.940
+Een gat van 40 minuten tussen twee regels zegt je meer dan welke foutmelding dan ook.
+
+00:53:48.080 --> 00:53:50.100
+Maar de extensie dekt alleen apps en scripts.
+
+00:53:50.340 --> 00:53:52.540
+De inschrijving zelf laat elders een spoor achter.
+
+00:53:52.540 --> 00:53:54.560
+Die plek is logboeken Event Viewer.
+
+00:53:54.700 --> 00:53:57.600
+De paden zijn diep verborgen en niemand onthoudt ze, dus schrijf ze op.
+
+00:53:57.700 --> 00:54:03.060
+Onder logboeken van toepassingen en services, dan Microsoft, dan Windows, vind je het Provisioning Diagnostics Logboek.
+
+00:54:03.220 --> 00:54:06.720
+Dat legt de inrichtingspakketten en de vroege stadia van de configuratie vast.
+
+00:54:06.960 --> 00:54:11.760
+Daarnaast staat het Device Management Enterprise Diagnostics Logboek dat de inschrijvingsconversatie zelf toont.
+
+00:54:12.080 --> 00:54:16.100
+Beleidsregels die binnenkomen, instellingen die worden toegepast, fouten wanneer een instelling niet kan worden geaccepteerd.
+
+00:54:16.280 --> 00:54:17.680
+Twee logboeken, twee vragen.
+
+00:54:17.960 --> 00:54:19.980
+Provisioning vertelt je hoe het apparaat is opgestart.
+
+00:54:19.980 --> 00:54:23.680
+Het Enterprise Diagnostics Logboek vertelt je wat de tenant daarna tegen het apparaat zei.
+
+00:54:23.860 --> 00:54:27.280
+Bij een identiteits- of beleidsfout beslechten deze twee meestal de discussie.
+
+00:54:27.460 --> 00:54:31.920
+Nu twee weergave die tijd besparen en die de meeste teams overslaan omdat ze eruit zien als decoratie.
+
+00:54:32.100 --> 00:54:34.560
+De eerste is de Autopilot Diagnostics pagina.
+
+00:54:34.780 --> 00:54:41.460
+Op het apparaat kun je een weergave openen die het ontvangen profiel, de implementatiemodus, het type koppeling en de doorlopen fase toont.
+
+00:54:41.820 --> 00:54:43.760
+Het is een kort antwoord op een lange vraag.
+
+00:54:43.760 --> 00:54:45.800
+Wat dacht dit apparaat dat het moest worden?
+
+00:54:46.020 --> 00:54:50.680
+Wanneer dat niet overeenkomt met wat je hebt toegewezen, heb je in ongeveer 30 seconden een identiteitsprobleem gevonden.
+
+00:54:50.880 --> 00:54:52.800
+De tweede is de ESP-diagnostiek weergave.
+
+00:54:53.080 --> 00:54:56.760
+Deze bevat elk item waar de inschrijvingspagina op wachtte en de status van elk ervan.
+
+00:54:57.320 --> 00:54:59.140
+Geïnstalleerd, mislukt, nog bezig.
+
+00:54:59.340 --> 00:55:02.020
+Denk aan het gat tussen de apps die je bedoelde en de apps die je toewies.
+
+00:55:02.220 --> 00:55:04.100
+Dit is waar dat gat zwart op wit verschijnt.
+
+00:55:04.100 --> 00:55:07.140
+Je ziet 15 items waar je er 5 verwachtte en 1 ervan loopt vast.
+
+00:55:07.340 --> 00:55:10.940
+Beiden kunnen tijdens de configuratie met een sneltoets worden opgeroepen of achteraf worden geëxporteerd.
+
+00:55:10.940 --> 00:55:14.880
+Gebruik ze eerst. Ze zijn snel en vertellen je waar je de zwaardere tools op moet richten.
+
+00:55:15.060 --> 00:55:17.080
+Nu een beslissing die klein klinkt, maar dat niet is.
+
+00:55:17.260 --> 00:55:20.480
+Verzamel je gegevens van het vastgelopen apparaat of probeer je het probleem na te bootsen.
+
+00:55:20.620 --> 00:55:23.140
+Verzamel altijd gegevens van het vastgelopen apparaat, als je kunt.
+
+00:55:23.320 --> 00:55:25.040
+Het probleem opnieuw creëren voelt aantrekkelijk.
+
+00:55:25.220 --> 00:55:27.900
+Een schoon apparaat, een gecontroleerd netwerk, een technicus die meekijkt.
+
+00:55:28.020 --> 00:55:29.940
+Maar een reconstructie is een andere reeks gebeurtenissen.
+
+00:55:29.940 --> 00:55:32.800
+De hardware verschilt, het netwerk verschilt, de timing verschilt.
+
+00:55:32.960 --> 00:55:35.020
+Als de fout zich niet herhaalt, heb je niets geleerd.
+
+00:55:35.160 --> 00:55:37.480
+En als het anders mislukt, heb je het verkeerde geleerd.
+
+00:55:37.480 --> 00:55:40.500
+Erger nog, je hebt nu een uur besteed aan het bevestigen dat je lab werkt.
+
+00:55:40.640 --> 00:55:44.440
+Het vastgelopen apparaat is de enige getuige van de oorspronkelijke gebeurtenis, en die is vergankelijk.
+
+00:55:44.600 --> 00:55:47.140
+Een nieuwe poging over schrijft logbestanden, een reset wist ze.
+
+00:55:47.260 --> 00:55:50.000
+Een gebruiker die de machine herstart, wist de status die je nodig had.
+
+00:55:50.140 --> 00:55:52.080
+Dus vertel de persoon aan de andere kant voor alles.
+
+00:55:52.200 --> 00:55:54.360
+Niet herstarten, niet resetten, niet opnieuw proberen.
+
+00:55:54.640 --> 00:55:55.760
+Verzamel dan de gegevens.
+
+00:55:55.760 --> 00:55:59.180
+Zodra je het bewijs hebt, laat het dan niet verdwijnen in iemands downloadmap.
+
+00:55:59.320 --> 00:56:00.320
+Voeg het toe aan het ticket.
+
+00:56:00.640 --> 00:56:03.540
+De lax, de laag die je benoemde en eenzin over wat je hebt gevonden.
+
+00:56:03.820 --> 00:56:08.340
+Niet in een chatbericht, niet op een persoonlijke schijf, maar in het ticket waar de volgende engineer kijkt.
+
+00:56:08.520 --> 00:56:09.680
+Want personeel wisselt.
+
+00:56:09.840 --> 00:56:14.300
+Degene die dit exacte probleem afgelopen voorjaar oploste is misschien weg, en hun kennis is met hen meegegaan.
+
+00:56:14.420 --> 00:56:16.300
+Een ticket met bijgevoegde lax is een dossier.
+
+00:56:16.480 --> 00:56:19.180
+Een ticket dat zegt, opgelost door herstart, is een gat in de kennis.
+
+00:56:19.180 --> 00:56:24.240
+Maanden later, wanneer hetzelfde probleem terugkeert op een ander model, kan iemand zoeken, vergelijken en zien dat het hetzelfde is.
+
+00:56:24.440 --> 00:56:28.920
+Zo veranderen individuele oplossingen in een patroon, maar alleen op de schaal van één machine tegelijk.
+
+00:56:29.100 --> 00:56:30.460
+Lax verklaren één apparaat.
+
+00:56:30.660 --> 00:56:33.820
+Ze kunnen je niet vertellen of dat apparaat een incident is of de eerste van velen.
+
+00:56:33.980 --> 00:56:35.840
+Daarvoor moet je naar het hele wagenpark kijken.
+
+00:56:36.260 --> 00:56:38.660
+Rapportages die problemen tonen voordat gebruikers dat doen.
+
+00:56:38.920 --> 00:56:40.520
+Begin met wat de portal je al biedt.
+
+00:56:40.680 --> 00:56:44.840
+Drie ingebouwde rapporten, en de meeste teams openen ze pas nadat er al iets kapot is.
+
+00:56:44.840 --> 00:56:52.080
+Het autopilot deployment rapport toont elk apparaat dat het proces doorliep, wie het kreeg, welk profiel werd gebruikt, hoe lang het duurde en of het is voltooid.
+
+00:56:52.220 --> 00:56:57.100
+Het inschrijvingsfouterrapport filtert dit naar de apparaten die faalden, inclusief de fase en de foutcode.
+
+00:56:57.300 --> 00:57:01.900
+De status van app-installaties toont per app hoeveel apparaten zijn geslaagd, mislukt of nog wachten.
+
+00:57:02.160 --> 00:57:04.220
+Drie perspectieven op dezelfde gebeurtenis.
+
+00:57:04.420 --> 00:57:05.940
+Elk beantwoordt een andere vraag.
+
+00:57:06.120 --> 00:57:10.440
+Het deployment rapport vraagt hoe lang, het foutrapport vraagt waar, de app-status vraagt welke.
+
+00:57:10.440 --> 00:57:14.640
+En wanneer je ze samenleest, kan een patroon zichtbaar worden dat geen enkel ticketje kon laten zien.
+
+00:57:14.840 --> 00:57:18.800
+40 fouten in de fase van apparaatinstelling, allemaal op één hardware model, allemaal bij één app.
+
+00:57:18.920 --> 00:57:20.820
+Dat zijn geen 40 problemen, dat is er één.
+
+00:57:20.960 --> 00:57:23.200
+Maar er is nog een rapport waar de meeste teams te veel op vertrouwen.
+
+00:57:23.480 --> 00:57:23.800
+Compliance.
+
+00:57:23.980 --> 00:57:26.240
+De compliance-status ziet eruit als een gezondheidscheck.
+
+00:57:26.360 --> 00:57:30.520
+Een apparaat is compliant of niet, groen of rood, en het percentage staat direct op het dashboard.
+
+00:57:30.740 --> 00:57:33.280
+Dus leidinggevende lezen het als een fitheidsscore voor het wagenpark.
+
+00:57:33.480 --> 00:57:35.760
+Dit is het probleem, het is een achterlopend signaal.
+
+00:57:35.920 --> 00:57:38.700
+Tegen de tijd dat een apparaat als niet-compliant wordt gemarkeerd, is er al iets kapot.
+
+00:57:38.700 --> 00:57:40.300
+En dat is dagen geleden al gebeurd.
+
+00:57:40.300 --> 00:57:44.460
+De check-in moet plaatsvinden, de evaluatie moet draaien en het resultaat moet worden gesynchroniseerd.
+
+00:57:44.720 --> 00:57:48.660
+Ondertussen werkt de gebruiker op een defectapparaat, geeft het op of belt de helpdesk.
+
+00:57:48.800 --> 00:57:51.780
+Erger nog, compliance meet alleen wat je hebt besloten te testen.
+
+00:57:51.940 --> 00:57:57.320
+Een apparaat kan aan alle regels voldoen en er toch 90 minuten over hebben gedaan om te installeren en de helft van de apps missen.
+
+00:57:57.500 --> 00:57:59.320
+Groen betekent dat aan de regels is voldaan.
+
+00:57:59.520 --> 00:58:00.880
+Het zegt niets over de ervaring.
+
+00:58:01.120 --> 00:58:02.400
+Dus waar komen trends vandaan?
+
+00:58:02.500 --> 00:58:03.740
+Van het bewaren van de data.
+
+00:58:03.740 --> 00:58:07.380
+De portal rapporten zijn meestal momentopnames en ze kijken maar kort terug.
+
+00:58:07.560 --> 00:58:12.680
+Als je een maand wilt bekijken of deze golf met de voorrige wilt vergelijken, moet je die data ergens opslaan waar het wordt onthouden.
+
+00:58:12.880 --> 00:58:14.180
+Daar is Log Analytics voor.
+
+00:58:14.360 --> 00:58:17.080
+Je stuurt je apparaat en inschrijvingsgegevens naar een werkruimte.
+
+00:58:17.260 --> 00:58:18.640
+Die slaat het op zolang jij beslist.
+
+00:58:18.960 --> 00:58:20.060
+Vervolgens bevraag je het.
+
+00:58:20.160 --> 00:58:21.180
+Hoeveel fouten per week?
+
+00:58:21.380 --> 00:58:22.560
+Welke modellen falen het meest?
+
+00:58:22.780 --> 00:58:23.560
+Welke locaties?
+
+00:58:23.780 --> 00:58:24.380
+Welke fase?
+
+00:58:24.660 --> 00:58:25.900
+Workbooks staan daar bovenop.
+
+00:58:26.020 --> 00:58:30.760
+Ze veranderen de zoekopdrachten in grafieken die je kunt openen zonder iets te schrijven en kunt delen met mensen die nooit een query gebruiken.
+
+00:58:30.760 --> 00:58:33.660
+Een manager kan op één pagina zien hoe de float ervoor staat.
+
+00:58:33.840 --> 00:58:41.040
+Het kost wat moeite om in te stellen en het kost opslag, maar het is het verschil tussen het voelt de laatste tijd slechter en fouten verdubbelden in de week dat het nieuwe model kwam.
+
+00:58:41.260 --> 00:58:44.520
+Nu de metriek die de meeste teams overslaan, tijd tot productief bureaublad.
+
+00:58:44.740 --> 00:58:53.640
+Niet de tijd tot inschrijving, niet de tijd tot het einde van de pagina, maar de tijd vanaf het moment dat een gebruiker op de aanknop drukt tot het moment dat ze echt hun werk kunnen doen met hun apps, hun bestanden en hun werkende inlog.
+
+00:58:53.800 --> 00:58:55.480
+Dat is het getal dat de gebruiker voelt.
+
+00:58:55.640 --> 00:58:58.000
+Je kunt een ruwe versie bouwen met de data die je al hebt.
+
+00:58:58.000 --> 00:59:01.360
+Neem het begin van het autopilotproces en het einde van de accountfase.
+
+00:59:01.520 --> 00:59:04.380
+Tel de minuten erbij op totdat de laatste vereiste app is geïnstalleerd.
+
+00:59:04.540 --> 00:59:08.140
+Het is niet perfect, maar een ruw getal dat je bijhoudt is beter dan een perfect getal dat je niet hebt.
+
+00:59:08.280 --> 00:59:09.120
+En het is eerlijk.
+
+00:59:09.260 --> 00:59:13.460
+Een float kan een succespercentage van 98% laten zien terwijl de gemiddelde gebruiker twee uur wacht.
+
+00:59:13.680 --> 00:59:14.380
+Beide zijn waar.
+
+00:59:14.620 --> 00:59:18.400
+Slechts één daarvan is een probleem waar je mensen over hoort, wat de vraag oproept hoe je dit alles moet tonen.
+
+00:59:18.520 --> 00:59:21.280
+Een dashboard dat alleen het totaal van vandaag laat zien, zegt je heel weinig.
+
+00:59:21.400 --> 00:59:22.460
+8% fouten.
+
+00:59:22.640 --> 00:59:23.300
+Is dat slecht?
+
+00:59:23.460 --> 00:59:24.380
+Dat kun je niet zeggen.
+
+00:59:24.380 --> 00:59:27.520
+Het hangt ervan af wat het gisteren was, vorige week en voor de laatste wijziging.
+
+00:59:27.680 --> 00:59:29.060
+Laat eens verandering over tijd zien.
+
+00:59:29.240 --> 00:59:30.340
+Een lijn, geen getal.
+
+00:59:30.580 --> 00:59:33.620
+Storingen per dag uitgezet over weken met je eigen wijzigingen erin gemarkeerd.
+
+00:59:33.800 --> 00:59:36.380
+De nieuwe app, het bijgewerkte profiel, de tweede hardware golf.
+
+00:59:36.600 --> 00:59:38.920
+Wanneer de lijn buigt, kun je zien waar die naast boog.
+
+00:59:39.240 --> 00:59:40.620
+Snapshots vertellen je waar je bent.
+
+00:59:40.860 --> 00:59:43.740
+Lijnen vertellen je welke kant je opgaat en dat is het deel waar je op kunt handelen.
+
+00:59:43.920 --> 00:59:46.680
+Maar je kunt alles perfect opbouwen en nog steeds bereik je niets.
+
+00:59:46.820 --> 00:59:49.480
+Een grafiek die niemand opent, is hetzelfde als geen grafiek.
+
+00:59:49.480 --> 00:59:55.940
+De data is er, de trend stijgt en het enige dat ontbreekt is iemand wiens taak het is om er op maandagochtend naar te kijken en te vragen wat er veranderd is.
+
+00:59:56.560 --> 00:59:57.540
+Operationele gewoontes.
+
+00:59:57.780 --> 00:59:59.620
+Wie is dagelijks eigenaar van het wagenpark?
+
+00:59:59.840 --> 01:00:01.660
+Dus wie leest het rapport op maandagochtend?
+
+01:00:01.820 --> 01:00:07.360
+In de meeste organisaties is het eerlijke antwoord wie het ook opmerkt, wat betekent niemand totdat een ticket de vraag afdwingt.
+
+01:00:07.460 --> 01:00:09.940
+Een gezond wagenpark komt niet voort uit een beter portaal.
+
+01:00:09.980 --> 01:00:14.340
+Het komt voort uit een kleine set controles die volgens een schema plaatsvinden, uitgeschreven met een naam naast elk ervan.
+
+01:00:14.540 --> 01:00:15.900
+Begin met de dagelijkse controle.
+
+01:00:15.900 --> 01:00:18.420
+Het zou 15 minuten moeten duren, geen 2 uur.
+
+01:00:18.600 --> 01:00:19.900
+Zijn er s'nachts apparaten niet ingeschreven?
+
+01:00:20.620 --> 01:00:21.900
+Vertoont een app een piek in installatiefouten?
+
+01:00:22.640 --> 01:00:24.520
+Blijft er iets langer in behandeling staan dan zou moeten?
+
+01:00:24.740 --> 01:00:26.580
+Drie vragen, drie cijfers, één persoon.
+
+01:00:26.760 --> 01:00:28.520
+Als alle drie normaal lijken, eindigt de controle.
+
+01:00:28.780 --> 01:00:29.400
+Dat is het punt.
+
+01:00:29.640 --> 01:00:31.640
+Dan de wekelijkse controle, die een niveau dieper gaat.
+
+01:00:31.880 --> 01:00:33.260
+Trendlijnen in plaats van totalen.
+
+01:00:33.420 --> 01:00:34.840
+Welk hardware model loopt achter?
+
+01:00:35.060 --> 01:00:37.300
+Welke locatie heeft tragere beelds dan vorige week?
+
+01:00:37.480 --> 01:00:40.760
+Welke update reeks staat op het punt te beginnen en wat zegt het bewijs van de vorige reeks?
+
+01:00:40.760 --> 01:00:46.400
+Deze krijgt 30 minuten en een terugkerend agendapunt, want een controle die niet in de agenda staat, wordt de eerste drukke week overgeslagen.
+
+01:00:46.620 --> 01:00:48.680
+En uitschrijven is belangrijker dan het klinkt.
+
+01:00:48.800 --> 01:00:53.880
+Een checklist op een gedeelde pagina met het exacte rapport om te openen en het exacte cijfer dat als probleem geldt.
+
+01:00:54.020 --> 01:00:58.400
+Niet kijken naar de app-status, maar de app-installatiestatus openen, gesorteerd op mislukt.
+
+01:00:58.540 --> 01:01:00.340
+Alles boven de 2% krijgt een ticket.
+
+01:01:00.540 --> 01:01:03.120
+Een nieuwe engineer zou dit op zijn eerste dag moeten kunnen uitvoeren.
+
+01:01:03.320 --> 01:01:04.200
+Nu eigenaarschap.
+
+01:01:04.360 --> 01:01:07.680
+Want één persoon die alles in de gaten houdt, is één persoon die niets nauwkeurig bekijkt.
+
+01:01:07.680 --> 01:01:09.120
+Splits het per werklaag.
+
+01:01:09.260 --> 01:01:15.040
+Iemand is eigenaar van de inschrijving, hardware hashes, groepstacks, profielen, de eerste opstartervaring.
+
+01:01:15.300 --> 01:01:20.560
+Iemand is eigenaar van apps, verpakking, detectieregels, volgorde en het rapport met de installatiestatus.
+
+01:01:20.800 --> 01:01:24.860
+Iemand is eigenaar van updates, de ringen, de deadlines, het bewijs daartussen.
+
+01:01:25.180 --> 01:01:30.180
+En iemand is eigenaar van compliance, de regels, de uitzonderingen en de redenen waarom een apparaat wordt geblokkeerd.
+
+01:01:30.420 --> 01:01:34.860
+Bij eigenaren in een klein team kan één persoon alle vier de rollen vervullen en dat is prima.
+
+01:01:34.860 --> 01:01:40.880
+Het gaat erom dat elke rol een naam heeft, zodat er bij een appstoring niet een uur lang wordt gediscussieerd voordat iemand actie onderneemt.
+
+01:01:41.020 --> 01:01:43.800
+Wanneer er iets kapot gaat, is de eerste vraag, van wie is dit?
+
+01:01:43.920 --> 01:01:46.240
+En het antwoord zou binnen vijf seconden duidelijk moeten zijn.
+
+01:01:46.440 --> 01:01:48.080
+Maar eigenaren vormen ook een risico.
+
+01:01:48.300 --> 01:01:51.520
+Iedereen begint dingen aan te passen en die wijzigingen hebben invloed op hetzelfde wagenpark.
+
+01:01:51.760 --> 01:01:55.660
+Geef wijzigingen daarom een vast venster, een vast moment waarop profiel en app wijzigingen worden doorgevoerd,
+
+01:01:55.860 --> 01:01:58.560
+bijvoorbeeld dinsdag en donderdagochtend, en niet zodra iemand klaar is met typen.
+
+01:01:58.560 --> 01:02:01.880
+Mensen raken eraan gewend, de supportafdeling weet wanneer ze drukte kan verwachten,
+
+01:02:02.080 --> 01:02:06.320
+en op vrijdagmiddag wordt niets uitgerold, een regel waar iedereen het over eens is, maar die de helft van de sector schent.
+
+01:02:06.500 --> 01:02:10.840
+Elke wijziging binnen dat venster bevat een terugdraai-instructie, één zin geschreven voordat de wijziging live gaat.
+
+01:02:11.020 --> 01:02:14.540
+Als deze app crashtie, verwijder de toewijzing en herstel de vorige versie.
+
+01:02:14.680 --> 01:02:18.700
+Als dit profiel conflict eert, ontkoppel het van de pilotgroep en draai de instelling terug.
+
+01:02:18.840 --> 01:02:22.800
+Het klinkt als bureaucratie, maar het verandert een slechte middag in een herstel van 10 minuten,
+
+01:02:22.800 --> 01:02:27.240
+omdat degene die het om 4 uur smiddags oplost niet hoeft te onthouden wat de maker om 10 uur ochtends dacht.
+
+01:02:27.400 --> 01:02:30.320
+En dit is de verschuiving die dit verbindt met alles wat eerder is besproken.
+
+01:02:30.480 --> 01:02:35.020
+Een wijziging aan een profiel of app is geen bewerking, het is een kleine uitrol, dus krijgt het een eigen ring.
+
+01:02:35.220 --> 01:02:38.080
+Wijs het eerst toe aan de testgroep, dan de pilotgroep, en dan de rest.
+
+01:02:38.260 --> 01:02:41.560
+Hou de cijfers tussen elke stap in de gaten, op dezelfde manier als bij een update.
+
+01:02:41.740 --> 01:02:44.660
+Een nieuwe beveiligingsbasislijn die in één keer naar het hele netwerk wordt geduwd,
+
+01:02:44.740 --> 01:02:49.060
+is dezelfde fout als een functie-update die in één keer wordt uitgerold, alleen stiller omdat het niet op een uitrol lijkt.
+
+01:02:49.060 --> 01:02:55.240
+De meeste storingen in een beheerd netwerk komen niet door Microsoft, maar door een technicus die een redelijke wijziging tegelijkertijd voor iedereen doorvoert.
+
+01:02:55.400 --> 01:02:58.260
+Dit is allemaal niet erg spannend, en dat is waar mensen tegen ingaan.
+
+01:02:58.440 --> 01:03:03.000
+Er is hier geen slimme truc, het zijn week na week dezelfde controles, dezelfde vensters en dezelfde notices.
+
+01:03:03.320 --> 01:03:08.540
+Het team dat dit een jaar lang volhoudt, ziet problemen terwijl ze nog klein zijn en lost ze op voordat iemand een ticket indient.
+
+01:03:08.700 --> 01:03:12.140
+Het team dat dit overslaat, besteedt het jaar aan brandjes blussen en noemt dat ervaring.
+
+01:03:12.360 --> 01:03:15.720
+De gewoonte die een netwerk gezond houdt, is saaie herhaling, niets meer dan dat.
+
+01:03:15.720 --> 01:03:20.120
+Maar saaie herhaling heeft een voorwaarde, het werkt alleen als er iets stabiels is om tegenaf te zetten.
+
+01:03:20.280 --> 01:03:26.540
+Een checklist op een tenant waar niemand weet welke groep wat doet, waar profielnamen niets betekenen en waar oude toewijzingen zich voor eeuwig opstapelen.
+
+01:03:26.740 --> 01:03:28.820
+Dat verandert in een dagelijkse oefening in verwarring.
+
+01:03:29.080 --> 01:03:33.400
+Gewoontes falen niet omdat mensen er niet meer om geven, ze falen omdat de structuur er onder een puinhoop is.
+
+01:03:33.640 --> 01:03:36.320
+Governance, groepen, naamgeving en hygiëne bij toewijzingen.
+
+01:03:36.480 --> 01:03:37.300
+Begin bij groepen.
+
+01:03:37.480 --> 01:03:42.500
+Ze vormen de basis onder bijna alles wat we hebben besproken en de meeste tenants bouwen ze zoals ze wildgroei bouwen, één voor één.
+
+01:03:42.500 --> 01:03:45.300
+Wanneer er een verzoek binnenkomt, is er een duidelijkere scheiding mogelijk.
+
+01:03:45.660 --> 01:03:47.320
+Apparaatgroepen regelen het provisioning aspect.
+
+01:03:47.620 --> 01:03:52.980
+Ze bepalen welk autopilot profiel een machine krijgt, welke instellingen voor de inschrijvingspagina gelden en welke hardware welke behandeling krijgt.
+
+01:03:53.140 --> 01:03:54.840
+Ze zijn gebaseerd op wat het apparaat is.
+
+01:03:55.320 --> 01:03:56.700
+Gebruikersgroepen regelen het app aspect.
+
+01:03:57.020 --> 01:04:01.240
+Ze bepalen wie de financiële tool krijgt, wie de ontwerpsoftwerk krijgt en wie de VP en client krijgt.
+
+01:04:01.440 --> 01:04:03.080
+Ze zijn gebaseerd op wat de persoon doet.
+
+01:04:03.340 --> 01:04:04.460
+Waarom ze gescheiden houden?
+
+01:04:04.620 --> 01:04:07.360
+Omdat een apparaat en een gebruiker op verschillende tempo's veranderen.
+
+01:04:07.360 --> 01:04:11.780
+Een laptop wordt toegewezen aan een nieuwe medewerker en apps moeten de persoon volgen, niet de hardware.
+
+01:04:12.020 --> 01:04:16.320
+Een persoon verandert van afdeling en de provisioningregels voor hun oude machine zouden daar niet door beïnvloed moeten worden.
+
+01:04:16.520 --> 01:04:20.100
+Mix de twee in één groep en elke verandering creëert een kleine rommel die niemand ziet.
+
+01:04:20.300 --> 01:04:20.900
+Nu de namen.
+
+01:04:21.080 --> 01:04:23.820
+Open een willekeurige tenant van drie jaar oud en je zult ze vinden.
+
+01:04:24.020 --> 01:04:25.680
+Test 2. Financiële fix.
+
+01:04:25.940 --> 01:04:26.700
+Nieuwe groep 1.
+
+01:04:26.940 --> 01:04:30.340
+Elk ervan betekende iets voor de persoon die het typte op de dag dat ze het typte.
+
+01:04:30.340 --> 01:04:31.900
+Een goede naam spreekt voor zich.
+
+01:04:32.120 --> 01:04:37.460
+Zonder opzoeken, zonder een collega te vragen, lees je het en weet je waarvoor het is, wie het doelwit is en wat het raakt.
+
+01:04:37.640 --> 01:04:43.660
+Iets als DevAP Corp Win 11 vertelt je apparaatgroep, autopilot zakelijk, Windows 11.
+
+01:04:43.840 --> 01:04:45.540
+De conventie hoeft niet slim te zijn.
+
+01:04:45.760 --> 01:04:47.340
+Het moet saai zijn en door iedereen worden gevolgd.
+
+01:04:48.040 --> 01:04:50.900
+Zet het type vooraan, het doel als tweede, de scope als derde.
+
+01:04:51.100 --> 01:04:53.760
+Schrijf het patroon daarna op waar nieuwe mensen het ook echt kunnen vinden.
+
+01:04:54.000 --> 01:04:55.680
+Dit is echter wat er meestal daarna gebeurt.
+
+01:04:55.840 --> 01:04:57.240
+Er komt een nieuwe vereisten binnen.
+
+01:04:57.240 --> 01:05:02.200
+Alleen de laptops in Duitsland, alleen apparaten met een specifieke schijfgrootte, alleen machines met de oudere bil.
+
+01:05:02.340 --> 01:05:04.020
+En het snelle antwoord is, nog een groep.
+
+01:05:04.120 --> 01:05:07.020
+Elk van die groepen is goedkoop om te maken, maar duur om te onderhouden.
+
+01:05:07.180 --> 01:05:12.640
+100 groepen betekenen 100 plekken waar het lidmaatschap kan afwijken en 100 antwoorden op de vraag, waarom staat dit apparaat hierin?
+
+01:05:13.200 --> 01:05:14.800
+Toewijzingsfilters veranderen die rekensom.
+
+01:05:14.980 --> 01:05:16.760
+Het filter zit op de toewijzing zelf.
+
+01:05:16.960 --> 01:05:20.160
+Je houdt één groep aan en het filter vernauwt de selectie op het moment van levering.
+
+01:05:21.060 --> 01:05:23.580
+Besturingssysteemversie, fabrikant, model, eigendomstype.
+
+01:05:23.580 --> 01:05:28.140
+Het profiel gaat naar één groep en het filter bepaalt welke apparaten daarbinnen het daadwerkelijk ontvangen.
+
+01:05:28.300 --> 01:05:32.800
+In plaats van drie groepen voor drie voorwaarden, krijg je één groep en drie kleine regels die je in één oogopslag ziet.
+
+01:05:32.980 --> 01:05:34.500
+En filters hebben een extra voordeel.
+
+01:05:34.640 --> 01:05:36.900
+Je kunt een voorbeeld zien van wat een filter matcht voordat je het toepast.
+
+01:05:37.120 --> 01:05:41.640
+Bij een groep moet je afwachten wat er gebeurt, door naar het opschonen, want zelfs een schone tenent raakt in verval.
+
+01:05:41.880 --> 01:05:44.200
+Apparaten worden buiten gebruik gesteld en hun gegevens blijven achter.
+
+01:05:44.400 --> 01:05:47.740
+Een laptop wordt opnieuw geïnstalleerd, dubbel geregistreerd en de oude vermelding blijft staan.
+
+01:05:47.740 --> 01:05:50.060
+Mensen vertrekken en hun groepen behouden hun namen.
+
+01:05:50.180 --> 01:05:54.740
+Profielen worden vervangen en de oude blijven ongebruikt liggen, onschadelijk totdat iemand ze per ongeluk toewijst.
+
+01:05:55.440 --> 01:05:58.140
+Dit alles veroorzaakt ruis en ruis maskeert echte problemen.
+
+01:05:58.260 --> 01:05:59.500
+Plan het opschonen daarom in.
+
+01:05:59.660 --> 01:06:01.360
+Per kwartaal is voor de meeste teams voldoende.
+
+01:06:01.620 --> 01:06:04.100
+Zoek naar apparaten die al 90 dagen niet zijn aangemeld.
+
+01:06:04.340 --> 01:06:05.740
+Zoek naar profielen en apps zonder toewijzingen.
+
+01:06:06.560 --> 01:06:09.180
+Zoek naar groepen zonder leden of leden die niemand kan verklaren.
+
+01:06:09.420 --> 01:06:13.140
+Archiveer eerst, verwijder na een bepaalde periode en noteer de datum op de checklist,
+
+01:06:13.300 --> 01:06:15.540
+want opschonen dat afhangt van motivatie gebeurt nooit.
+
+01:06:15.540 --> 01:06:18.620
+Kijk nu naar het grotere geheel, want dit alles wijst naar één fundamenteel probleem.
+
+01:06:18.740 --> 01:06:21.420
+Het model achter de meeste tenants ziet een tenant als een stapel instellingen.
+
+01:06:21.540 --> 01:06:23.680
+Je voegt er één toe, dan nog een, en de stapel groeit.
+
+01:06:23.820 --> 01:06:26.020
+Als er iets mis is, voeg je een instelling toe om het te herstellen.
+
+01:06:26.220 --> 01:06:28.800
+Niemand vraagt zich af of de stapel als geheel nog wel logisch is.
+
+01:06:28.940 --> 01:06:31.220
+Maar een tenant is geen stapel, het is een systeem.
+
+01:06:31.400 --> 01:06:35.200
+Groepen voeden profielen, profielen voeden apparaten, apparaten voeden rapporten.
+
+01:06:35.340 --> 01:06:37.320
+Een verandering op één plek beïnvloedt een andere,
+
+01:06:37.580 --> 01:06:42.280
+en een systeem heeft een ontwerp nodig met benoemde onderdelen, duidelijke grenzen en een eigenaar voor elk deel.
+
+01:06:42.280 --> 01:06:45.040
+Zonder dat werkt elke nieuwe instelling de voorrigge tegen.
+
+01:06:45.220 --> 01:06:47.380
+Het echte werk van governance is de structureel.
+
+01:06:47.580 --> 01:06:52.860
+Minder groepen met duidelijke taken, namen die betekenis hebben, filters in plaats van duplicaten, opschonen volgens een agenda.
+
+01:06:53.120 --> 01:06:56.420
+Toch faalt zelfs een goed gebouwde structuur als mensen bang zijn om eraan te komen.
+
+01:06:56.620 --> 01:06:59.180
+Als elke aanpassing voelt alsof het de boel kan laten crashen,
+
+01:06:59.420 --> 01:07:02.500
+past niemand iets aan en bevriest de structuur in de puinhoop die het moest voorkomen.
+
+01:07:02.760 --> 01:07:05.700
+Governance werkt alleen als mensen veilig veranderingen kunnen doorvoeren.
+
+01:07:05.900 --> 01:07:08.120
+Testen en change management zonder vertraging.
+
+01:07:08.360 --> 01:07:10.800
+Veilige verandering vereist een plek waar je fouten mag maken.
+
+01:07:10.800 --> 01:07:15.020
+Dat betekent een permanente testomgeving, ideaaliter een aparte testtenant met eigen groepen,
+
+01:07:15.180 --> 01:07:17.520
+eigen profielen en een eigen inschrijvingsconfiguratie.
+
+01:07:17.740 --> 01:07:19.700
+Niets daarin heeft invloed op de productieomgeving.
+
+01:07:19.880 --> 01:07:24.140
+Als een volledige tenant te complex is, is een speciale testring binnen de productie het alternatief.
+
+01:07:24.240 --> 01:07:29.220
+Een kleine groep apparaten die altijd als eerste wijzigingen ontvangt en als enige taak heeft om te zien wat er kapot gaat.
+
+01:07:29.380 --> 01:07:31.260
+Het belangrijkste woord hierbij is permanent.
+
+01:07:31.580 --> 01:07:34.480
+Een testopstelling die voor één project wordt gebouwd en daarna weer wordt afgebroken,
+
+01:07:34.680 --> 01:07:36.500
+is slechts een eenmalige generale repetitie.
+
+01:07:36.500 --> 01:07:41.520
+Een permanente opstelling draait mee met de productie, waardoor deze betrouwbaar blijft en zijn geschiedenis behoudt.
+
+01:07:41.540 --> 01:07:46.080
+Dus als er iets vreemds gebeurt, kun je dit vergelijken met een basislijn die nooit is aangepast voor een demo.
+
+01:07:46.300 --> 01:07:49.860
+Maar een testomgeving helpt alleen als de apparaten erin lijken op je eigen float.
+
+01:07:50.040 --> 01:07:52.900
+We hebben gezien wat er gebeurt als ringen slechts één soort gebruiker bevatten.
+
+01:07:53.100 --> 01:07:54.220
+Hetzelfde geldt voor hardware.
+
+01:07:54.480 --> 01:07:58.180
+Een testring van het nieuwste laptopmodel bewijst alleen dat de wijziging werkt op het nieuwste laptopmodel.
+
+01:07:58.380 --> 01:08:00.200
+Test het ideale proces dus op echte hardware.
+
+01:08:00.460 --> 01:08:02.720
+Kies één apparaat van elk model dat je daadwerkelijk in gebruik hebt.
+
+01:08:02.720 --> 01:08:06.180
+Doorloop de volledige reeks van aanknop tot productief bureaublad, zoals een gebruiker dat zou doen.
+
+01:08:06.500 --> 01:08:10.320
+Registratie, profiel, netwerkverbinding, de inschrijvingspagina, apps, eerste aanmelding.
+
+01:08:10.500 --> 01:08:14.720
+Herhaal dit daarna op het oudste model in de float, want daar is de firmware verouderd en zijn drivers onvoorspelbaar.
+
+01:08:15.660 --> 01:08:22.480
+Virtuele machines zijn prima voor een snelle check, maar ze bewijzen niets over TPM-gedrag of hoe een specifieke schijf- of netwerkkaart reageert.
+
+01:08:22.640 --> 01:08:25.960
+Een korte lijst met echte apparaten is beter dan een lange lijst met virtuelen.
+
+01:08:26.060 --> 01:08:29.160
+Tien modellen, één middag, één schriftelijk resultaat voor elk model.
+
+01:08:29.160 --> 01:08:31.500
+Nu het onderdeel dat altijd naar later wordt verschoven.
+
+01:08:31.960 --> 01:08:35.300
+Documentatie die wordt gezien als onderdeel van de wijziging, niet als opruimwerk achteraf.
+
+01:08:35.460 --> 01:08:40.060
+Wanneer iemand een nieuwe app of profiel uitrolt, is de wijziging pas klaar als drie dingen zijn genoteerd.
+
+01:08:40.260 --> 01:08:42.940
+Wat het doet, wie verantwoordelijk is en hoe het omgedaan kan worden gemaakt.
+
+01:08:43.180 --> 01:08:46.140
+Dat zijn vijf regels en het kost tien minuten terwijl de details nog vers zijn.
+
+01:08:46.320 --> 01:08:48.940
+Als je het volgende maand opschrijft, kost het een uur en is de helft gissen.
+
+01:08:49.200 --> 01:08:51.120
+Zet die noticies waar de wijziging zelf ook staat.
+
+01:08:51.300 --> 01:08:54.080
+In het ticket, in de profielomschrijving, in de app noticies.
+
+01:08:54.080 --> 01:08:59.100
+Overal waar een vermoeide engineer ze om vier uur smiddags kan vinden als er iets misgaat en de auteur met verlof is.
+
+01:08:59.320 --> 01:09:02.720
+Dat brengt ons bij rollback, wat voor elk type wijziging een eigen plan verdient.
+
+01:09:02.940 --> 01:09:07.160
+Voor apps betekent een rollback het verwijderen van de toewijzing of het opnieuw toewijzen van de vorige versie...
+
+01:09:07.160 --> 01:09:09.580
+...en weten wat er gebeurt op apparaten die de foutieve versie al hadden.
+
+01:09:09.840 --> 01:09:11.220
+Overschrijft de oude versie de nieuwe?
+
+01:09:11.420 --> 01:09:12.760
+Moet het eerst worden verwijderd?
+
+01:09:13.000 --> 01:09:14.400
+Controleer dit voordat je het nodig hebt.
+
+01:09:14.400 --> 01:09:18.740
+Voor profielen betekent het ontkoppelen van de brede groep en bevestigen dat de instelling daadwerkelijk terugdraait.
+
+01:09:18.920 --> 01:09:21.760
+Sommige instellingen blijven gewijzigd nadat een profiel is verwijderd.
+
+01:09:21.860 --> 01:09:23.100
+Anderen springen direct terug.
+
+01:09:23.280 --> 01:09:26.220
+Je wilt in de testring weten welke dit zijn, voordat je er in de productieomgeving achterkomt.
+
+01:09:26.360 --> 01:09:27.980
+Voor updateringen betekent het pauseren.
+
+01:09:28.180 --> 01:09:30.260
+De meeste update-instellingen hebben een pauzefunctie.
+
+01:09:30.400 --> 01:09:32.300
+Je moet weten waar hij zit en wie hem mag indrukken.
+
+01:09:32.440 --> 01:09:36.120
+Een update die al geïnstalleerd is, is lastiger terug te draaien dan een update die nog niet is gearriveerd.
+
+01:09:36.300 --> 01:09:38.260
+Elk plan moet kort genoeg zijn om in een minuut te lezen.
+
+01:09:38.260 --> 01:09:40.340
+Als er een vergadering voor nodig is, is het geen plan.
+
+01:09:40.500 --> 01:09:42.720
+Nu, het voor de hand liggende bezwaar, dit klinkt allemaal traag.
+
+01:09:42.860 --> 01:09:44.140
+Dat is het niet als je het goed aanpakt.
+
+01:09:44.280 --> 01:09:46.200
+De snelheid komt niet voort uit het overslaan van controles.
+
+01:09:46.380 --> 01:09:48.360
+Het komt voort uit het klein houden van elke wijziging.
+
+01:09:48.500 --> 01:09:52.700
+Een kleine wijziging, getest op een handvol apparaten met een terugdraai-instructie, kan in één middag worden uitgerold.
+
+01:09:52.860 --> 01:09:56.320
+Een enorme wijziging met zes aanpassingen en een nieuwe app vereist een week van nerveuze controle,
+
+01:09:56.480 --> 01:09:58.200
+omdat niemand kan zeggen welk onderdeel kan falen.
+
+01:09:58.340 --> 01:10:00.760
+Kleine wijzigingen zijn snel omdat ze makkelijk te overzien zijn.
+
+01:10:01.000 --> 01:10:02.880
+Wanneer er één kapot gaat, weet je precies welke.
+
+01:10:02.980 --> 01:10:05.600
+Wanneer deze moet worden teruggedraaid, is er maar één ding om terug te draaien.
+
+01:10:05.760 --> 01:10:08.140
+De teams die snel werken, zijn niet de teams die minder testen.
+
+01:10:08.320 --> 01:10:11.220
+Zij zijn de teams die nooit toestaan dat een wijziging zo groot wordt dat hij eng wordt.
+
+01:10:11.220 --> 01:10:13.060
+Maar dit is wat dit alles zo lastig maakt.
+
+01:10:13.280 --> 01:10:16.340
+Processen worden ontworpen in rustige weken en gebruikt in roerige weken.
+
+01:10:16.500 --> 01:10:21.300
+Een deadline nadert, een manager wil een oplossing, en de testfase wordt, voor deze ene keer, overgeslagen.
+
+01:10:21.540 --> 01:10:26.580
+Goede processen onder druk neigen in bijna elke organisatie op dezelfde punten en op dezelfde manieren te falen.
+
+01:10:26.740 --> 01:10:31.980
+Dus in plaats van weer een checklist, helpt het om naar het patroon te kijken van hoe een echte uitrol na verloop van tijd misgaat.
+
+01:10:32.040 --> 01:10:34.960
+Zoals in het patroon van de uitrol die na drie maanden vastliep.
+
+01:10:35.040 --> 01:10:39.560
+In de meeste organisaties gaan de eerste duizend apparaten goed, niet perfect, maar goed genoeg.
+
+01:10:39.560 --> 01:10:44.940
+Het team bouwt de profielen, verpakt de apps en verstuurt laptops naar het hoofdkantoor en twee of drie locaties in de buurt.
+
+01:10:45.100 --> 01:10:48.500
+Dezelfde hardware bestelling, hetzelfde netwerk, hetzelfde type gebruiker.
+
+01:10:48.680 --> 01:10:51.280
+Tickets druppelen binnen, worden opgelost en worden gesloten.
+
+01:10:51.500 --> 01:10:55.560
+Het management ziet een soepele start en iemand gebruikt het woord succes in de vergadering.
+
+01:10:55.800 --> 01:10:58.880
+Maand twee ziet er hetzelfde uit, dan komt maand drie met de tweede golf.
+
+01:10:59.100 --> 01:11:03.820
+En de tweede golf is een ander wagenpark, een nieuwer hardware model omdat de eerste voorraad uitverkocht was.
+
+01:11:04.000 --> 01:11:06.960
+Een badge van een andere leverancier werd geleverd met oudere firmware.
+
+01:11:06.960 --> 01:11:12.460
+Vier regionale kantoren, elk met zijn eigen internetprovider en zijn eigen idee over wat een firewall moet blokkeren.
+
+01:11:12.640 --> 01:11:15.900
+Een magazijnlocatie waar het enige netwerk een gedeelde gastverbinding is.
+
+01:11:16.100 --> 01:11:17.320
+Niets hiervan was een geheim.
+
+01:11:17.520 --> 01:11:20.480
+Het stond allemaal in het projectplan onder een regel genaamd fase 2.
+
+01:11:20.720 --> 01:11:25.800
+De volgorde is dezelfde die we hebben doorgenomen, maar nu loopt elke stap door omstandigheden die de pilot nooit heeft geraakt.
+
+01:11:25.980 --> 01:11:27.200
+Dus de cijfers veranderen.
+
+01:11:27.340 --> 01:11:30.180
+Tijdens de eerste golf had ongeveer 1 op de 100 apparaten hulp nodig.
+
+01:11:30.420 --> 01:11:32.780
+Dat is het uitvalpercentage waar het team mee had leren leven.
+
+01:11:32.780 --> 01:11:35.820
+In week 3 van de tweede golf ligt dat dichter bij de 8 op de 100.
+
+01:11:36.000 --> 01:11:37.580
+8% klinkt als weinig.
+
+01:11:37.720 --> 01:11:42.860
+Pas dat toe op een golf van 2000 apparaten en je hebt 160 mensen die op de eerste dag geen werkende laptop hebben.
+
+01:11:43.100 --> 01:11:46.560
+Sommige zijn nieuwe medewerkers, andere werken op afstand zonder kantoor om naartoe te gaan.
+
+01:11:46.740 --> 01:11:50.620
+Elk geval vereist een technicus die laks leest, een vervanger klaarmaakt of dozen heen en weer verstuurt.
+
+01:11:50.760 --> 01:11:53.460
+En hier is het detail dat dit patroon zo moeilijk te detecteren maakt.
+
+01:11:53.640 --> 01:11:54.800
+De tickets komen eerst.
+
+01:11:54.980 --> 01:11:56.540
+De helpdesk merkt het op maandag.
+
+01:11:56.700 --> 01:12:00.200
+Meer telefoontjes over vastgelopen schermen, ontbrekende apps, laptops die niets doen.
+
+01:12:00.440 --> 01:12:02.000
+Engineers beginnen het te noemen in de chat.
+
+01:12:02.000 --> 01:12:05.480
+Iemand zegt dat het de laatste tijd erger voelt, maar het dashboard ziet er nog steeds prima uit.
+
+01:12:05.640 --> 01:12:07.180
+De compliance is grotendeels groen.
+
+01:12:07.360 --> 01:12:12.300
+Het uitholrapport telt alleen voltooide apparaten, dus de apparaten die faalden en werden vervangen, vallen nauwelijks op.
+
+01:12:12.380 --> 01:12:15.200
+De portal zegt dat alles normaal is terwijl de telefoon iets anders zegt,
+
+01:12:15.400 --> 01:12:18.560
+wat betekent dat het team twee weken ruziet over de vraag of er überhaupt een probleem is.
+
+01:12:18.720 --> 01:12:21.620
+De ene kant wijst naar de ticketwachtrij, de andere naar de rapporten.
+
+01:12:21.800 --> 01:12:22.560
+Beide hebben gelijk.
+
+01:12:22.760 --> 01:12:25.500
+Ze meten verschillende dingen en slechts één daarvan is gebouwd om problemen vroegtijdig op te sporen.
+
+01:12:25.660 --> 01:12:26.740
+Dus doet het team wat teams doen.
+
+01:12:26.940 --> 01:12:28.140
+Ze kijken naar wat er veranderd is.
+
+01:12:28.140 --> 01:12:29.240
+Een nieuwe Windows beeld?
+
+01:12:29.240 --> 01:12:30.380
+Een recente app-update?
+
+01:12:30.520 --> 01:12:32.420
+Iemand die afgelopen donderdag aan een profiel zat.
+
+01:12:32.600 --> 01:12:37.060
+Ze onderzoeken elke theorie een dag of twee en elke theorie levert een kleine bevinding op die de 8% niet verklaart.
+
+01:12:37.220 --> 01:12:41.160
+Dan sorteren ze de fouten op hardware-model, locatie en netwerk, en wordt het beeld duidelijk.
+
+01:12:41.260 --> 01:12:42.240
+De fouten waren niet willekeurig.
+
+01:12:42.960 --> 01:12:43.960
+Ze waren geclusterd.
+
+01:12:44.120 --> 01:12:47.120
+Eén model met een firmware-eigenaardigheid die de attestatie stap brak.
+
+01:12:47.220 --> 01:12:50.060
+Twee locaties waarvan de proxy en enrollment endpoint blokkeerden.
+
+01:12:50.180 --> 01:12:53.980
+Een magazijn waar het gastnetwerk sessies na 10 minuten verbrak midden in een grote app-download.
+
+01:12:54.160 --> 01:12:55.660
+Geen van die oorzaken was nieuw.
+
+01:12:55.660 --> 01:12:57.400
+De firmware was altijd al verouderd.
+
+01:12:57.400 --> 01:12:59.640
+De proxy blokkeerde dat endpoint al sinds het begin.
+
+01:12:59.800 --> 01:13:01.700
+Het gastnetwerk verbrak altijd al sessies.
+
+01:13:01.920 --> 01:13:04.700
+Deze omstandigheden waren vanaf de eerste dag aanwezig in het apparatenbestand.
+
+01:13:04.860 --> 01:13:08.140
+De eerste golf liep er simpelweg nooit tegenaan omdat de eerste golf ze niet omvatte.
+
+01:13:08.280 --> 01:13:10.800
+Dat is de hoofdoorzaak bij bijna elke vertraagde uitrol.
+
+01:13:11.020 --> 01:13:16.300
+Geen nieuwe bak, geen slechte update, maar onbeheerde variatie die er altijd al was, wachtend op een apparaat dat het zou tegenkomen.
+
+01:13:16.460 --> 01:13:24.980
+En het team kon het niet eerder zien omdat niemand een lijst had van wat varieerde, geen inventaris van modellen en firmware, geen kaart van locaties en netwerken, geen verslag van welke omstandigheden daadwerkelijk waren getest.
+
+01:13:24.980 --> 01:13:30.800
+Het pilotproject bewees dat de volgorde werkte onder één set omstandigheden en iedereen behandelde dat stilletjes als bewijs voor ze allemaal.
+
+01:13:31.060 --> 01:13:32.980
+De lee is dus niet dat de derde maand gevaarlijk is.
+
+01:13:33.160 --> 01:13:36.560
+De derde maand is simpelweg wanneer het wagenpark je eindelijk de volledige spreiding laat zien.
+
+01:13:36.740 --> 01:13:39.000
+En een verhaal als dit is om precies één reden nuttig.
+
+01:13:39.160 --> 01:13:40.180
+Het toont het patroon.
+
+01:13:40.380 --> 01:13:44.760
+Hetzelfde patroon waar leiders op kunnen acteren als het is uitgezet in een structuur die ze in één keer kunnen doorlezen.
+
+01:13:45.100 --> 01:13:47.360
+Executive view, wat te meten en wat te financieren.
+
+01:13:47.540 --> 01:13:50.220
+Als jij de mensen aanstuurt die dit uitvoeren, heb je de laks niet nodig.
+
+01:13:50.220 --> 01:13:51.520
+Je hebt drie getallen nodig.
+
+01:13:51.720 --> 01:13:55.160
+De eerste is de tijd tot de eerste productieve login, niet de tijd tot de voltooiing van de inschrijving.
+
+01:13:55.340 --> 01:13:58.300
+De minuten tussen het openen van de doos door een gebruiker en het verrichten van echt werk.
+
+01:13:58.480 --> 01:14:02.220
+Het is het enige getal dat elke werknemer voelt en het verandert een technisch proces in een bedrijfsresultaat.
+
+01:14:03.000 --> 01:14:06.540
+Een nieuwe medewerker die op de eerste dag twee uur moet wachten, geeft niet een time-out de schuld.
+
+01:14:06.760 --> 01:14:08.020
+Die geeft het bedrijf de schuld.
+
+01:14:08.240 --> 01:14:12.340
+De tweede is het volume aan support tickets en specifiek het aandeel dat voortkomt uit installatie en updates.
+
+01:14:12.600 --> 01:14:13.700
+Dat is je kostensignaal.
+
+01:14:13.880 --> 01:14:18.480
+Elke vastgelopen laptop staat voor een uur van een technicus plus een verzondenvervanging plus een persoon die niet werkt.
+
+01:14:18.480 --> 01:14:24.240
+Tel het, hang een prijskaartje aan en volg de lijn, want zoals we zagen in het patroon van de derde maand, bewegen tickets voordat elk dashboard dat doet.
+
+01:14:24.380 --> 01:14:26.320
+De derde is de kosten van de vernieuwingscyclus.
+
+01:14:26.540 --> 01:14:29.460
+Wat kost het per apparaat om een laptop van het dak naar een werkplek te krijgen?
+
+01:14:29.760 --> 01:14:31.080
+Hardware is het zichtbare deel.
+
+01:14:31.260 --> 01:14:33.940
+Het verborgen deel is arbeid, opnieuw inrichten en nabewerking.
+
+01:14:34.180 --> 01:14:37.580
+Wanneer dat getal daalt, wordt de vernieuwing goedkoper en stoppen mensen met het uitstelen ervan.
+
+01:14:37.780 --> 01:14:42.040
+Nu de vraag die leiders altijd stellen, hebben we een andere licentie, een beter abonnement of een andere tool nodig?
+
+01:14:42.320 --> 01:14:43.020
+Bijna nooit.
+
+01:14:43.220 --> 01:14:44.860
+De licentie geeft je de mogelijkheid.
+
+01:14:45.020 --> 01:14:46.380
+Het geeft je niet het resultaat.
+
+01:14:46.380 --> 01:14:50.680
+Twee bedrijven kunnen hetzelfde abonnement hebben en de enbout in 40 minuten, terwijl de ander een dag nodig heeft.
+
+01:14:50.820 --> 01:14:52.460
+Het verschil zit in mensen en proces.
+
+01:14:52.740 --> 01:14:53.580
+Wie verpakt de apps?
+
+01:14:53.820 --> 01:14:54.960
+Wie test op echte hardware?
+
+01:14:55.260 --> 01:14:56.620
+Wie leest het rapport op maandag?
+
+01:14:56.740 --> 01:14:58.480
+Wie is eigenaar van elke schakel in de reeks?
+
+01:14:58.680 --> 01:15:01.280
+Succes met Autopilot is een kwestie van personeelsbezetting en discipline.
+
+01:15:01.520 --> 01:15:05.040
+Je kunt het niet kopen door een plan te upgraden, wat ter sprake brengt waar het geld eigenlijk heen moet.
+
+01:15:05.180 --> 01:15:06.960
+Het gaat naar de onglorieuze onderdelen.
+
+01:15:07.200 --> 01:15:09.780
+Niemand krijgt er promotie voor en ze bepalen bijna alles.
+
+01:15:10.040 --> 01:15:11.580
+Packaging komt op de eerste plaats.
+
+01:15:11.580 --> 01:15:16.740
+Iemand moet elke app goed opbouwen met een echte detectieregel, een schone stille installatie en een getestede installatie.
+
+01:15:16.940 --> 01:15:19.980
+Dat is vakkundig, traag werk en ondergefinancierde teams haasten zich er doorheen.
+
+01:15:20.160 --> 01:15:22.800
+De kosten worden later zichtbaar als een vastgelopen inschrijvingspagina.
+
+01:15:22.960 --> 01:15:24.300
+Testen komt op de tweede plaats.
+
+01:15:24.460 --> 01:15:28.840
+Een permanente testomgeving, een plank vol echte hardware en tijd om het volledige pad op elk model te doorlopen.
+
+01:15:29.020 --> 01:15:33.580
+Het lijkt op overhead totdat de eerste wijziging die 10.000 apparaten had kunnen treffen, dat ook echt doet.
+
+01:15:33.960 --> 01:15:35.420
+Rapportage komt op de derde plaats.
+
+01:15:35.420 --> 01:15:40.580
+De werkruimte, de werkmappen, de persoon met 30 minuten per week om ze te lezen, goedkoop en bijna altijd overgeslagen.
+
+01:15:40.840 --> 01:15:42.280
+Deze drie delen een eigenschap.
+
+01:15:42.480 --> 01:15:43.900
+Wanneer ze werken, gebeurt er niets.
+
+01:15:44.100 --> 01:15:46.120
+Geen incident, geen escalatie, geen verhaal.
+
+01:15:46.240 --> 01:15:49.420
+Dus ze zijn het eerste dat wordt geschrapt in een krap jaar en het eerste dat de schuld krijgt in een slecht jaar.
+
+01:15:49.640 --> 01:15:51.980
+Breng het risico daarom onder woorden in termen die leiders al gebruiken.
+
+01:15:52.280 --> 01:15:54.060
+Uitgestelde vernieuwingen zijn de eerste kostenpost.
+
+01:15:54.300 --> 01:15:57.560
+Wanneer de installatie pijnlijk is, stellen teams het vervangen van oude machines uit.
+
+01:15:57.740 --> 01:16:01.320
+Oude machines zijn trager, minder veilig en duurder om in de lucht te houden.
+
+01:16:01.320 --> 01:16:03.480
+En de vertraging loopt elk kwartaal op.
+
+01:16:04.360 --> 01:16:05.460
+Beveiligingsrisico's zijn de tweede.
+
+01:16:05.640 --> 01:16:11.260
+Een float die achterblijft met patches omdat mensen hun starts blijven uitstelen, loopt wekenlang met open kwetsbaarheden rond.
+
+01:16:11.500 --> 01:16:16.120
+Apparaten die nooit klaar zijn met inschrijven, ontvangen wellicht ook nooit de bescherming waarvan u aanneemt dat ze die hebben.
+
+01:16:16.280 --> 01:16:20.020
+En het vertrouwen van de gebruiker is de derde, wat het moeilijkst te meten is en het langzaamst herstelt.
+
+01:16:20.260 --> 01:16:23.480
+Zodra werknemers verwachten dat het laptopproces faalt, gaan ze eromheen werken.
+
+01:16:23.700 --> 01:16:27.200
+Ze houden persoonlijke apparaten, vermijden updates en omzeilen de helpdesk.
+
+01:16:27.280 --> 01:16:29.120
+Elke omweg is een gat in uw controle.
+
+01:16:29.120 --> 01:16:31.380
+Dus wat moet een leider elk kwartaal vragen?
+
+01:16:31.540 --> 01:16:35.420
+Welke laag veroorzaakte de meeste mislukkingen afgelopen kwartaal en wat hebben we daardoor veranderd?
+
+01:16:35.540 --> 01:16:38.920
+Wat is onze medianetijd naar een productief bureaublad en stijgt of daalt deze?
+
+01:16:39.120 --> 01:16:41.560
+Welke hardware modellen en locaties falen het vaakst?
+
+01:16:41.720 --> 01:16:44.100
+Wanneer hebben we voor het laatst getest op ons oudste apparaat?
+
+01:16:44.260 --> 01:16:46.860
+Wie leest het inschrijvingsrapport en wat hebben ze deze week gevonden?
+
+01:16:47.040 --> 01:16:50.520
+En als dit team morgen zijn beste ingenieur zou verliezen, wat staat er dan nog op papier?
+
+01:16:50.720 --> 01:16:52.160
+Die zes vragen kosten niets.
+
+01:16:52.380 --> 01:16:55.320
+De antwoorden vertellen nu of u een systeem runt of op geluk hoopt.
+
+01:16:55.560 --> 01:16:56.720
+Let op wat ze gemeen hebben.
+
+01:16:56.720 --> 01:16:58.440
+Geen enkele vraag naar een functie.
+
+01:16:58.440 --> 01:17:01.440
+Ze vragen allemaal naar een opeenvolging en wie daar toezicht op houdt.
+
+01:17:01.540 --> 01:17:03.740
+Dat is de rode draad door alles wat we hebben behandeld.
+
+01:17:03.920 --> 01:17:08.920
+Dus voordat we afsluiten, is het de moeite waard om het geheel samen te vatten in één kort model dat u mee kunt nemen.
+
+01:17:09.100 --> 01:17:13.040
+Het nieuwe model van het configureren van apparaten naar het orkestreren van reeksen.
+
+01:17:13.220 --> 01:17:15.100
+Hier is het oude model duidelijk verwoord.
+
+01:17:15.280 --> 01:17:16.360
+Een apparaat is een ding.
+
+01:17:16.540 --> 01:17:17.600
+U configureert het.
+
+01:17:17.720 --> 01:17:20.060
+U kiest de instellingen, wijst de apps toe en push het beleid.
+
+01:17:20.240 --> 01:17:21.900
+Dan hoop je dat de instellingen behouden blijven.
+
+01:17:22.100 --> 01:17:24.060
+Dat is de aanname achter de meeste uitholtrajecten.
+
+01:17:24.180 --> 01:17:26.840
+Het behandelt de laptop als een afgewerkt object dat je één keer vorm geeft.
+
+01:17:26.840 --> 01:17:29.780
+Als het resultaat niet klopt, pas je de vorm aan en probeer je het opnieuw.
+
+01:17:29.820 --> 01:17:31.680
+Maar een apparaat komt niet geconfigureerd aan.
+
+01:17:31.840 --> 01:17:33.260
+Het arriveert als een reeks stappen.
+
+01:17:34.020 --> 01:17:37.360
+Registratienetwerk, de inschrijvingspagina, beleid, apps, eerste aanmelding.
+
+01:17:37.560 --> 01:17:41.740
+Elke stap hangt af van de voorrige en elk heeft een eigen eigenaar en een eigen faalwijze.
+
+01:17:41.920 --> 01:17:44.440
+Het configureren van een apparaat is wat je aan het einde doet.
+
+01:17:44.620 --> 01:17:45.660
+Het is niet wat je beheert.
+
+01:17:45.840 --> 01:17:48.780
+Het nieuwe model is dus eenvoudig te omschrijven, maar lastig uit te voeren.
+
+01:17:48.980 --> 01:17:52.480
+Ontwerp de reeks Observeer elke schakel, wees verantwoordelijk voor elke uitkomst.
+
+01:17:52.640 --> 01:17:56.400
+Ontwerpen betekent dat je het uitkent, niet in je hoofd, maar op papier met elke schakel benoemt.
+
+01:17:56.540 --> 01:17:58.500
+Wat moet waar zijn voordat deze stap wordt uitgevoerd?
+
+01:17:58.700 --> 01:18:00.140
+Wat geeft het door aan de volgende stap?
+
+01:18:00.360 --> 01:18:01.640
+Waar kan het wachten en waar niet?
+
+01:18:02.000 --> 01:18:06.160
+Observeren betekent dat elke schakel een signaal geeft dat je kunt aflezen, niet alleen de laatste.
+
+01:18:06.320 --> 01:18:11.960
+Als het enige wat je ziet, apparaat gereed of apparaat mislukt, is, mis je het hele middenstuk waar het antwoord te vinden is.
+
+01:18:12.520 --> 01:18:15.880
+Verantwoordelijkheid betekent dat er een naam bij elke schakel staat, geen team, maar een persoon.
+
+01:18:16.080 --> 01:18:18.440
+Wanneer er iets stagneert, hoeft niemand te vragen van wie het is.
+
+01:18:18.440 --> 01:18:20.420
+Nu, één idee verbindt de reeks met elkaar.
+
+01:18:20.420 --> 01:18:22.000
+Context bij de eerste opstart.
+
+01:18:22.220 --> 01:18:24.720
+Denk na over wat waar is in de eerste minuut van het leven van een apparaat.
+
+01:18:24.840 --> 01:18:27.600
+Het heeft geen geschiedenis, geen gebruikersprofiel, niets in de cache.
+
+01:18:27.760 --> 01:18:29.860
+En in die minuut moet de tenant drie vragen beantwoorden.
+
+01:18:30.100 --> 01:18:31.120
+Wie is deze gebruiker?
+
+01:18:31.300 --> 01:18:32.320
+Wat is dit voor apparaat?
+
+01:18:32.460 --> 01:18:34.800
+En wat moet er klaarstaan voordat deze persoon aan het werk kan?
+
+01:18:34.960 --> 01:18:38.000
+Elke fout die we hebben besproken is het niet beantwoorden van een van deze vragen.
+
+01:18:38.160 --> 01:18:41.000
+Een verkeerde groepstack betekent dat het apparaat nooit wist wat het was.
+
+01:18:41.160 --> 01:18:44.060
+Een ontbrekende licentie betekent dat de gebruiker nooit wist wie hij was.
+
+01:18:44.060 --> 01:18:47.000
+Een app die vertaalt betekent dat de lijst met benodigdheden niet klopte.
+
+01:18:47.000 --> 01:18:51.580
+De reeks bestaat om die context in de juiste volgorde te leveren voordat de persoon het toetsenbord aanraakt.
+
+01:18:51.760 --> 01:18:55.900
+Ouddenken begint bij navigatie, menus, instellingen, een lange lijst met zaken om aan te passen.
+
+01:18:56.080 --> 01:18:57.520
+Nieuwdenken begint bij context.
+
+01:18:57.780 --> 01:19:01.160
+Bepaal wat het apparaat moet weten bij de eerste opstart en werk van daaruit terug.
+
+01:19:01.540 --> 01:19:02.420
+Vervolgens, ringen.
+
+01:19:02.580 --> 01:19:06.640
+We besteden tijd aan update ringen en zagen daarna dezelfde logica toegepast op profielen en apps.
+
+01:19:06.860 --> 01:19:07.760
+Dit is de verschuiving.
+
+01:19:07.960 --> 01:19:09.520
+Kleine ringen zijn geen update functie.
+
+01:19:09.720 --> 01:19:11.640
+Ze zijn de manier waarop elke wijziging moet verlopen.
+
+01:19:11.800 --> 01:19:13.540
+Een nieuw profiel gaat eerst naar de testring.
+
+01:19:13.720 --> 01:19:16.000
+Een nieuwe app gaat naar een pilot en daarna breder.
+
+01:19:16.000 --> 01:19:18.060
+Een functie update gaat door vier poorten.
+
+01:19:18.160 --> 01:19:23.040
+Elke ring is een kleine uithol met eigen bewijs en de volgende ring opent pas als de voorrigger gezond lijkt.
+
+01:19:23.220 --> 01:19:24.120
+Merk op wat dat doet.
+
+01:19:24.300 --> 01:19:27.180
+Het verandert het wagenpark in een eigen vroegtijdig waarschuwingssysteem.
+
+01:19:27.320 --> 01:19:30.780
+Het falen treedt op bij een paar apparaten terwijl het nog goedkoop is, in plaats van bij allemaal.
+
+01:19:31.040 --> 01:19:33.940
+En dat leidt tot het laatste onderdeel van het model, hoe je omgaat met falen.
+
+01:19:34.080 --> 01:19:35.920
+In het oude model is falen een uitzondering.
+
+01:19:36.120 --> 01:19:38.760
+Er ging iets mis, dus iemand repareert het apparaat en gaat weer door.
+
+01:19:38.920 --> 01:19:40.040
+De ticket wordt gesloten.
+
+01:19:40.240 --> 01:19:41.240
+Er wordt niets geleerd.
+
+01:19:41.240 --> 01:19:43.040
+In het nieuwe model is falen data.
+
+01:19:43.300 --> 01:19:47.780
+Elke vastgelopen inschrijving vertelt je welke laag kapot is, op welk model, op welke locatie.
+
+01:19:48.000 --> 01:19:51.000
+Benoem de laag, voeg de laks toe, tel ze in de loop van de tijd.
+
+01:19:51.380 --> 01:19:55.000
+Dan zijn storingen geen verrassingen meer, maar een kaart van waar je proces zwak is.
+
+01:19:55.160 --> 01:19:58.240
+Daarom is de vloot die een beetje faalt en dit zorgvuldig registreert,
+
+01:19:58.460 --> 01:20:02.080
+uiteindelijk gezonder dan de vloot die geen problemen rapporteert en niets controleert.
+
+01:20:02.240 --> 01:20:06.820
+De praktische vraag is dus niet welke instelling je moet wijzigen, maar wat je vanaf nu als volgende gaat doen.
+
+01:20:07.200 --> 01:20:08.840
+Conclusie, wat te doen op maandag.
+
+01:20:09.000 --> 01:20:10.340
+Begin met een leegvel papier.
+
+01:20:10.560 --> 01:20:15.020
+Teken de reeks van je huidige uitrol, schakel voor schakel, van hardware hash tot eerste aanmelding,
+
+01:20:15.200 --> 01:20:16.880
+en zet dan één naam naast elke schakel.
+
+01:20:17.020 --> 01:20:19.660
+Als een schakel geen naam heeft, heb je zojuist je eerste probleem gevonden.
+
+01:20:19.860 --> 01:20:21.800
+Kijk vervolgens terug naar het afgelopen kwartaal.
+
+01:20:21.960 --> 01:20:23.800
+Kies de laag die de meeste fouten veroorzaakte.
+
+01:20:24.180 --> 01:20:26.240
+Identiteit, netwerk, beleid of applicatie.
+
+01:20:26.480 --> 01:20:28.640
+Repareer niet het apparaat, repareer het model erachter.
+
+01:20:28.780 --> 01:20:31.360
+De aanname die ervoor zorgde dat die fout telkens opnieuw kon gebeuren.
+
+01:20:31.360 --> 01:20:35.760
+En als dit je denkwijze over Intune en Autopilot uitrol verandert, laat dan een beoordeling achter voor deze podcast.
+
+01:20:35.960 --> 01:20:37.940
+Het helpt meer endpoint teams om deze te vinden.
+
+01:20:38.220 --> 01:20:43.140
+Maak daarna verbinding met mij, Mirko Peters, op LinkedIn en vertel me welk onderwerp ik als volgende moet uitpluizen,
+
+01:20:43.280 --> 01:20:45.480
+want de pilot werkt altijd en de float spreekt altijd de waarheid.
+
+01:20:45.480 --> 01:21:15.460
+TV Gelderland 2021

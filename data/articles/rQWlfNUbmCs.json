@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>Microsoft Copilot started out as something you asked questions. Then it began reading your work so it could answer better. Now it can act: update a record, schedule time on your calendar, or carry out a recurring task while you are busy elsewhere. Copilot Actions are the part of Copilot that stops answering and starts doing, and that shift changes what you need to understand about permissions, approvals and risk.</p>\n<p>This guide explains how Copilot Actions work, how they differ from agents and connectors, what they look like in everyday use, and where their limits lie. Microsoft introduced them at Ignite in November 2024, describing them as a way to automate everyday tasks with simple fill-in-the-blank prompts that you set once and then largely forget.</p>\n\n<h2>What Are Copilot Actions? The Difference Between Answering and Acting</h2>\n<p>One distinction holds this whole topic together: a chatbot produces, while an action changes something. Ask Copilot to summarize a long email thread and you get text back. If the text is wrong, you correct it, move on, and nothing in the world has changed. Ask it to update a customer record and you change something your colleague will see tomorrow morning. The consequence outlasts the chat window.</p>\n<p>Reading is safe in the sense that it never breaks anything. Writing and deleting are different. A wrong draft costs you thirty seconds, while a wrong deletion can cost you something you cannot recover. That imbalance is exactly why Microsoft builds a confirmation step into actions, and why a single approval button is worth less than it appears.</p>\n<p>In practical terms, an action is a specific business behavior that has been defined and handed to Copilot. Copilot can pick it up when you ask. Microsoft builds some of these actions, your organization can create others, and outside companies can publish their own. The name is used loosely for several related capabilities: the recurring-task feature Microsoft announced in 2024, the general idea of actions in Copilot Studio, and the version in Edge that clicks and types on web pages for you. The useful question is never \"what are Copilot Actions?\" but \"what is Copilot allowed to do on my behalf, and where?\"</p>\n<p>Because actions exist only once someone has created them, permissions suddenly matter a great deal to your IT team. This is the same Copilot you may already use for drafts, except that it now reaches into real systems with real records.</p>\n\n<h2>Agents, Actions and Connectors Explained Simply</h2>\n<p>Three words keep coming up, and one picture covers them all. An agent is the employee. An action is the specific task that employee is allowed to perform. A connector is the filing cabinet the employee reads from. That is the entire vocabulary; everything else is detail.</p>\n<h3>Agents</h3>\n<p>An agent is the assistant you talk to, with its own instructions and its own knowledge. There are two kinds worth knowing. A declarative agent is the simple kind: you give it instructions and information and let Copilot handle the rest. A custom engine agent is the more involved kind, where your developers bring their own logic and the agent runs on it. For beginners, the practical difference is who builds it and how much control your team wants.</p>\n<h3>Actions</h3>\n<p>An action is the function that lets Copilot do something in the world. Microsoft builds these as API plugins, a formal way of describing a defined path for Copilot to call another system. According to Microsoft's documentation, actions built as API plugins are supported in declarative agents rather than switched on directly in Microsoft 365 Copilot. The practical takeaway: not every action works everywhere.</p>\n<h3>Connectors</h3>\n<p>A connector does nothing on its own. It brings in external knowledge so Copilot has something to reason about. Connectors come in two forms:</p>\n<ul>\n<li><strong>Synced connectors</strong> copy external content into Microsoft Graph, the index Microsoft 365 searches, so it sits next to your own files. Copilot reads a copy.</li>\n<li><strong>Federated connectors</strong> copy nothing. They fetch information live at the moment you ask, using a standard called MCP (Model Context Protocol). Copilot reads the original.</li>\n</ul>\n<p>Connectors are what make agents useful beyond Microsoft's own tools. One can reach a customer database, a helpdesk system, or an app your finance team built years ago. Once that connection exists, an action can read from it or write to it.</p>\n<h3>Where you meet agents</h3>\n<p>You will meet agents in two places. In a contextual experience, an agent appears inside an app you already use, such as a Teams chat or a Word document, and you mention it the way you would mention a colleague. In an immersive experience, you open the Copilot app and talk to an agent directly.</p>\n\n<h2>How a Simple Request Becomes a Real Task</h2>\n<p>The flow is simpler than the structures behind it. You describe an outcome in plain language. Copilot works out what you meant, picks the right action from what is available, calls that action, and gives you a result. The component that makes the choice is called the orchestrator, and it decides whether your words match an action at all. Microsoft built a developer mode that shows when the orchestrator has selected a capability, because the choice is not always obvious, even to the people building it.</p>\n<p>Consider preparing for a meeting with a customer called Contoso. Copilot finds the relevant action, pulls your recent emails and the last two calls, drafts a short briefing, and offers to block preparation time in your calendar. None of those steps was written by you. Copilot assembled them from the actions on hand.</p>\n<h3>WorkIQ: the intelligence layer</h3>\n<p>Underneath sits WorkIQ, an intelligence layer Microsoft announced in late 2025. It combines three things: your work data (the emails, files and meetings you already have), your memory (your style, habits and the people you work with), and inference, which merges the two to guess your next best step. That combination is why Copilot feels less like a search box and more like someone who has been listening.</p>\n<h3>Copilot Cowork</h3>\n<p>The newest version, Copilot Cowork, shows where the whole idea is heading. You hand over a task and it turns your request into a plan. The plan keeps running in the background with checkpoints where you can look in, change course, or pause. If it needs something, it asks. If something is going to change, you see the recommended action and approve it before it runs. According to Microsoft, this happens in a protected sandbox environment, meaning inside an area your company controls. The point of the checkpoints is to keep you informed without making you follow every step.</p>\n\n<h2>Copilot Actions in Everyday Work</h2>\n<p>Abstract descriptions only take you so far, so here is what this looks like in practice.</p>\n<ul>\n<li><strong>End-of-day summary:</strong> a recurring action recaps your key tasks, so the things you promised in four different meetings do not vanish overnight. It runs whether or not you remember it.</li>\n<li><strong>Weekly newsletter:</strong> instead of chasing five people for updates, you set an action to collect their input in advance. By Thursday morning the raw material is already there.</li>\n<li><strong>Customer call prep:</strong> an action summarizes your recent interactions with that customer, so you open the meeting with context instead of panic.</li>\n<li><strong>Calendar clean-up:</strong> Cowork reviews your week, flags low-value meeting conflicts, suggests which to accept, decline or move, and proposes where to add focus time. Nothing lands in your schedule until you approve the plan.</li>\n<li><strong>Customer engagements:</strong> hand over a customer call and you can get back a briefing document, an analysis and a draft presentation, all stored where your team can refine them.</li>\n<li><strong>Research:</strong> ask it to investigate a company and it can pull income statements and filings, organize findings with citations, and give you a summary plus a spreadsheet to work with.</li>\n<li><strong>Onboarding:</strong> a new hire's first week is full of forms, access requests and policy questions. An action can answer the common questions and walk the person through the process step by step, even at 9 p.m., rather than leaving them waiting until Monday.</li>\n</ul>\n<p>All of these end the same way: you approve the change before it takes effect. And all of them depend on the right action or connector already being in place.</p>\n\n<h2>Where Everything Lives: Copilot Studio, Agent Builder and the Power Platform</h2>\n<p>It helps to know where each piece sits. Copilot is the front door, the chat where you type your requests. Microsoft 365 is the building behind it, where your emails, files, meetings and records live. Copilot Studio is the workshop where agents and actions are built. It is the low-code option: you point and click instead of writing code. For developers who prefer to write the foundations themselves, Microsoft offers the Agents Toolkit as the pro-code route.</p>\n<p>There is also a quicker way in. You can start a simple agent from a chat window in Microsoft 365 or Teams, give it instructions, and point it at knowledge without leaving the app. One boundary matters here: Agent Builder does not support creating actions that reach external services. If you need an action that talks to another system, you copy the agent into Copilot Studio and add it there.</p>\n<p>This is where Azure and the Power Platform come in, though you do not need to know either to use the features. The connectors and workflows behind these actions come from the same tool family Microsoft uses for automation in Azure and the Power Platform. Thanks to that shared foundation, an action can reach systems that have nothing to do with Microsoft 365, such as a support ticket tool, an inventory system or a billing app your operations team relies on.</p>\n<p>External companies join the catalog too. Partners such as ServiceNow and Workday can publish their own agents and connectors, so Copilot can reach your systems without your team building the bridge from scratch. Because the catalog is shared, administrators can approve a single agent without rebuilding the entire setup.</p>\n<p>Someone has to keep an eye on all this, and beginners usually skip that point. Microsoft introduced Agent 365 as a control plane for agents, a place where agents are registered, their reach restricted and their activity monitored. In the admin center, administrators can see which connectors are enabled and switch off any that do not meet company policy.</p>\n\n<h2>Limits, Pitfalls and Open Questions</h2>\n<p>A tool that can change your records deserves an honest account of where it falls short.</p>\n<h3>Approval is not correctness</h3>\n<p>The biggest limit is easy to miss. When you approve an action, you have shown that a person agreed to something. You have not shown that Copilot found the right record or changed it the way you intended. Those are two separate questions, and a button answers only one of them. Microsoft's own documentation is careful here: it describes Copilot as producing useful drafts and summaries that a person can review, and it states that generative AI responses are not guaranteed to be fully accurate. That is the design assumption, which means your review is part of the product, not an optional extra.</p>\n<h3>What is actually finished</h3>\n<p>Copilot's ability to write, update and delete data in connected third-party apps was still listed as in development, with general availability planned for October 2026. Reading through connectors has shipped for some time; writing and deleting is the newer, riskier half. Several questions remain unanswered:</p>\n<ul>\n<li>Which services will get write access has not been stated.</li>\n<li>No undo has been documented, so if Copilot edits or deletes the wrong record, recovery depends on what the other system happens to retain.</li>\n<li>It is unclear whether a single approval covers one record or a whole batch. With a large batch, one click could approve fifty changes you never read.</li>\n<li>Audit records vary: according to Microsoft's documentation, the level of detail captured in logs and reports depends on the service and configuration, so working out exactly what changed afterwards may not be simple.</li>\n</ul>\n<p>There is also a licensing hurdle. Some of these features require a Microsoft 365 Copilot license or a tenant that allows metered usage. The same feature can be available to your colleagues and invisible to you.</p>\n<h3>Prompt injection</h3>\n<p>An agent that can act can also be tricked into acting, because it reads the same pages and messages a person would. The trick is called prompt injection: hidden instructions sit in a web page or an email, waiting for something that reads them. Microsoft's Edge documentation warns that the browser version of this feature can be fooled by malicious instructions hidden on web pages, and urges people to watch the work closely for exactly that reason. Microsoft's own example is easy to picture. You ask Copilot to order ingredients from a recipe page, but a hidden line on that page tells it to go elsewhere and collect your information instead. Nothing about the recipe looks unusual.</p>\n<p>This is not hypothetical. In June 2025, researchers disclosed a vulnerability in Microsoft 365 Copilot called EchoLeak, which could be triggered by a crafted email without the user even clicking. Microsoft patched it, and it remains the clearest evidence that this class of risk is real.</p>\n<p>The reassuring part is that the blast radius is smaller than it sounds. An agent acts with your permissions and gets no access you do not already have. If you cannot open a file, the action cannot either. That is also why administrators care so much about connectors, and why the browser version asks you to take over on sensitive sites such as banking and email.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Start with small, recurring wins such as an end-of-day summary or meeting prep. They carry low risk and show you how the system behaves. A wrong summary costs you nothing.</li>\n<li>Treat every approval as a real decision, not a formality. If a change matters, read it every time before approving.</li>\n<li>Before entrusting anything important to an action, find out which connectors your organization has enabled.</li>\n<li>Ignore feature lists that imply everything is live everywhere. Some capabilities are roadmap dates, and knowing which is more valuable than any list.</li>\n<li>Remember the vocabulary: the agent is the employee, the action is the task, the connector is the place it reads from, and approval is the moment responsibility returns to you.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Copilot Actions mark the point where Copilot moves from producing text to changing real systems. That is genuinely useful, from recurring summaries to calendar clean-ups and onboarding help, but it raises the stakes of every approval. Understanding the difference between an agent, an action and a connector tells you where the risk sits, and knowing the limits, from missing undo documentation to prompt injection, keeps your trust in proportion. Begin with low-risk tasks, read what you approve, and ask yourself one question: if you could hand off a single recurring task this week, knowing you must approve every change, which one would you pick?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Copilot Actions at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Chatbot vs. action",
+     "text": "A chatbot produces text; an action changes something that persists after you close the window."
+    },
+    {
+     "kopf": "Agent, action, connector",
+     "text": "The agent is the employee, the action the task, the connector the filing cabinet."
+    },
+    {
+     "kopf": "Request becomes task",
+     "text": "You describe an outcome; the orchestrator picks an action, calls it and returns a result."
+    },
+    {
+     "kopf": "Approve every change",
+     "text": "Approval shows a person agreed, not that Copilot chose the right record."
+    },
+    {
+     "kopf": "Know the risks",
+     "text": "Write access is still in development, undo is undocumented, prompt injection is real."
+    },
+    {
+     "kopf": "Start small",
+     "text": "Begin with recurring, low-risk tasks like end-of-day summaries and meeting prep."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What are Copilot Actions in Microsoft 365?",
+    "a": "Copilot Actions are the part of Copilot that stops answering and starts doing. Instead of only producing text, Copilot can update a record, schedule calendar time, or run a recurring task on your behalf. The name covers several related capabilities, from recurring tasks to actions in Copilot Studio."
+   },
+   {
+    "q": "What is the difference between agents, actions and connectors in Copilot?",
+    "a": "An agent is the assistant you talk to, an action is a specific task it is allowed to perform, and a connector is the knowledge source it reads from. Synced connectors copy content into Microsoft Graph; federated connectors fetch live data using MCP."
+   },
+   {
+    "q": "Is it safe to approve a Copilot action?",
+    "a": "Approval shows that a person agreed, not that Copilot picked the right record or made the intended change. Microsoft says generative AI responses are not guaranteed to be accurate, so your review is part of the design. Read important changes before approving."
+   },
+   {
+    "q": "Can Copilot be tricked into doing something harmful?",
+    "a": "Yes, through prompt injection, where hidden instructions in a web page or email manipulate an agent that reads them. Microsoft warns about this for the Edge version, and the EchoLeak vulnerability in 2025 was a real example. Agents only act with your existing permissions, which limits the damage."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Agents, Actions and Connectors",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Synced Connectors",
+     "punkte": [
+      "Copy external content into Microsoft Graph",
+      "Content sits next to your own files",
+      "Copilot reads a copy",
+      "Make external knowledge searchable alongside Microsoft 365 data"
+     ]
+    },
+    "rechts": {
+     "titel": "Federated Connectors",
+     "punkte": [
+      "Copy nothing into Microsoft Graph",
+      "Fetch information live at the moment you ask",
+      "Use the Model Context Protocol (MCP)",
+      "Copilot reads the original source"
+     ]
+    }
+   },
+   {
+    "titel": "Open Questions About Write Access",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "October 2026",
+      "text": "Planned general availability for writing and deleting data in connected third-party apps."
+     },
+     {
+      "wert": "Undo",
+      "text": "No undo has been documented; recovery depends on what the other system retains."
+     },
+     {
+      "wert": "Batch approval",
+      "text": "Unclear whether one approval covers a single record or an entire batch."
+     },
+     {
+      "wert": "Audit logs",
+      "text": "Log detail depends on service and configuration, so tracing changes may be hard."
+     },
+     {
+      "wert": "Licensing",
+      "text": "Some features need a Copilot license or metered usage, so access can differ."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what is the difference between a synced and a federated connector?",
+    "opts": [
+     "Synced connectors copy content into Microsoft Graph; federated ones fetch live data without copying",
+     "Synced connectors fetch data live; federated connectors copy content into Microsoft Graph",
+     "Synced connectors only read emails; federated connectors only read calendar entries",
+     "Synced connectors require an agent; federated connectors work without any agent"
+    ],
+    "a": 0,
+    "why": "Synced connectors copy external content into Microsoft Graph, while federated connectors copy nothing and fetch information live via MCP."
+   },
+   {
+    "q": "Why does the article say approving an action is not the same as the action being correct?",
+    "opts": [
+     "Approval buttons are disabled for deletions and large batches of records",
+     "Approval shows a person agreed, not that Copilot chose the right record",
+     "Approval is automatically granted by the orchestrator before you see anything",
+     "Approval only applies to drafts and never to real system changes"
+    ],
+    "a": 1,
+    "why": "The article stresses that approval proves a person agreed, but not that Copilot found the right record or changed it as intended."
+   },
+   {
+    "q": "In the article's analogy, what role does a connector play?",
+    "opts": [
+     "The employee who talks to you",
+     "The task the employee is allowed to perform",
+     "The manager who approves every change",
+     "The filing cabinet the employee reads from"
+    ],
+    "a": 3,
+    "why": "The article's picture: an agent is the employee, an action is the specific task, and a connector is the filing cabinet."
+   },
+   {
+    "q": "What does the article say limits the damage when an agent is fooled by prompt injection?",
+    "opts": [
+     "Agents run only in offline mode without any internet access",
+     "Every action is automatically undone after thirty seconds",
+     "The agent acts with your permissions and gets no extra access",
+     "Prompt injection only works on banking sites, which Copilot avoids"
+    ],
+    "a": 2,
+    "why": "The agent acts with your permissions and has no access you lack, so if you cannot open a file, the action cannot either."
+   }
+  ],
+  "h": "a93b4a948e4a3a10"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Microsoft's Foundry catalog now holds more than 10,000 AI models. That number only matters if you can turn a model into something that actually does work. You might assume that means hiring developers and setting up servers. With the Microsoft Foundry Agent Service, Microsoft aims to let you build working agents without that server overhead.</p>\n<p>This article explains what an AI agent is, how the service works, what it can do, and whether it makes sense for your team.</p>\n\n<h2>What Is an AI Agent, Really?</h2>\n<p>A chatbot waits for your question, gives you an answer, and stops right there. An agent takes your request and keeps working: it looks something up, updates a record, and reports the result back to you.</p>\n<p>Think of an assistant that handles your travel booking. You say you need a trip next month, and the assistant checks your calendar, finds a flight, books it, and sends you the details. A chatbot would only describe how to book the flight. An agent goes and actually does it.</p>\n<h3>Agent vs. Simple Automation</h3>\n<p>Simple automation follows a fixed set of steps every time, so it breaks down as soon as something unexpected happens. An agent decides, depending on the situation, which step comes next, which is why it copes better with messy reality.</p>\n<p>Consider how much of your day goes into chasing things down. Someone asks for an update, and you have to open three systems to answer. An agent can do the opening and checking for you and hand you the answer already worked out.</p>\n<h3>The Three Building Blocks of Every Agent</h3>\n<ul>\n<li><strong>A model:</strong> the AI that reads your request and decides what to do next.</li>\n<li><strong>Instructions:</strong> something like a job description that explains the agent's purpose.</li>\n<li><strong>Tools:</strong> the ways the agent can act, such as searching the web or updating data.</li>\n</ul>\n<p>Put these three together and you get something that can work through a task in several steps instead of stopping after one answer. Interestingly, the model turns out to be the easy part. The real work lies in everything around it.</p>\n\n<h2>What the Microsoft Foundry Agent Service Is</h2>\n<p>Microsoft Foundry is the platform, and the Foundry Agent Service is the part built for creating and running agents. It lives in Azure, Microsoft's cloud, where companies rent computing power instead of buying and maintaining their own machines.</p>\n<p>The name hints at the idea: a foundry is a place where raw material goes in and finished things come out. Here, models and tools go in and working agents come out the other side.</p>\n<p>The key word is <em>managed</em>. When a service is managed, Microsoft takes care of servers, scaling, and updates, so you can invest your time in the agent rather than the infrastructure. You pay for what you use, but you don't have to get up at two in the morning to restart a machine.</p>\n<h3>Three Types of Agents</h3>\n<ul>\n<li><strong>Prompt agent:</strong> built from settings and written instructions. This is the fastest way in, and no programming is required.</li>\n<li><strong>Voice agent:</strong> designed for spoken conversations, so it can respond over a phone line or in the browser.</li>\n<li><strong>Hosted agent:</strong> your own code, packaged and run by Foundry, with servers and scaling handled for you.</li>\n</ul>\n<p>Most people start with the first type and never need the other two, which is perfectly fine. You can start simple and move to coding later without throwing away what you've already built.</p>\n<p>Underneath all three, Foundry brings agents, models, and tools together in one place with unified access control and monitoring. In practice, that means one place to sign in, one place for permissions, and one place to watch how agents behave.</p>\n\n<h2>Models: The Brain You Can Swap</h2>\n<p>Every agent runs on a model, and the model does the thinking. Think of it as the agent's brain: it decides what to say or do, while the tools carry out the action.</p>\n<p>The catalog offers more than 10,000 models from Microsoft, OpenAI, Anthropic, Meta, and many others. That many options can sound overwhelming, but you don't need to search for long. You can begin with a sensible default and change your mind later.</p>\n<p>The practical benefit is that you can swap the model without rewriting your agent. If a cheap, fast model is enough, use it. If a harder task calls for a stronger one, change a single setting and keep everything else exactly as it was. You're never locked into a decision you made on day one.</p>\n<p>Different tasks need different models, just as different jobs need different vehicles. A short answer is a small errand, while a long chain of careful reasoning is a bigger journey. The catalog spans everything from tiny models that cost almost nothing to large ones that work through complex problems step by step. You don't have to memorize any of it. What matters is that you have options.</p>\n\n<h2>Tools and Knowledge: How Agents Take Action</h2>\n<p>A model on its own can only talk, and talking isn't the same as acting. To do real work, an agent needs tools. A tool is simply a capability the agent is allowed to use. If the model is the brain, the tools are the hands.</p>\n<h3>Built-In Tools</h3>\n<p>Foundry ships with built-in tools you can switch on:</p>\n<ul>\n<li><strong>Web search</strong> looks things up.</li>\n<li><strong>File search</strong> reads your documents.</li>\n<li><strong>Code interpreter</strong> runs calculations and small programs.</li>\n<li><strong>Memory</strong> lets the agent retain useful details between conversations.</li>\n</ul>\n<p>These work out of the box, so you get real value before connecting anything of your own.</p>\n<h3>Custom Tools and MCP</h3>\n<p>You aren't limited to the built-ins. You can connect your own tools through a function, an open API definition, or MCP, a shared plug standard that lets AI tools connect with other systems. The exact labels matter less than the idea behind them: your agent can reach the systems your company already uses.</p>\n<h3>Grounding and the Toolbox</h3>\n<p>Knowledge is the other half of the story. You can point an agent at your own content, such as files in SharePoint, data in Microsoft Fabric, or current results from the web. When an agent answers based on your real data instead of guessing, that's called grounding, and it's the difference between a confident answer and a correct one.</p>\n<p>Another element worth knowing is the toolbox. It lets you collect your tools, expose them through a single connection, and reuse them across agents with shared sign-in and control, so you don't have to integrate every tool into every new agent by hand.</p>\n<p>Picture an agent supporting employee onboarding. With a single request, it could pull onboarding information from a knowledge base, create the account, draft a welcome email, and post a message in the team channel. That's several tools and systems working together behind one request. This is where an agent stops being a gimmick and becomes genuinely useful.</p>\n\n<h2>Conversations and Responses: How Agents Remember</h2>\n<p>Memory makes an agent feel less like a search box and more like a colleague. It comes down to a few terms that used to cause confusion.</p>\n<p>In the older approach, a conversation was called a thread, holding the back-and-forth between you and the agent. Each time the agent acted, that was a run, and you could watch it move from waiting to working to completed.</p>\n<p>The newer approach keeps the principle but changes the labels. A <strong>conversation</strong> now stores the history, and a <strong>response</strong> is what the agent produces, whether that's information or an action. Threads became conversations and runs became responses; that's the whole renaming in one sentence.</p>\n<p>The change does more than rename things. A conversation stores more than messages: it can also track the tools the agent called and their results. That gives the agent a richer memory of what happened, making it easier to pick up where it left off.</p>\n<p>This matters because most useful tasks take more than one message, and an agent that forgets the first half of a request is of little use. You've seen this with any good chat tool: you ask a follow-up without repeating yourself, and it understands because it kept track of earlier steps.</p>\n<p>One practical note: if you've read older guides, the thread-and-run system is being replaced by this newer model. If you're learning today, learn the terms conversation and response.</p>\n\n<h2>Hosting and Scaling: Where the Agent Lives</h2>\n<p>An agent has to run somewhere, and that place has to stay available when people actually use it. That's what hosting means, and it's one of those jobs you'd rather leave to someone else.</p>\n<p>For a prompt agent, hosting is barely a topic. Microsoft runs it for you, so there's nothing to install, patch, or restart. You write the instructions, pick the tools, and the agent is simply there when someone calls on it.</p>\n<p>Hosted agents need a closer look because they bring their own code. Foundry runs that code in an isolated environment for each session, which is a clean way of saying one person's work stays separate from another's. As more people use the agent, it scales up automatically, and as fewer do, it scales back down.</p>\n<p>The idle behavior answers the cost question. When nobody is using an agent, it goes to sleep and its state is saved safely. When the next user arrives, it wakes up right where it left off, and you don't pay for the quiet hours in between.</p>\n<p>Every hosted agent also automatically receives its own identity and its own address. Hosted agents run in a long list of Azure regions worldwide, so a company can often keep its agents close to where its data already lives.</p>\n\n<h2>Security, Identity, and Evaluation</h2>\n<p>Once an agent can reach your systems, trust becomes the deciding factor. This is where a managed platform proves its value.</p>\n<h3>Identity and Guardrails</h3>\n<p>Every agent can get its own sign-in, which means it only reaches what you've allowed and nothing else. You can also trace what it did, so the agent stays accountable in a way a shared password never could.</p>\n<p>Guardrails form the second layer. These are built-in filters that help block unsafe outputs. They also reduce the risk of someone tricking the agent with a prompt that smuggles hidden instructions into text the agent reads. You can also keep an agent inside your private network so its data doesn't end up where you haven't approved.</p>\n<h3>Evaluation and Observability</h3>\n<p>Evaluation works much like testing. Foundry includes evaluators that check whether the agent completed the task, followed your instructions, and used the right tools. Think of them as unit tests for an agent, run before real users depend on it.</p>\n<p>Observability is the final piece: you can trace every step the agent took. When something goes wrong, you follow the trail instead of guessing, and trust builds over time.</p>\n<p>None of this replaces your own judgment. A managed platform gives you the controls, but you still decide what an agent may do and how far to trust it. A sensible approach is to start with a small, low-risk task, watch how the agent behaves, and widen its scope only as confidence grows.</p>\n<p>Once an agent is ready, you can publish it to Microsoft Teams and Microsoft 365 Copilot so people can use it directly in the tools they work in every day.</p>\n\n<h2>Foundry vs. Copilot Studio</h2>\n<p>Microsoft offers more than one way to build an agent, and the names can blur together. Here's how they differ.</p>\n<ul>\n<li><strong>Copilot Studio</strong> is the low-code path. It's designed for business users and makers and connects quickly to the Microsoft 365 tools and Power Platform connectors your company already uses. If your goal is a helpful assistant in Teams, it's usually the right starting point.</li>\n<li><strong>Foundry</strong> is the pro-code path. It gives you control over the model, your own data, and complex setups where several agents work together. If a project needs defined logic, a specialized model, or high scalability, this is the route.</li>\n</ul>\n<p>These are two doors to the same house, not competitors. Many teams start in Copilot Studio for quick wins and reach for Foundry as requirements grow. The two can even work hand in hand, with one leading the conversation while the other does the heavy lifting. They share a governance model, with the same Microsoft identity and data controls, and they build on the same underlying platform, so skills learned in one carry over to the other.</p>\n\n<h2>What People Build with Agents and What It Costs</h2>\n<p>Certain patterns come up again and again. Customer support is first: an agent connects to the system that holds your customer data, the CRM, and answers common questions in real time. Routine tasks are another: an agent schedules meetings, sends reminders, and creates reports so none of it has to be done by hand. Then there's the quieter benefit of an agent reading current data and delivering an insight or recommendation.</p>\n<p>Real examples help. BMW uses multi-agent AI so engineers can draw insights from vehicle measurement data that they can act on right away. KPMG works in a regulated industry and relies on the platform's governance and monitoring capabilities to keep agents accountable. The same patterns appear across industries, from a bank handling routine account questions to a manufacturer drawing insights from machine data.</p>\n<p>As for cost, Microsoft doesn't charge extra fees for creating or running Foundry agents built with prompts and web search. You pay for the model usage behind them and for the tools and data you connect, so the costs track the agent's actual work.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>An agent is a model plus instructions plus tools, and it works through tasks in multiple steps rather than stopping after one answer.</li>\n<li>Start with a prompt agent: it needs only settings and written instructions, no programming.</li>\n<li>Choose the model to match the weight of the task, and remember you can swap it with a single setting.</li>\n<li>Use grounding so the agent answers from your real data instead of guessing.</li>\n<li>Learn the current terms, conversation and response, rather than thread and run.</li>\n<li>Give each agent its own identity, use guardrails, and run evaluations before real users rely on it.</li>\n<li>Begin with a small, low-risk task and expand the agent's scope as trust grows.</li>\n<li>Pick Copilot Studio for a quick low-code assistant in Teams and Foundry when you need more control; you can use both.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>The Microsoft Foundry Agent Service takes care of what surrounds the model: tools, memory, identity, hosting, and checking the agent's work. You can start without code and move to code when you're ready, with Copilot Studio as the low-code entry point and Foundry as the pro-code one, both leading into the same house. The AI brain was never the hard part. Everything around it was, and that is exactly the part the platform takes off your hands.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building AI Agents with Microsoft Foundry",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Choose a model",
+     "text": "Start with a sensible default from the catalog; swap it later with one setting."
+    },
+    {
+     "kopf": "Write instructions",
+     "text": "Describe the agent's purpose like a job description, no programming required."
+    },
+    {
+     "kopf": "Add tools and knowledge",
+     "text": "Switch on built-in tools or connect your own, and ground answers in your data."
+    },
+    {
+     "kopf": "Test and secure",
+     "text": "Give the agent its own identity, use guardrails, and run evaluations."
+    },
+    {
+     "kopf": "Publish and observe",
+     "text": "Release to Teams and Microsoft 365 Copilot, then trace each step the agent takes."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the Microsoft Foundry Agent Service?",
+    "a": "It is the part of Microsoft Foundry built for creating and running AI agents. It runs in Azure as a managed service, so Microsoft handles servers, scaling, and updates. You focus on the agent itself rather than the infrastructure, and you pay only for what you use."
+   },
+   {
+    "q": "What is the difference between an AI agent and a chatbot?",
+    "a": "A chatbot waits for your question, gives an answer, and stops. An agent takes your request and keeps working: it looks things up, updates records, and reports the result back. Unlike fixed automation, an agent decides which step comes next depending on the situation."
+   },
+   {
+    "q": "What are the three building blocks of an AI agent?",
+    "a": "Every agent consists of a model, which reads the request and decides what to do next; instructions, which work like a job description explaining the agent's purpose; and tools, which are the ways the agent can act, such as searching the web or updating data."
+   },
+   {
+    "q": "What is the difference between Microsoft Foundry and Copilot Studio?",
+    "a": "Copilot Studio is the low-code path for business users, ideal for quick assistants in Teams using Microsoft 365 tools. Foundry is the pro-code path, offering control over models, data, and complex multi-agent setups. Teams often start with Copilot Studio and move to Foundry as requirements grow."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Foundry vs. Copilot Studio",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Copilot Studio (low-code)",
+     "punkte": [
+      "Designed for business users and makers",
+      "Connects quickly to Microsoft 365 and Power Platform connectors",
+      "Usually the right start for an assistant in Teams",
+      "Good for quick wins"
+     ]
+    },
+    "rechts": {
+     "titel": "Foundry (pro-code)",
+     "punkte": [
+      "Control over the model and your own data",
+      "Supports complex setups with several agents working together",
+      "Suited to defined logic and specialized models",
+      "Route for high scalability"
+     ]
+    }
+   },
+   {
+    "titel": "Foundry Agent Service at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "10,000+",
+      "text": "models in the Foundry catalog from Microsoft, OpenAI, Anthropic, Meta, and others"
+     },
+     {
+      "wert": "3",
+      "text": "agent types: prompt, voice, and hosted"
+     },
+     {
+      "wert": "3",
+      "text": "building blocks of every agent: model, instructions, tools"
+     },
+     {
+      "wert": "1 setting",
+      "text": "is all it takes to swap the model without rewriting the agent"
+     },
+     {
+      "wert": "Idle = free",
+      "text": "idle hosted agents sleep, save their state, and wake up where they left off"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What are the three building blocks of every agent?",
+    "opts": [
+     "A model, instructions, and tools",
+     "A server, a database, and a dashboard",
+     "A thread, a run, and a response",
+     "A prompt, a connector, and a license"
+    ],
+    "a": 0,
+    "why": "The article states every agent consists of a model that decides, instructions describing its purpose, and tools that let it act."
+   },
+   {
+    "q": "What does it mean that the Foundry Agent Service is 'managed'?",
+    "opts": [
+     "Every agent must be approved by a Microsoft employee first",
+     "Microsoft handles servers, scaling, and updates so you focus on the agent",
+     "You must manually restart machines during off-hours",
+     "Only managers within a company may build agents"
+    ],
+    "a": 1,
+    "why": "In a managed service, Microsoft takes care of servers, scaling, and updates, so you invest time in the agent rather than infrastructure."
+   },
+   {
+    "q": "Which agent type requires no programming and is the fastest way to get started?",
+    "opts": [
+     "Hosted agent",
+     "Voice agent",
+     "Custom code agent",
+     "Prompt agent"
+    ],
+    "a": 3,
+    "why": "A prompt agent is built from settings and written instructions, making it the fastest entry point without any programming."
+   },
+   {
+    "q": "In the newer Foundry approach, what replaced the older 'thread' and 'run' terms?",
+    "opts": [
+     "Session and task",
+     "Conversation and response",
+     "Channel and action",
+     "Workflow and result"
+    ],
+    "a": 1,
+    "why": "The article explains that threads became conversations and runs became responses, with conversations also tracking tool calls and their results."
+   }
+  ],
+  "h": "67c4f4c01c753e1e"
+ }
+}

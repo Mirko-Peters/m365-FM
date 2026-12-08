@@ -1,0 +1,619 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.920
+De laag die je kiest in Azure App Service bepaalt wat je app überhaupt mag doen.
+
+00:00:04.140 --> 00:00:09.960
+Het is Microsoft's beheerde omgeving voor webapps en api's, dus jij levert de code en Microsoft draait de machines op de achtergrond.
+
+00:00:10.140 --> 00:00:17.040
+Je denkt dat je hosting kiest, maar eigenlijk kies je een functie set, want het abonnement bepaalt de domeinnaam, de staging slot en de schaalbaarheid.
+
+00:00:17.240 --> 00:00:21.040
+Die ene beslissing bepaalt of de meeste beginners projecten slagen of vastlopen.
+
+00:00:21.340 --> 00:00:28.280
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:28.280 --> 00:00:34.620
+Aan het einde weet je wat app service is, welke laag een beginners project echt nodig heeft en welke fouten mensen tijd en geld kosten.
+
+00:00:35.520 --> 00:00:36.620
+Wat het werkelijk is.
+
+00:00:37.200 --> 00:00:42.940
+Azure App Service is Microsoft's beheerde plek om webapps, api's en backends voor mobiele apps te draaien.
+
+00:00:43.180 --> 00:00:47.280
+De officiële omschrijving is dat je je app draait zonder je zorgen te maken over de onderliggende infrastructuur.
+
+00:00:48.060 --> 00:00:52.040
+Die term klinkt als marketing, maar het is hier zeer relevant omdat het precies beschrijft waar je meestopt.
+
+00:00:52.200 --> 00:00:57.720
+Je stopt met het patchen van een besturingssysteem, het dimensioneren van een machine en het draaiende houden van een reservemachine voor als de eerste uitvalt.
+
+00:00:57.720 --> 00:00:59.780
+Wat je blijft doen, is wat het belangrijkste is.
+
+00:00:59.980 --> 00:01:03.400
+Jij schrijft de code, kiest de instellingen en bent eigenaar van de gegevens die je app gebruikt.
+
+00:01:03.640 --> 00:01:05.860
+Microsoft is eigenaar van de hardware en het onderhoud.
+
+00:01:06.080 --> 00:01:09.840
+Die verdeling is het hele idee achter platform als a-service, afgekort als paas,
+
+00:01:09.980 --> 00:01:14.140
+en de reden waarom een beginner in een middag een werkende app online kan zetten zonder te leren hoe een server opstart.
+
+00:01:14.300 --> 00:01:16.100
+De stacks die je kunt gebruiken zijn divers.
+
+00:01:16.360 --> 00:01:21.300
+Puntnet, Java, Node, JS, Python en PHP draaien hier allemaal op Windows of Linux.
+
+00:01:21.500 --> 00:01:25.180
+En als je app al is verpakt als container, kun je die in plaats daarvan implementeren.
+
+00:01:25.180 --> 00:01:30.240
+Je kiest de stack bij het aanmaken van de app en je kunt later van gedachten veranderen door iets anders te implementeren.
+
+00:01:30.420 --> 00:01:33.800
+Het woord beheert verdient nog een zin, want het is een belangrijk begrip.
+
+00:01:34.000 --> 00:01:37.120
+Wanneer je hier implementeert, krijg je geen machine met jouw naam erop.
+
+00:01:37.200 --> 00:01:43.500
+Je krijgt een dienst die al weet hoe je je app online houdt, zichzelf patcht en verkeerverdeelt over meerdere kopieën wanneer je daarom vraagt.
+
+00:01:43.500 --> 00:01:49.980
+Daarom kan de eerste implementatie anticlimactisch aanvoelen, je pusht je code, wacht een minuut en je app is er gewoon.
+
+00:01:50.160 --> 00:01:53.020
+Het verschil met een virtuele machine is simpel uit te leggen.
+
+00:01:53.160 --> 00:01:58.400
+Een virtuele machine is een computer die je huurt en alles daarop is jouw probleem, vanaf het besturingssysteem naar boven.
+
+00:01:58.580 --> 00:02:01.980
+App Service is een dienst die je huurt, het besturingssysteem is nooit jouw probleem.
+
+00:02:01.980 --> 00:02:11.200
+Microsoft houdt ook specifiekere opties achter de hand, zoals Managed Instance voor oude Windows apps die diepe systeemtoegang vereisen en App Service Environment voor teams die een eigen privé netwerk nodig hebben.
+
+00:02:11.360 --> 00:02:13.040
+Een beginner heeft geen van beide nodig.
+
+00:02:13.280 --> 00:02:15.040
+Alles tot nu toe is het eenvoudige deel.
+
+00:02:15.220 --> 00:02:21.340
+De beslissing die je rekening en de functies die je mag inschakelen bepaalt, bevindt zich in een heel ander vakje en daar gaan we nu naartoe.
+
+00:02:22.280 --> 00:02:26.120
+Het plan is het product, nu het onderdeel waar bijna iedereen de mist in gaat.
+
+00:02:26.260 --> 00:02:31.460
+Voordat je iets bouwt in App Service, maak je een App Service plan aan en dat plan is wat je werkelijk koopt.
+
+00:02:31.460 --> 00:02:35.620
+Het plan is een bundel van rekenresources en het legt direct vijf beslissingen vast.
+
+00:02:35.820 --> 00:02:40.940
+Het besturingssysteem, de regio waar je app zich bevindt, de grootte van de machines, het aantal machines en de prijskategorie.
+
+00:02:41.160 --> 00:02:42.500
+Jouw app draait binnen die bundel.
+
+00:02:42.780 --> 00:02:46.200
+Microsoft is er duidelijk over App Service draait altijd in een App Service plan.
+
+00:02:46.440 --> 00:02:48.360
+Wat je koopt is dus niet hosting voor één app.
+
+00:02:48.540 --> 00:02:52.960
+Het is een gedeelde pol van machines en alles wat je in die pol plaatst, put uit dezelfde voorraad.
+
+00:02:53.100 --> 00:02:55.740
+Twee webapps in één plan draaien op dezelfde machines.
+
+00:02:55.740 --> 00:03:01.520
+Dat geldt ook voor de deployment slots van die apps, evenals backups, diagnostische logboeken en alle achtergrondtaken die je toevoegt.
+
+00:03:01.720 --> 00:03:05.300
+Niets daarvan wordt apart gefactureerd, want het is allemaal je plan dat zijn werk doet.
+
+00:03:05.540 --> 00:03:09.480
+Dat delen heeft een consequentie waar mensen over struikelen en Microsoft stelt het direct vast.
+
+00:03:09.680 --> 00:03:13.320
+Alle apps in een plan schalen tegelijk mee omdat ze dezelfde onderliggende machines delen.
+
+00:03:13.520 --> 00:03:17.380
+Wanneer je het plan handmatig of via een regel schaalt, verandert elke app erin tegelijkertijd.
+
+00:03:17.580 --> 00:03:20.640
+Eén app die een drukke middag heeft, kan zijn buren in hetzelfde plan vertragen.
+
+00:03:21.060 --> 00:03:25.520
+Rekenkracht is toegewezen op het niveau van het plan, niet op appniveau, en die zin verdient het om twee keer gelezen te worden.
+
+00:03:25.720 --> 00:03:30.220
+Als je wilt dat één app zijn eigen resources heeft, is een tweede plan de oplossing in plaats van een instelling.
+
+00:03:30.420 --> 00:03:32.700
+De klassieke versie van dit verhaal gaat als volgt.
+
+00:03:32.860 --> 00:03:36.480
+Iemand bouwt een demo, het werkt, dus voegen ze een tweede app toe en dan een derde.
+
+00:03:36.620 --> 00:03:40.540
+Een paar maanden later komt er een support ticket binnen omdat de eerste app timeouts begint te vertonen.
+
+00:03:40.660 --> 00:03:43.160
+Er is niets kapot, ze hebben het plan simpelweg volgeboekt.
+
+00:03:43.160 --> 00:03:47.600
+Een plan heeft een vaste hoeveelheid CPU en geheugen en elke app daarin strijdt om hetzelfde stukje.
+
+00:03:47.740 --> 00:03:49.700
+De facturatie volgt hetzelfde patroon.
+
+00:03:49.700 --> 00:03:51.240
+De gratis laag kost niets.
+
+00:03:51.440 --> 00:03:55.060
+In de gedeelde laag wordt elke app belast voor de hoeveelheid CPU die hij mag gebruiken.
+
+00:03:55.220 --> 00:03:59.980
+In de dedicated lagen betaal je voor de machines in het plan in plaats van voor het aantal apps dat erop draait.
+
+00:04:00.220 --> 00:04:07.060
+Aangepaste domeinen, certificaten, implementatieslots en backups zijn functies in plaats van losse posten, dus ze leiden later niet tot extra kosten.
+
+00:04:07.060 --> 00:04:09.620
+Er is een globale limiet voor het aantal apps in één plan.
+
+00:04:09.800 --> 00:04:15.620
+Microsoft adviseert ongeveer 8 voor een klein B1 of S1 plan, 16 voor een medium en 32 voor een groot plan.
+
+00:04:15.960 --> 00:04:17.200
+Daarboven ga je splitsen.
+
+00:04:17.380 --> 00:04:22.920
+Onthoud één idee uit dit gedeelte, want de gekozen laag bepaalt meer dan alleen de grote en daar komen we zo op terug.
+
+00:04:23.120 --> 00:04:24.000
+Webapps en APIs.
+
+00:04:24.420 --> 00:04:27.740
+Voordat we over geld praten, is het nuttig om te weten wat je erin kunt plaatsen.
+
+00:04:27.920 --> 00:04:34.060
+App Service host webapps, rest APIs en mobiele backends en Microsoft beschrijft alle drie als één dienst.
+
+00:04:34.060 --> 00:04:38.140
+De portal biedt verschillende schablonen voor elk, maar de engine eronder is identiek.
+
+00:04:38.240 --> 00:04:47.720
+Een webapp serveert pagina's aan een browser, een API serveert data aan iets anders, wat in jouw wereld een mobiele app, een Power Automate Flow of een Power BI rapport met actuele cijfers kan zijn.
+
+00:04:47.920 --> 00:04:51.440
+Dat is het enige verschil en het is kleiner dan de afzonderlijke labels doen vermoeden.
+
+00:04:51.620 --> 00:04:56.720
+Een rest API is simpelweg een API die de gebruikelijke webconventies volgt voor het opvragen en ontvangen van data.
+
+00:04:56.960 --> 00:04:59.500
+Wat mensen hier bouwen, is gebaseerd op alledaags werk.
+
+00:04:59.740 --> 00:05:04.040
+Interne apps voor een team, een API achter een mobiele app, een webhoekontvanger die laatst.
+
+00:05:04.060 --> 00:05:11.340
+Je luistert naar gebeurtenissen van een ander systeem, een marketing site of een kant-en-klaarsjabloon uit de Azure Marketplace zoals WordPress, Django of Node.
+
+00:05:11.500 --> 00:05:12.300
+Ga voor een starter.
+
+00:05:12.580 --> 00:05:15.720
+Je krijgt ook een paar ingebouwde zaken die beginners zelden verwachten.
+
+00:05:15.940 --> 00:05:21.280
+Inloggen met Google, Facebook, X of een Microsoft account werkt zonder dat je zelf een authenticatiesysteem hoeft te bouwen.
+
+00:05:21.700 --> 00:05:26.820
+Implementatie kan direct worden gekoppeld aan GitHub of Azure Pipelines, zodat een push naar een branche meteen een live-app wordt.
+
+00:05:27.000 --> 00:05:33.900
+Als jouw wereld power platform is, zie de API dan als het onderdeel dat je flows en rapporten aanroepen wanneer ze data nodig hebben van iets dat je zelf hebt gebouwd.
+
+00:05:34.220 --> 00:05:38.080
+Dat laatste idee is belangrijk, omdat een enkele app ze allemaal tegelijk kan bedienen.
+
+00:05:38.340 --> 00:05:45.020
+Veel teams bouwen één API en koppelen daar een Power BI rapport, een Power Automate Flow en een kleine interne webpagina aan.
+
+00:05:45.020 --> 00:05:48.920
+Dat is één implementatie, drie afnemers en geen extra hostingkosten.
+
+00:05:49.320 --> 00:05:50.020
+Prijslagen ontcijferd.
+
+00:05:50.680 --> 00:05:56.420
+Dit is de hiërarchie van Free en Shared onderaan, via Basic, Standard en Premium tot Isolated aan de top.
+
+00:05:56.520 --> 00:06:00.500
+De eerste twee draaien je app op machines die gedeeld worden met andere klanten en geven je een CPU-quotum.
+
+00:06:00.700 --> 00:06:03.840
+Basic en hoger draaien op machines die specifiek zijn toegewezen aan jouw plan.
+
+00:06:04.100 --> 00:06:07.400
+Isolated gaat een stap verder en plaatst die machines op hun eigen privé-netwerk.
+
+00:06:07.560 --> 00:06:10.500
+Het gratis niveau is een proefrit en de cijfers maken dat duidelijk.
+
+00:06:10.500 --> 00:06:17.840
+Je krijgt één app per plan, één gigabyte opslag, één gigabyte geheugen, 60 CPU-minuten per dag en ongeveer 165 megabyte aanbandbreedte per dag.
+
+00:06:17.960 --> 00:06:21.560
+Eigen domeinen zijn helemaal niet beschikbaar, dus je app staat op een adres van Microsoft.
+
+00:06:21.880 --> 00:06:26.900
+60 minuten CPU klinkt genereus totdat je beseft dat het een dagelijks budget is en een drukke pagina het zo opgebruikt.
+
+00:06:27.060 --> 00:06:29.140
+Het gedeelde niveau is nauwelijks genereuzer.
+
+00:06:29.300 --> 00:06:37.380
+Je krijgt 240 CPU-minuten per dag, maar je zit nog steeds op gedeelde machines, nog steeds zonder eigen domein en nog steeds niet in staat om meer dan één instantie van je app te draaien.
+
+00:06:37.380 --> 00:06:40.660
+Basic is het eerste niveau waar een echt project veilig begint te voelen.
+
+00:06:40.820 --> 00:06:48.000
+Je krijgt toegewezen machines, eigen domeinen, HTTPS, een instelling genaamd, Always On, die voorkomt dat je app in slaapstand gaat, en tot drie instanties.
+
+00:06:48.160 --> 00:06:51.260
+Als je iets bouwt voor een klant of een portfolio, is dit de ondergrens.
+
+00:06:51.460 --> 00:06:55.380
+Standard is waar de twee functies verschijnen die mensen uiteindelijk willen, automatisch schalen en implementatieslots.
+
+00:06:56.100 --> 00:06:58.980
+En je krijgt ook 10 instanties en 50 gigabyte aan opslag.
+
+00:06:59.100 --> 00:07:02.380
+Premium schroeft dat op naar 20 slots, 30 instanties en 250 gigabyte.
+
+00:07:03.340 --> 00:07:05.920
+Isolated gaat naar 100 instanties en een terabyte.
+
+00:07:05.920 --> 00:07:07.160
+Nu wordt het interessant.
+
+00:07:07.400 --> 00:07:11.220
+Opschalen betekent niet alleen dat je een grotere machine krijgt, het schakelt ook functies in.
+
+00:07:11.460 --> 00:07:16.400
+Microsoft zegt dat je kunt beginnen met testen op het gratis niveau en kunt opschalen zodra je je eigen domeinnaam toevoegt.
+
+00:07:16.580 --> 00:07:19.560
+En die zin vertelt je dat het niveau eerder een poort is dan een grote.
+
+00:07:19.800 --> 00:07:23.520
+Eigen domeinen per app gaan van 0 bij gratis naar 500 bij al het andere.
+
+00:07:24.280 --> 00:07:27.980
+Implementatieslots gaan van 0 naar 5 bij standard en dan 20 bij premium en isolated.
+
+00:07:28.340 --> 00:07:31.620
+Automatisch schalen en Always On komen op verschillende treden van dezelfde ladder terecht.
+
+00:07:31.620 --> 00:07:35.760
+Er zit een patroon verborgen in die lijst en dat verklaart waarom beginners vaak teleurgesteld raken.
+
+00:07:35.920 --> 00:07:44.100
+De functies die een app professioneel laten voelen, zoals een echt domein, een hangslotje, een versie waar je naar terug kunt keren en een manier om een drukke dag te overleven, zijn verspreid over drie aparte niveaus.
+
+00:07:44.240 --> 00:07:45.740
+Je gaat zelden één treden omhoog.
+
+00:07:45.940 --> 00:07:47.400
+De meeste mensen gaan er twee omhoog.
+
+00:07:47.540 --> 00:07:49.600
+Er is een facturatie detail dat bepaalt hoe je plant.
+
+00:07:49.780 --> 00:07:54.420
+Je betaalt voor de machines van het plan in plaats van voor elke app en die rekening loopt door of er nu bezoekers zijn of niet.
+
+00:07:55.400 --> 00:07:55.720
+Implementatieslots.
+
+00:07:55.720 --> 00:07:58.760
+Implementatieslots komen steeds naar voren als de grens tussen de niveaus.
+
+00:07:58.940 --> 00:07:59.920
+Dus hier is wat dat is.
+
+00:08:00.100 --> 00:08:03.040
+Een slot is een tweede live kopie van je app met een eigen webadres.
+
+00:08:03.240 --> 00:08:06.980
+Je implementeert daar je nieuwe versie, test deze en wisselt hem daarna om in de productieomgeving.
+
+00:08:07.160 --> 00:08:08.540
+De wissel is het slimme gedeelte.
+
+00:08:08.780 --> 00:08:15.180
+Voordat er verkeer wordt verplaatst, start app service de instanties in de slot op en warmt ze op, zodat niemand een koude start ervaart en er geen verzoeken halverwege wegvallen.
+
+00:08:15.180 --> 00:08:20.300
+Als de nieuwe versie voor problemen zorgt, wissel je dezelfde twee slots weer om en is je laatst werkende versie weer live.
+
+00:08:20.460 --> 00:08:23.080
+Maar hier is de wending en dit is waar mensen vaak de fout in gaan.
+
+00:08:23.080 --> 00:08:29.420
+Bij een wissel verplaatst meer dan alleen je code, app-instellingen en verbindingsreeksen reizen mee met de wissel, tenzij je ze markeert als slotinstellingen.
+
+00:08:29.520 --> 00:08:32.560
+Zo eindigt een team soms met een productieapp die communiceert met een testdatabase.
+
+00:08:32.720 --> 00:08:40.280
+Je kunt elke instelling markeren om vast te blijven staan en de instellingen die altijd vast blijven staan zijn onder meer aangepaste domeinnamen, schaalinstellingen, IP-beperkingen en netwerkintegratie.
+
+00:08:40.460 --> 00:08:43.040
+Twee regels bepalen of je überhaupt gebruik mag maken van slots.
+
+00:08:43.220 --> 00:08:46.460
+Je hebt minimaal, standard, nodig en bij standard is het maximum vijf.
+
+00:08:46.560 --> 00:08:50.300
+Als een app al meer dan vijf slots gebruikt, kun je deze later niet meer terugschalen naar standard.
+
+00:08:50.300 --> 00:08:52.280
+Er is ook een mildere versie van de wissel.
+
+00:08:52.280 --> 00:08:59.480
+Een wissel met preview voert de eerste helft van de wissel uit en stopt dan, zodat je de nieuwe versie kunt bekijken met productie-instellingen voordat je definitief overstapt.
+
+00:08:59.640 --> 00:09:06.700
+En als een release je zenuwachtig maakt, kun je een deel van je verkeer naar de slot sturen en zien hoe echte gebruikers reageren voordat iedereen de nieuwe versie krijgt.
+
+00:09:06.840 --> 00:09:09.040
+De kostenkant is gunstiger dan mensen verwachten.
+
+00:09:09.380 --> 00:09:14.560
+Microsoft stelt dat er geen extra kosten zijn voor het gebruik van deploymentslots, dus de enige prijs die je betaalt is de hogere tier.
+
+00:09:14.860 --> 00:09:18.040
+Microsoft's eigen implementatierichtlijnen voegen één gewoonte toe die het waard is om over te nemen.
+
+00:09:18.040 --> 00:09:23.740
+Schakel nooit continu implementatie in voor je productieslot. Stuur je hoofdbranche naar een slot en wissel deze in wanneer je er klaar voor bent.
+
+00:09:23.920 --> 00:09:25.340
+Opschalen versus uitschalen.
+
+00:09:25.540 --> 00:09:29.620
+Het schalen van een app-service kent twee vormen en het door elkaar halen hiervan zorgt voor veel verwarring.
+
+00:09:29.840 --> 00:09:32.920
+Opschalen betekent overstappen naar een krachtigere machine of een hogere tier.
+
+00:09:33.120 --> 00:09:38.200
+Uitschalen betekent meer kopieën van je app draaien achter hetzelfde adres, zodat elk exemplaar een deel van het verkeer afhandelt.
+
+00:09:38.200 --> 00:09:42.520
+De eerste koopt capaciteit en functies en de tweede koopt ruimte voor meer mensen tegelijk.
+
+00:09:42.680 --> 00:09:44.020
+De limieten zijn harde grenzen.
+
+00:09:44.260 --> 00:09:49.080
+Basic schaalt uit naar drie instanties, Standard naar tien, Premium naar dertig en Isolated naar honderd.
+
+00:09:49.240 --> 00:09:53.920
+De Free en Shared Tires kunnen helemaal niet uitschalen, wat de eerlijke reden is waarom de testtires zijn in plaats van startertires.
+
+00:09:54.180 --> 00:09:58.860
+Automatisch schalen, waarbij instanties worden toegevoegd en verwijderd op basis van regels of een schema, begint bij Standard.
+
+00:09:59.160 --> 00:10:03.260
+Daaronder kun je het aantal instanties nog steeds handmatig wijzigen, maar er gebeurt niets uit zichzelf.
+
+00:10:03.260 --> 00:10:07.020
+Wat mensen die voorheen hun eigen servers draaiden vaak verbaasd, is hoe snel dit gaat.
+
+00:10:07.580 --> 00:10:09.520
+Schaalinstellingen worden binnen enkele seconden toegepast.
+
+00:10:09.720 --> 00:10:13.900
+Ze zijn van invloed op elke app in het plan en vereisen geen codewijzigingen of opnieuw implementeren.
+
+00:10:14.080 --> 00:10:16.800
+Je app merkt er niets van, hij vindt gewoon meer kopieën van zichzelf.
+
+00:10:16.960 --> 00:10:19.260
+Er is ook een praktisch detail om achter de hand te houden.
+
+00:10:19.460 --> 00:10:24.620
+Als een plan boven de 90% van zijn CPU of geheugen zit, kan zelfs een implementatie moeite hebben om te voltooien.
+
+00:10:24.780 --> 00:10:29.540
+De gedocumenteerde oplossing is om instanties toe te voegen voor de implementatie en daarna weer terug te schalen.
+
+00:10:29.540 --> 00:10:38.040
+Microsoft biedt ook een nieuwere optie genaamd automatisch schalen, die inkomende aanvragen controleert en het aantal instanties voor je aanpast zonder dat je één regel hoeft te schrijven.
+
+00:10:38.260 --> 00:10:41.720
+Als regels en schema's als huiswerk klinken, is dat de instelling die je zoekt.
+
+00:10:41.900 --> 00:10:46.400
+Een eerlijke waarschuwing over het opschalen, elke instantie die je toevoegt, is een instantie waarvoor je betaalt.
+
+00:10:46.540 --> 00:10:50.960
+Dus een regel die tijdens de lunchpauze vijf instanties toevoegt, zie je aan het eind van de maand terug op de factuur.
+
+00:10:51.120 --> 00:10:54.420
+Schalen is een knop met een prijskaartje, geen gratis schakelaar.
+
+00:10:54.680 --> 00:10:56.040
+Domeinen en certificaten.
+
+00:10:56.260 --> 00:10:58.280
+Het eerste wat je wilt regelen is het adres.
+
+00:10:58.280 --> 00:11:04.620
+Elke app begint als iets als jouw streepje app streepje naam punt azurewebsites punt net, wat perfect werkt maar er precies uitziet als een test.
+
+00:11:04.800 --> 00:11:09.480
+Om je eigen naam eraan te koppelen heb je een betaalde laag nodig, omdat de gratis en gedeelde niveaus geen aangepaste domeinen toestaan.
+
+00:11:09.640 --> 00:11:16.460
+Zodra je op basic of hoger zit, krijg je 500 domeinslots per app, wat meer is dan iemand nodig heeft, en het HTTPS gedeelte is eenvoudiger dan je zou verwachten.
+
+00:11:16.640 --> 00:11:17.840
+Je hebt hier twee keuzes.
+
+00:11:17.840 --> 00:11:25.260
+Je kunt een domein kopen via Azure, waarbij de facturering en DNS records op één plek blijven, of je kunt een domein gebruiken dat je al bezit en de records naar je app laten wijzen.
+
+00:11:25.260 --> 00:11:29.000
+Beiden komen op precies hetzelfde neer, dus kies wat voor jou het minst gedoe is.
+
+00:11:29.180 --> 00:11:32.180
+Het gratis app Service Managed Certificate doet precies wat de naam zegt.
+
+00:11:32.400 --> 00:11:36.860
+Microsoft geeft het uit voor je domein, koppelt het en vernieuwt het automatisch, dus je hoeft nooit iets te kopen of te installeren.
+
+00:11:37.100 --> 00:11:39.480
+DigiCert is de uitgever achter deze gratis certificaten.
+
+00:11:39.640 --> 00:11:41.500
+Het is de moeite waard om de beperkingen vooraf te kennen.
+
+00:11:41.680 --> 00:11:43.260
+Er zijn geen wildcard certificaten.
+
+00:11:43.260 --> 00:11:46.300
+Je krijgt één certificaat per aangepast domein en je kunt het niet exporteren.
+
+00:11:46.420 --> 00:11:49.620
+Dat laatste is belangrijk als je het certificaat ooit ergens anders wilt gebruiken.
+
+00:11:49.780 --> 00:11:51.820
+Eén stukje jargon verdient een korte vertaling.
+
+00:11:52.040 --> 00:11:57.160
+TLS is de moderne naam voor wat iedereen nog steeds SSL noemt en het is wat het hangslotje in de browser plaatst.
+
+00:11:57.340 --> 00:11:59.760
+Het gratis certificaat dekt de meest voorkomende gevallen.
+
+00:11:59.940 --> 00:12:04.700
+IP-gebaseerde verbindingen worden per uur opgebouwd, al zit er bij de standaard en hogere pakket 1 bij zonder extra kosten.
+
+00:12:04.900 --> 00:12:08.600
+Er is een detail dat vaak fout gaat bij hoofd om Einen, de varianten zonder www ervoor.
+
+00:12:08.600 --> 00:12:15.640
+Het DNS-record moet naar het IP-adres van je app wijzen en de app mag geen IP-beperkingen hebben, omdat het certificaat je app moet kunnen bereiken voor verlenging.
+
+00:12:15.640 --> 00:12:22.340
+Fouten die beginners maken. Hier is de lijst die ik iedereen zou geven voor hun eerste implementatie, omdat elk punt een beslissing is die je zo gaat nemen.
+
+00:12:22.560 --> 00:12:26.560
+Bouwen op de gratis laag en pas later tegen de beperkingen aanlopen, is de meest gemaakte fout.
+
+00:12:26.920 --> 00:12:32.980
+Aangepaste domeinen, HTTPS, deployment slots en uitschalen zijn daar simpelweg niet beschikbaar en afwachten verandert dat niet.
+
+00:12:32.980 --> 00:12:36.400
+Gebruik het om te leren en stap over zodra echte gebruikers de site gaan bezoeken.
+
+00:12:36.600 --> 00:12:41.200
+Ontwikkeling en productie in hetzelfde abonnement plaatsen zorgt voor hetzelfde probleem, maar dan vanuit een andere hoek.
+
+00:12:41.260 --> 00:12:46.200
+Ze delen dezelfde machines, schalen samen op en een drukke testomgeving kan de app die je klanten gebruiken vertragen.
+
+00:12:46.400 --> 00:12:49.320
+Het antwoord van Microsoft is helder, geef het een eigen abonnement.
+
+00:12:49.480 --> 00:12:53.180
+Aannemen dat elke app een eigen stukje van de machine krijgt, is iets wat je moet afleren.
+
+00:12:53.540 --> 00:12:58.460
+Rekenkracht hoort bij het abonnement en niet bij de app. Een abonnement werkt als een gedeeld huis en niet als losse woningen.
+
+00:12:58.640 --> 00:13:00.620
+Always on, vergeten kost je echt tijd.
+
+00:13:00.620 --> 00:13:06.160
+Zonder deze functie moet een inactieve app wakker worden als er iemand komt en de eerste bezoeker van de dag betaalt die prijs in wachttijd.
+
+00:13:06.360 --> 00:13:10.340
+Always on begint bij basic, wat betekent dat een app op de gratis laag altijd traag zal opstarten.
+
+00:13:10.540 --> 00:13:14.620
+Slots wisselen zonder je connection strings en app instellingen vast te pinnen, is wat het hardst aankomt.
+
+00:13:14.780 --> 00:13:19.440
+Dat is de actie waardoor je productie app verbinding maakt met een test database en één vinkje per instelling voorkomt dit.
+
+00:13:19.600 --> 00:13:22.480
+Continu implementatie inschakelen voor de productieslot is een andere fout.
+
+00:13:22.660 --> 00:13:25.200
+De implementatierichtlijnen van Microsoft zijn hier heel duidelijk over.
+
+00:13:25.200 --> 00:13:28.480
+Je productietak hoort in een slot en je verplaatst deze pas wanneer je er klaar voor bent.
+
+00:13:28.480 --> 00:13:32.640
+Het verwarren van opschalen en uitschalen zorgt ervoor dat mensen naar een grijze knop voor automatisch schalen staren.
+
+00:13:32.980 --> 00:13:35.940
+Automatisch schalen vereist de standard laag, hoelang je ook wacht op een lagere laag.
+
+00:13:36.060 --> 00:13:36.920
+Het zal niet inschakelen.
+
+00:13:37.100 --> 00:13:41.380
+Het abonnement als permanent beschouwen is de laatste en dat is meer een denkfout dan een echte vergissing.
+
+00:13:41.660 --> 00:13:46.180
+Wijzigingen in het abonnementsniveau duren seconde, je kunt op of afschalen en je app hoeft niet opnieuw te worden geïmplementeerd.
+
+00:13:46.340 --> 00:13:48.860
+Klein beginnen is de juiste aanpak, geen risico.
+
+00:13:48.860 --> 00:13:54.680
+En nog een die minder dramatisch is, maar wel echt geld kost, een betaald abonnement laten doorlopen voor een project dat niemand meer bezoekt.
+
+00:13:54.680 --> 00:14:02.300
+Omdat de rekening gebaseerd is op de machines en niet op het verkeer, blijft een vergeten abonnement kosten genereren of de app nu druk, inactief of volledig ongebruikt is.
+
+00:14:02.480 --> 00:14:05.140
+De korte versie, dat is dus het totaalplaatje.
+
+00:14:05.320 --> 00:14:14.800
+Omdat je app service een beheerde thuisbasis is voor je webapps en api's, koop je een plan in plaats van een server en de gekozen tier bepaalt zowel wat je mag inschakelen als hoeveel rekenkracht je krijgt.
+
+00:14:15.000 --> 00:14:18.220
+Slots en certificaten nemen het grootste deel van de angst bij het uitrollen weg.
+
+00:14:18.440 --> 00:14:22.560
+Wil je meer van dit soort uitleg in begrijpelijke taal, abonneer je dan op M365FM.
+
+00:14:22.560 --> 00:14:29.720
+En dan nu mijn vraag aan jou, nu het in duidelijke taal is uitgelegd, wat zou je als eerste in app service plaatsen en met welke tier zou je eerlijk gezegd beginnen?

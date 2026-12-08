@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<p>If you have ever dreaded patching a database server, scheduling backups, or planning a failover, Azure SQL Database offers a different deal: you hand those chores to Microsoft and focus on your application. This beginner's guide explains what the service is, how you pay for it, which tier to pick, how to save money with elastic pools and serverless, and what to know about backups, high availability, and security.</p>\n<p>By the end, you will also know when a managed database is the right call, when SQL Server on a virtual machine makes more sense, and which beginner mistakes quietly cost people money and sleep.</p>\n\n<h2>What Is Azure SQL Database?</h2>\n<p>Azure SQL Database is a relational database that Microsoft runs for you in the cloud. You do not buy a machine, install software, or apply patches. You create a database, point your application at it, and the rest happens quietly in the background.</p>\n<p>The underlying engine is the same SQL Server engine that has powered business databases for decades. Your T-SQL still works, your tools connect the way they always did, and your existing skills carry over. It is not a stripped-down version of SQL Server. It is the same system in a new home.</p>\n<p>This is the idea behind the term database-as-a-service: you are not renting a server to do the work yourself, you are renting an outcome, and someone else makes sure everything keeps running. Microsoft also describes the service as evergreen, meaning it automatically stays on the latest stable version, so you never face an end-of-support date.</p>\n\n<h3>Azure SQL Database, Managed Instance, or a Virtual Machine?</h3>\n<p>Azure offers three ways to run the engine, and knowing which is which clears up a lot of confusion:</p>\n<ul>\n<li><strong>Azure SQL Database</strong> is the fully managed option and the focus of this guide.</li>\n<li><strong>Azure SQL Managed Instance</strong> is the near-complete version, designed to lift existing SQL Server applications into the cloud almost unchanged.</li>\n<li><strong>SQL Server on an Azure Virtual Machine</strong> is the option where you run everything yourself, just like a server in your own office.</li>\n</ul>\n<p>Within Azure SQL Database you can deploy in one of two forms. A single database has its own dedicated set of resources and is managed through a logical server, which is really just an administrative home for your databases, logins, and firewall rules. An elastic pool is a group of databases that share one set of resources, and we will come back to why that matters.</p>\n<p>What you are really buying is delegation. Microsoft patches the engine, takes backups, keeps the service available, and keeps it current. There are no virtual machines to monitor and no operating system to look after. According to Microsoft's documentation, pricing starts at roughly 5 dollars a month on the Basic tier.</p>\n\n<h2>Choosing a Purchasing Model: DTU vs. vCore</h2>\n<p>The first big decision is how you want to pay. Azure SQL Database offers two purchasing models, and the one you choose shapes everything that follows.</p>\n\n<h3>The DTU Model: A Bundled Package</h3>\n<p>The DTU model is the all-in-one package. Compute, storage, and input/output are rolled into a single number. A DTU is a combined measure of CPU, memory, and read/write operations, so you do not have to think about them separately. You pick a size, and it sets all the parameters.</p>\n<p>The tiers are Basic, Standard, and Premium. Scaling is roughly linear, which makes estimating easy: double the DTUs and you roughly double the resources for that database. A large Premium database can offer a hundred times the compute of the smallest Basic one. If you want a simple package with predictable monthly costs, this is your menu.</p>\n\n<h3>The vCore Model: Build Your Own</h3>\n<p>The vCore model works like a building-block kit. A vCore is a logical processor, and this model lets you choose compute and storage independently. You also pick the hardware generation, so you can match the price to the workload instead of guessing. Microsoft recommends this model, and its tiers are General Purpose, Business Critical, and Hyperscale.</p>\n<p>The vCore model also offers extras the DTU package lacks:</p>\n<ul>\n<li><strong>Azure Hybrid Benefit</strong>, which lets you reuse existing SQL Server licenses for discounts.</li>\n<li><strong>Serverless</strong>, which lets databases pause when nobody is using them.</li>\n<li><strong>Hyperscale</strong>, a tier built for massive scale.</li>\n</ul>\n<p>That head start is a major reason teams often begin with vCore right away. And you are not locked in: Microsoft lets you convert a database from one model to the other online, while your application stays available the whole time. The switch feels more like changing a setting than rebuilding something, so this is a decision, not a life sentence. If you want the simplest start and a fixed price, DTU is a reasonable entry point. If you want control, savings, or room to grow, vCore is where you will end up.</p>\n\n<h2>Picking the Right Service Tier</h2>\n<p>The purchasing model decides how you pay; the service tier decides which product you take off the shelf. It is about size and technology, and it is less complicated than the names suggest.</p>\n\n<h3>vCore Tiers</h3>\n<ul>\n<li><strong>General Purpose</strong> is the default and a sensible starting point. It is budget-friendly and handles most everyday workloads well, with up to 4 TB of storage.</li>\n<li><strong>Business Critical</strong> offers much faster local storage for applications with high transaction demands. It costs about 2.7 times as much as General Purpose, and the reason is simple: it keeps three additional copies of your data ready, so an outage barely affects you.</li>\n<li><strong>Hyperscale</strong> is the high-performance option, with storage scaling up to 120 TB. Microsoft now recommends it as the default for new, modern workloads.</li>\n</ul>\n\n<h3>DTU Tiers</h3>\n<p>On the DTU side, the tiers run from Basic through Standard to Premium. Basic is genuinely tiny, with 5 DTUs and 2 GB of storage, which makes it perfect for learning or small projects. Standard covers a broad middle ground, and Premium delivers the speed and in-memory features for more demanding jobs. One thing worth knowing: the smallest DTU sizes offer less compute than a single vCore, so if your workload is processor-heavy, go up a size or two.</p>\n\n<h3>Serverless: Pay Only for Storage While Idle</h3>\n<p>Within the General Purpose vCore tier you can choose Serverless. A serverless database scales its compute automatically, and by default it pauses after an hour of inactivity, so while it rests you pay only for storage. When someone connects, it wakes up and carries on. That is ideal for sporadic projects, demos, or databases that sit idle most weekends.</p>\n<p>It is a poor fit for workloads that run around the clock, and it is not available in the Business Critical tier or the DTU model. The rule of thumb that saves beginners a lot of stress: start small, watch your metrics, and grow later. Resizing happens online, so you are not tied to your first choice.</p>\n\n<h2>Elastic Pools: Cutting Costs for Many Databases</h2>\n<p>So far we have talked about one database at a time. The cost problem appears when you have dozens of them, and it is where many teams quietly overspend.</p>\n<p>Picture 20 small databases, each active only a few minutes a day and idle the rest of the time. If you give each one its own resources sized for its peaks, you pay for capacity that sits unused almost all day. If you size for the average instead, you get throttled the moment a spike arrives. Neither is a good answer.</p>\n<p>An elastic pool solves this with a kind of timeshare model. You place a group of databases together and they share a fixed pool of resources at a single price. Busy databases borrow resources while idle ones give them back. The shared resources are measured in eDTUs or vCores, but you can think of it as a shared fuel tank.</p>\n<p>Microsoft's own example makes it concrete: 20 databases that each peak at 90 DTUs but average under 5 can share 100 eDTUs. That is a 20-fold reduction in resources and roughly a 13-fold cost saving compared with sizing each one separately. The intuition is that the peaks rarely happen at the same time, so the pool seldom has to serve more than a fraction of the total demand at once.</p>\n<p>Pools suit databases with low average utilization and short, infrequent peaks that do not coincide. Savings can start with as few as two Standard-tier databases, and the more you add, the better the math usually gets. But if your databases are heavily loaded all day, do not group them in a pool. They would compete for the same resources, and you would wonder why performance suffers.</p>\n\n<h2>Backups and High Availability, Handled for You</h2>\n<p>This is the part that lets you sleep early, and it is where a managed service proves its worth.</p>\n\n<h3>Automatic Backups and Point-in-Time Restore</h3>\n<p>Backups happen automatically. Azure takes a full backup weekly, a differential backup every 12 to 24 hours, and a log backup roughly every 10 minutes. That gives you a kind of undo button: with point-in-time restore, you can roll a database back to a specific moment within the retention window. The window defaults to seven days and can be configured up to 35 days. If someone drops a table on a Friday afternoon, this feature is the difference between a bad day and a disaster.</p>\n<p>If you need more, there are two additional options:</p>\n<ul>\n<li><strong>Geo-restore</strong> lets you rebuild in an entirely different region if the primary region has problems, and it is on by default.</li>\n<li><strong>Long-term retention</strong> keeps full backups for up to 10 years, exactly what compliance teams ask for. It is off by default, so you have to switch it on.</li>\n</ul>\n<p>There is one catch that trips many people up: you cannot download these automatic backups like a file. They live in Microsoft-managed storage and are meant for restoring, not exporting. If you need a copy of your data outside Azure, export a portable package instead. Also, when you delete a database, its backups are not deleted immediately, so deleting and recreating a database to save money can end up costing you more.</p>\n\n<h3>High Availability and Zone Redundancy</h3>\n<p>High availability works the same way, mostly invisibly. By default, your data is copied three times within a datacenter, so committed data is never lost. If the machine running your database fails, Azure moves it to a new one automatically.</p>\n<p>For more resilience, enable zone redundancy, which spreads your database across two or three zones in a region, so a complete datacenter outage does not take you down. Note that this is not available in the Basic or Standard tiers, but it is in General Purpose, Business Critical, Hyperscale, and Premium. Microsoft's published service-level agreement guarantees at least 99.995 percent for zone-redundant Business Critical and Premium databases. Business Critical also includes a free read-only copy of your database, so reports and analytics can run there without burdening your main workload.</p>\n\n<h2>Security Without the Jargon</h2>\n<p>Backups protect you from accidents; security protects you from people. It helps to view it as layers, from the outside in.</p>\n<ul>\n<li><strong>The front door:</strong> Nothing reaches your server unless you explicitly allow it. Firewall rules let you permit access by IP address, and you can restrict everything to your own virtual network so only your own systems get in.</li>\n<li><strong>Who you are:</strong> You can sign in with Microsoft Entra ID, the identity system formerly known as Active Directory, or with a simple SQL username and password. Entra is the better choice when you can use it, offering multifactor sign-in, conditional access rules, and a way to avoid hardcoding passwords in connection strings.</li>\n<li><strong>What you may do:</strong> The guiding principle is least privilege, which simply means giving people the minimum access they need for their work. For more granularity, row-level security can hide individual rows so a user sees only their own records, which is handy when many customers share one database.</li>\n</ul>\n<p>Encryption applies in three places, and the most important is already on. Data in transit is always encrypted with TLS. Data at rest is protected by Transparent Data Encryption, which is on by default for every new database. For a specific sensitive column such as a credit card number, Always Encrypted can even prevent your own database administrators from reading it, because the key never reaches the service.</p>\n<p>Finally, there is monitoring. Auditing records who did what in your own storage, and Defender for Cloud raises alerts for things like SQL injection attempts and unusual sign-in patterns. You can also classify and label the sensitive data in your database to get an overview of where your risk actually lies. The key insight: the secure settings are the defaults. Your main job is deciding who gets access and what they may do.</p>\n\n<h2>Azure SQL Database or a Virtual Machine?</h2>\n<p>Everything so far assumes you want a managed database, but there is a real fork in the road. You can hand Microsoft the keys or keep them yourself.</p>\n<p>Choose <strong>managed Azure SQL Database</strong> if you no longer want to deal with patches, upgrades, backups, and high availability, if you want a stronger availability guarantee, or if you are building something new and want to move fast. It was designed for cloud-first applications and for teams that would rather deploy than administer, and it lets one person manage far more databases as your project grows.</p>\n<p>Choose <strong>SQL Server on an Azure VM</strong> if you need operating-system-level access or full control over the engine, if you must mirror an existing on-premises setup exactly, or if you are moving a legacy application to the cloud without code changes. On a virtual machine you decide when updates run and you get every feature, but you are also responsible for patching, backups, and your failover plan. If your application depends on the operating system or on scheduled jobs inside SQL Server itself, the VM is often the only option that will not cause problems.</p>\n<p>There is also a middle path. <strong>Azure SQL Managed Instance</strong> offers near-complete SQL Server compatibility while keeping the management benefits, and Microsoft recommends it for most migrations. If you are moving an existing system and do not need full control, it is often the ideal compromise.</p>\n<p>The trade-off fits in one sentence: managed means less work and a stronger guarantee but fewer knobs to turn, while a VM offers every conceivable setting along with the matching responsibility. If you are new to this, the right default is to start with managed and move to a virtual machine only when you have a concrete need.</p>\n\n<h2>Common Beginner Mistakes to Avoid</h2>\n<p>Making the right choice is half the battle. The other half is not stumbling over the same things that trip up almost everyone.</p>\n<ul>\n<li><strong>Sizing by guesswork.</strong> Paying for peaks you never use, or starving a database to save a few dollars and then wondering why it is slow. Watch your actual usage for a few weeks and size from data, not hunches.</li>\n<li><strong>Pooling the wrong databases.</strong> Elastic pools are for databases with spikes and lots of idle time, not for workloads running at full load all day. Put busy databases in one pool and they will fight over the same resources.</li>\n<li><strong>Using Serverless for an always-on application.</strong> You will end up annoyed by the delay when it pauses and wakes up. Serverless is for sporadic use, period.</li>\n<li><strong>Forgetting the default backup retention.</strong> It is seven days. If you need a longer history or a compliance rule demands it, you must enable long-term retention yourself.</li>\n<li><strong>Assuming zone redundancy is everywhere.</strong> It does not exist in the Basic and Standard tiers, so you need to choose a supported tier and switch it on.</li>\n<li><strong>Treating the firewall as an afterthought.</strong> Nothing gets in until you allow it, and the safest approach is to keep it that way, permitting only the addresses and networks that genuinely need access.</li>\n</ul>\n<p>These are not exotic errors. They are the ones that quietly cost people money and sleep.</p>\n\n<h2>Key Takeaways</h2>\n<ul>\n<li>Azure SQL Database is the SQL Server engine run as a managed service in Microsoft's cloud, so your T-SQL and tools keep working.</li>\n<li>Choose how you pay: the simple DTU bundle or the flexible vCore model. You can convert between them online.</li>\n<li>Start small with General Purpose or a small DTU size, watch your metrics, and scale up when the data tells you to.</li>\n<li>Use an elastic pool for many databases with low average load and rare, non-overlapping spikes.</li>\n<li>Use Serverless for sporadic workloads, not for anything that runs around the clock.</li>\n<li>Backups, high availability, and encryption are active by default. Turn on long-term retention and zone redundancy yourself if you need them.</li>\n<li>Security is locked down by default, so your job is to decide who gets access and keep privileges minimal.</li>\n<li>Start with managed and pick a virtual machine only when you need operating-system access or full control.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Azure SQL Database gives you the familiar SQL Server engine without the operational burden: Microsoft handles patching, backups, and availability while you choose a purchasing model, a tier, and a size that fit your workload. Start small, measure, and let your metrics guide upgrades. Use elastic pools and serverless where the usage pattern fits, and keep the secure defaults in place. If Microsoft took patching, backups, and failover off your plate tomorrow, what would you actually do with that time?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Getting Started with Azure SQL Database",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Choose purchasing model",
+     "text": "Pick the simple DTU bundle or the flexible vCore model; you can convert online later."
+    },
+    {
+     "kopf": "Select tier and size",
+     "text": "Start small, such as General Purpose or Basic, and watch your metrics before scaling up."
+    },
+    {
+     "kopf": "Optimize costs",
+     "text": "Use elastic pools for many spiky databases and Serverless for sporadic workloads."
+    },
+    {
+     "kopf": "Rely on built-in protection",
+     "text": "Backups, high availability, and encryption are on by default; enable long-term retention if needed."
+    },
+    {
+     "kopf": "Lock down access",
+     "text": "Keep the firewall closed, prefer Entra ID, and grant only the minimum privileges required."
+    },
+    {
+     "kopf": "Decide: managed or VM",
+     "text": "Start with managed; choose a virtual machine only for OS access or full engine control."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between the DTU and vCore purchasing models in Azure SQL Database?",
+    "a": "The DTU model bundles compute, storage, and I/O into one simple package (Basic, Standard, Premium) with predictable costs. The vCore model lets you choose compute and storage independently, offers Azure Hybrid Benefit, serverless, and Hyperscale, and is the model Microsoft recommends."
+   },
+   {
+    "q": "When should I use an elastic pool in Azure SQL Database?",
+    "a": "Use an elastic pool when you have many databases with low average utilization and short, infrequent peaks that don't coincide. They share one set of resources at a single price, which can cut costs significantly. Avoid pools for databases that are heavily loaded all day."
+   },
+   {
+    "q": "How long does Azure SQL Database keep backups, and can I download them?",
+    "a": "Point-in-time restore defaults to seven days and can be configured up to 35 days. Long-term retention can keep full backups for up to 10 years but is off by default. Automatic backups can't be downloaded; export a portable package instead."
+   },
+   {
+    "q": "Should I choose Azure SQL Database or SQL Server on an Azure virtual machine?",
+    "a": "Choose Azure SQL Database if you want Microsoft to handle patching, backups, and high availability, especially for new cloud-first applications. Choose SQL Server on a VM if you need operating-system access, full engine control, or must replicate an existing on-premises setup exactly."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "DTU vs. vCore: Two Ways to Pay",
+    "typ": "vergleich",
+    "links": {
+     "titel": "DTU Model",
+     "punkte": [
+      "Bundled package of compute, storage, and I/O in one number",
+      "Tiers: Basic, Standard, and Premium",
+      "Scaling is roughly linear, so costs are easy to predict",
+      "Best for a simple start with a fixed price"
+     ]
+    },
+    "rechts": {
+     "titel": "vCore Model",
+     "punkte": [
+      "Choose compute, storage, and hardware generation independently",
+      "Tiers: General Purpose, Business Critical, and Hyperscale",
+      "Adds Azure Hybrid Benefit, Serverless, and Hyperscale options",
+      "Recommended by Microsoft; best for control and savings"
+     ]
+    }
+   },
+   {
+    "titel": "Built-In Protection at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "7–35 days",
+      "text": "Point-in-time restore window; default is seven days, configurable up to 35."
+     },
+     {
+      "wert": "10 years",
+      "text": "Maximum long-term backup retention, which is off by default."
+     },
+     {
+      "wert": "99.995 %",
+      "text": "SLA guarantee for zone-redundant Business Critical and Premium databases."
+     },
+     {
+      "wert": "3 copies",
+      "text": "Data is copied three times within a datacenter by default."
+     },
+     {
+      "wert": "On by default",
+      "text": "Transparent Data Encryption protects data at rest for every new database."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How does an elastic pool reduce costs for many lightly used databases?",
+    "opts": [
+     "Databases share one fixed set of resources, with busy ones borrowing from idle ones",
+     "Each database gets dedicated resources sized exactly for its own peak",
+     "Databases are automatically paused and deleted when unused for an hour",
+     "Databases are compressed so they need far less storage overall"
+    ],
+    "a": 0,
+    "why": "Pools let databases share resources at one price. Since peaks rarely coincide, the pool needs far less capacity than sizing each database separately."
+   },
+   {
+    "q": "What is the main feature of the Serverless option in the General Purpose tier?",
+    "opts": [
+     "It guarantees the highest availability SLA of any tier",
+     "It scales compute automatically and can pause when idle, billing only storage",
+     "It removes the need for a logical server entirely",
+     "It lets you download automatic backups as files"
+    ],
+    "a": 1,
+    "why": "Serverless databases scale compute automatically and by default pause after an hour of inactivity, so you pay only for storage while paused."
+   },
+   {
+    "q": "Which statement about Azure SQL Database backups is correct?",
+    "opts": [
+     "Long-term retention is on by default and keeps backups for one year",
+     "Automatic backups can be downloaded as files for use outside Azure",
+     "Point-in-time restore defaults to seven days and can be configured up to 35 days",
+     "Deleting a database immediately removes all of its backups"
+    ],
+    "a": 2,
+    "why": "Point-in-time restore defaults to seven days, configurable to 35. Long-term retention is off by default, and automatic backups cannot be downloaded."
+   },
+   {
+    "q": "When is SQL Server on an Azure Virtual Machine the better choice?",
+    "opts": [
+     "When you want Microsoft to handle all patching and backups",
+     "When you are building a brand-new cloud-first application quickly",
+     "When you want one person to manage as many databases as possible",
+     "When you need operating-system-level access or full control over the engine"
+    ],
+    "a": 3,
+    "why": "A VM gives OS-level access and full engine control, but you handle patching, backups, and failover yourself. Managed options suit hands-off needs."
+   }
+  ],
+  "h": "07ee27389668648c"
+ }
+}

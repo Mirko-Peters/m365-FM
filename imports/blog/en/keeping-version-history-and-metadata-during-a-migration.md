@@ -1,8 +1,8 @@
 ---
 title: "Keeping version history and metadata during a migration"
 summary: "Version history and metadata do not always survive a SharePoint migration unchanged. Learn what to check in the source, which Microsoft tools to evaluate, and how to test a pilot library first."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-05
 topics: [sharepoint-migration, sharepoint-managed-metadata, sharepoint-document-libraries]

@@ -1,0 +1,895 @@
+WEBVTT
+
+00:00:00.060 --> 00:00:05.800
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:06.580 --> 00:00:11.880
+Maksud yang tidak pernah Anda pikirkan, Anda telah menggunakan OpenID Connect lebih sering minggu ini daripada yang Anda sadari dan Anda tidak pernah tahu.
+
+00:00:12.100 --> 00:00:16.620
+Ia menjawab satu pertanyaan sederhana yang harus diajukan setiap aplikasi, yaitu siapa orang ini?
+
+00:00:17.180 --> 00:00:21.180
+Teknologi ini mendasari proses masuk Microsoft yang Anda lakukan setiap pagi dan telah ada selama bertahun.
+
+00:00:21.780 --> 00:00:27.660
+Ini adalah podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:27.660 --> 00:00:34.660
+Pada akhirnya, Anda akan melihat alur masuk lengkap dalam bahasa sederhana di mana ia muncul di Microsoft 365 dan Azure serta batasan umum yang sering ditemui orang.
+
+00:00:35.520 --> 00:00:40.260
+OpenID Connect adalah seperangkat aturan bersama yang memungkinkan satu aplikasi mencayai aplikasi lain untuk menginfirmasi identitas.
+
+00:00:40.540 --> 00:00:42.300
+Itulah keseluruhan idenya dan selebihnya hanya lebih detail.
+
+00:00:42.680 --> 00:00:48.680
+Ketika sebuah situs web menampilkan tombol masuk dengan Microsoft, ia menyerahkan tugas itu kepada Microsoft alih-alih meminta Anda membuat kata Sandy Lake.
+
+00:00:49.120 --> 00:00:53.160
+Aplikasi tersebut tidak pernah mengetahui kata Sandy Anda dan tidak perlu kena Microsoft yang menjamin identitas Anda.
+
+00:00:53.160 --> 00:00:57.480
+Tandar dalam konteks ini hanyalah kesepakatan yang dipilih banyak perusahaan untuk diikuti.
+
+00:00:58.040 --> 00:01:03.540
+Ini ide yang sama dengan pengisi dia ponsel yang memiliki bentuk staker yang sama, sehingga Anda tidak memerlukan kabar berbeda untuk setiap perangkat yang Anda milik.
+
+00:01:03.780 --> 00:01:09.160
+Ketika semua orang menyetujui aturan identitas, aplikasi yang dibuat oleh satu tim dapat memercayai proses masuk yang di tangannya tim lain.
+
+00:01:09.440 --> 00:01:13.340
+Kepercayaan itulah yang membuat semuanya berfungsi pada skala yang tidak bisa dikelola oleh satu perusahaan.
+
+00:01:13.340 --> 00:01:16.620
+Ada satu kalimat yang membuat sisa episode ini lebih mudah diikuti.
+
+00:01:17.380 --> 00:01:21.380
+O-out 2.0 menangani apa yang boleh Anda lakukan dan OpenID Connect menangani siapa Anda.
+
+00:01:22.340 --> 00:01:28.020
+Lagian besar kebingungan seputar identitas berasal dari pencampuran kedua tugas tersebut, jadi pisahkan keduanya dan sisanya akan terasa logis.
+
+00:01:28.460 --> 00:01:31.780
+Anda mungkin pernah mendengar istilah masuk tunggal single sign on sebelumnya, dan dari sini lah asalnya.
+
+00:01:32.820 --> 00:01:36.280
+Satu login dapat membawa Anda ke banyak aplikasi tanpa perlu mengasukkan kata Sandy berulangkan.
+
+00:01:36.680 --> 00:01:38.460
+Dua nama patut diketahui sebelum kita melanggar lebih jauh.
+
+00:01:38.460 --> 00:01:45.000
+Layanan yang memeriksa identitas Anda disebut penyedia identitas, dan aplikasi yang mempercayai pemeriksaan tersebut disebut pihak pengandalan Elying Party.
+
+00:01:45.420 --> 00:01:50.400
+Dalam dunia Microsoft, penyedia identitas adalah Microsoft, dan pihak pengandalan adalah aplikasi apapun yang sedang Anda masuki.
+
+00:01:50.760 --> 00:01:54.840
+Kedua peran tersebut muncul dalam setiap percakapan tentang topik ini, jadi layak untuk mempelajarinya.
+
+00:01:56.160 --> 00:01:58.180
+Bayangkan alat proyek yang diadopsi tim Anda bulan lalu.
+
+00:01:58.660 --> 00:02:01.600
+Alih-alih membuat satu login lagi, Anda cukup klik masuk dengan Microsoft dan depan masuk.
+
+00:02:01.840 --> 00:02:06.940
+Tidak ada yang mengirimi Anda surat konfirmasi, tidak ada yang meminta Anda memilih kata Sandy dengan angka dan simbol, dan tidak ada yang simbol.
+
+00:02:06.940 --> 00:02:08.760
+Dan tidak ada yang menyimpan salinan kredensial Anda.
+
+00:02:09.160 --> 00:02:13.780
+Kenyamanan kecil itu adalah permukaan dari mesin yang jauh lebih besar, dan mesin tersebut layak untuk dipahami.
+
+00:02:14.360 --> 00:02:17.120
+Kisah mengapa itu ada bermula dari standar berbeda yang muncul lebih dulu?
+
+00:02:18.220 --> 00:02:19.860
+Mengapa OAuth 2.0 saja tidak cukup?
+
+00:02:20.520 --> 00:02:23.920
+OAuth 2.0 muncul lebih dulu, dan tugasnya tidak pernah terkait dengan identitas.
+
+00:02:24.280 --> 00:02:30.060
+Itu memungkinkan aplikasi mengakses data Anda tanpa pernah memegang kata Sandy Anda, dan itu dilakukan dengan sesuatu yang disebut token akses.
+
+00:02:30.500 --> 00:02:34.320
+Anda bisa menganggap token tersebut sebagai surat izin, dengan angka kedalu warsah, dan tidak lebih dari itu.
+
+00:02:34.320 --> 00:02:37.820
+Itu menjaberkan apa yang boleh dilakukan aplikasi, dan tidak mengatakan apapun tentang seaman.
+
+00:02:38.220 --> 00:02:41.220
+Celah itu berubah menjadi masalah nyata begitu aplikasi mulai bermunculan.
+
+00:02:41.920 --> 00:02:47.580
+Setiap perusahaan yang ingin mengetahui identitas Anda, menambahkan versinya sendiri ke OAuth, dan versi-versi itu jarang sepakat satu sama lain.
+
+00:02:49.100 --> 00:02:53.440
+Beralih antar alat berarti harus masuk berulang kali, dan setiap aplikasi baru berarti kata Sandy lupakan.
+
+00:02:53.440 --> 00:02:59.660
+Orang akhirnya menggunakan kembali kata Sandy lemah yang sama di mana-mana, yang justru merupakan kebiasaan yang membuat satu pelanggaran menjadi sangat muruk.
+
+00:03:00.100 --> 00:03:04.460
+OpenID Connect memperbaikinya dengan menambahkan token kedua kepertukaran, dan yang satu ini memiliki satu tujuan.
+
+00:03:05.180 --> 00:03:09.900
+Token ID ada untuk membuktikan identitas Anda, sementara token akses tetap membawa apa yang diizinkan untuk Anda lakukan.
+
+00:03:10.420 --> 00:03:14.140
+Memisalkan kedua tugas itu adalah hal yang membuat masuk tunggal single sign-on berfungsi di banyak aplikasi.
+
+00:03:14.500 --> 00:03:19.060
+Sebuah aplikasi akhirnya bisa mengetahui identitas Anda tanpa berpura-pura surat izin adalah kartu identitas.
+
+00:03:19.760 --> 00:03:22.700
+Itu juga menyelesaikan bagian-bagian yang oleh OAuth dibiarkan diserahkan ke tiap perusahaan.
+
+00:03:22.700 --> 00:03:27.200
+Cakupan, skops, yang menjelaskan apa yang diminta oleh aplikasi menjadi konsisten di seluruh penyedia layanan.
+
+00:03:27.760 --> 00:03:32.060
+Penemuan, discovery yang memungkinkan aplikasi menemukan alamat penyedia layanan sendiri juga menjadi konsisten.
+
+00:03:32.700 --> 00:03:37.840
+Ketika semua orang mengikuti aturan yang sama, pengembang dapat berpindah antar penyedia tanpa harus mempelajari dasar-dasarnya setiap saat.
+
+00:03:38.320 --> 00:03:39.620
+Semua ini bukan sekadar pembendahan kecil.
+
+00:03:39.740 --> 00:03:45.280
+Sebelum standar ini, identitas dijahit bersama aplikasi demi aplikasi, dan setiap jahitan adalah tempat di mana sesuatu bisa rusak.
+
+00:03:45.820 --> 00:03:49.520
+Lapisan baru ini memberi semua orang satu cara bersama untuk mengajukan pertanyaan sederhana yang sama,
+
+00:03:49.680 --> 00:03:51.920
+dan konsistensi itulah yang membuat masuk sistem modern terasa mudah.
+
+00:03:52.700 --> 00:03:56.020
+Bagi Anda sebagai pengguna tiba dalam satu momen, dan itu dalam satu momen saat Anda mengeklik masuk.
+
+00:03:57.240 --> 00:03:58.640
+Yang sebenarnya terjadi saat Anda mengeklik masuk.
+
+00:03:59.120 --> 00:04:02.200
+Klik itu hanya butuh sekitar sedetik, tetapi ada banyak hal mengejutkan yang terjadi di dalamnya.
+
+00:04:02.720 --> 00:04:05.380
+Ikuti perjalanannya sekali, dan seluruh standar ini tidak lagi terasa absen.
+
+00:04:05.940 --> 00:04:10.820
+Aplikasi Anda mengarahkan Anda ke penyedia identitas dengan penanda kecil terlampir, dan penanda itu adalah kata open it.
+
+00:04:11.440 --> 00:04:15.900
+Ini adalah sinyal yang menyatakan bahwa aplikasi perlu mengetahui siapa orang ini, bukan hanya apa yang bisa mereka akses.
+
+00:04:16.360 --> 00:04:17.360
+Microsoft mengambil alih dari sana.
+
+00:04:17.820 --> 00:04:21.040
+Anda mengetik kata sandi di halaman Microsoft dan di halaman aplikasi.
+
+00:04:21.040 --> 00:04:24.920
+Dan jika organisasi Anda mewajibkan faktor kedua, pemeriksaan itu juga terjadi di sini.
+
+00:04:25.280 --> 00:04:26.160
+Aplikasi tidak menulisnya tanah.
+
+00:04:26.520 --> 00:04:30.740
+Setelah selesai, Microsoft mengembalikan Anda ke aplikasi dengan kode berumur pendek, bukan kredensial Anda.
+
+00:04:31.260 --> 00:04:33.380
+Aplikasi menukarkan kode tersebut dengan token di latar belak.
+
+00:04:33.860 --> 00:04:37.280
+Begitulah cara aplikasi mendapatkan bukti identitas Anda tanpa pernah menyentuh kata sandian.
+
+00:04:38.360 --> 00:04:40.860
+Dua nilai kecil disertakan untuk menjaga kejujuran pertukaran tersebut.
+
+00:04:41.440 --> 00:04:44.600
+Salah satunya adalah string acak yang disebut nonce, dan yang lainnya disebut state.
+
+00:04:44.600 --> 00:04:47.700
+Keduanya bertindak seperti nomor resi yang harus cocok saat kembali.
+
+00:04:48.420 --> 00:04:53.340
+Ketika angka-angka tersebut tidak cocok, aplikasi menolak responsnya, karena ketidakcocokan itu persis seperti tampilan serangan reply.
+
+00:04:54.140 --> 00:04:58.340
+Desain inilah alasan mengapa pelanggaran di satu situs web tidak bisa mengecorkan kata sandi Microsoft Anda.
+
+00:04:59.340 --> 00:05:05.080
+Aplikasi menyimpan token, dan token bisa dicabut, yang jauh lebih aman daripada kata sandi curian yang membuka segalanya sekaligus.
+
+00:05:05.080 --> 00:05:09.980
+Versi alur yang disarankan menambahkan satu perlindungan lagi, yang disebut PKCE.
+
+00:05:10.600 --> 00:05:15.820
+Ini menggunakan nilai acak yang disimpan aplikasi, lalu ditunjukkan nanti, jadi kode yang dicuri tidak berguna bagi siapapun yang mendapatkannya.
+
+00:05:16.300 --> 00:05:18.280
+Ada satu kenyamanan tenang lagi yang layak disebutkan.
+
+00:05:18.780 --> 00:05:24.640
+Penyedia menerbitkan daftar publik alamatnya sendiri dan aplikasi, bisa membaca daftar itu alih-alih melakukan hardcoding apapun ke dalam kodenya.
+
+00:05:25.160 --> 00:05:29.700
+Daftar itulah alasan mengapa pengembang bisa mengarahkan aplikasi ke Microsoft dan membiarkan sisanya berjalan secara otomatik.
+
+00:05:29.700 --> 00:05:33.080
+Itulah juga alasan mengapa berpindah penyediaan nanti tidak sesulit yang dibayangkan.
+
+00:05:33.080 --> 00:05:41.420
+Jika Microsoft merotasi kunci penanda tanganannya, yang dilakukan secara berkala, aplikasi bisa mengambil yang baru dari daftar yang sama tanpa perlu mengubah kode.
+
+00:05:42.440 --> 00:05:45.580
+Satu detail mudah terlewatkan dan itu menjelaskan banyak hal yang Anda lihat di layar.
+
+00:05:46.380 --> 00:05:49.660
+Semua ini terjadi melalui pengalihan, yang berarti Anda meninggalkan aplikasi secara kembali lagi.
+
+00:05:49.920 --> 00:05:53.580
+Loncatan kecil itu adalah alasan mengapa proses masuk terkadang menampilkan halaman Microsoft sesak.
+
+00:05:54.060 --> 00:05:58.640
+Itulah juga alasan mengapa aplikasi merlukan alamat pengembalan terdaftar agar kredensial Anda tidak dikirim ke tempat yang sak.
+
+00:05:58.640 --> 00:06:03.120
+Bukti kembali sebagai token, jadi langkah selanjutnya adalah membukanya dan melihat apa yang ada di dalamnya.
+
+00:06:03.900 --> 00:06:04.920
+Apa isi dari token ID tersebut?
+
+00:06:05.540 --> 00:06:10.340
+Token ID adalah paket kecil berisi fakta tentang Anda, dan formatnya memiliki nama yang terdengar lebih sulit dari aslinya.
+
+00:06:10.760 --> 00:06:14.800
+Itu disebut JSON Web Token, biasanya, disingkat menjadi JWT dan dibaca JOT.
+
+00:06:15.600 --> 00:06:19.100
+Yang Anda lihat adalah rangkaian huruf dan titik yang panjang, itulah sebabnya orang rasa terintimidasi.
+
+00:06:19.460 --> 00:06:20.660
+Isinya sederhana dan hanya sedikit.
+
+00:06:21.000 --> 00:06:22.760
+Menjadi menandatangani paket tersebut dengan kunci pribadi.
+
+00:06:22.760 --> 00:06:27.300
+Aplikasi apapun dapat memeriksa tanda tangan itu dengan kunci publik yang cocok sebelum mempercayai satu katok.
+
+00:06:27.620 --> 00:06:31.720
+Di dalamnya, Anda akan menemukan beberapa entri standar, dan masing-masing menjawab pertanyaan mendasak.
+
+00:06:32.160 --> 00:06:35.260
+Satu entri menyebutkan penerbit, yaitu penyedia yang membuat token tersebut sejak awal.
+
+00:06:36.460 --> 00:06:41.400
+Entri lain yang disebut SOP adalah pengenal unik untuk Anda, dan sengaja bukan alamat email atau nama Anda.
+
+00:06:42.140 --> 00:06:44.760
+Entri lain menyebutkan audiens, yaitu aplikasi yang dituju oleh token tersebut.
+
+00:06:44.760 --> 00:06:47.780
+Token yang dimaksudkan untuk satu aplikasi tidak dapat digunakan kembali secara diam-nip.
+
+00:06:47.980 --> 00:06:50.020
+Entri terakhir itu adalah detail kecil dengan tugas yang besar.
+
+00:06:50.020 --> 00:06:52.880
+Hal ini mencegah token yang valid digunakan di tempat yang tidak seharusnya,
+
+00:06:53.380 --> 00:06:54.700
+selebihnya berkaitan dengan waktu dan konteks.
+
+00:06:55.260 --> 00:06:56.960
+Satu entry menyatakan kapan token kedalu warsa,
+
+00:06:57.080 --> 00:06:58.680
+satu menyatakan kapan token diterbitkan,
+
+00:06:58.760 --> 00:07:00.220
+dan satu lagi menyatakan kapan Anda benar-benar masuk.
+
+00:07:00.680 --> 00:07:02.060
+Launcher dari sebelumnya juga muncul di sini.
+
+00:07:02.620 --> 00:07:06.040
+Begitlah cara aplikasi mengonfirmasi bahwa token ini memiliki proses masuk yang dimulai, dan bukan yang lain.
+
+00:07:06.820 --> 00:07:08.880
+Aplikasi yang mereka semua ini sedang melakukan pekerjaan nyata.
+
+00:07:09.400 --> 00:07:11.600
+Dari sisi layar Anda sepertinya tidak terjadi apa-apa sama sekali.
+
+00:07:12.060 --> 00:07:14.340
+Penanda tanganan adalah hal yang mengubah ini dari sekadar catatan dicerib.
+
+00:07:14.340 --> 00:07:18.100
+Tanpa tanda tangan, token ID hanyalah selembar kertas yang bisa ditulis siapa saja.
+
+00:07:18.880 --> 00:07:21.580
+Aplikasi tidak akan memiliki cara untuk membedakan yang asli dari yang palsu.
+
+00:07:21.840 --> 00:07:23.980
+Bagian yang jujur adalah bahwa aplikasi harus tetap memeriksa.
+
+00:07:24.520 --> 00:07:25.940
+Token yang tiba dan langsung dipercaya,
+
+00:07:26.400 --> 00:07:29.140
+tanpa pemeriksaan tersebut hanyalah rangkaian karakter yang tampak meyakinkan.
+
+00:07:29.540 --> 00:07:32.480
+Kesalahan itu muncul dalam sistem nyata jauh lebih sering daripada yang Anda bayangkan.
+
+00:07:33.000 --> 00:07:36.020
+Itulah salah satu alasan tim keamanan merasa gugup dengan kode masuk kebuatan sendiri.
+
+00:07:36.560 --> 00:07:39.200
+Ada batasan yang perlu disebutkan di sini, karena hal itu menjaga ekspektasi tetap.
+
+00:07:39.200 --> 00:07:41.380
+Token ID memberitahu aplikasi siapa Anda.
+
+00:07:41.680 --> 00:07:44.980
+Token itu tidak memiliki opini tentang apakah Anda melihat catatan tertentu atau mengklik tombol.
+
+00:07:45.420 --> 00:07:47.720
+Aplikasi tetap harus membuat keputusan itu sendiri,
+
+00:07:48.020 --> 00:07:50.520
+dengan menggunakan identitas yang diberikan sebagai titik awal.
+
+00:07:51.100 --> 00:07:54.000
+Disinilah alat Microsoft yang sudah Anda buka setiap hari mulai berperan.
+
+00:07:55.380 --> 00:07:57.480
+Di mana ini muncul di Microsoft 365 dan Azure,
+
+00:07:57.840 --> 00:08:00.080
+layanan identitas Microsoft disebut Microsoft Enter ID,
+
+00:08:00.260 --> 00:08:03.520
+dan kebanyakan orang masih mengenanya dengan nama-lamanya Azure Active Directory.
+
+00:08:05.120 --> 00:08:08.240
+Microsoft mengumumkan perubahan nama itu pada 11 Juli 2023,
+
+00:08:08.240 --> 00:08:11.040
+dan nama berubah sementara perilaku dasarnya tetap sama.
+
+00:08:11.880 --> 00:08:13.800
+Jika proses masuk Anda berfungsi sebelum tanggal tersebut,
+
+00:08:13.900 --> 00:08:14.600
+cara kerjanya tetap sama.
+
+00:08:15.100 --> 00:08:18.300
+Itulah sebabnya nama-lama masih sering muncul dalam artikel dan lowongan terjelam.
+
+00:08:19.100 --> 00:08:21.200
+Layanan dibalik Enter ID menggunakan OpenID Connect,
+
+00:08:21.320 --> 00:08:23.200
+dan itulah hubungan yang perlu diingat.
+
+00:08:23.800 --> 00:08:27.560
+Artinya, mesin yang sama mendukung tombol masuk dengan Microsoft di situs web acak manapun.
+
+00:08:28.600 --> 00:08:32.020
+Mesin yang sama itulah yang membuat Anda masuk ke Teams, SharePoint, dan OneDrive.
+
+00:08:32.780 --> 00:08:33.900
+Anda masuk sekali di pagi hari,
+
+00:08:34.120 --> 00:08:36.740
+dan setiap perangkat tersebut menerima satu proses masuk itu sepanjang hari.
+
+00:08:36.740 --> 00:08:39.860
+Dari sisi Anda, terasa soal aplikasi sudah mengenal Anda,
+
+00:08:40.060 --> 00:08:43.000
+dan dibalik perasaan itu, standar inilah yang bekerja secara diam-diam.
+
+00:08:43.480 --> 00:08:45.020
+Itulah akses masuk tunggal, SSO,
+
+00:08:45.100 --> 00:08:47.740
+dan ini berfungsi karena penyedia dapat menggunakan kembali sesi yang sudah dipercaya.
+
+00:08:48.300 --> 00:08:50.740
+Organisasi Anda juga mendapatkan bagian pribadi dari sistem ini,
+
+00:08:51.040 --> 00:08:51.820
+yang disebut penyewa,
+
+00:08:52.060 --> 00:08:53.980
+dengan dan ia yang memutuskan siapa yang boleh masuk.
+
+00:08:54.500 --> 00:08:56.540
+Sebuah aplikasi dapat diarahkan hanya ke organisasi Anda,
+
+00:08:56.700 --> 00:08:57.460
+ke organisasi manapun,
+
+00:08:57.660 --> 00:08:58.800
+atau ke akun Microsoft pribadi,
+
+00:08:58.940 --> 00:09:00.420
+tergantung untuk siapa aplikasi itu dibuat.
+
+00:09:00.420 --> 00:09:04.360
+Satu pengaturan itulah alasan mengapa aplikasi kerja dapat membatasi orang luar,
+
+00:09:04.440 --> 00:09:06.900
+sementara aplikasi konsumen dapat menyambut siapapun dengan akun Microsoft.
+
+00:09:07.380 --> 00:09:10.080
+Hal ini menjangkau lebih jauh daripada halaman masuk dan pembelajaran mendengarnya.
+
+00:09:10.780 --> 00:09:12.100
+Jika Anda membangun situs Power Pages,
+
+00:09:12.260 --> 00:09:14.220
+Anda bisa menghubungkan OpenID Connect dengan Enter ID,
+
+00:09:14.380 --> 00:09:16.140
+dan membiarkan pengunjung menggunakan login kerja mereka.
+
+00:09:17.380 --> 00:09:18.860
+Konektor custom bekerja dengan cara yang sama,
+
+00:09:19.020 --> 00:09:21.820
+sehingga aplikasi yang Anda bangun dapat mempercayai identitas organisasi Anda
+
+00:09:21.820 --> 00:09:23.200
+tanpa Anda perlu menulis ke identitas sendiri.
+
+00:09:23.200 --> 00:09:25.640
+Bagi pembuat yang belum pernah menyentuh autentikasi,
+
+00:09:25.740 --> 00:09:26.800
+itu adalah jalan pintas yang nyata.
+
+00:09:27.220 --> 00:09:29.220
+Bagian tersulit dalam membangun aplikasi seringkali adalah
+
+00:09:29.220 --> 00:09:30.560
+bagi membuktikan siapa pengguna sebenarnya.
+
+00:09:31.080 --> 00:09:32.800
+Semua ini tidak mengharuskan Anda menjadi pengembang,
+
+00:09:32.960 --> 00:09:34.580
+dan tidak meminta Anda untuk mengelola apapun.
+
+00:09:34.780 --> 00:09:35.620
+Semuanya sudah berjalan,
+
+00:09:35.860 --> 00:09:38.140
+dan hal paling berguna yang bisa Anda lakukan adalah mengenalinya.
+
+00:09:38.560 --> 00:09:39.820
+Setelah Anda bisa menyebutkan namanya,
+
+00:09:39.980 --> 00:09:41.900
+saat proses masuk berperilaku aneh di kemudian hari,
+
+00:09:42.000 --> 00:09:43.560
+setidaknya Anda tahu lapisan mana yang harus diperiksa.
+
+00:09:43.560 --> 00:09:45.220
+Satu catatan jujur sebelum kita lanjut,
+
+00:09:45.340 --> 00:09:48.120
+OpenID Connect adalah satu lapisan di dalam proses masuk Microsoft,
+
+00:09:48.500 --> 00:09:50.100
+dan banyak bagian lain berada di sekitarnya,
+
+00:09:50.100 --> 00:09:52.820
+termasuk perintah multifaktor, aturan perangkat, dan lisensi.
+
+00:09:53.660 --> 00:09:56.100
+Standar ini menangani identitas dan tidak menangani semuanya,
+
+00:09:56.240 --> 00:09:57.940
+jadi anggaplah ini sebagai satu bagian penting,
+
+00:09:58.160 --> 00:09:59.200
+bukan keseluruhan mesin.
+
+00:10:00.460 --> 00:10:01.320
+Karena ini ada di mana-mana.
+
+00:10:02.840 --> 00:10:03.960
+Salahnya yang dilakukan orang-orang,
+
+00:10:04.080 --> 00:10:04.960
+dan batasan-batasan yang sebenarnya.
+
+00:10:05.460 --> 00:10:07.760
+Pasaran pertama adalah memperlakukan token ID sebagai kunci.
+
+00:10:08.220 --> 00:10:10.480
+Token itu hanya membuktikan siapa Anda dan tidak memberikan hak apapun,
+
+00:10:10.480 --> 00:10:12.760
+jadi aplikasi yang mengandalkannya untuk pelajinan telah keliru.
+
+00:10:12.900 --> 00:10:13.940
+Membedakan kedua token tersebut.
+
+00:10:14.360 --> 00:10:15.520
+Token akses membuka pintu,
+
+00:10:15.620 --> 00:10:17.580
+sementara token ID adalah yang menyebutkan nama Anda.
+
+00:10:18.160 --> 00:10:19.820
+Mencampur adukannya terasa tidak berbahaya
+
+00:10:19.820 --> 00:10:22.540
+dalam demo cepat namun menjadi celah nyata saat aplikasi terhubung ke internet.
+
+00:10:22.820 --> 00:10:25.140
+Kesalahan kedua adalah menerima token ID tanpa memeriksanya terlebih.
+
+00:10:25.520 --> 00:10:27.200
+Itu seperti membiarkan seseorang masuk ke gedung,
+
+00:10:27.440 --> 00:10:29.260
+hanya karena mereka memberikan catatan bahwa mereka bekerja di sana.
+
+00:10:29.600 --> 00:10:31.740
+Tanda tangan dan entry standar semuanya dapat diperiksa,
+
+00:10:32.040 --> 00:10:32.920
+dan melewatkan langkah itu,
+
+00:10:33.280 --> 00:10:34.920
+mengubah jaminan kuat menjadi sekadar tebakan.
+
+00:10:35.640 --> 00:10:37.480
+Banyak aplikasi menerima token dan langsung meluaskannya
+
+00:10:37.480 --> 00:10:39.060
+karena pustaka membuatnya tanpa otomatis,
+
+00:10:39.540 --> 00:10:41.320
+pemeriksaan itu diam-diam tidak pernah dilakukan sejak awal.
+
+00:10:41.780 --> 00:10:43.840
+Kesalahan ketiga adalah menggunakan OpenID Connect
+
+00:10:43.840 --> 00:10:44.800
+saat tidak ada orang yang terlibat.
+
+00:10:44.800 --> 00:10:47.620
+Saat dua server harus berkomunikasi tanpa kehadiran manusia,
+
+00:10:47.740 --> 00:10:49.520
+OpenID Connect bukanlah alat yang tepat.
+
+00:10:50.040 --> 00:10:52.340
+Pilihan yang tepat adalah alur kredensial klien O-out.
+
+00:10:52.700 --> 00:10:53.540
+Ini adalah kesaran umum,
+
+00:10:53.740 --> 00:10:56.100
+karena kedua protokol tampak hampir identik di permukaan.
+
+00:10:57.040 --> 00:10:59.580
+Perbedaannya baru terlihat saat Anda bertanya siapa yang sedang masuk.
+
+00:11:00.720 --> 00:11:02.300
+Jika jawaban jujurnya adalah tidak ada,
+
+00:11:02.460 --> 00:11:03.700
+maka Anda menggunakan standar yang salah.
+
+00:11:04.320 --> 00:11:06.380
+Kesalahan keempat adalah menggunakan alur lama
+
+00:11:06.380 --> 00:11:07.980
+yang sudah ditinggalkan dunia modern.
+
+00:11:08.940 --> 00:11:10.720
+Alur implisit ada terutama untuk kasus
+
+00:11:10.720 --> 00:11:12.680
+yang tidak dapat menggunakan jalur yang direkomendasikan.
+
+00:11:12.680 --> 00:11:15.060
+Cara tersebut adalah alur kode otorisasi
+
+00:11:15.060 --> 00:11:17.000
+dengan tambahan keamanan yang disebut PKCE.
+
+00:11:17.560 --> 00:11:19.100
+Tutorial yang masih mengajarkan cara lama
+
+00:11:19.100 --> 00:11:20.940
+biasanya merupakan tanda bahwa tutorial tersebut sudah kena.
+
+00:11:21.300 --> 00:11:23.500
+Mengikutinya dapat membuat aplikasi menjadi lemah dari yang seharusnya.
+
+00:11:23.760 --> 00:11:24.660
+Lalu batasan-batasan nyata,
+
+00:11:24.760 --> 00:11:26.100
+dan itu lebih penting daripada kesalahan-kesalahan.
+
+00:11:26.640 --> 00:11:28.040
+OpenID Connect tidak memutuskan
+
+00:11:28.040 --> 00:11:29.560
+apa yang bisa Anda lakukan setelah masuk
+
+00:11:29.560 --> 00:11:31.820
+dan tidak memberi tahu cara membuktikan identitas Anda.
+
+00:11:32.460 --> 00:11:34.000
+Ia membawa identitas antar sistem
+
+00:11:34.000 --> 00:11:35.540
+dan aturan yang mengatur akses
+
+00:11:35.540 --> 00:11:36.940
+ada di tempat lain sepenuhnya.
+
+00:11:37.800 --> 00:11:40.000
+Mengharapkan standar ini untuk menangani izin ibarat
+
+00:11:40.000 --> 00:11:42.480
+mengharapkan paspor bisa membuka setiap pintu di negara tersebut.
+
+00:11:42.800 --> 00:11:43.580
+Ini juga bukan sihir,
+
+00:11:43.720 --> 00:11:44.660
+karena ini adalah perjanjian.
+
+00:11:44.880 --> 00:11:47.260
+Dan perjanjian hanya berlaku jika kedua belah pihak mematuhinya.
+
+00:11:47.720 --> 00:11:49.140
+Penyedi yang menandatangani dengan ceroboh
+
+00:11:49.140 --> 00:11:50.720
+atau aplikasi yang tidak memeriksa apapun
+
+00:11:50.720 --> 00:11:52.580
+bisa mengubah standar yang baik menjadi pintu yang lemah.
+
+00:11:53.080 --> 00:11:55.020
+Tidak ada protokol yang bisa memperbaikinya dari dalam,
+
+00:11:55.160 --> 00:11:56.900
+itulah mengapa detail lebih penting daripada namanya.
+
+00:11:57.380 --> 00:11:58.860
+Standar ini memberi Anda fondasi yang kuat
+
+00:11:58.860 --> 00:12:01.020
+dan bangunan tetap bergantung pada seberapa hati-hati
+
+00:12:01.020 --> 00:12:02.340
+setiap pihak membangun di atasnya.
+
+00:12:02.820 --> 00:12:04.020
+Setelah Anda melihat batasan tersebut,
+
+00:12:04.020 --> 00:12:05.760
+lebih mudah untuk memahami mengapa standar ini menang
+
+00:12:05.760 --> 00:12:07.580
+dibandingkan cara lama dalam melakukan pekerjaan yang sama.
+
+00:12:07.580 --> 00:12:09.520
+Bagaimana perbandingannya dengan cara yang lama?
+
+00:12:10.140 --> 00:12:11.480
+Cara lama tersebut adalah Samel
+
+00:12:11.480 --> 00:12:13.860
+dan ia mengejar tujuan yang sama dengan perangkat yang sangat berbeda.
+
+00:12:14.280 --> 00:12:16.100
+Ia juga mengalih dayakan masuk ke penyedia terpercaya
+
+00:12:16.100 --> 00:12:19.200
+dan juga memungkinkan satu login membawa Anda ke berbagai aplikasi.
+
+00:12:19.780 --> 00:12:20.740
+Perbedaannya terletak mesin.
+
+00:12:21.140 --> 00:12:23.340
+Samel ditulis dalam XML yang lebih berat untuk digunakan.
+
+00:12:24.060 --> 00:12:26.060
+Samel dibangun terutama untuk halaman web
+
+00:12:26.060 --> 00:12:28.100
+di era sebelum ponsel dan aplikasi menguasai dunia.
+
+00:12:28.360 --> 00:12:31.020
+Open ID Connect lebih ringan dan dibangun di atas JSON
+
+00:12:31.020 --> 00:12:33.980
+format yang lebih mudah dibaca dan ditulis oleh perangkat lunak modern.
+
+00:12:33.980 --> 00:12:37.120
+Itulah sebabnya ia bekerja dengan baik di aplikasi seluler
+
+00:12:37.120 --> 00:12:38.700
+atau alat desktop seperti halnya di Prambet.
+
+00:12:39.380 --> 00:12:41.360
+Open ID Connect juga memberikan token akses bersama
+
+00:12:41.360 --> 00:12:43.780
+dengan bukti identitas sehingga satu pertukaran mencakup identitas Anda
+
+00:12:43.780 --> 00:12:44.900
+dan apa yang bisa Anda akses.
+
+00:12:45.600 --> 00:12:47.260
+Samel tidak pernah dibangun untuk tugas kedua itu.
+
+00:12:47.620 --> 00:12:49.540
+Itulah sebabnya Samel mulai terasa tidak cocok
+
+00:12:49.540 --> 00:12:51.020
+setelah API menjadi pusat dari segalanya.
+
+00:12:51.560 --> 00:12:52.260
+Samel belum hilang
+
+00:12:52.260 --> 00:12:54.940
+dan banyak organisasi besar masih menggunakannya untuk sistem lama.
+
+00:12:55.540 --> 00:12:57.020
+Open ID Connect adalah standar baru
+
+00:12:57.020 --> 00:12:58.680
+dan inilah yang kemungkinan besar akan Anda temui
+
+00:12:58.680 --> 00:12:59.920
+pada sistem yang dibangun dekade ini.
+
+00:13:00.360 --> 00:13:01.520
+Mengetahui keduanya akan membantu
+
+00:13:01.520 --> 00:13:03.720
+karena Anda akan menemui masing-masing tergantung di mana Anda bekerja.
+
+00:13:04.020 --> 00:13:05.360
+Jika Anda pindah antar perusahaan,
+
+00:13:05.420 --> 00:13:06.660
+Anda mungkin menemukan satu perusahaan
+
+00:13:06.660 --> 00:13:07.900
+yang menggunakan Samel di bagian dalam
+
+00:13:07.900 --> 00:13:09.160
+dan Open ID Connect di bagian luar
+
+00:13:09.160 --> 00:13:10.440
+dan Open ID Connect itu sangatlah wajar.
+
+00:13:10.680 --> 00:13:11.580
+Poin praktisnya sederhana.
+
+00:13:12.280 --> 00:13:14.620
+Saat Anda melihat Samel, Anda melihat masa lalu yang masih bertahan
+
+00:13:14.620 --> 00:13:16.060
+dan saat melihat Open ID Connect,
+
+00:13:16.200 --> 00:13:17.740
+Anda melihat standar untuk masa depan.
+
+00:13:18.140 --> 00:13:19.500
+Jadi mari kita bawa ini kembali ke hari Anda
+
+00:13:19.500 --> 00:13:20.460
+dan apa artinya, apa artinya,
+
+00:13:20.560 --> 00:13:21.900
+apa arti hal ini bagi pekerjaan Anda sendiri.
+
+00:13:22.280 --> 00:13:23.520
+Anda tidak perlu membangun semua ini
+
+00:13:23.520 --> 00:13:24.660
+untuk mendapatkan manfaatnya
+
+00:13:24.660 --> 00:13:26.440
+dan itulah bagian yang paling membebaskan dari keseluruhan.
+
+00:13:31.520 --> 00:13:34.180
+Ketika proses masuk terasa sangat tidak terlihat,
+
+00:13:34.280 --> 00:13:36.420
+itu biasanya pertanda bahwa sistem tersebut melakukan tugasnya dengan
+
+00:13:36.420 --> 00:13:37.920
+intinya adalah agar tidak menghambat Anda.
+
+00:13:38.340 --> 00:13:39.720
+Versi singkatnya layak untuk Anda ingat?
+
+00:13:40.680 --> 00:13:41.700
+Satu pertanyaan itu siapa?
+
+00:13:42.300 --> 00:13:44.300
+Dan satu token yaitu ID token yang menjawabnya.
+
+00:13:44.860 --> 00:13:46.640
+Satu alur membawa jawaban itu antar sistem
+
+00:13:46.640 --> 00:13:48.420
+dan satu tempat ia berada di dunia Anda,
+
+00:13:48.640 --> 00:13:49.780
+yaitu Microsoft EntraID.
+
+00:13:50.320 --> 00:13:51.400
+Jika Anda tidak ingat apapun,
+
+00:13:51.760 --> 00:13:53.780
+ingatlah bahwa standar ini adalah cara untuk menjawab
+
+00:13:53.780 --> 00:13:54.880
+satu pertanyaan sederhana aman.
+
+00:13:55.420 --> 00:13:57.760
+Standar ini melakukan yang berulang kali antar sistem yang belum saling mengat.
+
+00:13:58.100 --> 00:13:59.640
+Hal itu lebih penting daripada yang terlihat
+
+00:13:59.640 --> 00:14:01.420
+karena kita memberikan identitas kita ke perangkat
+
+00:14:01.420 --> 00:14:03.360
+lunak puluhan kali sehari tanpa berpikir panjang.
+
+00:14:03.960 --> 00:14:05.100
+Setelah Anda bisa melihat mesinnya,
+
+00:14:05.200 --> 00:14:07.040
+Anda mulai menyadari di mana letak keunggulan kelemahan.
+
+00:14:07.600 --> 00:14:09.500
+Kesadaran itulah awal dari pemahaman yang sesungguhnya.
+
+00:14:10.020 --> 00:14:11.640
+Anda tidak perlu menjadi pakar identitas
+
+00:14:11.640 --> 00:14:13.180
+untuk mengajukan pertanyaan yang lebih baik
+
+00:14:13.180 --> 00:14:15.180
+saat lain kali ada sesuatu yang terasakan jelasan masuk.
+
+00:14:15.380 --> 00:14:16.040
+Ini ada satu pertanyaan.
+
+00:14:25.960 --> 00:14:26.700
+Untuk dirimungkan setelah ini.
+
+00:14:27.340 --> 00:14:29.120
+Dalam pekerjaan sendiri, apakah Anda merupakan proses?

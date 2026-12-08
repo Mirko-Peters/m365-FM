@@ -1,0 +1,652 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:06.780
+Welkom bij de M365 FM podcast, waar we de mensen, ideeën en technologieën verkennen die de toekomst van werk vormgeven.
+
+00:00:07.000 --> 00:00:09.540
+Waarom Real-Time Analytics ingewikkelder klinkt dan het is.
+
+00:00:09.740 --> 00:00:13.880
+Real-Time Analytics klinkt als een taak voor een data-engineer, maar het idee erachter is simpel.
+
+00:00:14.080 --> 00:00:18.340
+In plaats van te wachten op het rapport van morgenochtend, reageren je systemen op wat er nu gebeurt.
+
+00:00:18.640 --> 00:00:22.760
+Microsoft heeft dat idee in Fabric ingebouwd als een set tools genaamd Real-Time Intelligence,
+
+00:00:23.060 --> 00:00:25.520
+waarbij de onderdelen als een estafette op elkaar aansluiten.
+
+00:00:25.520 --> 00:00:31.380
+Een signaal komt binnen, iets schoont het op, een database slaat het op, een dashboard toont het en een regel bepaalt wat er daarna moet gebeuren.
+
+00:00:31.560 --> 00:00:35.740
+Het meeste van de configuratie is drag-and-drop, dus je hoeft geen ontwikkelaar te zijn om het te volgen.
+
+00:00:35.920 --> 00:00:41.680
+Aan het eind weet je wat elk onderdeel doet, waar het in het echte werk voorkomt en wat de eerlijke kosten zijn die niemand vooraf benoemt.
+
+00:00:41.840 --> 00:00:43.240
+Beide woorden dragen gewicht.
+
+00:00:43.460 --> 00:00:50.180
+Real-Time suggereert data die sneller voorbij vliegt dan je kunt lezen en Analytics suggereert dashboards, formules en iemand met een statistiek diploma.
+
+00:00:50.520 --> 00:00:55.200
+Combineer ze en de meeste van ons gaan ervan uit dat het hele gebeuren thuis hoort bij teams met een dataspecialist in dienst.
+
+00:00:55.200 --> 00:00:56.840
+De naam verbergt een simpel idee.
+
+00:00:57.040 --> 00:01:02.440
+Een gepland rapport vertelt je wat er al is gebeurd, terwijl een real-time systeem reageert op een gebeurtenis terwijl je er nog iets aan kunt doen.
+
+00:01:02.640 --> 00:01:03.780
+Dat is de hele verschuiving.
+
+00:01:03.980 --> 00:01:08.080
+In Microsoft Fabric gaat deze verzameling tools door het leven onder de naam Real-Time Intelligence.
+
+00:01:08.280 --> 00:01:13.420
+Je zult de term Real-Time Analytics nog steeds in alle artikelen en in het Fabric-menu zien, en het betekent hetzelfde.
+
+00:01:13.700 --> 00:01:20.440
+Microsoft omschrijft het als een end-to-end manier om te reageren op gebeurtenissen zodra ze plaatsvinden, data te verwerken die blijft stromen en laks te analyseren.
+
+00:01:20.440 --> 00:01:27.180
+Het onderwerp is dus kleiner dan het label. Je hoeft slechts een handvol onderdelen en hun functies te kennen, en de rest begint aan te voelen als loodgieterswerk.
+
+00:01:27.380 --> 00:01:29.060
+Wat Real-Time hier eigenlijk betekent.
+
+00:01:29.220 --> 00:01:32.740
+De snelste manier om dit te begrijpen is door twee versies van dezelfde vraag te vergelijken.
+
+00:01:32.960 --> 00:01:35.880
+Stel je een winkelmanager voor die wil weten hoe de verkoop vandaag verloopt.
+
+00:01:36.040 --> 00:01:40.500
+Een gepland rapport beantwoordt dat de volgende ochtend om 9 uur, nadat de cijfers s'nacht zijn verzameld.
+
+00:01:40.640 --> 00:01:46.560
+Een real-time systeem beantwoordt dit terwijl de winkel nog open is, zodat de manager voorraad kan verplaatsen of een prijs kan aanpassen voordat de dag eindigt.
+
+00:01:46.560 --> 00:01:48.740
+Microsoft maakt een punt dat mensen verrast.
+
+00:01:48.900 --> 00:01:52.920
+Hoewel de tools de naam Real-Time dragen, hoeft je data niet in een enorme stroom aan te komen.
+
+00:01:53.160 --> 00:01:56.660
+Wat telt is dat het systeem reageert op gebeurtenissen in plaats van te wachten op een planning.
+
+00:01:56.860 --> 00:02:02.700
+Een fabrieksensor die elke paar minuten een melding geeft is een perfect voorbeeld, omdat de waarde voortkomt uit de trigger in plaats van de snelheid.
+
+00:02:02.920 --> 00:02:05.660
+Dan is er nog de vraag hoe snel Real-Time nu eigenlijk is.
+
+00:02:05.660 --> 00:02:12.040
+In de praktijk betekent Real-Time meestal minder dan een seconde en staat near Real-Time voor ergens tussen een paar seconden en een paar minuten.
+
+00:02:12.240 --> 00:02:15.300
+Voor de meeste zakelijke beslissingen is near Real-Time meer dan voldoende.
+
+00:02:15.300 --> 00:02:20.800
+Je hoeft zelden binnen een halve seconde van een probleem te weten en het is bijna altijd nuttig om het voor het einde van de dag te weten.
+
+00:02:21.060 --> 00:02:24.260
+Dat verschil is belangrijk om te onthouden, want daar begint vaak de verwarring.
+
+00:02:24.480 --> 00:02:30.560
+Bij Real-Time denken mensen aan een beursvloer, terwijl het in werkelijkheid vaak gaat om een magazijn, een bezorgroute of een machine op de werkvloer.
+
+00:02:30.700 --> 00:02:35.220
+De trigger is het belangrijkste onderdeel en als je het zo bekijkt worden de rest van de tools veel duidelijker.
+
+00:02:35.420 --> 00:02:39.960
+Die kloof tussen een gepland antwoord en een live antwoord is de hele reden dat deze workload in Fabric bestaat.
+
+00:02:40.140 --> 00:02:43.260
+De bouwstenen die je in elke Fabric Real-Time opstelling zult tegenkomen.
+
+00:02:43.260 --> 00:02:48.400
+Er zijn vijf onderdelen die het waard zijn om te kennen en je kunt ze zien als een estafette race waarbij iedereen iets doorgeeft aan de volgende.
+
+00:02:48.600 --> 00:02:50.100
+Als eerste is er de Real-Time Hub.
+
+00:02:50.220 --> 00:02:54.760
+Dit is een katalogus van streaming data voor je hele organisatie die automatisch bij elke Fabric tenant wordt geleverd.
+
+00:02:54.880 --> 00:02:57.380
+Er hoeft niets te worden ingeschakeld en niets te worden geïnstalleerd.
+
+00:02:57.540 --> 00:03:02.080
+Dus als er ergens in je bedrijf een stream bestaat, is de hub de plek waar je deze vindt en beslist wat je ermee doet.
+
+00:03:02.300 --> 00:03:08.040
+Daarna volgt de eventstream, die fungeert als de leiding die events uit een bron haalt, opschont en doorstuurt naar de juiste plek.
+
+00:03:08.040 --> 00:03:10.200
+Je bouwt dit door vakken op een canvas te slepen.
+
+00:03:10.360 --> 00:03:16.040
+Je kunt ruisfilteren, velden hernoemen en aanpassen, events groeperen in tijdsvensters of twee streams samenvoegen.
+
+00:03:16.200 --> 00:03:18.620
+Als je liever code schrijft, is er een SQL-optie.
+
+00:03:18.900 --> 00:03:22.060
+En als je team al met Kafka werkt, spreekt een eventstream ook die taal.
+
+00:03:22.220 --> 00:03:27.760
+Het derde onderdeel is het eventhouse waar je data wordt opgeslagen en waarin je een zogenaamde KQL-database aanmaakt.
+
+00:03:28.100 --> 00:03:32.040
+Microsoft omschrijft het zelf zodat een eventhouse miljarden events in seconden kan doorzoeken...
+
+00:03:32.040 --> 00:03:36.420
+...en dat doet het door data automatisch te ordenen op basis van het tijdstip van aankomst.
+
+00:03:36.580 --> 00:03:43.420
+De querytaal heet KQL, kort voor Custo Query Language, en het is geen SQL, wat mensen soms in verwarring brengt totdat ze eraan gewend zijn.
+
+00:03:43.600 --> 00:03:47.400
+Copilot kan op basis van een eenvoudig verzoek in mensentaal een eerste query voor je schrijven.
+
+00:03:47.620 --> 00:03:51.460
+Daarna volgt het scherm, wat staat voor Realtime Dashboards en Power BI-rapporten.
+
+00:03:51.600 --> 00:03:56.040
+Een Realtime Dashboard kan continu verversen via een timer of alleen wanneer jij erom vraagt...
+
+00:03:56.040 --> 00:04:00.260
+...en het biedt het team een gedeeldbeeld van wat er gebeurt zonder dat iemand een spreadsheet hoeft bij te werken.
+
+00:04:00.260 --> 00:04:03.880
+Als laatste is er Fabric Activator en dit is het onderdeel dat actie onderneemt.
+
+00:04:04.080 --> 00:04:08.420
+Activator houdt uw gegevens in de gaten zonder code en wanneer aan een door u ingestelde regel wordt voldaan, wordt deze geactiveerd.
+
+00:04:08.580 --> 00:04:12.700
+Voor eenvoudige regels bij streaming gegevens meet Microsoft de vertraging in fracties van een seconde.
+
+00:04:12.840 --> 00:04:16.220
+Het kan een teams bericht of e-mail sturen of een Power Automate Flow starten.
+
+00:04:16.380 --> 00:04:19.760
+U zult ze niet alle vijf op de eerste dag gebruiken en u hoeft ze niet uit het hoofd te leren.
+
+00:04:19.960 --> 00:04:25.460
+Het punt is dat ze naadloos op elkaar aansluiten en het volgende deel laat zien hoe één waarde van een sensor op uw scherm belandt.
+
+00:04:25.580 --> 00:04:28.020
+Laten we één enkele waarde door het hele systeem volgen.
+
+00:04:28.020 --> 00:04:34.360
+Het voorbeeld is een medicijnzending in een koelketen waar temperatuur belangrijk is en er komt een waarde binnen van een sensor in de doos.
+
+00:04:34.540 --> 00:04:35.880
+De meting begint bij een bron.
+
+00:04:36.140 --> 00:04:43.920
+Dit kan een Azure Event Hub stream zijn, een IoT Hub, een database change feed die elke wijziging in een rij rapporteert of een aangepaste app die gegevens naar een Fabric eindpunt stuurt.
+
+00:04:44.140 --> 00:04:50.360
+Fabric ondersteunt een lange lijst hiervan, van Kafka clusters tot Amazon, Kinesis, Google Pub, SAP en zelfs live weergegevens.
+
+00:04:50.560 --> 00:04:51.800
+In de real-time hub kiest u er een.
+
+00:04:52.020 --> 00:04:55.060
+Vervolgens stroomt de meting in een event stream waar deze wordt opgeschoond.
+
+00:04:55.240 --> 00:04:58.220
+Misschien verstuurt de sensor velden die u niet nodig hebt, dus die verwijdert u.
+
+00:04:58.360 --> 00:05:01.320
+Misschien komt de temperatuur binnen in een eenheid die u wilt converteren.
+
+00:05:01.520 --> 00:05:06.520
+Dat werk doet u door vakken op een canvas te verbinden, waarna de event stream de schone meting naar een bestemming leidt.
+
+00:05:06.640 --> 00:05:10.980
+Die bestemming is een event house waar de meting terechtkomt in een tabel in een KQL database.
+
+00:05:10.980 --> 00:05:17.240
+Omdat gegevens in het event house op aankomsttijd zijn geordend, blijven queries snel, zelfs als de tabel groeit, tot miljoenen rijen.
+
+00:05:17.360 --> 00:05:22.220
+Als iemand vraagt hoe warm de zending de afgelopen drie uur is geweest, komt het antwoord binnen enkele ogenblikken.
+
+00:05:22.400 --> 00:05:26.840
+Van daaruit verschijnt de meting op een scherm, op een real-time dashboard of een powerb-rapport.
+
+00:05:27.060 --> 00:05:31.860
+Dit is het onderdeel dat de meeste mensen voor zich zien bij real-time analytics en het is pas de voorlaatste stap.
+
+00:05:32.000 --> 00:05:34.560
+De laatste stap is degene die de resultaten echt verandert.
+
+00:05:34.560 --> 00:05:39.080
+Activator bevat een regel die de gemiddelde temperatuur van elk pakket over een venster van drie uur bewaakt,
+
+00:05:39.260 --> 00:05:42.140
+en geeft een waarschuwing als dat gemiddelde boven de 8 graden Celsius stijgt.
+
+00:05:42.460 --> 00:05:46.760
+Activator kijkt verder terug dan het venster zelf, dus een laat binnengekomen meting telt nog steeds mee.
+
+00:05:47.000 --> 00:05:52.580
+Wanneer de regel wordt geactiveerd, stuurt deze een bericht naar de dienstdoende technicus en wordt de zending gecontroleerd voordat de medicijnen bederven.
+
+00:05:52.580 --> 00:05:59.180
+Een detail dat het weten waard is, is dat Activator u kan laten zien hoe vaak een regel zou zijn geactiveerd op uw historische gegevens voordat u deze inschakelt.
+
+00:05:59.360 --> 00:06:03.280
+Met dat voorbeeld voorkomt u dat u een team overspoelt met waarschuwingen die ze uiteindelijk zullen negeren.
+
+00:06:03.280 --> 00:06:07.100
+Het weer komt terug in echt werk. Deze use cases hebben allemaal dezelfde vorm.
+
+00:06:07.280 --> 00:06:11.560
+Er gebeurt iets waarvan je nu liever op de hoogte bent dan later, en vertraging brengt echte kosten met zich mee.
+
+00:06:11.740 --> 00:06:16.660
+In de productie houden teams continu de temperatuur, trillingen en output van machines in de gaten,
+
+00:06:16.900 --> 00:06:21.500
+omdat een uur ongeplande stilstand aan een productielijn meestal de duurste post in de business case is.
+
+00:06:21.500 --> 00:06:25.360
+Een regel die een fout vroegtijdig opspoort, kan de hele investering terugverdienen.
+
+00:06:25.520 --> 00:06:30.220
+In de logistiek wil je bij een vertraagde zending direct weten dat het misgaat, niet pas de volgende ochtend.
+
+00:06:30.220 --> 00:06:35.680
+Een status die niet meer wordt bijgewerkt, kan een onderzoek starten nog voordat een klant belt om te vragen waar de bestelling blijft.
+
+00:06:35.840 --> 00:06:40.500
+In de financiële dienstverlening werkt fraudedetectie het beste op het moment dat een transactie plaatsvindt.
+
+00:06:40.620 --> 00:06:43.960
+Batch verwerking aan het eind van de dag geeft een fraudeur een hele dag de tijd.
+
+00:06:44.180 --> 00:06:48.320
+In de detailhandel en e-commerce volgen teams clickstream en voorraadsignalen tijdens een actie,
+
+00:06:48.540 --> 00:06:51.980
+zodat prijs- en voorraadbeslissingen dezelfde dag nog vallen in plaats van pas na afloop.
+
+00:06:52.220 --> 00:06:55.140
+Microsoft wijst ook op een nieuwe reeks scenario's rondom AI.
+
+00:06:55.140 --> 00:07:01.440
+Wanneer je een AI-agent of chatbot gebruikt, kun je veiligheidssignalen en gespreksgebeurtenissen naar Fabric streamen om problemen te bewaken.
+
+00:07:01.580 --> 00:07:04.660
+Dat staat ver af van de fabrieksvloer, maar het basisprincipe is hetzelfde.
+
+00:07:04.820 --> 00:07:07.600
+Je hebt geen enorme onderneming nodig om hiervoor in aanmerking te komen.
+
+00:07:07.800 --> 00:07:10.860
+Eén magazijn, één laadperron of één productielijn is al voldoende.
+
+00:07:11.100 --> 00:07:17.240
+De eigen lijst met scenario's van Microsoft omvat automotive, productie, IoT, bedrijfsactiviteiten en anomaliedetectie.
+
+00:07:17.400 --> 00:07:19.660
+Het bereik is dus veel breder dan slechts één sector.
+
+00:07:19.660 --> 00:07:25.040
+Wat je nodig hebt, is een beslissing die verandert wanneer je iets eerder leert, want dat is de enige test die er echt toe doet.
+
+00:07:25.200 --> 00:07:28.820
+Hoe het past bij Power BI, Microsoft 365 en Azure.
+
+00:07:29.080 --> 00:07:32.000
+Fabric is één platform, en dat is belangrijker dan het klinkt.
+
+00:07:32.160 --> 00:07:37.720
+De real-time tools delen opslag en governance met de rest van Fabric, dus het is geen apart eiland dat je met alles moet verbinden.
+
+00:07:37.920 --> 00:07:41.480
+Het duidelijkste voorbeeld is One Lake, de centrale opslaglaag van Fabric.
+
+00:07:41.640 --> 00:07:44.680
+Je kunt eventhouse-data beschikbaar maken in One Lake in Delta-indeling,
+
+00:07:44.840 --> 00:07:48.240
+wat betekent dat andere Fabric-engines deze kunnen lezen zonder dat je ze hoeft te kopiëren.
+
+00:07:48.240 --> 00:07:55.040
+Microsoft noemt dit één logische kopie, en dat is de reden waarom een data-engineer en een Power BI-ontwikkelaar met dezelfde data kunnen werken.
+
+00:07:55.200 --> 00:07:57.100
+Power BI blijft de rapportage laag.
+
+00:07:57.240 --> 00:08:01.520
+Je kunt een Power BI-rapport bouwen op basis van data die binnenkomt via real-time intelligence.
+
+00:08:01.720 --> 00:08:05.960
+Een activator kan je zelfs een melding sturen wanneer er een nieuwe rij verschijnt in een gepubliceerd rapport.
+
+00:08:06.180 --> 00:08:11.240
+Voor de langzame cijfers die niet van uur tot uur veranderen, blijft een standaard ingepland rapport het juiste hulpmiddel.
+
+00:08:11.480 --> 00:08:14.640
+Microsoft 365 is waar de actie meestal eindigt.
+
+00:08:14.640 --> 00:08:21.220
+Een regel en activator kunnen iets plaatsen in een Teams-kanaal, een e-mail versturen via Outlook of een Power Automate Flow starten,
+
+00:08:21.400 --> 00:08:25.000
+wat betekent dat degene die moet handelen een melding krijgt in de app die al openstaat.
+
+00:08:25.160 --> 00:08:26.960
+Azure is waar veel van de data begint.
+
+00:08:27.340 --> 00:08:30.680
+Eventhubs, IoT-hub en Servicebus zijn allemaal ondersteunde bronnen,
+
+00:08:30.900 --> 00:08:35.500
+en Fabric kan ook andere clouds bereiken via Kafka, Amazon, Kinesis en Google Pub, SAP.
+
+00:08:35.660 --> 00:08:38.660
+Er is hier sprake van echte overlap, en het is de moeite waard om dat te benoemen.
+
+00:08:38.820 --> 00:08:42.300
+Azure verkoopt zijn eigen streamingdiensten en die lossen een vergelijkbaar probleem op.
+
+00:08:42.300 --> 00:08:43.700
+Het verschil zit in het model.
+
+00:08:43.940 --> 00:08:47.540
+Azure geeft professionele ontwikkelaars maximale controle over elke fase,
+
+00:08:47.740 --> 00:08:51.600
+terwijl Fabric hetzelfde soort werk verpakt in één ervaring waar een zakelijke gebruiker,
+
+00:08:51.800 --> 00:08:54.060
+een analist en een ontwikkelaar allemaal aan kunnen deelnemen.
+
+00:08:54.540 --> 00:08:56.000
+De fouten die beginners maken.
+
+00:08:56.240 --> 00:08:59.540
+De meeste problemen met real-time projecten komen voort uit een handvol aannames,
+
+00:08:59.840 --> 00:09:02.200
+en elk daarvan is gemakkelijk te vermijden zodra je ze kent.
+
+00:09:02.380 --> 00:09:05.460
+De eerste fout is aannemen dat je enorme hoeveelheden data nodig hebt.
+
+00:09:05.700 --> 00:09:08.420
+Microsoft zegt in zijn eigen documentatie het tegenovergestelde,
+
+00:09:08.420 --> 00:09:12.380
+want je data hoeft niet met hoge snelheden of in grote volumes te stromen om dit de moeite waard te maken.
+
+00:09:12.560 --> 00:09:15.820
+Wat telt is of reageren op een gebeurtenis beter is dan wachten op een rapport.
+
+00:09:16.040 --> 00:09:18.620
+De volgende fout is dit behandelen als een sneller Power BI rapport,
+
+00:09:18.880 --> 00:09:20.840
+terwijl het systeem in plaats daarvan event-driven is.
+
+00:09:21.000 --> 00:09:23.580
+Er komt een signaal binnen en als reactie daarop gebeurt er iets.
+
+00:09:23.760 --> 00:09:26.460
+Als een cijfer dat één keer per dag veranderd voldoende is voor je besluit,
+
+00:09:26.620 --> 00:09:29.800
+werkt een geplande vernieuwing nog steeds beter, en het kost minder om uit te voeren.
+
+00:09:30.000 --> 00:09:33.440
+Mensen vergeten ook de standaardinstellingen voor retentie en caching aan te passen.
+
+00:09:33.440 --> 00:09:39.240
+Een nieuwe KQL-database bewaart data standaard 3650 dagen en kacht deze voor dezelfde periode.
+
+00:09:39.440 --> 00:09:42.240
+Dat zijn ruime standaarden, en ruime standaarden kosten geld,
+
+00:09:42.480 --> 00:09:44.620
+dus bepaal hoelang je de data daadwerkelijk nodig hebt.
+
+00:09:44.780 --> 00:09:47.640
+Een andere veelgemaakte fout is vergeten wat er nodig is voor de uitvoering.
+
+00:09:47.840 --> 00:09:50.480
+Event-streams hebben tenminste een F4-fabric-capaciteit nodig,
+
+00:09:50.700 --> 00:09:53.500
+en die capaciteit wordt gedeeld met elke fabric-workload in je organisatie.
+
+00:09:53.640 --> 00:09:57.000
+Een druk event-house kan invloed hebben op de rapporten waar andere teams van afhankelijk zijn.
+
+00:09:57.220 --> 00:09:58.720
+Veel teams over-engineeren ook.
+
+00:09:58.720 --> 00:10:03.420
+Als een no-code connector je data al verplaatst, hoef je geen Kafka-cluster op te zetten om te bewijzen dat je serieus bent.
+
+00:10:03.580 --> 00:10:04.880
+Er is ook de waarschuwingsval.
+
+00:10:05.100 --> 00:10:09.700
+Meldingen inschakelen zonder ze te toetsen aan je historie zorgt ervoor dat teams uiteindelijk hun eigen waarschuwingen negeren.
+
+00:10:10.000 --> 00:10:14.240
+Activator kan een regel opnieuw afspelen over data uit het verleden en laten zien hoeveel ruis dit had veroorzaakt.
+
+00:10:14.400 --> 00:10:16.040
+De laatste is een vocabulair-eval.
+
+00:10:16.280 --> 00:10:20.140
+KQL is geen SQL en het behandelen als SQL zal je vertragen totdat je je aanpast.
+
+00:10:20.300 --> 00:10:22.660
+De eerlijke beperkingen en het gesprek over de kosten.
+
+00:10:22.760 --> 00:10:28.100
+Elke tool heeft zijn beperkingen, en weten waar die liggen, maakt het verschil tussen een rustige en een stressvolle uitrol.
+
+00:10:28.720 --> 00:10:31.320
+De eerste limiet is dat Fabric capaciteit een gedeelde pol is.
+
+00:10:32.100 --> 00:10:36.360
+Capaciteitseenheden zijn de munteenheid en elke werklast in de capaciteit put uit hetzelfde account.
+
+00:10:36.600 --> 00:10:42.600
+Wanneer het gebruik hoog wordt en het eventhuis zichzelf begrenst ter bescherming, vertragen op het eerste niveau de queries, terwijl de gegevensopname doorgaat.
+
+00:10:42.700 --> 00:10:46.500
+Op het tweede niveau pauzeren zowel de opname als de queries, hoewel er geen gegevens verloren gaan.
+
+00:10:46.700 --> 00:10:50.140
+Op het ergste niveau worden gegevens tijdelijk vastgehouden en kunnen ze uiteindelijk verloren gaan.
+
+00:10:50.380 --> 00:10:52.760
+Fabric heeft ook bescherming toegevoegd op werkruimteniveau.
+
+00:10:52.760 --> 00:10:56.540
+Als één werkruimte een gebruikstrempel overschrijdt in een voortschrijdende periode van 24 uur,
+
+00:10:56.540 --> 00:10:59.640
+kan deze automatisch worden geblokkeerd totdat het gebruik daalt of iemand de blokkade opheft.
+
+00:10:59.760 --> 00:11:03.360
+Je kunt een werkruimte markeren als bedrijfscritisch om deze vrij te stellen van die regels.
+
+00:11:03.540 --> 00:11:05.840
+Er is ook een kleiner gedrag om rekening mee te houden.
+
+00:11:06.020 --> 00:11:09.420
+Een eventhuis pauzeert zichzelf wanneer niemand het gebruikt, wat geld bespaart,
+
+00:11:09.580 --> 00:11:13.220
+maar de eerste query na een rustige periode kan een paar seconden duren om op te starten.
+
+00:11:13.360 --> 00:11:17.480
+Als je proces die pauze niet kan verdragen, is er een instelling die het altijd aan laat staan.
+
+00:11:17.980 --> 00:11:19.340
+Eventstreams hebben hun eigen limieten.
+
+00:11:19.540 --> 00:11:21.940
+Een enkel bericht mag maximaal 1 megabyte groot zijn.
+
+00:11:21.940 --> 00:11:25.720
+Eventgegevens worden maximaal 90 dagen bewaard en de aflevering is minstens één keer,
+
+00:11:25.860 --> 00:11:28.860
+wat een beleefde manier is om te zeggen dat je dezelfde gebeurtenis twee keer kunt zien.
+
+00:11:29.060 --> 00:11:31.060
+Ontwerp voor duplicaten en dan komt het goed.
+
+00:11:31.280 --> 00:11:35.760
+Opslag wordt apart van capaciteit gefactureerd in een snelle cashlaag en een standaardlaag,
+
+00:11:35.960 --> 00:11:39.560
+en het cachingbeleid bepaalt welke gegevens de snelle behandeling krijgen.
+
+00:11:40.040 --> 00:11:42.720
+Dit alles leidt tot een beslistest die ik echt nuttig vind.
+
+00:11:42.900 --> 00:11:47.760
+Als je niet kunt benoemen welke beslissing iemand de komende vijf minuten anders zou nemen op basis van de gegevens,
+
+00:11:47.920 --> 00:11:49.600
+heb je waarschijnlijk nog geen realtime nodig.
+
+00:11:49.600 --> 00:11:51.700
+Hoe begin je zonder jezelf te overbelasten?
+
+00:11:51.900 --> 00:11:55.920
+Het goede nieuws is dat je dit allemaal kunt uitproberen zonder iets belangrijks aan te raken.
+
+00:11:56.140 --> 00:12:00.120
+Begin in de realtime hub, want die bestaat al in je tenant en je hoeft niets in te richten.
+
+00:12:00.320 --> 00:12:03.200
+Vanaf daar kun je voorbeeldgegevens ophalen en ermee oefenen.
+
+00:12:03.440 --> 00:12:05.700
+Fabric wordt geleverd met een paar kanten klare bronnen,
+
+00:12:05.900 --> 00:12:09.400
+waaronder data over deelfietsen, taxiritten, aandelenkoersen en busroutes,
+
+00:12:09.560 --> 00:12:11.180
+en deze gedragen zich als echte streams.
+
+00:12:11.440 --> 00:12:12.920
+Bouw de kleinst mogelijke lus.
+
+00:12:13.120 --> 00:12:16.220
+Eén stream, één bestemming, één dashboard en één waarschuwing.
+
+00:12:16.220 --> 00:12:21.180
+Bewijs dat de lus van begin tot eind werkt voordat je een tweede bron of een slimme transformatie toevoegt,
+
+00:12:21.420 --> 00:12:24.720
+want een eenvoudige lus die werkt is meer waard dan een complexe die dat niet doet.
+
+00:12:24.940 --> 00:12:27.520
+Leer een beetje KQL en wees er niet te voorzichtig mee.
+
+00:12:27.740 --> 00:12:30.660
+Copilot kan een vraag in gewone taal omzetten in een eerste query,
+
+00:12:30.900 --> 00:12:32.600
+en vanaf daar kun je deze verder verfijnen.
+
+00:12:32.840 --> 00:12:36.260
+Stel je retentie en caching bewust in in plaats van de standaardwaarde te accepteren
+
+00:12:36.260 --> 00:12:37.800
+en schrijf op waarom je ze hebt gekozen.
+
+00:12:38.000 --> 00:12:41.280
+Die ene gewoonte voorkomt de meest voorkomende verrassing bij de eerste beeld.
+
+00:12:41.280 --> 00:12:44.940
+Zoek tot slot uit wie de eigenaar is van de fabric capaciteit voordat je iets inschakelt.
+
+00:12:45.120 --> 00:12:47.280
+Real-time intelligence draait op die gedeelde capaciteit
+
+00:12:47.280 --> 00:12:50.580
+en een gesprek van vijf minuten met de eigenaar is beter dan een latere throttling incident.
+
+00:12:50.920 --> 00:12:53.720
+Vraag wat die capaciteit kost om te draaien voordat je iets opschaalt.
+
+00:12:53.920 --> 00:12:56.940
+Je kunt in de rest groeien zodra een echte beslissing ervan afhangt.
+
+00:12:57.060 --> 00:12:59.740
+Als een geplande vernieuwing je vraag al beantwoordt, hou die dan,
+
+00:12:59.880 --> 00:13:04.400
+want real-time is een hulpmiddel voor beslissingen die niet kunnen wachten in plaats van een teken van volwassenheid.
+
+00:13:04.820 --> 00:13:07.040
+Een korte samenvatting en een vraag voor jou.
+
+00:13:07.240 --> 00:13:09.120
+De lijnen komen samen in één idee.
+
+00:13:09.120 --> 00:13:13.360
+Real-time analytics draait om reageren op gebeurtenissen in plaats van wachten op een planning
+
+00:13:13.360 --> 00:13:15.640
+en het heeft niets te maken met hoe snel je data beweegt.
+
+00:13:15.860 --> 00:13:18.140
+Fabric verpakt dat idee in een hap om je streams te vinden,
+
+00:13:18.300 --> 00:13:20.420
+een eventstream om ze op te schonen en te routeren,
+
+00:13:20.620 --> 00:13:23.660
+en een eventhouse met een KQL-database om ze op te slaan en te bevragen.
+
+00:13:23.920 --> 00:13:26.580
+Vanaf daar toont een dashboard of een Power BI rapport de data
+
+00:13:26.580 --> 00:13:29.120
+en onderneemt activator actie wanneer iets de grens overschrijdt.
+
+00:13:29.840 --> 00:13:33.540
+Het sluit naadloos aan op Power BI, Microsoft 365 en Azure
+
+00:13:33.540 --> 00:13:36.140
+en het draait op Fabric capaciteit die je in de gaten moet houden.
+
+00:13:36.140 --> 00:13:37.480
+Hier is mijn vraag voor jou.
+
+00:13:37.480 --> 00:13:41.040
+Als je minuten nadat het begon op de hoogte was van een probleem in een van je eigen processen
+
+00:13:41.040 --> 00:13:43.720
+in plaats van een dag later, welke beslissing zou je dan anders nemen?
+
+00:13:43.920 --> 00:13:45.960
+Als dit het onderwerp minder intimiderend maakte,
+
+00:13:46.200 --> 00:13:51.040
+abonneer je dan op M365FM om de tools en de mindset te beheersen die de toekomst van werk vormgeven.

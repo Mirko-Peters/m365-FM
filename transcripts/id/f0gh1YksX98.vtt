@@ -1,0 +1,1210 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:06.220
+Selamat datang di podcast M365FM, tempat kami mengeksplorasi orang, ide, dan teknologi yang membentuk masa depan dunia kerja.
+
+00:00:07.220 --> 00:00:09.280
+Mengapa analitik real-time terdengar lebih sulit dari kenyataannya?
+
+00:00:09.920 --> 00:00:13.300
+Analitik real-time terdengar seperti pekerjaan seorang insinyur data namun ide dasarnya sederhana.
+
+00:00:14.060 --> 00:00:17.560
+Ali menunggu laporan besok pagi setempat berreaksi terhadap apa yang sedang terjadi saat ini.
+
+00:00:18.520 --> 00:00:22.920
+Microsoft menyematkan ide tersebut ke dalam fabric sebagai rangkaian alat yang disebut kecerdasan real-time.
+
+00:00:23.440 --> 00:00:25.380
+Dan komponennya bekerja layaknya estafet.
+
+00:00:25.380 --> 00:00:31.220
+Sinyal tiba, sesuatu melisikannya, basis data menyimpannya, dashboard menampilkannya, dan aturan mengutuskan tindakan selanjutnya.
+
+00:00:31.740 --> 00:00:35.740
+Sebagian besar pengaturannya hanya perlu tarik dan lepas jadi Anda tidak harus menjadi pengembang untuk bisa menyebabkan.
+
+00:00:35.740 --> 00:00:41.040
+Di akhir Anda akan tahu fungsi tiap bagian, kegunaannya di pekerjaan nyata, dan biaya jujur yang jarang disebutkan di awal.
+
+00:00:41.700 --> 00:00:42.960
+Kedua kata itu memiliki bobot tersendiri.
+
+00:00:43.540 --> 00:00:46.740
+Real-time menyeratkan data yang mengalir lebih cepat dari kemampuan Anda membacanya,
+
+00:00:46.920 --> 00:00:50.280
+dan analitik menyeratkan dashboard, kumus, dan seseorang dengan gelar statistik.
+
+00:00:50.280 --> 00:00:54.700
+Jika digabungkan, kebanyakan dari kita berasumsi bahwa hal ini adalah tugas tim yang memiliki spesialis data.
+
+00:00:55.320 --> 00:00:56.480
+Nama tersebut menutupi yang sederhana.
+
+00:00:56.980 --> 00:00:59.240
+Laporan terjadwal memberi tahu Anda apa yang sudah terjadi,
+
+00:00:59.420 --> 00:01:02.400
+sementara sistem real-time reaksi terhadap peristiwa saat Anda masih bisa melakukan sesuatu.
+
+00:01:02.740 --> 00:01:03.600
+Itulah perubahan utamanya.
+
+00:01:03.800 --> 00:01:07.580
+Di Microsoft Fabric, kumpulan alat ini disebut dengan nama kecerdasan real-time.
+
+00:01:08.280 --> 00:01:12.800
+Anda masih akan melihat frasa analitik real-time di semua artikel dan menu Fabric, dan artinya sama saja.
+
+00:01:12.800 --> 00:01:17.120
+Microsoft menggambarkannya sebagai cara menyeluruh untuk menanggapi peristiwa saat terjadi,
+
+00:01:17.340 --> 00:01:19.740
+memproses data yang terus mengalir, dan menganalisis log.
+
+00:01:20.740 --> 00:01:22.220
+Jadi topiknya lebih kecil daripada labelnya.
+
+00:01:22.620 --> 00:01:24.640
+Anda perlu memahami beberapa bagian dan fungsinya,
+
+00:01:24.800 --> 00:01:26.940
+lalu sisanya akan terasa seperti urusan teknis biasa.
+
+00:01:27.560 --> 00:01:28.780
+Apa arti sebenarnya di real-time di sini?
+
+00:01:29.320 --> 00:01:32.400
+Cara tercepat untuk memahaminya adalah dengan membandingkan dua versi dari pertanyaan sama.
+
+00:01:32.760 --> 00:01:35.400
+Bayangkan seorang manajer toko yang ingin mengetahui bagaimana penjualan hari.
+
+00:01:35.940 --> 00:01:40.120
+Laporan terjadwal menjawabnya pada jam 9 pagi keesokan harinya setelah angka dikumpulkan semalaman.
+
+00:01:40.660 --> 00:01:42.700
+Sistem real-time menjawabnya saat toko masih buka,
+
+00:01:42.800 --> 00:01:46.040
+sehingga manajer bisa memindahkan stok atau mengubah harga sebelum hari berakhir.
+
+00:01:46.640 --> 00:01:48.380
+Microsoft menyampaikan poin yang mengejutkan bayang orang.
+
+00:01:49.040 --> 00:01:51.200
+Meskipun alat-alat tersebut menyandang nama real-time data,
+
+00:01:51.340 --> 00:01:53.060
+Anda tidak perlu datang dalam jumlah besar sekaligus.
+
+00:01:53.380 --> 00:01:56.120
+Yang penting adalah sistem bereaksi terhadap peristiwa alih-alih menunggu jadwal.
+
+00:01:56.820 --> 00:01:59.740
+Sensor pabrik yang melapor setiap beberapa menit adalah penggunaan yang sangat tepat
+
+00:01:59.740 --> 00:02:01.980
+karena nilainya berasal dari pemicunya, bukan kecepatannya.
+
+00:02:03.040 --> 00:02:05.260
+Lalu ada pertanyaan tentang seberapa cepat waktunya nyata sebenarnya.
+
+00:02:05.740 --> 00:02:08.380
+Dalam prakteknya, waktunya nyata biasanya berarti di bawah 1 detik,
+
+00:02:08.380 --> 00:02:11.200
+dan waktunya nyata mendekati berarti antara beberapa detik hingga beberapa menit.
+
+00:02:12.360 --> 00:02:15.280
+Untuk sebagian besar keputusan bisnis, waktunya nyata mendekati sudah lebih dari cukup.
+
+00:02:15.520 --> 00:02:17.700
+Anda jarang perlu mengetahui masalah dalam setengah detik
+
+00:02:17.700 --> 00:02:20.600
+dan Anda hampir selalu diuntungkan jika mengetahuinya sebelum hari berakhir.
+
+00:02:21.140 --> 00:02:23.940
+Perbedaan itu penting untuk diingat karena disitulah banyak kebingungan bermula.
+
+00:02:24.420 --> 00:02:26.440
+Orang mendengar waktunya nyata dan membayangkan lantai bursa,
+
+00:02:26.580 --> 00:02:30.120
+padahal gambaran sebenarnya seringkali adalah gudang, rute pengiriman, atau mesin di lantai pabrik.
+
+00:02:30.120 --> 00:02:32.020
+Pemicunya adalah bagian yang penting,
+
+00:02:32.100 --> 00:02:35.040
+dan setelah Anda melihatnya seperti itu, alat lainnya menjadi jauh lebih masuk akal.
+
+00:02:35.320 --> 00:02:37.700
+Kesenjangan antara jawaban terjadwal dan jawaban langsung adalah
+
+00:02:37.700 --> 00:02:39.640
+alasan utama badan kerja ini ada di dalam pabrik.
+
+00:02:40.580 --> 00:02:42.880
+Blok penyusun yang akan Anda lihat di setiap pengaturan waktunya nyata pabrik.
+
+00:02:43.380 --> 00:02:44.660
+Ada 5 bagian yang perlu diketahui,
+
+00:02:44.860 --> 00:02:48.180
+dan Anda bisa membayangkannya sebagai staffer di mana setiap bagian berikutnya, setiap bagian berikutnya.
+
+00:02:48.680 --> 00:02:49.760
+Pertama adalah pusat waktu nyata.
+
+00:02:50.120 --> 00:02:52.520
+Ini adalah katalog data streaming untuk seluruh organisasi Anda
+
+00:02:52.520 --> 00:02:54.600
+dan hadir secara otomatis di setiap penyewa pabrik.
+
+00:02:55.040 --> 00:02:56.860
+Tidak ada yang perlu diaktifkan dan tidak ada yang perlu diaktifkan.
+
+00:02:56.860 --> 00:02:59.220
+Jika ada aliran data di suatu tempat di perusahaan Anda,
+
+00:02:59.340 --> 00:03:01.740
+pusat inilah tempat Anda menemukannya dan memutuskan apa yang harus dilakukan.
+
+00:03:01.980 --> 00:03:03.460
+Berikutnya adalah aliran peristiwa,
+
+00:03:03.640 --> 00:03:05.980
+yang berfungsi sebagai pipa untuk menarik peristiwa dari sumber,
+
+00:03:06.080 --> 00:03:08.020
+membersihkannya, dan mengirimkannya ke tempat yang dituju,
+
+00:03:08.240 --> 00:03:10.080
+dan Anda membangunnya dengan menyeret kotak ke kanvas.
+
+00:03:10.380 --> 00:03:12.920
+Anda dapat memfilter, gangguan, mengubah nama, dan bentuk bidang,
+
+00:03:13.080 --> 00:03:15.720
+mengelompokkan peristiwa ke dalam jendela waktu, atau menggabungkan dua alir.
+
+00:03:16.320 --> 00:03:18.340
+Jika Anda lebih suka menulis kode, ada opsi SKL,
+
+00:03:18.420 --> 00:03:19.720
+dan jika tim Anda sudah menggunakan Kafka,
+
+00:03:19.920 --> 00:03:21.760
+aliran peristiwa juga bisa menggunakan bahasa tersebut.
+
+00:03:21.760 --> 00:03:24.540
+Bagian ketiga adalah rumah peristiwa yang menampung data Anda,
+
+00:03:24.760 --> 00:03:27.280
+dan di dalamnya Anda membuat sesuatu yang disebut basis data KQL.
+
+00:03:27.800 --> 00:03:32.080
+Deskripsi Microsoft sendiri adalah bahwa rumah peristiwa dapat mengquery miliaran peristiwa
+
+00:03:32.080 --> 00:03:34.980
+dalam hitungan detik dan mengelolanya dengan mengatur data secara otomatis
+
+00:03:34.980 --> 00:03:36.040
+berdasarkan waktu kedatangan.
+
+00:03:37.040 --> 00:03:39.840
+Bahasa query-nya disebut KQL, singkat Anda di kustuh query language,
+
+00:03:39.940 --> 00:03:43.120
+dan ini bukan SQL yang sering membuat orang bingung sampai mereka menyesuaikan diri.
+
+00:03:44.000 --> 00:03:46.740
+Copelo dapat menulis query pertama untuk Anda dari permintaan bahasa English-Base.
+
+00:03:47.260 --> 00:03:50.940
+Setelah itu adalah layar, yang berarti dashboard waktu nyata dan laporan Power BI.
+
+00:03:50.940 --> 00:03:54.260
+Jadi, dashboard waktu nyata dapat menyegarkan terus-menerus dengan pengatur waktu
+
+00:03:54.260 --> 00:03:56.280
+atau hanya saat Anda memintanya, dan ini.
+
+00:03:56.620 --> 00:03:58.680
+Memberikan pandangan bersama kepada tim tentang apa yang terjadi
+
+00:03:58.680 --> 00:04:00.600
+tanpa yang terjadi tanpa harus membangun-bangun 4 bentar.
+
+00:04:01.040 --> 00:04:03.560
+Terakhir adalah Fabric Activator, dan inilah yang mengambil tindakan.
+
+00:04:04.120 --> 00:04:05.560
+Activator memantau data Anda tanpa kode,
+
+00:04:05.980 --> 00:04:07.960
+dan saat aturan yang Anda tetapkan terpenuhi, ia akan berjalan.
+
+00:04:08.460 --> 00:04:10.040
+Untuk aturan sederhana pada streaming data,
+
+00:04:10.240 --> 00:04:12.260
+Microsoft mengukur penundaan dalam hitungan sepersikian detik.
+
+00:04:12.820 --> 00:04:15.880
+Ini dapat mengirim pesan tim, email, atau memulai alur power automate.
+
+00:04:16.100 --> 00:04:19.300
+Anda tidak akan menggunakan kelimanya di hari pertama, dan Anda tidak perlu menghafalnya.
+
+00:04:19.300 --> 00:04:21.240
+Intinya adalah semua itu saling terhubung,
+
+00:04:21.360 --> 00:04:24.960
+dan bagian berikutnya menunjukkan bagaimana satu pembacaan bergerak dari sensor ke layar Anda.
+
+00:04:25.700 --> 00:04:27.360
+Mari kita ikuti satu pembacaan melalui seluruh sistem.
+
+00:04:28.140 --> 00:04:30.220
+Contohnya adalah pengiriman obat dalam rantai dingin,
+
+00:04:30.300 --> 00:04:33.760
+di mana suhu sangat penting, dan pembacaan tiba dari sensor di dalam kotak.
+
+00:04:34.620 --> 00:04:35.760
+Pembacaan dimulai dari sebuah sumber.
+
+00:04:36.120 --> 00:04:38.340
+Itu bisa berupa stream Azure Event Hub, IoT Hub,
+
+00:04:38.440 --> 00:04:40.960
+feed perubahan basis data yang melaporkan setiap kali baris berubah,
+
+00:04:41.060 --> 00:04:43.320
+atau aplikasi custom yang mengirim data ke endpoint Fabric.
+
+00:04:43.320 --> 00:04:45.500
+Fabric mendukung daftar panjang hal ini,
+
+00:04:45.620 --> 00:04:48.320
+mulai dari kluster Kafka hingga Amazon Kinesis, Google Pub, Selesab,
+
+00:04:48.540 --> 00:04:51.460
+bahkan data cuaca langsung, dan Real Time Hub adalah tempat Anda memilihnya.
+
+00:04:52.320 --> 00:04:54.000
+Selanjutnya, pembacaan mengalir ke event stream,
+
+00:04:54.120 --> 00:04:54.920
+di mana ia dibersihkan.
+
+00:04:55.460 --> 00:04:56.960
+Mungkin sensor mengirim bidang yang tidak Anda perlukan,
+
+00:04:57.060 --> 00:04:57.540
+jadi Anda menghapus.
+
+00:04:58.100 --> 00:05:00.640
+Mungkin suhu tiba dalam satuan yang ingin Anda konversi.
+
+00:05:01.200 --> 00:05:03.680
+Anda melakukan pekerjaan itu dengan menghubungkan kotak di kanvas,
+
+00:05:03.760 --> 00:05:05.960
+dan event stream kemudian merutekan pembacaan bersih ke tujuan.
+
+00:05:05.960 --> 00:05:07.940
+Tujuan itu adalah event house,
+
+00:05:08.260 --> 00:05:10.780
+di mana pembacaan mendarat di tabel di dalam basis data KKL.
+
+00:05:11.200 --> 00:05:13.640
+Karena data event house diatur berdasarkan waktu kedatangan,
+
+00:05:14.100 --> 00:05:16.760
+query tetap cepat bahkan saat tabel berkembang hingga jutaan baris.
+
+00:05:17.420 --> 00:05:20.380
+Jika seseorang bertanya seberapa hangat pengiriman selama 3 jam terakhir,
+
+00:05:20.560 --> 00:05:21.760
+jawabannya muncul dalam sekejap.
+
+00:05:22.420 --> 00:05:24.180
+Dari sana, pembacaan muncul di layar,
+
+00:05:24.360 --> 00:05:26.420
+baik dashboard real time atau laporan Power BI.
+
+00:05:27.040 --> 00:05:30.260
+Ini adalah bagian yang dibayangkan kebanyakan orang saat mendengar analitik real time,
+
+00:05:30.260 --> 00:05:31.820
+dan ini baru langkah kedua terakhir.
+
+00:05:32.260 --> 00:05:34.040
+Langkah terakhir adalah langkah yang mengubah hasil.
+
+00:05:34.040 --> 00:05:38.060
+Aktivator menyimpan aturan yang memantau suhu rata-rata setiap paket selama jendela 3 jam,
+
+00:05:38.160 --> 00:05:41.500
+dan ia memberi peringatan jika rata-rata itu naik di atas 8 derajat Celcius.
+
+00:05:42.420 --> 00:05:44.800
+Aktivator melihat lebih jauh ke belakang daripada jendela itu sendiri,
+
+00:05:44.920 --> 00:05:46.360
+sehingga pembacaan yang terlambat tetap dihitung.
+
+00:05:47.300 --> 00:05:48.180
+Saat aturan dijalankan,
+
+00:05:48.280 --> 00:05:49.980
+ia mengirim pesan ke teknisi yang bertugas,
+
+00:05:50.180 --> 00:05:52.020
+dan pengiriman diperiksa sebelum obat rusak.
+
+00:05:52.880 --> 00:05:54.180
+Satu detail yang perlu diketahui adalah
+
+00:05:54.180 --> 00:05:58.740
+Aktivator dapat menunjukkan seberapa sering aturan akan dijalankan pada data masa lalu Anda sebelum Anda mengaktifkannya.
+
+00:05:58.740 --> 00:06:02.740
+Perhatikan jauh itulah cara Anda menghindari membajiri tim dengan peringatan yang akan mereka abaikan.
+
+00:06:03.400 --> 00:06:04.640
+Cuaca muncul dalam pekerjaannya.
+
+00:06:05.120 --> 00:06:06.740
+Semua kasus penggunaan memiliki satu kesamaan.
+
+00:06:07.060 --> 00:06:09.560
+Sesuatu terjadi yang lebih baik Anda ketahui sekarang daripada nanti,
+
+00:06:09.660 --> 00:06:11.040
+dan penundaan akan menimbulkan biayanya.
+
+00:06:11.540 --> 00:06:13.440
+Dalam manufaktur, tim memantau suhu mesin,
+
+00:06:13.560 --> 00:06:15.560
+getaran, dan output secara terus-menerus,
+
+00:06:15.800 --> 00:06:18.580
+karena satu jam waktu henti yang tidak terencana di lini produksi
+
+00:06:18.580 --> 00:06:20.880
+biasanya menjadi angka paling mahal dalam bisnis.
+
+00:06:20.880 --> 00:06:25.060
+Aturan yang mendeteksi kesalah mei awal dapat menutupi biaya seluruh pengguna tersebut.
+
+00:06:25.480 --> 00:06:28.320
+Dalam logistik, pengiriman yang tertunda perlu diketahui saat itu juga,
+
+00:06:28.700 --> 00:06:29.720
+bukan keesokan paginya.
+
+00:06:30.500 --> 00:06:32.920
+Status yang berhenti diperbarui dapat memicu investigasi
+
+00:06:32.920 --> 00:06:35.240
+sebelum pelanggar menelpon untuk menanyakan pesanan mereka.
+
+00:06:36.120 --> 00:06:36.940
+Dalam layanan keuangan,
+
+00:06:37.180 --> 00:06:39.460
+deteksi penipuan bekerja paling baik saat transaksi terjadi.
+
+00:06:40.240 --> 00:06:43.900
+Pemprosesan batch yang berjalan di akhir hari memberikan kesempatan bagi penipu selama satu hari penuh.
+
+00:06:44.600 --> 00:06:45.540
+Dalam retail dan e-commerce,
+
+00:06:45.540 --> 00:06:47.980
+tim mengikuti sinyal clickstream dan inventaris selama promosi
+
+00:06:47.980 --> 00:06:50.280
+agar keputusan harga dan stok terjadi pada hari yang sama,
+
+00:06:50.280 --> 00:06:51.460
+bukan setelah penjualan berakhir.
+
+00:06:52.220 --> 00:06:54.640
+Microsoft juga menunjukkan serangkaian skenario baru seputar AI.
+
+00:06:55.260 --> 00:06:57.300
+Saat Anda menjalankan agen AI atau chatbot,
+
+00:06:57.420 --> 00:07:00.220
+Anda dapat mengalirkan sinyal keamanan dan peristiwa percakapan ke fabrik
+
+00:07:00.220 --> 00:07:01.580
+dan memantaunya untuk mencari masalah.
+
+00:07:01.920 --> 00:07:03.040
+Yang mungkin jauh dari lantai pabrik,
+
+00:07:03.160 --> 00:07:04.660
+namun memiliki konsep dasar yang sama.
+
+00:07:05.460 --> 00:07:07.180
+Anda tidak memerlukan operasi raksasa untuk memenuhi.
+
+00:07:07.560 --> 00:07:08.640
+Satu gudang, satu termaga pengiriman,
+
+00:07:08.720 --> 00:07:10.180
+atau satu lini produksi saja sudah cukup.
+
+00:07:11.260 --> 00:07:13.580
+Daftar skenario milik Microsoft mencakup otomotif,
+
+00:07:13.580 --> 00:07:16.720
+manufaktur, IoT, operasional bisnis, dan deteksi anomali.
+
+00:07:17.340 --> 00:07:19.240
+Jadi jangkauannya lebih luas daripada industri manap.
+
+00:07:19.240 --> 00:07:21.380
+Yang Anda butuhkan adalah keputusan yang berubah
+
+00:07:21.380 --> 00:07:22.880
+saat Anda mengetahui sesuatu lebih cepat
+
+00:07:22.880 --> 00:07:24.620
+karena itulah satu-satunya ujian yang benar-benar penting.
+
+00:07:25.740 --> 00:07:28.400
+Bagaimana hal ini cocok dengan Power BI, Microsoft 365, dan Azure?
+
+00:07:29.140 --> 00:07:31.560
+Fabrik adalah satu platform dan itu lebih penting daripada kedengarannya.
+
+00:07:32.020 --> 00:07:34.740
+Alat real-time berbagi penyimpanan dan tata kelola dengan fabrik lainnya
+
+00:07:34.740 --> 00:07:37.540
+sehingga alat tersebut bukan pola terpisah yang harus Anda hubungkan ke yang lain.
+
+00:07:37.940 --> 00:07:39.160
+Contoh paling jelas adalah OneLeg
+
+00:07:39.160 --> 00:07:41.080
+yang merupakan satu-satunya lapisan penyimpanan fabrik.
+
+00:07:41.460 --> 00:07:43.960
+Anda dapat membuat data event house tersedia di OneLeg
+
+00:07:43.960 --> 00:07:45.900
+dalam format Delta yang berarti mesin fabrik lain
+
+00:07:45.900 --> 00:07:47.660
+dapat membacanya tanpa perlu menyalinnya.
+
+00:07:47.660 --> 00:07:50.380
+Microsoft menyebutnya sebagai satu salinan logis
+
+00:07:50.380 --> 00:07:52.500
+dan inilah alasan mengapa seorang data engineer
+
+00:07:52.500 --> 00:07:54.860
+dan pengembang Power BI dapat bekerja dari data yang sah.
+
+00:07:55.400 --> 00:07:56.900
+Power BI tetap menjadi lapisan pelaporan.
+
+00:07:57.260 --> 00:07:58.900
+Anda dapat membangun laporan Power BI
+
+00:07:58.900 --> 00:08:01.180
+berdasarkan data yang masuk melalui real-time intelligence.
+
+00:08:01.840 --> 00:08:03.440
+Aktivator bahkan dapat memberitahu Anda
+
+00:08:03.440 --> 00:08:05.500
+saat baris baru muncul di laporan yang dipublikasikan.
+
+00:08:06.120 --> 00:08:07.200
+Untuk angka yang bergerak lambat
+
+00:08:07.200 --> 00:08:08.520
+dan tidak berubah dari jam ke jam,
+
+00:08:08.920 --> 00:08:10.940
+laporan terjadwal biasa tetap menjadi alat yang tepat.
+
+00:08:11.380 --> 00:08:12.880
+Microsoft 365 adalah tempat di mana
+
+00:08:12.880 --> 00:08:14.080
+tindakan tersebut biasanya bermuara.
+
+00:08:14.080 --> 00:08:18.020
+Aturan dan Aktivator dapat mengirim kiriman ke saluran Teams,
+
+00:08:18.160 --> 00:08:19.560
+mengirim email melalui Outlook
+
+00:08:19.560 --> 00:08:21.420
+atau memulai alur Power Automate
+
+00:08:21.420 --> 00:08:22.780
+yang berarti orang yang perlu bertindak
+
+00:08:22.780 --> 00:08:24.480
+mendapatkan notifikasi yang sudah mereka buka.
+
+00:08:25.440 --> 00:08:26.680
+Adalah tempat sebagian besar data bermula.
+
+00:08:27.520 --> 00:08:29.380
+Event Hubs, IoT Hub, dan Service Bus
+
+00:08:29.380 --> 00:08:30.420
+adalah sumber yang didukung
+
+00:08:30.420 --> 00:08:32.540
+dan Fabrik juga dapat menjangkau cloud lain
+
+00:08:32.540 --> 00:08:35.340
+melalui Kafka, Amazon Kinesis, dan Google Pub, SAP.
+
+00:08:36.120 --> 00:08:37.220
+Ada tumpang tindinya tadi sini
+
+00:08:37.220 --> 00:08:38.100
+dan patut untuk disebutkan.
+
+00:08:38.700 --> 00:08:40.040
+Azure menjualan streamingnya sendiri
+
+00:08:40.040 --> 00:08:41.960
+dan layanan tersebut menyelesaikan masalah yang seru.
+
+00:08:41.960 --> 00:08:43.420
+Perbedaannya terletak pada modelnya.
+
+00:08:43.720 --> 00:08:44.960
+Azure memberikan kontrol maksimal
+
+00:08:44.960 --> 00:08:46.660
+kepada pengembang profesional di setiap tahap,
+
+00:08:46.800 --> 00:08:48.700
+sementara Fabrik mengemas jenis pekerjaan
+
+00:08:48.700 --> 00:08:49.860
+yang sama ke dalam satu pengalaman
+
+00:08:49.860 --> 00:08:51.320
+di mana pengguna bisnis, analis,
+
+00:08:51.560 --> 00:08:53.340
+dan pengembang semuanya dapat berpartisipasi.
+
+00:08:54.880 --> 00:08:55.960
+Kesalahan yang dilakukan memulai.
+
+00:08:56.400 --> 00:08:58.160
+Sebagian besar masalah pada proyek real-time
+
+00:08:58.160 --> 00:08:59.500
+berasal dari segi terasumsi
+
+00:08:59.500 --> 00:09:00.840
+dan masing-masing mudah dihindari
+
+00:09:00.840 --> 00:09:01.860
+setelah Anda mengetahuinya.
+
+00:09:02.360 --> 00:09:03.660
+Kesalahan pertama adalah mengasumsikan
+
+00:09:03.660 --> 00:09:05.220
+bahwa Anda memerlukan data dalam jumlah asli.
+
+00:09:05.720 --> 00:09:07.280
+Microsoft justru menyatakan sebaliknya.
+
+00:09:07.560 --> 00:09:08.320
+Dalam dokumentasinya,
+
+00:09:08.460 --> 00:09:10.220
+karena data Anda tidak harus mengalir dengan tingkat
+
+00:09:10.220 --> 00:09:11.940
+atau volume tinggi agar layak dilakukan.
+
+00:09:12.600 --> 00:09:13.680
+Yang penting adalah apakah bereaksi
+
+00:09:13.680 --> 00:09:14.800
+terhadap suatu peristiwa lebih baik
+
+00:09:14.800 --> 00:09:15.520
+daripada menunggu lapang.
+
+00:09:16.280 --> 00:09:17.580
+Berikutnya adalah memperlakukan ini
+
+00:09:17.580 --> 00:09:19.120
+sebagai laporan Power BI yang lebih cepat,
+
+00:09:19.220 --> 00:09:20.740
+padahal sistemnya justru berbasis peristiwa.
+
+00:09:21.220 --> 00:09:22.100
+Sebasisnya tiba-tiba dan sesuatu
+
+00:09:22.100 --> 00:09:22.740
+kejadian sebagai tangkap.
+
+00:09:23.620 --> 00:09:25.140
+Jika angka yang berubah sekali sehari
+
+00:09:25.140 --> 00:09:26.500
+sudah cukup untuk keputusan Anda,
+
+00:09:26.700 --> 00:09:28.220
+penyegaran terjatuhal masih lebih baik
+
+00:09:28.220 --> 00:09:29.540
+dan biayanya lebih murah.
+
+00:09:30.160 --> 00:09:31.240
+Orang juga sering lupa mengubah
+
+00:09:31.240 --> 00:09:32.680
+pengaturan retensi dan catching default.
+
+00:09:33.420 --> 00:09:35.040
+Basis data KQL baru menyimpan data
+
+00:09:35.040 --> 00:09:37.240
+selama 3.150 hari secara default
+
+00:09:37.240 --> 00:09:39.040
+dan meng-casingnya untuk periode yang sama.
+
+00:09:39.040 --> 00:09:40.860
+Itu adalah pengaturan default yang besar
+
+00:09:40.860 --> 00:09:42.580
+dan pengaturan default yang besar memakan biaya
+
+00:09:42.580 --> 00:09:44.160
+jadi tentukan berapa lama Anda benar-benar
+
+00:09:44.160 --> 00:09:44.740
+butuhkan data terus.
+
+00:09:45.020 --> 00:09:45.860
+Kesalahan umum lainnya adalah
+
+00:09:45.860 --> 00:09:47.040
+melupakan apa yang diperlukan untuk menjalankan.
+
+00:09:47.700 --> 00:09:48.940
+Aliran peristiwa memerlukan setidaknya
+
+00:09:48.940 --> 00:09:50.840
+kapasitas Fabric F4 dan kapasitas tersebut
+
+00:09:50.840 --> 00:09:52.640
+digunakan bersama di seluruh beban kerja Fabric
+
+00:09:52.640 --> 00:09:53.400
+di organisasi Anda.
+
+00:09:53.900 --> 00:09:54.760
+Satu event host yang sibuk
+
+00:09:54.760 --> 00:09:56.580
+dapat mengaruhi laporan yang diandalkan oleh tim.
+
+00:09:56.780 --> 00:09:58.440
+Banyak tim juga melakukan rekayasa berlebihan.
+
+00:09:58.880 --> 00:10:00.700
+Jika konektor tanpa kode sudah memindahkan data Anda,
+
+00:10:00.820 --> 00:10:01.920
+tidak perlu menyiapkan kluster Kafka
+
+00:10:01.920 --> 00:10:03.240
+hanya untuk membuktikan keserisan Anda.
+
+00:10:03.240 --> 00:10:04.660
+Ada juga jebakan notifikasi.
+
+00:10:04.920 --> 00:10:06.480
+Mengaktifkan notifikasi tanpa meriksanya
+
+00:10:06.480 --> 00:10:07.440
+terhadap riwayat Anda adalah
+
+00:10:07.440 --> 00:10:09.400
+cara tim akhirnya mengabaikan notifikasi mereka sendiri.
+
+00:10:09.760 --> 00:10:11.320
+Aktivator dapat memutar ulang aturan
+
+00:10:11.320 --> 00:10:12.260
+terhadap data masa lalu
+
+00:10:12.260 --> 00:10:14.100
+dan menunjukkan seberapa bising notifikasi tersebut.
+
+00:10:14.340 --> 00:10:15.580
+Yang terakhir jebakan kosa kata.
+
+00:10:16.000 --> 00:10:17.480
+KQL bukanlah SKL dan memperlakukannya
+
+00:10:17.480 --> 00:10:18.620
+seperti SKL akan memperlambat Anda
+
+00:10:18.620 --> 00:10:19.640
+sampai Anda menyesuaikan diri.
+
+00:10:20.600 --> 00:10:22.180
+Batasan jujur dan percakapan mengenai biaya.
+
+00:10:22.740 --> 00:10:24.140
+Setiap alat memiliki keterbatasan
+
+00:10:24.140 --> 00:10:25.520
+dan mengetahui di mana batasnya
+
+00:10:25.520 --> 00:10:26.980
+akan membedakan peluncuran yang tenang
+
+00:10:26.980 --> 00:10:27.760
+dari yang menegangkan.
+
+00:10:28.340 --> 00:10:29.820
+Batasan pertama adalah kapasitas Fabric
+
+00:10:29.820 --> 00:10:30.980
+merupakan kumpulan sumber divers.
+
+00:10:31.500 --> 00:10:33.200
+Unit kapasitas adalah mata uangnya
+
+00:10:33.200 --> 00:10:35.220
+dan setiap beban kerja dalam kapasitas tersebut
+
+00:10:35.220 --> 00:10:36.340
+mengambil dari akun yang sama.
+
+00:10:36.760 --> 00:10:37.640
+Saat pengguna meningkat tinggi
+
+00:10:37.640 --> 00:10:39.300
+dan event house membatasi diri untuk perlindungan
+
+00:10:39.300 --> 00:10:40.080
+pada tingkat pertama
+
+00:10:40.080 --> 00:10:41.500
+query nerapan data tetap berjalan
+
+00:10:41.500 --> 00:10:42.640
+penyerapan data tetap berjalan.
+
+00:10:42.900 --> 00:10:43.560
+Pada tingkat kedua
+
+00:10:43.560 --> 00:10:45.340
+baik penyerapan maupun query akan berhenti sejenak
+
+00:10:45.340 --> 00:10:46.160
+meskipun tidak ada T.
+
+00:10:46.400 --> 00:10:47.560
+Pada tingkat terburuk
+
+00:10:47.560 --> 00:10:48.940
+data ditahan selama periode tertentu
+
+00:10:48.940 --> 00:10:49.800
+dan akhirnya bisa hilang.
+
+00:10:50.200 --> 00:10:51.680
+Fabric juga menambahkan perlindungan pencarian
+
+00:10:51.680 --> 00:10:52.320
+di tingkat ruang kerja.
+
+00:10:52.680 --> 00:10:54.120
+Jika satu ruang kerja melampaui ambang
+
+00:10:54.120 --> 00:10:56.160
+membatas penggunaan selama periode 24 jam berjalan
+
+00:10:56.160 --> 00:10:57.760
+ruang kerja tersebut dapat diblokir secara otomatis
+
+00:10:57.760 --> 00:10:58.400
+sehingga penggunaan turun
+
+00:10:58.400 --> 00:10:59.700
+atau seseorang menghapus blokir tersebut.
+
+00:10:59.860 --> 00:11:00.860
+Anda dapat menandai ruang kerja
+
+00:11:00.860 --> 00:11:01.520
+sebagai sangat penting
+
+00:11:01.520 --> 00:11:03.200
+misi kritikal untuk mengecualikannya dari aturan.
+
+00:11:03.520 --> 00:11:04.500
+Ada perilaku yang lebih kecil
+
+00:11:04.500 --> 00:11:05.280
+yang juga perlu dilencana.
+
+00:11:05.860 --> 00:11:07.260
+Evan House menanggukkan dirinya sendiri
+
+00:11:07.260 --> 00:11:08.920
+saat tidak digunakan untuk menghemat biaya
+
+00:11:08.920 --> 00:11:10.840
+tetapi query pertama setelah periode tenang
+
+00:11:10.840 --> 00:11:12.520
+mungkin membutuhkan beberapa detik untuk bangun.
+
+00:11:13.700 --> 00:11:15.300
+Jika proses Anda tidak bisa mentoleransi
+
+00:11:15.300 --> 00:11:15.800
+jeda tersebut
+
+00:11:15.800 --> 00:11:17.280
+ada pengaturan yang boleh tetap aktif.
+
+00:11:17.780 --> 00:11:19.240
+Aliran peristiwa memiliki batasannya sendiri.
+
+00:11:19.240 --> 00:11:21.460
+Satu pesan tunggal bisa berukuran hingga 1 MB.
+
+00:11:21.980 --> 00:11:24.000
+Data peristiwa disimpan hingga 90 hari
+
+00:11:24.000 --> 00:11:25.740
+dan pengiriman dilakukan setidaknya sekali
+
+00:11:25.740 --> 00:11:26.840
+cara halus untuk mengatakan
+
+00:11:26.840 --> 00:11:28.680
+bahwa Anda mungkin melihat peristiwa yang sama 2 kali.
+
+00:11:28.940 --> 00:11:30.380
+Rancanglah sistem duplikat dan akan baik-baik saja.
+
+00:11:31.640 --> 00:11:33.640
+Penyimpanan ditagih terpisah dari kapasitas
+
+00:11:33.640 --> 00:11:35.560
+dalam tingkat C cepat dan tingkat standar
+
+00:11:35.560 --> 00:11:37.480
+dan kebijakan C-C mengontrol data mana
+
+00:11:37.480 --> 00:11:38.980
+yang mendapatkan perlakuan cepat.
+
+00:11:39.940 --> 00:11:41.520
+Semua itu mengarah pada uji keputusan
+
+00:11:41.520 --> 00:11:42.660
+yang menurut saya sangat berguna.
+
+00:11:43.320 --> 00:11:44.860
+Jika Anda tidak bisa menyebutkan keputusan
+
+00:11:44.860 --> 00:11:46.280
+apa yang akan dibuat orang secara berbeda
+
+00:11:46.280 --> 00:11:47.100
+dalam 5 menit ke depan
+
+00:11:47.100 --> 00:11:48.920
+karena data tersebut Anda mungkin belum butuhkan waktunya.
+
+00:11:50.040 --> 00:11:51.480
+Bagaimana cara membuat diri Anda kewalahan?
+
+00:11:52.120 --> 00:11:54.040
+Kabar baiknya adalah Anda dapat mencoba semua ini
+
+00:11:54.040 --> 00:11:55.300
+tanpa menyentuh apapun yang penting.
+
+00:11:55.840 --> 00:11:57.000
+Mulailah dari pusat waktu nyata
+
+00:11:57.000 --> 00:11:58.200
+karena sudah ada di penyewa Anda
+
+00:11:58.200 --> 00:11:59.740
+dan Anda tidak perlu menyediakan apapun.
+
+00:12:00.580 --> 00:12:02.160
+Dari sana Anda dapat menarik data sampel
+
+00:12:02.160 --> 00:12:02.740
+dan berlatih dengan.
+
+00:12:03.660 --> 00:12:04.620
+Fabrik hadir-hadir
+
+00:12:04.620 --> 00:12:06.160
+dengan beberapa sumber siap pakai
+
+00:12:06.160 --> 00:12:07.200
+termasuk data berbagi sepeda,
+
+00:12:07.280 --> 00:12:08.960
+perjalanan taksi, harga saham, dan rutebus
+
+00:12:08.960 --> 00:12:10.900
+dan semuanya berperilaku seperti aliran nyata.
+
+00:12:11.420 --> 00:12:12.620
+Anggunglah alur kerja sekecil mungkin dengan.
+
+00:12:13.040 --> 00:12:14.540
+Satu aliran, satu tujuan, satu dashboard,
+
+00:12:14.660 --> 00:12:15.460
+dan satu peringatan.
+
+00:12:16.320 --> 00:12:18.080
+Buktikan bahwa alur tersebut berfungsi
+
+00:12:18.080 --> 00:12:18.980
+dari awal hingga akhir
+
+00:12:18.980 --> 00:12:20.360
+sebelum Anda menambahkan sumber kedua
+
+00:12:20.360 --> 00:12:21.420
+atau transformasi cerdas
+
+00:12:21.420 --> 00:12:22.720
+karena alur sederhana yang berjalan
+
+00:12:22.720 --> 00:12:24.460
+lebih berharga daripada alur rumit yang tidak berfungsi.
+
+00:12:25.140 --> 00:12:26.140
+Pelajari sedikit kaki L
+
+00:12:26.140 --> 00:12:27.440
+dan jangan terlalu khawatir mengat.
+
+00:12:27.820 --> 00:12:29.520
+Copy load dapat mengubah pertanyaan bahasa Inggris
+
+00:12:29.520 --> 00:12:30.720
+sederhana menjadi query pertama
+
+00:12:30.720 --> 00:12:32.300
+dan Anda dapat menyempurnakannya dari setiap.
+
+00:12:32.780 --> 00:12:34.180
+Tentukan retensi dan searching Anda
+
+00:12:34.180 --> 00:12:36.500
+dengan sengaja alih-alih menerima pengaturan default
+
+00:12:36.500 --> 00:12:37.820
+lalu catat alasan Anda memilihnya.
+
+00:12:38.240 --> 00:12:39.420
+Kebiasaan itu mencegah kejutan
+
+00:12:39.420 --> 00:12:40.860
+yang paling umum terjadi pada build pertama.
+
+00:12:41.460 --> 00:12:43.260
+Terakhir, cari tahu siapa memiliki kapasitas Fabrik
+
+00:12:43.260 --> 00:12:44.420
+sebelum Anda mengaktifkan apapun.
+
+00:12:44.840 --> 00:12:45.900
+Real-time intelligence berjalan
+
+00:12:45.900 --> 00:12:47.300
+di atas kapasitas bersama tersebut
+
+00:12:47.300 --> 00:12:48.260
+dan percakapan 5 menit
+
+00:12:48.260 --> 00:12:49.180
+dengan pemiliknya lebih baik
+
+00:12:49.180 --> 00:12:50.740
+daripada insiden pelambatan di kemudian hati.
+
+00:12:50.800 --> 00:12:52.700
+Tanyakan berapa biaya operasional kapasitas tersebut
+
+00:12:52.700 --> 00:12:53.640
+sebelum Anda meningkatkan skala.
+
+00:12:53.900 --> 00:12:54.980
+Anda bisa mengembangkannya nanti
+
+00:12:54.980 --> 00:12:56.360
+setelah keputusannya atau bergantung badai.
+
+00:12:56.760 --> 00:12:57.740
+Jika pembaruan terjadwal
+
+00:12:57.740 --> 00:12:58.920
+sudah menjawab pertanyaan Anda,
+
+00:12:59.260 --> 00:12:59.940
+gunakan itu saja
+
+00:12:59.940 --> 00:13:01.680
+karena real-time adalah alat
+
+00:13:01.680 --> 00:13:02.580
+untuk keputusan yang mendesak
+
+00:13:02.580 --> 00:13:03.900
+bukan sekadar simbol kematangan sistem.
+
+00:13:05.080 --> 00:13:06.660
+Rekap singkat dan satu pertanyaan untuk Anda.
+
+00:13:07.340 --> 00:13:08.840
+Semua poin tersebut menyatu menjadi satu ide.
+
+00:13:08.840 --> 00:13:10.480
+Analytic real-time adalah
+
+00:13:10.480 --> 00:13:11.860
+tentang bereaksi terhadap peristiwa
+
+00:13:11.860 --> 00:13:12.880
+alih-alih menunggu jadwal
+
+00:13:12.880 --> 00:13:13.940
+dan ini tidak ada hubungannya
+
+00:13:13.940 --> 00:13:15.380
+dengan seberapa cepat data Anda bergerak.
+
+00:13:15.800 --> 00:13:16.760
+Fabrik membungkus ide itu
+
+00:13:16.760 --> 00:13:18.240
+dalam hub untuk menemukan stream Anda.
+
+00:13:18.460 --> 00:13:19.480
+Event stream untuk membersihkan
+
+00:13:19.480 --> 00:13:20.100
+dan merotekannya
+
+00:13:20.100 --> 00:13:20.880
+serta event house
+
+00:13:20.880 --> 00:13:21.880
+dengan database KKL
+
+00:13:21.880 --> 00:13:23.020
+untuk menyimpan dan meng-querinya.
+
+00:13:23.920 --> 00:13:24.340
+Dari sana,
+
+00:13:24.520 --> 00:13:25.820
+dashboard atau laporan Power BI
+
+00:13:25.820 --> 00:13:26.860
+menampilkan data tersebut
+
+00:13:26.860 --> 00:13:28.160
+dan ActiveHeader mengambil tindakan
+
+00:13:28.160 --> 00:13:29.640
+saat ada sesuatu yang melampaui batas.
+
+00:13:30.020 --> 00:13:31.220
+Ini terintegrasi dengan rapi
+
+00:13:31.220 --> 00:13:31.980
+bersama Power BI,
+
+00:13:32.140 --> 00:13:32.780
+Microsoft 365,
+
+00:13:33.080 --> 00:13:33.460
+dan Azure
+
+00:13:33.460 --> 00:13:35.200
+serta berjalan di atas kapasitas Fabrik
+
+00:13:35.200 --> 00:13:35.980
+yang harus Anda pantau.
+
+00:13:35.980 --> 00:13:37.120
+Ini perancangan untuk Anda.
+
+00:13:37.500 --> 00:13:38.580
+Jika Anda mengetahui masalah
+
+00:13:38.580 --> 00:13:39.640
+dalam salah satu proses Anda
+
+00:13:39.640 --> 00:13:40.160
+beberapa menit
+
+00:13:40.160 --> 00:13:41.400
+setelah dimulai alih sehari kemudian,
+
+00:13:41.480 --> 00:13:42.700
+keputusan apa yang akan Anda ambil
+
+00:13:42.700 --> 00:13:43.380
+secara berbeda?
+
+00:13:43.900 --> 00:13:44.920
+Jika topik ini terasa jadi
+
+00:13:44.920 --> 00:13:46.020
+tidak terlalu mengintimidasi,
+
+00:13:46.120 --> 00:13:47.780
+berlanggananlah ke M365FM
+
+00:13:47.780 --> 00:13:49.100
+untuk menguasai alat dan pola pikir
+
+00:13:49.100 --> 00:13:50.100
+yang untuk masa depan kerja.

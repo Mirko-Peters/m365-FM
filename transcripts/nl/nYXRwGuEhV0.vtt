@@ -1,0 +1,856 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.400
+Wat kunnen buitenstaanders precies zien wanneer ze online naar jouw bedrijf kijken?
+
+00:00:03.580 --> 00:00:07.620
+Je denkt misschien aan je bedrijfswebsite, je publieke LinkedIn-pagina en je e-mailadres,
+
+00:00:07.800 --> 00:00:09.600
+maar het publieke beeld is veel groter dan dat.
+
+00:00:09.760 --> 00:00:13.800
+Er kan een oude testwebsite online staan, een vergeten subdomijn van een vorig project,
+
+00:00:14.060 --> 00:00:16.720
+een clouddienst opgezet door een team dat inmiddels is vertrokken,
+
+00:00:16.900 --> 00:00:19.080
+of een publieke server die nergens is vastgelegd.
+
+00:00:19.260 --> 00:00:20.920
+Dit zijn digitale deuren en ramen.
+
+00:00:21.180 --> 00:00:25.100
+Ze staan al gericht naar het internet, wat betekent dat iedereen ze kan zien, niet alleen je IT-team.
+
+00:00:25.260 --> 00:00:28.640
+De meeste beveiligingstools beginnen binnenin je bedrijf en beschermen bekende apparaten,
+
+00:00:28.640 --> 00:00:30.300
+bekende gebruikers en bekende bestanden.
+
+00:00:30.480 --> 00:00:32.120
+Een aanvaller begint aan de buitenkant.
+
+00:00:32.300 --> 00:00:34.660
+Ze hebben je bedrijfsplattegrond of een inloggegevens niet nodig.
+
+00:00:34.880 --> 00:00:36.700
+Ze hoeven alleen maar te zoeken naar wat zichtbaar is.
+
+00:00:36.860 --> 00:00:41.340
+Ik ben Mirko Peters van M365FM en in deze kennissessie kijken we in begrijpelijke taal
+
+00:00:41.340 --> 00:00:44.800
+naar Microsoft Defender External Attack Service Management, oftewel EASM.
+
+00:00:44.920 --> 00:00:46.960
+Je zult zien hoe het publieke bedrijfsmiddelen vindt,
+
+00:00:47.080 --> 00:00:50.500
+waarom die lijst in de loop van de tijd verandert en hoe een kleine aanwijzing die je al kent
+
+00:00:50.500 --> 00:00:52.720
+kan leiden naar iets waarvan je team nooit wist dat het bestond.
+
+00:00:52.720 --> 00:00:55.540
+Het probleem is, je kunt niet beveiligen wat je niet kunt zien.
+
+00:00:55.760 --> 00:00:57.540
+Stel je je bedrijf voor als een kantoorpand.
+
+00:00:57.540 --> 00:00:59.720
+Binnenin heb je misschien beveiliging bij de receptie.
+
+00:00:59.880 --> 00:01:01.260
+Personeel gebruikt toegangspasjes.
+
+00:01:01.580 --> 00:01:02.880
+Belangrijke ruimtes hebben sloten.
+
+00:01:03.060 --> 00:01:04.560
+Camera's houden de hoofdingang in de gaten.
+
+00:01:04.780 --> 00:01:05.680
+Dat is een goed begin.
+
+00:01:05.880 --> 00:01:09.060
+Maar iemand die buiten rondloopt, vindt wellicht een zij-ingang waar niemand meer op let.
+
+00:01:09.240 --> 00:01:12.140
+Misschien was die van een oud team of gebruikte een externe partij die jaren geleden.
+
+00:01:12.320 --> 00:01:14.560
+Het boordje is vervaagd, maar de deur gaat nog steeds open.
+
+00:01:14.760 --> 00:01:16.700
+Online beveiliging heeft hetzelfde probleem.
+
+00:01:16.880 --> 00:01:19.780
+Je IT-team houdt misschien een lijst bij van laptops, gebruikersaccounts,
+
+00:01:20.020 --> 00:01:21.700
+goedgekeurde applicaties en bedrijfsurfers.
+
+00:01:21.860 --> 00:01:24.260
+Het marketing-team houdt een aparte lijst bij met websites.
+
+00:01:24.260 --> 00:01:26.300
+Een cloud-team beheert zijn eigen diensten.
+
+00:01:26.480 --> 00:01:29.120
+Een leverancier beheert nog een andere publieke site voor een campagne.
+
+00:01:29.300 --> 00:01:31.040
+Elke lijst kan op zichzelf correct zijn.
+
+00:01:31.220 --> 00:01:33.420
+De problemen ontstaan in de hiëten tussen die lijsten.
+
+00:01:33.580 --> 00:01:36.200
+Een project eindigt, maar de testomgeving blijft online staan.
+
+00:01:36.380 --> 00:01:39.860
+Iemand maakt een subdomijn aan voor een kortdurend evenement en vergeet dit weer te verwijderen.
+
+00:01:39.960 --> 00:01:44.320
+Een publiek IP-adres verhuist van de ene naar de andere dienst terwijl de oude records nooit worden aangepast.
+
+00:01:44.480 --> 00:01:49.060
+Een certificaat bereikt de verloopdatum en plotseling werkt een website niet meer als klanten deze proberen te gebruiken.
+
+00:01:49.060 --> 00:01:53.800
+Het internet maakt het niet uit of de dienst van marketing, IT, een ontwikkelaar of een externe leverancier is.
+
+00:01:54.260 --> 00:02:00.280
+Reageert op een verzoek vanaf het openbare internet, kan het de aandacht trekken en aanvallers hoeven eerst niet in te breken in je kantoor om erbij te komen.
+
+00:02:00.520 --> 00:02:07.600
+Ze kunnen openbare registers doorzoeken, domeinnamen en websitegegevens bekijken en certificaten, openbare IP-adressen en internetdiensten inspecteren.
+
+00:02:07.800 --> 00:02:10.460
+Ze bouwen een beeld op aan de hand van aanwijzingen die al zichtbaar waren.
+
+00:02:10.640 --> 00:02:13.120
+Je hebt hier waarschijnlijk zelf ook wel eens een kleine versie van gezien.
+
+00:02:13.300 --> 00:02:16.980
+Je zoekt naar de naam van je bedrijf en vindt een oude pagina die nog steeds in de resultaten verschijnt.
+
+00:02:17.040 --> 00:02:21.480
+Misschien staat er een telefoonnummer op dat niemand meer gebruikt of verwijst het naar een product dat niet meer bestaat.
+
+00:02:21.480 --> 00:02:25.000
+Voor een beveiligingsteam kan hetzelfde gebeuren met veel technisch schere zaken.
+
+00:02:25.180 --> 00:02:29.740
+Een domein kan leiden naar een subdomein dat weer naar een host kan wijzen wat een openbare dienst kan onthullen.
+
+00:02:29.980 --> 00:02:32.100
+Dit betekent niet automatisch dat er een probleem is.
+
+00:02:32.300 --> 00:02:37.520
+Openbare websites moeten openbaar zijn, e-mail systemen moeten berichten accepteren en externe toegang is er misschien met een goede reden.
+
+00:02:37.700 --> 00:02:39.540
+Het probleem is eigenaarschap en bewustzijn.
+
+00:02:39.720 --> 00:02:41.820
+Kan iemand je vertellen wie de eigenaar van dat bedrijfsmiddel is?
+
+00:02:42.040 --> 00:02:43.280
+Weet men waarom het openbaar is?
+
+00:02:43.460 --> 00:02:44.460
+Is het nog steeds nodig?
+
+00:02:44.660 --> 00:02:47.620
+En als er een zwakte opduikt, weet de juiste persoon dan dat die moet worden verholpen.
+
+00:02:47.620 --> 00:02:51.040
+Dit wordt lastiger omdat de openbare voetafdruk van een bedrijf nooit stilstaat.
+
+00:02:51.180 --> 00:02:57.740
+Mensen lanceren nieuwe websites, teams proberen clouddiensten, bedrijven kopen en andere bedrijven, leveranciers creëren portalen en ontwikkelaars bouwen testsystemen.
+
+00:02:57.900 --> 00:03:02.580
+Daarna wisselen mensen van baan, worden projecten afgesloten en verdwijnt de oorspronkelijke reden voor een bedrijfsmiddel.
+
+00:03:02.780 --> 00:03:04.540
+Dat wordt vaak Shadow IT genoemd.
+
+00:03:04.700 --> 00:03:09.380
+Shadow IT betekent een tool, dienst of systeem dat buiten de normale bedrijfslijsten onfunctioneert.
+
+00:03:09.560 --> 00:03:11.500
+Het komt niet altijd voort uit slechte keuzes.
+
+00:03:11.700 --> 00:03:13.860
+Vaak moest iemand gewoon snel zijn werk gedaan krijgen.
+
+00:03:14.040 --> 00:03:16.920
+Maar als niemand weet dat het bestaat, controleert niemand of het veilig is.
+
+00:03:16.920 --> 00:03:20.300
+Dus een jaarlijkse spreadsheet met openbare middelen kan heel snel verouderd raken.
+
+00:03:20.520 --> 00:03:24.740
+De oude manier was afhankelijk van het vragen aan elk team, het verzamelen van hun antwoorden en hopen dat er niets gemist was.
+
+00:03:24.960 --> 00:03:28.060
+Dat geeft je een beeld van binnenuit, maar het bewijst niet wat het internet daadwerkelijk kan zien.
+
+00:03:28.360 --> 00:03:31.040
+Microsoft Defender EASM begint vanuit de andere richting.
+
+00:03:31.180 --> 00:03:34.900
+Het begint met een kleine aanwijzing over je bedrijf en volgt daarna het openbare spoor naar buiten.
+
+00:03:35.140 --> 00:03:40.980
+Wat Microsoft Defender EASM werkelijk is, Microsoft Defender External Attack Service Management is de service van Microsoft voor het vinden,
+
+00:03:41.200 --> 00:03:44.640
+in kaart brengen en monitoren van de onderdelen van je bedrijf die naar het publieke internet zijn gericht.
+
+00:03:44.640 --> 00:03:47.580
+Dat is een hele mond vol, dus laten we het simpel uitleggen.
+
+00:03:47.740 --> 00:03:52.340
+Extern betekent buiten je bedrijfsnetwerk, op het publieke internet waar iedereen het kan zien.
+
+00:03:52.940 --> 00:03:58.160
+Aanvalsoppervlak verwijst naar elk openbare plek die iemand of iets kan bereiken, inspecteren of proberen te misbruiken.
+
+00:03:58.360 --> 00:04:03.680
+En beheer betekent dat dat beeld up-to-date blijft, zodat je team het kan beoordelen en actie kan ondernemen wanneer iets aandacht nodig heeft.
+
+00:04:03.900 --> 00:04:08.560
+Voeg die drie woorden samen en EASM geeft je een blik van buitenaf op de publieke voetafdruk van je bedrijf.
+
+00:04:08.740 --> 00:04:11.340
+Denk aan een inspecteur die langs een rij bedrijfspanden loopt.
+
+00:04:11.340 --> 00:04:14.480
+Ze gaan niet elke ruimte binnen of lezen niet elk bestand dat er ligt.
+
+00:04:14.640 --> 00:04:25.540
+In plaats daarvan bekijken ze alleen wat vanaf de straat zichtbaar is, welke ingangen er zijn, welke borden naar het bedrijf wijzen, welke ramen kapot zijn en welke oude opslagdeuren nog een slot hebben waarvoor niemand verantwoordelijk lijkt.
+
+00:04:25.700 --> 00:04:28.520
+Defender EASM werkt online op precies dezelfde manier.
+
+00:04:28.720 --> 00:04:35.920
+Het kan domeinen en subdomijnen vinden zoals contoso.com en events.contoso.com, hosts identificeren, de benoemde systemen die met die adressen zijn verbonden,
+
+00:04:35.920 --> 00:04:41.140
+en publieke IP-adressen, webpagina's, certificaten en internetdiensten in kaart brengen die aan je bedrijf zijn gekoppeld.
+
+00:04:41.320 --> 00:04:42.900
+Neem certificaten als voorbeeld.
+
+00:04:43.180 --> 00:04:49.320
+Wanneer je een beveiligde website bezoekt, controleert je browser een digitaal certificaat om te bewijzen welke site je hebt bereikt en om de verbinding te beschermen.
+
+00:04:49.440 --> 00:04:55.800
+Maar certificaten laten ook publieke sporen achter over namen die met een bedrijf zijn verbonden en EASM gebruikt die aanwijzingen als onderdeel van zijn overzicht.
+
+00:04:55.960 --> 00:04:57.920
+Het kan ook relevante verbindingen laten zien.
+
+00:04:58.120 --> 00:05:04.040
+Een bedrijfsdomein kan verwijzen naar een website die verbinding maakt met een host die een publiek IP-adres gebruikt waar mogelijk een service actief is.
+
+00:05:04.040 --> 00:05:09.060
+Elk item afzonderlijk bekijken geeft je een lijst, maar zien hoe ze met elkaar verbonden zijn, geeft je context.
+
+00:05:09.320 --> 00:05:15.820
+Veel mensen horen het woord Defender en gaan ervan uit dat EASM elk apparaat beschermt of elke aanval blokkeert, maar zo werkt het niet.
+
+00:05:16.260 --> 00:05:23.420
+EASM vervangt geen firewall, patcht geen oude software en neemt niet de plaats in van antivirus op laptops, e-mailbeveiliging of cloudinstellingen.
+
+00:05:23.600 --> 00:05:24.980
+Die tools hebben andere taken.
+
+00:05:25.240 --> 00:05:31.400
+Een firewall controleert verkeer, patchen lost software problemen op en Microsoft Defender voor endpoint beschermt apparaten.
+
+00:05:31.400 --> 00:05:36.740
+EASM helpt je inzien wat het publieke internet kan vinden voordat je beslist wat er moet worden gerepareerd, verwijderd of bewaakt.
+
+00:05:36.880 --> 00:05:38.400
+Je hebt beide perspectieven nodig.
+
+00:05:38.640 --> 00:05:45.200
+De tools binnen je bedrijf kunnen je vertellen over apparaten en services die je al beheert, maar EASM begint van buitenaf en stelt een andere vraag.
+
+00:05:45.400 --> 00:05:49.460
+Als iemand niets over je bedrijf wist behalve de publieke naam, wat zou diegene dan kunnen ontdekken?
+
+00:05:49.640 --> 00:05:53.280
+Die blik van buitenaf kan een service onthullen die je interne inventaris heeft gemist.
+
+00:05:53.480 --> 00:05:58.940
+En het kan ook bevestigen dat een internetgerichte applicatie die je al kent, er vanaf de publieke kant nog steeds uitziet zoals verwacht.
+
+00:05:58.940 --> 00:06:04.480
+En dat verschil is belangrijk. Een lange lijst met activa op zich kan aanvoelen als meer werk, niet als meer beveiliging.
+
+00:06:04.620 --> 00:06:11.760
+Het nuttige is dat Defender EASM publieke aanwijzingen omzet in een samenhangend beeld en je vervolgens helpt om de activa die van jou zijn te scheiden van diegene die dat niet zijn.
+
+00:06:11.920 --> 00:06:15.360
+Who Discovery werkt van één bekende aanwijzing naar een volledig overzicht.
+
+00:06:15.560 --> 00:06:19.000
+Dus hoe vindt Defender EASM dingen die je bedrijf nooit op een lijst heeft gezet?
+
+00:06:19.160 --> 00:06:20.280
+Het begint met een seed.
+
+00:06:20.480 --> 00:06:24.520
+Een seed is een bekend stuk publieke informatie dat EASM naar jouw bedrijf wijst.
+
+00:06:24.520 --> 00:06:36.340
+Het kan een domein zijn zoals contoso.com, een publiek IP-adres of bereik, een hostnaam, een e-mailcontact, een autonoom systeemnummer, kortweg ASN, of een bedrijfsnaam uit publieke domeinregistratiegegevens.
+
+00:06:36.560 --> 00:06:39.120
+Een ASN klinkt technisch, maar het idee is simpel.
+
+00:06:39.700 --> 00:06:43.620
+Internetproviders en grote organisaties gebruiken ASN's om hun netwerken te identificeren.
+
+00:06:43.820 --> 00:06:48.360
+Dus als jouw bedrijf een deel van een publiek netwerk bezit, kan dat nummer helpen om de ontdekking naar de juiste plek te sturen.
+
+00:06:48.540 --> 00:06:50.440
+Je hebt niet alles iets nodig voordat je begint.
+
+00:06:50.680 --> 00:06:52.440
+Sterker nog, dat zou het doel voorbij schieten.
+
+00:06:52.440 --> 00:06:58.300
+Je geeft Defender EASM de aanwijzingen die je al vertrouwt en het gebruikt publieke verbindingen rond die aanwijzingen om een breder beeld te vormen.
+
+00:06:58.460 --> 00:07:00.660
+Stel je voor dat je één publiek websiteadres kent.
+
+00:07:00.900 --> 00:07:08.280
+Dat adres kan een subdomijn onthullen zoals portal.contoso.com en een publiek certificaat dat aan dat subdomijn is gekoppeld, kan andere namen bevatten.
+
+00:07:08.440 --> 00:07:14.840
+Een van die namen kan wijzen naar een host die verbinding maakt met een publiek IP-adres waar een webservice of andere internetgerichte dienst reageert.
+
+00:07:15.040 --> 00:07:17.100
+Elke aanwijzing leidt tot een volgende aanwijzing.
+
+00:07:17.340 --> 00:07:19.300
+Microsoft noemt dit recursieve ontdekking.
+
+00:07:19.300 --> 00:07:27.000
+In begrijpelijke taal, EASM vindt een publieke relatie, kijkt waar die naartoe leidt en volgt daarna de verbonden informatie om te bepalen wat waarschijnlijk bij jouw bedrijf hoort.
+
+00:07:27.160 --> 00:07:28.900
+Het heeft geen bedrijfsaccount nodig.
+
+00:07:29.160 --> 00:07:37.700
+Het gebruikt informatie die al op het publieke internet staat, zoals domain records, certificaten, hostnamen, webinhoud en het publieke gedrag van diensten.
+
+00:07:37.900 --> 00:07:42.840
+Dit zijn dezelfde soorten aanwijzingen die een externe onderzoeker of een aanvaller kan gebruiken om een kaart op te bouwen.
+
+00:07:43.000 --> 00:07:47.080
+Maar het vinden van een verbinding bewijst niet automatisch eigendom en dat is een belangrijk punt.
+
+00:07:47.080 --> 00:07:50.380
+Een publiek IP-adres kan toebehoren aan een gedeelde cloud provider.
+
+00:07:50.560 --> 00:07:55.800
+Een certificaat kan namen bevatten van meerdere klanten en een website kan een dienst gebruiken die door een leverancier wordt beheerd.
+
+00:07:56.520 --> 00:08:03.240
+Defender EASM helpt je bij het onderzoeken van die relaties, maar jouw team moet zelf bepalen wat er daadwerkelijk bij jouw bedrijf hoort.
+
+00:08:03.540 --> 00:08:06.760
+Denk aan een bedrijf dat een webbureau inhuurt voor een korte campagne.
+
+00:08:07.000 --> 00:08:14.780
+Het campagne domein kan wijzen naar systemen van het bureau, dus sommige delen zijn van jou, sommige van het bureau en sommige zijn gedeelde diensten voor vele klanten.
+
+00:08:14.780 --> 00:08:21.560
+Elk gerelateerd item als jouw bezit beschouwen zou ruis en verwarring creëren, dus EASM geeft je een startpunt voor de discussie over eigendom.
+
+00:08:21.720 --> 00:08:24.520
+Je kunt ontdekkingsgroepen maken om de zoekopdracht gericht te houden.
+
+00:08:24.700 --> 00:08:28.780
+Een ontdekkingsgroep kan jouw hoofdbedrijfsnaam dekken, een andere kan zich richten op een nieuw merk of bedrijfsonderdeel.
+
+00:08:29.720 --> 00:08:32.880
+En je kunt ook een groep opbouwen rond bekende domeinen en publieke IP bereiken.
+
+00:08:33.100 --> 00:08:37.200
+Die aanpak helpt wanneer een groot bedrijf aparte teams en afzonderlijke publieke diensten heeft.
+
+00:08:37.400 --> 00:08:41.160
+In plaats van één enorme hoop resultaten kun je gerichtere vragen stellen.
+
+00:08:41.160 --> 00:08:45.680
+Wat laat het openbare internet zien voor dit merk? Wat is er veranderd rond deze business unit?
+
+00:08:45.880 --> 00:08:49.020
+En welke assets zijn verbonden met de domeinen die dit productteam gebruikt?
+
+00:08:49.180 --> 00:08:52.660
+Je kunt ook items uitsluiten waarvan je al weet dat ze niet in de inventaris thuishoren.
+
+00:08:52.880 --> 00:08:54.400
+Dat wist het openbare register niet.
+
+00:08:54.580 --> 00:08:59.280
+Het houdt je werkoverzicht simpelweg schoner, zodat je teamtijd kan besteden aan de assets die ze daadwerkelijk kunnen beheren.
+
+00:08:59.480 --> 00:09:01.280
+Discovery is ook geen eenmalige klus.
+
+00:09:01.500 --> 00:09:05.160
+Een bedrijf kan op maandag een nieuwe publieke dienst lanceren, op woensdag een cloudinstelling wijzigen...
+
+00:09:05.160 --> 00:09:08.240
+...en op vrijdag een site beëindigen zonder elk openbare verwijzing te verwijderen.
+
+00:09:08.240 --> 00:09:15.020
+De publieke voetafdruk verandert omdat het bedrijf verandert, dus een wekelijks terugkerend Discovery schema is voor veel organisaties een logisch startpunt.
+
+00:09:15.180 --> 00:09:20.800
+Je kunt Discovery ook eenmalig uitvoeren voor een momentopname, maar regelmatige Discovery houdt de inventaris verbonden met de werkelijkheid.
+
+00:09:20.960 --> 00:09:26.760
+Een nieuw startpunt kan leiden tot een nieuwe tak van openbare informatie, en boom, dat is vaak waar teams iets vinden wat ze niet hadden verwacht.
+
+00:09:26.940 --> 00:09:32.900
+Niet omdat Defender EASM de asset aanmaakt, maar omdat het aanwijzingen koppelt die voorheen los van elkaar bestonden totdat iemand ze samen bekeek.
+
+00:09:32.900 --> 00:09:39.140
+Toch geeft Discovery je alleen de kaart. Een kaart kan honderden domeinen, IP-adressen, certificaten en diensten tonen.
+
+00:09:39.280 --> 00:09:45.080
+De volgende vraag is lastiger. Welke van die bevindingen hebben als eerste aandacht nodig, en wat moet je team er eigenlijk aan doen?
+
+00:09:45.280 --> 00:09:52.360
+Van inventaris naar actie, wat helpt EASM je te spotten? Dus zodra Defender EASM een inventaris opbouwt, moet je die behandelen als een levend archief.
+
+00:09:52.520 --> 00:09:58.540
+Het is niet het definitieve antwoord. Sommige items zijn recent en laten zien wat EASM heeft gezien als onderdeel van je huidige publieke voetafdruk.
+
+00:09:58.540 --> 00:10:03.900
+Anderen zijn historisch. Ze waren op een gegeven moment zichtbaar, maar reageren of verbinden wellicht niet meer op dezelfde manier.
+
+00:10:04.160 --> 00:10:06.200
+Desondanks heeft dat oudere record nog steeds een doel.
+
+00:10:06.440 --> 00:10:11.020
+Stel je voor dat een incident begint met een verdachte domeinnaam of een IP-adres dat in een logbestand is gevonden.
+
+00:10:11.220 --> 00:10:17.800
+Een historisch record kan je vertellen dat dit adres ooit verbonden was met een oude zakelijke dienst, zelfs als die dienst maanden geleden is verdwenen.
+
+00:10:17.980 --> 00:10:22.880
+Dat helpt je team om uit te zoeken wie het gebruikte, wat het deed en of er mogelijk nog een gerelateerd systeem bestaat.
+
+00:10:23.040 --> 00:10:25.660
+De inventaris houdt ook de koppelingen tussen items zichtbaar.
+
+00:10:25.660 --> 00:10:30.700
+Een domeinnaam kan verbonden zijn met een certificaat. Dat certificaat kan verbonden zijn met verschillende hostnamen.
+
+00:10:30.740 --> 00:10:33.300
+Die hosts kunnen leiden naar publieke IP-adressen en diensten.
+
+00:10:33.540 --> 00:10:37.000
+Wanneer je die keten ziet, stop je ermee elk resultaat als een willekeurig technisch detail te zien.
+
+00:10:37.160 --> 00:10:38.520
+Je kunt betere vragen stellen.
+
+00:10:38.760 --> 00:10:41.920
+Behoort deze openbare inlogpagina tot hetzelfde team als de hoofdwebsite?
+
+00:10:42.100 --> 00:10:44.240
+Verwijst dit certificaat naar een oude productnaam?
+
+00:10:44.400 --> 00:10:49.080
+Is deze blootgestolde service onderdeel van een goedgekeurde cloudopzet of heeft iemand deze achtergelaten na een test?
+
+00:10:49.280 --> 00:10:50.820
+Dat is waar observaties in beeld komen.
+
+00:10:51.000 --> 00:10:54.440
+Een observatie is iets wat Defender EASM heeft opgemerkt en wat mogelijk beoordeling behoeft.
+
+00:10:54.440 --> 00:10:57.320
+Dit kan een vergeten subdomijn zijn, een oude webpagina die nog online staat,
+
+00:10:57.460 --> 00:11:02.100
+een externe toegangsservice die blootstaat aan het openbare internet of een instellingskeuze die niet overeenkomt met je bedrijfsregels.
+
+00:11:02.580 --> 00:11:04.100
+Certificaten hebben ook aandacht nodig.
+
+00:11:04.300 --> 00:11:08.420
+Een verlopen certificaat kan voorkomen dat een website correct laat en waarschuwingen voor gebruikers veroorzaken.
+
+00:11:08.560 --> 00:11:14.060
+Een certificaat dat binnenkort verloopt, geeft de eigenaar de tijd om het te vernieuwen voordat klanten of medewerkers tegen een defecte service aanlopen.
+
+00:11:14.220 --> 00:11:17.080
+Maar EASM verzamelt niet alleen technische namen en datums.
+
+00:11:17.320 --> 00:11:23.200
+Microsoft gebruikt virtuele gebruikerstechnologie om openbare webcontent opnieuw te bezoeken en te controleren hoe een pagina zich van buiten afgedraagt.
+
+00:11:23.200 --> 00:11:28.180
+Zie het als een nieuwe bezoeker die op de site aankomt in plaats van alleen te vertrouwen op een oud-record van maanden geleden.
+
+00:11:28.420 --> 00:11:33.220
+Dat kan laten zien of een pagina is veranderd, of deze nog steeds laat en welke openbare content of gedrag deze blootstelt.
+
+00:11:33.460 --> 00:11:37.220
+Dit geeft beveiligingsteams actueel bewijsmateriaal wanneer ze een publiekgericht asset onderzoeken.
+
+00:11:37.380 --> 00:11:38.180
+Maar hier komt het.
+
+00:11:38.340 --> 00:11:39.860
+De meeste mensen maken hier een fout.
+
+00:11:40.100 --> 00:11:43.040
+Ze zien een lange lijst met bevindingen en behandelen elk item als even urgent.
+
+00:11:43.280 --> 00:11:45.880
+Dat creëert een wachtrij waar niemand realistisch doorheen kan werken.
+
+00:11:46.060 --> 00:11:48.900
+Een openbaar asset heeft context nodig voordat het een prioriteit wordt.
+
+00:11:49.080 --> 00:11:50.620
+Vraag eerst hoe blootgesteld het is.
+
+00:11:50.620 --> 00:11:54.620
+Een openbare administratiepagina heeft meer zorg nodig dan een eenvoudige informatiepagina.
+
+00:11:54.760 --> 00:11:57.560
+Vraag dan of er een bekend zwak, punt of onveilige instelling is.
+
+00:11:57.740 --> 00:11:59.280
+Kijk daarna naar het zakelijk belang.
+
+00:11:59.460 --> 00:12:04.540
+Een openbaar klantportaal en een vergeten evenementenpagina dragen niet hetzelfde risico, ook al staan beide op internet.
+
+00:12:04.780 --> 00:12:06.040
+Zoek ten slotte een eigenaar.
+
+00:12:06.240 --> 00:12:10.400
+Zonder aangewezen eigenaar gaat een bevinding vaak van het ene team naar het andere totdat niemand het oplost.
+
+00:12:10.700 --> 00:12:15.520
+Eigenaarschap verandert een technische observatie in een stuk werk dat iemand kan accepteren, wijzigen, verwijderen of toelichten.
+
+00:12:15.780 --> 00:12:17.120
+Neem een veelvoorkomend voorbeeld.
+
+00:12:17.120 --> 00:12:19.800
+Het marketingteam lanceert een campagnesite voor een nieuw product.
+
+00:12:19.980 --> 00:12:22.600
+De campagne eindigt een maand later, maar de site blijft online.
+
+00:12:22.800 --> 00:12:24.680
+Het bureau dat het bouwde, is verder gegaan.
+
+00:12:24.840 --> 00:12:26.860
+De interne projectleider heeft van rol gewisseld.
+
+00:12:26.980 --> 00:12:30.700
+De site rijdt op een oudere versie van de websoftware en toont nog steeds een openbare inlogpagina.
+
+00:12:30.860 --> 00:12:32.420
+Er is mogelijk nog niets misgegaan.
+
+00:12:32.560 --> 00:12:34.480
+Toch is dit het soort asset dat een beslissing verdient.
+
+00:12:34.660 --> 00:12:35.620
+Is het nog steeds nodig?
+
+00:12:35.860 --> 00:12:36.700
+Wie is de eigenaar?
+
+00:12:36.800 --> 00:12:38.140
+Kan de software worden bijgewerkt?
+
+00:12:38.280 --> 00:12:41.120
+Moet de inlogpagina openbaar blijven of moet de site volledig offline worden gehaald?
+
+00:12:41.280 --> 00:12:42.980
+Het actiepad kan eenvoudig blijven.
+
+00:12:42.980 --> 00:12:47.540
+Bevestig wie de eigenaar van het asset is, bepaal of het bij uw bedrijf hoort en of het nog een zakelijk doel dient.
+
+00:12:47.680 --> 00:12:52.180
+Los vervolgens het probleem op, verwijder het asset of blijf het monitoren als het publiek toegankelijk moet blijven.
+
+00:12:52.400 --> 00:12:56.360
+Leg dat besluit vast, zodat de volgende persoon niet opnieuw aan hetzelfde onderzoek hoeft te beginnen.
+
+00:12:56.600 --> 00:13:00.540
+Niet elke ontdekking is een noodgeval en niet elke publieke dienst moet verdwijnen.
+
+00:13:00.740 --> 00:13:05.320
+Uw website, klantportaal en publieke e-mail service bestaan omdat mensen ze moeten kunnen bereiken.
+
+00:13:05.320 --> 00:13:06.620
+Het doel is controle.
+
+00:13:06.880 --> 00:13:12.820
+U wilt dat elk zichtbaar asset een reden van bestaan heeft, een verantwoordelijke persoon of team en het juiste beschermingsniveau.
+
+00:13:12.980 --> 00:13:17.180
+Zodra dat externe overzicht bestaat, kan het meer doen dan alleen één beveiligingsbeoordeling ondersteunen.
+
+00:13:17.320 --> 00:13:21.840
+Het kan de teams voeden die al reageren op waarschuwingen en risico's beheren via Microsoft Beveiligingstools.
+
+00:13:22.040 --> 00:13:24.620
+Hoe EASM in Microsoft Security past
+
+00:13:24.620 --> 00:13:29.100
+Defender EASM wordt nuttiger wanneer het aansluit bij het beveiligingswerk dat uw team zal doen.
+
+00:13:29.320 --> 00:13:31.520
+Zie het als de buitenpatrouille rondom uw bedrijf.
+
+00:13:31.520 --> 00:13:40.820
+Het houdt in de gaten wat via het openbare internet bereikbaar is, terwijl andere Microsoft Beveiligingstools helpen de mensen, apparaten, e-mail en cloud services achter die publieke diensten te beschermen.
+
+00:13:40.820 --> 00:13:44.800
+Microsoft Defender 4 Endpoint richt zich op apparaten zoals laptops en servers.
+
+00:13:45.120 --> 00:13:49.280
+Microsoft Defender 4 Office 365 helpt bij het beveiligen van e-mail en samenwerking.
+
+00:13:49.520 --> 00:13:54.080
+Microsoft Defender 4 Cloud helpt teams bij het vinden en beheren van beveiligingsproblemen in cloud workloads.
+
+00:13:54.360 --> 00:13:56.640
+Defender EASM voegt een ander perspectief toe.
+
+00:13:56.640 --> 00:14:00.120
+Het stelt de vraag wat zichtbaar is voordat een aanvaller een van die systemen bereikt.
+
+00:14:00.460 --> 00:14:02.140
+Identiteit hoort ook in dit plaatje thuis.
+
+00:14:02.380 --> 00:14:05.140
+Entra ID is de receptie voor uw digitale identiteit.
+
+00:14:05.360 --> 00:14:09.620
+Het beheert wie zich aanmeldt, waartoe zij toegang hebben en hoe hun account bewijst wie ze zijn.
+
+00:14:09.620 --> 00:14:14.680
+Als een blootgestolde applicatie gebruik maakt van bedrijfslogin, moeten beveiligingsteams beide kanten begrijpen,
+
+00:14:14.840 --> 00:14:19.720
+de publieke applicatie die iemand kan bereiken en de identiteitscontroles die de toegang beschermen nadat ze zijn gearriveerd.
+
+00:14:19.920 --> 00:14:21.560
+Deze tools concurreren niet met elkaar.
+
+00:14:21.800 --> 00:14:24.260
+Ze bestrijken verschillende onderdelen van hetzelfde bedrijf.
+
+00:14:24.400 --> 00:14:28.060
+Microsoft Security Exposure Management brengt deze perspectieven dichter bij elkaar.
+
+00:14:28.240 --> 00:14:32.520
+Het geeft beveiligingsteams een breder beeld van de blootstelling in alle Microsoft beveiligingsproducten,
+
+00:14:32.660 --> 00:14:36.380
+zodat ze verder kunnen kijken dan één waarschuwing of apparaat en kunnen zien waar risico's verbonden zijn.
+
+00:14:36.380 --> 00:14:39.720
+Een publiek toegankelijke server kan bijvoorbeeld verschijnen in Defender ESM,
+
+00:14:39.820 --> 00:14:42.800
+terwijl cloud beveiligingsgegevens laten zien hoe die server is geconfigureerd.
+
+00:14:42.940 --> 00:14:47.140
+Een beveiligingsteam kan beide stukken informatie gebruiken bij het beslissen wat als eerste moet worden verholpen.
+
+00:14:47.300 --> 00:14:52.000
+ESM kan de bevindingen ook versturen naar locaties waar teams zoeken en onderzoek doen naar beveiligingsgegevens.
+
+00:14:52.260 --> 00:14:57.180
+Via dataverbindingen kunt u assetgegevens, inzichten in het aanvalsoppervlak of beide exporteren.
+
+00:14:57.320 --> 00:15:02.060
+Assetgegevens betreffen de ontdekte items zoals domeinen, hosts, IP-adressen en services.
+
+00:15:02.060 --> 00:15:06.560
+Inzichten in het aanvalsoppervlak betekenen de observaties en risico's die verbonden zijn aan die items.
+
+00:15:06.720 --> 00:15:08.200
+Eén bestemming is Log Analytics.
+
+00:15:08.560 --> 00:15:12.500
+Log Analytics is een plek waar u gegevens van Microsoft Services opslaat en doorzoekt.
+
+00:15:13.140 --> 00:15:18.360
+Beveiligingsteams kunnen het gebruiken om vragen te stellen aan meerdere bronnen in plaats van voor elk antwoord een aparte tool te openen.
+
+00:15:18.520 --> 00:15:20.700
+Een andere bestemming is Azure Data Explorer.
+
+00:15:21.020 --> 00:15:24.260
+Dit is gebouwd voor teams die snel grote hoeveelheden gegevens moeten opslaan en opvragen,
+
+00:15:24.500 --> 00:15:28.120
+vooral wanneer ze eigen rapporten willen maken of ESM-gegevens met andere records willen combineren.
+
+00:15:28.120 --> 00:15:30.860
+Microsoft Sentinel kan die geëxporteerde gegevens ook gebruiken.
+
+00:15:31.060 --> 00:15:33.800
+Sentinel is het platform voor beveiligingsactiviteiten van Microsoft.
+
+00:15:34.080 --> 00:15:39.620
+Het verzamelt beveiligingssignalen, helpt analisten bij het onderzoeken van incidenten en kan vervolgacties activeren via playbooks.
+
+00:15:39.880 --> 00:15:42.840
+Wanneer ESM-bevindingen naast waarschuwingen en logboeken verschijnen,
+
+00:15:43.000 --> 00:15:46.740
+kan een analist snel controleren of een incident een publiek toegankelijk asset betreft,
+
+00:15:46.880 --> 00:15:49.720
+wat er nog meer mee verbonden is en of er al een bekend probleem was met het asset.
+
+00:15:49.940 --> 00:15:52.040
+Dat kan GISwerk tijdens een onderzoek verminderen.
+
+00:15:52.260 --> 00:15:55.400
+Security Copilot voegt een andere manier toe om met de gegevens te werken.
+
+00:15:55.400 --> 00:15:59.340
+In plaats van handmatig lijsten te doorzoeken, kunt u vragen stellen in begrijpelijke taal.
+
+00:15:59.460 --> 00:16:03.240
+U kunt bijvoorbeeld vragen welke internetgerichte assets verbonden zijn met een bepaald domein,
+
+00:16:03.420 --> 00:16:08.620
+welke observaties er zijn voor een openbare service of waar een nieuw gevonden host in de openbare voetafdruk van het bedrijf past.
+
+00:16:08.920 --> 00:16:11.680
+Copilot vervangt niet de noodzaak voor menselijke beoordeling.
+
+00:16:11.880 --> 00:16:14.020
+Het helpt teams sneller bij de juiste vragen te komen,
+
+00:16:14.180 --> 00:16:18.860
+terwijl de verantwoordelijken voor beveiliging nog steeds beslissen wat de bevindingen betekenen en welke actie logisch is.
+
+00:16:19.000 --> 00:16:21.080
+U hoeft niet vanaf dag 1 elke verbinding te hebben.
+
+00:16:21.080 --> 00:16:25.840
+Begin door het externe perspectief onderdeel te maken van uw reguliere beveiligingsroutine en laat het proces nuttiger worden
+
+00:16:25.840 --> 00:16:29.000
+naarmate uw inventaris, eigendomsgegevens en incidentworkflows verbeteren.
+
+00:16:29.100 --> 00:16:30.380
+Een eenvoudig beginplan.
+
+00:16:30.620 --> 00:16:34.840
+Begin met wat u al weet uw belangrijkste bedrijfsdomeinen en goedgekeurde openbare IP bereiken.
+
+00:16:35.060 --> 00:16:39.400
+Als u de openbare namen kent die door een merk, product of bedrijfseenheid worden gebruikt, voeg die dan ook toe.
+
+00:16:39.600 --> 00:16:42.680
+Maak een ontdekkingsgroep aan en laat de inventaris in de loop van de tijd groeien.
+
+00:16:42.840 --> 00:16:47.740
+De eerste resultaten bevatten items die uw team direct herkent, plus enkele assets die nader onderzoek vereisen.
+
+00:16:47.940 --> 00:16:49.760
+Betrek nu de juiste mensen bij die beoordeling.
+
+00:16:49.760 --> 00:16:51.960
+Uw website-team kent de openbare pagina's.
+
+00:16:52.080 --> 00:16:53.420
+Uw cloud-team herkent de hosts.
+
+00:16:53.980 --> 00:16:55.920
+Netwerkpersoneel kan IP-adressen identificeren.
+
+00:16:56.180 --> 00:16:57.940
+Beveiliging helpt de blootstelling te beoordelen.
+
+00:16:58.100 --> 00:17:00.940
+Een leverancier moet mogelijk bevestigen of zij een deel van de service beheren.
+
+00:17:01.120 --> 00:17:02.520
+Label het resultaat duidelijk.
+
+00:17:02.740 --> 00:17:06.200
+Markeer als eigendom, gedeeld, niet langer nodig of buiten bedrijfscontrole.
+
+00:17:06.440 --> 00:17:10.780
+Die eenvoudige beslissing voorkomt dat hetzelfde onbekende asset om de paar maanden terugkomt als een mysterie.
+
+00:17:10.980 --> 00:17:16.300
+Stel een regelmatig ontdekkingsschema en een regelmatige beoordelingsvergadering in en zet bevindingen vervolgens om in kleine acties.
+
+00:17:16.300 --> 00:17:22.940
+Sluit een blootgestolde service die niet openbaar zou moeten zijn, vernieuw een certificaat voordat het verloopt of verwijder een site die niet langer online hoeft te zijn.
+
+00:17:23.140 --> 00:17:28.100
+Na verloop van tijd wordt uw team minder verrast wanneer er een nieuwe publieke service verschijnt of een incident begint.
+
+00:17:28.320 --> 00:17:34.960
+Microsoft Defender EASM helpt u de publiekgerichte onderdelen van uw bedrijf te zien voordat een aanvaller een over het hoofd gezien asset in een doelwit verandert.
+
+00:17:35.140 --> 00:17:37.220
+Zie het als het bewaken van de buitenkant van uw gebouw.
+
+00:17:37.340 --> 00:17:39.720
+U wilt weten wat er blootgesteld is voordat iemand anders dat doet.
+
+00:17:39.880 --> 00:17:41.300
+Hier is een eenvoudige uitdaging.
+
+00:17:41.300 --> 00:17:43.880
+Noteer drie publieke domeinen die uw bedrijf gebruikt.
+
+00:17:44.080 --> 00:17:49.220
+Vraag voor elk domein wie de eigenaar is, waarom het online moet blijven en wie het zou repareren als er morgen iets verandert.
+
+00:17:49.420 --> 00:17:51.200
+Die oefening laat zien waar de hiaten zitten.
+
+00:17:51.420 --> 00:17:57.400
+Voor de volgende kennisupdate blijf het volledige Microsoft beveiligingsbeeld opbouwen met Defender en Microsoft Security Exposure Management.
+
+00:17:57.640 --> 00:18:00.360
+Het publieke overzicht vertelt u wat buitenstaanders kunnen vinden.
+
+00:18:00.600 --> 00:18:04.040
+De inzichttools helpen u te begrijpen wat die publieke services kunnen bereiken.
+
+00:18:04.040 --> 00:18:12.420
+Vereniging

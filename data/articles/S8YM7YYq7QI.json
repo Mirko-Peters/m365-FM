@@ -1,0 +1,160 @@
+{
+ "en": {
+  "html": "<p>Your search box has been doing only half the job for years. It reads the exact words you type, which is perfect for policy numbers and part codes, but useless when you search for \"time off\" and the document says \"vacation.\" Azure AI Search closes that gap by running two different searches at the same time and merging them into a single ranked list. This blend is called hybrid retrieval, and it sits underneath many of the answers you already get from Microsoft's AI tools.</p>\n<p>This article walks through both halves of the approach, shows how they are combined, explains where the pieces of the puzzle can go wrong, and points out where all of this quietly shapes your daily work.</p>\n\n<h2>Why Keyword Search Alone Keeps Letting You Down</h2>\n<p>Search has never been a single skill. It is two skills, and each solves a different problem: one matches the exact words you type, the other matches what you actually meant. Most tools you have used so far master only one of them.</p>\n<p>That gap explains many frustrating moments. A search box finds a part number without trouble but fails at a simple question about the vacation policy. Someone types \"time off\" and the system shrugs, because the page they need says \"vacation\" and shares not a single letter with the query. When a system runs both kinds of matching at once and compares the results, the outcome stops feeling like a lookup and starts feeling like understanding.</p>\n<p>The stakes are higher now that AI tools use search results as raw material for their answers. A language model does not know your files. It answers based on the text it is given, and that text comes from retrieval. Weak retrieval hands the model weak material, and no model, however capable, can correct a page that was never retrieved.</p>\n\n<h2>How Keyword (Full-Text) Search Works</h2>\n<p>Keyword search starts by building a map. As documents come in, the system records which words appear in which documents. This map is called an inverted index. It sounds dull, but it is exactly why a search can scan millions of pages in milliseconds.</p>\n<p>Before the text is indexed, analyzers break sentences into words, remove filler words, and reduce variants such as \"running\" and \"runs\" to a common stem, so a search for one finds both. You do not need to know any of this for it to work, but it explains why results appear so fast.</p>\n<h3>Scoring with BM25</h3>\n<p>Once you enter a query, the system scores how well each document fits. This scoring method is called BM25, and you can understand it without the math. It weights words that appear often within a document more heavily, and words that appear almost everywhere less heavily. A common word like \"the\" carries almost no information. A rare code like XC4471 appears in only a few places and delivers precise information. BM25 captures this instinct automatically, which is why keyword search stays highly effective for part numbers, proper names, dates, and technical terms.</p>\n<p>Imagine searching a drive full of thousands of files for \"invoice template.\" The word \"invoice\" appears everywhere and barely matters, but \"template\" is rare enough to push the right file straight to the top. Microsoft's own tests confirm this effect: for queries consisting only of keywords, plain keyword search performed clearly better than a meaning-based search. When you already know the exact identifier, precision beats cleverness.</p>\n<h3>The Blind Spot</h3>\n<p>That precision comes with a blind spot. Keyword search finds only the words you typed and nothing else. Search for \"remote work policy,\" and a page titled \"telework guidelines\" stays invisible because the terms share no words. This is exactly the weakness the other half of hybrid search was designed to cover.</p>\n\n<h2>How Vector Search Finds Meaning</h2>\n<p>Vector search seems like magic until you understand the trick behind it. It converts text into a long sequence of numbers, and that list is called an embedding. The numbers are not random. They arrange the meaning of the text in a vast space where similar meanings sit close together.</p>\n<p>Something has to create these embeddings, usually an embedding model such as the ones from Azure OpenAI. This is where many beginners get stuck: the model is a separate service with its own costs and rate limits. The search engine stores and compares the vectors, while the model creates them. The size of an embedding is fixed by the model and typically ranges from hundreds to a few thousand numbers per chunk of text.</p>\n<h3>Proximity Instead of Letters</h3>\n<p>Once meaning has coordinates, matching changes fundamentally. \"Refund\" and \"money back\" land close to each other, so a query can find one through the other even though they share no words. The system no longer compares letters, it compares proximity. Two benefits follow from this design:</p>\n<ul>\n<li>Meaning exists in the same space across languages, so an English search can find a German document without a translation step.</li>\n<li>The same concept works across content types, so text and images can share one space and be compared directly.</li>\n</ul>\n<h3>Nearest-Neighbor Search and Scores</h3>\n<p>To find the most similar meanings, the engine runs a nearest-neighbor search. Azure AI Search offers two engines for this job. One is a graph-based method called HNSW, which is fast and handles large indexes well. The other is exhaustive KNN, which checks more candidates and trades speed for thoroughness.</p>\n<p>Vector scores are not perfect. Two passages can sit close together in the space without truly matching, and later ranking steps exist to clean up these near-misses. It also matters that vector scores live on a completely different scale from keyword scores, which have no upper limit. Keeping the two separate is important, because the next step has to merge two lists that do not even speak the same numeric language.</p>\n\n<h2>Hybrid Retrieval: Running Both and Blending the Results</h2>\n<p>Hybrid search is a single request that contains both a text query and a vector query, executed together. There is no separate third algorithm doing the work. You send your words and the meaning version of those same words in one call, and the engine runs both jobs in parallel.</p>\n<p>Now you have two ranked lists, one sorted by BM25 and one sorted by meaning, and they rarely agree on the exact order. Azure AI Search merges them with a method called Reciprocal Rank Fusion (RRF). The basic idea is simple: each document gets a score of 1 divided by its rank plus a small constant, which in practice is 60. The constant prevents the top position from completely dominating the result.</p>\n<p>A document that ranks high on both lists earns two good scores and rises, while one that only a single list favored lands further down. Picture a policy page that keyword search ranks fifth and meaning search ranks second. It receives a solid score from both sides and climbs above a page that only one method recognized. That agreement is the whole trick. When two different methods point at the same passage, you can trust it more than either method alone.</p>\n<h3>Tools You Keep</h3>\n<p>Hybrid queries retain the usual search features. Filters, facets, and sorting still work, so you do not lose your practical tools just because meaning now plays a role. You can even adjust the weighting of the vector side. If your users tend to type short, imprecise phrases rather than exact identifiers, raising that weight makes the engine trust meaning a bit more. The default is an even split, and you should only change it once you see what real queries look like.</p>\n<p>By default, a hybrid query returns the top 50 hits from the merged list, and the text search stops after 1,000 hits. These defaults are generous, especially for a chat app that usually needs only a handful of good passages to answer a question well. Microsoft's benchmark results show that hybrid methods handle both customer data and public test sets better than either method alone, which is why hybrid became the standard recommendation for grounding AI answers.</p>\n\n<h2>Semantic Ranking: The Second Pass That Sharpens the Shortlist</h2>\n<p>Merging two lists produces a better, narrower shortlist, but not a perfect one. That is why Azure AI Search adds a second ranking pass called semantic ranking. The name sounds as if it repeats the vector work, but it does something different.</p>\n<p>Semantic ranking takes the top 50 results from the previous step and reads each of them together with your query. It uses language models adapted from Bing to judge how well a passage answers the actual question, then scores each one from 0 to 4. A 4 means the passage answers the question well, while a 0 means it is irrelevant.</p>\n<h3>Two Clear Boundaries</h3>\n<ul>\n<li>It only ever looks at the top 50 results. It can reorder that list, but it cannot rescue a document the first pass never found.</li>\n<li>It cannot invent anything. The captions and answers it returns come verbatim from your own content and are never written from scratch.</li>\n</ul>\n<p>Nothing here replaces the first pass. The ranker can only rearrange what it is handed, so strong retrieval up front is what gives the second pass something worth refining.</p>\n<h3>Cost, Latency, and Content Type</h3>\n<p>Semantic ranking is a paid feature billed by usage, with a monthly free allowance that most people never exhaust while testing. That is a fair trade for sharper results, and it is why you should switch it on selectively rather than everywhere at once. Re-ranking a shortlist is far cheaper than re-ranking an entire corpus, which is the reason the second pass exists. Microsoft's tests showed hybrid plus semantic ranking clearly ahead of hybrid alone, with the gap widest on complex, real-world questions.</p>\n<p>The feature goes beyond scoring. It can return a short caption summarizing why a passage matched, which is very helpful when displaying results. A newer option can even rewrite your query into several variants to catch typos and missing synonyms before the search runs.</p>\n<p>What the second pass actually reads matters, because it works on text only. A document made mostly of numbers, or an image without a description, gives the ranker little to work with. Text-rich content such as documentation and knowledge bases benefits most. All of this adds a little time to every request. You buy a sharper ordering at the cost of a slower answer, which is usually fair for a chat assistant but unfavorable for an instant search bar.</p>\n\n<h2>Chunking: The Unglamorous Step That Decides Everything</h2>\n<p>Before intelligent matching can work, your content has to be prepared, and the most important step is chunking. Chunking means splitting long documents into smaller sections so each part can be matched separately. A policy handbook is then no longer one giant block of text but a few hundred focused pieces.</p>\n<p>There is a good reason to go to this trouble. A single vector has to squeeze the meaning of an entire document into one set of numbers, yet long documents often cover several topics at once. Details blur, and the end of the document is often effectively ignored. Microsoft's tests make the effect clear: representing a whole document with one vector scored 28.2 on queries whose answers were hidden in long documents. Chunking the same documents raised the score to 45.7, and to 51.4 for answers buried deep inside.</p>\n<h3>Size and Boundaries Matter</h3>\n<p>The choice of chunk size and boundaries matters as much as the decision to chunk. Sections of around 512 tokens scored 42.4 points, while much larger sections fell to 30.4. Letting sections overlap by a quarter and splitting at sentence boundaries improved the score further, because context is never cut off mid-sentence.</p>\n<p>Picture an 80-page HR handbook. Well chunked, a question about parental leave leads straight to the four paragraphs that cover the topic. Poorly chunked, the same question pulls in a summary of the entire policy and buries the real answer somewhere in the middle.</p>\n<p>You do not always have to do this by hand. Azure AI Search can run chunking and vectorization inside an indexer pipeline, pulling data from sources such as Blob Storage, Azure SQL, or OneLake while generating the embeddings. The work still happens; it just happens automatically. If chunking is wrong, even perfect ranking has no sound foundation.</p>\n\n<h2>Where This Already Touches Your Microsoft 365 Work</h2>\n<p>The retrieval engine described here is Azure AI Search. It powers Foundry IQ, Microsoft's managed knowledge layer, which turns enterprise content into knowledge bases for agents. You also meet it in Copilot Studio, where Azure AI Search can be added as a knowledge source. Agents there also draw on SharePoint, Dataverse, uploaded documents, public websites, and connectors, and each of these sources feeds the same answer pipeline.</p>\n<p>Then there is Microsoft 365 Copilot. Copilot connectors bring external and domain-specific content into the Graph, so the same retrieval concepts appear even if you never touch an index yourself. A question typed into a chat window can be answered from a document whose existence you had long forgotten.</p>\n<p>Security is handled in a reassuring way. Answers respect each person's permissions through Microsoft Entra ID, so users only see content they are authorized to access. A finance question from someone outside the finance department gets a different answer than the same question from the head of finance, exactly as the access model is meant to work.</p>\n<p>Here is how it plays out: an employee asks an internal agent how many days of educational leave they are entitled to. The agent searches indexed SharePoint content, finds the current policy page, answers with a source reference, and the entire exchange never leaves the tenant.</p>\n<p>One setting in Copilot Studio builds directly on this concept. Tenant graph grounding with semantic search uses the semantic index behind Microsoft 365 Copilot to refine retrieval, and Microsoft notes that this helps especially with SharePoint content. That is the real payoff: a well-built assistant seems to have read the right page because keyword search, meaning search, fusion, and the second ranking pass all sit behind a chat box you already use. No single clever model does this work alone.</p>\n\n<h2>Common Pitfalls and Honest Limits</h2>\n<p>It pays to know where the system reaches its limits.</p>\n<h3>Typical Mistakes</h3>\n<ul>\n<li><strong>Assuming hybrid is automatically better at everything.</strong> It is not. Microsoft's own results show that for pure keyword queries, pure keyword search still performs best. Hybrid is a strong default, not a universal winner, and the right answer depends on the questions your users actually ask.</li>\n<li><strong>Feeding the system huge, unchunked passages.</strong> When chunks are too large, meaning blurs and the end of each passage fades away. The fix is boring but effective: cut along sensible boundaries, keep passages small, and let them overlap slightly.</li>\n<li><strong>Switching on semantic ranking everywhere without watching the meter.</strong> Billing is usage-based, so a heavily used app quickly turns a small test into a visible line on the invoice. Start with the free allowance and expand deliberately.</li>\n</ul>\n<h3>Hard Limits to Know</h3>\n<ul>\n<li>Semantic ranking reorders only the top 50 results. It polishes a shortlist but never widens it.</li>\n<li>Vector storage is managed per partition. The limit changes with your tier and the age of the service, and reaching it stops indexing rather than merely slowing it.</li>\n<li>A vector field is limited to 4,096 dimensions, and a single vector query can target at most 10 fields.</li>\n<li>The free tier is enough for experimenting, with one service and 50 MB of storage, but it can be deleted after prolonged inactivity.</li>\n<li>Semantic ranking runs through a queue, and each search unit handles only a few requests at once before rejecting others. Capacity planning stops being optional once real users arrive.</li>\n</ul>\n<p>One small billing advantage is easy to miss: an empty query string is not charged for semantic ranking, even if the query type is set to semantic, so a pure filter request costs nothing extra. Pricing comes in two variants. The dedicated model charges a fixed hourly rate based on capacity, which suits steady workloads, while the serverless model bills by consumption and is meant for fluctuating or unpredictable loads. The serverless option is still in preview, so it is not the right place for mission-critical applications.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use keyword search for exact terms, codes, names, and dates, and vector search for meaning. Hybrid runs both in one request.</li>\n<li>Results from both lists are merged with Reciprocal Rank Fusion, so passages that rank well in both rise to the top.</li>\n<li>Add semantic ranking selectively to re-rank the top 50 results, and keep in mind that it cannot recover documents the first pass missed.</li>\n<li>Invest in chunking: small sections of around 512 tokens, overlapping by roughly a quarter and split at sentence boundaries, performed best in Microsoft's tests.</li>\n<li>Remember that the embedding model is a separate service with its own costs and rate limits.</li>\n<li>Start with defaults, such as the even weighting between text and vector, and adjust only after studying real queries.</li>\n<li>Plan for capacity, quotas, and the cost model before real users arrive.</li>\n<li>Prepare your content well: clean, chunked, well-described material with sensible access rules gets more out of every feature.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Keyword search finds the exact words you type, vector search finds the meaning behind them, and hybrid retrieval runs both at once and merges the results by rank. A semantic ranking pass then reorders the best 50 candidates, and all of it rests on content that was properly broken into chunks beforehand. Every gain in relevance has a price in cost, capacity, or content preparation, and knowing which trade-off you are making is what separates a demo from a dependable solution. The question worth asking in your own work is simple: where would a search that understands meaning, not just words, change things the most?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Hybrid Retrieval in Azure AI Search",
+   "typ": "prozess",
+   "punkte": [
+    {
+     "kopf": "Chunk the content",
+     "text": "Split long documents into small, overlapping sections so each part can be matched separately.",
+     "art": "start"
+    },
+    {
+     "kopf": "Run both searches",
+     "text": "One request sends a keyword query (BM25) and a vector query in parallel.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Merge with RRF",
+     "text": "Reciprocal Rank Fusion combines both ranked lists; passages found by both rise to the top.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Need sharper results?",
+     "text": "Decide whether to add the paid semantic ranking pass for complex questions.",
+     "art": "entscheidung"
+    },
+    {
+     "kopf": "Re-rank top 50",
+     "text": "Language models score each passage from 0 to 4 against the actual question.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Grounded AI answer",
+     "text": "Copilot and agents use the best passages, respecting each user's permissions.",
+     "art": "ende"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is hybrid retrieval in Azure AI Search?",
+    "a": "Hybrid retrieval runs a keyword (BM25) search and a vector (meaning-based) search at the same time in a single request. Azure AI Search then merges both ranked lists into one result using Reciprocal Rank Fusion, combining exact-word precision with semantic understanding."
+   },
+   {
+    "q": "How does Reciprocal Rank Fusion (RRF) combine keyword and vector search results?",
+    "a": "RRF gives each document a score of 1 divided by its rank plus a constant, typically 60. Documents ranking high on both lists earn two good scores and rise, while those favored by only one list land lower. Agreement between methods builds trust."
+   },
+   {
+    "q": "What does semantic ranking do in Azure AI Search?",
+    "a": "Semantic ranking is a second pass that reads the top 50 results together with your query, using language models adapted from Bing to score each passage from 0 to 4. It reorders results but cannot find missed documents or invent content."
+   },
+   {
+    "q": "Why is chunking important for vector search?",
+    "a": "A single vector cannot capture everything in a long document, so details blur. Splitting documents into smaller sections lets each part be matched separately. Microsoft's tests showed scores rising from 28.2 to 45.7 with chunking, and sections around 512 tokens worked best."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Keyword Search vs. Vector Search",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Keyword (Full-Text) Search",
+     "punkte": [
+      "Matches the exact words you type",
+      "Scores documents with BM25 over an inverted index",
+      "Excels at part numbers, names, dates, technical terms",
+      "Blind spot: \"remote work\" misses \"telework guidelines\"",
+      "Beat meaning-based search on keyword-only queries"
+     ]
+    },
+    "rechts": {
+     "titel": "Vector Search",
+     "punkte": [
+      "Matches meaning using embeddings, not letters",
+      "Finds \"refund\" through \"money back\"",
+      "Works across languages and content types",
+      "Needs a separate embedding model with its own costs",
+      "Scores can be near-misses, needing later ranking"
+     ]
+    }
+   },
+   {
+    "titel": "Chunking Makes a Measurable Difference",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "28.2",
+      "text": "Score when one vector represents an entire long document"
+     },
+     {
+      "wert": "45.7",
+      "text": "Score after chunking the same documents"
+     },
+     {
+      "wert": "51.4",
+      "text": "Score for answers buried deep inside documents"
+     },
+     {
+      "wert": "512 tokens",
+      "text": "Section size that scored 42.4, versus 30.4 for much larger sections"
+     },
+     {
+      "wert": "25% overlap",
+      "text": "Overlap plus sentence-boundary splits improved scores further"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How does Azure AI Search merge the keyword and vector result lists in hybrid retrieval?",
+    "opts": [
+     "Reciprocal Rank Fusion, scoring each document as 1 divided by rank plus 60",
+     "A third separate algorithm that recomputes relevance from scratch",
+     "It simply averages the raw BM25 and vector scores directly",
+     "It keeps only the vector list and discards the keyword results"
+    ],
+    "a": 0,
+    "why": "Hybrid search runs both queries in parallel and merges them with RRF, since the two score scales are incompatible and cannot simply be averaged."
+   },
+   {
+    "q": "What is a key limitation of semantic ranking in Azure AI Search?",
+    "opts": [
+     "It rewrites captions and answers in its own words",
+     "It reranks the entire index rather than a shortlist",
+     "It works best on documents consisting mainly of numbers",
+     "It only reorders the top 50 results and cannot rescue missed documents"
+    ],
+    "a": 3,
+    "why": "Semantic ranking only reads the top 50 results from the first pass, and its captions and answers come verbatim from your content."
+   },
+   {
+    "q": "Why does chunking improve retrieval for long documents?",
+    "opts": [
+     "A single vector blurs the details of a multi-topic document",
+     "It removes the need for an embedding model entirely",
+     "It makes BM25 scores comparable to vector scores",
+     "It reduces the embedding size to a few dozen numbers"
+    ],
+    "a": 0,
+    "why": "One vector must compress an entire document's meaning, blurring details. Chunking raised scores from 28.2 to 45.7 in Microsoft's tests."
+   },
+   {
+    "q": "Why does keyword search with BM25 still excel at finding a code like XC4471?",
+    "opts": [
+     "It converts the code into an embedding close to similar codes",
+     "Rare terms appearing in few documents are weighted as highly informative",
+     "It translates the code into synonyms before matching",
+     "It ignores how often words appear across all documents"
+    ],
+    "a": 1,
+    "why": "BM25 weights rare words heavily and common words lightly, so rare identifiers like part codes deliver precise matches."
+   }
+  ],
+  "h": "a21c5cd638e6a375"
+ }
+}

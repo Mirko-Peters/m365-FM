@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Almost everyone has heard the term, yet few people can explain it simply: Retrieval Augmented Generation, or RAG. The acronym shows up in Microsoft announcements, AI conferences and blog posts. But what does it actually mean, and why should you care?</p>\n<p>In short, RAG is the approach that lets a large language model answer questions based on your real, current content instead of guessing from stale memory. This article explains the problem RAG solves, how it works, which Azure services make it possible, and how to get started.</p>\n\n<h2>Why Large Language Models Need RAG</h2>\n<p>Large language models such as GPT-4o are impressive. They write essays, summarize documents and generate code. But they come with two significant limitations.</p>\n<h3>Problem 1: Frozen knowledge</h3>\n<p>A model learns from a snapshot of the internet taken at training time. That snapshot is already months or years old by the time you use it. The model knows nothing about new products, recent regulations or yesterday's news. Ask about a rule change from last week and it simply cannot know: that information was never in its training data.</p>\n<h3>Problem 2: No access to your private data</h3>\n<p>The model has never seen your internal documents, customer emails or proprietary databases. If an employee asks about your specific business processes, the model has nothing to draw on. It does not know what you know, so it guesses.</p>\n\n<h2>Why Fine-Tuning Is Not the Answer</h2>\n<p>Many people assume fine-tuning solves this: take the base model and train it further on your own data. But fine-tuning has its own drawbacks.</p>\n<ul>\n<li>It is expensive, because you pay for GPU time and engineering effort.</li>\n<li>It is a one-time fix. Once training is done, the model is frozen at that new state.</li>\n<li>It cannot cope with data that changes frequently, such as stock levels or prices.</li>\n</ul>\n<p>Fine-tuning is like making someone memorize a textbook. It is useful, but the person still cannot look something up in today's newspaper. The better solution is to give the model access to your knowledge at the exact moment it has to answer, instead of cramming everything into its memory. That is precisely what RAG does.</p>\n\n<h2>What Is Retrieval Augmented Generation?</h2>\n<p>RAG is not a new model and not a bigger or better GPT. It is a fundamentally different approach. Instead of asking the model to pull an answer from its training memory, the system first retrieves the relevant information from your data and passes it to the model together with the question. The model then uses this context to produce an answer grounded in real, current content.</p>\n<p>The process has three simple steps:</p>\n<ol>\n<li><strong>Retrieve:</strong> search your knowledge base for the relevant content.</li>\n<li><strong>Augment:</strong> combine the retrieved content with the user's question.</li>\n<li><strong>Generate:</strong> let the model write an answer based on that context.</li>\n</ol>\n<h3>The librarian analogy</h3>\n<p>Think of a librarian. You would not expect them to have memorized every book. Instead, you ask them to find the right book, open it to the right page and read you the answer. They retrieve first, then read aloud. RAG works the same way.</p>\n<h3>A built-in security benefit</h3>\n<p>The model never sees your raw data. It only sees what the retrieval system hands it at query time. Your sensitive documents stay in your own storage, and the model receives just the relevant snippets it needs. There is no training on your data, no memorization and no leaks. It is like giving a librarian access to your filing cabinet but letting them take out only the one folder you need right now.</p>\n<p>With RAG, outdated knowledge stops being a problem because your knowledge base stays current, and private data stays protected. The difference is between an AI that sounds confident but may be wrong and one that can show you where its answer came from.</p>\n\n<h2>Vector Embeddings and Semantic Search Explained</h2>\n<p>How does the retrieval step actually find the right content? Not by matching keywords like a Ctrl+F search across your documents. It uses semantic search, which is built on vector embeddings.</p>\n<p>A vector embedding is a long list of numbers that captures the meaning of a piece of text, much like coordinates on a map. Every document gets its own coordinate on this map of meaning. When a user asks a question, the system converts it into coordinates as well and finds the documents that sit closest.</p>\n<p>The key word is <em>semantic</em>. The goal is to understand concepts, not to find exact words. If you search for budget hotels, the system can surface documents about affordable accommodation even if those exact words never appear, because the embeddings for \"budget\" and \"affordable\" lie right next to each other on the map.</p>\n<p>A small, focused model such as Azure's text-embedding-3-large creates these embeddings. It is not a giant language model but a specialized tool for a single task: turning text into coordinates. Your documents are converted once during indexing. When a query arrives, the system finds the most relevant content in milliseconds, even if the user's exact wording appears nowhere in the documents. It understands the intent, not just the typed keywords.</p>\n\n<h2>Azure AI Search: The Retrieval Engine</h2>\n<p>Azure AI Search is the service that stores, indexes and retrieves your content. Think of it as the filing system of your RAG application. It does two main jobs: indexing and searching.</p>\n<h3>How indexing works</h3>\n<p>You point Azure AI Search at a data source, such as a Blob Storage container full of PDFs or a SQL database with customer records. The service then:</p>\n<ol>\n<li>reads the documents,</li>\n<li>splits them into smaller pieces called chunks,</li>\n<li>creates vector embeddings for each chunk with the embedding model,</li>\n<li>stores everything in a search index.</li>\n</ol>\n<p>Picture the index as a huge, well-organized catalog. Each entry has a unique ID, a passage of text and a set of coordinates on the meaning map.</p>\n<h3>How searching works</h3>\n<p>When a user asks a question, Azure AI Search converts it into a vector using the same embedding model and scans the index for chunks whose coordinates are closest. It returns the best matches, usually the five to ten most relevant, in milliseconds.</p>\n<h3>Search options</h3>\n<ul>\n<li><strong>Vector search</strong> finds content by meaning, so related concepts appear even when the exact words differ.</li>\n<li><strong>Keyword search</strong> works like a traditional search engine and finds exact word matches.</li>\n<li><strong>Hybrid search</strong> combines both approaches and is usually the best choice.</li>\n<li><strong>Semantic reranking</strong> takes the first results and reorders them by how well they actually answer the question, a second pass that catches what the first one may have missed.</li>\n</ul>\n<p>Keep cost in mind: Azure AI Search can get expensive. The basic tier starts at around 75 dollars per month and goes up from there. If you are only experimenting, use the free tier or make sure you delete your resources when you are done. For production use, the cost usually pays off, because you are buying speed and reliability at scale.</p>\n\n<h2>Azure OpenAI and Azure AI Foundry: Generation and Orchestration</h2>\n<p>Once your data is indexed, the language model still has to understand the question and generate a grounded answer. This is where Azure OpenAI and Azure AI Foundry come in.</p>\n<p>Azure OpenAI provides the language model itself, whether GPT-4o, GPT-4.1 or another model of your choice. It receives a prompt containing both the user's original question and the context retrieved by Azure AI Search, reads through that context and writes an answer based on it.</p>\n<h3>The system prompt keeps the model honest</h3>\n<p>You cannot simply throw everything at the model and hope for the best. You need a system prompt, a set of instructions that tells the model how to behave. Typically you instruct it to use only the provided context, to cite its sources and, above all, to say \"I don't know\" when the relevant information is not in the retrieved documents. Without a good system prompt, the model might fall back on its training data or, worse, make something up.</p>\n<h3>Azure AI Foundry as the control center</h3>\n<p>Azure AI Foundry is the portal where you create a project, deploy models, connect data sources and test everything. It acts as the control center for your whole RAG setup. You can add your Azure AI Search index as a knowledge source to your agent without writing custom code for the basic setup: create a connection, select your index, and the agent can query it automatically. When a user asks a question, the agent knows to call AI Search, fetch the relevant chunks and pass them along with the original question to the model.</p>\n<p>One tutorial illustrates this nicely. Someone built a movie recommendation agent using a Netflix dataset. A CSV file with titles, descriptions and cast information was uploaded to Azure Blob Storage and indexed with Azure AI Search. In Azure AI Foundry, an agent based on GPT-4o was connected to that index. When a user said, \"I like thrillers, give me some recommendations,\" the agent searched the index, found thrillers from that specific dataset and recommended only films that were actually in it. It invented nothing and did not fall back on its training data.</p>\n\n<h2>Classic vs. Agentic RAG</h2>\n<p>There are two main patterns for RAG, and which one you choose depends on what you are building.</p>\n<h3>Classic RAG</h3>\n<p>Classic RAG is the direct approach: a query comes in, a search runs and an answer comes out. It is simple, fast and predictable, like asking at a building's front desk for a specific file. The receptionist fetches it and hands it over. It suits factual questions on a single topic, such as \"What is the company policy on remote work?\" or \"Show me the troubleshooting steps for this error code.\" It is reliable, cost-effective and easy to debug because the flow is a straight line.</p>\n<h3>Agentic RAG</h3>\n<p>With agentic RAG, the AI agent decides for itself how to retrieve information. It can break a question into sub-questions, search different indexes, iterate on results and combine information across sources before answering. It is like a building manager coordinating with several departments to assemble all the pieces of a puzzle.</p>\n<p>Microsoft's own tests found that agentic RAG improves answer relevance on complex questions by about 14. The trade-off is that it uses three to ten times more tokens and adds latency. For simple questions, that extra effort is wasted, and classic RAG handles them just fine.</p>\n<ul>\n<li><strong>Choose classic RAG</strong> for routine, high-volume queries where speed and cost matter most.</li>\n<li><strong>Choose agentic RAG</strong> for multi-step, ambiguous or cross-domain questions where accuracy is worth the extra compute.</li>\n</ul>\n\n<h2>A Complete Example: Customer Support for a Travel Agency</h2>\n<p>Imagine you are building a customer support agent for a travel agency called Marigold Travels. Brochures, hotel reviews and policy documents are scattered across the company. Customers should get accurate answers based on your actual content, not generic guesses.</p>\n<ol>\n<li><strong>Store the content.</strong> Put everything in Azure Blob Storage: brochures in one folder, reviews in another, policies in a third.</li>\n<li><strong>Index it.</strong> Run the import data wizard in Azure AI Search and point it at your Blob Storage. The service reads each document, splits it into chunks, creates vector embeddings and builds a searchable index. This takes just a few minutes.</li>\n<li><strong>Build the agent.</strong> In Azure AI Foundry, deploy GPT-4o, write a system prompt that restricts the model to the provided context and requires source citations, and connect your search index as a knowledge source.</li>\n</ol>\n<p>Now a customer asks, \"What is the best-rated hotel in Dubai under 300 dollars?\" The agent sends the question to Azure AI Search, which converts it into a vector and finds the most relevant passages from your reviews and brochures. These are passed along with the original question to GPT-4o, which reads them, identifies the best match and answers with citations pointing to your source documents.</p>\n<p>The model never memorized this data and was never trained on your hotel reviews. Add new reviews tomorrow and the answers update automatically. Remove an outdated brochure and it no longer appears. No retraining is needed, only the right retrieval layer.</p>\n\n<h2>Practical Takeaways: How to Start Building RAG on Azure</h2>\n<ul>\n<li><strong>Know your data first.</strong> Before choosing a service, clarify where your content lives, how it is organized and who should have access. RAG stands and falls with the quality of your data.</li>\n<li><strong>Keep it simple.</strong> Use the import data wizard in Azure AI Search to index just a few documents, and test with basic queries. Make sure search works well before adding the language model, because most RAG failures are search problems, not model problems.</li>\n<li><strong>Add the model last.</strong> Once search returns the right results, connect Azure OpenAI and write your system prompt.</li>\n<li><strong>Write a strict system prompt.</strong> Tell the model to use only the retrieved context, cite sources and say \"I don't know\" when the answer is missing.</li>\n<li><strong>Consider hybrid search.</strong> Combining vector and keyword search is usually the best choice, and semantic reranking adds a useful second pass.</li>\n<li><strong>Match the pattern to the question.</strong> Use classic RAG for routine queries and agentic RAG for complex, multi-step ones.</li>\n<li><strong>Watch your costs.</strong> Use the free tier while experimenting and delete resources you no longer need.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>RAG solves two core weaknesses of large language models: knowledge that is frozen in time and a complete lack of access to your private data. By retrieving relevant content first and generating an answer second, it delivers responses grounded in your current documents, while your raw data stays safely in your own storage. RAG is not a product you buy but a pattern you build, and Azure supplies the building blocks: storage, search, models and the glue to connect them. Put them together the right way, and you get an AI that tells you not only what it thinks, but where it found the answer.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "How RAG Works on Azure",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Know your data",
+     "text": "Clarify where your content lives, how it is organized and who should have access."
+    },
+    {
+     "kopf": "Index your content",
+     "text": "Azure AI Search splits documents into chunks, creates vector embeddings and builds a searchable index."
+    },
+    {
+     "kopf": "Retrieve relevant chunks",
+     "text": "A user's question is converted to a vector and matched against the index in milliseconds."
+    },
+    {
+     "kopf": "Augment the prompt",
+     "text": "Retrieved passages are passed to the model together with the original question."
+    },
+    {
+     "kopf": "Generate grounded answers",
+     "text": "Azure OpenAI answers from the provided context, cites sources and says \"I don't know\" if needed."
+    },
+    {
+     "kopf": "Orchestrate in Foundry",
+     "text": "Azure AI Foundry connects model and index so the agent queries your data automatically."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Retrieval Augmented Generation (RAG) and how does it work?",
+    "a": "RAG is an approach that lets a large language model answer questions using your real, current content instead of stale training memory. It works in three steps: retrieve relevant content from your knowledge base, augment the user's question with it, and generate an answer based on that context."
+   },
+   {
+    "q": "Why is RAG better than fine-tuning for adding company data to an AI model?",
+    "a": "Fine-tuning is expensive, requiring GPU time and engineering effort, and it is a one-time fix that freezes the model at its new state. It cannot handle frequently changing data like prices or stock levels. RAG instead supplies knowledge at the moment of answering, so updates apply immediately without retraining."
+   },
+   {
+    "q": "How does semantic search with vector embeddings find the right content?",
+    "a": "A vector embedding is a list of numbers capturing the meaning of text, like coordinates on a map. The system converts both documents and the user's question into coordinates and finds the closest matches. This surfaces relevant content even when the exact words differ, such as \"budget\" and \"affordable.\""
+   },
+   {
+    "q": "What is the difference between classic RAG and agentic RAG?",
+    "a": "Classic RAG is a straight line: query, search, answer. It is fast, cheap and predictable, ideal for simple factual questions. Agentic RAG lets the agent break questions into sub-questions, search multiple sources and iterate. It improves relevance on complex questions but uses three to ten times more tokens and adds latency."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Classic RAG vs. Agentic RAG",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Classic RAG",
+     "punkte": [
+      "Direct flow: query, search, answer",
+      "Simple, fast and predictable",
+      "Best for factual single-topic questions",
+      "Cost-effective and easy to debug"
+     ]
+    },
+    "rechts": {
+     "titel": "Agentic RAG",
+     "punkte": [
+      "Agent decides how to retrieve information",
+      "Breaks questions into sub-questions and iterates",
+      "Combines information across multiple sources",
+      "Uses 3 to 10 times more tokens, adds latency"
+     ]
+    }
+   },
+   {
+    "titel": "Four Search Options in Azure AI Search",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Vector",
+      "text": "Finds content by meaning, even when exact words differ."
+     },
+     {
+      "wert": "Keyword",
+      "text": "Works like a traditional search engine, matching exact words."
+     },
+     {
+      "wert": "Hybrid",
+      "text": "Combines vector and keyword search; usually the best choice."
+     },
+     {
+      "wert": "Reranking",
+      "text": "Reorders first results by how well they answer the question."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why is fine-tuning a poor solution for data that changes frequently, such as prices?",
+    "opts": [
+     "It makes the model forget its original training data entirely",
+     "It only works with images and cannot process text documents",
+     "It freezes the model at a new state after training is complete",
+     "It requires users to upload their raw data to public servers"
+    ],
+    "a": 2,
+    "why": "Fine-tuning is a one-time fix: once training ends, the model stays frozen and cannot keep up with frequently changing data."
+   },
+   {
+    "q": "What does a vector embedding represent in semantic search?",
+    "opts": [
+     "The exact keywords found in a document",
+     "A list of numbers capturing the meaning of text",
+     "The file size and format of a stored document",
+     "A password that protects sensitive data in storage"
+    ],
+    "a": 1,
+    "why": "A vector embedding is a long list of numbers that captures the meaning of text, like coordinates on a map of meaning."
+   },
+   {
+    "q": "What is the main purpose of the system prompt in a RAG application?",
+    "opts": [
+     "To instruct the model to use only provided context and cite sources",
+     "To increase the number of documents stored in the search index",
+     "To convert user questions into vector embeddings automatically",
+     "To reduce monthly costs of Azure AI Search to zero"
+    ],
+    "a": 0,
+    "why": "The system prompt tells the model to rely only on retrieved context, cite sources and say \"I don't know\" when information is missing."
+   },
+   {
+    "q": "When is agentic RAG the better choice compared to classic RAG?",
+    "opts": [
+     "For routine, high-volume queries where speed and cost matter most",
+     "For simple factual questions about a single topic",
+     "For multi-step, ambiguous or cross-domain questions where accuracy justifies extra compute",
+     "For situations where no search index exists at all"
+    ],
+    "a": 2,
+    "why": "Agentic RAG breaks questions into sub-questions and searches multiple sources, improving relevance on complex queries despite higher token use and latency."
+   }
+  ],
+  "h": "4093e8143c0d6bb8"
+ }
+}
