@@ -9,7 +9,7 @@
 | Search intent | Informational and practical: "What is Microsoft Entra ID Governance, what do I get with P2 versus the Governance license, and how do I set up access packages, access reviews and lifecycle workflows so people actually complete them?" Audience: identity admins, security engineers and IT leads who own joiner, mover and leaver processes |
 | Secondary keywords | Entra ID Governance licensing, Entra ID P2 vs ID Governance, entitlement management access packages, Entra access reviews, lifecycle workflows joiner mover leaver, guest governance billing MAU, inactive user access review, identity governance dashboard |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,577 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,588 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -20,7 +20,7 @@ Checked on December 8, 2026 with a web search for "Microsoft Entra ID Governance
 | Learn "What is Microsoft Entra ID Governance?" | official scenario model (identity, access and privileged access lifecycle), links to every feature | no order of work, no design rules, licensing only by include table |
 | Learn operations reference guide | checklists for ongoing operations | assumes a running deployment, no starting point |
 | Learn training modules | exam-style feature descriptions | no licensing split, no guest billing, no failure modes |
-| microsoft.com product page | positioning and Entra Suite price | marketing level, no admin paths |
+| microsoft.com product page | positioning and pricing link | marketing level, no admin paths |
 
 **Gaps this article fills:** Nobody puts the three building blocks (access packages, access reviews, lifecycle workflows) into one design with the licensing line drawn clearly between Entra ID P2 and the Governance add-on, and nobody explains why reviews fail in practice. This article gives a feature-by-license table as of December 2026, the guest billing model, real admin paths, the settings that decide whether governance protects you or silently fails, a worked example and a 60-day rollout. Privileged Identity Management has its own unit in this course and is only referenced here.
 
@@ -33,7 +33,7 @@ Checked on December 8, 2026 with a web search for "Microsoft Entra ID Governance
 > **Short answer:** Microsoft Entra ID Governance is the set of Entra features that decides who should have access to what, for how long, and proves it to auditors. It covers three areas: the identity lifecycle (joiners, movers, leavers), the access lifecycle (access packages and access reviews) and privileged access (PIM) [1]. Entra ID P2 already includes PIM plus the core of access reviews and entitlement management; the Microsoft Entra ID Governance add-on (or Entra Suite) adds lifecycle workflows, automatic assignment policies, inactive-user reviews and machine learning help for reviewers, as of December 2026 [2]. Guests are billed separately per monthly active user with an Azure subscription [3].
 
 > **Key takeaways**
-> - Governance answers four questions: which identities should have access, what they do with it, which controls exist, and whether auditors can verify those controls [1].
+> - Governance covers three lifecycles: identities, access and privileged access [1].
 > - P2 is not "governance light". It includes PIM, access packages with approvals and expiration, and recurring access reviews. Microsoft says no new identity governance features will be added to P2 [2].
 > - Lifecycle workflows, automatic assignment policies, manager requests on behalf of employees and inactive-user reviews need the Governance add-on, Entra Suite or Microsoft 365 E7, as of December 2026 [2].
 > - Users do not need a Governance license assigned, but you need enough licenses for every member user in scope [2].
@@ -87,7 +87,7 @@ Licensing decides your design more than any other factor. Microsoft's licensing 
 - **Microsoft Entra Suite**, which bundles Private Access, Internet Access, ID Governance, ID Protection and Verified ID. Its governance part has the same capabilities as the standalone Governance product.
 - **Microsoft 365 E7**, which includes all ID Governance features through the Entra Suite and Agent 365.
 
-The microsoft.com product page lists Microsoft Entra Suite at $12.00 per user per month, paid yearly, as of December 2026 [10]. It shows no standalone price for the Governance add-on, so check your Microsoft partner or the pricing page for that.
+Microsoft's Entra pricing page lists Microsoft Entra ID Governance at $7.00 and Microsoft Entra Suite at $12.00 per user per month, paid yearly, as of December 2026 [10]. Step Up pricing comes from your partner.
 
 ### Feature split
 
@@ -124,7 +124,7 @@ Three facts from the same page matter for budget talks [2]:
 
 To see what your tenant has, sign in to the Microsoft Entra admin center as at least License Administrator, go to **Billing > Licenses > Licensed features**, and check **All products** [2]. A Global Administrator can start a Governance trial in the Microsoft 365 admin center under **Billing > Purchase services** by searching for "Microsoft Entra ID Governance" [2].
 
-The video draws the same line as the table, and warns that Microsoft moves features between tiers. That is why every licensing statement here says "as of December 2026".
+The video draws the same line and warns that Microsoft moves features between tiers, so recheck the table before each renewal.
 
 ### Guest billing works differently
 
@@ -138,9 +138,9 @@ Guests are not counted like employees. Microsoft Entra ID Governance uses Monthl
 
 You can find billable actions in the audit log: they carry TargetUserType Guest and GovernanceLicenseFeatureUsed True [3].
 
-**Outdated or unclear in the video:** the video says guest governance includes a free monthly allowance of active users before charges start. The current Microsoft guest licensing page describes no free allowance for Governance features; it bills each guest with a governance action in that month [3]. Do not plan on a free tier for guest governance. Check the Azure pricing page for the current per-MAU price.
+**Outdated or unclear in the video:** the video says guest governance includes a free monthly allowance of active users before charges start. Microsoft's guest licensing FAQ says there is no free tier: governance billing applies even to guests within the first 50,000 External ID MAU [3]. Do not plan on a free tier for guest governance. Check the Azure pricing page for the current per-MAU price.
 
-## Access packages: entitlement management done right
+## Access packages in entitlement management
 
 Entitlement management is "an identity governance feature that enables organizations to manage identity and access lifecycle at scale, by automating access request workflows, access assignments, reviews, and expiration" [4]. The core object is the **access package**: a bundle of the resources and roles a person needs for a project or task [4].
 
@@ -180,7 +180,7 @@ Each access package has one or more **policies**. A policy defines who can reque
 
 Access reviews let you review "group memberships, access to enterprise applications, and role assignments" regularly so that only the right people keep access [6]. You create them in four places, depending on what you review: Access reviews, Enterprise applications, PIM (for roles), and entitlement management (for access package assignments) [6]. Reviews can recur weekly, monthly, quarterly or annually [6].
 
-The most common use case is guests in groups: employee access may be automated through HR data, but invited guests usually are not [6].
+The most common case is guests in groups, because guest access is rarely driven by HR data [6].
 
 ### Admin path: create a review of a group or app
 
@@ -202,7 +202,7 @@ A detail that surprises reviewers: a review takes a snapshot of access at the st
 | Action on denied guest users | Remove membership only, or block sign-in for 30 days then remove from tenant [7] | Block and remove for guest-only reviews of collaboration groups |
 | Reviewer decision helpers | Recommendations such as "No sign-in within 30 days" [7] | Always on, so reviewers see who is inactive |
 
-Microsoft adds a warning that you should take seriously: if **If reviewers don't respond** is set to Remove access or Take recommendations and **Auto apply** is on, "all access to this resource could potentially be revoked if the reviewers fail to respond" [7]. That is the video's "safe defaults" rule in one sentence. Pick the default per resource, not once for the whole tenant.
+Microsoft adds a warning that you should take seriously: if **If reviewers don't respond** is set to Remove access or Take recommendations and **Auto apply** is on, "all access to this resource could potentially be revoked if the reviewers fail to respond" [7]. Pick the default per resource, not once for the whole tenant.
 
 ### Design rules for reviews
 
@@ -295,6 +295,10 @@ No assignment is needed, but you must own enough licenses for all member users i
 
 Through monthly active user billing with a linked Azure subscription. A guest is billed once in a month in which they have at least one Governance-only action, such as an auto-assignment, a lifecycle workflow run or an inactive-user review. P2 actions are not billed [3].
 
+### How much does Microsoft Entra ID Governance cost?
+
+Microsoft's pricing page lists Microsoft Entra ID Governance at $7.00 and the Microsoft Entra Suite at $12.00 per user per month, paid yearly, as of December 2026. Tenants with P2 can buy a cheaper Step Up version through a partner. Guests are billed separately per monthly active user [2][3][10].
+
 ### What happens if reviewers don't respond to an access review?
 
 You choose: no change, remove access, approve access, or take the system's recommendations. With auto apply on, the result is applied at the end of the review. Microsoft warns that "Remove access" or "Take recommendations" with auto apply can revoke all access to a resource if nobody responds [7].
@@ -334,7 +338,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 7. Create an access review of groups and applications (ms.date March 12, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/create-access-review (S, source)
 8. What are lifecycle workflows? (ms.date November 3, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows (S, source)
 9. Lifecycle workflows overview (understanding lifecycle workflows; ms.date November 10, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows (S, source)
-10. Microsoft Entra ID Governance product page (Entra Suite price). Microsoft. https://www.microsoft.com/security/business/identity-access/microsoft-entra-id-governance (S)
+10. Microsoft Entra plans and pricing (ID Governance and Entra Suite prices). Microsoft. https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing (S, opened December 8, 2026)
 11. Lifecycle workflow built-in tasks (ms.date November 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks (S, source)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Entra ID Governance operations reference guide (learn.microsoft.com/entra/architecture/ops-guide-govern), governance deployment guide for employee access, Microsoft Learn training module "Describe Microsoft Entra ID Governance", microsoft.com identity governance solution page.
@@ -357,3 +361,21 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 16 (previous), 18 (next), 8 and 20 (slugs from `artikel-slugs.txt`; written in parallel); entities entra-id-governance, entitlement-management, access-reviews, identity-lifecycle, guest-access, least-privilege, mirko-peters (verified in `data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,577.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Checked against current entra-docs sources (licensing-fundamentals, licensing-governance include, guest licensing, lifecycle workflow pages, create-access-review) and the Microsoft Entra pricing page via WebFetch.
+- Guest billing: confirmed no free tier; the guest FAQ says governance billing applies even within the first 50,000 MAU. Wording tightened in the "Outdated or unclear in the video" note [3].
+- Lifecycle workflow limit: conflict still present (licensing include 50, overview 100, both with 100 custom task extensions); text unchanged.
+- Prices: added ID Governance $7.00 per user per month next to Entra Suite $12.00; source [10] replaced by the Microsoft Entra pricing page. Step Up price not public.
+- Confirmed: 730-day inactive scope, auto-apply warning, 30-day guest block, snapshot, three-hour scheduling default, multitenant organization exclusion, E7 inclusion.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent: short answer and takeaways cover definition, P2 vs Governance split and guest billing before the first H2; no change needed.
+- Added FAQ "How much does Microsoft Entra ID Governance cost?" (prices from [10], Step Up and guest billing from [2][3]); now 7 FAQs.
+- Trimmed to stay under 4,600 words: shorter first takeaway (the four questions stay in the body), removed a repeated "as of December 2026" explanation and a repeated video reference, shortened the guests sentence in access reviews. H2 "Access packages: entitlement management done right" renamed to "Access packages in entitlement management".
+- Checked: meta title 59, meta description 152 characters; keyword in H1, intro and H2s; course page linked 2x; prev (unit 16) and next (unit 18) links correct; no overlap with PIM unit beyond references.
+- Expert check: feature table, review settings, lifecycle triggers and starter workflows are consistent with sources; no corrections needed.
+- Open: word count is close to the 4,600 cap; further additions need trims.
+- Word count (`wc -w`, H1 to end of conclusion): 4,588. No exam codes, no certification names, no em dashes, no YouTube links.

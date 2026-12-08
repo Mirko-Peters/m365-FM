@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Entra Cloud Sync vs Connect Sync, Plus Domain Services (55 characters) |
+| Meta title | Entra Cloud Sync vs Connect Sync, Plus Domain Services (54 characters) |
 | Meta description | Cloud Sync or Connect Sync? Feature limits, the 2027 Connect deadline, a safe pilot, and when legacy apps need Entra Domain Services. (133 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/entra-cloud-sync-domain-services/` |
 | Main keyword | Entra Cloud Sync vs Connect Sync |
 | Search intent | Commercial investigation with a practical follow-up: "Should we use Cloud Sync or stay on Connect Sync, how do we test it safely, and what do we do with old apps that still need a Windows domain?" Audience: identity admins and architects running hybrid Active Directory tenants |
 | Secondary keywords | Microsoft Entra Cloud Sync, Microsoft Entra Connect Sync, provisioning agent, Cloud Sync device sync, Cloud Sync migration tool, Entra Connect upgrade 2027, hybrid identity, Microsoft Entra Domain Services, managed domain, legacy apps LDAP Kerberos |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,525 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,556 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -29,7 +29,7 @@ Checked on December 8, 2026 with a web search for "Entra Cloud Sync vs Connect S
 
 *Updated: December 2026 · Reading time: about 18 minutes*
 
-> **Short answer:** Microsoft Entra Cloud Sync is the newer, cloud-managed way to sync users, groups and contacts from Active Directory to Entra ID, and Microsoft calls it its "strategic direction" for hybrid sync [1][2]. It now also syncs computer objects for hybrid join [7]. Connect Sync is still needed for very large domains, large groups, advanced sync rules, cross-forest references and, as of December 2026, for hybrid tenants that use Microsoft Entra Domain Services [2][15]. Domain Services is a separate, managed Windows domain in Azure for old apps that need LDAP, Kerberos, NTLM or Group Policy [11].
+> **Short answer:** Microsoft Entra Cloud Sync is the newer, cloud-managed way to sync users, groups and contacts from Active Directory to Entra ID, and Microsoft calls it its "strategic direction" for hybrid sync [1][2]. It now also syncs computer objects for hybrid join [7]. Connect Sync is still needed for very large domains, large groups, advanced sync rules, cross-forest references and, as of December 2026, for hybrid tenants that use Microsoft Entra Domain Services [2][15]. If none of those apply, Cloud Sync is the better default for a single-forest tenant with password hash sync. Domain Services is a separate, managed Windows domain in Azure for old apps that need LDAP, Kerberos, NTLM or Group Policy [11].
 
 > **Key takeaways**
 > - Cloud Sync runs lightweight provisioning agents on-premises and keeps all configuration in Entra ID. Several agents run active at once, so one failed server doesn't stop sync [1][3].
@@ -102,7 +102,7 @@ Microsoft writes that "new identity and synchronization features are being devel
 
 The video lists two 2026 additions. Here is where they stand in the documentation on December 8, 2026:
 
-- **Device sync.** Cloud Sync can now sync AD computer objects so they become [Microsoft Entra hybrid joined](https://www.m365.fm/entity/hybrid-entra-join/) [1][7]. It's off by default. You need provisioning agent 1.1.1107 or later, a service connection point (SCP) in each forest, and the Hybrid Identity Administrator role [7]. The page doesn't call device sync a preview feature.
+- **Device sync.** Cloud Sync can now sync AD computer objects so they become [Microsoft Entra hybrid joined](https://www.m365.fm/entity/hybrid-entra-join/) [1][7]. It's off by default. You need provisioning agent 1.1.1107 or later, a service connection point (SCP) in each forest, and the Hybrid Identity Administrator role [7]. Microsoft's What's new lists it as generally available since September 2026 [18].
 - **Exchange hybrid writeback.** The video says this is in public preview. The current how-to page says the scenario "is now supported in cloud sync" and lists the attributes written back [8]. The page still links to a Graph section labeled public preview, so treat the Graph route with care. Read the page for your exact scenario before you move an [Exchange hybrid](https://www.m365.fm/entity/exchange-hybrid-deployment/) setup.
 
 ### The Connect Sync deadline you can't ignore
@@ -176,7 +176,7 @@ The accidental-delete feature stops sync when a cycle would delete more objects 
 Here is how a mid-sized company with one forest, 1,200 users and Connect Sync 2.5 could approach the decision. This is an illustration, not a Microsoft procedure.
 
 1. **Week 1, inventory.** The team lists forests, domains, the current Connect Sync version, custom sync rules, hybrid joined devices and the Exchange setup. They find two custom rules for an extension attribute and no group over 5,000 members.
-2. **Week 1, urgent fix.** Connect Sync 2.5 is close to retirement, so they upgrade to the latest 2.6 build and configure application-based authentication first. That removes the April 7, 2027 risk regardless of what they decide next [10].
+2. **Week 1, urgent fix.** Several 2.5 builds are already retired and the last one, 2.5.190.0, retires on February 2, 2027 [10]. They upgrade to the latest 2.6 build and configure application-based authentication first. That removes the April 7, 2027 risk regardless of what they decide next [10].
 3. **Week 2, pilot.** They install three provisioning agents, add the pilot rules to Connect Sync as the manual tutorial describes, and create a Cloud Sync configuration scoped to a pilot OU with 20 IT users [17]. They run on-demand provisioning for three users and compare attributes in Entra ID.
 4. **Week 3, protection.** They set the accidental-delete threshold and an alert mailbox, then test by moving a test user out of the OU.
 5. **Week 4 onward, decision.** The guided migration tool isn't an option because of the custom rules [9]. They rebuild the two rules as expressions, move OUs in waves, and keep Connect Sync installed in staging mode for two weeks after the last wave, in line with Microsoft's validation advice [9].
@@ -340,6 +340,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 15. Tutorial: Create and configure a Microsoft Entra Domain Services managed domain (last updated February 19, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/domain-services/tutorial-create-instance (S)
 16. Microsoft Entra licensing (last updated October 7, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/licensing (S)
 17. Tutorial: Migrate to Microsoft Entra Cloud Sync for a synced Active Directory forest (last updated October 21, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/tutorial-pilot-aadc-aadccp (S)
+18. What's new in Microsoft Entra, September 2026 entry "General Availability - Device synchronization with Microsoft Entra Cloud Sync" (last updated December 2, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/whats-new (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft training module "Microsoft Entra Cloud Sync", Directions on Microsoft "Entra Cloud Sync replacing Connect Sync: what to expect" (June 27, 2026), CloudThat "Microsoft Entra Cloud Sync vs Entra Connect", TechyGeeksHome "Entra Connect vs Cloud Sync: Which Should You Use in 2026?".
 
@@ -360,4 +361,20 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 2 and 4 (previous and next), units 8, 9, 10, 19 (slugs from `artikel-slugs.txt`); entities active-directory, entra-id, hybrid-entra-join, exchange-hybrid-deployment, entra-cloud-sync, entra-connect, password-hash-synchronization, entra-domain-services, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,525.
 - Self-check: the first draft said a pilot OU is removed from Connect Sync scope; the manual pilot tutorial [17] warns against that (reference deletes). Corrected in the coexistence paragraph, worked example and FAQ.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Domain Services with Cloud Sync: rechecked [15] (February 19, 2025, still says Cloud Sync isn't supported), the Domain Services overview and sync pages, the Cloud Sync decision guide (no Domain Services row), a code search of the entra-docs repo for Entra Domain Services in the Cloud Sync docs, What's new and a web search. No newer Microsoft statement found; article wording ("as of December 2026", confirm with Microsoft) kept.
+- Exchange hybrid writeback: [8] (August 25, 2026) says "now supported in cloud sync", agent 1.1.1107.0 or later; only the Graph route links to a public preview section. Decision guide lists Exchange hybrid attributes with full support. Article correct.
+- Device sync: added [18], GA in September 2026, replacing "the page doesn't call it preview".
+- Connect Sync: April 7, 2027 deadline and 2.6.84.0 confirmed [10]; worked example now gives the real 2.5 retirement date (2.5.190.0 on February 2, 2027) instead of "close to retirement".
+- Limits (150,000 objects, 50,000 members), migration tool limits (2,000 objects, device sync blocker) confirmed [2][9].
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Short answer now states the verdict for the "vs" query (Cloud Sync is the better default for a single-forest tenant with password hash sync unless a listed blocker applies) before the first H2.
+- Meta title count corrected to 54. Course page linked 2x, previous and next unit links correct.
+- Expert read of the feature table, prerequisites, pilot rules, deadline, Domain Services hashes and SKUs: no further corrections. Open point from Round A kept: Domain Services with Cloud Sync per the February 2025 tutorial.
+- Word count (`wc -w`, H1 to end of conclusion): 4,556.
 - No exam codes, no certification names, no em dashes, no YouTube links.

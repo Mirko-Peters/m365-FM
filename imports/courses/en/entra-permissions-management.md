@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "What was Microsoft Entra Permissions Management, is it still available, and what do I use now to find and remove unused permissions in Azure, AWS and Google Cloud?" Audience: identity and cloud security admins who inherit a former deployment, read older guides or videos, or need a multicloud least privilege plan |
 | Secondary keywords | Entra Permissions Management retirement, Entra Permissions Management replacement, CIEM Microsoft, Defender for Cloud CIEM, Defender CSPM permissions management, permission creep index, unused permissions AWS Azure GCP, multicloud least privilege, Delinea Privilege Control for Cloud Entitlements |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,761 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 3,872 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -71,8 +71,8 @@ Microsoft gave no technical reason for the retirement. Its announcement says Mic
 | April 1, 2025 | End of sale for new Enterprise Agreement and direct customers; announcement published | [1][3] |
 | May 1, 2025 | End of sale for new CSP customers | [3] |
 | April 1 to September 30, 2025 | Existing paid customers keep full access | [2][3] |
-| October 1, 2025 | Original retirement date | [2][3][5] |
 | September 29, 2025 | Microsoft updates the announcement: retirement moved to November 1, 2025, described as final | [3] |
+| October 1, 2025 | Original retirement date, superseded by the update | [2][3][5] |
 | November 1, 2025 | Support ends; accounts without an extension request are offboarded automatically | [1][4] |
 
 **Conflict on Microsoft's own pages:** the offboarding page still says the product "is retiring on October 01, 2025" in its body text and "November 1, 2025" in its note [2]. The Defender for Cloud blog uses October 1, 2025 [5]. The later Entra blog posts settle it: November 1, 2025 was the final date [3][4]. For audits and documentation, use November 1, 2025.
@@ -114,7 +114,7 @@ Microsoft named two paths in its announcements [3][4]. Several other security ve
 | Microsoft Defender for Cloud, Defender CSPM plan, Permissions Management (CIEM) extension | Identity discovery, effective permissions, unused and overprovisioned permissions, inactive identities, recommendations for Azure, AWS and Google Cloud [6][7] | You already use or plan Defender for Cloud and want posture recommendations in one place | Defender CSPM is a paid plan billed per resource [8]; it is a posture tool, not a full CIEM workflow product |
 | Delinea Privilege Control for Cloud Entitlements (PCCE) | Microsoft's preferred partner: discovery, remediation, anomaly detection, time-bound access across Azure, AWS and Google Cloud; can be bought through Azure Marketplace [9] | You used advanced CIEM workflows and need a near like-for-like product | Separate vendor and contract; check the current offer with Delinea |
 | Other CIEM or CNAPP vendors | Varies by vendor | You already have a CNAPP platform from another vendor | Vendor blogs are written to sell; test against your own accounts |
-| Native tools only | Azure RBAC with PIM and access reviews for Azure and Entra roles, plus each cloud's own IAM analysis tools | Small estate, mostly one cloud | No single view across clouds |
+| Native tools only | Azure RBAC with PIM and access reviews for Azure and Entra roles; AWS IAM Access Analyzer unused access findings (unused roles and permissions) [13]; Google Cloud IAM role recommendations that suggest removing or replacing roles with excess permissions [14] | Small estate, mostly one cloud | No single view across clouds; each tool has its own console and pricing |
 
 For most Microsoft 365 and Azure shops the realistic default is Defender CSPM CIEM for detection, plus PIM and access reviews in Entra for the human admin side. Add Delinea or another CIEM product only if you need request workflows and remediation automation across clouds.
 
@@ -197,6 +197,7 @@ Tools find problems. A process removes them. This four-step loop works with Defe
 - Turn on CIEM in Defender CSPM for every subscription, AWS account and Google Cloud project in scope [7].
 - Connect activity logs (CloudTrail, Google Cloud logging) so "unused" means unused, not "unknown" [7].
 - For Entra roles and Azure resource roles held by people, use PIM and access reviews. Access reviews of role assignments are created in PIM [11].
+- Without Defender CSPM, use the native analyzers per cloud: unused access findings in AWS IAM Access Analyzer and role recommendations in Google Cloud [13][14].
 
 ### 2. Decide
 
@@ -282,6 +283,10 @@ Microsoft's October 2025 announcement says customers using multicloud PCI and hi
 
 Connect the AWS accounts and Google Cloud projects to Defender for Cloud, enable Defender CSPM and the Permissions Management (CIEM) extension, and ingest CloudTrail or Google Cloud logging. Recommendations for overprovisioned and inactive identities appear within a few hours [7].
 
+### What is CIEM?
+
+CIEM stands for cloud infrastructure entitlement management. A CIEM tool discovers which human and workload identities hold which permissions in cloud platforms, compares that with what they actually use, and recommends removing the rest. In Microsoft's portfolio, CIEM now lives in the Defender CSPM plan of Defender for Cloud [6].
+
 ### Is CIEM in Defender for Cloud free?
 
 No. Microsoft lists CIEM as part of the Defender CSPM plan, which is paid and billed by the resources you enable. Foundational CSPM is the free tier, as of December 2026 [6][8].
@@ -313,7 +318,7 @@ Next, continue with [unit 19 on Global Secure Access and Private Access](https:/
 All sources opened and checked on December 8, 2026. (S) = opened in this session. Some pages were served from a cached copy by the fetch tool; dates as shown on the page.
 
 1. Permissions Management for Defender for Cloud (retirement note; last updated April 1, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/permissions-management/permissions-management-for-defender-for-cloud (S)
-2. Offboard Microsoft Entra Permissions Management (last updated April 3, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/permissions-management/how-to-offboard-permissions-management (S)
+2. Offboard Microsoft Entra Permissions Management (last updated April 3, 2025; now archived under Microsoft Learn previous versions). Microsoft Learn. https://learn.microsoft.com/en-us/entra/permissions-management/how-to-offboard-permissions-management (S)
 3. Important change announcement: Microsoft Entra Permissions Management end of sale and retirement (April 1, 2025, updated September 29, 2025). Microsoft Entra blog, Microsoft Tech Community. https://techcommunity.microsoft.com/blog/microsoft-entra-blog/-/4399382 (S)
 4. 11 days remaining: Support for Microsoft Entra Permissions Management ends November 1, 2025 (October 2025). Microsoft Entra blog, Microsoft Tech Community. https://techcommunity.microsoft.com/blog/microsoft-entra-blog/-/4462424 (S)
 5. The Future of CIEM in Microsoft Defender for Cloud (March 31, 2025). Microsoft Defender for Cloud blog, Microsoft Tech Community. https://techcommunity.microsoft.com/blog/microsoftdefendercloudblog/-/4398169 (S)
@@ -324,6 +329,8 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 10. Microsoft Entra Permissions Management to Retire: Why the Time for a Vendor-Neutral CIEM Is Now (August 15, 2025). Palo Alto Networks blog. https://www.paloaltonetworks.com/blog/cloud-security/ciem-essential-mepm-retired/ (S)
 11. What are access reviews? (ms.date March 12, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview (S, read via the MicrosoftDocs/entra-docs source on GitHub)
 12. What is entitlement management? (ms.date November 25, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-overview (S, read via the MicrosoftDocs/entra-docs source on GitHub)
+13. IAM Access Analyzer findings. AWS Identity and Access Management User Guide. https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html (S, Round B, cached copy)
+14. Overview of role recommendations. Google Cloud Policy Intelligence documentation. https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview (S, Round B, cached copy)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): SailPoint blog on the Entra Permissions Management retirement, nhimg.org article on CIEM strategy, Delinea blog "Transition to PCCE cloud entitlements from Microsoft Entra", Microsoft Q&A threads on CSPM pricing.
 
@@ -344,3 +351,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 17 (previous), 19 (next), 12, 13 and 16 (slugs from `artikel-slugs.txt`; written in parallel); entities microsoft-entra-permissions-management, microsoft-defender-for-cloud, least-privilege, azure-rbac, aws-iam, privileged-identity-management, mirko-peters (verified in `data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 3,761.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Retirement dates confirmed in the Entra blog announcement [3]: end of sale April 1, 2025 (EA/direct), May 1, 2025 (CSP); retirement moved on September 29, 2025 from October 1 to November 1, 2025, "final", with auto-offboarding. Text correct.
+- Replacement confirmed: Defender CSPM keeps CIEM (high-privilege discovery, PCI) [3]; Delinea named as partner; the product name PCCE comes from Delinea [9].
+- Offboarding page [2] now archived under Microsoft Learn previous versions; still shows October 1 in body and November 1 in note. Source label updated.
+- Defender CIEM enablement steps, roles and "within a few hours" confirmed [7].
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent ("is it still available, what now") answered in the short answer; no change needed.
+- Timeline table sorted chronologically (September 29 update before the superseded October 1 date).
+- Expert gap closed: the "native tools only" option now names AWS IAM Access Analyzer unused access findings [13] and Google Cloud IAM role recommendations [14]; also added to step 1 of the process. Two sources added (opened as cached copies via WebFetch; direct access blocked by the proxy).
+- Added FAQ "What is CIEM?" (now 8 FAQs).
+- Checked: meta title 53, meta description 148 characters; course page linked 2x; prev (unit 17) and next (unit 19) links correct.
+- Word count (`wc -w`, H1 to end of conclusion): 3,872. No exam codes, no certification names, no em dashes, no YouTube links.

@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "What is an MFA fatigue attack, how do attackers bypass MFA, and what do I configure in Entra ID to stop it?" Audience: identity and security admins who already run MFA and want to know where it still fails |
 | Secondary keywords | MFA push bombing, MFA bombing, MFA bypass attacks, adversary-in-the-middle phishing, AiTM phishing Microsoft 365, token theft, session cookie theft, number matching, report suspicious activity, token protection, device code phishing |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,543 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,556 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -29,7 +29,7 @@ Checked on December 8, 2026 with a web search for "MFA fatigue attack push bombi
 
 *Updated: December 2026 · Reading time: about 17 minutes*
 
-> **Short answer:** An MFA fatigue attack, also called push bombing, is when an attacker who already has a user's password triggers sign-in prompts again and again until the user approves one [12][15]. In Microsoft Entra ID, number matching is now enforced for all Microsoft Authenticator push notifications, so a blind tap no longer works [1]. Attackers have moved on to adversary-in-the-middle (AiTM) phishing, which relays the real MFA prompt and steals the session cookie, and to device code phishing [13][14]. Only phishing-resistant methods such as passkeys, plus token and session controls, close those paths [9][13].
+> **Short answer:** An MFA fatigue attack, also called push bombing, is when an attacker who already has a user's password triggers sign-in prompts again and again until the user approves one [12][15]. In Microsoft Entra ID, number matching is now enforced for all Microsoft Authenticator push notifications, so a blind tap no longer works [1]. Attackers have moved on to adversary-in-the-middle (AiTM) phishing, which relays the real MFA prompt and steals the session cookie, and to device code phishing [13][14]. Phishing-resistant methods such as passkeys close the AiTM path, session revocation and token controls limit stolen sessions, and a Conditional Access block closes device code phishing [9][13][10].
 
 > **Key takeaways**
 > - MFA fatigue is one of several MFA bypass families. MITRE ATT&CK tracks it as technique T1621, "Multi-Factor Authentication Request Generation" [15].
@@ -62,7 +62,7 @@ MFA fatigue is the second step. The password comes from phishing, reuse, an info
 | Prompt abuse (push bombing) | Attacker signs in with the stolen password and triggers prompts until one is approved | Unexpected prompts, often many in a row | Number matching, additional context, report suspicious activity [1][2][3] |
 | Telephony abuse | SMS codes or voice calls are intercepted, read on a lock screen or redirected through a SIM swap | Often nothing at all | Moving users off SMS and voice; Microsoft is retiring its own SMS and voice delivery [11] |
 | AiTM relay and token replay | A reverse proxy shows the real sign-in page, passes the real MFA prompt and keeps the session cookie | A normal sign-in, sometimes followed by an error or a document | Phishing-resistant methods, Token Protection, session revocation, CAE [9][5][8][7] |
-| Device code phishing | Attacker starts a legitimate device code sign-in and tricks the user into entering the code on the real Microsoft page | A genuine Microsoft page asking for a code | Blocking device code flow in Conditional Access, phishing-resistant MFA [10][14] |
+| Device code phishing | Attacker starts a legitimate device code sign-in and tricks the user into entering the code on the real Microsoft page | A genuine Microsoft page asking for a code | Blocking device code flow in Conditional Access [10][14] |
 
 This is why "MFA for everyone" is not a finish line. Number matching fixes the first row. In rows three and four the user completes MFA correctly, on a real Microsoft endpoint, for a session the attacker ends up holding.
 
@@ -104,15 +104,7 @@ The 90-minute video makes a sharp point here: number matching raised the cost fo
 
 A text message is bound to a phone number, not to a device. A phone number can be moved by a carrier, which is what a SIM swap is: the attacker convinces the carrier to move the number and receives the codes. Nobody in the tenant sees anything unusual, because the code went to the registered number. The video adds the less dramatic risks: messages cross networks you do not control and can be read on a lock screen.
 
-Microsoft has drawn its own conclusion. The Entra documentation, updated December 3, 2026, says "SMS and voice are no longer positioned as secure authentication methods and will no longer be provided natively in Entra ID" [11]. The timeline, as of December 2026 [11]:
-
-| Date | What happens |
-|---|---|
-| September 1, 2026 | Users enabled for SMS or voice are automatically enabled for passkeys and nudged to register one after MFA |
-| February 1, 2027 | Microsoft-provided SMS and voice retire for all users except Global Administrators and external users. Users whose only MFA method is SMS or voice must register a passkey to continue (blocking prompt, no opt-out) |
-| July 1, 2027 | Same retirement for Global Administrators and external users |
-
-Organizations with a documented need can bring their own telephony provider through Microsoft Security Store [11]. The practical message: every user still on SMS is both a SIM-swap target and a February 2027 help desk ticket.
+Microsoft has drawn its own conclusion. The Entra documentation, updated December 3, 2026, says "SMS and voice are no longer positioned as secure authentication methods and will no longer be provided natively in Entra ID" [11]. As of December 2026, Microsoft-provided SMS and voice retire on February 1, 2027 for most users and on July 1, 2027 for Global Administrators and external users; users whose only method is SMS or voice must then register a passkey [11]. Organizations with a documented need can bring their own telephony provider through Microsoft Security Store [11]. The full timeline, including the automatic passkey enablement since September 2026, is in the [passkeys unit](https://www.m365.fm/learn/course/identity-access-professional/passkeys-fido2-entra/). The practical message: every user still on SMS is both a SIM-swap target and a February 2027 help desk ticket.
 
 ## Family 3: adversary-in-the-middle phishing and token theft
 
@@ -154,8 +146,8 @@ Scope as of December 2026 [5][6]:
 | Item | Status |
 |---|---|
 | Windows native apps | Generally available |
-| iOS/iPadOS and macOS native apps | Listed as generally available in the platform table, while the device section is still labeled preview; MDM-managed devices with the Microsoft Enterprise SSO plug-in only |
-| Browser apps | Preview, only selected web apps that access Azure Resource Manager |
+| iOS/iPadOS and macOS native apps | Listed as generally available in the platform table, while the device section is still labeled preview; MDM-managed devices with the Microsoft Enterprise SSO plug-in only (on macOS, Platform SSO also works) |
+| Browser apps | Preview on Windows and macOS, only selected web apps that access Azure Resource Manager |
 | Resources | Exchange Online, SharePoint Online, Teams; on Windows also Azure Virtual Desktop and Windows 365 |
 | License | Microsoft Entra ID P1 (per the Windows deployment guide) |
 
@@ -173,7 +165,7 @@ ID Protection also detects AiTM after the fact. The **Attacker in the Middle** d
 
 Device code flow exists for devices without a keyboard, such as a meeting room display. The attacker starts a real device code sign-in and sends the victim the code with a pretext. The victim goes to the genuine Microsoft page, enters the code, completes MFA and, without knowing it, signs in the attacker's session. Microsoft's September 2026 analysis of the EvilTokens kit says the victim enters the code and grants access "without exposing credentials", and that the requesting session "is not strongly bound to the user's original context" [14].
 
-This is the one bypass where a passkey alone may not save you, because the user authenticates on the real site for a flow they were tricked into approving. The control is to remove the flow. Microsoft's Conditional Access guidance says "Microsoft recommends blocking device code flow wherever possible" [10], and the EvilTokens post repeats it [14].
+This is the one bypass where a passkey does not save you, because the user authenticates on the real site for a flow they were tricked into approving. The control is to remove the flow. Device-based Conditional Access (a compliant device requirement) also helps where you can use it, because the attacker's machine is not managed. Microsoft's Conditional Access guidance says "Microsoft recommends blocking device code flow wherever possible" [10], and the EvilTokens post repeats it [14].
 
 Admin path: **Entra ID** > **Conditional Access** > **Policies** > new policy > **Conditions** > **Authentication flows** > **Configure: Yes** > select **Device code flow**, grant **Block** [10]. Run it in report-only mode first and filter the sign-in logs by authentication protocol to find legitimate use, such as Teams Rooms devices, which you exclude by scoping to their resource accounts [10][14]. Watch for protocol tracking: once a session used device code flow, later sign-ins in that session are still evaluated against the policy [10]. Related consent-based tricks, where users grant an app access instead of a session, belong to [OAuth 2.0 and consent](https://www.m365.fm/learn/course/identity-access-professional/oauth-2-0-explained/).
 
@@ -184,7 +176,7 @@ Admin path: **Entra ID** > **Conditional Access** > **Policies** > new policy > 
 | Number matching + additional context [1][2] | Stops | No effect | No effect | No effect | No effect | Included with Entra ID |
 | Report suspicious activity [3] | Detects, raises risk | No effect | Partly, if the user notices | No effect | No effect | Feature included; automatic risk policy needs P2 |
 | Remove SMS and voice [11] | Partly | Stops | No effect | No effect | No effect | Included |
-| Phishing-resistant authentication strength [9] | Stops | Stops | Stops | Prevents new theft | Partly | Conditional Access needs P1 |
+| Phishing-resistant authentication strength [9] | Stops | Stops | Stops | Prevents new theft | No effect (sign-in happens on the real site) | Conditional Access needs P1 |
 | Block device code flow [10] | No effect | No effect | No effect | No effect | Stops | P1 |
 | Token Protection [5][6] | No effect | No effect | Native apps only | Stops for supported apps | No effect | P1 |
 | Revoke sessions + CAE [8][7] | Response | Response | Response | Shortens window | Response | Included |
@@ -312,6 +304,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Licensing for Token Protection taken from the P1 include in the Windows deployment guide [6]. License for the Attacker in the Middle detection as stated in [4].
 - Our recommendation, not from a source: the four-family model, the defense map ratings ("Stops", "Partly"), the worked example (illustrative), the common mistakes table.
 - Volatile: SMS/voice retirement dates, Token Protection scope, ID Protection licensing. Recheck quarterly.
+- Fact check 2026-12-08: no What's new entry announces GA of Token Protection on Apple; the article keeps both labels from [5].
 
 ## Review log
 
@@ -321,3 +314,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (2x), units 4, 6 (previous/next), 8, 9, 11, 14, 16 (slugs from `artikel-slugs.txt`); entities mfa-fatigue, number-matching, token-protection, continuous-access-evaluation, phishing-resistant-mfa, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,543.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked against the current entra-docs source files and Microsoft blogs: number matching (wearables, NPS 1.2.2216.1 TOTP), additional context, Report suspicious activity (Microsoft managed = disabled, legacy features removed March 1, 2025), SMS and voice retirement timeline (September 1, 2026, February 1, 2027, July 1, 2027, Security Store providers), built-in authentication strengths, Token Protection, CAE. All confirmed.
+- Token Protection: the platform table still lists iOS/iPadOS and macOS native apps as generally available while the device section says "Apple (Preview)"; What's new (through November 2026) has no Apple GA entry. Both labels kept. Added that browser preview covers Windows and macOS and that macOS can use Platform SSO instead of the SSO plug-in [5]. Token Protection license P1 confirmed in [6].
+- Consistent with units 6 to 8 (SMS dates, strengths, Token Protection scope).
+- No new sources. Word count (`wc -w`, H1 to end of conclusion): 4,553.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Short answer now names the control for each path; device code phishing is closed by a Conditional Access block, not by passkeys. Family table and defense map corrected accordingly (phishing-resistant strength: "No effect" on device code phishing, because the user signs in on the real site); added compliant device requirement as a helpful layer (our recommendation).
+- SMS and voice timeline table replaced by two sentences and a link to unit 6, which owns the full timeline (less overlap with the passkeys unit).
+- Token Protection on Apple wording checked against unit 8: both say GA in the platform table, preview in the device section.
+- SEO checked: meta title 55, description 138 characters; keyword in H1, intro and H2; 6 FAQ; course page 2x; prev/next links correct. No exam codes, no em dashes, no YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,556.

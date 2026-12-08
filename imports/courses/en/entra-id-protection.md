@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Microsoft Entra ID Protection: User and Sign-in Risk Guide (57 characters) |
-| Meta description | How Entra ID Protection scores user and sign-in risk, which risk policies to build in Conditional Access, how remediation works and what P2 adds (Dec 2026). (154 characters) |
+| Meta title | Microsoft Entra ID Protection: User and Sign-in Risk Guide (58 characters) |
+| Meta description | How Entra ID Protection scores user and sign-in risk, which risk policies to build in Conditional Access, how users remediate and what P2 adds (Dec 2026). (154 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/entra-id-protection/` |
 | Main keyword | Microsoft Entra ID Protection |
 | Search intent | Informational with a practical follow-up: "What does Entra ID Protection do, what is the difference between user risk and sign-in risk, and how do I set up risk-based policies safely?" Audience: identity admins and security analysts in Microsoft 365 tenants |
 | Secondary keywords | user risk vs sign-in risk, risk-based Conditional Access, require risk remediation, risky users report, risk detections, ID Protection license P2, self-remediation, confirm compromised vs dismiss risk, legacy risk policy retirement |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,362 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,523 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -47,7 +47,7 @@ Most account takeovers do not start with a clever exploit. They start with a pas
 
 ID Protection sits on top of every Entra sign-in. Microsoft says its detections come from "the analysis of trillions of signals each day from Active Directory, Microsoft Accounts, and in gaming with Xbox" [1]. The overview page quotes the Microsoft Digital Defense Report 2024: "78 trillion security signals analyzed per day" and "600 million attacks on Microsoft customers per day" [1].
 
-Two numbers in the video could not be confirmed in the sources opened for this article: that "over 97%" of identity attacks are password attacks, and that Microsoft processes "38 million identity risk detections" a day. Treat them as background, not as current Microsoft figures. What Microsoft does state today is that MFA makes an account "more than 99% less likely to be compromised" [15].
+Two numbers in the video ("over 97%" of identity attacks are password attacks, "38 million identity risk detections" a day) could not be confirmed in Microsoft sources, so treat them as background only. What Microsoft does state today is that MFA makes an account "more than 99% less likely to be compromised" [15].
 
 ID Protection does three jobs [1]:
 
@@ -144,6 +144,10 @@ How strict should you be? Applying controls only at **High** "reduces the number
 
 General Conditional Access design (naming, exclusions, report-only, what-if) is covered in [unit 8, Conditional Access](https://www.m365.fm/learn/course/identity-access-professional/entra-conditional-access-guide/).
 
+### Check for Microsoft-managed risk policies
+
+Before you build anything, open **Entra ID > Conditional Access > Policies** and look for Microsoft-managed policies. In P2 tenants without security defaults, Microsoft creates risk policies itself: **Multifactor authentication and reauthentication for risky sign-ins** (high sign-in risk), **Block access for high-risk users** and **Require remediation for high-risk users** [16]. They start in report-only mode and Microsoft turns them on no less than 30 days later unless you turn them off. You can exclude users and change the state, but you cannot rename or delete them [16]. Decide deliberately: adopt them, or turn them off when your own policies cover the same users, so that two policy sets do not overlap.
+
 ### Legacy policies: migrate if you still have them
 
 Older tenants configured user risk and sign-in risk policies directly in ID Protection. Microsoft announced that "the legacy risk policies configured in Microsoft Entra ID Protection are retiring on October 1, 2026" [4]. That date has passed. If you still see enabled policies under **ID Protection > Dashboard**, rebuild them in Conditional Access in report-only mode, switch them on, then set the old ones to **Disabled** [5]. Conditional Access gives you report-only mode, Graph APIs, combination with other conditions, several risk policies for different groups and better sign-in log diagnostics [4].
@@ -234,7 +238,7 @@ One limit: users deleted from the directory keep showing in the risk report, and
 
 **Week 2: Prerequisites.** The MFA registration report shows 140 users without a registered method. The MFA registration policy goes live for all users, excluding the two break-glass accounts [15]. Password writeback and the on-premises password change setting are enabled for the hybrid users [5][6]. Office and VPN egress IPs become trusted named locations [2].
 
-**Week 3: Report-only.** Three Conditional Access policies are created in report-only mode [5]:
+**Week 3: Report-only.** The tenant already has the Microsoft-managed risk policies in report-only mode [16]. The team turns them off for clarity and creates three own Conditional Access policies in report-only mode [5]:
 
 - User risk High, Require risk remediation, all users except break-glass.
 - Sign-in risk Medium and High, MFA authentication strength, all users except passwordless users and break-glass.
@@ -263,7 +267,7 @@ ID Protection needs Microsoft Entra ID P2 for full use [1]. The table summarizes
 
 Without P2, premium detections appear only as "Additional risk detected" with no details [3]. The video's memory hook is right: Conditional Access is in P1, but risk-based Conditional Access needs P2.
 
-Which plans include P2? Microsoft lists Microsoft 365 E5 and E7, Microsoft Defender Suite (formerly Microsoft 365 E5 Security), Enterprise Mobility + Security E5, and for small businesses the Defender Suite and Defender and Purview Suites for Business Premium. Microsoft 365 E3 and Business Premium include P1 only [11]. Many tenants already pay for P2 and never switched the policies on.
+Which plans include P2? Microsoft lists Microsoft 365 E5 and E7, Microsoft Defender Suite (formerly Microsoft 365 E5 Security), Enterprise Mobility + Security E5, and for small businesses the Defender Suite and Defender and Purview Suites for Business Premium. Microsoft 365 E3 and Business Premium include P1 only [11]. Many tenants already pay for P2 and never built risk policies; Microsoft-managed policies may now do it for them [16].
 
 Two more license notes [1][11][14]:
 
@@ -285,6 +289,7 @@ The **Identity Risk Management Agent** (preview) uses Security Copilot to invest
 | Stacking block, password change and remediation on the same user | Only the strongest control applies [4] | One user risk policy per user |
 | Forgetting break-glass exclusions | A bad policy locks out admins | Exclude emergency access accounts [5] |
 | Dismissing risk instead of fixing it | The known password stays valid [6] | Reset or require a password change first |
+| Ignoring Microsoft-managed risk policies | They switch on by themselves after at least 30 days [16] | Adopt them or turn them off on purpose |
 | Leaving the legacy policies enabled | Two policy sets with different behavior | Migrate to Conditional Access and disable the old ones [5] |
 | Expecting guests to self-remediate | Risk remediation is not supported for them [4] | Handle guest risk manually or with the home tenant |
 
@@ -347,6 +352,7 @@ Continue with [unit 15, Microsoft Defender for Identity](https://www.m365.fm/lea
 13. ID Protection for agents (last updated June 17, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents (S)
 14. Securing workload identities with Microsoft Entra ID Protection (last updated August 6, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-protection/concept-workload-identity-risk (S)
 15. Configure the multifactor authentication registration policy (last updated August 6, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-mfa-policy (S)
+16. Microsoft-managed policies (Conditional Access; last updated May 28, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn training unit "Implement and manage user risk policy", Conditional Access template "Require MFA for elevated sign-in risk", Tenable CIS Microsoft 365 Foundations audit item "Enable Identity Protection sign-in risk policies", Microsoft Q&A thread "Identity protection".
 
@@ -367,3 +373,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - No exam codes, no certification names, no em dashes, no YouTube links.
 - Word count (`wc -w`, H1 to end of conclusion): 4,362.
 - Open: the source pages still describe the October 1, 2026 legacy retirement in future tense; the text says the date has passed and advises migration, without claiming that the legacy blade is already removed.
+
+### Round A: fact check 2026-12-08
+
+- Verified against MicrosoftDocs/entra-docs source files: legacy risk policy retirement date October 1, 2026 (both pages still use future tense; no Microsoft confirmation found that the legacy blade is removed, text unchanged); grant controls incl. Require identity verification (preview) and Require risk remediation rules [4]; 5 to 10 minutes vs 48 hours, six-month aging, always-high detections [2]; SSPR remediates user risk, misleading label, 50053, token theft no longer auto-remediated [6]; MFA registration 14 days and "more than 99%" [15]; P2 plan list incl. Defender Suite, EMS E5, E7 [11]; Agent 365 "starting soon" [13]; 78 trillion / 600 million signals [1].
+- No corrections needed. Plan names consistent with the other units (Microsoft Defender Suite, formerly Microsoft 365 E5 Security).
+- Open: watch for Microsoft confirming completion of the legacy policy retirement.
+- Word count (`wc -w`, H1 to end of conclusion): 4,362.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Meta description shortened to 154 characters (was 156); meta title count corrected (58).
+- Expert addition: Microsoft-managed Conditional Access risk policies (risky sign-ins MFA, block high-risk users, require remediation for high-risk users) that Microsoft creates in P2 tenants in report-only mode and turns on after at least 30 days. New subsection, worked example step, common mistakes row and source [16] (Microsoft-managed policies, May 28, 2026, read from the MicrosoftDocs/entra-docs source file).
+- Shortened the paragraph on the video's unconfirmed numbers.
+- Checked: short answer answers the search intent before the first H2; FAQ 7 questions; course page linked 2x; prev (unit 13) and next (unit 15) links correct; plan names consistent with unit 15 (Microsoft Defender Suite, formerly Microsoft 365 E5 Security).
+- Open: watch for Microsoft confirming completion of the legacy policy retirement.
+- Word count (`wc -w`, H1 to end of conclusion): 4,523.

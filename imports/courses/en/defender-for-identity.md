@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "What is Microsoft Defender for Identity, how does it detect attacks on Active Directory, and what do I have to deploy and tune?" Audience: identity and security admins who run hybrid Active Directory and Microsoft Entra ID |
 | Secondary keywords | Defender for Identity sensor v3, Defender for Identity prerequisites, Defender for Identity licensing, Defender for Identity alerts, honeytoken account, entity tags, Defender for Identity exclusions, identity security posture assessments, remediation actions, ITDR |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,563 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,578 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -36,8 +36,8 @@ Checked on December 8, 2026 with web searches for "Microsoft Defender for Identi
 > **Key takeaways**
 > - Defender for Identity watches the identity layer, not files. It looks for behavior such as unusual directory queries, ticket anomalies and replication requests from machines that are not domain controllers [1][10].
 > - As of December 2026 there are two sensors. Use sensor v3.x on domain controllers running Windows Server 2019 or later; use v2.x on Windows Server 2016 or earlier [2][4].
-> - Sensor v3.x needs Defender for Endpoint on the domain controller and runs as LocalSystem only. It does not support VPN integration or syslog notifications [3].
-> - Licensing: EMS E5, Microsoft 365 E5, Microsoft 365 E5 Security, the F5 Security bundles or a standalone license, as of December 2026 [2].
+> - Sensor v3.x runs on the Defender for Endpoint platform: onboard the server to Defender for Endpoint or use the standalone identity-only package. It runs as LocalSystem only and does not support VPN integration or syslog notifications [3][13].
+> - Licensing: EMS E5, Microsoft 365 E5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security), the F5 Security bundles or a standalone license, as of December 2026 [2][15].
 > - Tag honeytoken accounts. Any sign-in from a honeytoken account triggers an alert, which gives you a high-confidence signal for almost no effort [6].
 > - Response actions for Active Directory users are disable, enable and force password change, run by the sensor on a domain controller [8].
 
@@ -49,8 +49,6 @@ Most organizations in this course run hybrid identity. Users sign in to Microsof
 
 The video in this unit, "Microsoft Defender for Identity Explained: How It Works", opens with the core problem: attackers do not break in, they sign in. A stolen password looks the same as a real one. Antivirus looks for bad files, and firewalls look for bad traffic. Neither knows that a help desk account has never asked a domain controller for a list of all Domain Admins before. That is the gap Defender for Identity closes. It is part of what the industry calls [identity threat detection and response (ITDR)](https://www.m365.fm/entity/identity-threat-detection-and-response/).
 
-The video quotes breach statistics that we could not confirm from a primary source, so we do not repeat them. The argument does not depend on them.
-
 ### What Defender for Identity is not
 
 - It is not antivirus or endpoint protection. That is Defender for Endpoint.
@@ -59,7 +57,7 @@ The video quotes breach statistics that we could not confirm from a primary sour
 
 One update to the video: it says Defender for Identity focuses only on your on-premises identity infrastructure. That was the classic scope. Microsoft's overview page now says it "monitors identity signals from on-premises Active Directory and Microsoft Entra ID, other IAM solutions (for example, Okta)", using API connectors for external identity systems [1]. The domain controller sensor is still where most teams start.
 
-## How it works: sensors, cloud analytics and the Defender portal
+## How Defender for Identity works: sensors, cloud analytics and the portal
 
 Defender for Identity has three parts.
 
@@ -80,16 +78,16 @@ Microsoft supports sensors on four server types [2]:
 | AD CS servers | Certificate templates and certificate authority abuse, a common escalation path |
 | Entra Connect servers | The bridge between Active Directory and Entra ID; needed for hybrid security recommendations [11] |
 
-Put a sensor on every domain controller. A domain controller without a sensor is a blind spot an attacker can route through. Microsoft's posture assessments in Secure Score flag such gaps as well [11].
+Put a sensor on every domain controller. A domain controller without a sensor is a blind spot [11].
 
-## Sensor v2 or v3: the decision as of December 2026
+## Defender for Identity sensor v2 or v3 (as of December 2026)
 
 This is the part most older guides miss. As of December 2026, Microsoft offers two sensor generations, and the choice depends on the server.
 
 | | Sensor v2.x | Sensor v3.x |
 |---|---|---|
 | Domain controllers | Windows Server 2016 or earlier [2] | Windows Server 2019 or later, recommended [2][3] |
-| Install method | Download package and access key from the portal, run the installer [4] | Activated from the Defender portal on a server onboarded to Defender for Endpoint [3] |
+| Install method | Download package and access key from the portal, run the installer [4] | Activated from the Defender portal on a server onboarded to Defender for Endpoint, or with a standalone onboarding package [3][13] |
 | Updates | Sensor updater, with optional delayed update | Through Windows Update; delayed update does not apply [5] |
 | Service identity | Directory Service Account (DSA) or gMSA recommended [2] | LocalSystem only; no DSA or gMSA [3] |
 | VPN integration, syslog | Supported | Not supported [3] |
@@ -98,7 +96,7 @@ This is the part most older guides miss. As of December 2026, Microsoft offers t
 Key facts from Microsoft's v3 prerequisites, as of December 2026 [3]:
 
 - The server "runs Windows Server 2019 or later" and needs the September 2026 or later cumulative update, which brings sensor 3.0.10 or later.
-- The server "is onboarded to Defender for Endpoint". The Defender Antivirus component can be active or passive.
+- The server "is onboarded to Defender for Endpoint", or uses a standalone package that runs v3.x "in restricted identity-only mode" without full Defender for Endpoint. Either way it needs connectivity to Defender for Endpoint cloud services [13].
 - The server must not already have a v2.x sensor.
 - If you deploy v3.x only on AD FS, AD CS or Entra Connect servers, "you must also install at least one v3.x sensor on a domain controller."
 
@@ -115,7 +113,7 @@ Two traps from the migration page:
 
 ### Sizing and network basics for v2
 
-For v2 sensors, plan for resources on top of what the domain controller already uses: "two cores, 6 GB of RAM, 6 GB of disk space required, 10 GB recommended" [2]. Server clocks must be "within five minutes of each other", and on Hyper-V, dynamic memory must be off for the VM [2]. The sensor needs outbound HTTPS on port 443 to your workspace sensor API URL in the format `https://<your-workspace-name>sensorapi.atp.azure.com` [2]. The video says the sensor runs without slowing down your domain controller. That is the design goal, but the resource numbers above are real. Check them on older or busy domain controllers before you install.
+For v2 sensors, plan for resources on top of what the domain controller already uses: "two cores, 6 GB of RAM, 6 GB of disk space required, 10 GB recommended" [2]. Server clocks must be "within five minutes of each other", and on Hyper-V, dynamic memory must be off for the VM [2]. The sensor needs outbound HTTPS on port 443 to your workspace sensor API URL in the format `https://<your-workspace-name>sensorapi.atp.azure.com` [2]. The video says the sensor does not slow down the domain controller; check the numbers above on older or busy servers anyway.
 
 ### Permissions and licensing
 
@@ -127,11 +125,11 @@ Licensing, as of December 2026, per Microsoft's prerequisites page [2]:
 |---|---|
 | Enterprise Mobility + Security E5 (EMS E5/A5) | Yes |
 | Microsoft 365 E5 (E5/A5/G5) | Yes |
-| Microsoft 365 E5/A5/G5/F5 Security | Yes (F5 needs Microsoft 365 F1/F3 or Office 365 F3 plus EMS E3) |
+| Microsoft 365 E5/A5/G5/F5 Security (E5 Security is now sold as Microsoft Defender Suite) | Yes (F5 needs Microsoft 365 F1/F3 or Office 365 F3 plus EMS E3) |
 | Microsoft 365 F5 Security + Compliance | Yes (same F5 prerequisite) |
 | Standalone Defender for Identity | Yes |
 
-Microsoft 365 E3 and Business Premium are not on this list. Check your agreement and the current Microsoft page before you buy, because bundles change.
+Microsoft renamed Microsoft 365 E5 Security to **Microsoft Defender Suite**; the Defender for Identity page still uses the old name [2][15]. For small businesses, the Microsoft Defender Suite for Business Premium add-on also includes Defender for Identity [15]. Microsoft 365 E3 and Business Premium on their own do not.
 
 ## What it detects: the attack lifecycle
 
@@ -141,8 +139,8 @@ Microsoft maps detections to four stages [1]. The video walks through the same s
 |---|---|---|
 | Reconnaissance | Learn who the admins are, which accounts have service principal names, how the domain is built | Account Enumeration reconnaissance (LDAP), security principal reconnaissance (LDAP) [10] |
 | Compromised credentials | Get a usable password, hash or ticket | Suspected Brute Force attack (Kerberos, NTLM); Suspected Kerberos SPN exposure, which is Kerberoasting [10] |
-| Lateral movement | Hop from machine to machine toward a privileged account | Pass-the-hash and pass-the-ticket style detections; lateral movement path analysis [1] |
-| Domain dominance | Full control: forge tickets, replicate secrets, persist | Suspected DCSync attack (replication of directory services); several Suspected Golden Ticket usage alerts; DCShadow [1][10] |
+| Lateral movement | Hop from machine to machine toward a privileged account | Suspected identity theft (pass-the-hash) and (pass-the-ticket); Suspected overpass-the-hash attack (Kerberos) [10]; lateral movement paths [1] |
+| Domain dominance | Full control: forge tickets, replicate secrets, persist | Suspected DCSync attack (replication of directory services); several Suspected Golden Ticket usage alerts; Suspected DCShadow attack (domain controller promotion) and (domain controller replication request) [10] |
 
 A few alerts worth knowing by name, from Microsoft's classic alert list as of December 2026 [10]:
 
@@ -194,7 +192,7 @@ The classic alert list has several honeytoken alerts beyond the sign-in: honeyto
 - has a long random password and no real privileges;
 - is tagged as **Honeytoken** under **Settings** > **Identities**, using the **Tag users** button [6].
 
-The video says this takes about 30 seconds in the portal. The tagging does. Creating a believable decoy account in Active Directory, and telling your own teams not to touch it, takes a little longer. It is still one of the cheapest high-confidence detections you can build. See also the glossary entry on [honeytoken accounts](https://www.m365.fm/entity/honeytoken-accounts/).
+The video says this takes about 30 seconds. The tagging does; building a believable decoy account takes longer. It is still one of the cheapest high-confidence detections you can build. See also the glossary entry on [honeytoken accounts](https://www.m365.fm/entity/honeytoken-accounts/).
 
 ### Exclusions, and why to prefer tuning rules
 
@@ -226,11 +224,11 @@ Notes from Microsoft's page [8]:
 - Disable "doesn't delete the identity profile or associated data". Re-enable is one click.
 - "If the initiating user isn't authorized, the action is blocked before execution." Entra actions need Entra roles such as Security Operator or User Administrator, depending on the action.
 
-For a stolen password, disable or force password change is the start, not the end. Kerberos tickets that already exist stay valid until they expire. For Golden Ticket cases, the fix is resetting the KRBTGT account password twice with the right interval, which is an Active Directory recovery task outside Defender for Identity.
+For a stolen password, disable or force password change is the start, not the end. Kerberos tickets that already exist stay valid until they expire. For Golden Ticket cases, reset the KRBTGT account password twice, an Active Directory recovery task outside Defender for Identity. Microsoft's forest recovery guide says to wait at least the maximum ticket lifetime (10 hours by default) between the two resets [14].
 
 ### Advanced hunting and Sentinel
 
-Defender for Identity data appears in advanced hunting tables in the Defender portal. The ones you will use most are `IdentityLogonEvents` ("authentication events on Active Directory and Microsoft online services"), `IdentityDirectoryEvents` ("events involving an on-premises domain controller running Active Directory") and `IdentityQueryEvents` ("queries for Active Directory objects, such as users, groups, devices, and domains") [12]. The video says you run advanced hunting in Microsoft Sentinel. You can also send this data to Sentinel, but advanced hunting itself is built into the Defender portal [12]. Use Sentinel when you need long retention or correlation with non-Microsoft sources.
+Defender for Identity data appears in advanced hunting tables in the Defender portal. The ones you will use most are `IdentityLogonEvents` ("authentication events on Active Directory and Microsoft online services"), `IdentityDirectoryEvents` ("events involving an on-premises domain controller running Active Directory") and `IdentityQueryEvents` ("queries for Active Directory objects, such as users, groups, devices, and domains") [12]. The video places advanced hunting in Microsoft Sentinel. It is built into the Defender portal [12]; use Sentinel for long retention or non-Microsoft sources.
 
 ## Worked example 1: rollout for a hybrid company with old and new domain controllers
 
@@ -240,7 +238,7 @@ Defender for Identity data appears in advanced hunting tables in the Defender po
 
 1. **Check licensing and roles.** Microsoft 365 E5 includes Defender for Identity [2]. Assign Security Administrator for the setup, then a custom role with **Response (manage)** for the SOC [2][8].
 2. **Domain controllers on 2022.** They meet the v3 requirements once the September 2026 or later cumulative update is installed and they are onboarded to Defender for Endpoint [3]. Activate v3 on all four.
-3. **Domain controllers on 2016.** Install v2.x with the downloaded package and access key [4]. Configure a Directory Service Account with read access to all objects in the monitored domains [2]. Put the upgrade of these two servers on the roadmap.
+3. **Domain controllers on 2016.** Install v2.x with the downloaded package and access key [4]. Configure a Directory Service Account with read access to all objects in the monitored domains [2].
 4. **AD CS, AD FS and Entra Connect.** These are not domain controllers. v2.x is fully supported; v3.x manual activation is in preview as of December 2026 [2][3]. For production, we would use v2.x here today and revisit when v3 is generally available for these roles.
 5. **Response settings.** Select **Automatically use the sensor's local system account** [8]. Keep the DSA configured until the 2016 domain controllers and the other v2 servers are gone [5].
 6. **Tags.** Tag custom Tier 0 groups as sensitive. Create two honeytoken accounts and tag them [6].
@@ -265,7 +263,7 @@ Defender for Identity data appears in advanced hunting tables in the Defender po
 | Mistake | Why it hurts | Better |
 |---|---|---|
 | Sensors on some domain controllers only | Attackers authenticate against the unmonitored one | Sensor on every domain controller; watch the sensor health and posture gaps [11] |
-| Installing v2 on new 2019+ domain controllers out of habit | More maintenance, and new workspaces may not allow it [4] | Use v3 with Defender for Endpoint [2][3] |
+| Installing v2 on new 2019+ domain controllers out of habit | More maintenance, and new workspaces may not allow it [4] | Use v3 [2][3] |
 | gMSA left selected after moving to v3 | Response actions and attack disruption do not work [5] | Select the local system account option [8] |
 | Global exclusion of a whole subnet | Blinds all detections for that network | Tuning rules or exclusions by detection rule [7] |
 | No honeytokens | You miss the cheapest high-confidence signal | Two or three believable decoy accounts [6] |
@@ -274,9 +272,8 @@ Defender for Identity data appears in advanced hunting tables in the Defender po
 
 ## Limits to know (as of December 2026)
 
-- Sensor v3.x needs Windows Server 2019 or later, Defender for Endpoint and a recent cumulative update. It does not support VPN integration or syslog notifications and has limitations with Azure ExpressRoute [3].
+- Sensor v3.x needs Windows Server 2019 or later, Defender for Endpoint onboarding or the standalone identity-only package, and a recent cumulative update [13]. It does not support VPN integration or syslog notifications and has limitations with Azure ExpressRoute [3].
 - v3.x manual activation on AD FS, AD CS and Entra Connect servers is in preview [3].
-- Response actions for Active Directory run only through sensors on domain controllers [8].
 - Exclusions do not carry over when a detection moves to the XDR engine [7].
 - No v2.x retirement date was published on the migration page when we checked [5].
 
@@ -292,11 +289,11 @@ No. Entra ID Protection scores the risk of cloud sign-ins and users in Entra ID 
 
 ### Which license includes Microsoft Defender for Identity?
 
-As of December 2026: EMS E5/A5, Microsoft 365 E5/A5/G5, Microsoft 365 E5/A5/G5/F5 Security, Microsoft 365 F5 Security + Compliance, or a standalone license [2]. Microsoft 365 E3 and Business Premium are not on Microsoft's list.
+As of December 2026: EMS E5/A5, Microsoft 365 E5/A5/G5, Microsoft Defender Suite (formerly Microsoft 365 E5 Security) and the A5/G5/F5 Security plans, Microsoft 365 F5 Security + Compliance, or a standalone license [2][15]. Business Premium needs the Defender Suite add-on; Microsoft 365 E3 alone does not include it.
 
 ### Should I use Defender for Identity sensor v2 or v3?
 
-Use v3.x on domain controllers running Windows Server 2019 or later, with Defender for Endpoint onboarded. Use v2.x on Windows Server 2016 or earlier [2][3]. For AD FS, AD CS and Entra Connect servers, v3 manual activation is in preview as of December 2026 [3].
+Use v3.x on domain controllers running Windows Server 2019 or later, onboarded to Defender for Endpoint or through the standalone identity-only package [13]. Use v2.x on Windows Server 2016 or earlier [2][3]. For AD FS, AD CS and Entra Connect servers, v3 manual activation is in preview as of December 2026 [3].
 
 ### How do I set up a honeytoken account in Defender for Identity?
 
@@ -341,6 +338,9 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 10. Defender for Identity classic security alerts (ms.date November 16, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-for-identity/alerts-mdi-classic (S)
 11. Defender for Identity security posture assessments (last updated August 7, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-for-identity/security-assessment (S)
 12. Understand the advanced hunting schema (last updated November 9, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables (S)
+13. Activate the Microsoft Defender for Identity sensor v3.x (last updated November 17, 2026; section "Onboard a server without Defender for Endpoint deployment"). Microsoft Learn. https://learn.microsoft.com/en-us/defender-for-identity/deploy/activate-sensor (S)
+14. AD Forest Recovery: Reset the krbtgt password (last updated May 22, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password (S)
+15. Security Suites licensing guidance (opened December 8, 2026; "Microsoft Defender Suite (previously Microsoft 365 E5 Security)" and Defender Suite for Business Premium, both with Defender for Identity). Microsoft. https://www.microsoft.com/licensing/guidance/Security-Suites (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn training module "Describe Microsoft Defender for Identity", microsoft.com Microsoft Defender for Identity product page, Tutorials Dojo Defender for Identity cheat sheet, Microsoft Tech Community post "Redefining identity security for the modern enterprise" (page body did not load).
 
@@ -349,7 +349,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Course: Identity and Access Professional (`identity-access-professional`), unit 15 "Defender for Identity". Video: iZFWBQ6DO0Q "Microsoft Defender for Identity Explained: How It Works" (English summary and German transcript read).
 - Outdated or unconfirmed statements in the video, flagged in the text: (a) breach statistics (79% of ransomware, 70% of companies, 1.64 million average cost, 750,000 dollars for mid-size firms) not confirmed from a primary source, not repeated; (b) "focuses only on on-premises" is narrower than Microsoft's current scope [1]; (c) "identity security score 0 to 100" on a dashboard: current product shows assessments in Microsoft Secure Score [11]; (d) "reset password" response: current action is force password change [8]; (e) advanced hunting "in Sentinel": it is in the Defender portal, Sentinel is optional [12]. Honeytoken path "Settings > Identities" confirmed [6].
 - Boundaries: cloud sign-in risk is unit 14 (Entra ID Protection), PIM is unit 16, tiering only linked via entity.
-- Our recommendations, not from a source: use v2 on non-DC identity servers until v3 for them is GA; exclusion register; the two worked examples (illustrative); KRBTGT double reset mentioned as general Active Directory practice without a source in this article.
+- Our recommendations, not from a source: use v2 on non-DC identity servers until v3 for them is GA; exclusion register; the two worked examples (illustrative); KRBTGT double reset sourced to Microsoft's forest recovery guide [14] in Round A.
 - Volatile: sensor v3 scope and preview status, v2 restrictions for new workspaces, alert names during the unified alert transition, license bundles. Recheck quarterly.
 
 ## Review log
@@ -361,3 +361,21 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 1, 3, 14 (previous, 3x), 16 (next, 2x); entities identity-threat-detection-and-response, lateral-movement, active-directory-tiering, secure-score, honeytoken-accounts, defender-for-identity, active-directory, microsoft-defender-for-endpoint, active-directory-certificate-services, mirko-peters (`data/entities.json`); episode microsoft-defender-for-identity-simply-explained (`data/sidebar_related.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,563.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Corrected: sensor v3.x does not strictly require Defender for Endpoint; Microsoft now offers a standalone onboarding package that activates v3.x "in restricted identity-only mode" (still needs Defender for Endpoint cloud connectivity). Updated takeaway, sensor table, v3 key facts, limits and FAQ; new source [13] (Activate the sensor v3.x, November 17, 2026).
+- Alert names verified on the classic alerts page [10] (WebFetch, full page incl. offset): Suspected identity theft (pass-the-hash) 2017, (pass-the-ticket) 2018, Suspected overpass-the-hash attack (Kerberos) 2002, Suspected DCShadow attack (domain controller promotion) 2028 and (domain controller replication request) 2029. Lateral movement and domain dominance rows now name them and cite [10] instead of [1].
+- KRBTGT: now sourced to Microsoft's forest recovery guide [14]: reset twice, wait at least the maximum ticket lifetime (10 hours by default) between resets.
+- Scope (Active Directory, Entra ID, other IAM such as Okta) confirmed on [1] (July 23, 2026). Licensing list, v2 resources, time sync and v2/v3 OS split confirmed on [2]; v3 prerequisites (September 2026 CU, 3.0.10, LocalSystem, no VPN/syslog, non-DC preview) confirmed on [3].
+- Trimmed a few sentences to stay under 4,600 words.
+- Open: [2] still says "Microsoft 365 E5 Security"; Entra licensing now calls it Microsoft Defender Suite. Left as on the Defender for Identity page.
+- Word count (`wc -w`, H1 to end of conclusion): 4,582.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Licensing made consistent with unit 14: Microsoft now sells Microsoft 365 E5 Security as Microsoft Defender Suite. Takeaway, licensing table, explanatory note and FAQ updated; the Defender for Identity prerequisites page [2] (October 25, 2026) still uses the old name, which the text says. New source [15] Microsoft licensing guidance "Security Suites" ("Microsoft Defender Suite (previously Microsoft 365 E5 Security)"; Defender Suite for Business Premium also includes Defender for Identity). Business Premium note corrected: it needs the Defender Suite add-on.
+- SEO: main keyword added to two H2s. Removed an editorial sentence about unconfirmed video statistics (kept in editorial notes), a duplicate limit bullet and some padding to stay under 4,600 words.
+- Checked: short answer before the first H2; FAQ 6 questions; course page linked 2x; prev (unit 14) and next (unit 16) links correct.
+- Open: whether "Microsoft Defender Suite FLW" replaces the F5 Security plans is not stated by Microsoft; the F5 names were kept as on [2].
+- Word count (`wc -w`, H1 to end of conclusion): 4,578.

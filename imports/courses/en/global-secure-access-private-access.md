@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Microsoft Entra Private Access: Replace Your VPN Safely (55 characters) |
-| Meta description | How Global Secure Access and Microsoft Entra Private Access replace a VPN: Quick Access, per-app access, connectors, Conditional Access, limits and licensing. (155 characters) |
+| Meta description | How Microsoft Entra Private Access in Global Secure Access replaces a VPN: Quick Access, per-app apps, connectors, Conditional Access, limits, licensing. (153 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/global-secure-access-private-access/` |
 | Main keyword | Microsoft Entra Private Access |
 | Search intent | Informational and practical: "What is Microsoft Entra Private Access, how does it replace our VPN, and how do I set up Quick Access and per-app access without surprises?" Audience: identity and network admins who run a VPN today and own a Microsoft Entra tenant |
 | Secondary keywords | Global Secure Access, Quick Access vs per-app access, Entra Private Access VPN replacement, private network connector, Global Secure Access client, Private Access Conditional Access, private DNS Global Secure Access, Security Service Edge Microsoft, Entra Private Access licensing |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,923 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,139 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -72,7 +72,7 @@ The third video describes the traffic path in one sentence: it leaves the device
 
 The client runs on Windows, macOS, iOS and Android [1]. It decides per connection whether traffic belongs in the tunnel or goes directly to the internet. For Private Access this matters a lot: "Private Access traffic can only be acquired with the Global Secure Access client. Remote networks can't be assigned to the Private access traffic forwarding profile" [9]. A branch office tunnel does not help you here. Every device that needs private resources needs the client.
 
-On Windows, the device must be Microsoft Entra joined, Microsoft Entra hybrid joined or Microsoft Entra registered, and it must run a 64-bit Windows 10 (LTSC 2021 or newer) or Windows 11. Windows on Arm needs its own installer [10]. You can deploy the client with Intune and you can stop standard users from turning it off [10].
+On Windows, the device must be Microsoft Entra joined, Microsoft Entra hybrid joined or Microsoft Entra registered (registered is preview and carries only Private Access traffic), and it must run a 64-bit Windows 10 (LTSC 2021 or newer) or Windows 11. Windows on Arm needs its own installer [10]. You can deploy the client with Intune and you can stop standard users from turning it off [10].
 
 ### The private network connector
 
@@ -118,6 +118,8 @@ This is the core design decision of the unit. Both create an enterprise applicat
 | Microsoft's guidance | "Use Quick Access as a transition state in your Zero Trust journey" [3] | The target state for "application segmentation and per-app granular controls" [3] |
 
 Microsoft lists three signals that you need per-app access: a different set of Conditional Access policies for a subset of users, a few resources that need different access policies, or resources you want to secure only for a limited time [2].
+
+To find out what belongs in a per-app app, use **Global Secure Access > Applications > Application discovery**. It lists the segments users actually reach through Quick Access, sorted by number of users, and lets you add selected segments to a new or existing app [15]. It shows data only after users have traffic flowing through Quick Access [15].
 
 Overlap needs care. Microsoft says to avoid overlapping app segments between Global Secure Access apps, with one exception: a per-app segment may overlap a Quick Access segment [4][9]. This is what makes the migration work. You publish `10.20.0.0/16` in Quick Access, then create a per-app app for `erp.contoso.local` on 443, and the more specific app wins for that system. Note that user assignments do not move automatically to the new app [4]. Assign the right group before you narrow access.
 
@@ -214,9 +216,9 @@ Microsoft's overview page states [1]:
 - Internet Access for Microsoft services (the Microsoft traffic profile) is included in Microsoft Entra ID P1 or P2.
 - Most Global Secure Access services are licensed per user.
 
-The Private Access profile requires "Microsoft Entra ID P1 or P2 (prerequisite)" and "Microsoft Entra Private Access or Microsoft Entra Suite" [7]. Quick Access, per-app access, app discovery, private DNS and single sign-on across private apps are all Private Access features [1].
+The Private Access profile requires "Microsoft Entra ID P1 or P2 (prerequisite)" and "Microsoft Entra Private Access or Microsoft Entra Suite" [7]. Quick Access, per-app access, app discovery, private DNS and single sign-on across private apps are all Private Access features [1]. Microsoft's licensing page adds that Private Access and Internet Access are also included in Microsoft 365 E7 [14].
 
-Prices: the Microsoft Entra pricing page lists Microsoft Entra ID P1 at $7.00, P2 at $10.00, the Microsoft Entra Suite at $12.00 and "Microsoft Entra Global Secure Access" at $10.00 per user per month, paid yearly [12]. The third video quotes $5 per user per month for Private Access alone. That standalone price is not shown on the pricing page today, so check with your Microsoft partner before you plan a budget. Guest users have their own Global Secure Access licensing, billed through External ID [1].
+Prices: the Microsoft Entra pricing page lists Microsoft Entra ID P1 at $7.00, P2 at $10.00 and the Microsoft Entra Suite at $12.00 per user per month, paid yearly [12]. The price for Private Access on its own is in flux as of December 2026. The third video quotes $5 per user per month, which was the standalone list price for Private Access (and for Internet Access). Newer versions of the pricing page instead show one "Microsoft Entra Global Secure Access" license that bundles Private Access and Internet Access at $10.00, while Learn still describes Private Access as sold standalone [1][12]. Copies of the pricing page we checked did not agree, so treat both figures as list prices to confirm, and get a quote from your Microsoft partner before you budget. If you need both Private Access and ID Governance or Verified ID, compare against the Suite. Guest users are billed per monthly active user through External ID, with no free allowance [1][13].
 
 ## FAQ
 
@@ -232,9 +234,9 @@ Yes, that is the main use case. Microsoft's licensing table lists "VPN replaceme
 
 Quick Access is one app with broad ranges and domains, meant as a transition. Per-app access creates separate enterprise apps for specific resources, each with its own users and Conditional Access policies [2][3].
 
-### Does Global Secure Access need an on-premises server?
+### Does Microsoft Entra Private Access need an on-premises server?
 
-Yes, for Private Access. The private network connector runs on Windows Server 2016 or later with access to your resources. It can also run on a virtual machine in the cloud [5][6].
+It needs at least one Windows Server for the private network connector, ideally two per connector group. The server runs Windows Server 2016 or later and needs a network path to your resources. It can sit in your data center or be a virtual machine in a cloud network [5][6].
 
 ### Can I apply Conditional Access to Private Access traffic?
 
@@ -246,11 +248,11 @@ The usual causes are secure DNS in the browser, Group Policy NRPT rules that ove
 
 ### Does Private Access work for guests?
 
-Microsoft offers Global Secure Access for guest users in workforce tenants as an External ID add-on, billed per monthly active user, with its own limitations (as of December 2026) [1].
+Yes. Guests in workforce tenants are billed per monthly active user through External ID when they sign in to Private Access tunnels with the client, with no free allowance (as of December 2026) [13].
 
 ### Which license do I need for Quick Access?
 
-Microsoft Entra ID P1 or P2 plus Microsoft Entra Private Access or the Microsoft Entra Suite [1][7].
+Microsoft Entra ID P1 or P2 plus Microsoft Entra Private Access or the Microsoft Entra Suite [1][7]. As of December 2026, Private Access may be sold on its own or as part of a combined Global Secure Access license; check the current offer with your partner [12].
 
 ## Conclusion and next steps
 
@@ -286,13 +288,16 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 10. Install the Global Secure Access client for Microsoft Windows (last updated November 3, 2026). Microsoft Learn. https://learn.microsoft.com/entra/global-secure-access/how-to-install-windows-client (S)
 11. Enable Intelligent Local Access (last updated June 3, 2026). Microsoft Learn. https://learn.microsoft.com/entra/global-secure-access/enable-intelligent-local-access (S)
 12. Microsoft Entra plans and pricing. Microsoft. https://www.microsoft.com/security/business/microsoft-entra-pricing (S)
+13. Global Secure Access licensing for guest users (last updated April 9, 2026). Microsoft Learn. https://learn.microsoft.com/entra/global-secure-access/reference-licensing-guest-users (S, Round A)
+14. Microsoft Entra licensing (last updated October 7, 2026). Microsoft Learn. https://learn.microsoft.com/entra/fundamentals/licensing (S, Round A)
+15. Application discovery for Global Secure Access (last updated April 16, 2026). Microsoft Learn. https://learn.microsoft.com/entra/global-secure-access/how-to-application-discovery (S, Round B)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn "Tutorial: VPN replacement with Private Access", Microsoft Learn "Global Secure Access deployment guide for Private Access", Microsoft Tech Community "Replace VPN access with identity-driven security", Microsoft quick start guide PDF "Replace legacy VPN with an identity-centric ZTNA".
 
 # Editorial notes
 
 - Course: Identity and Access Professional (`identity-access-professional`), unit 19 "Global Secure Access" ("Private Access and Quick Access as a VPN replacement"). Videos: urbvOFqOF2A "Global Secure Access Simply Explained" (17:21), 45pQseecjkQ "Microsoft Entra Private Access Simply Explained" (13:21), gKV62IsyGbI "Microsoft Entra Quick Access: The End of the Company VPN?" (14:37). No English summaries for any of the three; German transcript only for gKV62IsyGbI (read in full). The first two videos were not reviewed in detail.
-- Video claims checked against sources: 70 regions and 190+ edge locations [1]; Windows Server 2016+ [6]; 500 segments [3]; ports 443/445/3389/22 [3]; nested groups not supported [3]; Quick Access as transition state [3]; Conditional Access not applied to Private Access traffic [9]; client-only acquisition, IPv6, secure DNS, local subnet, multi-session AVD, GCC only [9]. Prices P1 $7, P2 $10, Suite $12 confirmed [12]; the video's $5 standalone Private Access price is not on the pricing page today, which lists "Global Secure Access" at $10 (flagged in text). The video's "Entra Suite is part of Microsoft 365 E7" was not verified and is not used. The "about 5 minutes" client refresh is softened to "a few minutes" (no Microsoft source found).
+- Video claims checked against sources: 70 regions and 190+ edge locations [1]; Windows Server 2016+ [6]; 500 segments [3]; ports 443/445/3389/22 [3]; nested groups not supported [3]; Quick Access as transition state [3]; Conditional Access not applied to Private Access traffic [9]; client-only acquisition, IPv6, secure DNS, local subnet, multi-session AVD, GCC only [9]. Prices P1 $7, P2 $10, Suite $12 confirmed [12]; the video's $5 is the earlier standalone Private Access price; the combined Global Secure Access license at $10 is newer (flagged in text). Microsoft 365 E7 including Private Access and Internet Access confirmed in Round A [14]. The "about 5 minutes" client refresh is softened to "a few minutes" (no Microsoft source found).
 - Boundaries: Conditional Access design (unit 8), PIM (unit 16), ID Governance access packages (unit 17) are only linked. Internet Access web filtering and TLS inspection are only named.
 - Our recommendation, not from a source: the decision table wording, the worked example (illustrative), the common mistakes table.
 - Volatile: custom Private Access profiles (preview, 10 max), pricing, guest licensing, client platform limits. Recheck quarterly.
@@ -305,3 +310,21 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 1, 8, 16, 17, 18 (previous), 20 (next) from `artikel-slugs.txt` (written in parallel); entities conditional-access, authentication-strength, global-secure-access, entra-private-access, entra-internet-access, entra-application-proxy, zero-trust, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 3,923.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Pricing: Microsoft now sells a combined "Microsoft Entra Global Secure Access" license (Private Access plus Internet Access, about $10.00 per user per month), reported from November 2026. The video's $5 is the earlier standalone Private Access price. Cached copies of the pricing page conflict (one shows Internet Access and Private Access at $5.00 each, the writer's copy showed Global Secure Access at $10.00; live page returns 403). Text rewritten to say both and to confirm with a partner. Open: recheck the pricing page live.
+- Custom Private Access profiles: preview with up to 10 profiles confirmed [7].
+- Guests: GSA guest MAU billing with no free allowance confirmed; FAQ answer rewritten, source [13] added.
+- Added: Entra registered Windows devices are preview and carry only Private Access traffic [10]; Private Access and Internet Access included in Microsoft 365 E7 [14].
+- Confirmed: 70 regions and 190+ edge locations, connector 1.5.3417.0, 500 segments, nested groups, GCC only, multi-session limits.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Meta description was 158 characters (labelled 155); rewritten to 153.
+- Pricing paragraph rewritten to be cautious and clear: P1/P2/Suite prices unchanged; standalone Private Access $5 (video, earlier list price) versus combined "Microsoft Entra Global Secure Access" license at $10 presented as conflicting list prices to confirm with a partner; removed the unsupported "since late 2026". Licensing FAQ got the same caveat.
+- Expert gap closed: added Application discovery (Applications > Application discovery) as the tool to move from Quick Access to per-app apps, new source [15]. Intelligent Local Access confirmed GA in [11] (no preview label).
+- FAQ "Does Global Secure Access need an on-premises server?" answered "Yes" but then said "can run in the cloud"; reworded to "needs a Windows Server for the connector, on premises or a cloud VM".
+- Checked: course page linked 2x; prev (unit 18) and next (unit 20) links correct.
+- Open: recheck the live Entra pricing page for the Global Secure Access SKU and price.
+- Word count (`wc -w`, H1 to end of conclusion): 4,139. No exam codes, no certification names, no em dashes, no YouTube links.

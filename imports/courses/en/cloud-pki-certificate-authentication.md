@@ -9,7 +9,7 @@
 | Search intent | Practical and informational: "What does Microsoft Cloud PKI do, how is it different from Entra certificate-based authentication, and how do I set up both without breaking sign-ins?" Audience: identity and endpoint admins, MSP engineers, security architects replacing AD CS or AD FS |
 | Secondary keywords | Microsoft Cloud PKI Intune, Cloud PKI licensing, BYOCA Cloud PKI, SCEP certificate profile Cloud PKI, Entra certificate-based authentication setup, PKI-based trust store, CBA authentication binding, certificateUserIds, high affinity binding, CRL Entra CBA |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,514 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,579 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -69,14 +69,14 @@ The facts that drive your design, from the overview page (last updated September
 | Number of CAs | up to three per tenant, counting Cloud PKI root, Cloud PKI issuing and BYOCA issuing CAs |
 | Key protection | licensed CAs use Azure Managed HSM keys, no Azure subscription needed |
 | Trial CAs | software-backed keys; they cannot be converted to HSM keys later |
-| Algorithms | RSA 2048, 3072 and 4096; SHA-256, SHA-384, SHA-512 |
+| Algorithms | RSA only, key sizes 2048, 3072 and 4096; SHA-256, SHA-384, SHA-512 |
 | CRL | Intune hosts a CRL distribution point per CA; CRL valid 7 days, republished every 3.5 days and on every revocation |
 | AIA | Intune hosts the AIA endpoint for each issuing CA |
 | Enrollment | a SCEP registration authority per issuing CA; "The private key is created on the device, and never leaves the device" |
 | Validation | the SCEP service checks that "the request comes from an enrolled and managed device", or the request is rejected |
 | Data residency | "A data residency option is currently not available" |
 
-Two consequences are easy to miss. Three CAs is a hard ceiling: a root plus two issuing CAs uses all of it. And a CA created during a trial keeps software keys forever, even after you buy licenses [1]. Build production CAs only after licensing.
+Two consequences are easy to miss: a root plus two issuing CAs uses all three slots, and a trial CA keeps software keys even after you buy licenses [1]. Build production CAs only after licensing.
 
 The main limit: "Microsoft Cloud PKI only issues certificates to network devices that are MDM-enrolled" [12]. The video agrees: it is no replacement for certificates on web servers, VPN gateways, load balancers, unmanaged computers or Linux machines outside Intune.
 
@@ -86,11 +86,9 @@ Cloud PKI "requires a subscription in addition to Microsoft Intune Plan 1 or Pla
 
 - Microsoft announced in December 2025 that Microsoft 365 E3 and E5 gain Remote Help, Advanced Analytics and Intune Plan 2, and that "for Microsoft 365 E5 customers" further Intune capabilities "and Microsoft Cloud PKI" are added [4].
 - The Intune blog confirmed on July 1, 2026: "As of July 1, advanced Intune Suite capabilities are included in Microsoft 365 E5." Existing customers get a 30-day notice in the admin center and "access by August 2026" [3].
-- Without E5, buy the standalone Cloud PKI add-on or the Intune Suite [1][14].
+- Without E5, Cloud PKI remains available as a standalone add-on or as part of the Intune Suite [1][4]. The July blog adds that "some advanced Microsoft Intune capabilities may require additional licenses" [3], so confirm your SKU in the Microsoft 365 admin center.
 
 Entra CBA has its own rule: "Microsoft Entra CBA is a free feature. You don't need any paid editions of Microsoft Entra ID to use it" [5]. Only the bulk PKI upload into the PKI-based trust store needs Entra ID P1 or P2; on the free tier you upload CAs one by one [6]. Conditional Access policies that require CBA through an authentication strength need P1 [11].
-
-Licensing names change often. The video gives the right advice: confirm who needs a license before you build on the service.
 
 ## Choose your hierarchy: Cloud PKI root or BYOCA
 
@@ -114,7 +112,7 @@ You need the Intune Administrator role or Cloud PKI CA permissions through Intun
    - **Validity period:** 5, 10, 15, 20 or 25 years. Other values only through Microsoft Graph.
    - **Extended Key Usages:** select the EKUs you will need, such as client authentication. Do not use **Any Purpose (2.5.29.37.0)**.
    - **Subject attributes:** Common name is required. Organization, country, state and locality are optional.
-   - **Key size and algorithm:** RSA-2048 with SHA-256 up to RSA-4096 with SHA-512. This is the upper bound for later SCEP profiles.
+   - **Key size and algorithm:** one of three fixed pairs: RSA-2048 with SHA-256, RSA-3072 with SHA-384 (the page prints "RSA-3096") or RSA-4096 with SHA-512 [1][2]. This is the upper bound for the CAs and certificates below it.
 3. Add scope tags if needed, then **Review + create**.
 
 "You can't edit CA properties after creation" [2]. A forgotten EKU costs a new CA, and you only have three.
@@ -161,7 +159,7 @@ Cloud PKI issues the certificate; the network side still decides. Your RADIUS se
 
 **Monitoring.** Use **Devices > Monitor > Certificates** and filter by issuing CA; the state column shows Active, Expired or Revoked [13]. Cloud PKI reports refresh every 24 hours [1].
 
-**CA lifetime.** CAs expire too. An issuing CA (Cloud PKI or BYOCA) can be renewed once it reaches half of its validity or has expired. **Renew** creates a staged CA with a new key pair and a temporary SCEP URI for testing (up to 50 test certificates, available for up to 90 days). When you activate it, the old version retires, and the production SCEP URI stays the same, so existing SCEP profiles keep working [15]. Put the half-life date of every CA in your operations calendar on the day you create them.
+**CA lifetime.** CAs expire too. An issuing CA (Cloud PKI or BYOCA) can be renewed once it reaches half of its validity or has expired. **Renew** creates a staged CA with a new key pair and a temporary SCEP URI for testing (up to 50 test certificates, available for up to 90 days). When you activate it, the old version retires, and the production SCEP URI stays the same, so existing SCEP profiles keep working [14]. Put the half-life date of every CA in your operations calendar on the day you create them.
 
 ## Microsoft Entra certificate-based authentication
 
@@ -312,6 +310,10 @@ Cloud PKI creates certificates for devices. Entra certificate-based authenticati
 
 Only when the authentication binding policy marks the certificate as multifactor. Then it satisfies the built-in Phishing-resistant MFA strength [11]. Single-factor CBA does not [11].
 
+### Does Cloud PKI replace AD CS?
+
+For Intune-managed devices, yes: it replaces the on-premises CA, NDES and the certificate connector [1]. It does not issue certificates to web servers, VPN gateways, unmanaged or non-Intune machines, so most companies keep AD CS or another CA for those [12].
+
 ### Why does certificate sign-in fail for everyone at once?
 
 Most often the CRL. If Entra cannot download it within 10 seconds, if it exceeds 20 MB, or if it expired without a newer version, CBA fails for that CA [9].
@@ -350,8 +352,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 11. Conditional Access authentication strengths (ms.date March 4, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths (S)
 12. Microsoft Cloud PKI fundamentals (last updated January 29, 2026). Microsoft Learn. https://learn.microsoft.com/intune/cloud-pki/fundamentals (S)
 13. Implement Microsoft Cloud PKI: Automate certificate issuance and renewal (training module unit). Microsoft Learn. https://learn.microsoft.com/en-us/training/modules/microsoft-cloud-pki/03-automate-issuance-renewal (S)
-14. Advanced capabilities in Microsoft Intune (last updated May 28, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/intune/fundamentals/advanced-capabilities (S)
-15. Renew a certificate authority in Cloud PKI (last updated May 26, 2026). Microsoft Learn. https://learn.microsoft.com/intune/cloud-pki/renew-ca (S)
+14. Renew a certificate authority in Cloud PKI (last updated May 26, 2026). Microsoft Learn. https://learn.microsoft.com/intune/cloud-pki/renew-ca (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): idmanagement.gov "CBA with Azure", Microsoft Learn training module "Implement Microsoft Cloud PKI" overview.
 
@@ -369,6 +370,21 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 
 - Draft written from the video summary and German transcript of hYjXk07tVNA and 15 sources opened today. No pre-written source article existed for this course. Entra docs read from the entra-docs GitHub source files because learn.microsoft.com blocks curl; Intune docs and blogs read with WebFetch.
 - Internal links: course page (3x), units 4, 6 (previous), 8 (next), 9 (slugs from `artikel-slugs.txt`, written in parallel); entities cloud-pki, certificate-authority, simple-certificate-enrollment-protocol, x509-certificate, active-directory-certificate-services, intune-suite, phishing-resistant-mfa, mirko-peters (`data/entities.json`).
-- Facts to recheck in the fact-check round: E5 inclusion details per SKU (the blog's plan table is an image), configure CA page lists "RSA-3096", which the overview gives as 3072 (article uses the overview's values).
+- Facts to recheck in the fact-check round: E5 inclusion details per SKU (the blog's plan table is an image), configure CA page lists "RSA-3096", which the overview gives as 3072 (article uses the overview's values). Resolved in Round A below.
 - Word count (`wc -w`, H1 to end of conclusion): 4,514.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Licensing: Microsoft 365 blog (December 4, 2025) [4] confirms Cloud PKI among the E5-only additions, effective July 1, 2026, and that these features are also sold as add-ons or in the Intune Suite; Intune blog [3] confirms "as of July 1" for E5 and access for existing customers by August 2026 (its plan table is an image). Overview [1] still says Cloud PKI needs a subscription on top of Intune Plan 1 or 2 and does not name E5. Citation for the non-E5 options changed from [1][14] to [1][4]; added the blog's "may require additional licenses" caveat.
+- Key sizes: overview [1] lists RSA 2048, 3072, 4096 and SHA-256/384/512; configure CA [2] offers three fixed pairs (RSA-2048/SHA-256, "RSA-3096"/SHA-384, RSA-4096/SHA-512). Step 1 now lists the pairs and flags the typo.
+- Cloud PKI certificates for Entra CBA: no Microsoft page (Cloud PKI overview, fundamentals, CBA overview, how-to, deep dive, CA configuration, CRL, limitations) mentions the combination. The article's "not documented, lab test first" stays.
+- CBA facts rechecked in entra-docs: free feature, PKI upload P1/P2, 250 CAs, 8 KB per CA, 2 MB file, 30-minute upload, path via Identity Secure Score > Public key infrastructure, CRL 20 MB and 10 seconds, one HTTP(S) CDP, 10 CAs in chain, certauth endpoint. Confirmed.
+- No new sources. Word count (`wc -w`, H1 to end of conclusion): 4,562.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Removed source 14 "Advanced capabilities in Microsoft Intune", which was no longer cited after Round A; the CA renewal page is now [14] (the Round A note above refers to the old numbering).
+- Added FAQ "Does Cloud PKI replace AD CS?" (common search); removed a filler sentence on licensing names and tightened the CA-slot paragraph to stay under 4,600 words.
+- SEO checked: meta title 55, description 147 characters; keyword in H1, intro and H2s; 6 FAQ; course page 2x; prev/next links correct. No exam codes, no em dashes, no YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,579.

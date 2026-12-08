@@ -9,7 +9,7 @@
 | Search intent | Practical: "A user, an app or a script can't sign in. Where do I look in Entra, what does the error code mean, and how do I find the root cause fast?" Audience: identity admins, help desk leads, security analysts |
 | Secondary keywords | Entra sign-in logs, AADSTS error codes, AADSTS50126, AADSTS50053 account locked, AADSTS500121, non-interactive sign-in logs, sign-in diagnostic, correlation ID, Copilot in Microsoft Entra, SigninLogs KQL, Entra log retention |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,561 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,569 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -202,7 +202,7 @@ Licensing, as of December 2026: Security Copilot is included for Microsoft 365 E
 
 The video's study numbers are real but dated. Admins using Copilot finished sign-in troubleshooting tasks 46% faster and were 46.8% more accurate; 95% said it improved their work and 96.7% wanted to keep using it. Microsoft published these figures in November 2024, when Security Copilot in Entra entered public preview [15]. A related Microsoft randomized controlled trial across three IT admin scenarios reported smaller overall gains: 34.53% more accurate and 29.79% faster [16]. Read the numbers as "clearly helpful for routine triage", not as a promise for your tenant.
 
-The video also says all Copilot prompts and answers land in the standard Entra audit log. We could not confirm that in the documentation we opened, so check your tenant before you rely on it.
+The video also says all Copilot prompts and answers land in the standard Entra audit log. Microsoft's documentation says otherwise: Security Copilot activity is audited in the Microsoft Purview unified audit log, and prompt and response content is only available through Purview DSPM for AI, both of which must be enabled first [19].
 
 **Our rule of thumb:** use Copilot to get to a hypothesis fast, then confirm it in the event itself. The log entry, not the chat answer, goes into the ticket.
 
@@ -240,17 +240,17 @@ Two rules from the same page [7]. Upgrading is not retroactive: after moving fro
 
 ## Worked example 1: "Outlook keeps asking me to sign in"
 
-**Situation.** On Monday morning, a sales manager reports that Outlook on her laptop asks for her password every few minutes. She changed her password on Friday.
+**Situation.** On Monday morning, a sales manager reports that Outlook on her laptop asks her to sign in again and again. She changed her password on Friday.
 
 **Triage.**
 
-1. The interactive log shows successful sign-ins this morning. No error.
-2. The non-interactive tab shows one aggregated row with 312 sign-ins, status **Failure**, error 50173: the grant was revoked because the password changed [5][6]. The source is an old Outlook profile on her personal tablet that still uses the old token.
-3. A second row shows 50126 from the same tablet against Exchange ActiveSync with the old password.
+1. The interactive log shows a **Success** event each time she answers the prompt. No error.
+2. The non-interactive tab shows one aggregated row with 312 sign-ins from the same laptop and Office client, status **Failure**, error 50173: the grant was revoked because the password changed [5][6]. That error is expected once after a reset. Here it repeats after every successful interactive sign-in.
+3. The client keeps retrying with a stale cached credential.
 
-**Fix.** She removes the account from the tablet and adds it again. The failures stop within the hour. Smart lockout never locked her, because the tablet kept sending the same bad password [10].
+**Fix.** The help desk signs her out of all Office apps, removes the stored Office credentials on the laptop, and lets her sign in once. The failures stop within the hour.
 
-**Lesson.** The interactive log looked clean. The problem was only visible in the non-interactive log.
+**Lesson.** The interactive log looked clean. The problem was only visible in the non-interactive log, as one repeated problem, not 312.
 
 ## Worked example 2: a new SaaS app fails for everyone
 
@@ -282,7 +282,6 @@ Two rules from the same page [7]. Upgrading is not retroactive: after moving fro
 - Sign-in logs exist on every Entra ID edition; retention is in the table above [7]. Log Analytics needs P1 or P2 plus Azure workspace costs [8].
 - The sign-in diagnostic searches within 48 hours of the time you enter [4].
 - Investigate with Copilot is preview and free of SCUs [4]; Copilot chat and agents use Security Copilot capacity [14].
-- Microsoft's general troubleshooting page dates from November 2024 [3]; newer features appear only on the diagnostic page [4].
 
 ## FAQ
 
@@ -350,12 +349,13 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 16. Randomized Controlled Trials for Security Copilot for IT Administrators (November 2024). arXiv:2411.01067. https://arxiv.org/abs/2411.01067 (S)
 17. SigninLogs table reference (last updated August 27, 2026). Microsoft Learn, Azure Monitor. https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs (S)
 18. Properties of an enterprise application (Assignment required; last updated October 20, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties (S, via GitHub)
+19. Access the Security Copilot audit log (last updated May 29, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/copilot/security/audit-log (S)
 
 Competitor pages seen in search results for the competitive analysis (not all cited): Microsoft Learn troubleshooting, activity details and sign-in diagnostic pages; Microsoft Support "Sorry, but we're having trouble signing you in".
 
 # Editorial notes
 
-- Course: Identity and Access Professional (`identity-access-professional`), unit 9 "Sign-in troubleshooting" (sign-in logs, error codes and Copilot in Entra). Video: Kpmzy47XNCk "Microsoft Entra ID Copilot: Troubleshooting Sign-In Errors with AI" (14:46; English summary and German transcript read). Study figures in the video (46% faster, 46.8% more accurate, 95%, 96.7%) confirmed by [15] and dated to November 2024; the video's statement that all Copilot prompts and answers are logged in the standard Entra audit log was not found in the sources opened and is flagged in the text.
+- Course: Identity and Access Professional (`identity-access-professional`), unit 9 "Sign-in troubleshooting" (sign-in logs, error codes and Copilot in Entra). Video: Kpmzy47XNCk "Microsoft Entra ID Copilot: Troubleshooting Sign-In Errors with AI" (14:46; English summary and German transcript read). Study figures in the video (46% faster, 46.8% more accurate, 95%, 96.7%) confirmed by [15] and dated to November 2024; the video's statement that all Copilot prompts and answers are logged in the standard Entra audit log is contradicted by [19] (Purview unified audit log and DSPM for AI) and corrected in the text.
 - Boundaries: Conditional Access policy design, report-only and What If are unit 8; SAML and OIDC configuration is unit 10; consent errors are unit 11; risk detections are unit 14; workload identity sign-ins are unit 13. The M365 Administration Professional article `conditional-access-sign-in-troubleshooting` covers the Conditional Access ticket flow, so this article stays on the general log method and non-CA error codes.
 - Our recommendations, not from a source: the five-step order, the 90-day Log Analytics retention advice, the KQL query (columns verified in [17]), filtering expected interrupts from dashboards, both worked examples (illustrative).
 - Volatile: Copilot investigation preview status and SCU rule [4], Security Copilot inclusion terms [14], retention table [7]. Recheck quarterly.
@@ -369,3 +369,17 @@ Competitor pages seen in search results for the competitive analysis (not all ci
 - Internal links: course page (3x), units 4, 8, 10, 11, 13, 14 (slugs from `artikel-slugs.txt`); M365 Administration Professional unit `conditional-access-sign-in-troubleshooting` (in `data/courses.json`); entities microsoft-entra-sign-in-logs, conditional-access, microsoft-security-copilot, log-analytics, kql, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,561.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked against current sources (entra-docs main branch, Learn via WebFetch): sign-in log path and Reports Reader role, four log types and agent logs, non-interactive details (April 11, 2025 FIDO2 change), all 19 AADSTS codes in the table, smart lockout (10 attempts, three hashes), retention table, sign-in diagnostic, Investigate with Copilot (still preview, no SCUs, no Security Copilot license needed), Copilot chat role, Security Copilot inclusion for E5/E7 (400 SCUs per 1,000 licenses, 10,000 cap, rollout from November 18, 2025), Global Administrator assignment bypass.
+- Corrected: the video's claim that Copilot prompts and answers land in the Entra audit log. Microsoft documents Security Copilot auditing in the Purview unified audit log, with prompt and response content only via Purview DSPM for AI; added source [19].
+- Word count (`wc -w`, H1 to end of conclusion): 4,579.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent, short answer before the first H2, keyword placement, meta title (59) and description (146), FAQ (6), course page links and prev/next links (units 8 and 10) checked; no changes needed there.
+- Expert fix: worked example 1 was internally inconsistent (a tablet's failures cannot cause prompts on the laptop) and used Exchange ActiveSync with a stored password, which Exchange Online no longer accepts with basic authentication. Rewritten as a coherent non-interactive 50173 loop from a stale cached credential on the same laptop.
+- Removed the editorial bullet about the age of Microsoft's troubleshooting page from "Limits" to stay under 4,600 words.
+- Overlap: no repetition of units 8, 10 or the M365 Administration Professional Conditional Access article found.
+- Word count (`wc -w`, H1 to end of conclusion): 4,569. No exam codes, no certification names, no em dashes, no YouTube links.

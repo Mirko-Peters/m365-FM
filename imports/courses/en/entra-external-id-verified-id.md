@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Microsoft Entra External ID and Verified ID Explained (53 characters) |
-| Meta description | External ID for customers and partners, Verified ID for verifiable credentials: tenant choice, B2C migration, Face Check, setup steps and licensing in 2026. (155 characters) |
+| Meta description | External ID for customers and partners, Verified ID for verifiable credentials: tenant choice, B2C timeline, Face Check, setup and licensing in 2026. (149 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/entra-external-id-verified-id/` |
 | Main keyword | Microsoft Entra External ID and Verified ID |
 | Search intent | Informational with a decision: "What do External ID and Verified ID do, how are they different, and which one solves my external identity problem?" Audience: identity admins and architects who manage guests, build customer sign-in or want to prove identities with credentials |
 | Secondary keywords | Microsoft Entra External ID, external tenant vs workforce tenant, Azure AD B2C replacement, External ID pricing MAU, B2B collaboration, Microsoft Entra Verified ID, verifiable credentials, Face Check, VerifiedEmployee credential, decentralized identity |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,793 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 3,836 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -100,12 +100,12 @@ In an external tenant you register apps, define sign-up and sign-in user flows, 
 |---|---|---|---|
 | Email and password, email one-time passcode | Supported | Supported | Supported |
 | Social or federated identity providers | Supported | Not supported | Not supported |
-| Passkey sign-in or MFA | Supported | Not supported | Not supported |
+| Passkeys (sign-in or MFA) | Supported | Not supported | Not supported |
 | TOTP authenticator app | Supported | Not supported | Not supported |
 | Company branding and themes | Supported | Not applied to native screens | Not applied to the self-hosted page |
 | Phone number as first factor | Not supported | Not supported | Not supported |
 
-If you need Google or Facebook sign-in or passkeys, Microsoft-hosted pages are the safe choice. Check the "choose an authentication approach" guidance for current availability before you commit to the other two [1].
+If you need Google or Facebook sign-in or passkeys, Microsoft-hosted pages are the safe choice. As of December 2026, the current Native Authentication API (V2) and Bring Your Own UX are both in preview [3]. Both still enforce MFA through Conditional Access, but your app or page has to orchestrate it, and native authentication does not create an Entra browser session for single sign-on [3].
 
 **MFA for customers.** You enforce MFA in an external tenant with a Conditional Access policy and MFA in the user flows. Supported methods are email one-time passcode, SMS, TOTP authenticator apps and passkeys (FIDO2) [1]. SMS costs extra per message [5].
 
@@ -183,14 +183,14 @@ Licensing: Face Check is included in the Microsoft Entra Suite; otherwise you en
 
 ### Identity verification profiles and account recovery
 
-Verified ID moved from a niche feature to a core part of Microsoft Entra's identity verification story in 2026:
+In 2026 Microsoft built several identity verification features on Verified ID:
 
 - **Account recovery** with Verified ID became generally available in May 2026 [13]. A user who lost all credentials verifies their identity, typically with a government ID through a partner and Face Check, and then registers a new passkey.
 - **ID verification profiles** define how you verify for recovery, onboarding or verification at sign-in: purpose, users in scope, method (identity verification provider or tenant-issued credential) and claim matching [14]. The path is **Verified ID > ID verification profiles**. Microsoft labels the feature preview in the profile documentation, while the November 2026 what's new entry lists it without a preview tag [13][14]. Treat it as preview until the label changes.
 - **Identity verification providers** such as 1Kosmos, CLEAR, Entrust and Persona are integrated through the Microsoft Security Store; others integrate through the Verified ID API [13][14]. Their services are bought separately [15].
 - **Teams meetings** can require identity verification through Conditional Access, in preview since November 2026 [13].
 
-This ties directly to earlier units. Help desk social engineering is a top attack path after [MFA fatigue](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/), and recovery is the weak spot of any [passkey rollout](https://www.m365.fm/learn/course/identity-access-professional/passkeys-fido2-entra/).
+This ties directly to earlier units. Once [MFA fatigue](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/) is blocked with number matching, attackers call the help desk instead, and account recovery is the weak spot of any [passkey rollout](https://www.m365.fm/learn/course/identity-access-professional/passkeys-fido2-entra/). A verified identity before a reset closes both gaps.
 
 ## Worked example: one company, both products
 
@@ -278,7 +278,7 @@ Start this week:
 4. Turn on Verified ID quick setup in a test tenant and issue a workplace credential from My Account.
 5. Pilot Face Check for one help desk scenario.
 
-This was the last unit of the course. To review, revisit [unit 1 on identity as the new perimeter](https://www.m365.fm/learn/course/identity-access-professional/identity-is-the-new-perimeter/) and [unit 8 on Conditional Access](https://www.m365.fm/learn/course/identity-access-professional/entra-conditional-access-guide/), then take the final test on the [Identity and Access Professional course page](https://www.m365.fm/learn/course/identity-access-professional/). Glossary entries on m365.fm: [Microsoft Entra External ID](https://www.m365.fm/entity/entra-external-id/), [Microsoft Entra Verified ID](https://www.m365.fm/entity/microsoft-entra-verified-id/), [B2B collaboration](https://www.m365.fm/entity/b2b-collaboration/), [Azure AD B2C](https://www.m365.fm/entity/azure-ad-b2c/) and [cross-tenant access settings](https://www.m365.fm/entity/cross-tenant-access-settings/).
+This was the last unit of the course. To review, revisit [unit 1 on identity as the new perimeter](https://www.m365.fm/learn/course/identity-access-professional/identity-is-the-new-perimeter/) and [unit 8 on Conditional Access](https://www.m365.fm/learn/course/identity-access-professional/entra-conditional-access-guide/), then take the final test on the [Identity and Access Professional course page](https://www.m365.fm/learn/course/identity-access-professional/) to earn the course certificate from M365.FM. Glossary entries on m365.fm: [Microsoft Entra External ID](https://www.m365.fm/entity/entra-external-id/), [Microsoft Entra Verified ID](https://www.m365.fm/entity/microsoft-entra-verified-id/), [B2B collaboration](https://www.m365.fm/entity/b2b-collaboration/), [Azure AD B2C](https://www.m365.fm/entity/azure-ad-b2c/) and [cross-tenant access settings](https://www.m365.fm/entity/cross-tenant-access-settings/).
 
 # Author box
 
@@ -327,3 +327,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 1, 5, 6, 8, 11, 13, 17, 19 (previous) from `artikel-slugs.txt` (written in parallel); unit 20 is the last unit, so no next-unit link; entities entra-external-id, microsoft-entra-verified-id, b2b-collaboration, azure-ad-b2c, cross-tenant-access-settings, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 3,793.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- ID verification profiles: the profile doc (ms.date November 13, 2026) still says "This preview" and not available in sovereign clouds; the November 2026 what's new entry has no preview tag. Keeping "treat as preview" is correct.
+- Confirmed: B2C end of sale May 1, 2025 and support until at least May 2030, custom policy migration quote [4]; External ID 50,000 MAU free tier [15]; identity verification feature-by-license table (Face Check add-on, Suite and E7 included; recovery and profiles P1; risk-based P2; LCW onboarding Governance) [15]; quick setup limits (2 RPS, six months, no EDU) [10]; Face Check threshold 50 to 100, default 70 [12]; what's new entries (Teams meetings preview, Key Vault RBAC, P-256K retirement July 1, 2026, account recovery GA May 2026) [13].
+- No corrections needed.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Meta description was 156 characters (labelled 155); rewritten to 149.
+- Expert fix: authentication approach table row renamed to "Passkeys (sign-in or MFA)" (native authentication supports MFA through Conditional Access, just not passkeys); added that Native Authentication API V2 and Bring Your Own UX are preview and that native authentication creates no Entra browser session [3].
+- Removed filler ("moved from a niche feature to a core part ...") and clarified the help desk link to the MFA fatigue and passkey units.
+- Last unit: no next link; conclusion points to units 1 and 8 for review and to the course page for the final test and certificate. Course page linked 2x; prev (unit 19) link correct.
+- Open: ID verification profiles preview status (see Round A).
+- Word count (`wc -w`, H1 to end of conclusion): 3,836. No exam codes, no certification names, no em dashes, no YouTube links.

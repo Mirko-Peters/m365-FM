@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Microsoft Entra Tenant Governance: Roles, Defaults, Tenants (59 characters) |
-| Meta description | Admin roles, default settings and Microsoft Entra Tenant Governance explained: find shadow tenants, set governance relationships and monitor drift. (148 characters) |
+| Meta description | Admin roles, default settings and Microsoft Entra Tenant Governance explained: find shadow tenants, set governance relationships and monitor drift. (147 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/microsoft-entra-tenant-governance/` |
 | Main keyword | Microsoft Entra tenant governance |
 | Search intent | Informational and how-to: "What does tenant governance mean in Microsoft Entra, which settings should every tenant have, and how do I find and govern the other tenants my company owns?" Audience: Entra and Microsoft 365 admins who inherit a tenant or several |
 | Secondary keywords | Entra Tenant Governance related tenants, governance relationships, shadow IT tenants, configuration drift Entra, emergency access accounts, Global Administrator best practices, administrative units, guest invitation settings, cross-tenant access settings defaults, restrict tenant creation |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,592 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,526 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -56,8 +56,6 @@ That gives tenant governance two layers:
 | Inside one tenant | Who can change what, and which defaults are too open? | Roles, emergency accounts, security defaults, user and guest settings, administrative units |
 | Across tenants | Which tenants do we own, who manages them, and are they configured as expected? | Microsoft Entra Tenant Governance, cross-tenant access settings, tenant restrictions |
 
-This article covers both, in that order.
-
 ## The baseline every tenant needs: roles and emergency access
 
 Unit 1 explained why admin identities are part of the control plane. Here is the concrete baseline, based on Microsoft's role best practices.
@@ -94,12 +92,7 @@ Note that emergency accounts count toward the Global Administrator total, so thr
 
 ### Security defaults or Conditional Access
 
-Microsoft offers two ways to set a minimum authentication policy [11]:
-
-- **Security defaults** are free and aimed at organizations on the free tier. They require all users to register for MFA, require MFA for admins, require MFA for users when necessary, block legacy authentication and block device code flow. Tenants created on or after October 22, 2019 might already have them on. You manage them at Entra ID > Overview > Properties > Manage security defaults, with at least the Conditional Access Administrator role.
-- **Conditional Access** is for tenants with Microsoft Entra ID P1 or P2 and more complex needs. Organizations that move to Conditional Access must disable security defaults [11].
-
-Since July 29, 2024, the 14-day grace period for MFA registration under security defaults is gone, because "MFA can block over 99.2% of identity-based attacks" [11]. Building your own policies is covered in the unit on [Conditional Access](https://www.m365.fm/learn/course/identity-access-professional/entra-conditional-access-guide/).
+Every tenant needs one minimum authentication policy, not two. Free tenants use **security defaults**; tenants with Microsoft Entra ID P1 or P2 usually replace them with **Conditional Access**, and must then disable security defaults [11]. Check which one is active at Entra ID > Overview > Properties > Manage security defaults. Tenants created on or after October 22, 2019 might already have security defaults on [11]. What they enforce and how MFA methods compare is covered in the unit on [why MFA matters](https://www.m365.fm/learn/course/identity-access-professional/why-mfa-matters/); building your own policies is covered in the unit on [Conditional Access](https://www.m365.fm/learn/course/identity-access-professional/entra-conditional-access-guide/).
 
 ## Default settings worth changing
 
@@ -214,7 +207,7 @@ Rules worth knowing [3][4]:
 - **Multi-tier** (A governs B, B governs C) is now in preview. Access is not inherited down the chain: A needs its own approved relationship with C. **This corrects the video**, which says a tenant cannot be governing and governed at the same time. That was true at launch; the multi-tier preview was announced in November 2026 [8].
 - **Template changes do not apply automatically.** Send a new request for the governed tenant to accept.
 - **Expiration is optional.** A relationship lifetime from 1 to 730 days is in preview; without it, relationships do not expire [3].
-- **The governed tenant keeps control.** Relationships move through Active, Termination requested and Terminated states, and termination removes access granted only through that relationship [3].
+- **The governed tenant must approve.** It accepts each request and any lifetime. Relationships move through Active, Termination requested and Terminated states, and termination removes access granted only through that relationship [3].
 
 ### Configuration management: catch drift
 
@@ -225,7 +218,7 @@ Knowing who governs a tenant does not tell you whether its settings are still ri
 - A **monitor** compares baseline and reality. It runs every six hours, and the first results can take up to six hours [4].
 - A **drift** lists each property that differs. Fix the resource or update the baseline; the next run marks the drift as fixed [4][6].
 
-Coverage, as stated by Microsoft: "Over 200 types of resources are supported across six Microsoft services: Entra, Intune, Exchange Online, Teams, Purview, and Defender" [1]. Each baseline can hold up to 200 resource instances, with a daily limit of 800 across all monitors [4]. The video's figures (six hours, over 200 resource types, six services) match the current documentation.
+Coverage, as stated by Microsoft: "Over 200 types of resources are supported across six Microsoft services: Entra, Intune, Exchange Online, Teams, Purview, and Defender" [1]. Each baseline can hold up to 200 resource instances, with a daily limit of 800 across all monitors [4].
 
 ### Secure tenant creation and resource policy
 
@@ -247,7 +240,7 @@ Tenant Governance licensing is split by feature. Microsoft's licensing table, da
 | New tenant creation with governance relationship | Yes | Yes | Yes | Yes |
 | Resource policy (most operations, preview) | No | No | No | Yes |
 
-Microsoft notes that P1 is included in Microsoft 365 E3 and Business Premium, P2 in Microsoft 365 E5, and Microsoft Entra ID Governance in Microsoft Entra Suite and Microsoft 365 E7 [7]. The configuration management page also uses the names "Tenant Governance Basic" and "Tenant Governance Premium" and says Premium adds capacity, not cross-tenant access [6]. The naming may still settle; check the licensing page before you buy.
+Microsoft notes that P1 is included in Microsoft 365 E3 and Business Premium, P2 in Microsoft 365 E5, and Microsoft Entra ID Governance in Microsoft Entra Suite and Microsoft 365 E7 [7]. Microsoft calls the capacity that comes with P1 "Tenant Governance Basic"; "Premium" licenses (the ID Governance column) add capacity, not cross-tenant access [6][19]. Licenses count per administrator who uses a feature, and for governance relationships only in the governing tenant [19].
 
 Other limits covered above: discovery cannot be switched off [4], requests expire after 14 days and invitations after 30 days [4], and free-tier logs last seven days [18].
 
@@ -349,6 +342,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 16. Quarantine unsanctioned tenants (ms.date April 14, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/quarantine-unsanctioned-tenants (S)
 17. Microsoft Entra built-in roles (permissions reference; ms.date November 3, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference (S)
 18. Microsoft Entra data retention (ms.date January 6, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention (S)
+19. Licensing for Microsoft Entra Tenant Governance (ms.date November 11, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/licensing (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Tech Community "Microsoft Entra Tenant Governance: secure and manage multi-tenant ..." and "Should you use the new Microsoft Entra Tenant Governance or ...", AdminDroid blog "Microsoft Entra tenant governance", Microsoft Learn Tenant Governance FAQ.
 
@@ -356,7 +350,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 
 - Course: Identity and Access Professional (`identity-access-professional`), unit 2 "Tenant governance basics". Video: TrAOUp7BPGk "Microsoft Entra Tenant Governance Explained for Beginners" (14:51). German transcript read in full; no English summary available.
 - Flagged in text: the video says a tenant cannot be governing and governed at once; multi-tier relationships are in preview since November 2026 [3][8]. The video's "logs often only 30 days" is right for P1/P2, free tier is 7 days [18]. The video's six-hour monitor interval and "over 200 resource types across six services" match [1][4].
-- Licensing inconsistency in Microsoft docs: the fundamentals licensing table [7] lists P1/P2/ID Governance columns, while the configuration management page [6] refers to "Tenant Governance Basic" and "Tenant Governance Premium" with a separate licensing page. Article follows [7] and mentions the naming. Recheck in Q1 2027.
+- Licensing names: [7] uses P1/P2/ID Governance columns; [6], [1] and the dedicated licensing page [19] use "Tenant Governance Basic" (capacity included with P1, per the E3 example in [19]) and "Premium" (each license adds 10 resources/day, matching the ID Governance column). Mapping Premium to the ID Governance column is our reading; [19] does not name the SKU outright. Recheck in Q1 2027.
 - Administrative unit scope trap: Microsoft's wording ("assign a role to a user that is not a member of an administrative unit") is ambiguous; article explains it as assigning without unit scope, consistent with the video.
 - Our recommendation, not from a source: order of the five "change first" settings, the counting note on emergency accounts and the five-admin alert, the Fabrikam worked example (illustrative).
 - Boundaries: Conditional Access (unit 8), Graph permissions (12), PIM (16), ID Governance (17), Global Secure Access (19), External ID (20) only linked. Why admin identities are control plane is in unit 1.
@@ -369,4 +363,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the German transcript of TrAOUp7BPGk and 18 Microsoft Learn sources opened today (source files from raw.githubusercontent.com MicrosoftDocs/entra-docs, including the licensing include file). No pre-written source article existed.
 - Internal links: course page (3x), unit 1 (previous), unit 3 (next), units 8, 12, 16, 17, 19, 20 (slugs from `artikel-slugs.txt`, written in parallel); M365 Administration Professional unit 20 (file exists in `imports/courses/en/`); entities microsoft-entra-tenant-governance, global-administrator, administrative-units, cross-tenant-access-settings, tenant-restrictions, security-defaults, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,592.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked today: Tenant Governance overview, governance relationships, configuration management, deployment guide, licensing include (dated October 27, 2026) and What's new. Confirmed: GA of related tenants, governance relationships and secure add-on tenant creation in August 2026; multi-tier, expiration/renewal (1 to 730 days) and cross-tenant drift in public preview since November 2026; invitation 30 days, request 14 days; monitor every six hours, 200 instances per baseline, 800 per day; discovery permanent.
+- Licensing: added [19] (Tenant Governance licensing page, November 11, 2026). Replaced "naming may still settle" with the Basic/Premium mapping and the per-administrator, governing-tenant-only licensing rule.
+- Corrected "The governed tenant keeps control" (not stated in [3]; the lifecycle table says the governing tenant requests termination) to "must approve" each request and lifetime.
+- Removed one redundant sentence to stay under 4,600 words.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent (both meanings of tenant governance) answered before the first H2. Meta lengths rechecked (title 59, description 147). Course page linked 2x, previous and next unit links correct.
+- Overlap with unit 4: the security defaults subsection repeated what unit 4 covers (enforced protections, 14-day grace removal, 99.2% figure). Cut to the governance decision (one policy, where to check it) with links to units 4 and 8.
+- One filler sentence removed. Expert read of roles, emergency access, defaults table, administrative units, Tenant Governance and licensing: no further corrections.
+- Word count (`wc -w`, H1 to end of conclusion): 4,526.
 - No exam codes, no certification names, no em dashes, no YouTube links.

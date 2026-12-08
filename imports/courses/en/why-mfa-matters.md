@@ -9,7 +9,7 @@
 | Search intent | Informational with a practical follow-up: "Why is a password not enough, is any MFA good enough, and how do I switch it on properly in Entra ID?" Audience: IT admins and security owners of Microsoft 365 and Entra tenants, plus team leads who must explain MFA to users |
 | Secondary keywords | why passwords are not enough, MFA factors, something you know have are, SMS MFA risk, Microsoft Authenticator number matching, phishing-resistant MFA, Windows Hello for Business PIN vs password, security defaults, mandatory MFA Azure, Authentication methods policy |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,991 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,044 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -41,11 +41,11 @@ Checked on December 8, 2026 with a web search for "why MFA matters" and "is MFA 
 
 > **About this unit:** This is unit 4 of 20 in **[Identity and Access Professional](https://www.m365.fm/learn/course/identity-access-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covered [Cloud Sync and Domain Services](https://www.m365.fm/learn/course/identity-access-professional/entra-cloud-sync-domain-services/). This unit explains why MFA matters and how to choose and switch on the right methods. The next unit covers [MFA fatigue attacks](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/).
 
-## Why a password alone fails
+## Why MFA matters: a password alone fails
 
 A password answers one question: do you know the secret? The problem is that the secret is not only in your head. It is typed into many sites, stored in databases you don't control and reused more often than anyone admits. Once it leaks anywhere, it is no longer a secret.
 
-Microsoft's own numbers show the scale. In its 2025 Digital Defense Report, Microsoft says identity-based attacks rose by 32% in the first half of 2025, that "more than 97% of identity attacks are password attacks", and that attackers get the usernames and passwords for these bulk attacks "largely from credential leaks" [14]. In May 2025 Microsoft reported observing "7,000 password attacks per second", more than double the 2023 rate [15].
+Microsoft's own numbers show the scale. In its 2025 Digital Defense Report, Microsoft says identity-based attacks rose by 32% in the first half of 2025, that "more than 97% of identity attacks are password attacks", and that attackers get the usernames and passwords for these bulk attacks "largely from credential leaks" [14]. In May 2025 Microsoft repeated that it observed "7,000 password attacks per second", more than double the 2023 rate, a figure from its 2024 Digital Defense Report [15].
 
 Three attack patterns explain why a stronger password doesn't fix this:
 
@@ -100,13 +100,13 @@ The video quotes 2019 Google research on how well SMS codes and phone prompts st
 
 Plain "Approve or Deny" push had a well-known weakness: users approved prompts they didn't start, either by habit or after being flooded with requests. Number matching fixes most of that. The sign-in screen shows a number, and the user must type it into Authenticator to approve [4]. You can't approve a sign-in you aren't looking at.
 
-Number matching applies to MFA, self-service password reset, combined registration, the AD FS adapter and the NPS extension. It doesn't work with push approvals on Apple Watch or Android wearables, so those users must approve on the phone [4]. Number matching "is enabled for all Authenticator push notifications" [4][10]. Unit 5 covers [MFA fatigue attacks](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/) and the extra context settings (location and app name) in detail.
+Number matching applies to MFA, self-service password reset, combined registration, the AD FS adapter and the NPS extension. It doesn't work with push approvals on Apple Watch or Android wearables, so those users must approve on the phone [4]. Number matching "is enabled for all Authenticator push notifications" [4]. Unit 5 covers [MFA fatigue attacks](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/) and the extra context settings (location and app name) in detail.
 
 ### Phishing-resistant methods
 
 Microsoft's overview says traditional MFA with SMS, email codes or authenticator apps "significantly improves security over password-only systems", but these options "are prone to remote phishing attacks". It recommends Windows Hello for Business, passkeys and FIDO2 security keys, or certificate-based authentication "because they provide the most secure sign-in experience" [2].
 
-Why do they resist phishing? The key is bound to the real site. A fake page can't get a valid signature for the real domain, there is no code to relay and no yes button to press. Microsoft's passkey announcement adds a usability argument: passkey users were "three times more successful at getting into their account than password users" (about 98% versus 32%), and passkey sign-ins are "eight times faster than a password and multifactor authentication" [15].
+Why do they resist phishing? The key is bound to the real site. A fake page can't get a valid signature for the real domain, there is no code to relay and no yes button to press. Microsoft's passkey announcement adds a usability argument from consumer Microsoft account sign-ins: passkey users were "three times more successful at getting into their account than password users" (about 98% versus 32%), and passkey sign-ins are "eight times faster than a password and multifactor authentication" [15].
 
 One correction to the first video: it says passkey sign-in is about three times faster than a password. In Microsoft's announcement, "three times" refers to the success rate, not speed [15]. The speed figure is eight times faster than password plus MFA.
 
@@ -151,7 +151,7 @@ Now the practical part. There are three ways to require MFA in Entra ID, and you
 |---|---|---|---|
 | Security defaults | Free | MFA registration for everyone, MFA for admins, MFA for users "when necessary", blocks legacy authentication and device code flow [6] | Small tenants without Entra ID P1 |
 | Conditional Access | Entra ID P1 (included in Microsoft 365 Business Premium) [16] | You decide who, which apps, which conditions and which strength | Every tenant that has P1 |
-| Per-user MFA (legacy) | Free | Forces MFA per user on every sign-in | Avoid; move to one of the above |
+| Per-user MFA (legacy) | Free | Forces MFA for each enabled user, regardless of app or risk | Avoid; move to one of the above |
 
 ### Security defaults
 
@@ -206,7 +206,7 @@ Communicate before each step. People accept MFA better when they know when the p
 - **Free tier:** security defaults and Entra Password Protection's global banned list work without premium licenses [6][12]. Mandatory MFA applies to all tenants [7].
 - **Entra ID P1:** Conditional Access, including authentication strengths. Microsoft 365 Business Premium includes Conditional Access features [16]. Risk-based policies need Entra ID P2 [16].
 - **Number matching:** not supported on Apple Watch or Android wearables [4].
-- **Windows Hello for Business:** the credential only works on the device where it was created [11][13].
+- **Windows Hello for Business:** the credential only works on the device where it was created [13].
 - **Statistics:** Microsoft's figures vary by report and year: "more than 99.2%" of account compromise attacks blocked by MFA in Microsoft research cited on the mandatory MFA page [7], "over 99%" for phishing-resistant MFA in the 2025 Digital Defense Report [14]. Treat them as strong evidence, not a guarantee. The first video says the same.
 
 ## FAQ
@@ -221,7 +221,7 @@ It is better than nothing, but it is the weakest MFA method. Microsoft recommend
 
 ### Can MFA be bypassed?
 
-Yes. Code and push methods can be phished through a fake sign-in page that relays the code in real time, and users can be pushed into approving prompts. Phishing-resistant methods such as passkeys, Windows Hello for Business and certificates stop these attacks [2]. Unit 5 covers [MFA fatigue attacks](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/).
+Yes. Code and push methods can be phished through a fake sign-in page that relays the code in real time, and users can be pushed into approving prompts. Phishing-resistant methods such as passkeys, Windows Hello for Business and certificates stop these attacks [2]. No MFA method helps once malware on the device steals the session token issued after sign-in [14]; that needs device security and Conditional Access session controls (unit 8), not a different factor. Unit 5 covers [MFA fatigue attacks](https://www.m365.fm/learn/course/identity-access-professional/mfa-fatigue-attacks/).
 
 ### Why is a Windows Hello PIN more secure than a password?
 
@@ -295,4 +295,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the German transcripts of both videos (no English summaries available) and 16 sources opened today (13 Microsoft Learn, 2 Microsoft blogs, 1 Microsoft Learn Windows FAQ). No pre-written source article existed for this course.
 - Internal links: course page (3x), units 3 and 5 (previous and next), units 6, 8, 13 (slugs from `artikel-slugs.txt`); entities mfa, phishing-resistant-mfa, windows-hello-for-business, microsoft-authenticator, security-defaults, authentication-strength, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 3,991.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Passkey figures checked in [15] (May 1, 2025): "three times more successful" (about 98% versus 32%) and "eight times faster than a password and multifactor authentication". Both confirmed; the section is about consumer Microsoft accounts, now stated in the text. The correction of the video's "three times faster" stands. The 7,000 attacks per second figure is attributed in [15] to the 2024 Digital Defense Report; text adjusted.
+- Number matching: [10] still has older text calling number matching optional, so the claim now cites [4] only ("enabled for all Authenticator push notifications", November 6, 2025).
+- Confirmed: Digital Defense Report figures [14], mandatory MFA phases and break-glass advice [7], security defaults 24-hour grace period, July 29, 2024 change and device code flow block [6], legacy policy cutoff September 30, 2025 and no individual user targeting [8], Microsoft managed defaults [10], RCS/WhatsApp and SMS advice [3], three built-in authentication strengths [5].
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered before the first H2. Meta lengths rechecked (title 56, description 149). Course page linked 2x, previous and next unit links correct.
+- SEO: first H2 renamed to "Why MFA matters: a password alone fails" so the keyword appears in an H2.
+- Expert: FAQ "Can MFA be bypassed?" now notes that no MFA method helps against session token theft by malware on the device [14]. Per-user MFA row no longer claims MFA "on every sign-in" (remembered sessions apply). Removed [11] from the Windows Hello limit line (that source covers system-preferred authentication and does not back the claim).
+- Overlap with unit 5 checked: fatigue and context settings only linked.
+- Word count (`wc -w`, H1 to end of conclusion): 4,044.
 - No exam codes, no certification names, no em dashes, no YouTube links.

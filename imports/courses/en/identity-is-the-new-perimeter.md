@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Meta title | Identity Is the New Perimeter: Entra ID and AD Attack Paths (59 characters) |
-| Meta description | Why attackers go after identities and Active Directory first, how one stolen login becomes tenant takeover, and the first controls to put in Entra ID. (151 characters) |
+| Meta description | Why attackers go after identities and Active Directory first, how one stolen login becomes tenant takeover, and the first controls to put in Entra ID. (150 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/identity-is-the-new-perimeter/` |
 | Main keyword | identity is the new perimeter |
 | Search intent | Informational with a practical follow-up: "Why do people say identity is the new perimeter, what does that mean for my Microsoft 365 and Active Directory setup, and what do I fix first?" Audience: identity, security and Microsoft 365 admins who are starting to own Entra ID |
 | Secondary keywords | identity-based attacks, Active Directory attack paths, hybrid identity security, Entra Connect Tier 0, control plane, Zero Trust identity, password attacks, phishing-resistant MFA, single identity trap, ransomware Microsoft 365 |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,493 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,554 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -41,7 +41,7 @@ Checked on December 8, 2026 with a web search for "identity is the new perimeter
 
 > **About this unit:** This is unit 1 of 20 in **[Identity and Access Professional](https://www.m365.fm/learn/course/identity-access-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. This unit explains why identity became the perimeter and where attackers start. The next unit covers [Microsoft Entra tenant governance basics](https://www.m365.fm/learn/course/identity-access-professional/microsoft-entra-tenant-governance/): roles, defaults and settings every tenant needs.
 
-## Why the network perimeter stopped being enough
+## Why identity replaced the network perimeter
 
 For a long time, security followed a castle model. You built a wall (the firewall), dug a moat (the DMZ), and trusted everyone inside. That model assumed that users, devices and data all sat behind one edge. The first video in this unit, "Why Identity is the New Perimeter in Microsoft 365", uses exactly this picture and then takes it apart: cloud apps moved the data out, remote work moved the users out, and personal devices joined the network without asking.
 
@@ -68,7 +68,7 @@ If any of these four falls, the others usually follow. That is the core message 
 
 ## What the numbers say about identity attacks
 
-Slogans are cheap, so look at the data. Microsoft's Digital Defense Report 2025, summarized by Microsoft on October 16, 2025, gives three figures that matter for this course [2]:
+Microsoft's Digital Defense Report 2025, summarized by Microsoft on October 16, 2025, gives three figures that matter for this course [2]:
 
 | Finding | Figure | Source |
 |---|---|---|
@@ -114,7 +114,7 @@ The video names three structural weaknesses attackers test first:
 
 The video adds a fourth, quieter one: **certificate templates in Active Directory Certificate Services**. A template created years ago for a printer or service might allow any domain user to request a certificate and authenticate as someone else. The video correctly adds nuance here: certificates do not break MFA in general, but a certificate-based sign-in can satisfy primary authentication, so weak templates can make extra checks useless. We go deeper into certificate-based authentication in the unit on [Cloud PKI and certificate authentication](https://www.m365.fm/learn/course/identity-access-professional/cloud-pki-certificate-authentication/).
 
-How to defend Active Directory itself is a large topic. For this course, the key idea is the tier model, which Microsoft has since extended into the enterprise access model (next section). Detection of attacks such as pass-the-hash and DCSync is covered in the unit on [Defender for Identity](https://www.m365.fm/learn/course/identity-access-professional/defender-for-identity/).
+How to defend Active Directory itself is a large topic. For this course, the key idea is the tier model, which Microsoft has since extended into the enterprise access model (next section). These techniques are not just video folklore. Microsoft Defender for Identity ships alerts named, for example, "Suspected pass-the-ticket attack", "Possible overpass-the-hash attack", "DCSync attack (replication of directory services)", "Possible golden ticket attack" and "Suspicious Active Directory Certificate Services (AD CS) misconfigured certificate template abuse (ESC1)" [13]. Detection is covered in the unit on [Defender for Identity](https://www.m365.fm/learn/course/identity-access-professional/defender-for-identity/).
 
 ## Hybrid identity: the bridge goes both ways
 
@@ -185,12 +185,12 @@ Backup design itself is covered in the M365 Administration Professional course u
 
 ## A first-week identity perimeter checklist
 
-This checklist does not replace the later units. It gives you a first pass to see where you stand. Paths are for the Microsoft Entra admin center (entra.microsoft.com), as of December 2026.
+This checklist is a first pass, not a replacement for the later units. Paths are for the Microsoft Entra admin center (entra.microsoft.com), as of December 2026.
 
 | # | Check | Where to look | Good state |
 |---|---|---|---|
 | 1 | Who holds Global Administrator | Entra ID > Roles and administrators > Global Administrator | Fewer than five, all cloud-only [8] |
-| 2 | Are any admins synced from AD | Same page, check "On-premises sync enabled" on each user | None [4][8] |
+| 2 | Are any admins synced from AD | Entra ID > Users, add the column "On-premises sync enabled" and check each admin | None [4][8] |
 | 3 | Do admins use phishing-resistant sign-in | Entra ID > Authentication methods > User registration details | Passkeys, Windows Hello or certificates for all admins [4] |
 | 4 | Is legacy authentication blocked | Security defaults or a Conditional Access policy | Blocked; legacy protocols do not support MFA [7] |
 | 5 | Is MFA required for everyone | Security defaults (Entra ID > Overview > Properties) or Conditional Access | On for all users [7] |
@@ -206,7 +206,7 @@ Items 4 and 5 are the cheapest wins. Security defaults are free for every tenant
 
 This example is illustrative. It combines patterns from the three videos with Microsoft's guidance. Contoso has 2,000 users, hybrid identity with password hash sync, AD FS still configured for one domain, and three Global Administrators.
 
-**Monday 09:12.** A finance clerk enters her password on a fake sign-in page. Contoso uses MFA with push notifications. She approves an unexpected prompt because it looks routine. The attacker now has a valid session.
+**Monday 09:12.** A finance clerk enters her password on a fake sign-in page. Contoso uses Authenticator push with number matching. The fake page relays everything to the real Microsoft sign-in, so she sees a genuine number, types it into Authenticator and approves. The proxy captures her session cookie. The attacker now has a valid session.
 
 **Monday 09:40.** From the cloud session, the attacker reads the directory and finds that one Global Administrator, "adm-jsmith", is a synced account. The attacker also sees that the IT group uses the same naming pattern on-premises.
 
@@ -218,7 +218,7 @@ This example is illustrative. It combines patterns from the three videos with Mi
 
 Now replay the story with the checklist applied:
 
-- Phishing-resistant MFA on all users stops the first sign-in, or at least number matching and Conditional Access make it much harder [2][7].
+- Phishing-resistant MFA stops the first sign-in, because a passkey or Windows Hello key only signs for the real Microsoft domain [2]. Number matching did not help here: the proxy showed the real number.
 - A cloud-only Global Administrator means the on-premises domain admin compromise does not give cloud admin rights [4][8].
 - Tier separation means the helpdesk admin never signs in to user laptops with a privileged account [6].
 - Managed authentication instead of AD FS removes the federation backdoor [4].
@@ -253,7 +253,7 @@ The controls in this unit fall into three license levels. Check your agreement, 
 
 Microsoft's licensing page also notes that Microsoft Entra P1 is included in Microsoft 365 E3 and Business Premium, and P2 in Microsoft 365 E5 [10]. Two more limits to keep in mind:
 
-- Sign-in and audit logs are kept for 7 days on the free tier and 30 days with P1 or P2, unless you export them. Unit 2 covers this.
+- Sign-in and audit logs are kept for 7 days on the free tier and 30 days with P1 or P2, unless you export them [11]. Unit 2 covers this.
 - None of these controls protect a tenant you do not know exists. That is the topic of the next unit.
 
 ## FAQ
@@ -320,6 +320,7 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 10. Microsoft Entra licensing (ms.date October 7, 2026; Conditional Access and PIM sections). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/licensing (S)
 11. Microsoft Entra data retention (ms.date January 6, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention (S)
 12. What are the default user permissions in Microsoft Entra ID? (ms.date June 18, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions (S)
+13. Microsoft Defender for Identity XDR security alerts (ms.date November 16, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article except [3]): Microsoft Security Blog identity posts, Tech Community discussion "What Microsoft Entra really means for identity and security", Veza and Veeam identity blogs.
 
@@ -327,7 +328,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 
 - Course: Identity and Access Professional (`identity-access-professional`), unit 1 "Identity is the new perimeter". Videos: 0Ffdf21ZgCQ "Why Identity is the New Perimeter in Microsoft 365" (18:40), bK6qVnzKWqU "Why Active Directory is a Hacker's Favorite Target" (20:38), OGB5MbeNn9c "The M365 Ransomware Trap: How the 501 Version Attack Wipes Data" (18:14). German transcripts read for all three (castle/gatekeeper model, AD key-ring model, three structural AD weaknesses, ADCS templates, ghost bridges); English summary available only for OGB5MbeNn9c.
 - Flagged in text: videos use "Azure AD" and "Azure AD Connect" (now Microsoft Entra ID and Microsoft Entra Connect); "assume breach" is now "assume compromise" [1]; the 500-version figure is a configurable manual limit, not a fixed default, and Microsoft recommends automatic limits [9]. Vault cost comparison and vendor mentions in OGB5MbeNn9c not checked.
-- Pass-the-hash, DCSync, golden tickets and certificate template abuse are described as named in the video, not backed by a separate Microsoft source; detection is deferred to unit 15.
+- Pass-the-hash, DCSync, golden tickets and certificate template abuse come from the video; Round A backed the names with Defender for Identity alert names [13]. Detection is deferred to unit 15.
 - Our recommendation, not from a source: the attack chain table framing, the checklist order, the worked example (illustrative), the backup identity separation rules.
 - Boundaries: MFA methods (units 4 to 6), certificate auth (7), Conditional Access (8), ID Protection (14), Defender for Identity (15), PIM (16) only introduced. Tenant defaults, emergency access and guest settings are in unit 2.
 - Volatile: licensing bundles (Microsoft 365 E7 mentioned in [10] but not used here), log retention, version history defaults.
@@ -339,4 +340,21 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Draft written from the three German transcripts, the English summary of OGB5MbeNn9c and 12 sources opened today (Microsoft Learn via raw.githubusercontent.com MicrosoftDocs/entra-docs source files and WebFetch; Microsoft blogs via WebFetch). No pre-written source article existed.
 - Internal links: course page (3x), unit 2 (next), units 3, 4, 5, 6, 7, 8, 14, 15, 16 (slugs from `artikel-slugs.txt`, written in parallel); M365 Administration Professional unit 16 (file exists in `imports/courses/en/`); entities zero-trust, active-directory-tiering, entra-connect, phishing-resistant-mfa, ransomware, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,493.
+- No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked against sources opened today: Zero Trust principles and the "assume compromise" rename [1] (page updated November 15, 2026), Digital Defense Report figures 97%, 32%, over 99%, at least 52% [2], March 2026 Security Blog quotes [3], Entra log retention 7/30 days [11]. All confirmed.
+- Added [13] Defender for Identity XDR alert list to back the attack technique names that were sourced only from the video (pass-the-ticket, overpass-the-hash, DCSync, golden ticket, ESC1 certificate template abuse).
+- Source [11] was listed but not cited; now cited in the limits section.
+- Consistency with units 2 to 4: security defaults path, 99.2% figure, P1/P2 bundles, Entra Connect Tier 0 wording match.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered before the first H2 (definition, Zero Trust quote, 97% figure, scope of the identity perimeter). Meta lengths rechecked (title 59, description 150). Course page linked 2x, next unit link correct (no previous unit).
+- SEO: first H2 renamed to "Why identity replaced the network perimeter" so the keyword also appears in an H2 besides the checklist heading.
+- Expert fix in the worked example: the story had a fake sign-in page defeated by a routine push approval, and the replay claimed number matching would help. With an adversary-in-the-middle page the user sees the real number, so number matching does not stop it. Story now describes the relayed number and stolen session cookie; replay says only phishing-resistant MFA stops it.
+- Checklist item 2: path corrected (the role page has no sync column; use Entra ID > Users with the "On-premises sync enabled" column).
+- Two filler sentences cut. Overlap with units 2 and 4 checked: security defaults and Global Administrator counts only mentioned briefly here and point to those units.
+- Word count (`wc -w`, H1 to end of conclusion): 4,554.
 - No exam codes, no certification names, no em dashes, no YouTube links.

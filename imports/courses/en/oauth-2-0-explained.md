@@ -9,7 +9,7 @@
 | Search intent | Informational with an admin follow-up: "How does OAuth 2.0 actually work, why do apps never need my password, and how do I control what users consent to in Microsoft Entra ID?" Audience: identity admins, security engineers and Microsoft 365 admins who approve or review app access |
 | Secondary keywords | OAuth 2.0 authorization code flow, PKCE, access token vs refresh token, OAuth scopes, Microsoft Entra user consent settings, admin consent workflow, illicit consent grant, device code flow, client credentials flow, OAuth 2.1 |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,559 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,560 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -233,7 +233,7 @@ A sales lead wants a scheduling tool that books meetings into reps' calendars. T
 A user reports that after opening an "invoice" link, they approved an app called "PDF Viewer Online" that requested `Mail.Read`, `Mail.Send` and `offline_access`.
 
 1. **Confirm the grant.** The audit log shows **Consent to application** for that user (**IsAdminConsent** is **False**). The publisher is unverified.
-2. **Contain.** They disable the service principal and revoke the user's delegated grant through Microsoft Graph [12][19]. Resetting the user's password alone would not have stopped the app.
+2. **Contain.** The admins disable the service principal and revoke the user's delegated grant through Microsoft Graph [12][19]. Resetting the user's password alone would not have stopped the app.
 3. **Scope.** They check which other users consented and what the app read. Mailbox auditing was on, so they can answer that.
 4. **Prevent.** The tenant still used the legacy setting "Allow user consent for apps". They switch to the Microsoft-managed setting, enable the admin consent workflow, and add a weekly review of new consent grants.
 
@@ -348,3 +348,16 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 8, 10 (previous), 12 (next), 13 (slugs from `artikel-slugs.txt`; written in parallel); M365 Administration Professional unit 3 (`microsoft-graph-powershell-permissions`); entities oauth-2-0, openid-connect, app-registration, service-principal, access-token, token-theft, illicit-consent-grant, admin-consent, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,559 after trimming from a first draft of about 5,000.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked: PKCE wording and exact redirect URI match (auth code flow page), access token 60 to 90 minutes, two-hour tokens without Conditional Access, CAE 20 to 28 hours, refresh token 90 days / 24 hours for SPAs and confidential-client row of the revocation table, device code "high-risk" and "wherever possible", Microsoft-managed consent default and its permission list, Apple Mail and Thunderbird exception, admin consent roles incl. AI Administrator, admin consent workflow (Global Administrator to enable, up to an hour, Graph app roles only by Global Administrators, My Pending), permission classifications (Medium/High preview), user consent grants not revocable in the portal, illicit consent page quotes (30 minutes to 24 hours, weekly review, IsAdminConsent, cmdlets).
+- OAuth 2.1: datatracker shows draft-ietf-oauth-v2-1-17 (October 31, 2026), Active Internet-Draft, not an RFC. RFC 9700 (BCP 240, January 2025) and "MUST NOT be used" for the password grant confirmed.
+- No corrections needed. Word count (`wc -w`, H1 to end of conclusion): 4,559.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent "OAuth 2.0 explained" answered in the short answer; meta title (55) and description (155), FAQ (7), course page and prev/next links (units 10 and 12) checked.
+- Overlap with unit 10 checked: the OAuth vs OIDC split stays here (core of the search intent); unit 10 no longer repeats it in its FAQ. Overlap with unit 12 (delegated vs application, admin consent roles) kept to the consent view; unit 12 replaced its duplicate FAQ on who can grant Graph application permissions.
+- Wording: fixed a pronoun without antecedent in worked example 2. No content changes needed; article stays close to the 4,600-word limit, so nothing was added.
+- Word count (`wc -w`, H1 to end of conclusion): 4,560. No exam codes, no certification names, no em dashes, no YouTube links.

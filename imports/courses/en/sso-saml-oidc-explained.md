@@ -9,7 +9,7 @@
 | Search intent | Informational with a decision: "How does SSO work, what is the real difference between SAML and OpenID Connect, and which one do I configure for this app in Entra ID?" Audience: identity admins, app owners, developers who integrate apps with Entra ID |
 | Secondary keywords | single sign-on Entra ID, how SSO works, SAML SSO Entra, OIDC SSO Entra, SAML assertion, ID token, SAML signing certificate expiry, Reply URL ACS, Identifier Entity ID, password-based SSO, AADSTS50011 |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,139 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,261 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -126,7 +126,7 @@ The ID token is a JSON Web Token. Microsoft is clear about its purpose: ID token
 
 ### Modern flows only
 
-For single-page apps, Microsoft recommends the authorization code flow with PKCE and warns that the implicit grant "is not recommended for new applications due to security vulnerabilities, including token leakage in browser history" [8]. If an app asks you to tick **ID tokens (used for implicit and hybrid flows)** in its app registration, ask the vendor why. Without that setting, a request for `response_type=id_token` fails with AADSTS700054 [9][11].
+Microsoft warns that the implicit grant "is not recommended for new applications due to security vulnerabilities, including token leakage in browser history" [8]; why the authorization code flow with PKCE replaces it is explained in [unit 11](https://www.m365.fm/learn/course/identity-access-professional/oauth-2-0-explained/). The admin check is simple: if an app asks you to tick **ID tokens (used for implicit and hybrid flows)** in its app registration, ask the vendor why. Without that setting, a request for `response_type=id_token` fails with AADSTS700054 [9][11].
 
 ## SAML vs OpenID Connect: the comparison
 
@@ -166,7 +166,7 @@ The admin's view is simpler. You rarely pick the protocol; the app does. Microso
 1. Sign in to the Microsoft Entra admin center and browse to **Entra ID > Enterprise apps > All applications**. Add the app from the gallery, or create a non-gallery app.
 2. Open the app, select **Single sign-on**, then **SAML**.
 3. For gallery apps, open the **configuration guide** link. It tells you the exact values the vendor expects.
-4. In **Basic SAML Configuration**, enter the **Identifier (Entity ID)**, the **Reply URL (Assertion Consumer Service URL)** and, for SP-initiated sign-in, the **Sign on URL**. Save.
+4. In **Basic SAML Configuration**, enter the **Identifier (Entity ID)**, the **Reply URL (Assertion Consumer Service URL)** and, for SP-initiated sign-in, the **Sign on URL**. Save. SP-initiated means the user starts at the app, which sends an `AuthnRequest`; IdP-initiated means the user starts in My Apps and Entra posts the response without a request. Check which modes the vendor supports [4].
 5. Review **Attributes & Claims**. Make sure the `NameID` source matches the user identifier the app knows, often email rather than UPN [6].
 6. Under **SAML Certificates**, download the certificate (Raw, Base64 or federation metadata XML) and note the **Login URL** and **Microsoft Entra Identifier** [4][7].
 7. In the app's admin settings, enter the login URL, Entra identifier and logout URL, and upload the certificate [4].
@@ -201,6 +201,8 @@ Most SAML outages are not protocol problems. They are expired certificates. The 
 - Entra ID sends notification emails **60, 30 and 7 days** before expiry, from azure-noreply@microsoft.com. You can list up to five addresses; by default only the admin who added the app gets them. Use a distribution list.
 - If notification addresses were set with Graph or PowerShell, open the SAML settings in the admin center and check them. Otherwise notification emails might not be sent.
 - If an app doesn't validate the certificate's expiry, it may keep working with an expired certificate. But if an expired and a valid inactive certificate both exist, Entra ID automatically uses the valid one, and users of an app that still expects the old one face an outage.
+
+The cleanest rollover needs an app that reads Entra's per-app federation metadata URL. Microsoft's recommended model: the app polls the metadata, adds a new certificate as secondary while it is still inactive, and promotes it once you activate it in Entra ID, with no downtime [7]. Ask vendors whether they support this before you buy.
 
 Microsoft's planning guide adds the organizational side: name a certificate rollover owner and a closely watched distribution list for certificate notifications [3]. A shared calendar entry 90 days before each expiry costs nothing.
 
@@ -281,9 +283,9 @@ Microsoft says "both protocols are secure" and Entra ID fully supports each [2].
 
 OIDC, unless a customer, legacy system or compliance rule requires SAML. Microsoft's guidance: "If unsure, default to OIDC for new SaaS development" [2].
 
-### Is OAuth the same as OpenID Connect?
+### What is the difference between SP-initiated and IdP-initiated SAML SSO?
 
-No. OAuth 2.0 handles access to resources; OpenID Connect adds a sign-in layer with the ID token on top of it [2][10]. OAuth is covered in [unit 11](https://www.m365.fm/learn/course/identity-access-professional/oauth-2-0-explained/).
+In SP-initiated sign-on the user opens the app, which sends a SAML request to Entra ID and receives the response. In IdP-initiated sign-on the user starts in My Apps and Entra ID sends the response directly. Many apps support both; set the **Sign on URL** for SP-initiated sign-in [4].
 
 ### How long is a SAML signing certificate valid in Entra ID?
 
@@ -352,3 +354,16 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 9, 11, 12 (slugs from `artikel-slugs.txt`); entities single-sign-on, saml, openid-connect, oauth-2-0, app-registration, active-directory-federation-services, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,139.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked against entra-docs source files: SSO definition and options, SAML vs OIDC decision guide quotes, plan-SSO quotes (free SSO for preintegrated apps, OIDC first, certificate rollover owner), SAML protocol details, SAML on multitenant apps greyed out, certificate lifecycle (three years, 60/30/7-day emails, five addresses, azure-noreply, Graph/PowerShell note, expired plus valid inactive certificate behavior), gallery OIDC one-instance limit, User.Read default, implicit grant warning, form_post, ID token one-hour lifetime, all ten AADSTS codes, rename announced July 11, 2023 (new-name page change log).
+- No corrections needed. Video corrections in "Notes on the videos" confirmed.
+- Word count (`wc -w`, H1 to end of conclusion): 4,139.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent "SAML vs OpenID Connect" answered in the short answer; meta title (56) and description (153), FAQ (7), course page and prev/next links (units 9 and 11) checked.
+- Overlap with unit 11: replaced the FAQ "Is OAuth the same as OpenID Connect?" (answered in unit 11) with "SP-initiated vs IdP-initiated SAML SSO"; shortened the PKCE explanation in "Modern flows only" to the admin check and a link to unit 11.
+- Expert additions: SP-initiated vs IdP-initiated sign-on in the SAML setup steps [4]; Microsoft's recommended zero-downtime rollover through the per-app federation metadata URL [7] (verified in the entra-docs source of the certificate tutorial today).
+- Word count (`wc -w`, H1 to end of conclusion): 4,261. No exam codes, no certification names, no em dashes, no YouTube links.

@@ -9,7 +9,7 @@
 | Search intent | Practical: "How do I design a Conditional Access policy set in Microsoft Entra that is secure, readable and does not lock people out?" Audience: identity admins, security architects and MSP engineers who build or inherit Conditional Access |
 | Secondary keywords | Conditional Access policy design, Conditional Access grant controls, Conditional Access session controls, authentication strength, Conditional Access personas, Conditional Access naming convention, authentication context, token protection, Microsoft-managed Conditional Access policies, Conditional Access for workload identities |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,291 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,414 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -129,7 +129,7 @@ Because the platform condition can be spoofed, never use it to allow access. Use
 | Require authentication strength | admins, sensitive apps, guests | cannot be combined with **Require MFA** in one policy [8] |
 | Require device to be marked as compliant | managed devices only | needs Intune enrollment; Edge InPrivate on Windows counts as noncompliant [6] |
 | Require Microsoft Entra hybrid joined device | domain-joined Windows estates | Windows only; not supported with device code flow [6] |
-| Require approved client app | mobile access with Microsoft apps | needs a broker app; webviews outside Edge fail [6] |
+| Require approved client app | do not use for new policies | retiring since early March 2026; move policies to app protection policy [6] |
 | Require app protection policy | BYOD phones and tablets | needs Intune app protection and a broker app [6] |
 | Require password change | high user risk with password users | only with user risk, All resources, no other controls [6] |
 | Require risk remediation | high user risk, any method | works for password and passwordless users [6] |
@@ -161,10 +161,10 @@ Session controls shape what happens after access is granted [7]:
 | Sign-in frequency | how long before a new sign-in is required; hours, days or **Every time** [7] | "Every time" allows five minutes of clock skew [15]; use it for risky sign-ins and admin portals, not for everyone |
 | Persistent browser session | stay signed in after closing the browser [7] | disable on unmanaged devices |
 | Continuous access evaluation | near real-time revocation in Exchange, SharePoint and Teams after events such as disabled accounts or password resets [12] | can only be disabled with All resources and no conditions [7] |
-| Require token protection | accepts only device-bound sign-in session tokens [11] | native apps for Exchange, SharePoint and Teams; Windows generally available |
+| Require token protection | accepts only device-bound sign-in session tokens [11] | native apps for Exchange, SharePoint and Teams; Windows generally available; iOS/iPadOS and macOS listed as generally available in the platform table, while the device section is still labeled preview [11] |
 | Use app enforced restrictions | passes device state to SharePoint and Exchange for limited web access [7] | good for browser-only access from unmanaged devices |
 | Conditional Access App Control | routes sessions through Defender for Cloud Apps [7] | needs that product |
-| Disable resilience defaults | denies access when sessions expire during an outage [7] | leave enabled unless a regulator requires otherwise |
+| Disable resilience defaults | denies access when sessions expire during an outage [7] | keep resilience defaults on unless a regulator requires otherwise |
 | Global Secure Access security profile | links Internet Access policies to identity [7] | needs Entra Internet Access |
 
 **Token protection** deserves a pilot. It binds sign-in tokens to the device, so a stolen token cannot be replayed elsewhere. Native app support covers Exchange Online, SharePoint Online and Teams, plus Azure Virtual Desktop and Windows 365 on Windows; browser apps that access Azure Resource Manager are in preview [11]. Microsoft's own advice: start with a pilot group, run report-only, and capture interactive and non-interactive sign-ins long enough to cover normal use [11].
@@ -198,9 +198,9 @@ Microsoft suggests names that show a sequence number, the cloud apps, the respon
 
 Microsoft also recommends disabled contingency policies whose names start with "ENABLE IN EMERGENCY", such as "EM01 - ENABLE IN EMERGENCY: MFA Disruption [1/4]" [9]. Conditional Access has no owner field, so put the owning team in the name or in an external register [9].
 
-### Policy plans (new in late 2026)
+### Policy plans (preview, late 2026)
 
-Microsoft introduced Conditional Access **policy plans** in October 2026. A plan groups related policies around an objective such as a persona or a security goal; shared users, resources and conditions are defined once, and each plan holds rules with their own controls. A migration tool can turn existing policies into rules, and "Your current policies stay enforced until you cut over" [16]. The announcement does not say whether the feature is in preview. Check your tenant before you plan around it.
+Microsoft introduced Conditional Access **policy plans** in October 2026, and they are in public preview as of December 2026 [17][18]. A plan groups related rules around an objective such as a persona or a security goal. Shared users, resources and conditions are defined once at plan level; each rule adds its own conditions and its grant and session controls [17]. Plan exclusions cannot be removed by a rule, and a plan has an owner field, which standalone policies lack [17]. Limits: up to 100 plans per tenant and 100 rules per plan [17]. Plans add to existing policies rather than replace them; every applicable policy and rule must be satisfied, and each rule shows up separately in the sign-in logs [17]. A migration tool can turn existing policies into rules, and "Your current policies stay enforced until you cut over" [16]. One preview caveat: plans that target users with a location condition get one-hour access tokens without instant IP enforcement [17]. Pilot plans in a test tenant before you move production policies.
 
 ### Microsoft-managed policies
 
@@ -213,7 +213,7 @@ Do not fight them. Review each one, add your emergency accounts and documented e
 Microsoft's plan has three phases [9]:
 
 1. **Foundation (weeks 1 to 2):** block legacy authentication, secure the security info registration page, phishing-resistant methods for privileged roles.
-2. **Core authentication (weeks 2 to 3):** strong authentication for all users and guests, approved apps or app protection on mobile, MFA for device join and registration.
+2. **Core authentication (weeks 2 to 3):** strong authentication for all users and guests, app protection on mobile (the approved client app grant is retiring) [6], MFA for device join and registration.
 3. **Advanced protection (weeks 3 to 4):** high-risk sign-ins and users (P2), token protection, restrict device code flow, block authentication transfer, policies for privileged access workstations.
 
 The video's three day-one policies (MFA for everyone, block legacy authentication, compliant devices for admins) are a sound minimum and fit into these phases. Run each new policy in report-only first; how to read the results is explained in the [M365 Administration Professional article on Conditional Access sign-ins](https://www.m365.fm/learn/course/m365-administration-professional/conditional-access-sign-in-troubleshooting/).
@@ -265,7 +265,7 @@ Targeting all users works here because the context only appears when someone ope
 - If licenses expire, policies are not deleted, but you cannot update them [1].
 - Policies for service principals need Workload Identities Premium; existing ones keep working without it but cannot be changed [13].
 - 240 policies per tenant in any state; 195 named locations with up to 2,000 IP ranges each; 99 authentication contexts [4][9][14].
-- Agent targeting, agent risk, account onboarding and recovery, and token protection for browser apps are preview features [3][4][5][11].
+- Agent targeting, agent risk, account onboarding and recovery, policy plans and token protection for browser apps are preview features [3][4][5][11][17].
 - The Insights and Reporting workbook needs P1 and a Log Analytics workspace [9].
 
 ## FAQ
@@ -336,6 +336,8 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 14. Conditional Access: Network assignment (ms.date April 1, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network (S)
 15. Configure adaptive session lifetime policies (ms.date April 2, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime (S)
 16. New Conditional Access policy plans in Microsoft Entra (October 29, 2026). Microsoft Mechanics Blog, Microsoft Tech Community. https://techcommunity.microsoft.com/blog/MicrosoftMechanicsBlog/new-conditional-access-policy-plans-in-microsoft-entra/4568461 (S)
+17. What are Microsoft Entra Conditional Access policy plans? (preview) (ms.date November 5, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policy-plans (S)
+18. What's new in Microsoft Entra: November 2026, "Public Preview - Conditional Access policy plans". Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/whats-new (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Azure Architecture Center "Conditional Access framework and policies", ASD Blueprint "Conditional Access", Quest "Microsoft Conditional Access best practices", Zscaler "Getting started with Conditional Access".
 
@@ -345,7 +347,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Video statements flagged in the text: location "hard to fake" (qualified: IPs can be chosen through VPN or proxy, location should not replace MFA); Authenticator listed among strong options (fine for users, not in the Phishing-resistant MFA strength); user risk "block until password reset" (now Require risk remediation). The three day-one policies and the emergency account advice match Microsoft guidance.
 - Boundaries: troubleshooting, report-only result types, the eight templates, emergency account details, mandatory MFA, Copilot in Entra and VPN split tunneling are in the M365 Administration Professional article `conditional-access-sign-in-troubleshooting` and only linked. Sign-in logs and error codes are unit 9. Risk policies in depth are unit 14; PIM is unit 16; workload identities unit 13.
 - Our recommendation, not from a source: persona map, example naming pattern, worked example (illustrative), common mistakes table, advice on platform and location conditions.
-- Volatile: policy plans status (preview or GA not stated), agent features (preview), resource exclusion change (rolled out in phases from March 2026), Microsoft-managed policy list. Recheck quarterly.
+- Volatile: policy plans status (public preview as of December 2026 [17][18]), agent features (preview), resource exclusion change (rolled out in phases from March 2026), Microsoft-managed policy list. Recheck quarterly.
 
 ## Review log
 
@@ -356,3 +358,17 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Open points for the fact-check round: policy plans preview or GA; token protection Apple status (platform table says generally available, device section says preview).
 - Word count (`wc -w`, H1 to end of conclusion): 4,291.
 - No exam codes, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Policy plans: What's new (November 2026) lists "Public Preview - Conditional Access policy plans", and the concept page (ms.date November 5, 2026) is titled "(preview)". Section rewritten: preview status, 100 plans per tenant, 100 rules per plan, owner field, plan exclusions cannot be overridden, rules evaluated like standalone policies, one-hour tokens for location-based plans during preview. Added sources [17] and [18] (both opened). Limits list updated.
+- Token Protection: platform table lists Windows, iOS/iPadOS and macOS native apps as GA, device section still says "Apple (Preview)"; no GA entry in What's new. Session table now says so, consistent with unit 5.
+- Rechecked and confirmed: 240 policies in any state and no owner attribute [9], 99 authentication contexts and the low-privilege scope change [4], Microsoft-managed policies (30 days, no rename or delete) [10], workload identities scope and license [13], built-in strengths and the MFA/strength combination rule [8].
+- Word count (`wc -w`, H1 to end of conclusion): 4,394.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert fix: **Require approved client app** is retiring since early March 2026 per the Grant page [6]; grant table and rollout phase 2 now point to app protection policy.
+- Session table: Token Protection Apple wording aligned with unit 5 (GA in the platform table, preview in the device section); resilience defaults tip reworded to avoid a double negative.
+- SEO checked: meta title 49, description 151 characters; keyword in H1, intro and H2; 7 FAQ; course page 2x; prev/next links correct. No exam codes, no em dashes, no YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,414.

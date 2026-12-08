@@ -9,7 +9,7 @@
 | Search intent | Practical: "How do I enable passkeys (FIDO2) in Entra ID, which kind should my users get, and how do I roll them out without locking people out?" Audience: identity admins planning or running a passkey rollout |
 | Secondary keywords | Entra ID passkey, FIDO2 Entra ID, passkey profiles, synced passkeys Entra, passkeys in Microsoft Authenticator, FIDO2 security keys, Temporary Access Pass, phishing-resistant MFA rollout, passkey registration campaign, SMS and voice retirement |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,109 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,156 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -63,7 +63,7 @@ Microsoft's guidance on choosing is plain: security keys for highly regulated in
 
 One caution from the documentation: "Treat synced passkeys as phishing-resistant credentials but with the same security posture as other unattested authenticators" [2]. A synced passkey is only as safe as the user's Apple or Google account.
 
-**Microsoft Entra passkey on Windows** stores a FIDO2 passkey in the local Windows Hello container. The device does not need to be joined or registered, one PC can hold passkeys for several accounts, and it is governed by passkey profiles, not Intune [4]. It was announced as public preview in March 2026 [13]; the current how-to page no longer shows a preview label, so confirm the status in your tenant before you plan on it.
+**Microsoft Entra passkey on Windows** stores a FIDO2 passkey in the local Windows Hello container. The device does not need to be joined or registered, one PC can hold passkeys for several accounts, and it is governed by passkey profiles, not Intune [4]. It was announced as public preview in March 2026 [13]. The current how-to page no longer shows a preview label, but What's new has no general availability entry as of December 2026, so treat it as preview and confirm the status in your tenant before you plan on it.
 
 ## Why the timing matters: the SMS and voice retirement
 
@@ -105,7 +105,7 @@ Based on Microsoft's examples [2]:
 |---|---|---|---|---|
 | Privileged | Admins, executives, engineering | Device-bound | Enforced | Optional: allow only your security key models and Authenticator |
 | Workforce | All other users | Device-bound and synced | Off | None |
-| Shared PCs (optional) | Shift workers on shared Windows PCs | Device-bound | As tested | Allow Windows Hello AAGUIDs [4] |
+| Shared PCs (optional, preview feature) | Shift workers on shared Windows PCs | Device-bound | As tested | Allow Windows Hello AAGUIDs [4] |
 
 Rules that trip people up [2][3]:
 
@@ -116,7 +116,7 @@ Rules that trip people up [2][3]:
 - If a profile allows device-bound and synced types and targets Authenticator, users need Authenticator iOS 6.8.37 or Android 6.2507.4749 or later [2].
 - Authenticator AAGUIDs are `90a3ccdf-635c-4729-a248-9b709135078f` (iOS) and `de1e552d-db1d-4423-a619-566b625cdc84` (Android) [3].
 
-**Profile limit:** the how-to page still says up to three profiles including the default [2], while What's new announced in May 2026 that the maximum per tenant increased from 3 to 10 and that passkeys now have a dedicated 20 KB policy allocation [13]. Check your tenant before you design more than three.
+**Profile limit:** What's new announced in May 2026 that the maximum per tenant increased from 3 to 10 and that the passkey policy now has its own 20 KB allocation [13]. The how-to page still says up to three profiles including the default [2]. Plan with 10 as of December 2026, but check your tenant before you design more than three.
 
 ## Bootstrapping: the first passkey
 
@@ -265,7 +265,7 @@ Microsoft-provided SMS and voice retire for most users. Users with only SMS or v
 
 ### How do I require passkeys for admins only?
 
-Create a Conditional Access policy for admin roles with the Phishing-resistant MFA strength, or a custom strength limited to your security key AAGUIDs [10][2].
+Create a Conditional Access policy that targets admin roles and requires an authentication strength. The built-in Phishing-resistant MFA strength also accepts Windows Hello for Business and certificate-based authentication; for passkeys only, use a custom strength with **Passkeys (FIDO2)**, optionally limited to your AAGUIDs [10][2].
 
 ## Conclusion and next steps
 
@@ -319,3 +319,19 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (2x), units 5, 7 (previous/next), 8, 16 (slugs from `artikel-slugs.txt`); entities passkey, fido2, temporary-access-pass, authentication-strength, windows-hello-for-business, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,109.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked against the current entra-docs source files: passkey how-to [2] (Free edition, admin path, profile rules, Authenticator versions, internal guests, UPN change, Graph provisioning preview), What's new [13], SMS and voice retirement [9], authentication strengths [10]. Confirmed.
+- Profile limit: What's new (May 2026) says 3 to 10 with a dedicated 20 KB passkey policy; the how-to still says three. Text now leads with 10 as of December 2026 and keeps the warning.
+- Entra passkey on Windows: only a public preview entry (March 2026) in What's new through November 2026, no GA entry; text now says to treat it as preview, and the shared-PC profile row is marked as a preview feature.
+- Dates confirmed in What's new: passkey profiles GA (March 2026), registration campaign passkeys GA and 3-to-10 increase (May 2026), internal guests GA (October 2026), passkey registration in account recovery preview (November 2026).
+- No new sources. Word count (`wc -w`, H1 to end of conclusion): 4,136.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- FAQ "How do I require passkeys for admins only?" corrected: the built-in Phishing-resistant MFA strength also accepts Windows Hello for Business and certificate-based authentication; passkeys-only needs a custom strength.
+- Admin path "Entra ID > Security > Authentication methods" kept, it matches the current how-to [2] (Microsoft's own pages also use the shorter path).
+- Overlap with unit 5: unit 5 now links here for the full SMS and voice timeline, so this unit owns it.
+- SEO checked: meta title 55, description 144 characters; keyword in H1, intro and H2s; 7 FAQ; course page 2x; prev/next links correct. No exam codes, no em dashes, no YouTube links.
+- Word count (`wc -w`, H1 to end of conclusion): 4,156.

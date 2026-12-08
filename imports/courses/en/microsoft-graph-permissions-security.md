@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Microsoft Graph Permissions Security: Stop Privilege Creep (57 characters) |
+| Meta title | Microsoft Graph Permissions Security: Stop Privilege Creep (58 characters) |
 | Meta description | Delegated vs application Graph permissions, the permissions that can take over a tenant, scoping with Selected and Exchange RBAC, and how to find creep. (151 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/microsoft-graph-permissions-security/` |
 | Main keyword | Microsoft Graph permissions security |
 | Search intent | Practical security: "How dangerous are the Graph permissions my apps hold, how do delegated and application permissions differ in real access, and how do I find and reduce overprivileged apps?" Audience: identity and security admins, Microsoft 365 admins, app owners |
 | Secondary keywords | delegated vs application permissions, Microsoft Graph least privilege, high privilege Graph permissions, Sites.Selected, RBAC for Applications Exchange Online, overprivileged apps, app governance, Microsoft Graph activity logs, privilege creep |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 3,999 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,066 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -93,7 +93,7 @@ Microsoft itself lists "permissions to use with caution": `Directory.AccessAsUse
 |---|---|---|
 | `RoleManagement.ReadWrite.Directory` | Read and manage RBAC settings, "including instantiating directory roles and managing directory role membership" | Can make any account a Global Administrator |
 | `AppRoleAssignment.ReadWrite.All` | Manage "permission grants for application permissions to any API (including Microsoft Graph)" | Can grant itself or another app any Graph application permission |
-| `Application.ReadWrite.All` | Create, read, update and delete applications and service principals; manage app role assignments "except those exposed by Microsoft Graph" | Can add credentials to another, more powerful app and then act as it; can grant app roles for non-Graph APIs [7] |
+| `Application.ReadWrite.All` | Create, read, update and delete applications and service principals; manage app role assignments "except those exposed by Microsoft Graph" | Microsoft warns that credential-managing permissions like this one let an app "act as other entities"; it can also grant app roles for non-Graph APIs [2][7] |
 | `Directory.ReadWrite.All` | Broad read and write in the directory | Second-highest directory privilege [1] |
 | `Mail.ReadWrite`, `Mail.Send` | Read and write all mailboxes; "send mail as any user" | Silent mail theft and convincing internal phishing |
 | `Files.ReadWrite.All`, `Sites.ReadWrite.All`, `Sites.FullControl.All` | Full access to all files or site collections | Whole document estate in one grant |
@@ -101,9 +101,9 @@ Microsoft itself lists "permissions to use with caution": `Directory.AccessAsUse
 Two lessons follow:
 
 1. **Treat the first three as Tier 0.** An app holding `RoleManagement.ReadWrite.Directory` or `AppRoleAssignment.ReadWrite.All` is as powerful as a Global Administrator. Protect its credentials and owners like one.
-2. **Watch for chains.** `Application.ReadWrite.All` on a low-profile automation app is a path to every other app's permissions, because it can add a secret to them. Microsoft also notes that an app with this permission "can grant consent for any app role (except those exposed by Microsoft Graph)" [7].
+2. **Watch for chains.** `Application.ReadWrite.All` on a low-profile automation app is a path to every other app's permissions, because it can manage their credentials and then act as them [2]. Microsoft also notes that an app with this permission "can grant consent for any app role (except those exposed by Microsoft Graph)" [7].
 
-Legacy Exchange permissions belong on the list too. In the Midnight Blizzard attack on Microsoft's own corporate environment, the attackers compromised "a legacy test OAuth application that had elevated access" and used it to grant themselves "the Office 365 Exchange Online full_access_as_app role, which allows access to mailboxes" [14]. Microsoft's guidance after the attack: review apps with `EWS.AccessAsUser.All` or `EWS.full_access_as_app` and remove those no longer needed [14].
+Legacy Exchange permissions belong on the list too. In the Midnight Blizzard attack on Microsoft's own corporate environment, the attackers compromised "a legacy test OAuth application that had elevated access" and used it to grant themselves "the Office 365 Exchange Online full_access_as_app role, which allows access to mailboxes" [14]. Microsoft's guidance after the attack: "review any applications that hold EWS.AccessAsUser.All and EWS.full_access_as_app permissions" [14]. EWS itself is ending in Exchange Online: Microsoft began disabling it by default on October 1, 2026, and the final shutdown is planned for April 1, 2027 [16]. Until then a tenant can turn EWS back on, so a forgotten `full_access_as_app` grant can still work. Treat every remaining EWS grant as a migration item to Graph with Exchange RBAC scoping, and remove it once the app has moved.
 
 ## How quiet privilege creep happens
 
@@ -148,7 +148,7 @@ Two design notes. Granting on lists, items, folders or files breaks permission i
 
 For mailboxes, Exchange Online has its own model. RBAC for Applications lets you grant an app permissions limited to a resource scope, such as a management scope (a filtered set of mailboxes) or an administrative unit [9]. Microsoft says it "replaces Application Access Policies" [9]. Key cmdlets are `New-ManagementRoleAssignment` with `-App` and `-CustomResourceScope` or `-RecipientAdministrativeUnitScope`, and `Test-ServicePrincipalAuthorization` to check what an app can reach [9].
 
-The trap is the union rule. "The assigned permissions are a union operation on the permissions from Microsoft Entra ID and the permissions assigned in Exchange Online RBAC. Each authority can act independently" [9]. If an app keeps its `Mail.Read` application permission in Entra ID, the Exchange scope does nothing, because the Entra grant already reaches every mailbox. Microsoft's migration steps say to remove the Entra consent after assigning the scoped Exchange role [9]. Also note that `Test-ServicePrincipalAuthorization` "excludes permissions that might be granted separately in Microsoft Entra ID" [9], so a clean test result does not prove the app is scoped.
+The trap is the union rule. "The assigned permissions are a union operation on the permissions from Microsoft Entra ID and the permissions assigned in Exchange Online RBAC" [9]. Each grant works on its own. If an app keeps its `Mail.Read` application permission in Entra ID, the Exchange scope does nothing, because the Entra grant already reaches every mailbox. Microsoft's migration steps say to remove the Entra consent after assigning the scoped Exchange role [9]. Also note that `Test-ServicePrincipalAuthorization` "excludes permissions that might be granted separately in Microsoft Entra ID" [9], so a clean test result does not prove the app is scoped.
 
 ### Resource-specific consent in Teams
 
@@ -166,7 +166,7 @@ The portal is fine for one app and too slow for 400. For a tenant-wide list of e
 
 ### Layer 2: app governance in Defender for Cloud Apps
 
-App governance shows which OAuth apps exist, what they hold and how they use it. Its definition of overprivileged is usage-based: "When app governance receives data that indicates that a permission granted to an application hasn't been used in the last 90 days, that application is overprivileged" [11]. It needs at least 90 days of data before it can say so. "Highly privileged" is "an internally determined category based on platform machine learning and signals" [11]. The app inventory shows Graph and legacy permissions, last used date, publisher verification and Graph data usage across mail, files and chat messages [11].
+App governance shows which OAuth apps exist, what they hold and how they use it. Its definition of overprivileged is usage-based: "When app governance receives data that indicates that a permission granted to an application hasn't been used in the last 90 days, that application is overprivileged" [11]. It needs at least 90 days of data before it can say so. "Highly privileged" is "an internally determined category based on platform machine learning and signals" [11]. The app inventory can be filtered by permissions, last used date, publisher verification and data usage, and the app details show usage over the past 30 days [11].
 
 App hygiene features cover unused apps, unused credentials and expiring credentials, and can disable flagged apps automatically, for example an app unused for 90 days that holds high privilege permissions [12]. Managing unused and expiring credentials needs a Microsoft Entra Workload ID Premium license [12].
 
@@ -229,7 +229,6 @@ During the quarterly review, an app called "Onboarding Automation" shows up with
 - **Selected scopes** cover SharePoint and OneDrive only; item-level grants break inheritance [8].
 - **RBAC for Applications** covers Exchange Online and replaces Application Access Policies; Microsoft's page gives no retirement date for the old policies [9].
 - **Highly privileged** in app governance is a Microsoft-internal classification, not a published list [11]. Keep your own Tier 0 list.
-- **The video "Microsoft Graph Permissions: How to Secure Your M365 Data"** in this unit: no transcript or summary was available to us for this review, so we did not check its statements against current documentation.
 
 ## FAQ
 
@@ -257,9 +256,9 @@ An app with unused permissions (granted but never called) or reducible permissio
 
 Turn on Microsoft Graph activity logs and send them to Log Analytics. They record every Graph request in your tenant, by app and user [10].
 
-### Who can grant Microsoft Graph application permissions?
+### Is Application.ReadWrite.All a dangerous permission?
 
-Only Privileged Role Administrator and Global Administrator can consent to Graph application permissions [1].
+Yes. It lets an app manage the credentials of other applications and service principals, so it can act as them, and it can grant app roles for non-Graph APIs [2][7]. Treat it like a privileged admin role and prefer `Application.ReadWrite.OwnedBy` [1].
 
 ## Conclusion and next steps
 
@@ -293,19 +292,20 @@ All sources opened and checked on December 8, 2026. (S) = opened in this session
 8. Overview of Selected permissions in OneDrive and SharePoint (last updated November 7, 2024). Microsoft Learn. https://learn.microsoft.com/en-us/graph/permissions-selected-overview (S)
 9. Role Based Access Control for Applications in Exchange Online (last updated August 21, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac (S)
 10. Access Microsoft Graph activity logs (last updated November 25, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview (S)
-11. Get started with app governance visibility and insights (last updated September 28, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-visibility-insights-get-started (S)
+11. Get started with app governance visibility and insights (last updated November 16, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-visibility-insights-get-started (S)
 12. Secure apps with app hygiene features (last updated August 11, 2026). Microsoft Learn. https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-secure-apps-app-hygiene-features (S)
 13. App governance FAQ (last updated September 17, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-faq (S)
 14. Midnight Blizzard: Guidance for responders on nation-state attack (January 25, 2024). Microsoft Security Blog. https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/ (S)
 15. What's new in Microsoft Entra (last updated December 2, 2026; Agent ID platform general availability under April 2026, agent lifecycle policies). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/whats-new (S)
+16. Exchange Online EWS, your time is almost up (February 5, 2026, updated October 27, 2026). Microsoft Tech Community, Exchange Team Blog. https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361 (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): Microsoft Learn "Overview of Microsoft Graph permissions" (locale variants), Wiz "Midnight Blizzard attack on Microsoft corporate environment", Cloud Security Alliance "Securing your Microsoft environment after the Midnight Blizzard attack", Microsoft Tech Community "Safeguarding your OAuth apps with app governance".
 
 # Editorial notes
 
-- Course: Identity and Access Professional (`identity-access-professional`), unit 12 "Graph permissions" ("Delegated versus application permissions and quiet privilege creep."). Videos: GVJNGGwyWlc "Graph API Simply Explained" (12:28) and fJhmNpkRdYU "Microsoft Graph Permissions: How to Secure Your M365 Data" (14:58): no English summary and no German transcript available, used by title only and flagged in "Limits". 6qQFkhrPtds "How Copilot, Power Automate, and Graph Permissions Quietly Expand Your Attack Surface" (25:31): English summary and German transcript (first part) read. Flagged: "app roles instead of delegated Graph" (nuanced against [1]); "shadow IT eats 30 to 40 percent of budget" (not verified, not adopted).
+- Course: Identity and Access Professional (`identity-access-professional`), unit 12 "Graph permissions" ("Delegated versus application permissions and quiet privilege creep."). Videos: GVJNGGwyWlc "Graph API Simply Explained" (12:28) and fJhmNpkRdYU "Microsoft Graph Permissions: How to Secure Your M365 Data" (14:58): no English summary and no German transcript available, used by title only; their statements were not checked and are not cited in the article. 6qQFkhrPtds "How Copilot, Power Automate, and Graph Permissions Quietly Expand Your Attack Surface" (25:31): English summary and German transcript (first part) read. Flagged: "app roles instead of delegated Graph" (nuanced against [1]); "shadow IT eats 30 to 40 percent of budget" (not verified, not adopted).
 - Boundaries: OAuth flows, tokens, user consent settings and illicit consent grants are unit 11; workload identity credentials, managed identities and Conditional Access for workload identities are unit 13; Graph PowerShell connection scopes, Find-MgGraphPermission, Sites.Selected cmdlets and the scripted grant inventory are in the M365 Administration Professional unit 3 article and only linked.
-- Our analysis, not from a source: Tier 0 label for the three escalation permissions; the statement that `Application.ReadWrite.All` can add credentials to other apps is derived from the permission description ("create, read, update and delete applications and service principals") [2]; the quarterly checklist; the creep pattern table; both worked examples are illustrative.
+- Our analysis, not from a source: Tier 0 label for the three escalation permissions; the statement that `Application.ReadWrite.All` lets an app act as other apps is backed by the permission note in the Graph permissions reference [2] ("Permissions that allow managing credentials, such as Application.ReadWrite.All, allow an application to act as other entities"); the quarterly checklist; the creep pattern table; both worked examples are illustrative.
 - Volatile: app governance licensing and definitions, Graph activity logs licensing, Agent ID features, Application Access Policies retirement timing. Recheck quarterly.
 
 ## Review log
@@ -316,3 +316,17 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 11 (previous), 13 (next, 2x), 14 (slugs from `artikel-slugs.txt`; written in parallel); M365 Administration Professional unit 3 (`microsoft-graph-powershell-permissions`, 3x); entities microsoft-graph-permissions, least-privilege, microsoft-graph-activity-logs, service-principal, mirko-peters (`data/entities.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 3,999.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Rechecked: Graph permissions overview quotes, permissions reference descriptions (RoleManagement.ReadWrite.Directory, AppRoleAssignment.ReadWrite.All, Application.ReadWrite.All), least-privilege definitions, Selected scopes, Exchange RBAC for Applications (replaces Application Access Policies, union rule, Test-ServicePrincipalAuthorization caveat, no retirement date), Graph activity logs (P1, Security Administrator, MCP Server), app governance and app hygiene (Workload ID Premium), Agent ID GA April 2026 and lifecycle policies, Midnight Blizzard blog (detected January 12, 2024; legacy test OAuth app; full_access_as_app).
+- Corrected: Application.ReadWrite.All credential claim now backed by Microsoft's note in the Graph permissions reference ("Permissions that allow managing credentials, such as Application.ReadWrite.All, allow an application to act as other entities") [2]; Midnight Blizzard guidance now quoted verbatim (blog says review, not remove); Exchange quote trimmed to the verified sentence; app governance inventory description narrowed to what the page states; source [11] date updated to November 16, 2026.
+- Word count (`wc -w`, H1 to end of conclusion): 4,009.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent answered in the short answer; meta title count corrected (58, not 57); description (152), FAQ (7), course page and prev/next links (units 11 and 13) checked.
+- Expert addition: EWS retirement in Exchange Online (disabled by default from October 1, 2026, final shutdown planned April 1, 2027) after the Midnight Blizzard paragraph, with advice to treat remaining `full_access_as_app` grants as migration items; new source [16] (Exchange Team Blog, opened today).
+- Removed the reader-facing note that one unit video was not checked (internal remark; kept in the editorial notes).
+- Overlap with unit 11: replaced the FAQ "Who can grant Microsoft Graph application permissions?" (answered in unit 11) with "Is Application.ReadWrite.All a dangerous permission?".
+- Word count (`wc -w`, H1 to end of conclusion): 4,066. No exam codes, no certification names, no em dashes, no YouTube links.

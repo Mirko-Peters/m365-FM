@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Meta title | Microsoft Entra Workload Identities: Secure Apps and Bots (55 characters) |
-| Meta description | Service principals, managed identities and workload identity federation explained, with a secretless pattern, CA, risk and licensing as of Dec 2026. (150 characters) |
+| Meta title | Microsoft Entra Workload Identities: Secure Apps and Bots (57 characters) |
+| Meta description | Service principals, managed identities and workload identity federation explained, with a secretless pattern, CA, risk and licensing as of Dec 2026. (148 characters) |
 | Slug | `https://www.m365.fm/learn/course/identity-access-professional/entra-workload-identities/` |
 | Main keyword | Microsoft Entra workload identities |
 | Search intent | Informational with a practical follow-up: "What are workload identities in Entra, how do app registrations, service principals and managed identities differ, and how do I secure them?" Audience: identity admins, cloud admins and security engineers who own app and automation access |
 | Secondary keywords | service principal vs managed identity, app registration vs enterprise application, system-assigned vs user-assigned managed identity, workload identity federation GitHub Actions, Conditional Access for workload identities, Workload ID Premium, client secret best practices, app management policies, risky workload identities |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,592 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,589 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -30,14 +30,14 @@ Checked on December 8, 2026 with a web search for "Microsoft Entra workload iden
 
 *Updated: December 2026 · Reading time: about 18 minutes*
 
-> **Short answer:** Microsoft Entra workload identities are the identities that software uses to sign in: applications (app registrations), service principals and managed identities [1]. They cannot do multifactor authentication, often have no lifecycle process and need a credential stored somewhere [8]. You secure them by removing stored secrets (managed identities and workload identity federation), granting the smallest possible permissions, naming an owner for each one and monitoring their sign-ins. Conditional Access and ID Protection add extra control for single-tenant service principals with a Workload ID Premium license [8][9][10].
+> **Short answer:** Microsoft Entra workload identities are the identities that software uses to sign in: applications (app registrations), service principals and managed identities [1]. They cannot do multifactor authentication, often have no lifecycle process and need a credential stored somewhere [8]. You secure them by removing stored secrets (managed identities and workload identity federation), granting the smallest possible permissions, naming an owner for each one and monitoring their sign-ins. With a Workload ID Premium license, Conditional Access can block your own single-tenant service principals, and ID Protection risk policies and full risk details become available [8][9][10].
 
 > **Key takeaways**
 > - An app registration is the global template. A service principal is the local instance in your tenant that actually receives permissions. A managed identity is a special service principal whose credential Azure manages for you [1][2].
 > - Credential order of preference: managed identity, then federation with a trusted platform such as GitHub Actions, then a certificate. Microsoft's guidance on secrets is blunt: "Don't use password credentials" [6].
 > - A managed identity proves who the workload is. It does not grant access. You still assign a role or app permission, and permission changes can take hours to apply because managed identity tokens are cached for around 24 hours [3][11].
 > - Conditional Access for workload identities can only block, only covers single-tenant service principals and does not cover managed identities [8].
-> - Managed identities and workload identity federation are free. Conditional Access, ID Protection risk policies, access reviews for privileged service principals and app health recommendations need Workload ID Premium, listed at $3 per workload identity per month, as of December 2026 [10][12].
+> - Managed identities and workload identity federation are free. Conditional Access, ID Protection risk policies, access reviews for privileged service principals and app health recommendations need Workload ID Premium, listed at $3 per workload identity per month, as of December 2026 [10][12][14].
 
 > **About this unit:** This is unit 13 of 20 in **[Identity and Access Professional](https://www.m365.fm/learn/course/identity-access-professional/)**, a free video course on m365.fm with a final test and a certificate from M365.FM. The previous unit covered [Microsoft Graph permissions](https://www.m365.fm/learn/course/identity-access-professional/microsoft-graph-permissions-security/). This unit is about the identities that hold those permissions when no person is signed in. The next unit covers [Microsoft Entra ID Protection](https://www.m365.fm/learn/course/identity-access-professional/entra-id-protection/).
 
@@ -53,7 +53,7 @@ Microsoft's Conditional Access documentation lists three reasons why these ident
 
 Microsoft also notes that "adversaries are increasingly targeting non-human identities over human identities" [1].
 
-The video for this unit, "Microsoft Entra Workload Identities Explained", opens with the old pattern many tenants still have: a user account used as a service account, shared by several apps. Nobody knows which app used it last night or what breaks if you disable it. A workload identity does not pretend to be a person. It gets its own permissions, its own credential and its own sign-in log entries.
+The video for this unit, "Microsoft Entra Workload Identities Explained", opens with the old pattern many tenants still have: a user account used as a service account, shared by several apps. A workload identity does not pretend to be a person. It gets its own permissions, its own credential and its own sign-in log entries.
 
 Microsoft counts workload identities and device identities together as machine identities [1]. AI agents get their own construct, Microsoft Entra Agent ID, with "enforced human sponsorship" and lifecycle governance [1]. This unit covers classic workloads: apps, scripts, services, containers and pipelines.
 
@@ -210,8 +210,6 @@ Limits you must know (as of December 2026) [8]:
 | Block is the only grant control | No MFA, no "require compliant device" for workloads |
 | Workload ID Premium needed to create or modify | Without licenses, existing policies keep working but cannot be changed |
 
-The video's point that Entra can restrict a workload by location or risk is correct, but only within these limits. Multitenant third-party apps with broad Graph permissions are out of scope.
-
 ## Detect compromised workloads with ID Protection
 
 ID Protection watches service principals as well as users. It "detects risk on single tenant, non-Microsoft SaaS, and multitenant apps. Managed Identities aren't currently in scope" [9]. All workload detections are offline (calculated after the fact). They include [9]:
@@ -236,7 +234,7 @@ You can also disable the service principal to stop further sign-ins, and confirm
 
 ## Licensing: free vs Workload ID Premium (as of December 2026)
 
-Microsoft Entra Workload ID comes in two editions. The free edition comes with commercial online services such as Azure and Power Platform. Workload ID Premium is "a standalone stock-keeping unit (SKU), $3 per workload identity per month, and not part of another SKU" [10]. It "isn't included in other premium product plans" [10], so Microsoft 365 E5 or Entra ID P2 do not unlock it.
+Microsoft Entra Workload ID comes in two editions. The free edition comes with commercial online services such as Azure and Power Platform. Workload ID Premium is "a standalone stock-keeping unit (SKU), $3 per workload identity per month, and not part of another SKU" [10]. The Microsoft Entra pricing page lists the same price, paid yearly, as of December 2026 [14]. It "isn't included in other premium product plans" [10], so Microsoft 365 E5 or Entra ID P2 do not unlock it.
 
 | Capability | Free | Workload ID Premium |
 |---|---|---|
@@ -251,7 +249,7 @@ Microsoft Entra Workload ID comes in two editions. The free edition comes with c
 
 Source: Workload ID FAQ [10] and ID Protection workload page [9]. Managed identities have "no licensing requirements" and "can be used at no extra cost" [3][12].
 
-No individual license assignment is needed: "One license in the tenant unlocks all features for all workload identities", but only workload identities eligible for premium features require licensing, and there is no dashboard to track use [10]. Count the service principals you protect with premium features and buy for that number. A 90-day trial is available [10].
+No individual license assignment is needed: "One license in the tenant unlocks all features for all workload identities", but only workload identities eligible for premium features require licensing, and there is no dashboard to track use [10]. Buy for the number of service principals you protect with premium features. A 90-day trial is available (30 days in the Modern channel) [10].
 
 ## Worked example: moving a GitHub deployment off a client secret
 
@@ -259,13 +257,13 @@ No individual license assignment is needed: "One license in the tenant unlocks a
 
 **Step 1: Own it and shrink it.** The app has no owners; the platform team lead becomes owner. Azure RBAC shows Contributor on the subscription, but the deployment only touches one resource group, so the role becomes Website Contributor on that resource group.
 
-**Step 3: Add federation.** On the app registration, under **Certificates & secrets > Federated credentials**, the admin adds a GitHub Actions credential for the organization, repository and the `production` environment. A second credential covers the test repository's environment. The GitHub workflows switch to the Azure login action with OpenID Connect and the client ID, tenant ID and subscription ID only, no secret [4].
+**Step 2: Add federation.** On the app registration, under **Certificates & secrets > Federated credentials**, the admin adds a GitHub Actions credential for the organization, repository and the `production` environment. A second credential covers the test repository's environment. The GitHub workflows switch to the Azure login action with OpenID Connect and the client ID, tenant ID and subscription ID only, no secret [4].
 
-**Step 4: Protect the trust.** The `production` environment in GitHub gets required reviewers, so only an approved run can obtain the token. Without this, anyone who can run the workflow could deploy [6].
+**Step 3: Protect the trust.** The `production` environment in GitHub gets required reviewers, so only an approved run can obtain the token. Without this, anyone who can run the workflow could deploy [6].
 
-**Step 5: Remove the secret and block new ones.** After two successful deployments, the client secret is deleted from the app and from both repositories. The tenant enables **Block password addition** for new apps in **Application policies** [7].
+**Step 4: Remove the secret and block new ones.** After two successful deployments, the client secret is deleted from the app and from both repositories. The tenant enables **Block password addition** for new apps in **Application policies** [7].
 
-**Step 6: Monitor.** The team checks **Service principal sign-ins** weekly for the first month. With a few Workload ID Premium licenses it adds a policy that blocks the service principal at high service principal risk [8][9]. An IP-range policy was tested in report-only mode and dropped, because the hosted runner ranges change often.
+**Step 5: Monitor.** The team checks **Service principal sign-ins** weekly for the first month. With a few Workload ID Premium licenses it adds a policy that blocks the service principal at high service principal risk [8][9]. An IP-range policy was tested in report-only mode and dropped, because the hosted runner ranges change often.
 
 **Result.** No stored secret, one scoped role, a named owner and a sign-in pattern the team understands. The leaked-secret risk the video describes no longer exists for this pipeline.
 
@@ -275,7 +273,7 @@ The video ends with five questions to ask before any workload goes live: Who own
 
 | Week | Focus | Actions |
 |---|---|---|
-| 1 | Inventory | Export enterprise apps, app registrations and managed identities; record owner, credential type, expiry and permissions |
+| 1 | Inventory | Export enterprise apps, app registrations and managed identities; record owner, credential type, expiry and permissions; find last use in the **Service principal sign-ins** and **Managed identity sign-ins** log tabs |
 | 2 | Owners and dead weight | Assign owners; disable identities with no sign-ins in 90 days and no known purpose; delete orphaned user-assigned managed identities |
 | 3 | Credentials | Move Azure workloads to managed identities, pipelines to federation, the rest to certificates [6]; enable app management policies for new apps [7] |
 | 4 | Permissions and monitoring | Remove unused Graph permissions and broad Azure roles; review service principals in privileged roles [1][10]; check risky workload identities weekly [9] |
@@ -342,6 +340,7 @@ All units are on the [Identity and Access Professional course page](https://www.
 11. Managed identity best practice recommendations (last updated March 14, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations (S)
 12. Microsoft Entra licensing (last updated October 7, 2026; managed identities section). Microsoft Learn. https://learn.microsoft.com/en-us/entra/fundamentals/licensing (S)
 13. Assign a managed identity to an application role using PowerShell (last updated September 9, 2025). Microsoft Learn. https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/assign-app-role-managed-identity-powershell (S)
+14. Microsoft Entra plans and pricing (opened December 8, 2026; Microsoft Entra Workload ID from $3.00 per workload identity per month, paid yearly). Microsoft. https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing (S)
 
 Competitor pages seen in search results for the competitive analysis (not cited in the article): developer.microsoft.com "Simplify identity management for your apps and services" (Workload ID), Microsoft Learn training unit "Implement security for workload identities", Microsoft Tech Community blog posts on managing and securing identities for apps and services.
 
@@ -350,7 +349,7 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Course: Identity and Access Professional (`identity-access-professional`), unit 13 "Workload identities". Video: 0KS6c2W6914 "Microsoft Entra Workload Identities Explained" (16:45). No English summary in `data/video_seo/en.json.gz`; German transcript read in full. Video content matches the documentation; points added or qualified in the text: managed identity token caching of about 24 hours (video says tokens expire "after a short time"), Conditional Access and ID Protection scope (no managed identities, CA only single-tenant, Premium license), user-assigned recommended by Microsoft. The video's Key Vault example "access to this one secret, not the whole vault" is kept as a least-privilege principle without claiming a specific Key Vault scope mechanism.
 - Boundaries: OAuth consent (unit 11) and Graph permission selection (unit 12) only linked. User risk and sign-in risk are in unit 14. PIM and access reviews in units 16 and 17.
 - Our recommendation, not from a source: decision path table layout, 30-day cleanup plan, worked example (illustrative), common mistakes table, advice on GitHub environment reviewers (based on the trust warning in [6]), advice not to enforce IP-range CA for GitHub-hosted runners.
-- Volatile: Workload ID Premium price ($3 per identity per month, FAQ dated March 2025), Conditional Access scope, app management policy names in the admin center, Agent ID. Recheck quarterly.
+- Volatile: Workload ID Premium price ($3 per identity per month, FAQ dated March 2025, pricing page checked December 8, 2026), Conditional Access scope, app management policy names in the admin center, Agent ID. Recheck quarterly.
 
 ## Review log
 
@@ -361,4 +360,23 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), unit 11, unit 12 (previous), unit 14 (next), units 16 and 17 (slugs from `artikel-slugs.txt`; neighbouring articles are written in parallel); entities entra-workload-id, service-principal, managed-identity, workload-identity-federation, non-human-identity, azure-key-vault, mirko-peters (`data/entities.json`).
 - No exam codes, no certification names, no em dashes, no YouTube links.
 - Word count (`wc -w`, H1 to end of conclusion): 4,592.
-- Open: Workload ID Premium price not rechecked on the microsoft.com pricing page (only FAQ [10]).
+- Open (resolved in Round A): Workload ID Premium price not rechecked on the microsoft.com pricing page (only FAQ [10]).
+
+### Round A: fact check 2026-12-08
+
+- Workload ID Premium price rechecked on the Microsoft Entra plans and pricing page (microsoft.com): Workload ID "now starting from $3.00" per workload identity per month, paid yearly. Added as source [14] and cited in the takeaways and licensing section; FAQ [10] matches.
+- Verified against MicrosoftDocs/entra-docs source files: managed identity token cache "around 24 hours" [11]; CA for workload identities scope, group and license limits [8]; federated credential limits (20 per app or user-assigned identity, no wildcards, case-sensitive match, AADSTS70021) [4][5]; app management policy names, roles and admin path [7]; free vs Premium table, one license per tenant, no tracking dashboard [10]; ID Protection workload scope [9]; user-assigned recommended [3].
+- Fixed: worked example steps renumbered (Step 2 was missing). Trial note now says 90 days, 30 days in the Modern channel [10].
+- Trimmed two sentences (video recap in the opening and Conditional Access sections) to stay under 4,600 words.
+- Open: none. Recheck price and CA scope quarterly.
+- Word count (`wc -w`, H1 to end of conclusion): 4,577.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Search intent ("what are workload identities and how do I secure them") answered in the short answer before the first H2; keyword in H1, intro and several H2s; FAQ 6 questions; course page linked 2x; prev (unit 12) and next (unit 14) links correct.
+- Expert fix: the short answer implied ID Protection only covers single-tenant service principals. Now: Conditional Access blocks only your own single-tenant service principals; ID Protection risk policies and full details need Workload ID Premium (ID Protection also sees multitenant and SaaS apps [9]).
+- Added: last-use check via the **Service principal sign-ins** and **Managed identity sign-ins** log tabs in the 30-day plan. Removed a sentence that repeated the first row of the CA limits table.
+- Meta title and description character counts corrected (57 and 148).
+- Licensing wording checked against units 14 and 15: no conflict (Workload ID Premium is a standalone SKU).
+- Open: none.
+- Word count (`wc -w`, H1 to end of conclusion): 4,589.

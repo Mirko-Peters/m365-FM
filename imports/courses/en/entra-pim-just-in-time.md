@@ -9,7 +9,7 @@
 | Search intent | Practical how-to: "How do I replace permanent admin rights with just-in-time access in Microsoft Entra PIM, and which settings should I use?" Audience: Entra and Azure admins, security architects, IT leads who own admin roles |
 | Secondary keywords | Privileged Identity Management, eligible vs active assignment, PIM role activation, PIM role settings, PIM approval workflow, PIM for Groups, PIM for Azure resources, PIM authentication context, PIM licensing, emergency access accounts |
 | Target word count | 3,600 to 4,600 words (H1 to end of conclusion) |
-| Actual word count | 4,307 (`wc -w`, H1 to end of conclusion) |
+| Actual word count | 4,383 (`wc -w`, H1 to end of conclusion) |
 
 # Competitive analysis
 
@@ -87,7 +87,7 @@ Other preview capabilities listed on the PIM overview page include activating ro
 
 ## Licensing as of December 2026
 
-You need "either Microsoft Entra ID Governance licenses or Microsoft Entra ID P2 licenses to use PIM and all of its settings" [2]. The video says any organization with Microsoft Entra can use PIM. Every tenant can see it, but using it requires one of these licenses.
+You need "either Microsoft Entra ID Governance licenses or Microsoft Entra ID P2 licenses to use PIM and all of its settings" [2]. The video says any organization with Microsoft Entra can use PIM. Every tenant can see it, but using it requires one of these licenses. Microsoft Entra Suite and Microsoft 365 E7 also include the ID Governance capabilities [2]. P2 itself comes with Microsoft 365 E5 and E7; Microsoft 365 E3 and Business Premium include only P1 [2]. Many E5 tenants already own PIM and never switched it on.
 
 Microsoft says to have P2 or Governance licenses for these users [2]:
 
@@ -126,8 +126,8 @@ Role settings live under **ID Governance** > **Privileged Identity Management** 
 | Setting | What it does | Our starting value (Global Admin, Privileged Role Admin, Security Admin) |
 |---|---|---|
 | Activation maximum duration | 1 to 24 hours [3] | 1 to 2 hours |
-| On activation, require MFA | Asks for MFA unless the session already has strong auth [3] | On, as a baseline |
-| On activation, require Conditional Access authentication context | Applies a Conditional Access policy at activation [3] | On, with phishing-resistant authentication strength and sign-in frequency every time |
+| On activation, require MFA | Asks for MFA unless the session already has strong auth [3] | Minimum for every role |
+| On activation, require Conditional Access authentication context | Applies a Conditional Access policy at activation [3] | Preferred for top roles, with phishing-resistant authentication strength and sign-in frequency every time |
 | Require justification on activation | Free text reason [3] | On |
 | Require ticket information on activation | Ticket number field; not checked against any ticketing system [3] | On if you have a ticket process |
 | Require approval to activate | Named approvers must approve [3] | On for Global Admin and Privileged Role Admin, with at least two approvers |
@@ -150,7 +150,7 @@ If you want proof at activation time, use the authentication context setting [3]
 
 Details worth knowing [3]:
 
-- Create and enable the Conditional Access policy *before* you reference the context in PIM.
+- In the role settings you choose MFA or an authentication context for activation, not both. Create and enable the Conditional Access policy *before* you reference the context in PIM. If no policy targets the context, PIM falls back to requiring MFA [3].
 - After one reauthentication, a 10-minute window applies across Entra roles, Azure roles and groups.
 - The authentication context only protects the activation. To also control where the role is *used*, add a second Conditional Access policy targeting the directory roles.
 - Anyone who can edit Conditional Access policies can now change who may activate. Treat Conditional Access Administrators and Security Administrators as highly privileged.
@@ -372,3 +372,18 @@ Competitor pages seen in search results for the competitive analysis (not cited 
 - Internal links: course page (3x), units 2, 6, 8, 15 (previous), 17 (next, 2x) (slugs from `artikel-slugs.txt`); entities conditional-access-authentication-context, privileged-identity-management, microsoft-entra-id-p2, azure-rbac, phishing-resistant-mfa, mirko-peters (`data/entities.json`); episode privileged-identity-management-pim-simply-explained (`data/sidebar_related.json`).
 - Word count (`wc -w`, H1 to end of conclusion): 4,307.
 - No exam codes, no certification names, no em dashes, no YouTube links.
+
+### Round A: fact check 2026-12-08
+
+- Verified against MicrosoftDocs/entra-docs source files: activation maximum duration 1 to 24 hours for Entra and Azure roles [3][7]; MFA re-prompt caveat and lockout conditions [3]; licensing "either Microsoft Entra ID Governance licenses or Microsoft Entra ID P2 licenses", license expiry effects and P2 IGA freeze [2]; agent and app-role previews with E7 [1]; PIM for Groups exclusions and no removal [6]; PIM-only mode preview, Audit/Deny [12]; emergency access "two or more", permanent active [11]; activation "within seconds" [4].
+- Added: Entra ID Governance capabilities are also included in Microsoft Entra Suite and Microsoft 365 E7 [2], for consistency with the ID Protection unit.
+- Open: none.
+- Word count (`wc -w`, H1 to end of conclusion): 4,321.
+
+### Round B: critic/SEO/expert 2026-12-08
+
+- Expert fix: role settings table presented "require MFA" and "require authentication context" as two settings to switch on together. In the admin center you pick one for activation; table values and a bullet changed, plus Microsoft's fallback (no Conditional Access policy for the context means MFA is required) [3].
+- Added which plans include P2 (Microsoft 365 E5 and E7; E3 and Business Premium only P1) [2], consistent with unit 14.
+- Checked: short answer answers the how-to intent before the first H2; FAQ 7 questions; course page linked 2x; prev (unit 15) and next (unit 17) links correct; no overlap with unit 17 beyond a pointer to access reviews.
+- Open: none.
+- Word count (`wc -w`, H1 to end of conclusion): 4,383.
