@@ -39,6 +39,21 @@ Server-Timing auf denselben Antworten: zusätzlich `rmap;dur=…;desc="mem|fetch
 
 **Volumen und Kosten:** ~25.000 Seitenaufrufe/Woche (Web Analytics, echte Browser); mit Bots und Crawlern grob 2–4 × so viele Seitenantworten → etwa 50.000–100.000 Zeilen/Woche, 0,2–0,45 Mio./Monat, je Zeile ~300 Byte. Workers Logs zählen heute schon jede Anfrage (`head_sampling_rate = 1`, auch Dateien); dazu kommt je Seitenantwort ein Ereignis. Laut Cloudflare-Preisliste (Stand meines Wissens, hier nicht live geprüft): Workers Paid enthält 20 Mio. Log-Ereignisse/Monat (darüber 0,60 $/Mio.), Free 200.000/Tag – beides weit über diesem Volumen. Abschalten ohne Deploy des Codes: `[observability] enabled = false` in `sitewrk/wrangler.toml` (Deploy über *Site-Worker*), oder `head_sampling_rate` senken.
 
+### Messzeilen auswerten (Dashboard, kein Werkzeug)
+Freigabe Mirko 8.12.2026 (Vorschlag 2). **Per API gibt es dafür im Repo keinen Zugang:** Kein Workflow und kein Werkzeug fragt Workers Logs ab (geprüft 8.12.2026: `.github/workflows/`, `tools/` – `cf_rum.py`/`slow_pages.py` lesen Web Analytics per GraphQL, `cf_usage.py` Nutzungszahlen, `cache_check.py` nur Worker-Routen). Workers Logs stehen nicht in den GraphQL-Analytics-Datensätzen; ein Abruf ginge nur über die Observability-Schnittstelle der Workers (Telemetry-Abfrage), für die keines der vorhandenen Secrets nachweislich das Recht hat und deren Format hier nicht geprüft werden konnte (Cloudflare-Doku aus der Sitzung nicht erreichbar). Deshalb kein Werkzeug, nur diese Anleitung. Die Logs bleiben 7 Tage (Workers Paid) bzw. 3 Tage (Free) – Auswertung also spätestens eine Woche nach dem Zeitraum.
+
+1. Cloudflare-Dashboard → *Workers & Pages* → `m365-dub-site` → *Observability* (bzw. *Logs*) → *Query Builder* (Visualisierung), Zeitraum z. B. *Last 7 days*. Die Felder der JSON-Zeile (`m`, `p`, `src`, …) erscheinen dort als eigene Spalten.
+2. **Filter** (UND):
+   - Entitäten: `p` *starts with* `/entity/` – ODER mit Sprache: `p` *matches regex* `^/([a-z]{2}/)?entity/`.
+   - Schlagwortseiten aller Sprachen: `p` *matches regex* `^/([a-z]{2}/)?tag/`. (`/tag/` und `/de/tag/` haben `m = page`, die anderen Sprachen `m = r2page` – deshalb über `p` filtern, nicht über `m`.)
+   - Nur echte Seiten: `st` *equals* `200`.
+3. **Anteil kalt / MISS:** Berechnung *Count*, Gruppierung nach `ready` (Anteil `cold` = Zahl `cold` / Summe), danach nach `cache` (Anteil `MISS` unter `src` = `r2`/`r2direct`) und nach `src` (wie oft `r2fallback` oder `pages` – also der Umweg über GitHub Pages).
+4. **Dauer R2:** Berechnung *P50* und *P75* auf `r2` (zusätzlich Filter `r2` *exists*), gruppiert nach `src`. Ebenso `w` (Gesamtzeit im Worker), `origin` (GitHub Pages), `rdy` (Bau-Kennung) und `rmap` (Tabelle `show/redirects.json`; gruppiert nach `rmapsrc` zeigt, wie oft sie im Isolat fehlte).
+5. **Je Rechenzentrum / Land:** dieselben Berechnungen (*Count*, *P75* von `w` und `r2`) gruppiert nach `colo` bzw. `country`, absteigend nach Count; Gruppen mit weniger als 20 Zeilen nicht deuten.
+6. Abgleich mit den Nutzerwerten: `tools/slow_pages.py` (Workflow *Langsame Seiten*) zeigt für denselben Zeitraum das echte p75 je Seitentyp mit Aufteilung nach Land. TTFB beim Nutzer minus `w` ≈ Netz und Verbindungsaufbau.
+
+Schnellprüfung einzelner Seiten ohne Dashboard: `curl -sI https://www.m365.fm/entity/<id>/ | grep -i server-timing` zeigt `src`, `ready`, `r2`, `rmap` und `w` dieser einen Anfrage.
+
 ## Umzug dub.m365.fm → www.m365.fm (wenn die englischen Inhalte komplett sind)
 Podpage-URLs heute: Folgen `/<slug>/`, Blog `/blog/<slug>/`, Videos `/videos/<slug>/`, Gäste `/guests/<slug>/`, Seiten `/<slug>/`. Die Plattform liefert sie unter `/show/…`; `/show/redirects.json` (vom Build erzeugt, aktuell ~1.160 Einträge) ordnet jede alte Adresse der neuen zu. `/show/redirect-conflicts.json` listet Adressen, die auch die Plattform selbst belegt (aktuell `/about` – die Plattform-Seite bleibt, Podpage-About liegt unter `/show/about/`).
 
