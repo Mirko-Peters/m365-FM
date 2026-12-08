@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-13
 topics: [onelake, onelake-shortcuts, fabric-lakehouse]
+video: RZyWJKe4YrM
+video_title: "Microsoft Fabric Shortcuts: Stop Copying Your Data"
+video_date: 2026-11-28
 keypoints:
   - "A shortcut is an object in OneLake that points to another storage location, so you reuse the data without copying it."
   - "In a lakehouse, shortcuts in the Tables folder are allowed only at the top level, while the Files folder has no such restriction."

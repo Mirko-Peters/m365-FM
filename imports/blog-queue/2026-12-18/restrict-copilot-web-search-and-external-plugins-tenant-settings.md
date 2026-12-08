@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-18
 topics: [copilot, copilot-web-search, copilot-governance, agent-registry]
+video: 1YghO6lJGQY
+video_title: "Copilot Settings Microsoft Won't Explain Hidden Web Access, Licensing Pitfalls and Governance Co"
+video_date: 2026-10-30
 keypoints:
   - "The primary admin control for web search is the Allow web search in Copilot policy, which Learn says is available only in the Cloud Policy service."
   - "The policy has three options, including one that disables web search in Work mode but keeps it in Web mode and Copilot Chat."

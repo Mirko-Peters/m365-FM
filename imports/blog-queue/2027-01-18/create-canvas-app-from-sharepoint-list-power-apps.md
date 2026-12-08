@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-18
 topics: [power-apps, canvas-app, microsoft-lists, sharepoint]
+video: PQDkCxtVd1c
+video_title: "Turn Your SharePoint Lists into Powerful Apps with No Code"
+video_date: 2026-11-21
 keypoints:
   - "Two routes exist: from Power Apps at make.powerapps.com with Start with data and SharePoint, or from the list itself with Integrate, Power Apps and Create an app."
   - "From Power Apps you enter the site URL, connect, pick the list and select Create app."
