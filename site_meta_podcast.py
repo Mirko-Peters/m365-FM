@@ -245,12 +245,26 @@ def _sentences(t):
 def _end(lang): return "。" if lang == "ja" else "."
 
 
+def _ar_list(c, rest):
+    """Arabisch: Ist '، و' nach dem Stueck c ein Glied einer Aufzaehlung statt einer Teilsatzgrenze? Ein Schnitt dort liesse eine Liste ohne Praedikat oder
+    Objekt stehen ('في Microsoft Fabric، يحوّل تتبع الأصل التلقائي، والأذونات المرتكزة على مساحات العمل.'). Aufzaehlung, wenn das letzte Stueck vor der Grenze
+    selbst ein Glied mit Artikel ist ('، والأذونات …') oder mit 'و' beginnt und noch ein '، و' folgt ('، وفواتير الموردين، وحركات …'), oder wenn die Liste
+    direkt nach einem Doppelpunkt beginnt und weitergeht ('المدينة: ماسح الحالات (…)، ومراقب المرور (…)، والمشغل …')."""
+    tail = c.rsplit("، ", 1)[-1]; more = "، و" in rest
+    if "، " in c and (tail.startswith("وال") or tail.startswith("و") and more): return True
+    nxt = rest.split("، ", 2)[:2]   # die naechsten beiden Stuecke: kurze Glieder mit 'و' ('وفواتير الموردين، وحركات المخزون') - c waere nur das erste Glied
+    if len(nxt) == 2 and all(x.startswith("و") and len(x.split()) <= 3 for x in nxt): return True
+    return more and ": " in tail
+
+
 def _clause_cut(s, lang, lo=50, hi=DESC_MAX):
     """Zu langen Satz an der letzten Teilsatz-Grenze innerhalb hi kuerzen (Ende mit Punkt); ohne Grenze an der Wortgrenze mit Auslassungszeichen."""
     cut = _cut_to(s, hi - 1)
     pos = [m.start() for m in (_CLAUSE_AR if lang == "ar" else _CLAUSE).finditer(cut)]
     for p in reversed(pos):
         c = cut[:p].rstrip(" ,;:–—-、，；：،؛")
+        if c.count("(") + c.count("（") > c.count(")") + c.count("）"): continue   # Grenze in einer offenen Klammer ('(مثل إعادة توجيه صناديق البريد، وتفاصيل …)'): die Klammer bliebe offen
+        if lang == "ar" and s.startswith("، ", p) and _ar_list(c, s[p + 2:]): continue
         if wlen(c) >= lo: return c + _end(lang)
     return _word_cut(s, hi)
 

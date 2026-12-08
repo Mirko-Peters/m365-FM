@@ -151,6 +151,37 @@ class UnitTest(unittest.TestCase):
         # die Grenze gilt nur fuer Arabisch
         self.assertEqual(M._CLAUSE.search("، وكيف"), None)
 
+    def test_desc_arabic_list_and_open_bracket_are_no_clause_boundary(self):
+        # Gegenpruefung 8.12.: '، و' mitten in einer Aufzaehlung oder in einer offenen Klammer ist keine Teilsatzgrenze (Podpage-Folgenseiten,
+        # site_podpage.py: MP.episode_desc(l, ls) mit data/podpage_i18n/ar.json, Verlaengerung um den naechsten Satz per _clause_cut)
+        siem = ("نظام SIEM الخاص بك ليس أعمى، بل يومض بتحذيرات خادعة. فالموصّلات الجاهزة تتجاهل سجلات Microsoft 365 المهمة (مثل إعادة توجيه صناديق البريد، "
+                "وتفاصيل مشاركة SharePoint الدقيقة، وإجراءات Teams وPower Platform)، لذا فإن الضوء الأخضر الذي يقول إن كل شيء على ما يرام قد يضللك.")
+        gl = ("يوفر Dynamics 365 General Ledger السجل المالي المركزي خلف Dynamics 365 Finance. فالدفعات المستلمة من العملاء، وفواتير الموردين، وحركات المخزون، "
+              "والرواتب، والمعاملات المصرفية، والضرائب، والمستحقات، وغيرها من الأحداث المالية، تؤثر في نهاية المطاف على المركز المالي للشركة.")
+        fab = ("توقف عن التخمين حول مصير بياناتك. في Microsoft Fabric، يحوّل تتبع الأصل التلقائي، والأذونات المرتكزة على مساحات العمل، وكتالوج Purview للمؤسسات، "
+               "خطوط البيانات المعتمة إلى تدفقات قابلة للتدقيق من البداية إلى النهاية، من الاستيعاب إلى التحويل وصولاً إلى التقرير.")
+        # bisher: '… (مثل إعادة توجيه صناديق البريد.' / '… فالدفعات المستلمة من العملاء، وفواتير الموردين.' / '… يحوّل تتبع الأصل التلقائي، والأذونات المرتكزة على مساحات العمل.'
+        self.assertEqual(M.episode_desc("ar", siem), "نظام SIEM الخاص بك ليس أعمى، بل يومض بتحذيرات خادعة.")
+        self.assertEqual(M.episode_desc("ar", gl), "يوفر Dynamics 365 General Ledger السجل المالي المركزي خلف Dynamics 365 Finance.")
+        self.assertEqual(M.episode_desc("ar", fab), "توقف عن التخمين حول مصير بياناتك.")
+        for t in (siem, gl, fab):   # auch mit kleinerer Mindestlaenge kein Schnitt in der Klammer oder nach dem ersten/zweiten Glied der Aufzaehlung
+            c = M._clause_cut(M._sentences(t)[1], "ar", lo=20)
+            self.assertTrue(c.endswith("…"), c)
+        # Dub-Pfad: von drei angekuendigten Agenten nach dem Doppelpunkt nicht nur den ersten nennen
+        noir = ("تتحول صناديق البريد المشتركة إلى مسرح جريمة: الحالات تتعفن، ولا أحد يتحمل المسؤولية، والتوجيه يتم حسب المزاج. في هذه الحلقة بأسلوب أفلام النوار، "
+                "ينظف ثلاثة وكلاء مستقلين المدينة: ماسح الحالات (Email-to-Case)، ومراقب المرور (Unified Routing)، والمشغل الخفي (Copilot Studio). "
+                "مع عرض توضيحي وثلاثة ملفات حالات حقيقية وخطة من ثماني خطوات.")
+        d = M.episode_desc("ar", noir, prefer_answer=True, has_video=True, has_transcript=True)
+        self.assertTrue(d.startswith("في هذه الحلقة بأسلوب أفلام النوار، ينظف ثلاثة وكلاء مستقلين المدينة."), d)
+        self.assertNotIn("Email-to-Case", d)
+        # echte Teilsaetze mit '، و' bleiben Grenzen (Verb statt Listenglied, keine weitere Aufzaehlung)
+        ot = ("تشرح هذه الحلقة كيف تقيّم فرق الأمن ومسؤولو المصنع حوادث التقنيات التشغيلية (OT) معًا، وتكتشف الأصول بشكل موثوق، "
+              "وتعزل الأنظمة المصابة دون إيقاف الإنتاج في المصنع بأكمله أو تعريض سلامة العاملين للخطر.")
+        self.assertEqual(M._clause_cut(ot, "ar"), "تشرح هذه الحلقة كيف تقيّم فرق الأمن ومسؤولو المصنع حوادث التقنيات التشغيلية (OT) معًا، وتكتشف الأصول بشكل موثوق.")
+        # Klammer-Regel gilt fuer alle Sprachen
+        en = "This episode covers the logs that connectors skip (mailbox forwarding; SharePoint sharing details; Teams actions; Power Platform events) and the detections you need instead."
+        self.assertFalse(M._clause_cut(en, "en", lo=20).endswith("forwarding."))
+
     def test_desc_boilerplate_and_emoji_removed(self):
         d = M.episode_desc("en", "In this episode of the m365.fm podcast, we look at Copilot adoption 😵‍💫 in large tenants and what to measure first.")
         self.assertFalse(d.lower().startswith("in this episode"))
