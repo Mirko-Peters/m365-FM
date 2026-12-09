@@ -19,6 +19,7 @@ from pathlib import Path
 
 import site_infographics as IG   # Kopfbild und Infografiken der Leitfäden (nur mit Freigabe data/infographics_live.json)
 import site_pillar_videos as PV   # Karte "Passende Videos" (Sticky-Man-Videos je Leitfaden, data/pillar_videos.json)
+import site_certimg as CIMG   # Titelbild mit Zertifikat (Lernpfad-Seite)
 
 ROOT = Path(__file__).resolve().parent
 DIR = ROOT / "imports" / "pillars"
@@ -1529,9 +1530,10 @@ def build(g, posts, ents, written=None):
             lpx = (lp_box(lang, BASE, "p").replace('<div class="pl-lpx" id="lpx"', f'<div class="pl-lpx" id="lpx" data-lpx="{esc(pa["id"])}"', 1)
                    + lp_data(g, lang, "p", guides=[[q["id"], q["label"][lang], url(BASE, q, cl), cl] for _, q, cl in items], deep=lpd))
         b = _shell(g, lang, f'{CSS}{LPX_CSS if prog else ""}{nav}<h1>{esc(pa["title"][lang])}</h1><p class="pl-meta">{esc(tx(lang, "path"))} · {len(items)} {esc(tx(lang, "guides"))}</p>'
-                   f'{lpx}<p>{esc(pa["intro"][lang])}</p><p><a class="btn main" href="{first}">{esc(tx(lang, "start"))}</a></p>{stages}{quiz_box(lang, BASE, groups, progress=prog)}')
+                   f'{CIMG.figure(pa["title"][lang], lang, "path")}{lpx}<p>{esc(pa["intro"][lang])}</p><p><a class="btn main" href="{first}">{esc(tx(lang, "start"))}</a></p>{stages}{quiz_box(lang, BASE, groups, progress=prog)}')
         alts = {l: path_url(BASE, l) for l in langs if indexed(l)}
         noidx = not indexed(lang)
+        if g.get("og_cover") is not None: g["og_cover"][pu] = CIMG.svg(pa["title"][lang], lang, "path")   # Teilen-Bild: Titelbild mit Zertifikat
         parts = []
         for _, q, cl in items:
             parts.append({"@type": "WebPage", "name": q["label"][lang], "url": url(BASE, q, cl), **({} if cl == lang else {"inLanguage": "en"})})
