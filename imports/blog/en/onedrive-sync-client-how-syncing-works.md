@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-17
 topics: [onedrive, onedrive-sync-engine, onedrive-files-on-demand, onedrive-selective-sync]
+video: Tah8MbyWDvs
+video_title: "OneDrive Sync Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "The OneDrive sync app for Windows and Mac keeps a folder on your device in step with Microsoft 365 storage. Microsoft calls the iOS and Android apps mobile apps, not sync apps."
   - "Changes in Microsoft 365 reach the sync app through Windows Push Notification Services, not through polling on a schedule."
