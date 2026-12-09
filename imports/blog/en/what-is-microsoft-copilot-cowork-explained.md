@@ -1,6 +1,6 @@
 ---
 title: "What Is Copilot Cowork? Microsoft 365 Delegation Explained"
-summary: "What is Copilot Cowork? How Microsoft 365 Copilot Cowork differs from Copilot Chat and Researcher, what it needs (license, usage-based billing), which admin controls and limits apply, and how to run a first pilot."
+summary: "Copilot Cowork is the agentic part of Microsoft 365 Copilot: it plans and carries out multi-step tasks, with approval for sensitive actions. Cost and limits."
 status: approved
 publish: true
 author: mirko-p
@@ -33,11 +33,11 @@ What is Copilot Cowork? It's the part of Microsoft 365 Copilot that does the wor
 
 Many people still describe Cowork as a Frontier preview. That's outdated. Microsoft announced general availability for Microsoft 365 Copilot customers worldwide on 16 June 2026.
 
-## What Copilot Cowork can do
+## What can Copilot Cowork do?
 
-Cowork runs in the browser at copilot.cloud.microsoft, in Outlook and Teams, and in the Microsoft Copilot desktop and mobile apps. You open Copilot and switch the toggle next to Chat to **Cowork**.
+Cowork works through built-in skills, on demand, on a schedule or on an event trigger. It runs in the browser at copilot.cloud.microsoft, in Outlook and Teams, and in the Microsoft Copilot desktop and mobile apps. You open Copilot and switch the toggle next to Chat to **Cowork**.
 
-The work happens through built-in skills. The current Learn page lists Word, Excel, PowerPoint, OneNote & Notebooks, PDF, Email, Scheduling, Calendar Management, Meetings, Daily Briefing, Enterprise Search, Deep Research, Communications, Adaptive Cards and App. Add custom skills under **Plugins** > **Add** > **New skill**, by uploading a `.md`, `.zip` or `.skill` file, or as `SKILL.md` files in `/Documents/Cowork/skills/` in OneDrive, and admins can deploy plugins from the Microsoft 365 App Store.
+The current Learn page lists these skills: Word, Excel, PowerPoint, OneNote & Notebooks, PDF, Email, Scheduling, Calendar Management, Meetings, Daily Briefing, Enterprise Search, Deep Research, Communications, Adaptive Cards and App. Add custom skills under **Plugins** > **Add** > **New skill**, by uploading a `.md`, `.zip` or `.skill` file, or as `SKILL.md` files in `/Documents/Cowork/skills/` in OneDrive, and admins can deploy plugins from the Microsoft 365 App Store.
 
 Two features set it apart from chat:
 
@@ -46,7 +46,9 @@ Two features set it apart from chat:
 
 Tasks run in the cloud and continue in the background, except local browser tasks, which run in Edge on your device.
 
-## How Copilot Cowork differs from Copilot Chat
+## How is Copilot Cowork different from Copilot Chat?
+
+Copilot Chat gives you answers and drafts. Cowork delivers completed work, takes actions in Microsoft 365 with your approval and bills in Copilot Credits.
 
 | | Copilot Chat | Researcher / Analyst | Copilot in Excel or Word | Copilot Cowork |
 |---|---|---|---|---|
@@ -60,9 +62,9 @@ Researcher is limited to 25 queries per user per month.
 
 My rule of thumb: if the answer is the result, use Chat or Researcher. If someone still has to send, book, file or post something afterward, that's a Cowork task.
 
-## Requirements and availability
+## What do you need to use Copilot Cowork?
 
-To use Cowork, a user needs:
+A Microsoft 365 Copilot license, usage-based billing and a spending policy. In detail, a user needs:
 
 1. A **Microsoft 365 Copilot license**. The GA announcement says Copilot Chat, Researcher, Analyst and custom agents built with Agent Builder are already included in that license. Cowork is not.
 2. **Usage-based billing** enabled by an admin. Cowork consumes [Copilot Credits](https://www.m365.fm/entity/copilot-credits/) based on model use, context retrieval, tool calls and runtime. Per the GA announcement, pay-as-you-go is $0.01 per credit.
@@ -70,7 +72,7 @@ To use Cowork, a user needs:
 
 The **Frontier program** is still needed for the built-in App skill. Local browser use in Microsoft Edge moved from Frontier to general availability in August 2026 and requires Edge on the device. Faculty and staff in education can use Cowork. Students aren't eligible yet. In GCC, Cowork runs within the GCC boundary on GPT models hosted in Azure Government, every action needs approval, only mail and calendar triggers work and Purview features aren't supported yet.
 
-## Admin controls
+## Copilot Cowork admin controls
 
 - **Access:** Microsoft 365 admin center > **Copilot** > **Cost Management** > **Configuration** > **+ Add spending policy**. Scope it to an Entra ID security group and select **Cowork**. The old **Agents** > **All Agents** > **Cowork** entry is still visible but no longer affects access.
 - **Removing access:** remove the user from every spending policy that includes Cowork. A low credit limit doesn't block access.
@@ -80,7 +82,7 @@ The **Frontier program** is still needed for the built-in App skill. Local brows
 
 One trap: **Auto-apply new services** is on by default for spending policies. A policy written for Cowork may quietly cover future billable services too. Turn it off on pilot policies.
 
-## Limits to know before you start
+## What can't Copilot Cowork do? Limits to know
 
 - Prompts up to 250,000 characters. Attached files must be smaller than 200 MB.
 - Up to 50 custom skills and 25 scheduled prompts.
@@ -92,7 +94,9 @@ One trap: **Auto-apply new services** is on by default for spending policies. A 
 
 The [Copilot privacy controls article](https://www.m365.fm/community/u/mirko-p/blog/copilot-privacy-controls-labels-permissions-audit/) covers labels, DLP and audit for Cowork.
 
-## My recommendation for a pilot
+## How to run a Copilot Cowork pilot
+
+My recommendation: one process, a small group and draft-only approvals first.
 
 Microsoft's pilot guidance asks for a charter (scope, fixed window, baseline, thresholds, decision owner) and ends with go, hold or pivot. I'd add:
 

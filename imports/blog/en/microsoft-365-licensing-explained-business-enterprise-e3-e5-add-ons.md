@@ -1,6 +1,6 @@
 ---
 title: "Microsoft 365 Licensing Explained: Business, E3, E5 and Add-ons"
-summary: "Microsoft 365 licensing explained: how base plans and add-ons fit together, Business plans versus E3 and E5, where Copilot fits, current US list prices and how group-based licensing keeps assignments clean."
+summary: "Microsoft 365 licensing is per user: one base plan per person plus optional add-ons. Business plans vs E3 and E5, where Copilot fits, and US list prices."
 status: approved
 publish: true
 author: mirko-p
@@ -17,12 +17,12 @@ keypoints:
   - "Group-based licensing assigns licenses through group membership but doesn't support nested groups."
   - "In practice, most wasted spend comes from overlapping licenses and unused seats, not from the choice of tier."
 faq:
-  - q: "How does Microsoft 365 licensing work?"
-    a: "Each license is a subscription for one user. A person gets a base plan, such as Business Standard or Microsoft 365 E3, which includes email, Teams and the Office apps. Add-ons, such as Microsoft 365 Copilot, attach to that base plan and add specific capabilities."
+  - q: "What happens to a license when an employee leaves?"
+    a: "A disabled account keeps its license until someone removes it. If you need the data, convert the mailbox to a shared mailbox, then free the seat."
   - q: "What is the difference between Microsoft 365 Business and Enterprise plans?"
     a: "Business plans (Basic, Standard, Premium and Apps for business) are sold for organizations with up to 300 users. Enterprise plans such as E3 and E5 have no user limit and add more advanced security, compliance and management features."
-  - q: "What does E5 add compared to E3?"
-    a: "According to Microsoft's plan page, E5 adds advanced identity and access management, extended detection and response (XDR) and SIEM capabilities, Power BI Pro and Teams Phone on top of what E3 includes."
+  - q: "Is there a Microsoft 365 plan above E5?"
+    a: "Yes. Microsoft's enterprise plan page also lists a newer E7 plan at $99.00 per user per month, paid yearly."
   - q: "Can I mix E3 and E5 licenses in one tenant?"
     a: "Yes. Licenses are assigned per user, so you can give E5 to the people who need its security or analytics features and keep everyone else on E3. This is often cheaper than putting the whole company on E5."
   - q: "Does group-based licensing support nested groups?"
@@ -31,11 +31,11 @@ faq:
     a: "No. Microsoft 365 Copilot is a paid add-on that Microsoft lists at $30.00 per user per month, paid yearly, on top of an eligible plan such as E3 or E5. Copilot Chat, which answers from web content, is included at no extra cost with eligible Microsoft 365 plans."
 ---
 
-Microsoft 365 licensing looks complicated because the price list is long. The model underneath is simple: every license is a monthly subscription for one person, built from a base plan and optional add-ons. Once you see those two layers, the price list makes sense, and so does where most of the money is wasted.
+Microsoft 365 licensing works per user: every license is a monthly subscription for one person, built from one base plan (such as Business Standard or E3) and optional add-ons (such as Copilot). The price list looks complicated because it is long, but once you see those two layers, it makes sense, and so does where most of the money is wasted.
 
 This guide explains the plan families, what separates E3 from E5, where Copilot fits and how to assign licenses so they stay tidy. Prices and rules come from Microsoft's plan pages and Microsoft Learn, linked at the end.
 
-## Microsoft 365 licensing explained: base plan and add-ons
+## How does Microsoft 365 licensing work?
 
 A **base plan** gives a person an account and the core services: email, Teams, OneDrive and the Office apps. Every licensed user needs one. An **add-on** attaches to a base plan and adds one capability, such as Copilot or Teams Premium.
 
@@ -47,7 +47,7 @@ Three terms show up everywhere:
 
 Because you pay per person, the bill grows in a straight line with headcount. So every unused seat costs the full price every month.
 
-## Business plans
+## How much do Microsoft 365 Business plans cost?
 
 The Business family is for organizations with up to 300 users. These are the current US list prices on Microsoft's plan page (per user per month, paid yearly):
 
@@ -62,9 +62,9 @@ Versions without Teams are cheaper, for example Business Basic without Teams at 
 
 My recommendation for most small businesses: if you need device management and protection against phishing, Business Premium usually beats buying those tools one by one.
 
-## E3 versus E5
+## What is the difference between E3 and E5?
 
-Enterprise plans have no user cap. Microsoft's enterprise plan page lists **Microsoft 365 E3 at $39.00** and **E5 at $60.00** per user per month, paid yearly, with Teams included. E5 without Teams is $51.45. Microsoft also lists a newer E7 plan at $99.00.
+E5 adds advanced identity and access management, XDR and SIEM capabilities, Power BI Pro and Teams Phone on top of E3. Enterprise plans have no user cap. Microsoft's enterprise plan page lists **Microsoft 365 E3 at $39.00** and **E5 at $60.00** per user per month, paid yearly, with Teams included. E5 without Teams is $51.45. Microsoft also lists a newer E7 plan at $99.00.
 
 | Capability | E3 | E5 |
 |---|---|---|
@@ -76,13 +76,13 @@ Enterprise plans have no user cap. Microsoft's enterprise plan page lists **Micr
 
 Ask which people need E5, not whether the whole company does. Licenses are per user, so a security team can run on E5 while everyone else stays on E3. My rule of thumb: if a person needs two or three E5-only capabilities, compare the upgrade with the cost of the separate add-ons. If they need one, the add-on is usually cheaper. For frontline staff, see our comparison of [Microsoft 365 F3 and E3](https://www.m365.fm/community/u/mirko-p/blog/microsoft-365-f3-vs-e3-license-differences/).
 
-## Where Copilot fits
+## Where does Copilot fit in Microsoft 365 licensing?
 
 Microsoft 365 Copilot is an add-on, not a base plan. Microsoft lists it at **$30.00 per user per month, paid yearly**, on top of an eligible Microsoft 365 plan. The real cost per person is therefore the base plan plus Copilot. On the Business side, Microsoft also lists Microsoft 365 Copilot Business at $18.00 per user per month (a promotional price, regularly $21.00, offered from July 1 to December 31, 2026), and sells Standard and Premium as bundles that already include Copilot.
 
 Don't confuse it with **Copilot Chat**. Microsoft states that Copilot Chat is included at no additional cost for Entra account users with an eligible Microsoft 365 subscription. It answers from web content. The paid license also lets Copilot use your own emails, files and meetings. See [Is Copilot free in Outlook and Word?](https://www.m365.fm/community/u/mirko-p/blog/is-copilot-free-in-outlook-and-word-copilot-chat-vs-microsoft-365-copilot/) and [Microsoft Copilot license types](https://www.m365.fm/community/u/mirko-p/blog/microsoft-copilot-license-types-and-requirements/).
 
-## How licenses get assigned
+## How do you assign Microsoft 365 licenses?
 
 There are two ways to assign a license in the Microsoft 365 admin center:
 

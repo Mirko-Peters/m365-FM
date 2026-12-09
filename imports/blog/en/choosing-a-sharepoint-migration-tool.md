@@ -1,8 +1,8 @@
 ---
 title: "Choosing a SharePoint migration tool"
 summary: "How to pick a SharePoint migration tool: start with the source system and scope, check native Microsoft options first, then compare third-party tools on what you actually need to move."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-09
 topics: [sharepoint-migration, sharegate, sharepoint-essentials-toolkit]

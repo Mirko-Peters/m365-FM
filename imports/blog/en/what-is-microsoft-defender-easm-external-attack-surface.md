@@ -1,6 +1,6 @@
 ---
 title: "What Is Microsoft Defender EASM? Discovery, Billing, Limits"
-summary: "What is Microsoft Defender EASM? How discovery seeds build your external inventory, which asset states are billed, what the dashboards show, and how to send results to Sentinel and Exposure Management."
+summary: "Microsoft Defender EASM maps your internet-facing assets from the outside. How discovery works, which assets are billed, and how results reach Sentinel."
 status: approved
 publish: true
 author: mirko-p
@@ -21,19 +21,21 @@ faq:
     a: "Microsoft Defender External Attack Surface Management is an Azure service that continuously discovers and maps your internet-facing infrastructure from the outside. It starts from known seeds such as domains or IP blocks, follows public connections recursively, and builds an inventory of domains, hosts, IP addresses, certificates, pages and more, with dashboards that flag vulnerabilities and hygiene issues."
   - q: "Is Microsoft Defender EASM being retired?"
     a: "As of 2 December 2026, the Defender EASM documentation on Microsoft Learn shows no retirement or deprecation notice. The Defender EASM data-connections documentation states that the HTTP Data Collector API, used by the older Log Analytics data connection, is deprecated as of 14 September 2026. New connections use the Logs Ingestion API, so check connections you created earlier."
-  - q: "How much does Defender EASM cost?"
-    a: "Microsoft bills Defender EASM per asset per day and shows it as a separate line on your Azure invoice. Only approved host:IP combinations, domains and active IP addresses count, with duplicates excluded. Microsoft's pages do not publish a fixed list price, so use the Azure pricing calculator or your Microsoft contact. Your first Defender EASM resource comes with a 30-day free trial."
+  - q: "How can I estimate my Defender EASM bill before approving assets?"
+    a: "Use the 30-day free trial on your first Defender EASM resource. Under Manage > Billable assets you see a 30-day chart and current counts by asset type, including approved host:IP combinations, domains and active IP addresses with duplicates excluded. Microsoft's pages do not publish a fixed list price, so use the Azure pricing calculator or your Microsoft contact."
   - q: "Does Defender EASM work with Microsoft Sentinel?"
     a: "Yes, through data connections. You can export asset data, attack surface insights or both to a Log Analytics workspace, which Sentinel can use, or to Azure Data Explorer. Only approved assets are exported, the workspace must be in the same tenant, and private links are not supported."
   - q: "Do I need Defender EASM if I have Defender for Cloud?"
     a: "Defender CSPM already includes outside-in scanning of your cloud resources through the EASM integration, without a separate EASM license. That covers internet exposure of Azure and multicloud workloads. Defender EASM goes further and maps everything tied to your organization on the internet, including sites hosted by agencies and assets you never put in a cloud subscription."
 ---
 
-Most security tools look at your company from the inside: known devices, known users, known subscriptions. An attacker starts from the outside with nothing but your company name. Microsoft Defender External Attack Surface Management (Microsoft Defender EASM) is the Azure service that takes that outside view. It maps the internet-facing parts of your organization, including the forgotten test site and the server a former contractor set up.
+Microsoft Defender External Attack Surface Management (Microsoft Defender EASM) is the Azure service that maps your organization from the outside, the way an attacker sees it. Starting from seeds such as domains and IP blocks, it builds an inventory of your internet-facing assets, including the forgotten test site and the server a former contractor set up.
+
+Most security tools look at your company from the inside: known devices, known users, known subscriptions. An attacker starts with nothing but your company name.
 
 Below: discovery, billing, integrations and limits.
 
-## What is Microsoft Defender EASM and how discovery works
+## How does Microsoft Defender EASM discovery work?
 
 Discovery starts with seeds, the assets you know are yours. Defender EASM accepts organization names, domains, IP blocks, hosts, email contacts, ASNs and Whois organizations. It first finds strong connections to those seeds, then recurses: a domain leads to a host, the host's certificate names other hosts, those resolve to IP addresses with services answering on them.
 
@@ -44,9 +46,9 @@ Two points save time on day one:
 
 For more control, you create discovery groups under **Manage > Discovery**. Each group is its own seed cluster with its own schedule. The default recurrence is Weekly, which Microsoft recommends; Never gives you a one-time run. Exclusions keep known noise, such as a shared hosting provider's IP range, out of future runs of that group.
 
-## Asset states decide what you own and what you pay
+## Which Defender EASM assets are billed?
 
-A connection doesn't prove ownership: a certificate can list several customers. Defender EASM handles this with asset states:
+Only assets in the Approved Inventory state. The asset state also records whether something is really yours. A connection doesn't prove ownership: a certificate can list several customers. Defender EASM handles this with asset states:
 
 | State | Meaning | Billed |
 |---|---|---|
@@ -60,11 +62,11 @@ Within Approved Inventory, Microsoft counts three billable types: host:IP combin
 
 My rule of thumb: approving an asset is a billing decision as well as an ownership decision. Review candidates with the teams who actually run websites, cloud and network, and approve only what someone will take responsibility for.
 
-## Pricing and trial
+## How much does Defender EASM cost?
 
 Microsoft bills Defender EASM **per asset per day** and shows it as its own line on your Azure invoice. Microsoft publishes no fixed rate. Your first Defender EASM resource comes with a **30-day free trial**. Use the trial to size your bill: under **Manage > Billable assets** you see a 30-day chart and current counts by asset type, and trial users see it too. Check it before you approve candidates in bulk; the last couple of days may not be counted yet.
 
-## What the dashboards show
+## What do the Defender EASM dashboards show?
 
 Defender EASM has eight dashboards, including the Overview. Start with the Attack surface summary and Security posture dashboards; they answer "what do we have and what is broken". Inventory changes shows added and removed assets. GDPR compliance, OWASP Top 10, CWE top 25 software weaknesses and CISA known exploits are compliance lenses. The Attack surface summary ranks insights as High, Medium or Low, updated daily. CVEs are matched against detected web components such as frameworks, server software and plugins.
 
@@ -75,7 +77,7 @@ Watch for these:
 
 If a CVE doesn't apply to your version or is mitigated, mark it non-applicable.
 
-## Getting EASM data into Sentinel and Exposure Management
+## How do you send Defender EASM data to Sentinel and Exposure Management?
 
 Data connections export asset data, attack surface insights or both to Log Analytics or Azure Data Explorer, on a daily, weekly or monthly schedule. Only Approved Inventory assets are exported. The workspace must be in the same tenant as the EASM resource, private links aren't supported, and Log Analytics or Azure Data Explorer usage is billed separately under that platform's own pricing. In a Log Analytics workspace, [Microsoft Sentinel](https://www.m365.fm/entity/microsoft-sentinel/) analysts can join EASM data with alerts. Tune analytics rules first; see how to [reduce false positive alert storms in Defender XDR and Sentinel](https://www.m365.fm/community/u/mirko-p/blog/reduce-false-positive-alert-storms-defender-xdr-sentinel/).
 

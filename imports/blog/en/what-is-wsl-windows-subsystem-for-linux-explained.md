@@ -1,6 +1,6 @@
 ---
 title: "What Is WSL? Windows Subsystem for Linux Explained"
-summary: "What Is WSL? The Windows Subsystem for Linux explained for admins and developers: WSL 1 vs WSL 2, install with wsl --install, when to pick WSL, a VM or Dev Box, and the file, memory and networking pitfalls."
+summary: "WSL, the Windows Subsystem for Linux, runs a real Linux distribution next to your Windows apps. WSL 1 vs WSL 2, wsl --install and the common pitfalls."
 status: approved
 publish: true
 author: mirko-p
@@ -24,15 +24,13 @@ faq:
     a: "Microsoft recommends WSL 2 for its performance and full system call compatibility. WSL 1 still fits when project files must stay on the Windows file system and you access them from Linux, because WSL 1 is faster across file systems."
   - q: "Does WSL work on Windows Home?"
     a: "Yes. WSL 2 is available on all desktop editions where WSL is available, including Windows 10 Home and Windows 11 Home. It needs the Virtual Machine Platform and Windows Subsystem for Linux features, which wsl --install enables."
-  - q: "Why does WSL use so much memory?"
-    a: "WSL 2 may use up to 50% of Windows memory by default and older builds kept cached pages until the instance shut down. Set memory and swap limits in .wslconfig and check the autoMemoryReclaim setting."
+  - q: "How do I limit WSL memory?"
+    a: "Create %UserProfile%\\.wslconfig and set memory and swap under [wsl2], and check the autoMemoryReclaim setting. Changes apply once the WSL VM has fully stopped, for example after wsl --shutdown."
   - q: "Can companies block or control WSL?"
     a: "Yes. Intune has a Windows Subsystem for Linux category in the settings catalog, and Microsoft also supports Group Policy for this. You can block WSL entirely, block WSL 1 or lock settings like custom kernels and networking."
 ---
 
-WSL, the Windows Subsystem for Linux, is a Windows feature that runs a real Linux distribution, Ubuntu by default, next to your Windows apps. You get Bash, apt, grep, Python and the rest of the Linux toolchain without dual boot and without managing a separate virtual machine.
-
-This article covers the two WSL versions, the install, the choice between WSL, a full VM and Dev Box, and the pitfalls I see most often: slow file access, memory use and networking.
+WSL, the Windows Subsystem for Linux, is a Windows feature that runs a real Linux distribution, Ubuntu by default, next to your Windows apps. You get Bash, apt, grep, Python and the rest of the Linux toolchain without dual boot and without managing a separate virtual machine. WSL 2, the default version, does this with a real Linux kernel in a managed, lightweight VM.
 
 ## What is WSL 2, and how does it differ from WSL 1?
 
@@ -52,9 +50,9 @@ Microsoft reports that early WSL 2 builds were up to 20x faster than WSL 1 when 
 
 My rule of thumb: use WSL 2 unless your files must live on the Windows drive and Linux tools work on them all day. That is the main case for WSL 1. Microsoft also lists serial ports, strict memory limits and a host-network IP as reasons.
 
-## How to install WSL
+## How do you install WSL?
 
-You need Windows 10 version 2004 or later (build 19041 and higher) or Windows 11. Home editions work too. Open PowerShell as administrator and run:
+Run `wsl --install` in PowerShell as administrator and restart. You need Windows 10 version 2004 or later (build 19041 and higher) or Windows 11. Home editions work too:
 
 ```powershell
 wsl --install
@@ -70,9 +68,9 @@ Then restart. The command enables the Virtual Machine Platform and Windows Subsy
 
 WSL runs on x64 and Arm64. On managed devices, IT may have blocked WSL by policy. That is a company setting, not a broken laptop.
 
-## WSL vs a full VM vs Dev Box
+## WSL vs a full VM vs Dev Box: which should you use?
 
-Here is how I decide:
+WSL 2 on the managed device first, a full VM only for real network identity or hardware access. Here is how I decide:
 
 | Need | WSL 2 | Full Hyper-V VM | Microsoft Dev Box |
 |---|---|---|---|
@@ -86,15 +84,15 @@ Microsoft says WSL is built for inner-loop development and recommends the WSL co
 
 My recommendation: give developers WSL 2 on their managed device first. Reach for a full VM only when you need real network identity or hardware access, and do not start new Dev Box projects.
 
-## Pitfall 1: the /mnt/c file system trap
+## Why is WSL slow on /mnt/c?
 
 Windows drives appear in Linux under `/mnt/`, so `C:\Users\you\Project` becomes `/mnt/c/Users/you/Project`. Windows sees Linux files under `\\wsl$` in File Explorer. Both directions work, but crossing them is slow in WSL 2. It hurts most with thousands of small files, such as `node_modules`.
 
 Microsoft's guidance is clear: store files in the file system of the tools you use. Linux tools get `/home/<user>/Project`. PowerShell and Windows apps get `C:\`. The VS Code WSL extension lets you keep the project in Linux and still edit it from Windows.
 
-## Pitfall 2: memory and disk
+## How much memory does WSL 2 use?
 
-WSL 2 defaults are generous. Memory is 50% of Windows memory, processors match the Windows logical processor count, and swap is 25% of memory, rounded up to the nearest GB. A 16 GB laptop gives Linux up to 8 GB plus 4 GB swap. Older WSL 2 builds kept cached pages until the instance shut down.
+WSL 2 defaults are generous: memory is 50% of Windows memory, processors match the Windows logical processor count, and swap is 25% of memory, rounded up to the nearest GB. A 16 GB laptop gives Linux up to 8 GB plus 4 GB swap. Older WSL 2 builds kept cached pages until the instance shut down.
 
 Set limits in `%UserProfile%\.wslconfig`, which does not exist by default:
 
@@ -110,7 +108,7 @@ sparseVhd=true
 
 Current builds set `autoMemoryReclaim` to `dropCache` by default, which releases that cache. `sparseVhd=true` makes newly created virtual disks sparse. Changes apply once the VM has fully stopped, typically about 8 seconds after you close all shells, or right after `wsl --shutdown`. Note that `wsl --shutdown` stops every running distribution.
 
-## Pitfall 3: networking modes
+## Why can't other devices reach WSL? Networking modes
 
 WSL uses NAT by default. Windows reaches a Linux web server on `localhost`, but other devices on your network don't. In NAT mode you need a `netsh interface portproxy` rule, and the WSL IP changes on restart.
 
@@ -118,7 +116,7 @@ On Windows 11 22H2 and later, set `networkingMode=mirrored` under `[wsl2]`. Mirr
 
 My rule of thumb: if WSL has no network on a corporate VPN, try mirrored mode before you open a ticket. On managed devices that block custom networking, admins have to set it centrally.
 
-## Managing WSL in the enterprise
+## Managing WSL in the enterprise with Intune
 
 In Intune, go to **Devices** > **Configuration Profiles** > **Create** > **New Policy** > **Windows 10 and later** > **Settings catalog** and search for "Windows Subsystem for Linux". You can also control WSL and its key security settings with Group Policy. Microsoft recommends disabling the inbox WSL version, WSL 1, the debug shell, and custom kernel, networking and firewall configuration, among other settings. Defender for Endpoint has a WSL plug-in that monitors running distributions. Microsoft lists as unsupported: controlling which distributions users can use, controlling root access, and patching distributions with Windows tools.
 

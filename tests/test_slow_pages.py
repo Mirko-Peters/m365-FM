@@ -1,9 +1,11 @@
 """Langsame Seiten (tools/slow_pages.py): Web-Vitals-Abfrage mit Attrappe (kein Netz) - Rangfolge, Grenzwerte, Mindestmessungen,
-Pfad-Normalisierung, CRP_PATHS-Zeile, leere Daten, Introspektion und Kuerzung auf den Start von Web Analytics.
+Pfad-Normalisierung, CRP_PATHS-Zeile, leere Daten, Introspektion und Kuerzung auf den Start von Web Analytics; genaue Seitentyp-Werte
+(eigene Abfrage je auffaelligem Typ, Pfadfilter laut Introspektion, Aufteilungen, "nicht belastbar").
 Lauf: python3 -m unittest tests/test_slow_pages.py"""
 import datetime as dt
 import json
 import os
+import re
 import sys
 import unittest
 from unittest.mock import patch
@@ -217,6 +219,117 @@ class SlowPagesTests(unittest.TestCase):
             self.assertEqual(SP.main([]), 1)
         printed = "".join(str(c.args[0]) for c in so.write.call_args_list if c.args)
         self.assertIn("CRP_PATHS:", printed)
+
+
+# ---------- Seitentypen genau (Freigabe Mirko 8.12.2026) ----------
+
+FILTER_ALL = {"siteTag", "datetime_geq", "datetime_lt", "requestPath", "requestPath_in", "requestPath_like", "OR", "AND"}
+DIMS_ALL = {"requestPath": "string", "deviceType": "string", "countryName": "string", "userAgentBrowser": "string", "userAgentOS": "string",
+            "largestContentfulPaintElement": "string"}
+
+
+def tg(count, lcp_ms, ttfb_ms, dims=None, si=1, fcp_ms=900):
+    x = g("/", "mobile", count, lcp_ms, fcp_ms=fcp_ms, si=si)
+    x["quantiles"]["timeToFirstByteP75"] = ttfb_ms * 1000
+    x["dimensions"] = dims or {}
+    return x
+
+
+class FakeExact(FakeCF):
+    """Wie FakeCF, dazu Introspektion des Filter-Typs (args/inputFields) und Antworten auf die Typ-Abfragen (Aliase total, b0, b1, ...)."""
+
+    def __init__(self, filter_fields=FILTER_ALL, dims=DIMS_ALL, type_error=None, **kw):
+        super().__init__(**kw)
+        self.types = dict(self.types, d=dims)
+        self.filter_fields, self.type_error, self.type_queries = filter_fields, type_error, []
+
+    def __call__(self, url, data=None, headers=None, timeout=60):
+        body = json.loads(data.decode())
+        q = body["query"]
+        if "inputFields" in q:
+            return 200, {"data": {"__type": {"inputFields": [{"name": n} for n in sorted(self.filter_fields)]}}}
+        if "args{" in q:
+            return 200, {"data": {"__type": {"fields": [{"name": SP.DATASET, "args": [
+                {"name": "filter", "type": {"name": None, "kind": "NON_NULL", "ofType": {"name": "RumFilter", "kind": "INPUT_OBJECT"}}},
+                {"name": "limit", "type": {"name": "uint64", "kind": "SCALAR"}}]}]}}}
+        if "total:" in q:
+            self.type_queries.append(body)
+            if self.type_error: return 200, {"data": None, "errors": [{"message": self.type_error}]}
+            acc = {"total": [tg(270, 2400, 900, si=10)]}
+            dims = re.findall(r"(b\d+):%s\([^)]*\)\{[^}]*\}[^}]*\} dimensions\{(\w+)\}" % SP.DATASET, q)
+            vals = {"deviceType": [("mobile", 200, 2600, 1000), ("desktop", 70, 1900, 700)],
+                    "countryName": [("DE", 150, 2300, 800), ("US", 50, 3100, 2900)],
+                    "userAgentBrowser": [("Chrome", 210, 2400, 900)], "userAgentOS": [("Android", 120, 2700, 1100)],
+                    "largestContentfulPaintElement": [("img.hero", 180, 2800, 900), ("", 20, 1000, 500)]}
+            for alias, d in dims:
+                acc[alias] = [tg(n, l, t, {d: v}, si=10) for v, n, l, t in vals[d]]
+            return 200, {"data": {"viewer": {"accounts": [acc]}}}
+        return super().__call__(url, data, headers, timeout)
+
+
+# /tag/*: 27 Pfade mit je einem Beacon, TTFB je Pfad sehr verschieden -> der gewichtete Mittelwert taeuscht
+TAG_GROUPS = [g(f"/tag/t{i}/", "desktop", 1, 2000 + 50 * i) for i in range(20)] + [g(f"/de/tag/t{i}/", "mobile", 1, 2000) for i in range(7)]
+for i, x in enumerate(TAG_GROUPS): x["quantiles"]["timeToFirstByteP75"] = (12000 if i % 3 == 0 else 700) * 1000
+TAG_GROUPS.append(g("/show/episodes/a/", "mobile", 120, 1500))   # gut, schnell -> kein Kandidat
+
+
+class ExactTypeTests(unittest.TestCase):
+    def test_exact_query_per_type_with_breakdowns(self):
+        fake = FakeExact(groups=TAG_GROUPS)
+        out = run(fake)
+        self.assertEqual(len(fake.type_queries), 1, "nur der auffaellige Typ /tag/*")
+        q = fake.type_queries[0]["query"]
+        self.assertIn("requestPath_in:[", q); self.assertIn('"/de/tag/t3/"', q); self.assertNotIn("/show/episodes/", q)
+        for d in ("deviceType", "countryName", "userAgentBrowser", "userAgentOS", "largestContentfulPaintElement"):
+            self.assertIn("dimensions{%s}" % d, q)
+        self.assertIn("total:rumWebVitalsEventsAdaptiveGroups(limit:1,", q)
+        self.assertIn("#### `/tag/*` – 27 Messungen auf 27 Pfaden", out)
+        self.assertIn("Filter: exakte Pfadliste (27 Pfade)", out)
+        sec = out.split("### Seitentypen genau", 1)[1]
+        self.assertRegex(sec, r"\| gesamt \| 27 \| 270 \| 2,40 s .*\| 900 ms \| .*nicht belastbar \(Ø 1,0 Messungen je Pfad < 2\) \|")
+        self.assertRegex(sec, r"\| gesamt \(genähert, alt\) \| 27 \| 27 \| .*\| 4,47 s \| gut \| nicht belastbar", "alter, gewichteter Wert zum Vergleich")
+        self.assertIn("Land (countryName):", sec); self.assertRegex(sec, r"\| `DE` \| 15 \| 150 \| .* \| nicht belastbar \(< 20 Messungen\) \|")
+        self.assertIn("LCP-Element (largestContentfulPaintElement):", sec); self.assertIn("`img.hero` | 18 |", sec); self.assertIn("`(leer)`", sec)
+        self.assertIn("`mobile` | 20 | 200 |", sec); self.assertRegex(sec, r"`mobile` \| 20 \| 200 \| .*\| belastbar \|")
+        self.assertEqual(out.splitlines()[-1], run(FakeCF(groups=TAG_GROUPS)).splitlines()[-1], "CRP_PATHS unveraendert")
+        self.assertEqual(run(FakeExact(groups=TAG_GROUPS), type_queries=0), run(FakeCF(groups=TAG_GROUPS, types=dict(TYPES, d=DIMS_ALL)), type_queries=0))
+
+    def test_prefix_filter_when_no_path_list(self):
+        fake = FakeExact(groups=TAG_GROUPS, filter_fields={"siteTag", "requestPath_like", "OR"}, dims={"requestPath": "string", "deviceType": "string"})
+        out = run(fake)
+        q = fake.type_queries[0]["query"]
+        self.assertIn('OR:[{requestPath_like:"/tag/%"},{requestPath_like:"/de/tag/%"}', q); self.assertNotIn("requestPath_in", q)
+        self.assertNotIn("countryName", q, "nur Dimensionen aus dem Schema")
+        self.assertIn("Präfix `/tag/%` in allen Sprachen", out)
+        self.assertIsNone(SP._like_patterns("/ (Startseite)"))
+        self.assertEqual(SP._like_patterns("/entity/")[:2], ["/entity/", "/de/entity/"])
+
+    def test_no_filter_capability_or_introspection(self):
+        fake = FakeExact(groups=TAG_GROUPS, filter_fields={"siteTag", "requestPath"})
+        out = run(fake)
+        self.assertEqual(fake.type_queries, []); self.assertIn("kein passender Pfadfilter im Schema", out)
+        fake = FakeCF(groups=TAG_GROUPS)   # Introspektion ohne args/inputFields
+        out = run(fake)
+        self.assertEqual(len(fake.queries), 1); self.assertIn("Filter-Typ des Datensatzes per Introspektion nicht ermittelbar", out)
+        fake = FakeCF(groups=TAG_GROUPS, introspect=False)
+        out = run(fake)
+        self.assertEqual(len(fake.queries), 1); self.assertIn("Schema-Introspektion nicht möglich (Pfadfilter nicht bestätigt)", out)
+
+    def test_type_query_error_keeps_report(self):
+        out = run(FakeExact(groups=TAG_GROUPS, type_error="unknown arg requestPath_in"))
+        self.assertIn("Keine genaue Abfrage: GraphQL fehlgeschlagen", out); self.assertIn("unknown arg requestPath_in", out)
+        self.assertTrue(out.splitlines()[-1].startswith("CRP_PATHS:"))
+
+    def test_reliability_and_candidates(self):
+        self.assertEqual(SP.reliability(25, 5), "belastbar")
+        self.assertEqual(SP.reliability(27, 27), "nicht belastbar (Ø 1,0 Messungen je Pfad < 2)")
+        self.assertEqual(SP.reliability(10), "nicht belastbar (< 20 Messungen)")
+        self.assertEqual(SP.reliability(10, 10), "nicht belastbar (< 20 Messungen, Ø 1,0 Messungen je Pfad < 2)")
+        rows = SP.parse({SP.DATASET: TAG_GROUPS + [g(f"/x/{i}/", "mobile", 30, 5000) for i in range(3)]}, {"lcp": "largestContentfulPaintP75",
+                        "ttfb": "timeToFirstByteP75"})
+        self.assertEqual([t["path"] for t in SP.type_candidates(rows, 5)], ["/x/*", "/tag/*"], "schlecht vor nur langsamer TTFB")
+        self.assertEqual([t["path"] for t in SP.type_candidates(rows, 1)], ["/x/*"])
+        self.assertEqual(SP.type_candidates(rows, 5, min_samples=100), [])
 
 
 if __name__ == "__main__":

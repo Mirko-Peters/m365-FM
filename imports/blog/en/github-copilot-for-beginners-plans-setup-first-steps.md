@@ -1,6 +1,6 @@
 ---
 title: "GitHub Copilot for Beginners: Plans, Setup and First Steps"
-summary: "GitHub Copilot for beginners: which plan to pick, what Free, Pro, Pro+, Max, Business and Enterprise include under AI credit billing, how to set it up in VS Code, and when to use suggestions, Ask, Plan or Agent."
+summary: "GitHub Copilot for beginners: which plan to pick under AI credit billing, how to set it up in VS Code, and when to use suggestions, Ask, Plan or Agent."
 status: approved
 publish: true
 author: mirko-p
@@ -30,11 +30,11 @@ faq:
     a: "No. Business and Enterprise are bought per seat by an organization and add central management, pooled credits and admin policies such as content exclusion. As an individual you choose between Free, Pro, Pro+ and Max."
 ---
 
-GitHub Copilot is an AI assistant that works inside your code editor, in the terminal and on GitHub.com. This guide to GitHub Copilot for beginners covers the three decisions you face in your first week: which plan to pick, how to set it up in Visual Studio Code, and which way of working with Copilot fits which job.
+GitHub Copilot for beginners comes down to three decisions in your first week: start on the Free plan, set it up in Visual Studio Code from the Copilot icon in the Status Bar, and begin with Ask before you let Agent change code. Copilot is an AI assistant that works inside your code editor, in the terminal and on GitHub.com.
 
-## GitHub Copilot for beginners: which plan to pick
+## GitHub Copilot for beginners: which plan should you pick?
 
-The most important change for anyone reading older tutorials: since June 1, 2026, GitHub bills Copilot usage in **GitHub AI Credits** instead of premium requests. One credit equals $0.01 USD, and a task's cost depends on the model and the tokens used. Guides that talk about 50 chat messages a month or premium request multipliers describe the old model.
+Start on Copilot Free, and move to Pro at $10 per month if you hit the limits on normal days. The most important change for anyone reading older tutorials: since June 1, 2026, GitHub bills Copilot usage in **GitHub AI Credits** instead of premium requests. One credit equals $0.01 USD, and a task's cost depends on the model and the tokens used. Guides that talk about 50 chat messages a month or premium request multipliers describe the old model.
 
 | Plan | Price (US) | Included each month | Who it's for |
 |---|---|---|---|
@@ -56,9 +56,9 @@ My recommendation: start on Free for two weeks. If you hit the completion cap or
 
 My rule of thumb for admins: if developers use Copilot on company code, give them a Business seat instead of personal Free or Pro accounts. Only then do content exclusion, central policies and the training-data exclusion apply automatically. Content exclusion doesn't cover Agent mode yet, so sensitive repositories need more than that one policy.
 
-## Set up GitHub Copilot in VS Code
+## How do you set up GitHub Copilot in VS Code?
 
-Setup takes a few minutes:
+Sign in from the Copilot icon in the Status Bar; an account without a plan gets Copilot Free. Setup takes a few minutes:
 
 1. Install and open Visual Studio Code.
 2. Hover over the **Copilot icon in the Status Bar** and select **Use AI Features**.
@@ -67,9 +67,9 @@ Setup takes a few minutes:
 
 The Copilot status dashboard in the Status Bar shows how much of your monthly allowance you've used. If you're missing models your company pays for, check which GitHub account you're signed in with.
 
-## Inline suggestions, Ask, Plan or Agent: which to use when
+## Should you use inline suggestions, Ask, Plan or Agent?
 
-Many beginners go straight to Agent, which produces the most changes to review. Start at the top instead.
+Start with inline suggestions and Ask, and use Agent only when you're ready to review a larger set of changes. Many beginners go straight to Agent, which produces the most changes to review. Start at the top instead.
 
 | Way of working | What happens | You stay in control by |
 |---|---|---|
@@ -84,7 +84,7 @@ There's also the **Copilot cloud agent** on GitHub.com, available on all paid pl
 
 My rule of thumb: inline suggestions when you know what you want to write, Ask when you want to understand something, Plan before any change that touches more than one file, and Agent only when you're ready to review a larger set of changes.
 
-## Give Copilot the right context
+## How do you give Copilot the right context?
 
 Most bad answers are context problems. Copilot works from what you show it: the active file, your selection and what you reference. In the chat you can type `#` to point at a file (`#file`), your whole project (`#codebase`) or terminal output (`#terminalSelection`). Type `/` to see the available slash commands.
 

@@ -1,6 +1,6 @@
 ---
 title: "What Is Azure SQL Database? Tiers, Pricing Models and Limits"
-summary: "What is Azure SQL Database? A beginner's guide to choosing vCore or DTU, the right service tier, serverless and elastic pools, plus the backup, availability and security defaults you should know."
+summary: "Azure SQL Database is Microsoft's fully managed relational database in Azure. A beginner's guide to vCore or DTU, service tiers, serverless, backups and limits."
 status: approved
 publish: true
 author: mirko-p
@@ -18,10 +18,10 @@ keypoints:
   - "Zone redundancy is not available on the DTU Basic and Standard tiers."
   - "A new logical server blocks all access to its public endpoint until you add firewall rules or private access."
 faq:
-  - q: "What is Azure SQL Database in simple terms?"
-    a: "It is a relational database that Microsoft runs for you in Azure. It uses the SQL Server database engine, always on the latest stable version. Microsoft handles patching, backups, replication and failover. You still design the schema, tune queries and indexes, choose the size and control who can connect."
-  - q: "Should I choose the vCore or the DTU model?"
-    a: "Microsoft recommends vCore. It lets you pick compute and storage separately and is the only model with serverless, Hyperscale and Azure Hybrid Benefit (which doesn't apply to Hyperscale). DTU bundles compute, memory and I/O into one number in the Basic, Standard and Premium tiers. You can convert between the models online."
+  - q: "Is Azure SQL Database encrypted by default?"
+    a: "Yes. Transparent data encryption is on for every new database. A new logical server also blocks all access to its public endpoint until you add firewall rules or set up private access."
+  - q: "Can I switch from DTU to vCore later?"
+    a: "Yes. Converting from DTU to vCore is an online operation, so the application stays up, and you can convert back. Only vCore offers serverless, Hyperscale and Azure Hybrid Benefit."
   - q: "Is there a free version of Azure SQL Database?"
     a: "Yes. The free offer gives each database 100,000 vCore seconds, 32 GB of data and 32 GB of backup storage per month for the lifetime of the subscription, for up to 10 General Purpose databases per subscription. Free databases pause after 15 minutes of inactivity and have no SLA."
   - q: "How long are Azure SQL Database backups kept?"
@@ -32,7 +32,7 @@ faq:
 
 What is Azure SQL Database? It is Microsoft's fully managed relational database in Azure, a Platform-as-a-Service built on the SQL Server database engine. You create a database, connect your application with the same T-SQL and tools you already know, and Microsoft takes care of the engine, the operating system and the hardware underneath.
 
-This guide covers the decisions a beginner actually has to make: purchasing model, service tier, serverless or provisioned, single database or pool, and which jobs stay with you.
+Below are the decisions a beginner actually has to make: purchasing model, service tier, serverless or provisioned, single database or pool, and which jobs stay with you.
 
 ## What Azure SQL Database is, and what you still manage
 
@@ -51,7 +51,9 @@ Here is who does what:
 
 Patching is generally not noticeable, but only if your application retries transient connection errors.
 
-## vCore or DTU: the two purchasing models
+## vCore or DTU: which purchasing model should you choose?
+
+Microsoft recommends vCore, and so do I for new projects.
 
 **DTU** bundles compute, memory and I/O into one number, sold in three tiers: Basic, Standard and Premium. The catch: Basic, S0, S1 and S2 provide less than one vCore of CPU, and Microsoft recommends S3 or higher for CPU-heavy workloads.
 
@@ -61,7 +63,9 @@ You are not locked in. Converting from DTU to vCore is an online operation, so t
 
 My recommendation: start new projects on vCore. The extra knobs are worth it, and you avoid a later migration just to get serverless or Hybrid Benefit.
 
-## Service tiers compared
+## Which Azure SQL Database service tier do you need?
+
+For most everyday workloads, General Purpose. The table shows when another tier fits.
 
 | Tier | Model | Max storage (single DB) | Availability | Good for |
 |---|---|---|---|---|
