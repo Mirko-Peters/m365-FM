@@ -1,8 +1,8 @@
 ---
 title: "Post-migration checks: a validation list"
 summary: "A post-migration validation list for SharePoint: confirm content, check permissions and sharing, find broken links and rebuilt workflows, and keep the source intact until sign-off."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-10
 topics: [sharepoint-migration, sharepoint-broken-links, sharepoint-permissions]
