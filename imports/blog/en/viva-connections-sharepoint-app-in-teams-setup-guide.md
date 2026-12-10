@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-22
 topics: [viva-connections, teams, sharepoint-home-site]
+video: E4GOJlHB4go
+video_title: "Viva Connections   Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "Microsoft Learn now calls Viva Connections the SharePoint app in Teams. Existing configurations, custom app names and logos keep working."
   - "Home sites are created in the SharePoint admin center under Settings > SharePoint apps > Home sites. Older pages describe a Microsoft 365 admin center console."
