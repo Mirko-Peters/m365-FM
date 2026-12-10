@@ -1,6 +1,6 @@
-# Spreaker-Website-Feld im RSS (2026-12-09 05:04 UTC)
+# Spreaker-Website-Feld im RSS (2026-12-10 05:00 UTC)
 
-Gesetzt laut Protokoll: 6101 · im Feed gleich: 5919 · im Feed anders: 0 · nicht im Feed: 180 · ausstehend (frisch gesetzt, Feed noch nicht erneuert): 2
+Gesetzt laut Protokoll: 6299 · im Feed gleich: 6115 · im Feed anders: 0 · nicht im Feed: 184 · ausstehend (frisch gesetzt, Feed noch nicht erneuert): 0
 
 - 67311542: nicht_im_feed · soll https://www.m365.fm/show/episodes/building-reusable-components-with-power-platform-cli-pac-cli/ · Feed None
 - 67312816: nicht_im_feed · soll https://www.m365.fm/show/episodes/using-microsoft-graph-for-custom-app-integrations/ · Feed None
