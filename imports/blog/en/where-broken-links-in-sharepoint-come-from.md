@@ -1,8 +1,8 @@
 ---
 title: "Where broken links in SharePoint come from"
 summary: "Broken links in SharePoint usually start with an address change, a move or a deleted redirect. Learn where they come from, which embedded links Microsoft says will not update, and how to plan around it."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-11
 topics: [sharepoint-broken-links, sharepoint]
