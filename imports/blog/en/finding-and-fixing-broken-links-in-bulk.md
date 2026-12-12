@@ -1,8 +1,8 @@
 ---
 title: "Finding and fixing broken links in bulk"
 summary: "Broken links in SharePoint usually come from address changes, moves and deleted redirects. This article explains where they hide, what Microsoft documents, and how to plan a bulk fix safely."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-12
 topics: [sharepoint-broken-links, sharepoint-essentials-toolkit, cognillo]
