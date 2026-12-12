@@ -1,6 +1,6 @@
-# Prüfbericht Podpage-Migration (2026-12-11T07:03Z)
+# Prüfbericht Podpage-Migration (2026-12-12T06:58Z)
 
-Geprüft gegen https://www.m365.fm: 3645 frühere Adressen in 161 s.
+Geprüft gegen https://www.m365.fm: 3645 frühere Adressen in 82 s.
 
 | Art | gesamt | genau eine 301 auf 200 | 200 ohne 301 | mehrere 301 | Fehler |
 |---|---|---|---|---|---|
@@ -13,8 +13,5 @@ Geprüft gegen https://www.m365.fm: 3645 frühere Adressen in 161 s.
 
 Antwort auf dub.m365.fm: server=cloudflare, cf-ray=ja
 
-Stichprobe Blog: 49 von 50 Beiträgen ohne Befund.
+Stichprobe Blog: 50 von 50 Beiträgen ohne Befund.
 
-| alter Pfad | Ziel | Befund |
-|---|---|---|
-| /blog/why-is-microsoft-copilot-not-working/ | /community/u/mirko-p/blog/why-is-microsoft-copilot-not-working/ | fremde Bilder: statics.mylandingpages.co |
