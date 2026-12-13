@@ -1,8 +1,8 @@
 ---
 title: "Find and replace text across sites safely"
 summary: "Bulk text replacement in SharePoint can fix outdated names and wording quickly, but it can also overwrite content you meant to keep. Here is how to scope, test and roll back a find and replace across sites."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-13
 topics: [sharepoint, sharepoint-essentials-toolkit, pnp-powershell]
