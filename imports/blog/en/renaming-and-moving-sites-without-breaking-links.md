@@ -1,8 +1,8 @@
 ---
 title: "Renaming and moving sites without breaking links"
 summary: "Renaming or moving a SharePoint site creates a redirect, but embedded URLs in web parts and custom solutions are not updated. Here is what breaks, what stays intact, and how to plan a change safely."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-14
 topics: [sharepoint-broken-links, sharepoint-hub-sites, sharepoint]
