@@ -1,6 +1,6 @@
-# Entitäten: JSON gegen D1 (2026-12-07T07:04Z)
+# Entitäten: JSON gegen D1 (2026-12-14T07:12Z)
 
-JSON-Basis 2420 · D1 live 2470 · in beiden 2420 · nur JSON 0 · nur D1 50
+JSON-Basis 2420 · D1 live 2468 · in beiden 2420 · nur JSON 0 · nur D1 48
 
 **280 Entitäten** weichen ab (letzte live-Fassung: person 245, import/auto 35).
 
