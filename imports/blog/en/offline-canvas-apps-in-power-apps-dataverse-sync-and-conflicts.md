@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-12-01
 topics: [power-apps, canvas-app, dataverse]
+video: OMIzW-2h8PU
+video_title: "Power Apps Offline Mode: How to Keep Working Without Internet"
+video_date: 2026-12-06
 keypoints:
   - "Canvas apps only run offline in the native Power Apps Mobile players on iOS, Android and Windows, not in a browser."
   - "For Dataverse apps, use the built-in offline-first feature. Turn on Can be taken offline for each table and Can be used offline in the app settings."

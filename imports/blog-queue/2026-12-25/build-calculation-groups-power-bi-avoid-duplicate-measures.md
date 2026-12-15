@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-25
 topics: [calculation-groups, dax]
+video: 3ZDarvqyLAU
+video_title: "Stop Copying Measures: Use Power BI Calculation Groups Instead"
+video_date: 2026-12-06
 keypoints:
   - "A calculation group replaces many near-identical measures. Create it in Model view with the Calculation group button, and accept the prompt to discourage implicit measures."
   - "A calculation item is a DAX expression. The first item is typically SELECTEDMEASURE(), a placeholder for the measure the item applies to."
