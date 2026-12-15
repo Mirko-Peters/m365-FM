@@ -82,8 +82,10 @@ def report(out, tot, dirs, files):
         pass
 
 
-def sizes(out=Path(__file__).parent / "docs", warning=900_000_000, limit=980_000_000):
-    """Groesse von docs/ je Verzeichnis; vor dem Pages-Limit warnen und abbrechen."""
+def sizes(out=Path(__file__).parent / "docs", warning=900_000_000, limit=980_000_000, enforce=True):
+    """Groesse von docs/ je Verzeichnis; vor dem Pages-Limit warnen und abbrechen.
+    enforce=False (R2-Vollumzug, PAGES_MODE=fallback): nur warnen - GitHub Pages bekommt dann nicht docs/, sondern den Rueckfall-Satz (tools/pages_fallback.py,
+    eigene Grenzen 250/400 MB). site.yml ruft sizes() im Modus full erneut mit Abbruch auf (Schritt "Modus festlegen")."""
     dirs, files = {}, []
     for f in out.rglob("*"):
         if not f.is_file(): continue
@@ -95,9 +97,12 @@ def sizes(out=Path(__file__).parent / "docs", warning=900_000_000, limit=980_000
     report(out, tot, dirs, files)
     print("docs/ gesamt: %.0f MB" % (tot / 1e6) + " - " + ", ".join(f"{name}: {size / 1e6:.0f} MB" for name, size in sorted(dirs.items(), key=lambda x: x[1], reverse=True)[:12]))
     if tot >= warning:
-        marker = "::error::" if tot >= limit else "::warning::"
+        marker = "::error::" if tot >= limit and enforce else "::warning::"
         print(f"{marker} docs/ umfasst {tot / 1e6:.0f} MB (Warnung ab 900 MB, Abbruch ab 980 MB)")
         print("Groesste Verzeichnisse: " + ", ".join(f"{name}: {size / 1e6:.0f} MB" for name, size in sorted(dirs.items(), key=lambda x: x[1], reverse=True)[:10]))
         print("Groesste Dateien: " + ", ".join(f"{name} ({size / 1e6:.1f} MB)" for size, name in sorted(files, reverse=True)[:10]))
+    if tot >= limit and not enforce:
+        print(f"::warning::docs/ ueber {limit / 1e6:.0f} MB - im Rueckfall-Modus kein Abbruch (GitHub Pages bekommt nur den Rueckfall-Satz)"); return tot
     if tot >= limit:
         raise SystemExit(f"Abbruch: docs/ darf hoechstens 980 MB umfassen (aktuell {tot / 1e6:.0f} MB)")
+    return tot
