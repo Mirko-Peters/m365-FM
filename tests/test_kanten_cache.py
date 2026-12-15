@@ -223,13 +223,16 @@ class R2UploadPurgeTest(unittest.TestCase):
         self.assertEqual(self.run_it([], FakeCF()), 0)
 
     def test_workflow_step_right_after_upload(self):
+        """Purge direkt nach dem Upload. Seit dem R2-Vollumzug (16.12.2026) laeuft der Upload erst NACH den blockierenden Pruefungen und den Teilen-/Service-Bildern:
+        was in den Bucket geht, ist sofort live - nur noch aus einem Bau, der alle Pruefungen bestanden hat."""
         wf = yaml.safe_load((ROOT / ".github" / "workflows" / "site.yml").read_text("utf-8"))
         st = wf["jobs"]["build"]["steps"]
         up = next(i for i, s in enumerate(st) if "tools/r2_pages_upload.py r2out" in s.get("run", ""))
         pu = next(i for i, s in enumerate(st) if "--r2-upload r2-changed.json" in s.get("run", ""))
         self.assertEqual(pu, up + 1); self.assertTrue(st[pu]["continue-on-error"])
-        checks = [i for i, s in enumerate(st) if any(c in s.get("run", "") for c in ("check_schema.py", "check_encoding.py", "check_titles.py"))]
-        self.assertTrue(checks and all(i > pu for i in checks), "vor den blockierenden Pruefungen")
+        checks = [i for i, s in enumerate(st) if any(c in s.get("run", "") for c in ("check_sitemaps.py", "check_redirect_links.py", "check_schema.py", "check_encoding.py", "check_titles.py"))]
+        self.assertEqual(len(checks), 5); self.assertTrue(all(i < up for i in checks), "nach den blockierenden Pruefungen")
+        og = next(i for i, s in enumerate(st) if "tools/r2_og_upload.py" in s.get("run", "")); self.assertLess(og, up, "Teilen-/Service-Bilder vor den Seiten, die sie zeigen")
 
 
 class WorkflowOrderTest(unittest.TestCase):
@@ -244,9 +247,11 @@ class WorkflowOrderTest(unittest.TestCase):
         p1 = next(i for i, s in enumerate(st) if "tools/purge_changed.py .pagehashes" in s.get("run", ""))
         self.assertEqual(st[p1]["env"]["R2_PENDING"], ".pagehashes/r2-pending.json")
         self.assertLess(p1, idx["r2sync"]); self.assertLess(idx["r2sync"], idx["r2purge"]); self.assertLess(idx["r2purge"], idx["r2mark"])
-        self.assertEqual(st[idx["r2purge"]]["if"], "steps.r2sync.outcome == 'success'"); self.assertTrue(st[idx["r2purge"]]["continue-on-error"])
+        # R2-Vollumzug: im Modus fallback spiegelt der Build-Job; Purge und Kennung laufen hier trotzdem (nur auf main)
+        self.assertEqual(st[idx["r2purge"]]["if"], "steps.r2sync.outcome == 'success' || (needs.build.outputs.mode == 'fallback' && github.ref == 'refs/heads/main')")
+        self.assertTrue(st[idx["r2purge"]]["continue-on-error"])
         self.assertIn("--r2 .pagehashes/r2-pending.json .newhashes/page-hashes.json", st[idx["r2purge"]]["run"])
-        self.assertEqual(st[idx["r2mark"]]["if"], "steps.r2sync.outcome == 'success' && steps.r2purge.outcome == 'success'", "Kennung nur nach geleertem R2-Cache")
+        self.assertEqual(st[idx["r2mark"]]["if"], "(steps.r2sync.outcome == 'success' || needs.build.outputs.mode == 'fallback') && steps.r2purge.outcome == 'success'", "Kennung nur nach geleertem R2-Cache")
         self.assertIn("--marker", st[idx["r2mark"]]["run"])
         save = [i for i, s in enumerate(st) if "cache/save" in s.get("uses", "") and s["with"]["path"] == ".pagehashes"]
         self.assertTrue(any(i > idx["r2purge"] for i in save), "geleerte Liste nach dem R2-Purge sichern")

@@ -206,8 +206,11 @@ class SyncTest(Base):
         small = Path(self.tmp.name) / ".pages"; tree(small, {"index.html": "i", "r2-build.txt": "9.1-pfad\n", "pages-fallback.json": "{}"})
         self.assertEqual(run("r2_site_sync", [small], self.denv, self.s3), 1)
         self.assertEqual(self.s3.log, [], "kein put, kein copy_object")
-        self.assertEqual(run("r2_site_sync", ["--marker", small], self.denv, self.s3), 1); self.assertNotIn("pages/r2-build.txt", self.s3.obj, "keine Bau-Kennung")
+        self.assertNotIn("pages/r2-build.txt", self.s3.obj, "keine Bau-Kennung")
         self.assertFalse(any(self.s3.gone(f"pages/p{i}/index.html") for i in range(10)))
+        # Die Kennung allein darf der Deploy-Job im Modus fallback aus dem Rueckfall-Satz setzen (nur diese eine Datei, nichts markiert)
+        self.assertEqual(run("r2_site_sync", ["--marker", small], self.denv, self.s3), 0); self.assertEqual(self.s3.obj["pages/r2-build.txt"]["body"], b"9.1-pfad\n")
+        self.assertEqual([op for op, _k in self.s3.log], ["put"])
 
     def test_guard_counts_source_files_not_r2out_keys(self):
         """10 Dateien in der Quelle, grosse r2out-Liste, 500 eigene Spiegel-Objekte im Bucket: frueher kein Abbruch (500 < 10 + 1000), jetzt schon."""

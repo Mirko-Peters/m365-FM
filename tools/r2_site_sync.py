@@ -56,7 +56,7 @@ def list_keys(s3, bucket):
 
 
 def marker(src):
-    if (src / FALLBACK_MARK).exists(): return fail(f"{src} ist der Rueckfall-Satz ({FALLBACK_MARK}) - Bau-Kennung nur aus docs/")
+    # Auch aus dem Rueckfall-Satz (Modus fallback, Deploy-Job): er enthaelt r2-build.txt; die Kennung schreibt nur diese eine Datei, markiert nichts.
     s3, bucket = client()
     if not s3: return fail("Zugangsdaten fehlen")
     f = src / MARKER
