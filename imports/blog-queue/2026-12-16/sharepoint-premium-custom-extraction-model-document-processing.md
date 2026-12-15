@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-16
 topics: [sharepoint-premium, azure-ai-document-intelligence]
+video: j1VYFR6VE-0
+video_title: "SharePoint Premium: Turning Unstructured Content into AI-Ready Knowledge for Microsoft 365"
+video_date: 2026-10-21
 keypoints:
   - "Pick the model by document type: unstructured for varied text patterns, freeform for PDFs and images without classification, structured for consistent forms."
   - "Structured and freeform models are built with AI Builder. Add at least five example files per collection, tag fields and tables, then train and publish."
