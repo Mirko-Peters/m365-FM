@@ -5,11 +5,12 @@ import time
 from pathlib import Path
 
 R2_EXT = (".html", ".json", ".jsonld", ".xml")   # T32: Bild-URLs auch in Exporten (entities*.json, Register, Sitemaps) auf img.m365.fm
-PAGES_LANGS = ("en", "de")   # Sprachen, deren Seiten in GitHub Pages bleiben
+PAGES_LANGS = ("en", "de")   # Sprachen, deren Seiten in docs/ liegen (im Modus PAGES_MODE=fallback kommt auch docs/ aus R2, s. tools/pages_fallback.py)
 
 
 def r2_only(rel, langs):
-    """Liegt die Datei nur im R2-Bucket (r2out/) statt in GitHub Pages (docs/)? Der Site-Worker liefert sie unter derselben Adresse aus
+    """Liegt die Datei nur im R2-Bucket (r2out/) statt in docs/? (docs/ = GitHub Pages im Modus PAGES_MODE=full; im Modus fallback spiegelt site.yml docs/
+    im Build-Job in den Bucket, GitHub Pages bekommt nur den Rueckfall-Satz, tools/pages_fallback.py - an dieser Regel aendert das nichts.) Der Site-Worker liefert sie unter derselben Adresse aus
     (nach dem 404 von GitHub Pages bzw. mit R2 als Ursprung), indexierbar, mit denselben Sicherheits- und Cache-Headern (SEC, HTML_CC).
     Seit 11.11.2026 (Bau 642: docs/ 993 MB, Grenze 980 MB) gilt das fuer ALLE Seiten (index.html) der Sprachen ausser en/de: Dub-Folgen,
     Tag-/Kategorie-/Lernseiten, Verzeichnis, Events, Profile, Blog- und Folgenlisten usw. (~350 MB; Blog- und Show-Sprachfassungen,

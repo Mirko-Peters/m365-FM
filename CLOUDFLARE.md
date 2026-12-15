@@ -21,6 +21,50 @@ Die Seite liegt auf GitHub Pages. Mit dem Cloudflare-Proxy kommen CDN-Cache, Bil
 - **Kalter Zustand, Seiten nur im Bucket** (seit 24.11.2026): Kennt ein Isolat keine gültige Bau-Kennung (Server-Timing `ready` = `cold`, oder „nicht bereit“ während des Spiegelns), holt der Site-Worker Seiten, die es nur in R2 gibt (`R2_ONLY_PAGE` in `sitewrk/index.js`, Nachbau von `site_size.r2_only`: `/entity/<id>/` aller Sprachen und alle Seiten der Sprachen außer en/de, nicht `/<l>/` selbst), gleich aus dem Bucket (`src=r2direct`) statt erst GitHub Pages (404) und dann den R2-Rückfall. Cache-Schlüssel wie der Rückfall (`/__r2c<pfad>`, Schritt 1 von `tools/purge_changed.py` leert ihn nach dem Deploy), nie `/__r2f`. Fehlt die Seite im Bucket, geht es wie bisher über GitHub Pages. **Messung:** Workers Logs sind an (`[observability]` in `sitewrk/wrangler.toml`); je Seitenaufruf dieser Pfade schreibt der Worker eine JSON-Zeile `{"m":"r2page", p, src, ready, st, cache, edge, r2, origin, rdy, rmap, rmapsrc, w, colo, country}` (ohne Query, IP oder User-Agent), seit 8.12.2026 für alle anderen Seiten dieselbe Zeile mit `"m":"page"` (`logPage`). Abfrage im Dashboard: siehe „Messzeilen des Site-Workers auswerten“ unten. Tests: `sitewrk/test/r2cold.test.mjs`, `sitewrk/test/pagelog.test.mjs`.
 - `/show/redirects.json` – Weiterleitungsliste für den Umzug von www.m365.fm.
 
+## Vollumzug nach R2 und Notfall-Rückfall (seit 16.12.2026)
+
+Anlass: `docs/` wuchs in einer Woche von 756 auf 884 MB (GitHub-Pages-Grenze 980 MB). Mirko am 15.12.2026: „alles umziehen“. Ziel: Der Site-Worker liefert alles außer Bildern aus dem R2-Bucket, GitHub Pages hält nur noch einen kleinen **Rückfall-Satz**.
+
+**Bausteine**
+- `site_size.DATA_RX` (Schritt 1): `i18n-units/<art>/<sprache>.json` und `i18n-stale.json` (~85 MB) liegen nur noch in `r2out/`. Gleiche Regel in `sitewrk/index.js` (`DATA_R2`), `tools/r2_pages_upload.py` und `tools/page_hashes.py`. Rückweg: `OVR.publish(OUT)` in `generate_site.py`.
+- `R2_ALL` im Site-Worker (`sitewrk/index.js`, `r2All`): bei `"1"` (und `R2_PRIMARY = "1"`) kommen alle Seiten und Dateien ohne Bau-Kennung aus dem Bucket. Auch Spiegel-Objekte (`src=docs`) gelten. Kanten-Cache `/__r2f<pfad>`, Server-Timing `ready="all"`. Ausnahmen: Bilder, `/r2-build.txt`, Suchindex. Range auf Dateien liefert die ganze Datei (200). Was im Bucket fehlt oder `gone=1` trägt, geht durch die 404-Kette wie bisher (englisches Original, Einladung, Live-Profil, Events). Merker `x-m365-r2all: 1` auf `/` und `/sitemap.xml`.
+- Lesefehler (gilt immer, auch ohne `R2_ALL`): Wirft die Bindung beim Lesen, merkt der Worker das **nicht** mehr 600 s als „fehlt“. Liefert GitHub Pages dann ein 404, gibt es mit `R2_OUTAGE_503 = "1"` eine **503** mit `Retry-After: 300`, `noindex`, `no-store` und der Wartungsseite `/wartung/` (aus GitHub Pages; sonst ein kurzer eingebauter Text). Dateien bekommen eine 503 als Text.
+- Rückfall-Satz (`tools/pages_fallback.py`, Zusätze in `data/pages_fallback.json`): CNAME, `.nojekyll`, robots, ads.txt, IndexNow-Schlüssel, `r2-build.txt`, `build-size.json`, `.well-known/**`, `sitemap.xml` und die en/de-Sitemaps, Startseiten (`/`, `/<l>/`), 404, `/wartung/`, Feeds (`feed.xml`, `<l>/feed.xml`), `llms.txt`, `sw.js`, `assets/**`, alle Bilder und die Dateien, die Worker direkt bei GitHub Pages holen (`show/redirects.json`, `episodes.json`, `entities*.json`, `translation-status.json`, `sponsors.json`, `spreaker-urls.json`, `live.json`, `m365con_program*.json`, `show-notes/<l>.json`, `blog-content/index.json`, `topics.json`, `quotes.json`, `speakers.json`, `articles.json`, `ui_js_en.json`), dazu `openapi.json`, `agent.json`, `llms-entities.txt`. Warnung ab 250 MB, Abbruch ab 400 MB, Abbruch bei fehlender Pflichtdatei. Merker `pages-fallback.json`.
+- **Regel:** Ein neuer direkter Abruf der Website durch einen Worker (`fetch(env.SITE …)` im Community-Worker, `fetch("https://www.m365.fm/…")` im Site-Worker) braucht einen Eintrag im Rückfall-Satz. Solche Abrufe laufen an keinem Worker vorbei durch R2. `tests/test_pages_fallback.py` (Wächter) wird sonst rot. Ausnahme: Dateien nur in `r2out/`, die über `siteFetch` gelesen werden.
+- `site.yml`: Repo-Variable `PAGES_MODE` (Standard `full`). Der Schritt „Modus festlegen“ wählt `fallback` nur, wenn drei Dinge zutreffen: die Variable steht auf `fallback`, der Bau läuft auf main, und `/sitemap.xml` trägt den Merker `x-m365-r2all: 1`. Sonst gilt `full` mit der 980-MB-Grenze. Im Modus `fallback` laufen diese Schritte anders:
+  - Der Build-Job spiegelt das **volle** `docs/` vor dem Deploy in den Bucket (blockierend) und leert danach `/__r2f`.
+  - GitHub Pages bekommt nur `.pages`.
+  - Der Deploy-Job prüft den Merker, spiegelt nicht, leert `R2_PENDING` und setzt die Bau-Kennung.
+
+  Jeder Bau vermisst den Satz mit `--plan` und schreibt das Ergebnis in die Step-Summary. Der r2out-Upload läuft seit diesem Umbau erst nach allen blockierenden Prüfungen.
+
+**Wege**
+| Zustand | Was passiert |
+|---|---|
+| kalt (neues Isolat) | `R2_ALL`: sofort aus R2, keine Kennung nötig (vorher `ready=cold` → GitHub Pages bzw. `r2direct`) |
+| bereit | aus dem Kanten-Cache `/__r2f`, sonst eine R2-Lesung |
+| R2 fehlt ein Objekt | GitHub Pages (im Modus `fallback` nur der Satz), danach die 404-Kette |
+| R2-Ausfall | Rückfall-Satz aus GitHub Pages, gecachte Antworten unter `/__r2f` bis zu 1 Tag (`R2_EDGE_TTL`), alles andere 503 mit Wartungsseite |
+
+**Schalter (nichts wird gelöscht)**
+| Schalter | Wo | Wirkung |
+|---|---|---|
+| `R2_ALL` | `sitewrk/wrangler.toml` | `"1"` = alles aus R2; `"0"` = Bau-Kennung wie bisher (Notschalter, Merge + `sitewrk.yml`, ~2 min) |
+| `R2_OUTAGE_503` | `sitewrk/wrangler.toml` | `"1"` = 503 bei Lesefehler; `"0"` = 404 wie früher |
+| `PAGES_MODE` | Repo-Variable | `fallback` = GitHub Pages nur Rückfall-Satz; `full` (oder leer) = ganzes `docs/` ab dem nächsten Bau |
+| `R2_TOMBSTONE_FORCE` | Umgebung von `tools/r2_site_sync.py` | bewusst viele Markierungen zulassen (sonst Abbruch, wenn mehr markiert würde, als die Quelle Dateien hat) |
+| `SITEMAP_WORKER_CHECK` | Repo-Variable | `0` = Prüfung der Sitemap-/Export-Merker aus; die `x-m365-r2all`-Prüfung im Modus `fallback` bleibt |
+
+**Reihenfolge beim Einschalten:**
+1. PR mit `R2_ALL = "0"` mergen (`sitewrk.yml`).
+2. Eigener kleiner PR `R2_ALL = "1"`. Stichproben: `curl -sI https://www.m365.fm/de/` zeigt `server-timing: src;desc="r2", ready;desc="all"`, und `/sitemap.xml` trägt `x-m365-r2all: 1`.
+3. Erst danach `PAGES_MODE=fallback` setzen. Das tut Mirko selbst, oder Claude nach seiner ausdrücklichen Freigabe. Die Variable wirkt ab dem nächsten Bau.
+
+**Rückweg:**
+- `PAGES_MODE=full`: Der nächste Bau veröffentlicht wieder das volle `docs/`. Dank Schritt 1 bleibt es unter 980 MB.
+- `R2_ALL = "0"` allein genügt im Modus `fallback` nicht. GitHub Pages hat dann nur den Satz, und die Bau-Kennung passt zwar, aber erst ein voller Bau stellt alles wieder her. Deshalb beides zusammen.
+- Bau-Kennung ohne Treffer: Der Worker fällt auf GitHub Pages zurück.
+
 ## Messzeilen des Site-Workers (seit 8.12.2026)
 Freigabe Mirko 8.12.2026 (Ladezeiten-Check, Vorschlag 3). Der Site-Worker schreibt für **jede Seitenantwort des Hauptwegs** (`src` = `r2`, `r2direct`, `r2fallback` oder `pages`, auch 404-Seiten von GitHub Pages) eine JSON-Zeile in die Workers Logs (`logPage` in `sitewrk/index.js`). Keine Zeile für Dateien (CSS, Bilder, Exporte), Weiterleitungen, `partner`/`admin`/`profile`, BYOD und Staging. Das Verhalten der Antworten bleibt gleich; neu sind nur die Zeile und zwei Server-Timing-Einträge.
 
