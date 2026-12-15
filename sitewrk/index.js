@@ -42,7 +42,7 @@ function notModified(request, etag, lastMod) {
 // Seite aus dem R2-Bucket (pages/<pfad>/index.html) mit Kanten-Cache; null, wenn es sie dort nicht gibt (auch das wird kurz gemerkt).
 // /a/index.html gilt wie /a/ (wie GitHub Pages). Schluessel im Bucket sind UTF-8 (z. B. pages/ru/tag/облако/index.html), die Adresse kommt
 // prozent-kodiert: fuer den Bucket dekodieren, der Cache-Schluessel bleibt kodiert (tools/purge_changed.py leert kodierte Adressen).
-// st (optional): st.err = true bei einem Lesefehler des Buckets (dann kein Fehlen-Merker, s. R2_ALL). all: Vollumzug (r2All) - Spiegel-Objekte (src=docs) gelten,
+// st (optional): st.err = true bei einem Lesefehler des Buckets (dann kein Fehlen-Merker, s. R2_ALL). all: Vollumzug (r2All) oder Rueckfall-Modus (pagesFallback) - Spiegel-Objekte (src=docs) gelten,
 // weil GitHub Pages dann nur noch den Rueckfall-Satz hat (dort 404 heisst nicht mehr "wirklich weg").
 async function r2Page(request, env, ctx, url, p, st = {}, all = false) {
   const d = p.replace(/\/index\.html$/i, "/");
@@ -854,18 +854,36 @@ export async function withPreload(request, env, res) {
 // Bilder (Polish), /r2-build.txt, der Suchindex (eigener Weg). Range auf Dateien: ganze Datei mit 200 (erlaubt; GitHub Pages hat sie im Rueckfall-Modus nicht).
 // Fehlt ein Objekt (oder gone=1): GitHub Pages und danach die 404-Kette wie bisher (LANG_EP, Einladung, Live-Profil, Events). Pfade ohne "/" und ohne Endung:
 // GitHub Pages bzw. danach r2Page mit 301 auf "/" (Kettenschritt nach dem 404).
-// Notschalter: R2_ALL="0" (sitewrk/wrangler.toml) - dann wieder Bau-Kennung (R2_PRIMARY) bzw. GitHub Pages; im Rueckfall-Modus nur zusammen mit PAGES_MODE=full.
+// Notschalter: R2_ALL="0" (sitewrk/wrangler.toml) - dann wieder Bau-Kennung (R2_PRIMARY). Im Rueckfall-Modus (GitHub Pages nur Rueckfall-Satz) nur sicher,
+// solange PAGES_FALLBACK="1" bleibt (s. pagesFallback): sonst kaemen kalte Isolate und gescheiterte Kennungs-Pruefungen bei GitHub Pages an (404).
 export const r2All = (env) => !!env && env.R2_ALL === "1" && env.R2_PRIMARY === "1" && !!env.PAGES;
 export const ALL_BUILD = "all-pfad";
-// Merker fuer den Seitenbau (site.yml): diese Worker-Fassung liefert alles aus R2. Erst dann darf der Bau GitHub Pages auf den Rueckfall-Satz verkleinern.
+// Gegenpruefung 15.12.2026: "src=docs gilt" ist von "ohne Bau-Kennung" getrennt. PAGES_FALLBACK="1" (und R2_PRIMARY="1", Bindung PAGES) heisst: GitHub Pages haelt
+// (bald) nur den Rueckfall-Satz, ein 404 dort heisst nicht mehr "wirklich weg". Dann gelten Spiegel-Objekte (src=docs) auch ohne R2_ALL - im kalten Zustand,
+// waehrend des Spiegelns und wenn die Kennungs-Pruefung scheitert: nach dem 404 von GitHub Pages holt der Worker jede Adresse mit Schluessel im Bucket ueber
+// r2First mit Pfad-Schluessel /__r2f (wie R2_ALL; tools/purge_changed.py --r2 leert ihn), gone=1 bleibt weg. Mit gueltiger Kennung bleibt alles wie mit R2_PRIMARY.
+// So ist R2_ALL="0" auch im Rueckfall-Modus ein sicherer Notschalter (Bau-Kennungs-Modus, kein 404 fuer Seiten ausserhalb des Satzes).
+// PAGES_FALLBACK erst auf "0", wenn GitHub Pages wieder das volle docs/ hat (PAGES_MODE=full und ein voller Bau veroeffentlicht).
+export const pagesFallback = (env) => !!env && env.PAGES_FALLBACK === "1" && env.R2_PRIMARY === "1" && !!env.PAGES;
+// Merker fuer den Seitenbau (site.yml, Schritt "Modus festlegen"): x-m365-r2all: 1 = diese Worker-Fassung liefert alles aus R2 (ohne Bau-Kennung);
+// x-m365-pages-fallback: 1 = sie kommt mit einem GitHub Pages aus, das nur den Rueckfall-Satz hat. Erst mit dem zweiten darf der Bau GitHub Pages verkleinern;
+// mit einem der beiden spiegelt er docs/ vor dem Deploy und blockierend (R2 ist dann massgeblich).
 const R2ALL_MARK = new Set(["/", "/sitemap.xml"]);
 function markR2All(request, env, res) {
-  if (!res || !r2All(env)) return res;
+  const a = r2All(env), f = pagesFallback(env);
+  if (!res || !(a || f)) return res;
   let u; try { u = new URL(request.url); } catch { return res; }
   if (!WWW_HOSTS.has(u.hostname) || request.headers.has("x-partner-rewrite") || !R2ALL_MARK.has(u.pathname)) return res;   // nur www.m365.fm selbst (nicht partner/admin/profile)
-  try { res.headers.set("x-m365-r2all", "1"); return res; } catch { /* unveraenderliche Kopfzeilen (Response.redirect) */ }
-  const h = new Headers(res.headers); h.set("x-m365-r2all", "1");
+  const set = (h) => { if (a) h.set("x-m365-r2all", "1"); if (f) h.set("x-m365-pages-fallback", "1"); };
+  try { set(res.headers); return res; } catch { /* unveraenderliche Kopfzeilen (Response.redirect) */ }
+  const h = new Headers(res.headers); set(h);
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+// Range auf Dateien aus R2: ganze Datei mit 200 (Range und If-Range weg; erlaubt, GitHub Pages hat die Datei im Rueckfall-Modus nicht)
+function noRange(request, page) {
+  if (page || !request.headers.has("range")) return request;
+  const hh = new Headers(request.headers); hh.delete("range"); hh.delete("if-range");
+  return new Request(request.url, { method: request.method, headers: hh });
 }
 // R2 nicht lesbar (Lesefehler der Bindung) und GitHub Pages hat die Adresse nicht (404): mit R2_OUTAGE_503="1" eine 503 mit Retry-After statt eines 404 (das
 // Suchmaschinen als "weg" werten). HTML: Wartungsseite /wartung/ aus GitHub Pages (Rueckfall-Satz), sonst ein kurzer Text; Dateien: Text. noindex, no-store.
@@ -948,7 +966,9 @@ const site = {
     // ready = mem/cache/cold (Herkunft der Bau-Kennung, s. r2Ready) oder off (R2 zuerst nicht moeglich: Notschalter, Methode, Pfad); Dauern in ms
     let ready = "off", r2miss = false, r2tried = false;
     const io = {};   // io.err: ein Lesefehler des Buckets in dieser Anfrage (r2First, r2Page, r2File, Suchindex) - s. outage
-    const all = r2All(env);   // Vollumzug (R2_ALL): alles ausser Bildern aus R2, ohne Bau-Kennung   // r2miss: R2 zuerst mit gueltiger Bau-Kennung fand das Objekt nicht; r2tried: R2-only-Seite schon direkt gefragt -> die R2-Rueckfaelle nach dem 404 lesen es nicht noch einmal
+    const all = r2All(env);   // Vollumzug (R2_ALL): alles ausser Bildern aus R2, ohne Bau-Kennung
+    const fb = !all && pagesFallback(env), docsOk = all || fb;   // PAGES_FALLBACK ohne R2_ALL: Spiegel-Objekte gelten nach dem 404 von GitHub Pages (s. pagesFallback)
+    // r2miss: R2 zuerst mit gueltiger Bau-Kennung fand das Objekt nicht; r2tried: R2-only-Seite schon direkt gefragt -> die R2-Rueckfaelle nach dem 404 lesen es nicht noch einmal
     const r2only = page && R2_ONLY_PAGE.test(p);   // nur im Bucket (s. R2_ONLY_PAGE): im kalten Zustand gleich aus R2, Messzeile im Log
     const r2file = !page && r2OnlyFile(p);   // Datei nur im Bucket (s. r2OnlyFile): im kalten Zustand gleich aus R2
     meas.page = page; meas.r2only = r2only; meas.p = p;   // Messung (logPage): src/ready/Dauern werden unten am jeweiligen Weg gesetzt
@@ -959,9 +979,7 @@ const site = {
         // Vollumzug (R2_ALL): ohne Bau-Kennung, Pfad-Schluessel /__r2f; Range auf Dateien gilt als ganze Datei (rq ohne Range, 200)
         ready = "all"; meas.rdy = 0;
         const t0 = Date.now(), st = {};
-        let rq2 = rq;
-        if (!page && request.headers.has("range")) { const hh = new Headers(request.headers); hh.delete("range"); hh.delete("if-range"); rq2 = new Request(request.url, { method: request.method, headers: hh }); }
-        const r2 = await r2First(rq2, env, ctx, url, p, key, ALL_BUILD, st);
+        const r2 = await r2First(noRange(rq, page), env, ctx, url, p, key, ALL_BUILD, st);
         const d = Date.now() - t0, zc = st.zc ? `, zc;desc="${st.zc}"` : "";
         if (r2) { r2.headers.set("server-timing", `src;desc="r2", ready;desc="all", r2;dur=${d}${zc}`); Object.assign(meas, { src: "r2", ready, r2: d }); return r2; }
         r2miss = !!st.miss; if (st.err) io.err = true;
@@ -978,13 +996,13 @@ const site = {
         } else if (r2only) {
           // Keine gueltige Kennung (cold oder "nicht bereit"): R2-only-Seite gleich aus dem Bucket statt GitHub Pages (404) -> R2-Rueckfall.
           // r2Page mit dem Schluessel /__r2c<pfad> wie der Rueckfall (geleert in Schritt 1 nach dem Deploy), nie /__r2f. null: weiter wie bisher.
-          const t0 = Date.now(), r2 = await r2Page(rq, env, ctx, url, p, io), d = Date.now() - t0;
+          const t0 = Date.now(), r2 = await r2Page(rq, env, ctx, url, p, io, docsOk), d = Date.now() - t0;
           r2tried = !io.err;   // nach einem Lesefehler versucht es der Rueckfall nach dem 404 noch einmal
           if (r2) { r2.headers.set("server-timing", `src;desc="r2direct", ready;desc="${ready}", r2;dur=${d}`); Object.assign(meas, { src: "r2direct", ready, r2: d }); return r2; }
         } else if (r2file) {
           // Ebenso Dateien nur im Bucket (Sitemaps ausser en/de, Exporte, Transkripte): gleich r2File (dieselbe gone/src-Pruefung wie der Rueckfall);
           // null -> GitHub Pages wie bisher, ohne den Bucket nach dem 404 noch einmal zu lesen
-          const t0 = Date.now(), r2 = await r2File(rq, env, p, io), d = Date.now() - t0;
+          const t0 = Date.now(), r2 = await r2File(rq, env, p, io, docsOk), d = Date.now() - t0;
           r2tried = !io.err;
           if (r2) { r2.headers.set("server-timing", `src;desc="r2direct", ready;desc="${ready}", r2;dur=${d}`); return r2; }
         }
@@ -1014,10 +1032,25 @@ const site = {
       const to = (await redirectMap(meas))[p.replace(/\/+$/, "")];
       if (to) return redirect(request, url.origin, (await finalTarget(to, migrated, meas)) || to, url.search);
     }
+    // Rueckfall-Modus ohne R2_ALL (PAGES_FALLBACK="1", s. pagesFallback): GitHub Pages hat nur den Rueckfall-Satz, ein 404 dort heisst nicht "weg". Jede Adresse
+    // mit Schluessel im Bucket (Seiten und Dateien, keine Bilder) wie bei R2_ALL ueber r2First mit Pfad-Schluessel /__r2f; Spiegel-Objekte gelten, gone=1 nicht.
+    // Fehlt sie dort (oder gone=1): weiter durch die Kette wie bisher, ohne den Bucket noch einmal zu lesen (r2miss). Lesefehler: io.err (s. outage).
+    if (res.status === 404 && fb && !r2miss && !r2tried && !isImg && (request.method === "GET" || request.method === "HEAD")) {
+      let dp = p; try { dp = decodeURIComponent(p); } catch { /* ungueltige Kodierung: wie angefragt */ }
+      const key = r2Key(dp);
+      if (key) {
+        const t1 = Date.now(), st = {}, r2 = await r2First(noRange(rq, page), env, ctx, url, p, key, ALL_BUILD, st), d = Date.now() - t1;
+        if (r2) {
+          if (page) { r2.headers.set("server-timing", `src;desc="r2fallback", ready;desc="${ready}", origin;dur=${tOrigin}, r2;dur=${d}`); Object.assign(meas, { src: "r2fallback", ready, r2: d, origin: tOrigin }); }
+          return r2;
+        }
+        if (st.err) io.err = true; else if (st.miss) r2miss = true;
+      }
+    }
     // Sitemap, Datenexport oder Transkript aus dem R2-Bucket (pages/<datei>, s. r2File) - nicht, wenn R2 zuerst das Objekt mit gueltiger Kennung schon
     // vermisst hat oder es im kalten Zustand schon direkt gefragt wurde (r2tried)
     if (res.status === 404 && env.PAGES && !r2miss && !r2tried && r2OnlyFile(p) && (request.method === "GET" || request.method === "HEAD")) {
-      const r2 = await r2File(rq, env, p, io, all);
+      const r2 = await r2File(rq, env, p, io, docsOk);
       if (r2) return r2;
     }
     // Gehashte Stylesheets und Skripte (HASHED): der Seitenbau legt sie auch in r2out/ ab. r2out-Seiten gehen im Build-Job vor dem Deploy live und
@@ -1032,7 +1065,7 @@ const site = {
     // nicht schon mit gueltiger Bau-Kennung vermisst hat bzw. die R2-only-Seite nicht schon direkt gefragt wurde (sonst zwei R2-Lesungen je echtem 404).
     // Die Weiterleitung LANG_EP bleibt in allen Faellen.
     if (res.status === 404 && env.PAGES && !IMG.test(p) && isHtmlPath(p) && (request.method === "GET" || request.method === "HEAD")) {
-      const t1 = Date.now(), r2 = r2miss || r2tried ? null : await r2Page(rq, env, ctx, url, p, io, all), d = Date.now() - t1;
+      const t1 = Date.now(), r2 = r2miss || r2tried ? null : await r2Page(rq, env, ctx, url, p, io, docsOk), d = Date.now() - t1;
       if (r2 && page) r2.headers.set("server-timing", `src;desc="r2fallback", ready;desc="${ready}", origin;dur=${tOrigin}, r2;dur=${d}`);
       if (r2 && page) Object.assign(meas, { src: "r2fallback", ready, r2: d, origin: tOrigin });
       if (r2 && !p.endsWith("/") && !/\.[a-z0-9]{1,8}$/i.test(p)) return new Response(null, { status: 301, headers: { ...SEC, location: url.origin + p + "/" + url.search, "cache-control": "public, max-age=600" } });   // wie GitHub Pages: Verzeichnis ohne "/" -> 301 auf "/"

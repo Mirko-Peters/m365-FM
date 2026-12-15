@@ -13,7 +13,8 @@ bekommt dann nicht mehr das ganze docs/ (884 MB am 9.12.2026, Grenze 980 MB), so
 Nicht im Satz: alle anderen Seiten, Register, Exporte, i18n-units - die kommen aus R2 (der Spiegel laeuft im Rueckfall-Modus im Build-Job VOR dem Deploy).
 
 Aufruf:  python tools/pages_fallback.py <docs> <ziel> [--plan]
-  --plan: nur vermessen (je Gruppe Dateien und MB, Step-Summary), nichts schreiben; laeuft in jedem Bau, auch im Modus full.
+  --plan: nur vermessen (je Gruppe Dateien und MB, Step-Summary), nichts schreiben; laeuft in jedem Bau, auch im Modus full. Meldet dazu die Groesse von
+          docs/ gegen die 980-MB-Grenze von GitHub Pages (Rueckweg PAGES_MODE=full, s. rueckweg) - Warnung, wenn weniger als RESERVE_WARN Luft bleibt.
   sonst:  Satz nach <ziel> kopieren (Ziel muss leer sein oder fehlen) und den Merker pages-fallback.json schreiben (Gruppen, Zahlen, Bytes). Der Merker
           verhindert, dass jemand <ziel> versehentlich mit tools/r2_site_sync.py spiegelt (Massenmarkierung, dort Abbruch).
 Ende 1: Pflichtdatei fehlt, Ziel nicht leer, oder Satz ueber HARD (400 MB). Warnung ab WARN (250 MB)."""
@@ -23,6 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MARK = "pages-fallback.json"
 WARN, HARD = 250_000_000, 400_000_000
+# Rueckweg PAGES_MODE=full (Gegenpruefung 15.12.2026): nur moeglich, solange docs/ unter der Grenze von site_size.sizes liegt. docs/ wuchs zuletzt um 60-130 MB
+# pro Woche (756 -> 812 -> 884 MB): unter RESERVE_WARN Luft ist der Rueckweg in etwa ein bis zwei Wochen weg.
+FULL_LIMIT, RESERVE_WARN = 980_000_000, 150_000_000
 EXTRA = ROOT / "data" / "pages_fallback.json"
 IMG = re.compile(r"\.(png|jpe?g|gif|webp|avif|svg|ico)$", re.I)   # wie sitewrk/index.js IMG und tools/page_hashes.IMG
 INDEXNOW = re.compile(r"^[0-9a-f]{32}\.txt$")   # Schluesseldatei (generate_site.INDEXNOW_KEY)
@@ -76,15 +80,27 @@ def group(rel, ex=None):
 keep = lambda rel, ex=None: bool(group(rel, ex))
 
 
-def plan(src):
-    """{gruppe: [(rel, bytes)]} und die Zahl aller Dateien in src."""
+def plan(src, tops=None):
+    """{gruppe: [(rel, bytes)]} und die Zahl aller Dateien in src. tops (dict, optional): Bytes je oberstem Verzeichnis von src (fuer rueckweg)."""
     ex = extra(); out = {g: [] for g in GROUPS}; total = 0
     for f in sorted(src.rglob("*")):
         if not f.is_file(): continue
-        total += 1; rel = f.relative_to(src).as_posix()
+        total += 1; rel = f.relative_to(src).as_posix(); n = f.stat().st_size
+        if tops is not None: t = rel.split("/", 1)[0]; tops[t] = tops.get(t, 0) + n
         g = group(rel, ex)
-        if g: out[g].append((rel, f.stat().st_size))
+        if g: out[g].append((rel, n))
     return out, total
+
+
+def rueckweg(tops, limit=FULL_LIMIT, warn=RESERVE_WARN):
+    """Zeilen zum Rueckweg PAGES_MODE=full: docs/ gesamt gegen die Grenze, Luft, Anteil community/ (Variante ohne community/). (Zeilen, Warnung oder "")."""
+    tot = sum(tops.values()); rest = limit - tot; com = tops.get("community", 0)
+    lines = [f"- Rueckweg PAGES_MODE=full: docs/ {tot / 1e6:.0f} MB von {limit / 1e6:.0f} MB, Luft {rest / 1e6:.0f} MB",
+             f"- davon community/ {com / 1e6:.0f} MB (ohne community/: {(tot - com) / 1e6:.0f} MB)"]
+    if rest <= 0: w = f"Rueckweg PAGES_MODE=full abgelaufen: docs/ {tot / 1e6:.0f} MB ueber {limit / 1e6:.0f} MB - ein Bau im Modus full bliebe stehen"
+    elif rest < warn: w = f"Rueckweg PAGES_MODE=full laeuft bald ab: nur noch {rest / 1e6:.0f} MB Luft bis {limit / 1e6:.0f} MB (Wachstum zuletzt 60-130 MB pro Woche)"
+    else: w = ""
+    return lines, w
 
 
 def missing(sel):
@@ -107,7 +123,8 @@ def main(argv):
     if len(args) != 2: print(__doc__); return 2
     src, dst = Path(args[0]), Path(args[1])
     if not src.is_dir(): print(f"::error::{src} fehlt"); return 1
-    sel, total = plan(src)
+    tops = {}; sel, total = plan(src, tops)
+    rw, rw_warn = rueckweg(tops)
     size = sum(n for v in sel.values() for _r, n in v); count = sum(len(v) for v in sel.values())
     rows = [f"| {g} | {len(sel[g])} | {sum(n for _r, n in sel[g]) / 1e6:.1f} |" for g in GROUPS]
     print(f"Rueckfall-Satz{' (Plan)' if dry else ''}: {count} von {total} Dateien, {size / 1e6:.1f} MB - "
@@ -117,7 +134,9 @@ def main(argv):
     miss = missing(sel)
     summary([f"### Rueckfall-Satz fuer GitHub Pages{' (Messung, --plan)' if dry else ''}", f"- {count} von {total} Dateien aus docs/, {size / 1e6:.1f} MB "
              f"(Warnung ab {WARN / 1e6:.0f} MB, Abbruch ab {HARD / 1e6:.0f} MB)", "", "| Gruppe | Dateien | MB |", "|---|---|---|", *rows, "",
-             f"- fehlende Pflichtdateien: {', '.join(miss) if miss else 'keine'}"])
+             f"- fehlende Pflichtdateien: {', '.join(miss) if miss else 'keine'}", *rw])
+    print(" / ".join(x[2:] for x in rw))
+    if rw_warn: print("::warning::" + rw_warn)
     if size >= WARN: print(f"::warning::Rueckfall-Satz {size / 1e6:.0f} MB (Warnung ab {WARN / 1e6:.0f} MB)")
     if dry:
         if miss: print("::warning::Rueckfall-Satz: Pflichtdateien fehlen (" + ", ".join(miss) + ") - im Modus fallback wuerde der Bau hier abbrechen")

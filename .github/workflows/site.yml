@@ -49,6 +49,9 @@ jobs:
     # R2-Vollumzug (16.12.2026): Modus der Auslieferung dieses Baus (Schritt "Modus festlegen"); der Deploy-Job richtet Spiegel und Pruefung danach aus
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
+      # R2 massgeblich (Gegenpruefung 15.12.2026): "1", wenn der Site-Worker Spiegel-Objekte ohne Bau-Kennung ausliefert (Merker x-m365-r2all oder
+      # x-m365-pages-fallback) oder das nicht feststellbar war - dann spiegelt der Build-Job docs/ vor dem Deploy und blockierend, der Deploy-Job nicht
+      r2auth: ${{ steps.mode.outputs.r2auth }}
     concurrency:
       group: site-build
       cancel-in-progress: false   # der laufende Bau wird fertig und veroeffentlicht; von mehreren wartenden Laeufen behaelt GitHub nur den neuesten.
@@ -445,27 +448,59 @@ jobs:
           pip install -q boto3
           python tools/r2_og_upload.py r2img
       # R2-Vollumzug (16.12.2026): Modus der Auslieferung. fallback nur, wenn die Repo-Variable PAGES_MODE=fallback gesetzt ist, der Bau auf main laeuft UND der
-      # Site-Worker alles aus R2 liefert (Merker x-m365-r2all: 1 auf /sitemap.xml, sitewrk/index.js R2_ALL="1"). Sonst full wie bisher - dann gilt die 980-MB-Grenze
-      # von docs/ hier noch einmal (generate_site.py hat sie bei PAGES_MODE=fallback nur gewarnt). Rueckweg: PAGES_MODE=full (oder Variable loeschen).
+      # Site-Worker mit einem GitHub Pages zurechtkommt, das nur den Rueckfall-Satz hat (Merker x-m365-pages-fallback: 1 auf /sitemap.xml, sitewrk/index.js
+      # PAGES_FALLBACK="1"; seit der Gegenpruefung 15.12.2026 dieser Merker statt x-m365-r2all: mit PAGES_FALLBACK ist R2_ALL="0" ein sicherer Notschalter, die
+      # Bauten laufen dann im Bau-Kennungs-Modus weiter). Sonst full wie bisher - dann gilt die 980-MB-Grenze von docs/ hier noch einmal (generate_site.py hat sie
+      # bei PAGES_MODE=fallback nur gewarnt); darueber bleibt der Bau hier stehen (kein Upload, kein Deploy, Website auf dem letzten Stand, Meldung in der
+      # Zusammenfassung). Rueckweg: PAGES_MODE=full (oder Variable loeschen) - nur solange --plan bzw. build-size.json docs/ unter 980 MB zeigen.
+      # r2auth (Ausgabe, auf main in JEDEM Bau geprueft): "1", wenn der Worker R2 ohne passende Bau-Kennung ausliefert (Merker x-m365-r2all oder
+      # x-m365-pages-fallback) - dann gibt es keinen Schutz ueber die Kennung, und der Spiegel laeuft unten im Build-Job VOR dem Deploy und blockierend, auch im
+      # Modus full. Keine Antwort von www.m365.fm (drei Versuche): ebenfalls "1" (sichere Seite: Spiegel vor dem Deploy), fallback aber nie ohne den Merker.
       - name: Modus festlegen (full = docs/ nach GitHub Pages wie bisher; fallback = nur der Rueckfall-Satz, Rest aus R2)
         id: mode
         env:
           WANT: ${{ vars.PAGES_MODE || 'full' }}
         run: |
-          mode=full
-          if [ "$WANT" = "fallback" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+          mode=full; r2auth=0; seen=""   # seen: "<r2all><pages-fallback>" der letzten Antwort (z. B. "01"), leer = keine Antwort
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
             for i in 1 2 3; do
-              H=$(curl -sSfI --max-time 20 -A "m365fm-actions/1.0 (+https://www.m365.fm)" "https://www.m365.fm/sitemap.xml?r2all-check=${{ github.run_id }}-$i" | tr -d '\r' || true)
-              if printf '%s\n' "$H" | grep -qi '^x-m365-r2all: *1$'; then mode=fallback; break; fi
-              echo "Versuch $i: Merker x-m365-r2all fehlt"; [ "$i" -lt 3 ] && sleep 20
+              if H=$(curl -sSfI --max-time 20 -A "m365fm-actions/1.0 (+https://www.m365.fm)" "https://www.m365.fm/sitemap.xml?r2all-check=${{ github.run_id }}-$i"); then   # ohne Pipe: Status von curl (Standard-Shell ohne pipefail)
+                H=$(printf '%s\n' "$H" | tr -d '\r'); a=0; f=0
+                if printf '%s\n' "$H" | grep -qi '^x-m365-r2all: *1$'; then a=1; fi
+                if printf '%s\n' "$H" | grep -qi '^x-m365-pages-fallback: *1$'; then f=1; fi
+                seen="$a$f"; echo "Versuch $i: x-m365-r2all=$a, x-m365-pages-fallback=$f"
+                if [ "$f" = "1" ] || [ "$WANT" != "fallback" ]; then break; fi   # eindeutige Antwort; nur fuer fallback ohne Merker lohnt das Warten (Worker-Deploy?)
+              else
+                echo "Versuch $i: keine Antwort von www.m365.fm"
+              fi
+              if [ "$i" -lt 3 ]; then sleep 20; fi
             done
-            [ "$mode" = "fallback" ] || echo "::warning::PAGES_MODE=fallback, aber der Site-Worker liefert nicht alles aus R2 (Merker x-m365-r2all fehlt auf /sitemap.xml) - dieser Bau laeuft im Modus full"
+            case "$seen" in
+              "") r2auth=1; echo "::warning::Merker des Site-Workers nicht pruefbar (keine Antwort) - sichere Seite: Spiegel im Build-Job vor dem Deploy (blockierend)";;
+              00) r2auth=0;;
+              *) r2auth=1;;
+            esac
+            if [ "$WANT" = "fallback" ]; then
+              if [ "${seen#?}" = "1" ]; then mode=fallback
+              else echo "::warning::PAGES_MODE=fallback, aber der Site-Worker meldet kein PAGES_FALLBACK (Merker x-m365-pages-fallback fehlt auf /sitemap.xml) - dieser Bau laeuft im Modus full"; fi
+            fi
           elif [ "$WANT" = "fallback" ]; then
             echo "::notice::PAGES_MODE=fallback gilt nur auf main - dieser Bau laeuft im Modus full"
           fi
-          if [ "$mode" = "full" ]; then python3 -c "import site_size; site_size.sizes()"; fi   # Abbruch ueber 980 MB wie bisher
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"; echo "$mode" > pages-mode.txt
-          echo "### Auslieferung: Modus $mode (PAGES_MODE=$WANT)" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Auslieferung: Modus $mode (PAGES_MODE=$WANT, R2 massgeblich: $r2auth, Merker r2all/pages-fallback: ${seen:-keine Antwort})" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$mode" = "full" ] && ! python3 -c "import site_size; site_size.sizes()"; then   # Abbruch ueber 980 MB wie bisher - jetzt mit Meldung
+            {
+              echo "### Bau bleibt stehen: docs/ ueber 980 MB, Modus full nicht moeglich"
+              echo "- Kein r2out-Upload, kein Deploy: GitHub Pages und R2 behalten den letzten Stand, die Website laeuft weiter (alter Stand)."
+              if [ "$WANT" = "fallback" ]; then
+                echo "- Ursache: PAGES_MODE=fallback, aber der Merker x-m365-pages-fallback fehlte (${seen:-keine Antwort}). PAGES_FALLBACK=\"1\" in sitewrk/wrangler.toml und den Deploy von sitewrk.yml pruefen, dann neu bauen."
+              else
+                echo "- Der Rueckweg PAGES_MODE=full ist abgelaufen (docs/ waechst ~60-130 MB pro Woche). PAGES_MODE=fallback setzen (Site-Worker mit PAGES_FALLBACK=\"1\") oder docs/ verkleinern."
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::docs/ ueber 980 MB im Modus full - Bau bleibt stehen (kein Upload, kein Deploy), siehe Zusammenfassung"; exit 1
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"; echo "r2auth=$r2auth" >> "$GITHUB_OUTPUT"; echo "$mode r2auth=$r2auth" > pages-mode.txt
       # Pruefsummenliste der R2-Seiten in einem eigenen Cache: wird direkt nach dem Upload gesichert (auch wenn spaeter eine blockierende Pruefung
       # scheitert oder der Lauf abgebrochen wird). Vorher ging sie dann verloren und der naechste Lauf lud dieselben Seiten noch einmal hoch.
       - name: Pruefsummenliste der R2-Seiten (letzter Stand)
@@ -507,16 +542,19 @@ jobs:
       # R2-Vollumzug, Modus fallback: der Spiegel von docs/ laeuft HIER im Build-Job (vor dem Deploy, blockierend), nicht im Deploy-Job - GitHub Pages bekommt
       # danach nur den Rueckfall-Satz, und der Spiegel sieht so immer das volle docs/ (nie den kleinen Satz: Massenmarkierung ausgeschlossen, dazu die Sicherungen
       # in tools/r2_site_sync.py). Scheitert er, gibt es keinen Deploy: GitHub Pages behaelt den letzten Stand.
-      - name: Pruefsummenliste des R2-Spiegels (letzter Stand, Modus fallback)
-        if: steps.mode.outputs.mode == 'fallback' && github.ref == 'refs/heads/main'
+      # Seit der Gegenpruefung 15.12.2026 ebenso im Modus full, sobald R2 massgeblich ist (r2auth, Merker x-m365-r2all oder x-m365-pages-fallback): ohne passende
+      # Bau-Kennung liefert der Worker sofort, was im Bucket liegt - ein Spiegel erst nach dem Deploy und nicht blockierend liesse geaenderte und entfernte Seiten
+      # (auch geloeschte oder private Profile) bis zum naechsten erfolgreichen Spiegel stehen.
+      - name: Pruefsummenliste des R2-Spiegels (letzter Stand, Modus fallback oder R2 massgeblich)
+        if: (steps.mode.outputs.mode == 'fallback' || steps.mode.outputs.r2auth == '1') && github.ref == 'refs/heads/main'
         uses: actions/cache/restore@v6
         with:
           path: .r2/r2_docs.json
           key: r2docs-${{ github.run_id }}
           restore-keys: r2docs-
-      - name: Website in den R2-Bucket spiegeln (Modus fallback, im Build-Job, blockierend)
+      - name: Website in den R2-Bucket spiegeln (Modus fallback oder R2 massgeblich, im Build-Job vor dem Deploy, blockierend)
         id: r2syncbuild
-        if: steps.mode.outputs.mode == 'fallback' && github.ref == 'refs/heads/main'
+        if: (steps.mode.outputs.mode == 'fallback' || steps.mode.outputs.r2auth == '1') && github.ref == 'refs/heads/main'
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
@@ -528,14 +566,14 @@ jobs:
         run: |
           mkdir -p .r2 && pip install -q boto3
           python tools/r2_site_sync.py docs
-      - name: Pruefsummenliste des R2-Spiegels sichern (Modus fallback)
+      - name: Pruefsummenliste des R2-Spiegels sichern (Modus fallback oder R2 massgeblich)
         if: always() && steps.r2syncbuild.outcome != 'skipped' && hashFiles('.r2/r2_docs.json') != ''
         uses: actions/cache/save@v6
         with:
           path: .r2/r2_docs.json
           key: r2docs-${{ github.run_id }}-${{ github.run_attempt }}-b
       # Mit R2_ALL ist der Spiegel sofort live: /__r2f der geaenderten Adressen gleich leeren (nicht blockierend; der Deploy-Job leert sie mit R2_PENDING noch einmal)
-      - name: R2-Kanten-Cache der gespiegelten Adressen leeren (Modus fallback, nicht blockierend)
+      - name: R2-Kanten-Cache der gespiegelten Adressen leeren (Modus fallback oder R2 massgeblich, nicht blockierend)
         if: always() && steps.r2syncbuild.outcome != 'skipped' && hashFiles('r2-changed-docs.json') != ''
         continue-on-error: true
         env:
@@ -593,18 +631,34 @@ jobs:
       # x-m365-exports: r2 (Exporte) - eine Worker-Fassung nur mit den Sitemaps reicht nicht (20 Versuche im Abstand von 30 s, gut 10 min, dann
       # Abbruch ohne Deploy; GitHub Pages behaelt den alten Stand mit allen Dateien). Der Community-Worker braucht keine neue Fassung: er holt die
       # Register schon mit siteFetch (nach dem 404 von GitHub Pages direkt aus dem Bucket). Notschalter: Repo-Variable SITEMAP_WORKER_CHECK=0.
-      # R2-Vollumzug: im Modus fallback hat GitHub Pages nach diesem Deploy nur noch den Rueckfall-Satz - nur veroeffentlichen, wenn der Site-Worker weiter alles
-      # aus R2 liefert (Merker x-m365-r2all: 1). Gilt unabhaengig von SITEMAP_WORKER_CHECK. Fehlt er (R2_ALL inzwischen "0"): kein Deploy, Pages behaelt den Stand.
-      - name: Site-Worker liefert alles aus R2? (nur Modus fallback, sonst kein Deploy)
+      # R2-Vollumzug: im Modus fallback hat GitHub Pages nach diesem Deploy nur noch den Rueckfall-Satz - nur veroeffentlichen, wenn der Site-Worker damit
+      # zurechtkommt (Merker x-m365-pages-fallback: 1, PAGES_FALLBACK="1"; mit oder ohne R2_ALL). Gilt unabhaengig von SITEMAP_WORKER_CHECK. Fehlt er: kein Deploy,
+      # Pages behaelt den Stand.
+      - name: Site-Worker kommt mit dem Rueckfall-Satz zurecht? (nur Modus fallback, sonst kein Deploy)
         if: needs.build.outputs.mode == 'fallback'
         run: |
           for i in $(seq 1 10); do
             H=$(curl -sSfI --max-time 20 -A "m365fm-actions/1.0 (+https://www.m365.fm)" "https://www.m365.fm/sitemap.xml?r2all-check=${{ github.run_id }}-d$i" | tr -d '\r' || true)
-            if printf '%s\n' "$H" | grep -qi '^x-m365-r2all: *1$'; then echo "Site-Worker liefert alles aus R2"; exit 0; fi
-            echo "Versuch $i: Merker x-m365-r2all fehlt"; [ "$i" -lt 10 ] && sleep 30
+            if printf '%s\n' "$H" | grep -qi '^x-m365-pages-fallback: *1$'; then echo "Site-Worker mit PAGES_FALLBACK ist live"; exit 0; fi
+            echo "Versuch $i: Merker x-m365-pages-fallback fehlt"; [ "$i" -lt 10 ] && sleep 30
           done
-          echo "::error::Modus fallback, aber der Site-Worker liefert nicht alles aus R2 (Merker x-m365-r2all fehlt) - kein Deploy des Rueckfall-Satzes. R2_ALL pruefen oder PAGES_MODE=full setzen und neu bauen."
+          echo "::error::Modus fallback, aber der Site-Worker meldet kein PAGES_FALLBACK (Merker x-m365-pages-fallback fehlt) - kein Deploy des Rueckfall-Satzes. PAGES_FALLBACK in sitewrk/wrangler.toml pruefen oder PAGES_MODE=full setzen und neu bauen."
           exit 1
+      # Modus full ohne R2-Vorrang beim Bau (r2auth=0): wurde R2_ALL oder PAGES_FALLBACK erst WAEHREND des Baus (~3,5 h) eingeschaltet, laeuft der Spiegel unten wie
+      # bisher nach dem Deploy, aber ohne Schutz durch die Bau-Kennung. Dann ist der Lauf bei einem Fehler des Spiegels rot mit der richtigen Meldung (kein
+      # "laeuft weiter ueber GitHub Pages"); der naechste Bau spiegelt ohnehin vor dem Deploy. Nicht blockierend: nur die Meldung haengt davon ab.
+      - name: R2 inzwischen massgeblich? (Merker erneut pruefen, nur Modus full ohne R2-Vorrang)
+        id: r2late
+        if: needs.build.outputs.r2auth != '1' && needs.build.outputs.mode != 'fallback' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          H=$(curl -sSfI --max-time 20 -A "m365fm-actions/1.0 (+https://www.m365.fm)" "https://www.m365.fm/sitemap.xml?r2all-check=${{ github.run_id }}-late" | tr -d '\r' || true)
+          if printf '%s\n' "$H" | grep -qiE '^x-m365-(r2all|pages-fallback): *1$'; then
+            echo "r2auth=1" >> "$GITHUB_OUTPUT"
+            echo "::warning::R2 ist seit diesem Bau massgeblich (R2_ALL/PAGES_FALLBACK eingeschaltet) - der Spiegel laeuft diesmal noch nach dem Deploy"
+          else
+            echo "r2auth=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Site-Worker liefert Sitemaps und Datenexporte aus R2? (sonst kein Deploy)
         if: (vars.SITEMAP_WORKER_CHECK || '1') != '0'   # wie SITE_PUSH_BUILD oben: eine nicht gesetzte Variable ist null, null != '0' waere false
         run: |
@@ -663,21 +717,23 @@ jobs:
       # R2 als Ursprung: die eben veroeffentlichte Website (dasselbe Artefakt wie GitHub Pages) in den Bucket spiegeln - nur hier im Deploy-Job
       # (nur main, Umgebung github-pages), also nie neuer als GitHub Pages und nie von einem anderen Branch. Nichts wird geloescht.
       # Modus fallback (R2-Vollumzug): das Artefakt ist nur der Rueckfall-Satz; gespiegelt hat schon der Build-Job (volles docs/). Hier nur Purge und Kennung.
+      # Ebenso, wenn R2 beim Bau massgeblich war (r2auth=1, Merker x-m365-r2all/x-m365-pages-fallback): Spiegel im Build-Job vor dem Deploy, hier keiner.
       - name: Veroeffentlichte Website holen (GitHub-Pages-Artefakt)
         uses: actions/download-artifact@v8
         with: { name: github-pages, path: .site }
       - name: Artefakt entpacken (fuer Spiegel und Bau-Kennung)
         run: mkdir -p .site/docs && tar -xf .site/artifact.tar -C .site/docs
       - name: Pruefsummenliste des R2-Spiegels (letzter Stand)
-        if: needs.build.outputs.mode != 'fallback'
+        if: needs.build.outputs.mode != 'fallback' && needs.build.outputs.r2auth != '1'
         uses: actions/cache/restore@v6
         with:
           path: .r2/r2_docs.json
           key: r2docs-${{ github.run_id }}
           restore-keys: r2docs-
-      - name: Website in den R2-Bucket spiegeln (R2 als Ursprung; bei Fehlern bleibt GitHub Pages zustaendig)
+      - name: Website in den R2-Bucket spiegeln (R2 als Ursprung; bei Fehlern bleibt GitHub Pages zustaendig, solange R2 nicht massgeblich ist)
         id: r2sync
-        if: github.ref == 'refs/heads/main' && needs.build.outputs.mode != 'fallback'   # fallback: nie den Rueckfall-Satz spiegeln (Massenmarkierung)
+        # fallback: nie den Rueckfall-Satz spiegeln (Massenmarkierung); r2auth=1: schon im Build-Job vor dem Deploy gespiegelt
+        if: github.ref == 'refs/heads/main' && needs.build.outputs.mode != 'fallback' && needs.build.outputs.r2auth != '1'
         continue-on-error: true
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -703,7 +759,7 @@ jobs:
       # danach cacht, ist schon neu. Vor der neuen Kennung liefert R2 nichts aus diesem Bau, es gibt also kein Fenster mit altem Stand aus dem Cache.
       - name: R2-Kanten-Cache der geaenderten Adressen leeren (nach dem Spiegel, vor der Bau-Kennung)
         id: r2purge
-        if: steps.r2sync.outcome == 'success' || (needs.build.outputs.mode == 'fallback' && github.ref == 'refs/heads/main')   # fallback: Spiegel lief im Build-Job
+        if: steps.r2sync.outcome == 'success' || ((needs.build.outputs.mode == 'fallback' || needs.build.outputs.r2auth == '1') && github.ref == 'refs/heads/main')   # Spiegel lief im Build-Job
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -721,7 +777,7 @@ jobs:
       # ueber GitHub Pages; die Adressen bleiben vorgemerkt, der naechste Deploy leert sie und setzt die Kennung.
       - name: Bau-Kennung im Bucket setzen (R2-Spiegel vollstaendig, R2-Kanten-Cache geleert)
         id: r2mark
-        if: (steps.r2sync.outcome == 'success' || needs.build.outputs.mode == 'fallback') && steps.r2purge.outcome == 'success'
+        if: (steps.r2sync.outcome == 'success' || needs.build.outputs.mode == 'fallback' || needs.build.outputs.r2auth == '1') && steps.r2purge.outcome == 'success'
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
@@ -730,13 +786,26 @@ jobs:
         run: |
           pip install -q boto3
           python tools/r2_site_sync.py --marker .site/docs
-      - name: R2-Purge fehlgeschlagen? (Website laeuft weiter ueber GitHub Pages)
+      # Meldungen je nach Lage (Gegenpruefung 15.12.2026): "laeuft weiter ueber GitHub Pages" stimmt nur, solange R2 nicht massgeblich ist (r2auth/r2late).
+      - name: R2-Purge fehlgeschlagen?
         if: steps.r2purge.outcome == 'failure'
+        env:
+          R2AUTH: ${{ (needs.build.outputs.mode == 'fallback' || needs.build.outputs.r2auth == '1' || steps.r2late.outputs.r2auth == '1') && '1' || '0' }}
         run: |
-          echo "::error::R2-Kanten-Cache nicht geleert (Log des Schritts 'R2-Kanten-Cache ... leeren') - Bau-Kennung nicht gesetzt, die Website laeuft ueber GitHub Pages bis zum naechsten Deploy."
+          if [ "$R2AUTH" = "1" ]; then
+            echo "::error::R2-Kanten-Cache nicht geleert (Log des Schritts 'R2-Kanten-Cache ... leeren') - Bau-Kennung nicht gesetzt. R2 ist massgeblich (R2_ALL/PAGES_FALLBACK): Seiten kommen weiter aus dem Bucket (neuer Stand), gecachte Eintraege unter /__r2f koennen bis R2_EDGE_TTL (1 Tag) alt sein. Deploy-Job wiederholen."
+          else
+            echo "::error::R2-Kanten-Cache nicht geleert (Log des Schritts 'R2-Kanten-Cache ... leeren') - Bau-Kennung nicht gesetzt, die Website laeuft ueber GitHub Pages bis zum naechsten Deploy."
+          fi
           exit 1
-      - name: R2-Spiegel fehlgeschlagen? (Website laeuft weiter ueber GitHub Pages)
+      - name: R2-Spiegel fehlgeschlagen?
         if: steps.r2sync.outcome == 'failure'
+        env:
+          R2LATE: ${{ steps.r2late.outputs.r2auth || '0' }}
         run: |
-          echo "::error::R2-Spiegel fehlgeschlagen (Log des Schritts 'Website in den R2-Bucket spiegeln'). GitHub Pages ist aktuell und liefert; R2 wird erst wieder genutzt, wenn ein Spiegel fehlerfrei durchlaeuft."
+          if [ "$R2LATE" = "1" ]; then
+            echo "::error::R2-Spiegel fehlgeschlagen (Log des Schritts 'Website in den R2-Bucket spiegeln'). R2 ist inzwischen massgeblich (R2_ALL/PAGES_FALLBACK): geaenderte und entfernte Seiten koennen aus dem Bucket alt kommen - Deploy-Job sofort wiederholen (oder R2_ALL=\"0\" und PAGES_FALLBACK=\"0\", solange GitHub Pages das volle docs/ hat)."
+          else
+            echo "::error::R2-Spiegel fehlgeschlagen (Log des Schritts 'Website in den R2-Bucket spiegeln'). GitHub Pages ist aktuell und liefert; R2 wird erst wieder genutzt, wenn ein Spiegel fehlerfrei durchlaeuft."
+          fi
           exit 1

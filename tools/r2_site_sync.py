@@ -4,7 +4,8 @@
 Ablauf (Aufruf: python tools/r2_site_sync.py <docs>):
  1. Liste aller Schluessel unter pages/ direkt aus dem Bucket (unabhaengig von Caches) und Entfernt-Liste meta/gone.json.
  2. Hochladen: neu, geaendert (MD5-Manifest R2_MANIFEST), im Bucket fehlend oder als entfernt markiert. Erst Dateien, dann Seiten,
-    Fehlschlaege werden wiederholt. Metadaten src=docs: der alte R2-Rueckfall nach einem 404 liefert diese Spiegel-Objekte nie aus.
+    Fehlschlaege werden wiederholt. Metadaten src=docs: der alte R2-Rueckfall nach einem 404 liefert diese Spiegel-Objekte nie aus (ausser mit
+    R2_ALL oder PAGES_FALLBACK im Site-Worker - dann spiegelt site.yml im Build-Job vor dem Deploy und blockierend, s. u.).
  3. Entfernt markieren - nichts wird geloescht: Schluessel im Bucket, die weder in docs/ noch in r2out/ (R2_KEEP_KEYS, Liste aus dem Bau)
     vorkommen, bekommen Metadaten gone=1, der Inhalt bleibt. So verhaelt sich R2 wie GitHub Pages nach einem Deploy (Umbenennungen,
     geloeschte Entitaeten). Sicherung: mehr Markierungen als Dateien im Bau -> Abbruch (ausser R2_TOMBSTONE_FORCE=1).
@@ -21,6 +22,8 @@ R2-Vollumzug (16.12.2026): im Modus PAGES_MODE=fallback laeuft dieser Spiegel im
 nur den Rueckfall-Satz, tools/pages_fallback.py). Drei Sicherungen gegen eine Massenmarkierung aus dem kleinen Satz: (1) liegt dessen Merker
 pages-fallback.json in der Quelle, Abbruch ohne jede Aenderung; (2) Schranke: mehr Markierungen als Dateien in der Quelle (docs/) -> Abbruch
 (vorher: als docs/ und r2out/ zusammen); (3) site.yml spiegelt im Rueckfall-Modus nicht im Deploy-Job. Bewusster Ausweg: R2_TOMBSTONE_FORCE=1.
+Seit der Gegenpruefung 15.12.2026 ebenso im Modus full, sobald R2 massgeblich ist (Merker x-m365-r2all oder x-m365-pages-fallback, site.yml r2auth):
+ohne passende Bau-Kennung liefert der Worker sofort, was im Bucket liegt - der Spiegel muss vor dem Deploy fertig und fehlerfrei sein.
 Umgebung: R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (GitHub-Secrets); R2_MANIFEST, R2_KEEP_KEYS, R2_CHANGED_OUT, R2_TOMBSTONE_FORCE."""
 import hashlib, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor

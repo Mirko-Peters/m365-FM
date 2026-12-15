@@ -14,7 +14,7 @@ globalThis.fetch = async (req) => {
   if (u.pathname in pagesHas) return new Response(pagesHas[u.pathname], { headers: /\.png$/.test(u.pathname) ? { "content-type": "image/png" } : HTML });
   return new Response("<html>pages 404</html>", { status: 404, headers: HTML });
 };
-const { default: W, __resetR2Ready, r2All, ALL_BUILD, OUTAGE_RETRY } = await import("../index.js");
+const { default: W, __resetR2Ready, r2All, pagesFallback, ALL_BUILD, OUTAGE_RETRY } = await import("../index.js");
 const enc = (t) => new TextEncoder().encode(t).buffer;
 const UP = new Date("2026-12-15T08:00:00Z");
 const obj = (body, ct, meta = {}) => ({ size: body.length, httpEtag: '"r2"', uploaded: UP, httpMetadata: { contentType: ct }, customMetadata: meta, arrayBuffer: async () => enc(body), text: async () => body, get body() { return new Response(body).body; } });
@@ -137,4 +137,51 @@ test("9: Merker x-m365-r2all: 1 auf / und /sitemap.xml (auch HEAD, mit Query), n
   const pa = await run(new Request("https://partner.m365.fm/", { headers: { accept: "text/html" } }), { ...ENV, PARTNER_HOST: "partner.m365.fm" });
   assert.equal(pa.headers.get("x-m365-r2all"), null, "nicht auf partner.m365.fm (Dashboard unter /)");
   const de = await run(req("/", { "accept-language": "de-DE", "user-agent": "Mozilla/5.0" })); assert.equal(de.status, 302, "Sprachwahl unveraendert"); assert.equal(de.headers.get("x-m365-r2all"), "1");
+});
+
+// Gegenpruefung 15.12.2026: "src=docs gilt" getrennt von "ohne Bau-Kennung". PAGES_FALLBACK="1" ohne R2_ALL (Notschalter R2_ALL="0" im Rueckfall-Modus):
+// GitHub Pages hat nur den Rueckfall-Satz; kalte Isolate und eine unpassende Kennung (hier: Bucket b0, GitHub Pages b1) duerfen kein 404 liefern.
+const FB = { ...ENV, R2_ALL: "0", PAGES_FALLBACK: "1" };
+test("10: Schalter PAGES_FALLBACK nur mit R2_PRIMARY=1 und Bindung", () => {
+  assert.equal(pagesFallback(FB), true); assert.equal(pagesFallback({ ...FB, R2_ALL: "1" }), true, "unabhaengig von R2_ALL");
+  assert.equal(pagesFallback({ ...FB, PAGES_FALLBACK: "0" }), false); assert.equal(pagesFallback({ ...FB, R2_PRIMARY: "0" }), false);
+  assert.equal(pagesFallback({ ...FB, PAGES: undefined }), false); assert.equal(pagesFallback({}), false); assert.equal(pagesFallback(null), false);
+});
+test("11: R2_ALL=0 + PAGES_FALLBACK=1, Kennung passt nicht (kalt): Spiegel-Objekte nach dem 404 von GitHub Pages aus R2 (/__r2f), gone=1 und Kette wie bisher", async () => {
+  reset();
+  for (const [p, body] of [["/show/", "<html>r2 show</html>"], ["/de/", "<html>r2 de start</html>"], ["/entity/x/", "<html>r2 entity</html>"]]) {
+    const r = await run(req(p), FB); assert.equal(r.status, 200, p); assert.equal(await r.text(), body, p);
+    assert.doesNotMatch(r.headers.get("server-timing") || "", /ready;desc="all"/, p);
+  }
+  const sh = await run(req("/show/"), FB); assert.match(sh.headers.get("server-timing") || "", /src;desc="r2fallback"/);
+  assert.ok(store.has("https://www.m365.fm/__r2f/show/"), "Pfad-Schluessel /__r2f (purge_changed --r2 leert ihn), nicht /__r2c");
+  const j = await run(req("/episodes.json"), FB); assert.equal(j.status, 200); assert.equal(await j.text(), '{"count":2}', "Datei-Spiegel (src=docs) gilt");
+  const sm = await run(req("/sitemap-en-blog.xml"), FB); assert.equal(sm.status, 200); assert.equal(sm.headers.get("content-type"), "application/xml; charset=utf-8");
+  const rg = await run(req("/assets/big.pdf", { range: "bytes=0-3" }), FB); assert.equal(rg.status, 200); assert.equal(await rg.text(), "%PDF-1.7 ganz", "Range: ganze Datei");
+  const sl = await run(req("/show?x=1"), FB); assert.equal(sl.status, 301); assert.equal(sl.headers.get("location"), "https://www.m365.fm/show/?x=1");
+  const n = gets.filter((k) => k === "pages/weg/index.html").length;
+  const g = await run(req("/weg/"), FB); assert.equal(g.status, 404, "gone=1 bleibt weg");
+  assert.equal(gets.filter((k) => k === "pages/weg/index.html").length, n + 1, "einmal gelesen, kein zweiter Versuch ueber r2Page");
+  const ep = await run(req("/fr/show/episodes/neu-x/"), FB); assert.equal(ep.status, 301, "LANG_EP wie bisher"); assert.equal(ep.headers.get("location"), "https://www.m365.fm/show/episodes/neu-x/");
+  pagesHas["/assets/logo.png"] = "PNG-pages"; const im = await run(req("/assets/logo.png"), FB); assert.equal(await im.text(), "PNG-pages"); assert.ok(!gets.includes("pages/assets/logo.png"), "Bilder nie aus R2");
+  pagesHas["/"] = "<html>pages start</html>"; const st = await run(req("/"), FB); assert.equal(await st.text(), "<html>pages start</html>", "Rueckfall-Satz liefert, was er hat");
+  reset();
+  const old = await run(req("/show/"), { ...FB, PAGES_FALLBACK: "0" }); assert.equal(old.status, 404, "ohne PAGES_FALLBACK (bisher): src=docs nach dem 404 verworfen");
+});
+test("12: Merker x-m365-pages-fallback: 1 auf / und /sitemap.xml mit PAGES_FALLBACK (auch ohne R2_ALL), x-m365-r2all nur mit R2_ALL", async () => {
+  reset(); pagesHas["/"] = "<html>pages start</html>"; pagesHas["/sitemap.xml"] = "<sitemapindex/>";
+  for (const p of ["/", "/sitemap.xml"]) {
+    const a = await run(req(p, {}, "HEAD"), FB); assert.equal(a.headers.get("x-m365-pages-fallback"), "1", p); assert.equal(a.headers.get("x-m365-r2all"), null, p);
+    const b = await run(req(p), { ...FB, R2_ALL: "1" }); assert.equal(b.headers.get("x-m365-pages-fallback"), "1", p); assert.equal(b.headers.get("x-m365-r2all"), "1", p);
+    const c = await run(req(p), ENV); assert.equal(c.headers.get("x-m365-pages-fallback"), null, p + ": nur R2_ALL");
+    const d = await run(req(p), { ...FB, R2_PRIMARY: "0" }); assert.equal(d.headers.get("x-m365-pages-fallback"), null, p);
+  }
+  assert.equal((await run(req("/show/"), FB)).headers.get("x-m365-pages-fallback"), null, "nicht auf anderen Adressen");
+});
+test("13: R2_ALL=0 + PAGES_FALLBACK=1 und Lesefehler: 503 mit Wartungsseite statt 404", async () => {
+  reset(); broken.add("*"); pagesHas["/wartung/"] = "<html>Wartung</html>";
+  const a = await run(req("/show/"), FB); assert.equal(a.status, 503); assert.equal(await a.text(), "<html>Wartung</html>");
+  const b = await run(req("/episodes.json"), FB); assert.equal(b.status, 503);
+  broken.clear();
+  const c = await run(req("/show/"), FB); assert.equal(c.status, 200, "kein Fehlen-Merker nach dem Lesefehler");
 });

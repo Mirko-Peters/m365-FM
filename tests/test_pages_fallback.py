@@ -158,6 +158,19 @@ class ToolTest(unittest.TestCase):
             r = self.run_tool(d / "docs", d / ".pages"); self.assertEqual(r.returncode, 1); self.assertIn("hoechstens 400 MB", r.stdout)
             self.assertFalse((d / ".pages").exists())
 
+    def test_plan_reports_rollback_reserve(self):
+        """Gegenpruefung 15.12.2026: --plan meldet docs/ gegen die 980-MB-Grenze (Rueckweg PAGES_MODE=full) und den Anteil von community/."""
+        import inspect
+        self.assertEqual(PF.FULL_LIMIT, inspect.signature(site_size.sizes).parameters["limit"].default, "dieselbe Grenze wie site_size.sizes")
+        lines, w = PF.rueckweg({"community": 310_000_000, "show": 146_000_000, "de": 97_000_000})
+        self.assertIn("docs/ 553 MB von 980 MB, Luft 427 MB", lines[0]); self.assertIn("community/ 310 MB (ohne community/: 243 MB)", lines[1]); self.assertEqual(w, "")
+        self.assertIn("laeuft bald ab", PF.rueckweg({"community": 880_000_000})[1])
+        self.assertIn("abgelaufen", PF.rueckweg({"community": 990_000_000})[1])
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); tree(d / "docs", {**FULL, "community/big.bin": 900_000_000})
+            r = self.run_tool(d / "docs", d / ".pages", "--plan"); self.assertEqual(r.returncode, 0, "nur Warnung")
+            self.assertIn("::warning::Rueckweg PAGES_MODE=full laeuft bald ab", r.stdout); self.assertIn("Rueckweg PAGES_MODE=full: docs/ 900 MB", r.stdout)
+
 
 class SizesTest(unittest.TestCase):
     def test_enforce_false_only_warns(self):
