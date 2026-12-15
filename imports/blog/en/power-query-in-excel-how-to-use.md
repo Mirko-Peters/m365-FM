@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-12
 topics: [excel, power-query, power-query-m, power-bi-desktop]
+video: XOOmOG-GWfI
+video_title: "Power Query   Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "Power Query in Excel is on the Data tab in the Get & Transform Data group. It connects to data, shapes it and loads it into a worksheet or the Data Model."
   - "Every change you make is recorded as a step in Applied Steps. The original source is not changed, and the steps run again at each refresh."
