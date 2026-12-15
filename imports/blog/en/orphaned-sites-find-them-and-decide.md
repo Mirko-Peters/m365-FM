@@ -1,8 +1,8 @@
 ---
 title: "Orphaned sites: find them and decide"
 summary: "Orphaned SharePoint and Teams sites keep content and permissions after their owners leave. Learn how to find them, decide what to do with each one, and use site lifecycle policies to keep new ones from piling up."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-15
 topics: [orphaned-sites, sharepoint-site-lifecycle]
