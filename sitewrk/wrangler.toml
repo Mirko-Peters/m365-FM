@@ -37,6 +37,15 @@ PROFILE_REDIRECT = "0"
 # "0" = wie bisher (GitHub Pages zuerst, R2 nur fuer Seiten, die es nur dort gibt). Notschalter: hier auf "0" setzen und mergen.
 # Seit 16.11.2026 "1" (Wunsch Mirko): Spiegel und Bau-Kennung liefen im Bau 684 vollstaendig durch.
 R2_PRIMARY = "1"
+# Vollumzug (Wunsch Mirko 15.12.2026 "alles umziehen", sitewrk/index.js r2All): "1" = alles ausser Bildern aus dem Bucket, ohne Bau-Kennung (r2-build.txt);
+# GitHub Pages nur noch fuer Bilder, /r2-build.txt und was im Bucket fehlt (404-Kette wie bisher). Wirkt nur zusammen mit R2_PRIMARY = "1".
+# Reihenfolge (CLOUDFLARE.md, Abschnitt Notfall-Rueckfall): erst diese Fassung mit "0" live, dann in einem eigenen kleinen PR "1"; erst danach die
+# Repo-Variable PAGES_MODE=fallback (site.yml verkleinert GitHub Pages nur, wenn /sitemap.xml den Merker x-m365-r2all: 1 traegt).
+# Notschalter: "0" und mergen (sitewrk.yml, ~2 min). Im Rueckfall-Modus ist der Rueckweg erst mit PAGES_MODE=full und einem neuen Bau vollstaendig.
+R2_ALL = "0"
+# Bucket nicht lesbar (Lesefehler der Bindung) und GitHub Pages ohne die Adresse: "1" = 503 mit Retry-After 300 und Wartungsseite /wartung/ (noindex),
+# "0" = 404 wie bisher. Gilt auch ohne R2_ALL (nur bei einem echten Lesefehler, nie bei einem fehlenden Objekt).
+R2_OUTAGE_503 = "1"
 # Kanten-Cache fuer Seiten und Dateien aus R2 (Schluessel /__r2f<pfad>) in Sekunden, seit 25.11.2026 1 Tag statt 4 h (Kostenanalyse D1/R2): jede
 # geaenderte Adresse leert der Deploy gezielt (tools/purge_changed.py --r2), seit die Liste "Neueste Folgen" weg ist, gibt es keine Aenderung ohne Purge mehr.
 # Notschalter: "14400" (4 h wie vorher). Erlaubt 600 bis 604800; sonst gilt 14400 (sitewrk/index.js r2EdgeTtl).
