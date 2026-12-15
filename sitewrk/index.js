@@ -51,7 +51,8 @@ async function r2Page(request, env, ctx, url, p, st = {}, all = false) {
   let hit = await cache.match(ck).catch(() => null), state = "HIT";
   if (!hit) {
     state = "MISS";
-    let obj; try { obj = await env.PAGES.get("pages" + r2Path(dp) + "index.html"); } catch { st.err = true; return null; }   // Lesefehler: nie als "fehlt" merken
+    const pk = "pages" + r2Path(dp) + "index.html"; if (!r2KeyOk(pk)) return null;   // zu langer Schluessel: fehlt (kein Ausfall)
+    let obj; try { obj = await env.PAGES.get(pk); } catch { st.err = true; return null; }   // Lesefehler: nie als "fehlt" merken
     const cm = (obj && obj.customMetadata) || {};
     if (!obj || cm.gone === "1" || (cm.src === "docs" && !all)) {   // fehlt, vom Seitenbau als entfernt markiert oder nur Spiegel von GitHub Pages (dort 404 = wirklich weg; nicht bei R2_ALL)
       ctx.waitUntil(cache.put(ck, new Response("", { headers: { "cache-control": `public, max-age=${R2_MISS_TTL}`, "x-r2-miss": "1" } })).catch(() => {}));
@@ -240,6 +241,7 @@ async function r2First(request, env, ctx, url, p, key, build, st = {}) {   // st
     state = "MISS";
     // Lesefehler (Ausnahme der Bindung): st.err, KEIN Fehlen-Merker - bis 15.12.2026 galt ein Lesefehler 600 s lang als "fehlt" (R2_MISS_TTL), danach lieferte
     // GitHub Pages bzw. nach dem 404 nichts. Jetzt fragt die naechste Anfrage den Bucket erneut; der Aufrufer entscheidet (GitHub Pages, sonst 503 bei R2_OUTAGE_503).
+    if (!r2KeyOk(key)) { st.miss = true; return null; }   // zu langer Schluessel: fehlt (kein Ausfall)
     let obj; try { obj = await env.PAGES.get(key); } catch { st.err = true; return null; }
     if (!obj || (obj.customMetadata && obj.customMetadata.gone === "1")) {   // fehlt oder vom Seitenbau als entfernt markiert (Datei bleibt im Bucket, wird aber nicht mehr ausgeliefert)
       ctx.waitUntil(cache.put(ck, new Response("", { headers: { "cache-control": `public, max-age=${R2_MISS_TTL}`, "x-r2-miss": "1" } })).catch(() => {}));
@@ -448,6 +450,7 @@ export const r2OnlyFile = (p) => SITEMAP_R2.test(p) || R2_EXPORT.test(p) || DATA
 async function r2File(request, env, p, st = {}, all = false) {   // st.err: Lesefehler; all: R2_ALL (src=docs gilt)
   const sm = SITEMAP_R2.test(p), ex = !sm && (R2_EXPORT.test(p) || DATA_R2.test(p)), tr = !sm && !ex && TRANSCRIPT.test(p);
   if (!sm && !ex && !tr) return null;
+  if (!r2KeyOk("pages" + p)) return null;   // zu langer Schluessel: fehlt (kein Ausfall)
   let obj; try { obj = await env.PAGES.get("pages" + p); } catch { st.err = true; return null; }
   const cm = (obj && obj.customMetadata) || {};
   if (!obj || cm.gone === "1" || (!tr && cm.src === "docs" && !all)) return null;
@@ -892,15 +895,19 @@ export const OUTAGE_RETRY = 300;
 const OUTAGE_HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Temporarily unavailable | M365.FM</title></head>' +
   '<body style="font-family:system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 1em"><h1>Temporarily unavailable</h1><p>This page is briefly unavailable. Please try again in a few minutes.</p>' +
   '<p lang="de">Diese Seite ist kurz nicht erreichbar. Bitte in ein paar Minuten erneut versuchen.</p><p><a href="/">M365.FM</a></p></body></html>';
+// R2-Schluessel duerfen hoechstens 1024 Byte lang sein, bei laengeren wirft die Bindung eine Ausnahme. Solche Adressen (meist Scanner) gelten als "fehlt",
+// nicht als Lesefehler - sonst bekaemen sie mit R2_OUTAGE_503 eine 503 statt 404 (Gegenpruefung 15.12.2026).
+export const R2_KEY_MAX = 1024;
+export function r2KeyOk(k) { return new TextEncoder().encode(k).length <= R2_KEY_MAX; }
 async function outage(request, url, p) {
   const h = new Headers({ "retry-after": String(OUTAGE_RETRY), "cache-control": "no-store", "x-robots-tag": "noindex", "x-m365-outage": "r2" });
   for (const [k, v] of Object.entries(SEC)) h.set(k, v);
   const head = request.method === "HEAD";
   if (!isHtmlPath(p)) { h.set("content-type", "text/plain; charset=utf-8"); return new Response(head ? null : "Temporarily unavailable", { status: 503, headers: h }); }
   h.set("content-type", "text/html; charset=utf-8");
-  let body = "";
+  let body = "";   // /wartung/ 5 min im Kanten-Cache (cf.cacheTtl): bei langem Ausfall nicht jede Anfrage an GitHub Pages
   if (!head) {
-    try { const r = await fetch(url.origin + "/wartung/", { signal: AbortSignal.timeout(3000) }); if (r.ok) body = await r.text(); } catch { body = ""; }
+    try { const r = await fetch(url.origin + "/wartung/", { signal: AbortSignal.timeout(3000), cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) body = await r.text(); } catch { body = ""; }
   }
   return new Response(head ? null : body || OUTAGE_HTML, { status: 503, headers: h });
 }

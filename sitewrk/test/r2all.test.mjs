@@ -14,7 +14,7 @@ globalThis.fetch = async (req) => {
   if (u.pathname in pagesHas) return new Response(pagesHas[u.pathname], { headers: /\.png$/.test(u.pathname) ? { "content-type": "image/png" } : HTML });
   return new Response("<html>pages 404</html>", { status: 404, headers: HTML });
 };
-const { default: W, __resetR2Ready, r2All, pagesFallback, ALL_BUILD, OUTAGE_RETRY } = await import("../index.js");
+const { default: W, __resetR2Ready, r2All, pagesFallback, ALL_BUILD, OUTAGE_RETRY, r2KeyOk, R2_KEY_MAX } = await import("../index.js");
 const enc = (t) => new TextEncoder().encode(t).buffer;
 const UP = new Date("2026-12-15T08:00:00Z");
 const obj = (body, ct, meta = {}) => ({ size: body.length, httpEtag: '"r2"', uploaded: UP, httpMetadata: { contentType: ct }, customMetadata: meta, arrayBuffer: async () => enc(body), text: async () => body, get body() { return new Response(body).body; } });
@@ -184,4 +184,15 @@ test("13: R2_ALL=0 + PAGES_FALLBACK=1 und Lesefehler: 503 mit Wartungsseite stat
   const b = await run(req("/episodes.json"), FB); assert.equal(b.status, 503);
   broken.clear();
   const c = await run(req("/show/"), FB); assert.equal(c.status, 200, "kein Fehlen-Merker nach dem Lesefehler");
+});
+test("14: zu langer R2-Schluessel (ueber 1024 Byte, die Bindung wirft) gilt als fehlt: 404 statt 503, der Bucket wird gar nicht gefragt", async () => {
+  assert.equal(R2_KEY_MAX, 1024); assert.ok(r2KeyOk("pages/" + "x".repeat(1018))); assert.ok(!r2KeyOk("pages/" + "x".repeat(1019))); assert.ok(!r2KeyOk("pages/" + "ä".repeat(510)), "Bytes, nicht Zeichen");
+  const P = { get: async (k) => { gets.push(k); if (new TextEncoder().encode(k).length > 1024) throw new Error("key too long"); return B[k] || null; } };
+  const long = "/" + "a".repeat(1100) + "/";
+  for (const e of [{ ...ENV, PAGES: P }, { ...ENV, PAGES: P, R2_ALL: "0" }, { ...ENV, PAGES: P, R2_ALL: "0", PAGES_FALLBACK: "1" }]) {
+    reset();
+    const a = await run(req(long), e); assert.equal(a.status, 404, "Scanner-Adresse: 404 wie GitHub Pages, keine 503");
+    const f = await run(req("/sitemap-" + "b".repeat(1100) + ".xml"), e); assert.equal(f.status, 404);
+    assert.ok(!gets.some((k) => new TextEncoder().encode(k).length > 1024), "kein Lesen mit zu langem Schluessel");
+  }
 });
