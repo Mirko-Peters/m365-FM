@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-02
 topics: [secure-score, defender]
+video: wa9QE5GmUOo
+video_title: "Microsoft Secure Score   Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "Secure Score is a measure of security posture in the Microsoft Defender portal. A higher number means more recommended actions are taken."
   - "Each recommended action is worth 10 points or less. Most are binary, others give points in proportion to the share of users or devices covered."

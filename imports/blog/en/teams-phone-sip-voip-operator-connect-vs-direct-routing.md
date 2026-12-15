@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-17
 topics: [teams-phone, direct-routing, operator-connect, teams-admin-center]
+video: uYpQlQTqznw
+video_title: "Microsoft Teams Phone Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "Teams Phone is the call control and PBX layer in Microsoft 365. A separate PSTN solution provides phone numbers and access to the public phone network."
   - "Microsoft documents four PSTN options: Calling Plan, Operator Connect, Teams Phone Mobile and Direct Routing. You can combine them."
