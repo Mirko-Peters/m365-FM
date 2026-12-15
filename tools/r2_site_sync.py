@@ -17,6 +17,10 @@ Markierung (seit 27.11.2026): zusaetzlich Cache-Control GONE_CC (Direktive m365-
 Bestehende Markierungen ohne diese Direktive bekommen sie mit:  python tools/r2_site_sync.py --remark-gone
 (liest meta/gone.json, je Schluessel head_object; nur Objekte mit gone=1 und ohne Direktive: copy_object an Ort und Stelle mit denselben Metadaten und
 demselben Content-Type, nur Cache-Control neu; nichts geloescht, Inhalt unveraendert). Vor dem Umschalten von R2_ZONE_CACHE auf "1" (sitewrk/wrangler.toml).
+R2-Vollumzug (16.12.2026): im Modus PAGES_MODE=fallback laeuft dieser Spiegel im Build-Job VOR dem Deploy, auf dem vollen docs/ (GitHub Pages bekommt
+nur den Rueckfall-Satz, tools/pages_fallback.py). Drei Sicherungen gegen eine Massenmarkierung aus dem kleinen Satz: (1) liegt dessen Merker
+pages-fallback.json in der Quelle, Abbruch ohne jede Aenderung; (2) Schranke: mehr Markierungen als Dateien in der Quelle (docs/) -> Abbruch
+(vorher: als docs/ und r2out/ zusammen); (3) site.yml spiegelt im Rueckfall-Modus nicht im Deploy-Job. Bewusster Ausweg: R2_TOMBSTONE_FORCE=1.
 Umgebung: R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (GitHub-Secrets); R2_MANIFEST, R2_KEEP_KEYS, R2_CHANGED_OUT, R2_TOMBSTONE_FORCE."""
 import hashlib, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from r2_common import GONE_CC, GONE_KEY, GONE_MARK, HASHED_KEY, IMG, client, ctype, read_gone, upload, url_of, THREADS   # noqa: E402
 
 MARKER = "r2-build.txt"
+FALLBACK_MARK = "pages-fallback.json"   # Merker des Rueckfall-Satzes (tools/pages_fallback.py): dieses Verzeichnis ist NICHT die ganze Website
 META = {"src": "docs"}
 # Seiten aus r2out/ (site_size.write_r2: Sprachseiten ausser en/de seit 11.11.2026, dazu Entitaetsseiten ALLER Sprachen einschliesslich en/de,
 # Blog-Sprachfassungen und Lernseiten - auch pages/entity/<id>/index.html und pages/community/u/<h>/blog/<slug>/index.html). Sie tragen keine
@@ -51,6 +56,7 @@ def list_keys(s3, bucket):
 
 
 def marker(src):
+    if (src / FALLBACK_MARK).exists(): return fail(f"{src} ist der Rueckfall-Satz ({FALLBACK_MARK}) - Bau-Kennung nur aus docs/")
     s3, bucket = client()
     if not s3: return fail("Zugangsdaten fehlen")
     f = src / MARKER
@@ -61,6 +67,8 @@ def marker(src):
 
 def main(src):
     if not src.exists() or not any(src.iterdir()): return fail(f"{src} fehlt oder ist leer")
+    if (src / FALLBACK_MARK).exists():   # vor jedem Zugriff auf den Bucket: nichts laden, nichts markieren, keine Kennung
+        return fail(f"{src} ist der Rueckfall-Satz fuer GitHub Pages ({FALLBACK_MARK}), nicht die ganze Website - Spiegel aus docs/ starten")
     s3, bucket = client()
     if not s3: return fail("Zugangsdaten fehlen")
     kf = os.environ.get("R2_KEEP_KEYS", "")
@@ -118,10 +126,12 @@ def main(src):
     if bad: return fail(f"{len(bad)} Schluessel nicht pruefbar (z. B. {bad[0]})")
     # Teilen-Bilder (pages/og/) zaehlen nicht mit: sie sind am 4.11.2026 bewusst aus docs/ in den Bucket unter og/ umgezogen (img.m365.fm/og/,
     # tools/r2_og_upload.py) - ihr einmaliges Markieren ist kein Zeichen fuer ein falsches Verzeichnis
+    # Schranke (seit 16.12.2026 enger): mehr Markierungen als Dateien in der Quelle (docs/), nicht mehr docs/ plus r2out/ - mit dem grossen r2out/ (heute
+    # ~15.600 Dateien in docs/, ~700 Markierungen je Bau) haette ein kleiner Satz von wenigen hundert Dateien die alte Schranke unterlaufen.
     n_guard = sum(1 for k in own if not k.startswith("pages/og/"))
-    if n_guard > len(files) + len(keep) and os.environ.get("R2_TOMBSTONE_FORCE") != "1":   # Bau = docs/ plus r2out/
-        return fail(f"{n_guard} Dateien waeren als entfernt zu markieren, mehr als der Bau enthaelt ({len(files) + len(keep)}) - vermutlich falsches Verzeichnis. "
-                    "Bei Absicht einmal mit R2_TOMBSTONE_FORCE=1 laufen lassen")
+    if n_guard > len(files) and os.environ.get("R2_TOMBSTONE_FORCE") != "1":
+        return fail(f"{n_guard} Dateien waeren als entfernt zu markieren, mehr als die Quelle enthaelt ({len(files)} Dateien) - vermutlich falsches Verzeichnis "
+                    f"(z. B. der Rueckfall-Satz statt docs/). Bei Absicht einmal mit R2_TOMBSTONE_FORCE=1 laufen lassen")
     marked = []
     with ThreadPoolExecutor(THREADS) as ex:
         for k, e in ex.map(mark, own):
