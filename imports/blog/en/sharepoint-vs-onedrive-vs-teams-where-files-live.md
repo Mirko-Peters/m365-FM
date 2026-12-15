@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-11-13
 topics: [teams, sharepoint, onedrive]
+video: u36gKUV6ypo
+video_title: "OneDrive vs SharePoint: Never Mix Them Up Again"
+video_date: 2026-12-06
 keypoints:
   - "Teams does not store files itself. Channel files are stored in the SharePoint site of the team, chat files in the sender's OneDrive."
   - "Meeting recordings of regular meetings go to the organizer's OneDrive. Recordings of channel meetings go to a Recordings folder in the channel's SharePoint site."
