@@ -1,0 +1,56 @@
+{
+ "video": "LMuPjI9sON0",
+ "title": "Restricted Boltzmann Machines: Aufbau und Training",
+ "meta_description": "Restricted Boltzmann Machines erklärt: zwei Schichten, Energiefunktion, kontrastive Divergenz, Empfehlungen und Grenzen gegenüber modernen Netzen.",
+ "html": "<p>Restricted Boltzmann Machines (RBMs) gehören zu den frühen neuronalen Netzen, die ohne beschriftete Daten lernen, wie sich Daten kompakt beschreiben lassen. Sie haben nur zwei Schichten und trotzdem eine eigene, wahrscheinlichkeitsbasierte Logik. Dieser Artikel erklärt, wie eine Restricted Boltzmann Machine aufgebaut ist, wie sie mit kontrastiver Divergenz trainiert wird, wofür sie eingesetzt wurde und wo ihre Grenzen liegen.</p>\n\n<h2>Das Problem: Strukturen finden, ohne Labels zu haben</h2>\n<p>In vielen Projekten liegen Daten ohne Etiketten vor: Nutzerbewertungen, Bilder, Sensorwerte. Sie wollen wissen, welche Muster darin stecken, etwa welche Merkmale häufig gemeinsam auftreten. Überwachtes Lernen hilft hier nicht weiter, weil niemand die richtige Antwort vorgibt. Gesucht ist ein Modell, das die Verteilung der Daten selbst lernt und daraus versteckte Merkmale ableitet.</p>\n\n<h2>Was ist eine Restricted Boltzmann Machine?</h2>\n<p>Eine RBM besteht aus zwei Schichten von Einheiten:</p>\n<ul>\n<li><strong>Sichtbare Schicht (v):</strong> nimmt die Eingabedaten auf, etwa die Pixel eines Bildes.</li>\n<li><strong>Verborgene Schicht (h):</strong> lernt Merkmale, die zusammenhängende Eingaben erklären.</li>\n</ul>\n<p>&bdquo;Restricted&ldquo; (eingeschränkt) bedeutet: Es gibt nur Verbindungen zwischen den beiden Schichten, aber keine innerhalb einer Schicht. Die Struktur ist ein sogenannter bipartiter Graph. Die ursprüngliche Boltzmann-Maschine erlaubte beliebige Verbindungen und war dadurch kaum trainierbar. Die Einschränkung macht das Modell handhabbar. Bekannt wurde die Variante durch Arbeiten von Geoffrey Hinton und Kollegen, die frühere Ideen von Paul Smolensky (1986 unter dem Namen Harmonium vorgeschlagen) aufgriffen.</p>\n<h3>Energie und Wahrscheinlichkeit</h3>\n<p>Jede Kombination aus sichtbarem Vektor v und verborgenem Vektor h bekommt eine Energie. Im Standardfall mit binären Einheiten lautet sie:</p>\n<p><strong>E(v, h) = - a·v - b·h - v·W·h</strong></p>\n<p>Dabei sind a und b Bias-Werte und W die Gewichtsmatrix zwischen den Schichten. Die Wahrscheinlichkeit einer Kombination ist umso höher, je niedriger ihre Energie ist: P(v, h) = exp(-E(v, h)) / Z. Der Normierungsfaktor Z summiert über alle möglichen Zustände und lässt sich bei realistischen Größen nicht direkt ausrechnen. Das ist die zentrale technische Hürde.</p>\n<p>Dank der fehlenden Verbindungen innerhalb der Schichten sind die verborgenen Einheiten bei gegebenem v unabhängig voneinander. Die Wahrscheinlichkeit, dass eine verborgene Einheit j aktiv ist, ergibt sich aus der logistischen Funktion: P(h_j = 1 | v) = sigmoid(b_j + Summe über i von v_i · w_ij). Umgekehrt gilt dasselbe für die sichtbaren Einheiten bei gegebenem h. Deshalb ist das Hin-und-her-Sampeln zwischen den Schichten (Gibbs-Sampling) effizient möglich. Das Wort &bdquo;stochastisch&ldquo; steht dafür, dass Einheiten nicht fest, sondern mit einer Wahrscheinlichkeit aktiv sind.</p>\n\n<p>Anschaulich gesagt: Niedrige Energie heißt, dass Eingabe und Merkmale gut zusammenpassen. Training bedeutet, die Gewichte so zu verändern, dass echte Daten tiefe Energie bekommen und alles andere höhere. Dabei muss kein Mensch vorgeben, was die verborgenen Einheiten bedeuten sollen; sie organisieren sich aus den Daten heraus.</p>\n\n<h2>Training mit kontrastiver Divergenz</h2>\n<p>Der exakte Gradient der Log-Likelihood besteht aus zwei Teilen: der Korrelation zwischen v und h bei echten Daten minus der Korrelation, die das Modell selbst erzeugt. Der zweite Teil ist wegen Z schwer berechenbar. Hinton schlug 2002 die kontrastive Divergenz (CD) als Näherung vor; dabei wird ein schwer berechenbarer Term des exakten Gradienten weggelassen. Das Vorgehen in der einfachsten Form (CD-1):</p>\n<ol>\n<li>Ein Trainingsbeispiel v in die sichtbare Schicht legen.</li>\n<li>Die verborgene Schicht h aus P(h | v) ziehen.</li>\n<li>Daraus eine Rekonstruktion v' aus P(v | h) ziehen und daraus wieder h'.</li>\n<li>Die Gewichte so anpassen, dass die Korrelation bei den Daten steigt und die bei der Rekonstruktion sinkt.</li>\n</ol>\n<p>Man vergleicht also die Eingabe mit dem, was das Modell daraus &bdquo;erträumt&ldquo;, und verkleinert den Unterschied schrittweise. Das ist keine exakte Gradientenmethode, sondern eine Näherung, die in der Praxis oft gut funktioniert. Mehr Gibbs-Schritte (CD-k) machen die Näherung genauer, kosten aber Rechenzeit. Hinton selbst beschreibt, dass die Regel den Gradienten zwar meist, aber nicht immer verbessert.</p>\n\n<h2>Wofür RBMs eingesetzt wurden</h2>\n<ul>\n<li><strong>Dimensionsreduktion und Merkmalslernen:</strong> Die verborgene Schicht liefert eine kompaktere Darstellung der Daten. Verlustfrei ist das nicht: Es geht immer Information verloren, das Ziel ist, das Wesentliche zu behalten.</li>\n<li><strong>Kollaboratives Filtern:</strong> Salakhutdinov, Mnih und Hinton zeigten 2007, wie sich RBMs für Empfehlungen auf Basis von Nutzerbewertungen eignen, getestet an den Netflix-Daten (rund 100 Millionen Bewertungen von etwa 480.000 Nutzern zu 17.770 Filmen). Sie verwendeten dafür Softmax-Einheiten für die Bewertungsstufen. Ihr Modell war nur leicht besser als gut abgestimmte SVD-Modelle, eine Kombination mehrerer Modelle lag laut den Autoren deutlich mehr als 6 Prozent besser als Netflix' damaliges eigenes System. Die verborgenen Einheiten fangen gemeinsame Vorlieben ein.</li>\n<li><strong>Vortraining tiefer Netze:</strong> Gestapelte RBMs bildeten die Grundlage der Deep Belief Networks (Hinton, Osindero, Teh 2006). Schicht für Schicht vortrainiert, ließen sich tiefere Netze besser starten, bevor leistungsfähigere Trainingsmethoden das ersetzten.</li>\n<li><strong>Bilder:</strong> RBMs wurden auch zum Lernen von Bildmerkmalen genutzt, etwa bei handgeschriebenen Ziffern. Die Ergebnisse hängen stark von Daten und Einstellungen ab.</li>\n</ul>\n\n<h2>Ein hypothetisches Beispiel</h2>\n<p>Angenommen, ein kleiner Streaming-Dienst hat eine Tabelle, in der Nutzer Filme mit &bdquo;gefällt&ldquo; oder &bdquo;gefällt nicht&ldquo; markiert haben. Das Beispiel ist erfunden. Jeder Film wäre eine sichtbare Einheit, die verborgene Schicht hätte etwa 50 Einheiten. Nach dem Training könnte eine verborgene Einheit zum Beispiel für &bdquo;Weltraum-Abenteuer&ldquo; stehen, ohne dass dieses Etikett je vorgegeben wurde. Für einen neuen Nutzer, der drei Filme markiert hat, würde man die verborgene Schicht berechnen und daraus die Wahrscheinlichkeit ableiten, dass ihm weitere Filme gefallen. Wie gut das gegenüber einfacheren Verfahren funktioniert, müsste ein Test mit Ihren Daten zeigen.</p>\n\n<h2>Grenzen von RBMs</h2>\n<ul>\n<li><strong>Näherungstraining:</strong> CD ist keine exakte Maximum-Likelihood-Schätzung. Das Training braucht Erfahrung, etwa bei Lernrate und Zahl der Gibbs-Schritte. Hinton hat dazu einen praktischen Leitfaden veröffentlicht.</li>\n<li><strong>Normierungsfaktor:</strong> Weil Z nicht berechenbar ist, lässt sich die Modellgüte schwer direkt messen.</li>\n<li><strong>Heutige Rolle:</strong> In neueren Projekten kommen für ähnliche Aufgaben meist andere Modellfamilien zum Einsatz, etwa Autoencoder oder tiefe generative Netze. RBMs sind vor allem als historisch und konzeptionell wichtige Bausteine relevant.</li>\n<li><strong>Binäre Einheiten:</strong> Die Standardform ist für binäre Daten gedacht. Reelle Werte erfordern Varianten.</li>\n</ul>\n\n<h2>Fazit</h2>\n<p>Eine Restricted Boltzmann Machine lernt mit zwei Schichten und einer Energiefunktion die Verteilung ihrer Eingabedaten und liefert dabei verborgene Merkmale. Das Training per kontrastiver Divergenz vergleicht Daten und Rekonstruktion. Wer verstehen will, wie unüberwachtes Lernen, Wahrscheinlichkeitsmodelle und frühes Deep Learning zusammenhängen, findet in RBMs ein lehrreiches Beispiel. Für neue Produktivprojekte lohnt sich der Vergleich mit moderneren Verfahren.</p>",
+ "faq": [
+  {
+   "q": "Was ist eine Restricted Boltzmann Machine?",
+   "a": "Eine RBM ist ein neuronales Netz mit einer sichtbaren und einer verborgenen Schicht, das die Wahrscheinlichkeitsverteilung seiner Eingabedaten lernt. Verbindungen gibt es nur zwischen den Schichten, nicht innerhalb."
+  },
+  {
+   "q": "Wie funktioniert die kontrastive Divergenz?",
+   "a": "Das Modell erzeugt aus einem Trainingsbeispiel eine verborgene Darstellung und daraus eine Rekonstruktion. Die Gewichte werden so angepasst, dass die Korrelationen bei den Daten steigen und bei der Rekonstruktion sinken. Es ist eine Näherung des exakten Gradienten."
+  },
+  {
+   "q": "Warum heißt es 'restricted'?",
+   "a": "Weil Verbindungen innerhalb einer Schicht ausgeschlossen sind. Dadurch sind die Einheiten einer Schicht bei gegebener Gegenschicht unabhängig, und Sampling sowie Training werden praktikabel."
+  },
+  {
+   "q": "Wofür werden RBMs eingesetzt?",
+   "a": "Typische Einsatzfelder sind Merkmalslernen, Dimensionsreduktion, kollaboratives Filtern für Empfehlungen und das Vortraining tiefer Netze. In neuen Projekten werden dafür heute häufig andere Verfahren verwendet."
+  },
+  {
+   "q": "Sind RBMs verlustfreie Kompression?",
+   "a": "Nein. Die verborgene Schicht fasst die Daten kompakter zusammen, dabei geht Information verloren. Ziel ist, die wesentlichen Strukturen zu behalten."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hinton (2002): Training Products of Experts by Minimizing Contrastive Divergence, Neural Computation 14",
+   "url": "https://www.cs.utoronto.ca/~hinton/absps/nccd.pdf"
+  },
+  {
+   "title": "Salakhutdinov, Mnih, Hinton (2007): Restricted Boltzmann Machines for Collaborative Filtering, ICML",
+   "url": "https://www.cs.utoronto.ca/~hinton/absps/netflixICML.pdf"
+  },
+  {
+   "title": "Hinton, Osindero, Teh (2006): A Fast Learning Algorithm for Deep Belief Nets, Neural Computation 18",
+   "url": "https://www.cs.utoronto.ca/~hinton/absps/ncfast.pdf"
+  },
+  {
+   "title": "Fischer, Igel: Restricted Boltzmann Machines: Introduction and Review (arXiv:1806.07066)",
+   "url": "https://arxiv.org/pdf/1806.07066"
+  },
+  {
+   "title": "Restricted Boltzmann machine (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Restricted_Boltzmann_machine"
+  }
+ ],
+ "unverified": [
+  "Hintons 'Practical Guide' (2010 Tech Report, 2012 Buchkapitel) wurde nur über Suchtreffer bestätigt, der Volltext war nicht abrufbar; die Erwähnung im Artikel beschränkt sich auf die Existenz.",
+  "Aussage 'in neuen Projekten meist andere Modellfamilien (Autoencoder, generative Netze)': allgemeine Einschätzung ohne Quelle.",
+  "Energiefunktion und P(h_j=1|v) wurden nachgerechnet (Energiedifferenz beim Umschalten von h_j), die Formeln der Quellen waren im abgerufenen Text nicht lesbar.",
+  "Anwendung auf Ziffernbilder: aus der DBN-Literatur (Hinton, Osindero, Teh modellieren Ziffern), RBM-Einzelnachweis nicht geprüft."
+ ]
+}

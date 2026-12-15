@@ -1,0 +1,95 @@
+{
+ "video": "fn0_vbZIv2s",
+ "title": "Dynamics 365 Sustainability: CO2-Daten & Berichte",
+ "meta_description": "Dynamics 365 Sustainability, früher Sustainability Manager: CO2-Daten erfassen, Scope 1 bis 3 berechnen, ESG-Berichte, Lizenzen, Standards und Grenzen.",
+ "html": "<p>Die meisten Unternehmen können ihren CO2-Fußabdruck nicht schnell beziffern, und das liegt selten an fehlendem Willen. Die Daten liegen in Stromrechnungen, Tankprotokollen, Lieferantentabellen und HR-Systemen. <strong>Microsoft Cloud for Sustainability</strong> ist der Name, unter dem Microsofts Nachhaltigkeitslösung bekannt wurde; die Kernanwendung heißt inzwischen Dynamics 365 Sustainability. Die Anwendung soll diese Daten zusammenführen, in Emissionen umrechnen und für Berichte nutzbar machen. Dieser Artikel erklärt die drei Bausteine Datenbeschaffung, Berechnung und Auswertung, zeigt, welche Berichtsstandards unterstützt werden, und benennt, was Sie zu Produktnamen, Lizenzen und Grenzen wissen sollten.</p>\n\n<h2>Das Problem: Nachhaltigkeitsdaten sind verstreut</h2>\n<p>Stellen Sie sich ein mittelständisches Unternehmen vor (hypothetisches Beispiel): Die Geschäftsführung möchte wissen, wie hoch der CO2-Fußabdruck des Jahres war. Dafür braucht das Team Stromdaten aller Standorte, den Kraftstoffverbrauch der Firmenfahrzeuge, Reisedaten, Abfallnachweise und Angaben von Lieferanten. Jede Quelle hat ein anderes Format und andere Einheiten: Kilowattstunden hier, Kubikmeter Gas dort, Liter oder Gallonen Kraftstoff anderswo. Ohne gemeinsames Datenmodell wird aus der Frage ein Puzzle, dessen Teile aus verschiedenen Schachteln stammen.</p>\n<p>Hinzu kommen Berichtspflichten. In der EU verpflichtet die Corporate Sustainability Reporting Directive (CSRD) berichtspflichtige Unternehmen zu strukturierten Nachhaltigkeitsberichten. Nach der Omnibus-Reform (Richtlinie (EU) 2026/470, laut Kanzleiberichten seit 18. März 2026 in Kraft) ist der Anwendungsbereich deutlich enger gefasst: Laut einer Analyse der Kanzlei Dechert (Stand September 2026) gelten die Pflichten für EU-Unternehmen mit mehr als 450 Mio. Euro Nettoumsatz und durchschnittlich mehr als 1.000 Beschäftigten, und zwar für Geschäftsjahre ab dem 1. Januar 2027. Die Mitgliedstaaten müssen die Änderungen laut CMS bis 19. März 2027 in nationales Recht umsetzen, die nationale Rechtslage kann also abweichen. Die überarbeiteten ESRS verringern laut EU-Kommission die Pflichtdatenpunkte um über 60 Prozent; laut BDO wurden sie am 21. September 2026 im EU-Amtsblatt veröffentlicht, sind seit 10. November 2026 in Kraft und gelten für Geschäftsjahre ab 1. Januar 2027. Prüfen Sie daher Ihre eigene Betroffenheit mit Ihrer Rechts- oder Prüfungsberatung, statt sich auf Faustregeln zu verlassen.</p>\n\n<h2>Was Microsoft Cloud for Sustainability heute ist, und wie es heißt</h2>\n<p>Eine Vorbemerkung, die bei der Recherche schnell Verwirrung stiftet: Der Name hat sich bewegt. Das Produkt, das als Microsoft Sustainability Manager bekannt wurde, firmiert in der aktuellen Microsoft-Dokumentation als <strong>Dynamics 365 Sustainability</strong>. Branchenmedien berichteten Ende Oktober und Anfang November 2026 (Directions on Microsoft, ERP Today) über die Umbenennung beziehungsweise die Einordnung in das Dynamics-365-ERP-Portfolio, Tarife und Funktionen sollen sich dadurch nicht ändern. Eine eigene Ankündigung von Microsoft habe ich nicht gefunden. „Microsoft Cloud for Sustainability“ wird in Microsoft-Kundengeschichten weiterhin verwendet. Wenn Sie in Microsoft Learn suchen, finden Sie die Funktionsbeschreibungen unter dem Namen Dynamics 365 Sustainability und dem Datenmodell „Microsoft for Sustainability“.</p>\n<p>Die Plattform baut auf der Microsoft Power Platform auf (Dataverse, Power Query, Power BI). Sie deckt neben Kohlenstoff auch Wasser und Abfall ab.</p>\n\n<h2>Baustein 1: Daten erfassen und vereinheitlichen</h2>\n<p>Ohne Daten gibt es nichts zu berechnen. Microsoft Learn beschreibt den Import per <strong>Power Query</strong>: Unter <em>Data management</em> und <em>Data imports</em> wählen Sie die Power Query Guided Experience, verbinden eine Datenquelle, transformieren die Daten so, dass Spaltennamen, Kraftstoffarten und Einheiten zum Datenmodell passen, legen einen Zeitplan fest und ordnen die Abfragen den Entitäten des Datenmodells zu. Erst wenn die Zuordnung abgeschlossen und „Ready to import“ aktiviert ist, erscheinen die Daten im System. Referenzdaten wie Organisationseinheiten müssen bereits im System vorhanden sein oder im selben Import mitgebracht werden.</p>\n<p>Eine feste Zahl an Konnektoren nennt Microsoft Learn nicht. Welche Quellen Sie anbinden können, zeigt die Auswahlliste im Import-Assistenten. Prüfen Sie in Ihrer Umgebung auch, ob für Ihre Anwendungen Partner-Konnektoren oder einfachere Wege wie Dateivorlagen und Datenanfragen an Fachbereiche zur Verfügung stehen. Entscheidend ist das Prinzip: Alle Wege münden in dasselbe Datenmodell, sodass Zahlen aus verschiedenen Abteilungen vergleichbar werden.</p>\n<h3>Ihre Checkliste vor dem Import</h3>\n<ol>\n<li>Erfassen Sie, welche Datenquellen es gibt und wer sie verantwortet.</li>\n<li>Legen Sie Stammdaten fest: Standorte, Organisationseinheiten, Fahrzeuge.</li>\n<li>Klären Sie Einheiten und Umrechnungen vor dem Import.</li>\n<li>Beginnen Sie mit wenigen, gut verfügbaren Quellen und erweitern Sie schrittweise.</li>\n</ol>\n\n<h2>Baustein 2: Emissionen berechnen, Scope 1, 2 und 3</h2>\n<p>Aktivitätsdaten wie Kilowattstunden oder gefahrene Kilometer sagen noch nichts über das Klima. Dafür brauchen Sie <strong>Emissionsfaktoren</strong>, die man sich als Umrechnungskurs vorstellen kann: Aktivitätsmenge mal Faktor ergibt die Emissionsmenge. Das System wendet die Faktoren in Berechnungsmodellen an. Welche Faktorenbibliotheken enthalten sind, sollten Sie vor dem Einsatz in der Dokumentation prüfen, denn für Berichte ist die Herkunft des Faktors entscheidend.</p>\n<p>Die Einteilung in Scopes folgt dem Greenhouse Gas Protocol:</p>\n<ul>\n<li><strong>Scope 1:</strong> direkte Emissionen aus eigenen Quellen, etwa Kraftstoff in Firmenfahrzeugen oder Erdgas in eigenen Anlagen.</li>\n<li><strong>Scope 2:</strong> Emissionen aus eingekaufter Energie, zum Beispiel Strom.</li>\n<li><strong>Scope 3:</strong> alle übrigen indirekten Emissionen der Wertschöpfungskette, etwa aus Lieferanten, Geschäftsreisen, Produktnutzung oder Entsorgung.</li>\n</ul>\n<p>Scope 3 ist meist der aufwendigste Teil, weil die Daten bei Dritten liegen. Laut Microsoft Learn sind die Scope-3-Kategorien 1 bis 9, 12 und 13 in beiden Tarifen enthalten. Die Kategorien 10, 11, 14 und 15 sind nur im Tarif Premium vollständig enthalten; Essentials kann dort lediglich bereits vorberechnete Emissionen anzeigen, Erfassung und Berechnung sind Premium vorbehalten. Für Lieferantendaten nennt Learn eine ESG-Wertschöpfungskettenlösung, die im Premium-Tarif verbrauchsabhängig abgerechnet wird.</p>\n\n<h2>Baustein 3: Auswerten und handeln</h2>\n<p>Berechnete Emissionen helfen erst, wenn sie Entscheidungen verändern. Die Plattform bringt dafür Power-BI-Auswertungen mit, die laut Learn in beiden Tarifen enthalten sind. Der Premium-Tarif ergänzt:</p>\n<ul>\n<li><strong>What-if-Analysen</strong>, mit denen Sie Maßnahmen wie einen Flottenwechsel vor der Umsetzung simulieren.</li>\n<li><strong>Berichtsmetriken</strong> sowie statische und dynamische Allokationen.</li>\n<li><strong>Copilot</strong>, der in Dynamics 365 Sustainability derzeit als Vorschau geführt wird. Laut Learn deckt er unter anderem das Analysieren von Dokumenten, Erstellen von Berechnungsmodellen und Berichten sowie Datenabfragen ab. Ob eine Aussage vor einem Bericht sachlich stimmt, prüfen Sie weiterhin selbst.</li>\n</ul>\n<p>Ziele („Goals“) zum Nachverfolgen von Fortschritten sind in beiden Tarifen vorhanden. Die genaue Funktionsbezeichnung kann sich in Oberfläche und Dokumentation unterscheiden.</p>\n\n<h2>Berichte und Compliance</h2>\n<p>Für externe Berichte gibt es die Funktion <em>External reporting</em> mit Standardvorlagen. Die Learn-Seite zu den Standards führt folgende Standards auf, alle als Vorschau gekennzeichnet:</p>\n<ul>\n<li>für alle Nutzer: CSRD (Fassungen Mai und Juni 2024), ASRS (Entwürfe) und BRSR;</li>\n<li>für Nutzer von Dynamics 365 Sustainability: GRI, IFRS S1 und S2 sowie SASB.</li>\n</ul>\n<p>ESRS und ISSB erscheinen in dieser Liste nicht als eigene Einträge, und die CSRD-Vorlagen tragen Datumsstände von Mai und Juni 2024. Die überarbeiteten ESRS (ab Geschäftsjahr 2027) sind dort nicht aufgeführt. Gleichen Sie die Liste daher mit Ihrem konkreten Berichtsbedarf ab und planen Sie Rückfragen an Ihre Prüfer ein, bevor Sie sich auf eine Vorlage verlassen.</p>\n<p>Wichtig für Prüfungen ist die Nachvollziehbarkeit. Microsoft Learn erwähnt einen Bericht zur Berechnungs-Datenspur („calculation data trail“), der den früheren Data-Trail-Bericht (Preview) ersetzt. Er soll nachvollziehbar machen, wie ein Wert zustande kam. Welchen Nachweis er für Ihre Prüfung liefert und welche Exportformate er bietet, klären Sie vor dem Einsatz.</p>\n\n<h2>Lizenzen und Kosten</h2>\n<p>Laut Microsoft-Preisseite kostet der Tarif Essentials 4.000 US-Dollar pro Mandant und Monat (jährliche Zahlung), Premium 12.000 US-Dollar. Zusätzlich sind laut Learn mandantenweite und nutzerbezogene Lizenzen erforderlich. Premium ergänzt laut Learn unter anderem die Scope-3-Berechnung für die Kategorien 10, 11, 14 und 15, What-if-Analysen, Berichtsmetriken, Allokationen und Copilot (Preview). Daneben können laut Directions on Microsoft Dataverse-Speicher, verbrauchsabhängige KI-Funktionen und das Lieferantenportal die Kosten beeinflussen. Rechnen Sie also mit einer Gesamtbetrachtung statt nur dem Listenpreis, und lassen Sie sich ein Angebot Ihres Microsoft-Partners geben.</p>\n\n<h2>Was Kunden berichten</h2>\n<p>Zwei Kundengeschichten zeigen die Größenordnung, die Microsoft selbst veröffentlicht. Es handelt sich um Herstellerangaben, nicht um unabhängige Prüfungen:</p>\n<ul>\n<li><strong>Emirates NBD:</strong> Die Bank gibt laut Microsoft-Fallstudie eine um 75 Prozent kürzere Berichtszeit an; eine Verantwortliche beschreibt, eine Aufgabe, die früher drei Monate dauerte, sei nun in etwa einer Woche erledigt. Der Chief Sustainability Officer der Bank gibt an, nach einem Ziel von 5 Prozent weniger Emissionen binnen eines Jahres nähere man sich einer Reduktion von 50 Prozent, und nennt ein Solarkraftwerk in der Türkei (Türkiye) als Investition auf Basis der Daten.</li>\n<li><strong>Elo (Brasilien):</strong> 63 zusätzliche Datenbanken, 42 Prozent weniger manueller Aufwand, 403 Stunden jährlich und mehr als 82.000 brasilianische Real an Beratungs- und Know-how-Kosten pro Jahr eingespart.</li>\n</ul>\n<p>Übertragen Sie diese Zahlen nicht eins zu eins auf Ihr Unternehmen. Ausgangslage, Datenqualität und Umfang unterscheiden sich stark.</p>\n\n<h2>Grenzen und Stolpersteine</h2>\n<ul>\n<li><strong>Die Plattform ersetzt keine Datenqualität.</strong> Falsche Eingaben ergeben falsche Emissionen, auch bei sauberem Modell.</li>\n<li><strong>Scope 3 bleibt aufwendig,</strong> weil Lieferanten Daten liefern müssen, die oft noch nicht existieren.</li>\n<li><strong>Vorschau-Status:</strong> Copilot und viele Berichtsvorlagen sind laut Learn als Vorschau gekennzeichnet. Für prüfungsrelevante Berichte klären Sie das mit Ihrem Prüfer.</li>\n<li><strong>Funktionen ändern sich:</strong> Microsoft hat einzelne Bausteine eingestellt, etwa die Datenerfassungslösung für Rechnungen (ab 5. Januar 2026) und die CSRD-Vorlage im Purview Compliance Manager (31. Oktober 2025). Prüfen Sie die Liste der Einstellungen, bevor Sie darauf aufbauen.</li>\n<li><strong>Regulierung bewegt sich:</strong> Vorlagen ersetzen keine rechtliche Beratung.</li>\n</ul>\n\n<h2>Fazit: So starten Sie</h2>\n<p>Microsoft Cloud for Sustainability beziehungsweise Dynamics 365 Sustainability bündelt Datenerfassung, Emissionsberechnung und Berichte auf einem gemeinsamen Datenmodell. Der wichtigste erste Schritt ist unabhängig vom Werkzeug: Finden Sie heraus, wo Ihre Nachhaltigkeitsdaten liegen und wer sie pflegt. Starten Sie mit Scope 1 und 2, klären Sie dann Ihre Berichtspflichten, und planen Sie Scope 3 als eigenes Projekt. Testen Sie die Plattform vor einer Entscheidung mit realen Daten, denn Microsoft bietet eine 30-tägige Testversion mit den meisten Premium-Funktionen.</p>",
+ "faq": [
+  {
+   "q": "Was ist Microsoft Cloud for Sustainability?",
+   "a": "Microsoft Cloud for Sustainability ist der Name, unter dem Microsofts Nachhaltigkeitslösung bekannt wurde und der in Kundengeschichten weiter verwendet wird. Die Kernanwendung zur Erfassung, Berechnung und Berichterstattung von Emissionen hieß Microsoft Sustainability Manager und wird in der aktuellen Dokumentation als Dynamics 365 Sustainability geführt."
+  },
+  {
+   "q": "Was kostet Dynamics 365 Sustainability?",
+   "a": "Laut Microsoft-Preisseite 4.000 US-Dollar pro Mandant und Monat für Essentials und 12.000 US-Dollar für Premium, jeweils bei jährlicher Zahlung. Zusätzlich sind mandanten- und nutzerbezogene Lizenzen nötig."
+  },
+  {
+   "q": "Welche Scopes kann die Plattform berechnen?",
+   "a": "Scope 1 und 2 sowie Scope 3. Laut Microsoft Learn sind die Scope-3-Kategorien 1 bis 9, 12 und 13 in beiden Tarifen enthalten, die Kategorien 10, 11, 14 und 15 nur in Premium."
+  },
+  {
+   "q": "Wie kommen Daten in die Plattform?",
+   "a": "Laut Microsoft Learn per Power Query: Quelle verbinden, Daten transformieren, Zeitplan festlegen und Felder den Entitäten des Datenmodells zuordnen. Erst mit aktiviertem „Ready to import“ erscheinen die Daten im System."
+  },
+  {
+   "q": "Welche Berichtsstandards werden unterstützt?",
+   "a": "Laut Microsoft Learn derzeit als Vorschau unter anderem CSRD, ASRS und BRSR für alle Nutzer sowie GRI, IFRS S1/S2 und SASB für Nutzer von Dynamics 365 Sustainability. Prüfen Sie die aktuelle Liste in der Dokumentation."
+  },
+  {
+   "q": "Muss mein Unternehmen nach CSRD berichten?",
+   "a": "Nach der Omnibus-Reform gilt die Pflicht laut Dechert (Stand September 2026) für EU-Unternehmen mit über 450 Mio. Euro Nettoumsatz und durchschnittlich über 1.000 Beschäftigten, für Geschäftsjahre ab 1. Januar 2027. Die nationale Umsetzung steht laut CMS bis 19. März 2027 an. Lassen Sie Ihre Betroffenheit rechtlich prüfen."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Plans and licenses for Dynamics 365 Sustainability (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/sustainability/get-started-plans"
+  },
+  {
+   "title": "Import data with Power Query (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/sustainability/import-data-power-query"
+  },
+  {
+   "title": "External reporting: review standards (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/sustainability/external-reporting/standards"
+  },
+  {
+   "title": "Deprecations in Microsoft for Sustainability (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/industry/sustainability/whats-new-deprecations"
+  },
+  {
+   "title": "Dynamics 365 Sustainability pricing (Microsoft)",
+   "url": "https://www.microsoft.com/dynamics-365/products/sustainability/pricing"
+  },
+  {
+   "title": "Dynamics 365 Sustainability: New Name, Same Product (Directions on Microsoft)",
+   "url": "https://www.directionsonmicrosoft.com/reports/dynamics-365-sustainability-new-name-same-product/"
+  },
+  {
+   "title": "Microsoft Brings Sustainability Manager Into Dynamics 365 ERP Portfolio (ERP Today)",
+   "url": "https://erp.today/microsoft-brings-sustainability-manager-into-dynamics-365-erp-portfolio/"
+  },
+  {
+   "title": "Simplification in action: EU CSRD and CSDDD after the Omnibus I Directive (Dechert)",
+   "url": "https://www.dechert.com/content/dechert/en/knowledge/onpoint/2026/9/simplification-in-action---eu-csrd-and-csddd-after-the-omnibus-i.html"
+  },
+  {
+   "title": "Final adoption of Omnibus I Directive (CMS)",
+   "url": "https://cms.law/en/lux/legal-updates/final-adoption-of-omnibus-i-directive-simplifying-csrd-and-csddd"
+  },
+  {
+   "title": "Commission adopts revised sustainability reporting standards (EU-Kommission)",
+   "url": "https://finance.ec.europa.eu/news/commission-adopts-revised-sustainability-reporting-standards-reduce-administrative-burdens-eu-2026-07-03_en?prefLang=pl"
+  },
+  {
+   "title": "Revised ESRSs and EU Voluntary Standard published in Official Journal (BDO)",
+   "url": "https://www.bdo.global/en-gb/news/ifrs-news/revised-esrss-and-eu-voluntary-sustainability-reporting-standard-published-in-official-journal"
+  },
+  {
+   "title": "Emirates NBD customer story (Microsoft)",
+   "url": "https://www.microsoft.com/en/customers/story/22592-emirates-nbd-group-enbd-microsoft-sustainability-manager"
+  },
+  {
+   "title": "Elo customer story (Microsoft)",
+   "url": "https://www.microsoft.com/en/customers/story/25446-elo-microsoft-sustainability-manager"
+  }
+ ],
+ "unverified": [
+  "Umbenennung: nur durch Branchenquellen (Directions on Microsoft 28.10.2026, ERP Today 5.11.2026) belegt, keine Microsoft-Ankündigung gefunden; Microsoft Learn nutzt teils weiter den Namen Microsoft for Sustainability.",
+  "CSRD/ESRS-Stand stützt sich auf Kanzlei- und Beraterseiten (Dechert, CMS, BDO) und eine EU-Kommissionsmeldung vom 3.7.2026; Amtsblatt (EUR-Lex) selbst nicht abgerufen. Inkrafttreten der Omnibus-I-Richtlinie am 18.3.2026 nur aus CMS-/DLA-Treffern.",
+  "Bericht zur Berechnungs-Datenspur: nur als Ersatz in der Liste eingestellter Funktionen erwähnt; Funktionsumfang und Exportformat nicht geprüft.",
+  "Dataverse-Speichermengen: Preisseite (10/50 GB) und Learn-Tabelle (3 GB Datenbank) widersprechen sich, daher im Artikel weggelassen.",
+  "Scope-1/2/3-Definitionen sind allgemeines GHG-Protocol-Wissen, keine Primärquelle abgerufen.",
+  "Kundenzahlen (Emirates NBD, Elo) sind Herstellerangaben aus Microsoft-Fallstudien und nicht unabhängig geprüft.",
+  "Faktorenbibliotheken und Partner-Konnektoren: nicht geprüft, im Artikel nur als Prüfhinweis."
+ ]
+}
