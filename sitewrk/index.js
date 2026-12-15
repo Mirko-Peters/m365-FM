@@ -432,14 +432,17 @@ const LANG_EP = /^\/(de|es|fr|it|pt|nl|pl|id|ru|uk|ar|he|ja|ko)\/show\/episodes\
 // uebersetzte Blogbeitraege (/de)?/community/u/<h>/blog/<slug>/ (Originale in docs/, ein direkter Versuch kostete dort eine R2-Lesung vor GitHub Pages).
 // Faelle: sitewrk/test/r2only_cases.json (auch fuer tests/test_r2_only_paths.py).
 export const R2_ONLY_PAGE = /^\/(?:(?:[a-z]{2}\/)?entity\/[^/]+|(?:es|fr|it|pt|nl|pl|id|ru|uk|ar|he|ja|ko)\/.+|de\/show\/episodes\/[a-z0-9-]+|(?:de\/)?glossary\/[^/]+)\/$/;
-// Dateien nur im R2-Bucket (Sitemaps ausser en/de, Datenexporte, Transkripte): im kalten Zustand gleich ueber r2File statt erst GitHub Pages (404)
-export const r2OnlyFile = (p) => SITEMAP_R2.test(p) || R2_EXPORT.test(p) || TRANSCRIPT.test(p);
+// Arbeitsdateien der Redaktion (site_i18n_overrides.publish) seit 16.12.2026 nur im R2-Bucket (r2out/, site_size.DATA_RX, ~85 MB weniger in GitHub Pages):
+// /redaktion/ laedt sie im Browser ueber diesen Worker, der Community-Worker per siteFetch. Wie Exporte: application/json, noindex, nie gone=1 oder src=docs.
+export const DATA_R2 = /^\/(?:i18n-units\/[a-z]+\/[a-z]{2}\.json|i18n-stale\.json)$/;
+// Dateien nur im R2-Bucket (Sitemaps ausser en/de, Datenexporte, Arbeitsdateien der Redaktion, Transkripte): im kalten Zustand gleich ueber r2File statt erst GitHub Pages (404)
+export const r2OnlyFile = (p) => SITEMAP_R2.test(p) || R2_EXPORT.test(p) || DATA_R2.test(p) || TRANSCRIPT.test(p);
 // Rueckfall fuer diese Dateien aus pages/<pfad> (vorher drei Bloecke nach dem 404 von GitHub Pages, unveraendert zusammengefasst): Sitemaps indexierbar
 // als application/xml, Exporte als application/json mit noindex (noindexPath), Transkripte mit eigenem Typ (finishHeaders); SEC- und Cache-Header, CORS
 // wie GitHub Pages, ETag/304, HEAD. Sitemaps und Exporte: als entfernt markiert (gone=1) oder nur Spiegel von GitHub Pages (src=docs, dort 404 = wirklich
 // weg) -> null. Transkripte: nur gone=1 -> null (wie bisher). null: der Aufrufer liefert die Antwort von GitHub Pages (bzw. fragt sie erst dann).
 async function r2File(request, env, p) {
-  const sm = SITEMAP_R2.test(p), ex = !sm && R2_EXPORT.test(p), tr = !sm && !ex && TRANSCRIPT.test(p);
+  const sm = SITEMAP_R2.test(p), ex = !sm && (R2_EXPORT.test(p) || DATA_R2.test(p)), tr = !sm && !ex && TRANSCRIPT.test(p);
   if (!sm && !ex && !tr) return null;
   const obj = await env.PAGES.get("pages" + p).catch(() => null);
   const cm = (obj && obj.customMetadata) || {};

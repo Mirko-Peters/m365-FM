@@ -22,8 +22,10 @@ def r2_only(rel, langs):
     (episodes-register[-<n>].json ~21 MB, translations-register[-<l>].json ~35 MB; der Community-Worker holt sie mit siteFetch, das nach dem 404
     von GitHub Pages im Bucket nachsieht), og-manifest.json (~12,5 MB, Eingabe von generate_og.py) und seo-report.json (~7 MB). Der Site-Worker
     liefert sie nach dem 404 unter derselben Adresse aus (R2_EXPORT). In GitHub Pages bleiben Exporte, die Browser auf Seiten laden
-    (entities.json) oder die der Community-Worker ohne R2-Rueckfall abruft (episodes.json, entities*.json, quotes.json, topics.json ...)."""
-    if rel == "translations-blog.json" or rel.startswith("blog-import/") or EXPORT_RX.match(rel): return True
+    (entities.json) oder die der Community-Worker ohne R2-Rueckfall abruft (episodes.json, entities*.json, quotes.json, topics.json ...).
+    Seit 16.12.2026 (Vollumzug, Schritt 1) auch die Arbeitsdateien der Redaktion (DATA_RX: i18n-units/<art>/<sprache>.json, i18n-stale.json, ~85 MB):
+    /redaktion/ laedt sie ueber den Site-Worker (r2OnlyFile), der Community-Worker per siteFetch (nach dem 404 von GitHub Pages aus dem Bucket)."""
+    if rel == "translations-blog.json" or rel.startswith("blog-import/") or EXPORT_RX.match(rel) or DATA_RX.match(rel): return True
     l = sitemap_lang(rel)
     if l: return l in langs and l not in PAGES_LANGS
     p = rel.split("/")
@@ -36,6 +38,11 @@ SITEMAP_RX = re.compile(r"^sitemap-([a-z]{2})-[a-z][a-z0-9-]*\.xml$")   # Name a
 # Grosse Datenexporte nur in r2out/ (site_register.build, generate_site.py, site_seo.py); gleiche Regel wie R2_EXPORT im Site-Worker,
 # EXPORT in tools/r2_pages_upload.py und tools/page_hashes.py
 EXPORT_RX = re.compile(r"^(?:og-manifest|seo-report|episodes-register(?:-[0-9]{1,3})?|translations-register(?:-[a-z]{2})?)\.json$")
+
+
+# Arbeitsdateien der Redaktion (site_i18n_overrides.publish, seit 16.12.2026 nach r2out/): gleiche Regel wie DATA_R2 im Site-Worker,
+# DATA in tools/r2_pages_upload.py und tools/page_hashes.py. Rueckweg: generate_site.py OVR.publish(OUT) statt OVR.publish(R2OUT).
+DATA_RX = re.compile(r"^(?:i18n-units/[a-z]+/[a-z]{2}\.json|i18n-stale\.json)$")
 
 
 def sitemap_lang(rel):

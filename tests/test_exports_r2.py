@@ -13,7 +13,7 @@ LANGS = ("de", "fr", "es", "it", "nl", "pt", "pl", "id", "ru", "uk", "ar", "he",
 MOVED = ["og-manifest.json", "seo-report.json", "episodes-register.json", "episodes-register-1.json", "episodes-register-5.json", "episodes-register-12.json",
          "translations-register.json", "translations-register-ja.json", "translations-register-uk.json"]
 KEPT = ["episodes.json", "entities.json", "entities-src.json", "entities.jsonld", "agent.json", "openapi.json", "articles.json", "topics.json", "quotes.json", "speakers.json",
-        "sponsors.json", "top.json", "spreaker-urls.json", "spreaker-pages.json", "translation-status.json", "i18n-stale.json", "llms-full.txt", "llms.txt", "robots.txt",
+        "sponsors.json", "top.json", "spreaker-urls.json", "spreaker-pages.json", "translation-status.json", "llms-full.txt", "llms.txt", "robots.txt",
         "show/transcripts.json", "show/redirects.json", ".well-known/agent.json", "fr/og-manifest.json", "og-manifest.jsonl", "episodes-register-x.json",
         "episodes-register-1234.json", "translations-register-jpn.json", "translations-register-JA.json", "seo-report.json.gz", "episodes-register.json.bak"]
 
@@ -78,6 +78,51 @@ class RuleTest(unittest.TestCase):
         """noindex wie bisher: alle umgezogenen Exporte sind .json ohne Ausnahme (nur agent.json, episodes.json, openapi.json und /.well-known/ sind indexierbar)."""
         js = (ROOT / "sitewrk" / "index.js").read_text("utf-8")
         self.assertIn('!/^\\/(?:agent|episodes|openapi)\\.json$/i.test(p)', js)
+
+
+DATA = ["i18n-stale.json", "i18n-units/lblog/de.json", "i18n-units/episode/ja.json", "i18n-units/notes/uk.json"]
+NOT_DATA = ["i18n-stale.jsonl", "fr/i18n-stale.json", "i18n-units/lblog/deu.json", "i18n-units/lblog/DE.json", "i18n-units/a/b/de.json", "i18n-units/lblog/de.json.bak",
+            "i18n-units/de.json", "i18n-units/Lblog/de.json"] + KEPT
+
+
+class RedaktionDataTest(unittest.TestCase):
+    """Vollumzug Schritt 1 (16.12.2026): i18n-units/ und i18n-stale.json (~85 MB) nur in r2out/. Dieselbe Regel in site_size (DATA_RX), Site-Worker
+    (DATA_R2 in r2OnlyFile), r2out-Upload (DATA, head_object-Pruefung, nicht blockierend) und Seiten-Hashes (DATA)."""
+    def test_same_rule_in_four_places(self):
+        up = re.search(r'DATA = re\.compile\(r"\^pages/(.+?)\$"\)', (ROOT / "tools" / "r2_pages_upload.py").read_text("utf-8")); self.assertTrue(up)
+        ph = re.search(r'DATA = re\.compile\(r"\^(.+?)\$"\)', (ROOT / "tools" / "page_hashes.py").read_text("utf-8")); self.assertTrue(ph)
+        m = re.search(r"export const DATA_R2 = /\^\\/(.+?)\$/;", (ROOT / "sitewrk" / "index.js").read_text("utf-8")); self.assertTrue(m)
+        js = re.compile("^" + m.group(1).replace("\\/", "/") + "$")
+        for rx in (site_size.DATA_RX, re.compile("^" + up.group(1) + "$"), re.compile("^" + ph.group(1) + "$"), js):
+            for n in DATA: self.assertTrue(rx.match(n), (rx.pattern, n))
+            for n in NOT_DATA: self.assertFalse(rx.match(n), (rx.pattern, n))
+        for n in DATA: self.assertTrue(site_size.r2_only(n, ()), n)
+        self.assertFalse(site_size.r2_only("fr/i18n-stale.json", LANGS))
+
+    def test_upload_checks_bucket_but_does_not_block(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import r2_pages_upload as U
+        for n in DATA: self.assertTrue(U.checked("pages/" + n), n); self.assertFalse(U.moved("pages/" + n), n)
+
+    def test_publish_goes_to_r2out(self):
+        src = (ROOT / "generate_site.py").read_text("utf-8")
+        self.assertIn("OVR.publish(R2OUT)", src); self.assertNotIn("OVR.publish(OUT)   #", src)
+        import site_i18n_overrides as OVR
+        with tempfile.TemporaryDirectory() as d:
+            OVR._NOTED.clear(); OVR._NOTED[("lblog", "de")] = {"a": {"units": [], "stale": ["p1"], "edited": []}}
+            try: OVR.publish(Path(d))
+            finally: OVR._NOTED.clear()
+            rels = sorted(f.relative_to(d).as_posix() for f in Path(d).rglob("*") if f.is_file())
+            self.assertEqual(rels, ["i18n-stale.json", "i18n-units/lblog/de.json"])
+            for r in rels: self.assertTrue(site_size.DATA_RX.match(r), r)
+
+    def test_page_hashes_count_data_from_r2out(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            for rel in ("docs/index.html", "r2out/i18n-stale.json", "r2out/i18n-units/notes/fr.json", "r2out/i18n-units/x.json"):
+                f = d / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text("{}", "utf-8")
+            subprocess.run([sys.executable, str(ROOT / "tools" / "page_hashes.py"), str(d / "docs"), str(d / "p.json"), str(d / "c.json"), str(d / "r2out")], check=True, capture_output=True)
+            self.assertEqual(sorted(json.loads((d / "p.json").read_text())), ["/", "/__r2out__", "/i18n-stale.json", "/i18n-units/notes/fr.json"])
 
 
 class DeployGuardTest(unittest.TestCase):
