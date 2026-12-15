@@ -1740,7 +1740,7 @@ def build():
     phase("Community (Profile, Events, Blog, Bibliothek, Podcast, Video, Feed, Shows)")
     PP.build(_ctx)
     import site_anchor as _ANC; print(_ANC.summary())   # Linktexte im Altbestand (Blog BLG.build, Show Notes PP.build): ersetzte Anker je Regel
-    import site_i18n_overrides as OVR; OVR.publish(OUT)   # Veraltet-Liste und Einheiten-Ansicht fuer /redaktion/: erst HIER, nach allen note_blog/note_podpage (PP.build merkt Folgen und Show Notes vor)
+    import site_i18n_overrides as OVR; OVR.publish(R2OUT)   # nur r2out/ (site_size.DATA_RX, seit 16.12.2026; Rueckweg OVR.publish(OUT)). Veraltet-Liste und Einheiten-Ansicht fuer /redaktion/: erst HIER, nach allen note_blog/note_podpage (PP.build merkt Folgen und Show Notes vor)
     phase("Englische Show (Podpage)")
     MCPS.build(_ctx)
     LIVE.build(_ctx)   # M365 Show: Livestream-Seite + Seite je Stream (data/live.json, sync_live.py)
@@ -2121,6 +2121,7 @@ Mirko Peters, {BASE}/about/
     write("callback/index.html", CBK.page(COMMUNITY_API))   # Rueckleitung YouTube/Spreaker; Spreaker-Code wird sofort beim Worker getauscht (site_callback.py)
     write("og-manifest.json", json.dumps(OGLIST, ensure_ascii=False))
     write("404.html", page("en", "Not found", "Page not found", f"{BASE}/404.html", '<main class="wrap"><h1>404</h1><p><a class="btn" href="%s/">M365.FM</a></p></main>' % BASE, noindex=True))
+    import site_fallback as SFB; SFB.build(write, BASE)   # /wartung/ (noindex, eigenstaendig): Rueckfallseite des Site-Workers bei R2-Ausfall (503), liegt im Rueckfall-Satz von GitHub Pages
     json.dump([u for u, _, _ in sitemap], open(ROOT / "data" / "urls.json", "w", encoding="utf-8"), indent=0)
     from site_i18n import write_src
     write_src(OUT, ROOT / "data" / "ui_js_en.json")
@@ -2162,7 +2163,7 @@ Mirko Peters, {BASE}/about/
         import traceback; traceback.print_exc(); print("Interne Links nicht umgeschrieben:", _e)
     phase("Interne Links ohne Umweg")
     import i18n_overrides as _OVR; _OVR.report()   # Handtexte der Redaktion: je Art und Sprache angewendet / nicht angewendet (ohne Quell-Anker, verwaist, ohne angezeigte Fassung)
-    sizes()
+    sizes(enforce=os.environ.get("PAGES_MODE", "") != "fallback")   # Rueckfall-Modus: GitHub Pages bekommt nur den Rueckfall-Satz (tools/pages_fallback.py); site.yml prueft im Modus full erneut
     print(f"r2out/: {_r2n[0]} Seiten, {_r2n[1] / 1e6:.0f} MB (werden in den R2-Bucket geladen, nicht in GitHub Pages)")
     print(f"{len(items)} Episodenseiten, {len(active)} Sprachen, {len(sitemap)} URLs → docs/")
 

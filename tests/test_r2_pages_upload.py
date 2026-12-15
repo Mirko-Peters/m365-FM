@@ -196,6 +196,38 @@ class SyncTest(Base):
         (self.docs / "p8" / "index.html").unlink()
         self.assertEqual(self.sync(), 0, "danach wieder normal (nichts haengt)"); self.assertTrue(self.s3.gone("pages/p8/index.html"))
 
+    # R2-Vollumzug (16.12.2026): im Rueckfall-Modus bekommt GitHub Pages nur einen kleinen Satz (tools/pages_fallback.py). Den darf der Spiegel nie als
+    # "die Website" nehmen - sonst wuerde fast alles als entfernt markiert.
+    def test_fallback_set_marker_aborts_before_any_change(self):
+        tree(self.docs, {f"p{i}/index.html": str(i) for i in range(10)})
+        self.keys.write_text(json.dumps(["pages/pl/x/index.html"]))
+        self.assertEqual(self.sync(), 0); tree(self.docs, {"r2-build.txt": "9.1-pfad\n"})
+        self.s3.log.clear()
+        small = Path(self.tmp.name) / ".pages"; tree(small, {"index.html": "i", "r2-build.txt": "9.1-pfad\n", "pages-fallback.json": "{}"})
+        self.assertEqual(run("r2_site_sync", [small], self.denv, self.s3), 1)
+        self.assertEqual(self.s3.log, [], "kein put, kein copy_object")
+        self.assertNotIn("pages/r2-build.txt", self.s3.obj, "keine Bau-Kennung")
+        self.assertFalse(any(self.s3.gone(f"pages/p{i}/index.html") for i in range(10)))
+        # Die Kennung allein darf der Deploy-Job im Modus fallback aus dem Rueckfall-Satz setzen (nur diese eine Datei, nichts markiert)
+        self.assertEqual(run("r2_site_sync", ["--marker", small], self.denv, self.s3), 0); self.assertEqual(self.s3.obj["pages/r2-build.txt"]["body"], b"9.1-pfad\n")
+        self.assertEqual([op for op, _k in self.s3.log], ["put"])
+
+    def test_guard_counts_source_files_not_r2out_keys(self):
+        """10 Dateien in der Quelle, grosse r2out-Liste, 500 eigene Spiegel-Objekte im Bucket: frueher kein Abbruch (500 < 10 + 1000), jetzt schon."""
+        tree(self.docs, {f"p{i}/index.html": str(i) for i in range(10)})
+        self.keys.write_text(json.dumps([f"pages/pl/{i}/index.html" for i in range(1000)]))
+        for i in range(500): self.s3.obj[f"pages/alt/{i}/index.html"] = {"body": b"a", "ct": "text/html", "meta": {"src": "docs"}}
+        self.assertEqual(self.sync(), 1); self.assertFalse(self.s3.gone("pages/alt/0/index.html"))
+        self.assertFalse(any(op == "copy" for op, _k in self.s3.log), "nichts markiert")
+        self.assertEqual(self.sync(R2_TOMBSTONE_FORCE="1"), 0, "bewusster Ausweg"); self.assertTrue(self.s3.gone("pages/alt/499/index.html"))
+
+    def test_guard_normal_build_ratio_passes(self):
+        """Normaler Bau (Bau 9.12.: ~700 Markierungen bei ~15.600 Dateien in docs/), hier verkleinert 70 zu 1.564: kein Abbruch."""
+        tree(self.docs, {f"d{i // 100}/p{i}.json": "{}" for i in range(1564)})
+        self.keys.write_text(json.dumps(["pages/pl/x/index.html"]))
+        for i in range(70): self.s3.obj[f"pages/weg/{i}/index.html"] = {"body": b"w", "ct": "text/html", "meta": {"src": "docs"}}
+        self.assertEqual(self.sync(), 0); self.assertTrue(self.s3.gone("pages/weg/69/index.html"))
+
     def test_errors_fail_without_marking(self):
         tree(self.docs, {"a.json": "{}", "b/index.html": "b", "c/index.html": "c"})
         self.keys.write_text(json.dumps(["pages/pl/x/index.html"]))

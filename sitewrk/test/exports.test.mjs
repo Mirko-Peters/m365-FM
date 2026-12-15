@@ -15,7 +15,7 @@ globalThis.fetch = async (req) => {
   if (u.pathname === "/agent.json") return new Response('{"name":"a"}', { headers: { "content-type": "application/json; charset=utf-8" } });
   return new Response("404", { status: 404, headers: { "content-type": "text/html" } });
 };
-const { default: W, R2_EXPORT, __resetR2Ready } = await import("../index.js");
+const { default: W, R2_EXPORT, DATA_R2, r2OnlyFile, __resetR2Ready } = await import("../index.js");
 const UP = new Date("2026-11-16T08:00:00Z");
 const J = '{"generated":"2026-11-16","episodes":[]}';
 const obj = (body, ct, meta = {}) => ({ size: new TextEncoder().encode(body).length, httpEtag: '"e1"', uploaded: UP, httpMetadata: ct ? { contentType: ct } : {}, customMetadata: meta, arrayBuffer: async () => new TextEncoder().encode(body).buffer, text: async () => body, get body() { return new Response(body).body; } });
@@ -32,6 +32,10 @@ const B = {
   "pages/blog-import/part-9.json": obj("weg", "application/json; charset=utf-8", { gone: "1" }),
   "pages/episodes.json": obj('{"count":0}', "application/json; charset=utf-8"),
   "pages/r2-build.txt": obj("b1\n", "text/plain; charset=utf-8"),
+  "pages/i18n-stale.json": obj('{"items":[]}', "application/json; charset=utf-8"),
+  "pages/i18n-units/lblog/de.json": obj('{"a":1}', "application/octet-stream"),
+  "pages/i18n-units/notes/fr.json": obj("spiegel", "application/json; charset=utf-8", { src: "docs" }),
+  "pages/i18n-units/episode/ja.json": obj("weg", "application/json; charset=utf-8", { gone: "1" }),
 };
 const PAGES = { get: async (k) => B[k] || null };
 const env = { PAGES, MIGRATED: "1" };
@@ -108,4 +112,30 @@ test("R2_PRIMARY=1, Bau-Kennung passt nicht (Spiegel laeuft oder gescheitert): E
   assert.equal(origins, 0);
   for (const p of ["/episodes-register-4.json", "/translations-register-de.json"]) assert.equal((await run(req(p), e3)).status, 404, p + ": gone=1 bzw. src=docs wie ohne R2 als Ursprung");
   assert.equal(origins, 2, "gone/src=docs: danach GitHub Pages (404) wie bisher");
+});
+
+// Vollumzug Schritt 1 (16.12.2026): Arbeitsdateien der Redaktion (i18n-units/, i18n-stale.json) nur noch im Bucket (site_size.DATA_RX). /redaktion/ laedt sie
+// im Browser ueber diesen Worker: kalt und nach dem 404 aus dem Bucket wie ein Export (application/json, noindex), nie gone=1 oder src=docs.
+test("Redaktion: Regel DATA_R2 in r2OnlyFile; nicht in R2_EXPORT (kein Merker x-m365-exports)", () => {
+  for (const p of ["/i18n-stale.json", "/i18n-units/lblog/de.json", "/i18n-units/episode/ja.json"]) { assert.ok(DATA_R2.test(p), p); assert.ok(r2OnlyFile(p), p); assert.ok(!R2_EXPORT.test(p), p); }
+  for (const p of ["/fr/i18n-stale.json", "/i18n-units/lblog/deu.json", "/i18n-units/a/b/de.json", "/i18n-units/lblog/de.json/", "/i18n-stale.jsonl", "/i18n-units/de.json"]) assert.ok(!DATA_R2.test(p), p);
+});
+test("Redaktion: nach dem 404 von GitHub Pages und kalt (R2_PRIMARY, Kennung passt nicht) aus dem Bucket; src=docs und gone=1 -> 404", async () => {
+  const chk = async (r, body) => {
+    assert.equal(r.status, 200); assert.equal(r.headers.get("content-type"), "application/json; charset=utf-8", "octet-stream in den Metadaten: trotzdem JSON");
+    assert.equal(r.headers.get("x-robots-tag"), "noindex"); assert.equal(r.headers.get("access-control-allow-origin"), "*"); assert.equal(r.headers.get("x-m365-exports"), null);
+    if (body) assert.equal(await r.text(), body);
+  };
+  store.clear(); __resetR2Ready();
+  await chk(await run(req("/i18n-units/lblog/de.json")), '{"a":1}');
+  await chk(await run(req("/i18n-stale.json?v=1")), '{"items":[]}');
+  for (const p of ["/i18n-units/notes/fr.json", "/i18n-units/episode/ja.json", "/i18n-units/lblog/it.json"]) assert.equal((await run(req(p))).status, 404, p);
+  store.clear(); __resetR2Ready();
+  const P2 = { get: async (k) => (k === "pages/r2-build.txt" ? obj("b0\n", "text/plain; charset=utf-8") : B[k] || null) };
+  const e3 = { PAGES: P2, MIGRATED: "1", R2_PRIMARY: "1" };
+  await run(req("/x/"), e3); await new Promise((r) => setTimeout(r, 10));
+  origins = 0;
+  const s = await run(req("/i18n-units/lblog/de.json"), e3); await chk(s, '{"a":1}');
+  assert.match(s.headers.get("server-timing") || "", /src;desc="r2direct"/); assert.equal(origins, 0, "kalt ohne Umweg ueber GitHub Pages");
+  assert.equal((await run(req("/i18n-units/notes/fr.json"), e3)).status, 404, "src=docs (Spiegel vor dem Umzug) nie ausliefern");
 });

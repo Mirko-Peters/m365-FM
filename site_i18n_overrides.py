@@ -10,7 +10,7 @@ GET /api/i18n/overrides?kind=&lang= -> {kind, lang, items: {item: {unit: {"t", "
   schon bearbeitete und von der Redaktion angeforderte Eintraege (alle Einheiten aller Fassungen zu veroeffentlichen waere zu gross): die Anforderung
   ("Zum Bearbeiten anfordern", Worker /api/editor/i18n/open) nennt der Export unter "open", sync() merkt sie fuer diesen Bau. Ohne sie gaebe es fuer eine
   korrekte, aber schlechte Maschinenfassung nie einen ersten Handtext (lblog speichert nur mit Anker).
-- publish(): schreibt daraus docs/i18n-stale.json und docs/i18n-units/<kind>/<lang>.json. Muss NACH allen note_*-Aufrufen laufen (generate_site.py: nach
+- publish(): schreibt daraus i18n-stale.json und i18n-units/<kind>/<lang>.json (seit 16.12.2026 nach r2out/, site_size.DATA_RX; nur im R2-Bucket). Muss NACH allen note_*-Aufrufen laufen (generate_site.py: nach
   PP.build), sonst fehlen Folgen und Show Notes.
 Veraltet-Listen (schreiben nur die Uebersetzungs-Skripte, Vertrag Punkt 7): Blog aus translate_blog.editor_view (dieselbe Rechnung wie data/blog_i18n/stale.json,
 aber zum Stand dieses Baus); Folgen und Show Notes aus data/podpage_i18n/stale.json = {lang: {slug: [title | summary | notes_html]}} - FELDNAMEN:
@@ -140,7 +140,7 @@ def note_podpage(eps, TRL, NTL):
 
 
 def publish(out):
-    """docs/i18n-stale.json + docs/i18n-units/<kind>/<lang>.json aus allem, was note_blog/note_podpage in diesem Bau vorgemerkt haben."""
+    """<out>/i18n-stale.json + <out>/i18n-units/<kind>/<lang>.json (out = r2out/, seit 16.12.2026) aus allem, was note_blog/note_podpage in diesem Bau vorgemerkt haben."""
     out = Path(out)
     items, units = [], {}
     for (k, l), d in sorted(_NOTED.items()):

@@ -4,6 +4,13 @@ Die Seite wird **automatisch** aus `episodes/*.json` + `data/published.json` geb
 (nächtlich 01:07 UTC voll, bei Pushes nur für Code/Vorlagen, bei neu veröffentlichten Folgen per Frische-Bau aus
 `spreaker-feed-check.yml`, Kopf von `.github/workflows/site.yml`). Daten-Commits warten auf den nächtlichen Bau; sofort: **Run workflow**. Nichts von Hand pflegen.
 
+## Auslieferung seit dem R2-Vollumzug (16.12.2026)
+GitHub Pages ist nicht mehr der Hauptweg. Der Site-Worker liefert die Seite aus dem R2-Bucket (`R2_PRIMARY`, ab `R2_ALL = "1"` ohne Bau-Kennung; `PAGES_FALLBACK = "1"` erlaubt GitHub Pages mit nur dem Rückfall-Satz). Die Repo-Variable `PAGES_MODE` steuert, was GitHub Pages bekommt:
+- `full` (Standard): das ganze `docs/`, höchstens 980 MB (darüber bleibt der Bau stehen, die Website behält den letzten Stand).
+- `fallback`: nur den Rückfall-Satz (`tools/pages_fallback.py`, Ziel unter 250 MB). Er reicht bei einem R2-Ausfall für Startseiten, Sitemaps, Feeds, `/wartung/` und die Dateien, die Worker direkt holen.
+
+Einzelheiten, Schalter und Rückweg: [CLOUDFLARE.md](CLOUDFLARE.md), Abschnitt „Vollumzug nach R2 und Notfall-Rückfall“.
+
 ## Einmalig einschalten
 1. GitHub → Repo → Settings → Pages → **Source: GitHub Actions**.
 2. Actions → „Website bauen und veröffentlichen“ → **Run workflow**.

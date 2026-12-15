@@ -5,11 +5,12 @@ import time
 from pathlib import Path
 
 R2_EXT = (".html", ".json", ".jsonld", ".xml")   # T32: Bild-URLs auch in Exporten (entities*.json, Register, Sitemaps) auf img.m365.fm
-PAGES_LANGS = ("en", "de")   # Sprachen, deren Seiten in GitHub Pages bleiben
+PAGES_LANGS = ("en", "de")   # Sprachen, deren Seiten in docs/ liegen (im Modus PAGES_MODE=fallback kommt auch docs/ aus R2, s. tools/pages_fallback.py)
 
 
 def r2_only(rel, langs):
-    """Liegt die Datei nur im R2-Bucket (r2out/) statt in GitHub Pages (docs/)? Der Site-Worker liefert sie unter derselben Adresse aus
+    """Liegt die Datei nur im R2-Bucket (r2out/) statt in docs/? (docs/ = GitHub Pages im Modus PAGES_MODE=full; im Modus fallback spiegelt site.yml docs/
+    im Build-Job in den Bucket, GitHub Pages bekommt nur den Rueckfall-Satz, tools/pages_fallback.py - an dieser Regel aendert das nichts.) Der Site-Worker liefert sie unter derselben Adresse aus
     (nach dem 404 von GitHub Pages bzw. mit R2 als Ursprung), indexierbar, mit denselben Sicherheits- und Cache-Headern (SEC, HTML_CC).
     Seit 11.11.2026 (Bau 642: docs/ 993 MB, Grenze 980 MB) gilt das fuer ALLE Seiten (index.html) der Sprachen ausser en/de: Dub-Folgen,
     Tag-/Kategorie-/Lernseiten, Verzeichnis, Events, Profile, Blog- und Folgenlisten usw. (~350 MB; Blog- und Show-Sprachfassungen,
@@ -22,8 +23,10 @@ def r2_only(rel, langs):
     (episodes-register[-<n>].json ~21 MB, translations-register[-<l>].json ~35 MB; der Community-Worker holt sie mit siteFetch, das nach dem 404
     von GitHub Pages im Bucket nachsieht), og-manifest.json (~12,5 MB, Eingabe von generate_og.py) und seo-report.json (~7 MB). Der Site-Worker
     liefert sie nach dem 404 unter derselben Adresse aus (R2_EXPORT). In GitHub Pages bleiben Exporte, die Browser auf Seiten laden
-    (entities.json) oder die der Community-Worker ohne R2-Rueckfall abruft (episodes.json, entities*.json, quotes.json, topics.json ...)."""
-    if rel == "translations-blog.json" or rel.startswith("blog-import/") or EXPORT_RX.match(rel): return True
+    (entities.json) oder die der Community-Worker ohne R2-Rueckfall abruft (episodes.json, entities*.json, quotes.json, topics.json ...).
+    Seit 16.12.2026 (Vollumzug, Schritt 1) auch die Arbeitsdateien der Redaktion (DATA_RX: i18n-units/<art>/<sprache>.json, i18n-stale.json, ~85 MB):
+    /redaktion/ laedt sie ueber den Site-Worker (r2OnlyFile), der Community-Worker per siteFetch (nach dem 404 von GitHub Pages aus dem Bucket)."""
+    if rel == "translations-blog.json" or rel.startswith("blog-import/") or EXPORT_RX.match(rel) or DATA_RX.match(rel): return True
     l = sitemap_lang(rel)
     if l: return l in langs and l not in PAGES_LANGS
     p = rel.split("/")
@@ -36,6 +39,11 @@ SITEMAP_RX = re.compile(r"^sitemap-([a-z]{2})-[a-z][a-z0-9-]*\.xml$")   # Name a
 # Grosse Datenexporte nur in r2out/ (site_register.build, generate_site.py, site_seo.py); gleiche Regel wie R2_EXPORT im Site-Worker,
 # EXPORT in tools/r2_pages_upload.py und tools/page_hashes.py
 EXPORT_RX = re.compile(r"^(?:og-manifest|seo-report|episodes-register(?:-[0-9]{1,3})?|translations-register(?:-[a-z]{2})?)\.json$")
+
+
+# Arbeitsdateien der Redaktion (site_i18n_overrides.publish, seit 16.12.2026 nach r2out/): gleiche Regel wie DATA_R2 im Site-Worker,
+# DATA in tools/r2_pages_upload.py und tools/page_hashes.py. Rueckweg: generate_site.py OVR.publish(OUT) statt OVR.publish(R2OUT).
+DATA_RX = re.compile(r"^(?:i18n-units/[a-z]+/[a-z]{2}\.json|i18n-stale\.json)$")
 
 
 def sitemap_lang(rel):
@@ -75,8 +83,10 @@ def report(out, tot, dirs, files):
         pass
 
 
-def sizes(out=Path(__file__).parent / "docs", warning=900_000_000, limit=980_000_000):
-    """Groesse von docs/ je Verzeichnis; vor dem Pages-Limit warnen und abbrechen."""
+def sizes(out=Path(__file__).parent / "docs", warning=900_000_000, limit=980_000_000, enforce=True):
+    """Groesse von docs/ je Verzeichnis; vor dem Pages-Limit warnen und abbrechen.
+    enforce=False (R2-Vollumzug, PAGES_MODE=fallback): nur warnen - GitHub Pages bekommt dann nicht docs/, sondern den Rueckfall-Satz (tools/pages_fallback.py,
+    eigene Grenzen 250/400 MB). site.yml ruft sizes() im Modus full erneut mit Abbruch auf (Schritt "Modus festlegen")."""
     dirs, files = {}, []
     for f in out.rglob("*"):
         if not f.is_file(): continue
@@ -88,9 +98,12 @@ def sizes(out=Path(__file__).parent / "docs", warning=900_000_000, limit=980_000
     report(out, tot, dirs, files)
     print("docs/ gesamt: %.0f MB" % (tot / 1e6) + " - " + ", ".join(f"{name}: {size / 1e6:.0f} MB" for name, size in sorted(dirs.items(), key=lambda x: x[1], reverse=True)[:12]))
     if tot >= warning:
-        marker = "::error::" if tot >= limit else "::warning::"
+        marker = "::error::" if tot >= limit and enforce else "::warning::"
         print(f"{marker} docs/ umfasst {tot / 1e6:.0f} MB (Warnung ab 900 MB, Abbruch ab 980 MB)")
         print("Groesste Verzeichnisse: " + ", ".join(f"{name}: {size / 1e6:.0f} MB" for name, size in sorted(dirs.items(), key=lambda x: x[1], reverse=True)[:10]))
         print("Groesste Dateien: " + ", ".join(f"{name} ({size / 1e6:.1f} MB)" for size, name in sorted(files, reverse=True)[:10]))
+    if tot >= limit and not enforce:
+        print(f"::warning::docs/ ueber {limit / 1e6:.0f} MB - im Rueckfall-Modus kein Abbruch (GitHub Pages bekommt nur den Rueckfall-Satz)"); return tot
     if tot >= limit:
         raise SystemExit(f"Abbruch: docs/ darf hoechstens 980 MB umfassen (aktuell {tot / 1e6:.0f} MB)")
+    return tot
