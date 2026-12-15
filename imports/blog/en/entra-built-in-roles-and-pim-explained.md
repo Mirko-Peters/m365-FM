@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-19
 topics: [privileged-identity-management, microsoft-entra, role-based-access-control, global-administrator]
+video: yEdO0n7CY0o
+video_title: "Stop Admin Account Hacks with Microsoft Entra PIM"
+video_date: 2026-12-11
 keypoints:
   - "Microsoft Entra ID has about 60 built-in roles with fixed permissions, plus custom roles where you pick the permissions."
   - "Teams, SharePoint and Managed Desktop have no separate role system. Administrative access to them uses Microsoft Entra roles."

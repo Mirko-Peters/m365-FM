@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-27
 topics: [fabric-iq, fabric, ontology, onelake]
+video: bANAvO5Jhq0
+video_title: "Microsoft Fabric IQ: The Missing Layer for AI Business Context"
+video_date: 2026-12-07
 keypoints:
   - "Fabric IQ is the part of Microsoft IQ that covers business entities and data. Work IQ and Foundry IQ cover other context."
   - "It has three layers: unified data on OneLake, business intelligence on Power BI semantic models, and operational intelligence through ontology."
