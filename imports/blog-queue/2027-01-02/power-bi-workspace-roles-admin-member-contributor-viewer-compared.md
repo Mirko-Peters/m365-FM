@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-02
 topics: [power-bi-service, fabric-workspace]
+video: xBvoajZpIsE
+video_title: "Power BI Workspace Roles Simply Explained"
+video_date: 2026-11-24
 keypoints:
   - "Power BI and Fabric use the same four workspace roles: Admin, Member, Contributor and Viewer. Fabric extends them with new capabilities."
   - "Only Admin can update or delete the workspace and add or remove any user. Members can add users with lower permissions only."
