@@ -134,5 +134,7 @@ test("9: Merker x-m365-r2all: 1 auf / und /sitemap.xml (auch HEAD, mit Query), n
   for (const p of ["/de/", "/show/", "/episodes.json"]) assert.equal((await run(req(p))).headers.get("x-m365-r2all"), null, p);
   pagesHas["/"] = "<html>pages start</html>"; pagesHas["/sitemap.xml"] = "<sitemapindex/>";
   for (const e of [{ ...ENV, R2_ALL: "0" }, { ...ENV, R2_PRIMARY: "0" }]) for (const p of ["/", "/sitemap.xml"]) assert.equal((await run(req(p), e)).headers.get("x-m365-r2all"), null, p);
+  const pa = await run(new Request("https://partner.m365.fm/", { headers: { accept: "text/html" } }), { ...ENV, PARTNER_HOST: "partner.m365.fm" });
+  assert.equal(pa.headers.get("x-m365-r2all"), null, "nicht auf partner.m365.fm (Dashboard unter /)");
   const de = await run(req("/", { "accept-language": "de-DE", "user-agent": "Mozilla/5.0" })); assert.equal(de.status, 302, "Sprachwahl unveraendert"); assert.equal(de.headers.get("x-m365-r2all"), "1");
 });

@@ -861,8 +861,8 @@ export const ALL_BUILD = "all-pfad";
 const R2ALL_MARK = new Set(["/", "/sitemap.xml"]);
 function markR2All(request, env, res) {
   if (!res || !r2All(env)) return res;
-  let p; try { p = new URL(request.url).pathname; } catch { return res; }
-  if (!R2ALL_MARK.has(p)) return res;
+  let u; try { u = new URL(request.url); } catch { return res; }
+  if (!WWW_HOSTS.has(u.hostname) || request.headers.has("x-partner-rewrite") || !R2ALL_MARK.has(u.pathname)) return res;   // nur www.m365.fm selbst (nicht partner/admin/profile)
   try { res.headers.set("x-m365-r2all", "1"); return res; } catch { /* unveraenderliche Kopfzeilen (Response.redirect) */ }
   const h = new Headers(res.headers); h.set("x-m365-r2all", "1");
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
