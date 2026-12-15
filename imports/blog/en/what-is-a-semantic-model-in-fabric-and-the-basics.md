@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-21
 topics: [fabric, semantic-model, fabric-lakehouse, fabric-warehouse]
+video: svUV-W5thzM
+video_title: "What is a Semantic Model? Power BI & Fabric Explained"
+video_date: 2026-12-05
 keypoints:
   - "A semantic model is data ready for reporting. It holds data or queries, the model design (relationships, calculations) and optional row-level security rules."
   - "A lakehouse handles structured and unstructured data with Spark. A warehouse is T-SQL based and supports multi-table transactions. Both store Delta tables on OneLake."
