@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-06
 topics: [defender, advanced-hunting]
+video: X2ZNJYNmG7I
+video_title: "Stop Using Default Defender XDR Settings: Detection Engineering Guide"
+video_date: 2026-11-24
 keypoints:
   - "Start from Advanced hunting with a validated query and select Create detection rule, or use Custom detection rules > Create detection rule in the Defender portal."
   - "Roles: Security settings (manage), Security Administrator, or Security Operator when RBAC is off in Defender for Endpoint. Sentinel data needs Microsoft Sentinel Contributor or higher."
