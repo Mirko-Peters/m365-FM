@@ -7,6 +7,9 @@ author: mirko-p
 date: 2026-12-05
 render: v2
 topics: [azure-advisor, azure]
+video: PKjnhjoJiik
+video_title: "Azure Advisor Tutorial: 5 Pillars to Optimize Your Cloud"
+video_date: 2026-12-10
 keypoints:
   - "Advisor has five recommendation categories: reliability, security, performance, cost and operational excellence. The overall Advisor score is usually the average of the five category scores."
   - "Reader can view recommendations. Postponing or dismissing needs Contributor on the resource; configuring Advisor needs Contributor or Owner on the subscription or resource group."
