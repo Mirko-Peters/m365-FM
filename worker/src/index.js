@@ -1,4 +1,5 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
+import { gameSite, playAPI, origin as gameOrigin, maintain as maintainGame } from "../mvpgame/service.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -110,7 +111,17 @@ function shortName(full) {
   if (p.length < 2) return p[0] || "User";
   return `${p[0]} ${[...p[p.length - 1]][0]}.`;
 }
-const safeReturn = (env, u) => { try { const x = new URL(u); return isOwnSite(env, x.origin) ? x.href : env.SITE + "/"; } catch { return env.SITE + "/"; } };   // PARTNER_SITE: Rueckkehr zum Dashboard auf partner.m365.fm
+const safeReturn = (env, u) => {
+  try {
+    const x = new URL(u);
+    // Keep an allowlisted game locale, never arbitrary callback URLs or parameters.
+    if (gameOrigin(env) && x.origin === gameOrigin(env)) {
+      const match = x.pathname.match(/^\/(?:(\w{2})\/)?play\/?$/);
+      return gameOrigin(env) + (match && isLang(match[1]) ? "/" + match[1] : "") + "/play/";
+    }
+    return isOwnSite(env, x.origin) ? x.href : env.SITE + "/";
+  } catch { return env.SITE + "/"; }
+};
 
 const firstName = (full) => cleanName(full).split(" ").filter(Boolean)[0] || "";
 async function namePrefs(db, user) {
@@ -649,6 +660,12 @@ const handlers = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), path = url.pathname.replace(/\/+$/, "") || "/";
     try {
+      // Game-only host and credential boundary. No access to other community API routes.
+      if (url.origin === gameOrigin(env)) return await gameSite(env, request, ctx);
+      if (url.origin === env.API && path === "/api/mvpgame" && gameOrigin(env)) {
+        const providers = Object.keys(PROVIDERS).filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+        return await playAPI(env, request, providers);
+      }
       // Kurzlink-Domain (GO_BASE, c.m365.fm): nur /<code> zaehlt und leitet weiter; sonst nichts (keine API, kein Login, keine Cookies).
       // robots: alles gesperrt; die Startseite fuehrt auf die Website. Der Code wird wie unter /go/<code> geprueft (nur bekannte Codes, kein offener Redirect).
       const gh = goHost(env);
@@ -701,6 +718,7 @@ const handlers = {
       return;
     }
     if (daily) {
+      if (gameOrigin(env)) T("mvpGame", (env) => maintainGame(env));
       T("runPushDigest", (env) => runPushDigest(env));
       T("syncAutoRoles", (env) => syncAutoRoles(env.DB));   // taeglich: MVP/MCT -> Editor, entzogene Verifizierung -> Rolle zurueck (idempotent)
       T("runDigest", (env) => runDigest(env, { at: scheduledAt }));

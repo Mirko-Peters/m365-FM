@@ -4,9 +4,17 @@ compatibility_date = "2025-09-01"
 workers_dev = false
 
 routes = [
+  { pattern = "mvpgame.m365.fm", custom_domain = true, zone_name = "m365.fm" },
   { pattern = "api-dub.m365.fm", custom_domain = true, zone_name = "m365.fm" },
   { pattern = "c.m365.fm", custom_domain = true, zone_name = "m365.fm" },   # Kurzlink c.m365.fm/<code> (gleicher Worker, nur /<code> und robots.txt; GO_BASE unten). Legt den DNS-Eintrag selbst an: ein vorhandener Eintrag "c" blockiert den Deploy
 ]
+
+# Only the game host is allowed to serve these files. All requests enter
+# the Worker first, including API, OAuth and short links on other hosts.
+[assets]
+directory = "./mvpgame/public"
+binding = "MVP_FILES"
+run_worker_first = true
 
 [[d1_databases]]
 binding = "DB"
@@ -25,6 +33,7 @@ index_name = "m365-search"
 crons = ["0 6 * * *", "*/30 * * * *", "*/15 * * * *"]   # Push taeglich, Wochenmail plus Nachlauf und Feeds alle 30 Minuten, Themen-Benachrichtigungen und Session-Erinnerungen alle 15 Minuten
 
 [vars]
+MVP_GAME_SITE = "https://mvpgame.m365.fm"
 SITE = "https://www.m365.fm"
 API = "https://api-dub.m365.fm"
 # Sponsor-Dashboard auf eigener Subdomain: darf mit Cookie anfragen (CORS) und nach der Anmeldung zurueckkehren. Leer/entfernt = nur SITE. Das Cookie bleibt bei api-dub.m365.fm (gleiche Site m365.fm, SameSite=Lax).
@@ -100,6 +109,11 @@ simple = { limit = 60, period = 60 }
 name = "RL_LEARN"
 namespace_id = "1002"
 simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "RL_GAME"
+namespace_id = "1003"
+simple = { limit = 120, period = 60 }
 
 [observability]
 enabled = true   # Workers Logs (Fehler je Request und Cron im Dashboard sichtbar)

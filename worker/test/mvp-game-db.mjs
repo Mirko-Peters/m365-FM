@@ -1,0 +1,23 @@
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+
+// Minimal account schema. exec() verifies that the migration
+// can be applied twice, exactly as with the project's other worker tests.
+export function gameDb(path=':memory:') {
+  const raw=new DatabaseSync(path);
+  raw.exec('PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY,name TEXT,provider TEXT,sub TEXT,role TEXT,banned INTEGER DEFAULT 0,merged_into INTEGER)');
+  raw.exec('CREATE TABLE IF NOT EXISTS mail_addr (user_id INTEGER PRIMARY KEY,email TEXT NOT NULL,verified INTEGER DEFAULT 0)');
+  const ddl=readFileSync(new URL('../migrations/0059_mvp_game.sql', import.meta.url),'utf8');
+  raw.exec(ddl); raw.exec(ddl);
+  return {raw,prepare(sql){
+    const stmt=raw.prepare(sql);
+    let args=[];
+    const api={bind(...v){args=v;return api;},first(){return stmt.get(...args)??null;},
+      all(){return {results:stmt.all(...args)};},run(){return {meta:stmt.run(...args)};}};
+    return api;
+  },async batch(requests){
+    raw.exec('BEGIN IMMEDIATE');
+    try{const results=requests.map(r=>r.run());raw.exec('COMMIT');return results;}
+    catch(e){raw.exec('ROLLBACK');throw e;}
+  }};
+}

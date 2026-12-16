@@ -1,0 +1,232 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import worker from '../src/index.js';
+import {b64u,makeSession} from '../src/util.js';
+import {gameDb} from './mvp-game-db.mjs';
+import {refresh,due,directory,profile,search} from '../mvpgame/directory.js';
+import {topicIds} from '../mvpgame/public/world.js';
+import {NETWORK} from '../mvpgame/public/specials.js';
+import {maintain} from '../mvpgame/service.js';
+
+const site='https://mvpgame.m365.fm',api='https://api-dub.m365.fm',main='https://www.m365.fm';
+const id=n=>n.toString(16).padStart(8,'0')+'-abcd-4567-89ab-0123456789ab';
+const sample=(n=1200)=>({schema:1,found:n,updatedAt:new Date().toISOString(),profiles:Array.from({length:n},(_,i)=>({
+ id:id(i),name:i?'Player '+i:'Béate',region:'Test',photo:false,fields:[],topics:[topicIds[i%12]]
+}))});
+const setup=async t=>{
+ const DB=gameDb();
+ t.after(()=>DB.raw.close());
+ const env={DB,API:api,SITE:main,MVP_GAME_SITE:site,SESSION_SECRET:crypto.randomUUID(),
+   GOOGLE_CLIENT_ID:'g',GOOGLE_CLIENT_SECRET:'fixture',GH_OAUTH_CLIENT_ID:'gh',GH_OAUTH_CLIENT_SECRET:'fixture',
+   LINKEDIN_CLIENT_ID:'li',LINKEDIN_CLIENT_SECRET:'fixture'};
+ DB.raw.exec("INSERT INTO users (id,name,provider,sub,role) VALUES (10,'User A','google','1',''), (11,'User B','google','2','admin')");
+ await refresh(env,async()=>sample());
+ const request=(url,options)=>worker.fetch(new Request(url,options),env,{waitUntil(){}});
+ return {env,DB,request};
+};
+function player({env,request}){
+ const p={cookie:'',data:null,async login(uid){p.cookie+='; m365s='+await makeSession(env,uid);},
+  async call(a,status=200,path=''){
+   const headers={origin:site,cookie:p.cookie,'content-type':'application/json','x-requested-with':'m365'};
+   const opts=a?{method:'POST',body:JSON.stringify({rev:p.data.rev,scope:p.data.scope,...a})}:{};
+   const r=await request(api+'/api/mvpgame'+path,{...opts,headers});
+   const data=await r.json();
+   assert.equal(r.status,status,a?.type+': '+data.error);
+   assert.equal(r.headers.get('access-control-allow-origin'),site);
+   assert.match(r.headers.get('cache-control'),/no-store/);
+   if(!p.cookie){
+    const c=r.headers.get('set-cookie');
+    assert.match(c,/^__Host-mvprush=[\w-]{32};.*HttpOnly; Secure; SameSite=Lax/);
+    p.cookie=c.split(';')[0];
+   }
+   if(data.state)p.data=data;
+   return data;
+  },
+  async starter(topic='azure'){
+   await p.call();
+   await p.call({type:'starter',topic});
+   await p.call({type:'open'});
+   await p.call({type:'close'});
+  }};
+ return p;
+}
+test('Only the game origin can play. No community endpoint is served on the game domain',async t=>{
+ const {request,env}=await setup(t);
+ for(const origin of [main,'https://mvpgame.m365.fm.example.org','null','']){
+  const r=await request(api+'/api/mvpgame',{headers:{origin}});
+  assert.equal(r.status,403);assert.equal(r.headers.get('access-control-allow-origin'),null);
+ }
+ const preflight=await request(api+'/api/mvpgame',{method:'OPTIONS',headers:{origin:site}});
+ assert.equal(preflight.status,204);assert.equal(preflight.headers.get('access-control-allow-credentials'),'true');
+ for(const url of ['/api/me','/auth/login/google','/api/mvpgame','/portrait/not-a-person','/service.js']){
+  const r=await request(site+url);
+  assert.equal(r.status,404);
+ }
+ const post=(body,headers={})=>request(api+'/api/mvpgame',{headers:{origin:site,...headers},body,method:'POST'});
+ assert.equal((await post('{}')).status,400);
+ assert.equal((await post(' '.repeat(2050),{'content-type':'application/json','x-requested-with':'m365'})).status,413);
+ env.RL_GAME={limit:()=>({success:false})};
+ assert.equal((await request(api+'/api/mvpgame',{headers:{origin:site}})).status,429);
+});
+test('OAuth keeps the current game locale, never accepts a foreign return or a custom callback',async t=>{
+ const fixtures=await setup(t),p=player(fixtures);
+ const {request}=fixtures;
+ assert.deepEqual((await p.call()).providers.sort(),['github','google','linkedin']);
+ for(const [target,back] of [[site+'/de/play/',site+'/de/play/'],[site+'/play/?x=1#test',site+'/play/'],
+    [site+'/zz/play/',site+'/play/'],[site+'/other',site+'/play/'],[main+'/de/foo/',main+'/de/foo/'],
+    [site+'.example.org/de/play/',main+'/']]){
+  const r=await request(api+'/auth/login/google?return='+encodeURIComponent(target));
+  assert.equal(r.status,302);
+  assert.equal(new URL(r.headers.get('location')).searchParams.get('redirect_uri'),api+'/auth/callback/google');
+  const val=r.headers.get('set-cookie').split('|')[1].split('.')[0];
+  assert.equal(new TextDecoder().decode(b64u.dec(val)),back);
+ }
+});
+test('Guest transfer is one-way, signed-in saves win, reset is revision-guarded, deleting a user cascades',async t=>{
+ const f=await setup(t),alice=player(f),other=player(f);
+ await alice.starter();
+ const old=alice.cookie,prev=alice.data;
+ await alice.login(10);
+ const profile=await alice.call();
+ assert.equal(profile.member,'User A');assert.equal(profile.admin,false);
+ assert.equal(profile.state.packs,2);assert.notEqual(profile.scope,prev.scope);
+ const legacy=player(f);legacy.cookie=old;
+ assert.equal((await legacy.call()).state.starter,null);
+ await legacy.call({type:'starter',topic:'fabric'},409);
+ await other.starter('security');await other.login(10);
+ assert.equal((await other.call()).state.starter,'azure');
+ await alice.call({type:'requestProof',special:NETWORK});
+ await alice.call({type:'rename',name:'Blue Cloud'});
+ assert.equal((await other.call({type:'reset'},409)).current.state.company,'Blue Cloud');
+ assert.equal((await alice.call()).proofs.length,1);
+ assert.equal((await alice.call({type:'reset'})).reset,true);
+ assert.equal((await alice.call()).proofs.length,0);
+ assert.equal(alice.data.state.starter,null);
+ await alice.call({type:'starter',topic:'ai'});
+ await alice.call({type:'requestProof',special:NETWORK});
+ f.DB.raw.exec('DELETE FROM users WHERE id=10');
+ assert.equal(f.DB.raw.prepare('SELECT count(*) n FROM mvp_game_players WHERE user_id=10').get().n,0);
+ assert.equal(f.DB.raw.prepare('SELECT count(*) n FROM mvp_game_proofs').get().n,0);
+});
+test('Room moves are private, simultaneous writes resolve once and both players collect once',async t=>{
+ const f=await setup(t),a=player(f),b=player(f),visitor=player(f);
+ await Promise.all([a.starter(),b.starter('apps'),visitor.starter('ai')]);
+ const {live:{code}}=await a.call({type:'host'});
+ assert.match(code,/^[A-HJ-NP-Z2-9]{6}$/);
+ await b.call({type:'join',code:code.toLowerCase()});
+ await visitor.call({type:'join',code},400);
+ await a.call();assert.equal(a.data.live.side,0);assert.equal(b.data.live.side,1);
+ await b.call({type:'reset'},400);
+ assert.deepEqual(await a.call(null,200,`?watch=${code}&version=${a.data.live.rev}&scope=${a.data.scope}`),{unchanged:true});
+ const move=(round,tactic)=>({type:'play',code,round,move:{slot:round,tactic,boost:round===2?1:2}});
+ await a.call(move(0,1));
+ await a.call(move(0,2),400);
+ await b.call();
+ assert.equal(a.data.state.battle.locked,true);
+ assert.equal(b.data.state.battle.locked,false);
+ assert.equal(b.data.state.battle.pending,undefined);
+ assert.deepEqual(b.data.state.battle.rounds,[]);
+ await b.call(move(0,0));await a.call();
+ for(let n=1;n<3;n++)await Promise.all([a.call(move(n,2)),b.call(move(n,1))]);
+ for(const p of [a,b]){
+  await p.call();assert.equal(p.data.state.battle.rounds.length,3);
+  assert.deepEqual(p.data.state.battle.rounds[0].moves.map(m=>m.tactic),[1,0]);
+  await p.call({type:'leave',code},400);
+  const oldRev=p.data.rev;
+  await p.call({type:'finish',code});
+  assert.equal(p.data.state.room,null);
+  assert.equal(p.data.state.report.loot.factor,3);assert.equal(p.data.state.human,1);
+  assert.equal(p.data.state.inbox.length,1);
+  await p.call({type:'finish',code,rev:oldRev},409);
+  await p.call({type:'finish',code},400);
+  assert.equal((await p.call()).state.duels,1);
+ }
+});
+test('An abandoned or expired room is recoverable and inactive guest records are purged',async t=>{
+ const f=await setup(t),a=player(f),b=player(f);
+ await a.starter();await b.starter();
+ await a.call({type:'host'});
+ await b.call({type:'join',code:a.data.live.code});
+ await a.call({type:'leave',code:a.data.live.code});
+ assert.equal((await b.call()).live,null);
+ await a.call({type:'host'});
+ f.DB.raw.exec('UPDATE mvp_game_rooms SET expires=0');
+ assert.equal((await a.call()).state.room,null);
+ await b.login(11);assert.ok((await b.call()).admin);
+ f.DB.raw.exec('UPDATE mvp_game_players SET touched=0');
+ await maintain(f.env);
+ assert.equal((await a.call()).state.starter,null);
+ assert.equal((await b.call()).state.starter,'azure');
+});
+test('Public directory listing is paginated, searchable and contains no credentials',async t=>{
+ const {request}=await setup(t);
+ const list=async q=>(await request(site+'/directory?'+q)).json();
+ const a=await list(''),b=await list('page=1');
+ assert.equal(a.total,1200);assert.equal(a.profiles.length,16);
+ assert.equal(new Set([...a.profiles,...b.profiles].map(p=>p.id)).size,32);
+ assert.equal((await list('topic=ai')).found,100);
+ assert.equal((await list('q=beate')).profiles[0].id,id(0));
+ const source={userProfileIdentifier:id(4),tenants:['MVP'],firstName:'A',lastName:'B',privateEmail:'test@example.test',
+  profilePictureUrl:'https://example.test/untrusted.jpg',addressCountryOrRegionName:'New Zealand'};
+ assert.equal(profile({...source,isPrivate:true}),undefined);
+ assert.equal(profile({...source,tenants:['Other']}),undefined);
+ assert.equal(profile(source).photo,false);
+ assert.ok(!JSON.stringify(profile(source)).includes('example.test'));
+});
+test('A complete monthly edition survives duplicate triggers, broken upstream data and unstable page edges',async t=>{
+ const {env,DB}=await setup(t);
+ assert.equal(due('2026-12-01','2026-12-31'),false);assert.equal(due('2026-12-31','2027-01-01'),true);
+ let calls=0;
+ const read=async()=>{calls++;return sample(1250);};
+ assert.ok((await refresh(env,read)).skipped);assert.equal(calls,0);
+ DB.raw.exec("UPDATE mvp_game_directory SET stamp='2001-01-01'");
+ await Promise.all([refresh(env,read),refresh(env,read)]);
+ assert.equal(calls,1);assert.equal((await directory(env)).size,1250);
+ DB.raw.exec("UPDATE mvp_game_directory SET stamp='2001-01-01'");
+ await assert.rejects(refresh(env,async()=>sample(12)),/Unvollständig/);
+ assert.equal((await directory(env)).size,1250);assert.ok((await refresh(env,read)).skipped);
+ const rows=Array.from({length:501},(_,n)=>({userProfileIdentifier:id(n),firstName:'Test',tenants:['MVP']}));
+ const result=await search(async(_,q)=>{
+   const start=(q.pageIndex-1)*q.pageSize;
+   const page=rows.slice(start,start+q.pageSize);
+   if(start===250&&q.pageSize===250)page[0]=rows[249];
+   return {filteredCount:rows.length,communityLeaderProfiles:page};
+ });
+ assert.equal(result.size,501);
+});
+
+test('The last player keeps an independent reward if the other firm resets after the final move',async t=>{
+ for(const first of [0,1]){
+  const f=await setup(t),a=player(f),b=player(f),outsider=player(f);
+  await a.starter();await b.starter();await outsider.starter();
+  const paid=first?a:b,unpaid=first?b:a;
+  await paid.call({type:'rename',name:'Temporary Inc'});
+  const {live:{code}}=await a.call({type:'host'});
+  await b.call({type:'join',code});
+  for(let round=0;round<3;round++)for(const p of [a,b])await p.call({type:'play',code,round,move:{slot:round,tactic:round,boost:1}});
+  await paid.call({type:'finish',code});
+  await paid.call({type:'reset'});
+  const state=f.DB.raw.prepare('SELECT data FROM mvp_game_rooms').get();
+  assert.ok(!state.data.includes('Temporary Inc'));
+  await outsider.call({type:'join',code},400);
+  const remaining=await unpaid.call();
+  assert.equal(remaining.state.battle.rounds.length,3);
+  assert.equal(remaining.state.battle.teams[first?0:1].name,'Gast Consulting');
+  await unpaid.call({type:'finish',code});
+  assert.equal(unpaid.data.state.inbox.length,1);
+  assert.equal(unpaid.data.state.report.loot.factor,3);
+  await unpaid.call({type:'finish',code},400);
+ }
+});
+
+test('A cached isolate rechecks the edition before issuing a newly archived MVP',async t=>{
+ const {env,DB}=await setup(t);
+ const db=await directory(env);
+ assert.ok(db.people[id(5)]);
+ const next=sample();
+ next.updatedAt=new Date(Date.parse(next.updatedAt)+3600000).toISOString();
+ next.profiles.splice(5,1);
+ DB.raw.prepare('UPDATE mvp_game_directory SET stamp=?,snapshot=? WHERE id=1').run(next.updatedAt,JSON.stringify(next));
+ assert.ok(!(await directory(env,true)).people[id(5)]);
+ assert.ok(!(await directory(env)).people[id(5)]);
+});

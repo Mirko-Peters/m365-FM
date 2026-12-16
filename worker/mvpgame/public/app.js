@@ -1,0 +1,462 @@
+import {ink} from './ink.js';
+import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup} from './world.js';
+import {achievements,projects,metrics} from './goals.js';
+import {NETWORK,SPECIALS,SESSIONS} from './specials.js';
+import {attendees,fingerprint} from './attendance.js';
+import {language,lang,localize,tr,game,home} from './lang.js';
+import {topbar,footer,starter,btn,esc,stamp,ib} from './view.js';
+import {packScreen,lobby,collection,shop,goals,inboxScreen,field,report,waiting,medal,sideOf,projectLabel} from './screens.js';
+import {dialog} from './dialogs.js';
+import {sound,sparkle} from './effects.js';
+const app=document.getElementById('app'),modal=document.getElementById('modal'),status=document.getElementById('live');
+const api=(location.hostname==='mvpgame.m365.fm'?'https://api-dub.m365.fm':'')+'/api/mvpgame';
+const getPref=(k,d='')=>{try{return localStorage.getItem('rush-'+k)??d;}catch{return d;}};
+const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
+const initial=new URLSearchParams(location.search).get('topic');
+const ui={
+ topic:Math.max(0,topicIds.indexOf(initial)),nav:'game',tab:'team',only:'',filter:'',q:'',directory:null,dirPage:0,page:0,
+ shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
+ sound:getPref('sound','1')==='1',reduced:getPref('motion')==='0',
+ tracked:getPref('tracked'),ready:false,slot:null,tactic:0,boost:0,lastRound:null,reveal:false
+};
+let data=null,db={people:Object.create(null),size:0,date:null};
+let dialogs=[],busy=false,watching=false,loadId=0,timer,toastTimer,showcase=0,requestSerial=0;
+const ctx=()=>({s:data.state,db,ui,data});
+const active=()=>dialogs.at(-1);
+const S=()=>data.state;
+function hear(kind){sound(kind,ui.sound);}
+function notify(text,art){
+ clearTimeout(toastTimer);
+ status.innerHTML=(art===undefined?'':medal(art))+'<span>'+esc(text)+'</span>';
+ status.classList.add('visible');
+ toastTimer=setTimeout(()=>status.classList.remove('visible'),3800);
+}
+function apply(next){
+ if(db.date&&db.date!==next.updatedAt){db.people=Object.create(null);ui.directory=null;}
+ data=next;db.noPhoto=new Set(next.noPhoto||[]);db.unavailable=new Set(next.unavailable||[]);db.date=next.updatedAt;db.size=next.total;db.archive=next.state.cards;
+ for(const p of next.people)db.people[p.id]=p;
+ if(ui.tracked&&next.state.projects[ui.tracked]){ui.tracked='';pref('tracked','');}
+}
+function moveReset(){
+ ui.ready=false;ui.slot=null;ui.boost=0;ui.tactic=0;ui.lastRound=null;
+}
+function showPage(){
+ const state=S();
+ if(state.battle)return field(ctx());
+ if(state.room)return waiting(ctx());
+ if(ui.nav==='cards')return collection(ctx());
+ if(ui.nav==='shop')return shop(ctx());
+ if(ui.nav==='goals')return goals(ctx());
+ if(!state.starter)return starter(ui.topic);
+ if(state.pack)return packScreen(ctx());
+ if(state.report)return report(ctx());
+ if(state.inbox.length)return inboxScreen(ctx());
+ return lobby(ctx());
+}
+function draw({top=false}={}){
+ const state=S(),intro=!state.starter&&ui.nav==='game';
+ document.body.classList.toggle('intro',intro);
+ document.body.classList.toggle('reduced',ui.reduced);
+ document.body.classList.toggle('in-battle',!!(state.room||state.battle));
+ const page=showPage();
+ app.innerHTML=topbar(data,ui.nav,ui.sound)+'<main id="game">'+page+'</main>'+footer();
+ localize(app);ink(app);
+ if(top)window.scrollTo(0,0);
+ if(!modal.open&&active())dialogs=[];
+ if(active())redrawDialog(true);
+ ui.reveal=false;
+}
+function redrawDialog(keep=false){
+ const scroll=keep?modal.scrollTop:0;
+ const old=modal.querySelector('.dialog-body')?.scrollTop||0;
+ modal.innerHTML=dialog(ctx(),active());
+ localize(modal);ink(modal);
+ if(!modal.open){modal.showModal();document.documentElement.classList.add('showing');}
+ modal.scrollTop=scroll;
+ if(keep&&old)modal.querySelector('.dialog-body').scrollTop=old;
+}
+function open(key,id='',replace=false){
+ if(replace)dialogs=[];
+ dialogs.push({key,id});redrawDialog();
+}
+function dismiss(all=true){
+ if(!all&&dialogs.length>1){dialogs.pop();redrawDialog();return;}
+ dialogs=[];
+ modal.close();
+ document.documentElement.classList.remove('showing');
+}
+function navigate(target){
+ if((S().battle||S().room)&&target!=='game'){
+   notify(tr('Beende zuerst dein Duell.'));return;
+ }
+ dismiss();ui.page=0;ui.goalPage=0;ui.goalCat='';ui.kind='';ui.q='';ui.day='';ui.filter='';ui.only='';ui.tab='team';
+ if(target==='items'||target==='skills'||target==='specials'){ui.tab=target==='skills'?'team':target;ui.only=target==='skills'?'skills':'';target='cards';}
+ if(target==='goals'||target==='badges'){ui.goal=target==='badges'?'badges':'projects';target='goals';}
+ ui.nav=target;
+ draw({top:true});
+}
+async function request(action=null,query='',signal=null){
+ const options={credentials:'include',cache:'no-store',signal:signal||AbortSignal.timeout(80000)};
+ if(action){
+    options.method='POST';
+    options.headers={'content-type':'application/json','x-requested-with':'m365'};
+    options.body=JSON.stringify({...action,rev:data.rev,scope:data.scope});
+ }
+ const response=await fetch(api+query,options);
+ let json={};try{json=await response.json();}catch{}
+ if(!response.ok){
+    if(response.status===409){
+      apply(json.current||await request());dismiss();moveReset();ui.nav='game';draw();
+    }
+    const error=new Error(json.error||'Verbindung unterbrochen.');
+    error.initializing=response.status===503&&json.error==='Das MVP-Verzeichnis lädt noch. Bitte kurz warten.';
+    throw error;
+ }
+ return json;
+}
+function hit(b){
+ if(!b||!b.rounds.length)return;
+ const r=b.rounds.at(-1),i=b.side||0;
+ sparkle(r.details[i].taktik?'counter':'hit');
+ hear('strike');
+}
+async function action(type,args={},after){
+ if(busy)return;
+ busy=true;requestSerial++;
+ document.body.classList.add('busy');
+ const old=S(),before=old.battle?.rounds.length||0;
+ try{
+   const next=await request({type,...args});
+   if(next.reset||next.logout){location.replace(game(lang));return;}
+   apply(next);
+   const s=S();
+   const freshBadge=Object.keys(s.badges).find(k=>!old.badges[k]);
+   if(s.battle||s.room||s.pack||s.report)ui.nav='game';
+   const opened=s.pack&&(!old.pack||old.packs!==s.packs);
+   if(opened){
+     dismiss();ui.nav='game';ui.reveal=true;
+     hear(s.pack.rare?'rare':'pack');
+     if(s.pack.rare)setTimeout(()=>sparkle('win'),570);
+   }
+   if(s.battle&&s.battle.rounds.length>before){
+     dismiss();moveReset();ui.lastRound=before;hit(s.battle);
+   }else if(type==='play'){moveReset();}
+   if(type==='finish'){dismiss();ui.nav='game';hear(s.report.outcome==='win'?'win':'loss');if(s.report.outcome==='win')sparkle('win');}
+   if(after)after();
+   if(s.pack||s.report||s.battle||s.room||type==='close'||type==='leave')window.scrollTo(0,0);
+   draw();
+   if(freshBadge&&!opened&&type!=='play'&&type!=='finish'&&!modal.open){
+     const a=achievements.find(e=>e.id===freshBadge);
+     if(a)notify(tr('Neues Abzeichen')+' · '+tr(a.name)+' '+a.n,a.art);
+   }
+   if(type==='close')invite();
+ }catch(e){showError(e);}
+ finally{busy=false;document.body.classList.remove('busy');}
+}
+function showError(e){
+ const message=e instanceof TypeError||e.name==='TimeoutError'?'Verbindung unterbrochen.':e.message;
+ if(modal.open){
+   let p=modal.querySelector('.form-error');
+   if(!p){p=document.createElement('p');p.className='form-error';p.role='alert';modal.querySelector('.dialog-body')?.append(p);}
+   p.textContent=tr(message);p.scrollIntoView({block:'nearest'});
+ }else notify(tr(message));
+}
+async function watch(){
+ if(watching||busy||!data?.live||document.hidden||S().battle?.rounds.length===3)return;
+ const r=data.live;
+ const serial=requestSerial;
+ watching=true;
+ try{
+   const next=await request(null,'?watch='+r.code+'&version='+r.rev+'&scope='+data.scope,AbortSignal.timeout(12000));
+   if(next.unchanged||serial!==requestSerial||busy||r.code!==data?.live?.code)return;
+   const before=S().battle?.rounds.length||0;
+   apply(next);
+   if(!data.live){dismiss();moveReset();notify(tr('Dieser Raum wurde geschlossen.'));}
+   else if(S().battle&&S().battle.rounds.length>before){dismiss();moveReset();ui.lastRound=before;hit(S().battle);}
+   else if(!r.side&&!before&&S().battle?.rounds.length===0)hear('shuffle');
+   draw();
+ }catch(e){if(!busy&&data?.live)notify(tr('Verbinde erneut …'));}
+ finally{watching=false;}
+}
+// An invitation never goes to an identity provider. Only a local, temporary
+// hint in the same tab survives the login round trip. Joining still takes a click.
+const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}|session=[0-9]{1,14}|linkedin)$/i.test(value)?value:'';
+function rememberChoice(){
+ const proof=dialogs.find(d=>d.key==='proof');
+ const hash=proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
+ try{
+   sessionStorage.setItem('rush-return',JSON.stringify({time:Date.now(),hash:safeFragment(hash),topic:topicIds[ui.topic]}));
+ }catch{}
+}
+function resumeChoice(){
+ try{
+   const hint=JSON.parse(sessionStorage.getItem('rush-return'));
+   sessionStorage.removeItem('rush-return');
+   if(!hint||Date.now()-hint.time>600000||!data.member)return;
+   if(!initial&&topicIds.includes(hint.topic)&&!S().starter)ui.topic=topicIds.indexOf(hint.topic);
+   if(!location.hash&&safeFragment(hint.hash))history.replaceState(null,'',location.pathname+location.search+hint.hash);
+ }catch{}
+}
+function invite(){
+ if(location.hash==='#linkedin'&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
+   history.replaceState(null,'',location.pathname);
+   navigate('specials');open('proof',NETWORK);return;
+ }
+ const session=location.hash.match(/^#session=(\d+)$/);
+ if(session&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
+   const key='session-'+session[1],x=SESSIONS[key];
+   if(x){
+     history.replaceState(null,'',location.pathname);
+     navigate('specials');dialogs=[{key:'proof',id:x.cards[0],session:key}];redrawDialog();return;
+   }
+ }
+ const inv=location.hash.match(/^#join=([A-HJ-NP-Z2-9]{6})$/i);
+ if(!inv||S().room||S().battle||S().pack||S().inbox.length||!S().starter)return;
+ history.replaceState(null,'',location.pathname);
+ open('join',inv[1].toUpperCase());
+}
+async function loadDirectory(){
+ const token=++loadId;
+ const params=new URLSearchParams({q:ui.q,topic:ui.filter,page:ui.dirPage});
+ try{
+   const res=await fetch('/directory?'+params,{signal:AbortSignal.timeout(15000)});
+   if(!res.ok)throw new Error();
+   const dir=await res.json();
+   if(token!==loadId)return;
+   for(const p of dir.profiles)db.people[p.id]=p;
+   ui.directory=dir;
+ }catch{if(token===loadId)ui.directory={error:true};}
+ if(token===loadId&&ui.nav==='cards'&&ui.tab==='directory')keepInput();
+}
+function keepInput(){
+ const ref=document.activeElement;
+ const editing=ref?.id==='find',pos=editing?ref.selectionStart:0;
+ draw();
+ if(editing){
+  const el=document.getElementById('find');
+  el?.focus({preventScroll:true});el?.setSelectionRange(pos,pos);
+ }
+}
+function filter(){
+ ui.dirPage=0;ui.page=0;ui.goalPage=0;
+ if(ui.nav==='cards'&&ui.tab==='directory'){
+  ++loadId;clearTimeout(timer);timer=setTimeout(loadDirectory,240);
+ }else keepInput();
+}
+function choose(n){
+ ui.topic=(n+TOPICS.length)%TOPICS.length;
+ draw();
+ if(!ui.reduced&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  app.querySelector('.current')?.animate([{translate:'0 6px',scale:.94},{translate:'0 -5px',scale:1.02},{translate:'0 0',scale:1}],{duration:270,easing:'ease-out'});
+ }
+ hear('shuffle');
+}
+async function copy(value){
+ try{await navigator.clipboard.writeText(value);}
+ catch{
+   const tmp=document.createElement('textarea');tmp.value=value;(modal.open?modal:document.body).append(tmp);tmp.select();
+   const ok=document.execCommand('copy');tmp.remove();if(!ok){showError(new Error('Bitte kopiere den Code manuell.'));return;}
+ }
+ if(modal.open){
+  const el=modal.querySelector('[data-a="copy"]');
+  if(el)el.textContent='✓';
+ }else notify(tr('Kopiert!'));
+}
+const modalKeys=new Set(['help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
+function handle(a,v,el){
+ if(busy&&a!=='dismiss')return;
+ if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
+ if(modalKeys.has(a)){if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a='proof';open(a,v);return;}
+ switch(a){
+  case 'nav':return navigate(v);
+  case 'dismiss':return dismiss();
+  case 'back':return dismiss(false);
+  case 'sound':ui.sound=!ui.sound;pref('sound',ui.sound?'1':'0');hear('shuffle');draw();break;
+  case 'reduce':ui.reduced=!ui.reduced;pref('motion',ui.reduced?'0':'1');draw();break;
+  case 'prev':return choose(ui.topic-1);
+  case 'next':return choose(ui.topic+1);
+  case 'pick':return choose(Number(v));
+  case 'pickTheme':dismiss();return choose(Number(v));
+  case 'starter':return action('starter',{topic:topicIds[ui.topic]});
+  case 'open':return action('open',{topic:v});
+  case 'closePack':return action('close',{},()=>{ui.nav='game';dismiss();});
+  case 'host':return action('host',{},()=>{dismiss();moveReset();});
+  case 'cpu':case 'local':return action('battle',{mode:a},()=>{dismiss();moveReset();});
+  case 'leaveConfirm':return action('leave',{code:data.live?.code},()=>{dismiss();moveReset();});
+  case 'ready':ui.ready=true;draw();break;
+  case 'slot':ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
+  case 'tactic':case 'boost':ui[a]=Number(v);draw();break;
+  case 'play':return action('play',{code:data.live?.code,round:S().battle.rounds.length,move:{slot:ui.slot,tactic:ui.tactic,boost:ui.boost}});
+  case 'nextRound':moveReset();draw({top:true});break;
+  case 'finish':return action('finish',{code:data.live?.code},moveReset);
+  case 'copyLink':return copy(location.origin+game(lang)+'#join='+v);
+  case 'copy':return copy(v);
+  case 'shop':ui.shop=v;draw();break;
+  case 'tab':ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
+  case 'only':ui.only=v;ui.page=0;if(!v){ui.filter='';ui.q='';ui.day='';}draw();break;
+  case 'albumPage':ui.page=Number(v);draw({top:true});break;
+  case 'directory':case 'dirPage':ui.dirPage=Number(v||0);ui.directory=null;draw({top:true});return loadDirectory();
+  case 'emblem':return action('emblem',{id:v||null},()=>{dismiss();hear('up');});
+  case 'goal':ui.goal=v;ui.goalCat='';ui.filter='';ui.goalPage=0;draw();break;
+  case 'goalCat':ui.goalCat=v;ui.goalPage=0;if(!v){ui.filter='';ui.kind='';}draw();break;
+  case 'goalPage':ui.goalPage=Number(v);draw({top:true});break;
+  case 'track':ui.tracked=ui.tracked===v?'':v;pref('tracked',ui.tracked);draw();return notify(tr(ui.tracked?'Im Duell markiert':'Markierung entfernt'));
+  case 'wish':return action('wish',{id:v||null},()=>{dismiss();notify(tr(v?'Wunsch gespeichert':'Wunsch entfernt'));});
+  case 'train':{
+   const lv=level(S().cards[v].xp);
+   return action('train',{id:v},()=>{hear('up');if(level(S().cards[v].xp)>lv){
+      requestAnimationFrame(()=>{
+       const bar=modal.querySelector('.xp-block');if(!bar)return;
+       modal.querySelector('.dialog-body')?.classList.add('level-up');
+       const box=bar.getBoundingClientRect();
+       sparkle('small',{x:box.x+box.width/2,y:box.y+box.height/2});
+      });
+   }});
+  }
+  case 'skill':return action('skill',{id:active().id,skill:v},()=>hear('up'));
+  case 'respec':return action('respec',{id:active().id});
+  case 'swapConfirm':return action('swap',{id:active().id,index:Number(v)},()=>{dismiss();notify(tr('Team geändert'));});
+  case 'equip':case 'assign':{
+    const id=a==='equip'?active().id:v;
+    return action('equip',{id,topic:a==='equip'?v||null:active().id},()=>{dialogs=[{key:'detail',id}];hear('up');});
+  }
+  case 'buyProduct':return action('buyProduct',{topic:v},()=>hear('up'));
+  case 'buyPack':return action('buyPack',{topic:v});
+  case 'logout':return action('logout');
+  case 'resetConfirm':return action('reset');
+  case 'matchAttendance':return action('matchAttendance',{special:v},()=>hear('up'));
+  case 'requestProof':return action('requestProof',{special:v});
+  case 'redeemProof':return action('redeemProof',{special:v},()=>{dialogs=[{key:'detail',id:active()?.id||NETWORK}];hear('rare');requestAnimationFrame(()=>sparkle('win'));});
+  case 'checkProof':return updateProof(v);
+ }
+}
+async function updateProof(v){
+ try{
+   const next=await request();apply(next);draw();
+   if(!data.proofs.find(p=>p.special===v)?.verified)showError(new Error('Die Bestätigung steht noch aus.'));
+ }catch(e){showError(e);}
+}
+
+async function importReport(form,d){
+ if(busy||!data.admin||!d.confirm||!SESSIONS[d.special]||d.report.size>8_000_000)throw Error('Ungültige CSV-Datei.');
+ const rows=attendees(await d.report.text(),SESSIONS[d.special].id);
+ if(!rows.length)throw Error('Noch kein Teilnahmenachweis für diese Session gefunden.');
+ if(!form.isConnected||busy)return;
+ busy=true;requestSerial++;
+ const output=form.querySelector('output'),submit=form.querySelector('button[type=submit]');
+ submit.disabled=true;
+ try{
+  for(let n=0;n<rows.length;n+=24){
+   if(!form.isConnected)throw Error('Abgebrochen');
+   const hashes=await Promise.all(rows.slice(n,n+24).map(a=>fingerprint(d.special,a)));
+   const next=await request({type:'recordAttendance',special:d.special,hashes,confirm:true});
+   apply(next);
+   output.textContent=Math.min(n+24,rows.length)+' / '+rows.length;
+  }
+  dismiss();draw();notify(tr('Bestätigt!')+' · '+rows.length);
+ }finally{busy=false;submit.disabled=false;}
+}
+async function reportPreview(form){
+ const load=form.querySelector('#proof-csv'),key=form.elements.special.value,t=SESSIONS[key];
+ const file=load.files[0],entry=form.querySelector('#entry-code'),output=form.querySelector('output');
+ form.elements.confirm.checked=false;
+ form.querySelector('.proof-summary').textContent=t?t.title:'';
+ form.querySelector('.import-report').hidden=!t;
+ if(!t)load.value='';
+ entry.disabled=!!(file&&t);entry.required=!entry.disabled;
+ output.textContent='';
+ if(file&&t){
+   if(file.size>8_000_000)throw Error('Anfrage zu groß.');
+   const matches=attendees(await file.text(),t.id);
+   output.textContent=tr('Live-Teilnahmen')+' · '+matches.length;
+ }
+}
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='mission-kind'){ui.kind=el.value;filter();}
+ if(el.id==='con-day'){ui.day=el.value;filter();}
+ if(el.id==='choose-session'&&active()?.key==='proof'){
+   active().session=el.value;redrawDialog();
+ }
+ if(el.id==='paper'||el.id==='proof-csv'){
+   if(el.id==='paper')el.form.querySelector('#proof-csv').value='';
+   reportPreview(el.form).catch(showError);
+ }
+});
+document.addEventListener('submit',e=>{
+ const form=e.target;if(!form.dataset.form)return;
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(form));
+ switch(form.dataset.form){
+ case 'rename':action('rename',{name:d.name},dismiss);break;
+ case 'join':action('join',{code:d.code.trim().toUpperCase()},()=>{dismiss();moveReset();});break;
+ case 'verify':if(d.report?.size){importReport(form,d).catch(showError);break;}action('grantProof',{special:d.special,ticket:d.ticket,confirm:d.confirm==='on'},()=>{dismiss();notify(tr('Bestätigt!'));});break;
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||modal.open||busy||!data||e.target.matches('input,select,textarea'))return;
+ if(document.body.classList.contains('intro')){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(ui.topic+(e.key==='ArrowRight'?1:-1));}
+    if(e.key==='Enter'&&e.target===document.body)handle('starter','');
+ }
+ if(S().battle&&document.querySelector('.hand')&&/^[1-4]$/.test(e.key)){
+    e.preventDefault();app.querySelectorAll('.hand .card-button')[+e.key-1]?.click();
+ }
+});
+let swipe,skipClick=0;
+app.addEventListener('touchstart',e=>{
+ if(e.touches.length===1&&e.target.closest('.carousel'))swipe=e.touches[0];
+},{passive:true});
+app.addEventListener('touchend',e=>{
+ if(!swipe)return;
+ const t=e.changedTouches[0],x=t.clientX-swipe.clientX,y=t.clientY-swipe.clientY;
+ if(Math.abs(x)>38&&Math.abs(x)>Math.abs(y)*1.3){skipClick=performance.now()+360;choose(ui.topic+(x>0?-1:1));}
+ swipe=null;
+},{passive:true});
+app.addEventListener('touchcancel',()=>{swipe=null;});
+document.addEventListener('click',e=>{
+ if(e.target.closest('a.login-choice')){rememberChoice();return;}
+ const el=e.target.closest('button[data-a]');
+ if(!el||el.disabled||performance.now()<skipClick||!data)return;
+ const a=el.dataset.a;
+ try{const p=handle(a,el.dataset.v,el);if(p?.catch)p.catch(showError);}catch(error){showError(error);}
+});
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return;
+ const b=modal.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss();
+});
+modal.addEventListener('cancel',e=>{e.preventDefault();dismiss(false);});
+document.addEventListener('input',e=>{if(e.target.id==='find'){ui.q=e.target.value;filter();}});
+document.addEventListener('change',e=>{if(e.target.id==='topic-filter'){ui.filter=e.target.value;filter();}});
+document.addEventListener('error',e=>{
+ if(e.target instanceof HTMLImageElement&&e.target.closest('.mvp-photo'))e.target.hidden=true;
+},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch();});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+window.addEventListener('hashchange',()=>{if(data)invite();});
+async function startRequest(){
+ for(let n=0;;n++){
+   try{return await request();}
+   catch(e){
+     if(!e.initializing||n>=12)throw e;
+     const boot=app.querySelector('.boot p');
+     if(boot)boot.textContent=tr(e.message);
+     await new Promise(resolve=>setTimeout(resolve,Math.min(8000,1600*(n+1))));
+   }
+ }
+}
+async function start(){
+ try{
+   const [,next]=await Promise.all([language(),startRequest()]);
+   apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
+   if(S().battle&&S().battle.rounds.length&&S().battle.rounds.length!==3&&!S().battle.locked){
+    ui.lastRound=S().battle.rounds.length-1;draw();
+   }
+ }catch(e){
+   console.error(e);
+   app.innerHTML=`<main class="boot"><img src="/bolt.svg" alt="" width="68" height="68"><h1>MVP Rush!</h1>
+   <p>${esc(tr('Die Liga ist gerade nicht erreichbar.'))}</p><a class="btn primary" href="${game(lang)}">${tr('Erneut versuchen')}</a></main>`;
+ }
+}
+start();
