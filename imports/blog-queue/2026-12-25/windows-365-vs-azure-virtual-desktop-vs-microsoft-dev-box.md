@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-25
 topics: [windows-365, azure-virtual-desktop, microsoft-dev-box]
+video: aYpGGFA9-rM
+video_title: "Windows 365 vs Azure Virtual Desktop: Which is Right for You?"
+video_date: 2026-11-25
 keypoints:
   - "Learn recommends choosing per workload, not per company. Azure Virtual Desktop suits multi-session density and RemoteApp. Windows 365 suits predictable per-user capacity."
   - "Windows 365 Enterprise and Business give a dedicated Cloud PC per user. Frontline uses concurrent-user licensing."

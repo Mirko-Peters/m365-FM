@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-12
 topics: [dataverse-security-roles, dataverse-business-units, dataverse-teams]
+video: UNSjglOuzeE
+video_title: "4 Layers of Dataverse Security: Roles, Teams, and Business Units"
+video_date: 2026-11-24
 keypoints:
   - "Dataverse uses a role-based model. Security roles combine access levels with table privileges. Privileges are cumulative across a user's roles and team roles, and the broadest access applies."
   - "Access levels on the page are User, Business Unit, Parent: Child Business Unit and Organization, each including the levels below it. None means no access."
