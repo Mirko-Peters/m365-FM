@@ -258,8 +258,13 @@ async function portrait(id,env,request){
   if(!db?.people[id]?.photo)return missing();
   if(!await rate(env,'photo/'+(request.headers.get('cf-connecting-ip')||'local')))return new Response(null,{status:429});
   // Fixed host and fixed UUID path. Never forward cookies, refs or addresses.
-  const source=await fetch(PHOTO+id,{redirect:'error',signal:AbortSignal.timeout(8000)});
-  if(!source.ok||Number(source.headers.get('content-length'))>2000000)return missing();
+  // workerd accepts only manual or follow. Reject redirects here so a
+  // response from the approved photo host cannot select a different host.
+  const source=await fetch(PHOTO+id,{redirect:'manual',signal:AbortSignal.timeout(8000)});
+  if(source.status!==200||Number(source.headers.get('content-length'))>2000000){
+    await source.body?.cancel();
+    return missing();
+  }
   const bytes=new Uint8Array(await source.arrayBuffer());
   const mime=bytes[0]===137&&bytes[1]===80&&bytes[2]===78?'image/png':
     bytes[0]===255&&bytes[1]===216?'image/jpeg':
@@ -276,7 +281,7 @@ export async function gameSite(env,request,ctx){
   const page=(body,type,language,publicPage=true)=>{
     const headers=new Headers(strongHeaders);
     headers.set('content-type',type+'; charset=utf-8');
-    headers.set('cache-control',publicPage?'public,max-age=600':'no-cache');
+    headers.set('cache-control',publicPage?'public,max-age=600,no-transform':'no-cache,no-transform');
     if(language)headers.set('content-language',language);
     if(publicPage)headers.delete('x-robots-tag');
     return new Response(request.method==='HEAD'?null:body,{headers});

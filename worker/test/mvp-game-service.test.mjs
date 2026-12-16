@@ -230,3 +230,37 @@ test('A cached isolate rechecks the edition before issuing a newly archived MVP'
  assert.ok(!(await directory(env,true)).people[id(5)]);
  assert.ok(!(await directory(env)).people[id(5)]);
 });
+
+test('The workerd portrait relay allows current profiles, detects image bytes and rejects redirects',async t=>{
+ const {env,DB,request}=await setup(t);
+ const data=sample(),p=data.profiles[0];
+ p.photo=true;
+ DB.raw.exec("UPDATE mvp_game_directory SET stamp='2001-05-01'");
+ await refresh(env,async()=>data);
+ let response,calls=0;
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+   assert.equal(url,'https://images.mvp.microsoft.com/'+p.id);
+   assert.equal(options.redirect,'manual');
+   assert.equal(options.headers,undefined);
+   calls++;
+   return response;
+ });
+ const get=(key=p.id)=>request(site+'/portrait/'+key,{headers:{cookie:'session=fixture',referer:site+'/de/play/'}});
+ assert.equal((await get(id(1))).status,404);
+ assert.equal((await get(id(2000))).status,404);
+ assert.equal(calls,0);
+ response=new Response(Uint8Array.from([255,216,255,219,0,10,255,217]),{headers:{'content-type':'application/octet-stream'}});
+ const valid=await get();
+ assert.equal(valid.status,200);
+ assert.equal(valid.headers.get('content-type'),'image/jpeg');
+ assert.equal(valid.headers.get('cross-origin-resource-policy'),'same-origin');
+ assert.match(valid.headers.get('cache-control'),/private/);
+ assert.match(valid.headers.get('x-robots-tag'),/noindex/);
+ response=Response.redirect('https://example.test/image',302);
+ assert.equal((await get()).status,404);
+ response=new Response('<html></html>',{headers:{'content-type':'image/jpeg'}});
+ assert.equal((await get()).status,404);
+ response=new Response('too big',{headers:{'content-length':'2300000'}});
+ assert.equal((await get()).status,404);
+ assert.equal(calls,4);
+});
