@@ -902,3 +902,62 @@ dialog.image-post::backdrop{background:#030618cf;backdrop-filter:blur(5px)}
 }
 .public-print .card-guide{margin:0 0 17px;color:var(--aqua);font-size:15px}
 .public-print .card-guide:hover{color:var(--yellow)}
+
+/* M365 Show. Perforations and a paired rewind mark distinguish this
+   original studio edition, even in a small hand or in monochrome. */
+.shoot{--film:#ff5964;position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,3vw,39px);display:grid;grid-template-columns:clamp(145px,26%,218px) minmax(0,1fr);align-items:center;text-align:start;gap:clamp(22px,4vw,48px);background:radial-gradient(ellipse at 0% 50%,#cb163e,transparent 58%),linear-gradient(115deg,#4a1549,#131d49 67%,#10173b);border:1px solid #ee738e}
+.shoot:before,.shoot:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.shoot:before{background:repeating-conic-gradient(from 6deg at 14% 50%,#fff2 0deg 1deg,transparent 2deg 13deg);mask-image:linear-gradient(90deg,black,transparent 71%)}
+.shoot:after{inset:0 12px;background:repeating-linear-gradient(90deg,#ffdfb555 0 11px,transparent 11px 20px) top/100% 6px no-repeat,repeating-linear-gradient(90deg,#ffdfb555 0 11px,transparent 11px 20px) bottom/100% 6px no-repeat}
+[dir=rtl] .shoot{background:radial-gradient(ellipse at 100% 50%,#cb163e,transparent 58%),linear-gradient(-115deg,#4a1549,#131d49 67%,#10173b)}
+[dir=rtl] .shoot:before{transform:scaleX(-1)}
+.shoot-card{transform:rotate(-5deg);filter:drop-shadow(1px 5px 5px #090521a6)}
+.shoot-copy{min-width:0;overflow-wrap:anywhere}
+.studio-label,.shoot-cue,.shoot-cta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.studio-label{letter-spacing:.3px;font-size:15px;color:#ffcccf}
+.studio-label>.icon{color:#ff6771}
+.shoot h3{line-height:1.04;font-size:clamp(32px,3.8vw,52px);margin:7px 0 10px;text-shadow:2px 3px #210418;letter-spacing:.2px}
+[dir=rtl] .shoot h3{text-align:right}
+.shoot p{margin:4px 0 9px;color:#e5edff;line-height:1.46;font-size:clamp(15px,1.3vw,18px)}
+.shoot b,.studio-tease b{color:var(--yellow)}
+.shoot small{display:block;color:#cad3ee;font-size:13px;line-height:1.45}
+.shoot-cta{margin-top:15px;gap:12px 24px}
+.shoot-cta .btn{font-size:20px;white-space:normal}
+.studio-channel{color:#a7f9ff;font-size:15px;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.shoot-album{margin:0 auto 34px}
+.shoot-dialog{grid-template-columns:32% minmax(0,1fr);padding:24px;gap:27px}
+.shoot-prize{grid-template-columns:min(27%,124px) minmax(0,1fr);max-width:570px;margin:18px auto;padding:19px 24px;gap:24px}
+.shoot-prize h3{font-size:30px}
+.shoot-prize p{font-size:15px}
+.shoot-prize .btn{min-height:34px;padding:4px 14px}
+.shoot-prize .shoot-cta{margin-top:9px}
+.shoot-cue{justify-content:center;max-width:680px;margin:15px auto 10px;font-size:15px;line-height:1.4;background:linear-gradient(110deg,#5b1932,#141f51);border:1px solid #ff6e80;border-radius:12px;padding:7px 12px;color:#fff4db}
+.shoot-cue .pic{width:36px;height:36px;flex:none;border-radius:8px}
+.shoot-cue strong{color:var(--yellow)}
+.studio-tease p{margin-block:5px 12px;font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+ .shoot-prize .shoot-card{animation:roll-film .6s cubic-bezier(.27,.93,.3,1.5)}
+ .shoot-cue .pic{animation:roll-film .5s ease-out}
+ @keyframes roll-film{from{transform:scale(.3) rotate(-23deg);opacity:.2}}
+}
+@media(max-width:680px){
+ .shoot{grid-template-columns:min(30%,147px) minmax(0,1fr);padding:21px 18px;gap:21px}
+ .shoot h3{font-size:29px}
+ .shoot p{font-size:14px}
+ .shoot-cta{gap:9px 18px}
+ .shoot-cta .btn{min-height:37px;padding:5px 12px;font-size:18px}
+ .shoot-dialog{grid-template-columns:minmax(0,1fr);gap:17px}
+ .shoot-dialog .shoot-card{width:min(38vw,155px);justify-self:center}
+ .shoot-dialog .shoot-copy,.shoot-dialog .shoot-copy h3{text-align:center}
+ .shoot-dialog :is(.studio-label,.shoot-cta){justify-content:center}
+ .shoot-album{grid-template-columns:min(31%,110px) minmax(0,1fr);gap:15px}
+}
+@media(max-width:460px){
+ .shoot-album{grid-template-columns:1fr;gap:16px}
+ .shoot-album .shoot-card{width:min(37vw,154px);justify-self:center}
+ .shoot-album .shoot-copy,.shoot-album .shoot-copy h3{text-align:center}
+ .shoot-album :is(.studio-label,.shoot-cta){justify-content:center}
+ .shoot-prize{gap:15px;padding-inline:14px}
+ .shoot-prize h3{font-size:25px}
+ .studio-label,.studio-channel{font-size:14px}
+}

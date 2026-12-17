@@ -6,7 +6,7 @@ import {icon as I} from './icons.js';
 import {tr,lang,home,game} from './lang.js';
 import {btn,ib,logo,card,esc,foil,itemCard} from './view.js';
 import {T} from './world.js';
-import {NETWORK,FOLLOW,SESSIONS} from './specials.js';
+import {NETWORK,FOLLOW,YOUTUBE,showQuest,SESSIONS} from './specials.js';
 const providers={
  linkedin:['LinkedIn','<span class="in-logo">in</span>'],
  github:['GitHub','<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor"><path d="M12 .5C5.37.5 0 5.76 0 12.24c0 5.19 3.44 9.59 8.2 11.15.6.1.82-.26.82-.57 0-.28-.02-1.2-.02-2.18-3.34.71-4.04-1.38-4.04-1.38-.55-1.36-1.34-1.72-1.34-1.72-1.09-.73.09-.71.09-.71 1.21.08 1.85 1.21 1.85 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.77.42-1.29.76-1.59-2.66-.29-5.47-1.3-5.47-5.8 0-1.28.47-2.33 1.24-3.16-.13-.29-.54-1.49.11-3.11 0 0 1.01-.31 3.3 1.21a11.81 11.81 0 0 1 6 0c2.28-1.52 3.29-1.21 3.29-1.21.66 1.62.25 2.82.12 3.11.77.83 1.23 1.88 1.23 3.16 0 4.51-2.81 5.5-5.48 5.79.43.37.82 1.08.82 2.18 0 1.58-.02 2.84-.02 3.22 0 .32.22.68.83.57A11.8 11.8 0 0 0 24 12.24C24 5.76 18.62.5 12 .5Z"/></svg>'],
@@ -14,12 +14,12 @@ const providers={
 };
 export function signInPage(data,selected){
  const session=SESSIONS[location.hash.slice(1).replace('session=','session-')];
- const key=location.hash==='#linkedin'?NETWORK:location.hash==='#show'?FOLLOW:session?.cards[0];
+ const key=location.hash==='#youtube'?YOUTUBE:location.hash==='#linkedin'?NETWORK:location.hash==='#show'?FOLLOW:session?.cards[0];
  const allowed=Object.keys(providers).filter(k=>data.providers.includes(k));
  const gift=Object.values(COLLECTIBLES).find(x=>x.hash===location.hash);
  const offer=shopTarget(location.hash);
  const preview=offer?.id?(offer.tab==='gear'?itemCard({items:{}},offer.id,'',true):actionCard(offer.id,{sample:true})):'';
- const hero=preview?'<div class="entry-edition">'+preview+'</div>':gift?'<div class="entry-edition">'+relicCard(gift.id,tr,null)+'</div>':key?`<div class="entry-edition">${card({},{cards:{}},key,{sample:true,label:key===NETWORK||key===FOLLOW?'LinkedIn':'M365Con'})}</div>`:
+ const hero=preview?'<div class="entry-edition">'+preview+'</div>':gift?'<div class="entry-edition">'+relicCard(gift.id,tr,null)+'</div>':key?`<div class="entry-edition">${card({},{cards:{}},key,{sample:true,label:key===YOUTUBE?'YouTube':key===NETWORK||key===FOLLOW?'LinkedIn':'M365Con'})}</div>`:
   Object.hasOwn(T,selected)?`<div class="entry-foil" dir="ltr">${foil(T[selected])}</div>`:
   '<img src="/art/splash.webp" width="1254" height="1254" alt="" fetchpriority="high">';
  return `<header class="topbar"><div class="top-inner">
@@ -31,6 +31,7 @@ export function signInPage(data,selected){
    <section class="entry-box">
     <span class="sticker">${I('Gamepad2',18)} M365.FM</span>
     <h1 class="headline">Anmelden</h1>
+    ${key===YOUTUBE?`<div class="studio-tease"><b dir="ltr">Captain Replay · M365 Show</b><p>${showQuest}</p></div>`:''}
     <p>Zum Spielen ist eine Anmeldung erforderlich. Deine Sammlung bleibt mit deinem M365.FM-Konto verbunden.</p>
     <div class="entry-links">${allowed.map(k=>{
       const [name,image]=providers[k];

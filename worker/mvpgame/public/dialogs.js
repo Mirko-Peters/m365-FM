@@ -12,13 +12,13 @@ import {shareButtons} from './share.js';
 import {ACTIONS,signatureHint} from './tactics.js';
 import {JUNK} from './junk.js';
 import {afterPurchase,effectDetail,swapAction} from './arsenal.js';
-import {evidence,verify} from './con.js';
+import {evidence,verify,studio,channel} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang,LANGS,game,home} from './lang.js';
 import {roleLabel,btn,ib,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo,xp} from './view.js';
 import {TOPICS,T,lookup,level,fusion,MAX_XP,XP_MARKS,available,SKILLS,PATHS,productPrice,odds,TACTICS,prizes,STAFF} from './world.js';
 import {achievements,projects,metrics} from './goals.js';
-import {SPECIALS,EVENT,NETWORK} from './specials.js';
+import {SPECIALS,EVENT,NETWORK,YOUTUBE} from './specials.js';
 import {medal,insignia} from './screens.js';
 
 const ext=(url,title)=>`<a class="small-link" target="_blank" rel="noopener noreferrer" href="${esc(url)}"><span>${esc(title)}</span>${I('ExternalLink',15)}</a>`;
@@ -65,7 +65,7 @@ function detail({s,db,ui},id){
  const pInfo=p.kind==='mvp'?p.archived?`<p>Diese Karte ist im Archiv. Du kannst sie weiter einsetzen und trainieren. Sie erscheint in keinem Booster mehr.</p>`:
  `<div class="profile-info"><b>${esc(p.region)}</b><span>${esc(p.fields.join(' · '))}</span>
    ${ext('https://mvp.microsoft.com/'+(lang==='de'?'de-DE':'en-US')+'/mvp/profile/'+id,'Microsoft-Profil')}
-   <small>Spielwerte sind fiktiv.</small></div>`:spec?`<div class="profile-info"><strong>${spec.edition}</strong><b>${spec.power}</b><span>${spec.hint}</span>${spec.sessions?btn('proof',I('CalendarClock',17)+'<span>Zur Session</span>','small-link',id):''}</div>`:
+   <small>Spielwerte sind fiktiv.</small></div>`:spec?`<div class="profile-info"><strong>${spec.edition}</strong><b>${spec.power}</b><span>${spec.hint}</span>${id===YOUTUBE?channel():''}${spec.sessions?btn('proof',I('CalendarClock',17)+'<span>Zur Session</span>','small-link',id):''}</div>`:
    `<p>${p.sheet==='pets'?'Dieser Sidekick bekommt bei mindestens zwei Boostpunkten zusätzlich +2 Stärke.':id.startsWith('x-')?'Zwei Fachgebiete, 4 Basisstärke und +1 mit Qualität.':id.startsWith('a-')?'5 Basisstärke und +2 bei einem Taktikkonter.':'Spezialist mit 5 Basisstärke und Fachbonus im eigenen Themengebiet.'}</p>`;
  const left=`<div class="detail-left">${card(db,s,id,{action:'artZoom',hint:false})}${pInfo}${ability(id)}${p.archived||db.unavailable?.has(id)?'':shareButtons(id)}</div>`;
  if(!c){
@@ -160,6 +160,7 @@ export function dialog(ctx,m){
  case 'help':case 'duelHelp':return shell('Spielregeln',help(),'medium');
  case 'relic':return shell(COLLECTIBLES[id].edition,relicInfo(ctx,id),'medium');
  case 'zoomEvent':return shell(esc(tr(COLLECTIBLES[id].name)),'<div class="zoomed">'+relicCard(id,tr,'back')+'</div>');
+ case 'studio':return shell(SPECIALS[YOUTUBE].edition,studio(ctx,'dialog'),'medium');
  case 'proof':return shell(SPECIALS[id].edition,evidence(ctx,m),'medium');
  case 'verify':return shell('Kennung prüfen',verify(),'medium');
  case 'leaveTeam':return shell('Allianz verlassen',`<p class="user-text">${esc(s.alliance?.name)}</p>

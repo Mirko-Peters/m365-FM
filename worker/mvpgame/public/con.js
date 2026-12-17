@@ -2,7 +2,7 @@ import {keepsakes} from './relics.js';
 import {CON} from './collectibles.js';
 import {icon as I} from './icons.js';
 import {lang,tr} from './lang.js';
-import {NETWORK,FOLLOW,SPECIALS,SPEAKERS,SESSIONS,PROGRAM,proofCards,eventTime} from './specials.js';
+import {NETWORK,FOLLOW,YOUTUBE,showQuest,SPECIALS,SPEAKERS,SESSIONS,PROGRAM,proofCards,eventTime} from './specials.js';
 import {shareButtons} from './share.js';
 import {btn,ib,esc,card,tag,fmt} from './view.js';
 import {T} from './world.js';
@@ -15,6 +15,28 @@ export const selection=(m,data)=>{
  return m.session;
 };
 const dates=[...new Set(PROGRAM.map(t=>t.start.slice(0,10)))];
+export function channel(){
+ return `<a class="small-link studio-channel" href="${SPECIALS[YOUTUBE].link}" target="_blank" rel="noopener noreferrer" dir="ltr">${I('Play',15,'fill')} @m365-show · YouTube ${I('ExternalLink',14)}</a>`;
+}
+export function studio({s,db},kind){
+ const info=SPECIALS[YOUTUBE],owned=!!s.cards[YOUTUBE],dialog=kind==='dialog',prize=kind==='prize';
+ const text=owned?info.hint:showQuest;
+ return `<article class="shoot pane shoot-${kind}">
+   <div class="shoot-card">${card(db,s,YOUTUBE,{action:owned?'detail':'studio',sample:dialog,label:'YouTube'})}</div>
+   <div class="shoot-copy">
+     <strong class="studio-label">${I(owned?'Check':'Play',15,'fill')} <span>${prize?'Klappe, die Erste!':info.edition}</span></strong>
+     <h3 dir="ltr">${info.name}</h3>
+     ${dialog||owned?`<b>${info.power}</b>`:''}
+     ${dialog?`<p>${info.hint}</p>`:''}
+     <p>${text}</p>
+     ${dialog?`<small>Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.</small>`:''}
+     <div class="shoot-cta">
+       ${dialog?btn('nav',I('Swords',20)+'<span>Zum Duell</span>','btn primary','game'):btn(owned?'detail':'studio','<span>'+(prize?'Details':owned?'Gesammelt':'So geht’s')+'</span>'+I('ArrowRight',17,'flip'),'btn '+(owned?'':'primary'),YOUTUBE)}
+       ${prize?'':channel()}
+     </div>
+   </div>
+  </article>`;
+}
 export function album({s,db,ui,data},pages,zero){
  const term=(ui.q||'').trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  const wish=Object.values(SPEAKERS).sort((a,b)=>a.sessions[0].start.localeCompare(b.sessions[0].start)||a.name.localeCompare(b.name));
@@ -24,7 +46,7 @@ export function album({s,db,ui,data},pages,zero){
  });
  const collection=wish.filter(p=>s.cards[p.id]).length;
  const dir=ui.page*12;
- return `${keepsakes(s,data)}<div class="specials-head">
+ return `${keepsakes(s,data)}${studio({s,db},'album')}<div class="specials-head">
    <h2>M365Con 2027</h2> <span class="count">${collection} / ${wish.length}</span>
    ${data.admin?btn('verify',I('BadgeCheck')+'<span>Kennung prüfen</span>','btn'):''}
    <a class="small-link external" rel="noopener noreferrer" target="_blank" href="https://m365con.net/">M365Con.net ${I('ExternalLink',16)}</a>

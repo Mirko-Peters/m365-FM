@@ -6,6 +6,7 @@ import {ACTIONS,familyNames} from './tactics.js';
 import {JUNK} from './junk.js';
 import {COLLECTIBLES} from './collectibles.js';
 import {roleOf,ROLES} from './meeting.js';
+import {SPECIALS,YOUTUBE} from './specials.js';
 import {quirk} from './quirks.js';
 
 // One illustrated example for each distinct action, paired with a subject
@@ -19,7 +20,7 @@ const picks={
 export const selectedMoves=Object.fromEntries(TOPICS.map(({id})=>[id,picks[id].map(key=>
  (key[0]==='i'?'item-':'block-')+id+'-'+key.slice(1))]));
 export const staffFor=id=>['h-','p-','x-','a-'].map(prefix=>prefix+id);
-export const extras=['training',...Object.keys(COLLECTIBLES)];
+export const extras=[YOUTUBE,'training',...Object.keys(COLLECTIBLES)];
 export const features=TOPICS.flatMap(({id})=>[...staffFor(id),id,...selectedMoves[id]]).concat(extras);
 export const publicTypes={staff:'Spezialisten',gear:'Produkte',item:'Item',soft:'Soft Skill',hardware:'Hardware',block:'Block',junk:'Bürokram',extras:'Eventkarten'};
 export const inventory=[...Object.keys(STAFF),...Object.keys(ACTIONS),...GEAR_LIST.map(p=>p.id),...Object.keys(JUNK),...extras];
@@ -32,6 +33,10 @@ export function entry(id,t){
  if(s){
    const [key,rule]=quirk(id);
    return {name:s.name,kind:'staff',topic:s.topics[0],info:t(key)+' · '+t(rule),meta:t(ROLES[roleOf(id)].name)};
+ }
+ if(id===YOUTUBE){
+   const c=SPECIALS[YOUTUBE];
+   return {name:c.name,kind:'extras',info:t(c.power)+' · '+t(c.hint),meta:c.edition};
  }
  if(x)return {name:t(x.name),kind:'extras',info:t(x.rule),meta:t('Eventkarte')};
  if(id==='training')return {name:'Bootcamp',kind:'training',info:'+10 '+t('EP'),meta:t('Training')};

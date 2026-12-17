@@ -2,7 +2,7 @@ import {ROLES,roleOf,roleIDs} from './meeting.js';
 import {HEROES} from './heroes.js';
 import {edition,bezel,collectorId} from './frames.js';
 import {GEAR,gearArt} from './products.js';
-import {MIRKO,NETWORK,EVENT,HOST,FOLLOW} from './specials.js';
+import {MIRKO,NETWORK,EVENT,HOST,FOLLOW,YOUTUBE} from './specials.js';
 import {lang,tr,home} from './lang.js';
 import {icon as I} from './icons.js';
 import {T,TOPICS,STAFF,level,XP_MARKS,available,fighter,strength,lookup,odds} from './world.js';
@@ -26,6 +26,7 @@ export function sprite(sheet,num,cls=''){
 export function portrait(info,cls=''){
   if(info.kind==='mvp'&&!info.archived&&info.photo&&HEROES.has(info.id))
     return `<span class="pic hero-pic ${cls}"><img src="/hero/${info.id}.jpg" alt="${esc(info.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer"></span>`;
+  if(info.id===YOUTUBE)return sprite('studio',0,cls);
   if(info.id===FOLLOW)return sprite('audience',0,cls);
   if(info.id===EVENT||info.id===HOST&&!info.archived)return sprite('stage-art',info.id===EVENT?0:3,cls);
   if(info.id===NETWORK&&!info.archived||info.id===MIRKO&&!info.archived&&cls!=='mini-pic')return sprite('mirko',info.id===NETWORK?3:0,cls);

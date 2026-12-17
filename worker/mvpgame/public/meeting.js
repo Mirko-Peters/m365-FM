@@ -35,6 +35,15 @@ export function roleOf(id){
  return roleIDs[(h>>>0)%3];
 }
 export const mastery=f=>isMvp(f.id)?f.lv:0;
+// Only a resolved handoff qualifies. An item-only pass or a muted exit
+// cannot count. No external account or channel activity is read.
+export function studioTake(b,j){
+ return !!b.meeting&&b.rounds.some((r,i)=>{
+  if(!i||!r.moves[j].pitch||!(r.details?.[j]?.handoff>0))return false;
+  const from=b.teams[j].cards[b.rounds[i-1].moves[j].slot];
+  return roleOf(from.id)==='support'&&from.id!==b.teams[j].cards[r.moves[j].slot].id;
+ });
+}
 export const pitchPower=f=>roleOf(f.id)==='pitch'?4:2;
 export const pitchCount=(b,j)=>b.rounds.reduce((n,r)=>n+Number(!!r.moves[j].pitch),0);
 export const canHoldEncore=f=>roleOf(f.id)==='pitch'&&mastery(f)>=10;

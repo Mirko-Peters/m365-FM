@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "מיומנויות רכות נמשכות משימה אחת. החומרה נשארת בחדר ומכשיר חדש מחליף את הקודם.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "קלפי MVP מקבלים יכולות ברמות 3, 5, 8 ו־10. הליגה מגבילה את הרמה הפעילה.",
   "Push in der App verwalten": "ניהול התראות באפליקציה",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "באישורך, שירות Firebase Cloud Messaging שולח את ההתראות שבחרת. מזהה ההתקנה נשמר מוצפן עד לכיבוי ההתראות, יציאה מהחשבון או סיום ההפעלה באפליקציה."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "באישורך, שירות Firebase Cloud Messaging שולח את ההתראות שבחרת. מזהה ההתקנה נשמר מוצפן עד לכיבוי ההתראות, יציאה מהחשבון או סיום ההפעלה באפליקציה.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "יש לשחק בקלף תמיכה. במשימה הבאה יש לקבל את המסירה עם קלף אחר ולהציג את המצגת הגדולה. צריך לסיים את הדו־קרב. אין צורך לנצח.",
+  "Noch mal in Zeitlupe!": "שידור חוזר בהילוך איטי!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 במשימה שמגיעה מיד אחרי המצגת הגדולה שלך.",
+  "Klappe, die Erste!": "טייק ראשון!",
+  "Captain Replay gesammelt": "Captain Replay באוסף שלך",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "אפשר להשיג את הקלף רק בדו־קרב. ההרשמה לערוץ YouTube היא לבחירתך.",
+  "Kombi geschafft! Schließe das Duell ab.": "השילוב הצליח! נותר לסיים את הדו־קרב.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "עכשיו הזמן למצגת הגדולה עם קלף אחר!"
 };

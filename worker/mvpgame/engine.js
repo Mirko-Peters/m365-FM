@@ -4,6 +4,8 @@ import {book,companyLevel,leagueCost,money,newOffice,quote,rating,salary,seats,s
 import {weekId,contribution,LIMIT} from './public/week.js';
 import {bonusCards,finished,validLength,scale} from './public/format.js';
 import {GEAR,GEAR_LIMIT,productPools} from './public/products.js';
+import {YOUTUBE,SPECIALS} from './public/specials.js';
+import {studioTake} from './public/meeting.js';
 import {TREFF,CON} from './public/collectibles.js';
 import {ACTIONS,poolIds,stock} from './public/tactics.js';
 import {JUNK_RATE,duplicateJunk} from './public/junk.js';
@@ -241,6 +243,11 @@ export function settle(s,b,side){
   book(s,'project',extra);
   s.report={length,done,extra,mode:b.mode,outcome,loot,played,stars,league,fees,prep,stake,pot,net,rep,beforeLevel,afterLevel,opponent:b.teams[1-side].name,
     scores:[tally.scores[side],tally.scores[1-side]],wins:[tally.wins[side],tally.wins[1-side]]};
+  if(!s.cards[YOUTUBE]&&studioTake(b,side)){
+    s.cards[YOUTUBE]={topic:SPECIALS[YOUTUBE].topics[0],origin:null,pack:0,
+      stamp:new Date().toISOString().slice(0,7),xp:0,skills:[],gear:null};
+    s.report.studio=true;
+  }
   if(s.alliance){
     const group=s.alliance,week=weekId(Math.floor(Date.now()/1000));
     const before=group.week===week?group.points:0;

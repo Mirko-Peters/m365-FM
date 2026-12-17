@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Гибкие навыки действуют одно задание. Техника остаётся в зале. Новое устройство заменяет предыдущее.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP получают способности на уровнях 3, 5, 8 и 10. Лига ограничивает активный уровень.",
   "Push in der App verwalten": "Управление уведомлениями в приложении",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "С вашего согласия Firebase Cloud Messaging отправляет выбранные уведомления. Мы храним идентификатор установки в зашифрованном виде до отключения уведомлений, выхода из аккаунта или окончания сеанса приложения."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "С вашего согласия Firebase Cloud Messaging отправляет выбранные уведомления. Мы храним идентификатор установки в зашифрованном виде до отключения уведомлений, выхода из аккаунта или окончания сеанса приложения.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Разыграй карту поддержки. В следующем задании прими передачу другой картой и проведи большой питч. Заверши дуэль. Побеждать не обязательно.",
+  "Noch mal in Zeitlupe!": "Ещё раз в замедленной съёмке!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 в задании сразу после твоего большого питча.",
+  "Klappe, die Erste!": "Дубль первый!",
+  "Captain Replay gesammelt": "Captain Replay в твоей коллекции",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Карту можно получить только в дуэли. Подписка на YouTube по желанию.",
+  "Kombi geschafft! Schließe das Duell ab.": "Комбинация удалась! Заверши дуэль.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Сейчас проведи большой питч другой картой!"
 };

@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "As competências sociais duram uma tarefa. O hardware fica na sala. Um novo dispositivo substitui o anterior.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "Os MVPs ganham habilidades nos níveis 3, 5, 8 e 10. A liga limita o nível ativo.",
   "Push in der App verwalten": "Gerenciar avisos no aplicativo",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Com sua permissão, o Firebase Cloud Messaging envia os avisos que você escolher. Guardamos o identificador da instalação criptografado até você desativar os avisos, sair da conta ou a sessão do aplicativo terminar."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Com sua permissão, o Firebase Cloud Messaging envia os avisos que você escolher. Guardamos o identificador da instalação criptografado até você desativar os avisos, sair da conta ou a sessão do aplicativo terminar.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Jogue uma carta de Apoio. Na tarefa seguinte, receba a passagem com outra carta e faça o grande pitch. Termine o duelo. Não é preciso vencer.",
+  "Noch mal in Zeitlupe!": "Replay em câmera lenta!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 na tarefa logo após o seu grande pitch.",
+  "Klappe, die Erste!": "Tomada um!",
+  "Captain Replay gesammelt": "Captain Replay na sua coleção",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Ganhe a carta em um duelo. A inscrição no canal do YouTube é opcional.",
+  "Kombi geschafft! Schließe das Duell ab.": "Combo concluído! Termine o duelo.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Faça o grande pitch agora com outra carta!"
 };

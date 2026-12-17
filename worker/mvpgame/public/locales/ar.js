@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "تدوم المهارات الشخصية لمهمة واحدة. يبقى الجهاز في القاعة ويحل أي جهاز جديد محله.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "تكتسب بطاقات MVP قدرات في المستويات 3 و5 و8 و10. يحدد الدوري أقصى مستوى نشط.",
   "Push in der App verwalten": "إدارة الإشعارات في التطبيق",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "بموافقتك، ترسل خدمة Firebase Cloud Messaging الإشعارات التي تختارها. نحفظ معرّف التثبيت مشفّرًا حتى تُوقف الإشعارات أو تسجّل الخروج أو تنتهي جلسة التطبيق."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "بموافقتك، ترسل خدمة Firebase Cloud Messaging الإشعارات التي تختارها. نحفظ معرّف التثبيت مشفّرًا حتى تُوقف الإشعارات أو تسجّل الخروج أو تنتهي جلسة التطبيق.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "العب بطاقة دعم. في المهمة التالية، استلم التمريرة ببطاقة أخرى وقدّم العرض الكبير. أكمل المبارزة حتى النهاية. الفوز ليس شرطًا.",
+  "Noch mal in Zeitlupe!": "لنشاهدها بالحركة البطيئة!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 في المهمة التي تلي عرضك الكبير مباشرةً.",
+  "Klappe, die Erste!": "اللقطة الأولى!",
+  "Captain Replay gesammelt": "حصلت على Captain Replay",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "تحصل على البطاقة في المبارزة فقط. الاشتراك في قناة YouTube اختياري.",
+  "Kombi geschafft! Schließe das Duell ab.": "نجحت الحركة! أكمل المبارزة.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "قدّم العرض الكبير الآن ببطاقة أخرى!"
 };

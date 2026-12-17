@@ -50,7 +50,7 @@ test('Every localized guide has a crawlable canonical, reciprocal alternates, to
  const all=new Set(maps.flat()),langs=Object.keys(LANGS);
  assert.equal(all.size,langs.length*(3+guideSections.length+features.length));
  assert.equal(all.size,maps[0].length+maps[1].length);
- for(const u of all)assert.doesNotMatch(u,/\/(play|challenge|win|visit|directory|hero|portrait|auth|api|image|og)\/|special-|[?#]|[a-f0-9]{8}-[a-f0-9]{4}-/);
+ for(const u of all)assert.doesNotMatch(u,/\/(play|challenge|win|visit|directory|hero|portrait|auth|api|image|og)\/|special-(?!youtube\/)|[?#]|[a-f0-9]{8}-[a-f0-9]{4}-/);
  for(const l of langs){
   const base=home(l),c=copy[l],reached=new Set();
   assert.ok((await (await load(base)).text()).includes('href="'+base+'cards/"'));

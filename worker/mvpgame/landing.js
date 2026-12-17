@@ -5,7 +5,7 @@ import {T,TOPICS} from './public/world.js';
 import {achievements,projects} from './public/goals.js';
 import {icon as I} from './public/icons.js';
 import {esc,logo,card,foil} from './public/view.js';
-import {SPECIALS,EVENT,NETWORK} from './public/specials.js';
+import {SPECIALS,EVENT,NETWORK,YOUTUBE} from './public/specials.js';
 const locales=Object.keys(LANGS);
 const host='https://mvprush.m365.fm';
 const site='https://www.m365.fm';
@@ -124,6 +124,13 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 </section>
 <section class="block rare-section">
  <h2>${esc(t.exclusives)}</h2>
+ <article class="home-studio">
+   <a href="${home(l)}card/${YOUTUBE}/" aria-label="Captain Replay">${card({},{cards:{}},YOUTUBE,{sample:true,label:'YouTube'})}</a>
+   <div><h3 dir="ltr">${esc(t.studioRelease)}</h3>
+   <p>${esc(t.studioReleaseText)}</p>
+   <a class="small-link card-preview" href="${home(l)}card/${YOUTUBE}/">${esc(t.see)} ${I('ArrowRight',16,'flip')}</a>
+   <a class="small-link" href="${SPECIALS[YOUTUBE].link}" rel="noopener noreferrer" target="_blank" dir="ltr">@m365-show · YouTube ${I('ExternalLink',16)}</a></div>
+ </article>
  <div>${[EVENT,NETWORK].map((k,i)=>`<article><a href="${game(l)}#${i?'linkedin':'session=917909'}" aria-label="${i?'Mirko Peters':'Marcel Broschk'}">${card({},{cards:{}},k,{sample:true,label:i?'LinkedIn':'M365Con',name:i?'Mirko Peters':'Marcel Broschk'})}</a><div><h3 dir="ltr">${i?'LinkedIn · 1°':'M365Con 2027'}</h3><p>${esc(i?t.net:t.con)}</p><a class="small-link card-preview" href="${home(l)}card/${k}/">${esc(t.see)} ${I('ArrowRight',16)}</a> <a class="small-link" href="${SPECIALS[k].link}" rel="noopener noreferrer" target="_blank">${i?'LinkedIn':'M365Con.net'} ${I('ExternalLink',16)}</a></div></article>`).join('')}</div>
 </section>
 <section class="block faq" id="faq"><h2>${esc(t.faq)}</h2>
@@ -140,6 +147,7 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 // One entry per shipped player-facing release, newest first. The localized
 // changelog, direct links and metadata share these stable slugs.
 export const releases=[
+ ['youtube','2026-12-17','0.13','Play','studioRelease','card/special-youtube/'],
  ['guide','2026-12-17','0.12','GalleryVerticalEnd','guideRelease','cards/'],
  ['meeting','2026-12-17','0.11','Target','meetingRelease','play/#items'],
  ['budget','2026-12-17','0.10','Wallet','budgetRelease','play/#items'],

@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Keahlian sosial berlaku satu tugas. Perangkat keras tetap di ruangan. Perangkat baru menggantikan yang lama.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP mendapat kemampuan di level 3, 5, 8 dan 10. Liga membatasi level aktif.",
   "Push in der App verwalten": "Kelola notifikasi di aplikasi",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Dengan izinmu, Firebase Cloud Messaging mengirimkan notifikasi yang kamu pilih. Kami menyimpan ID instalasi dalam bentuk terenkripsi sampai kamu menonaktifkan notifikasi, logout, atau sesi aplikasi berakhir."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Dengan izinmu, Firebase Cloud Messaging mengirimkan notifikasi yang kamu pilih. Kami menyimpan ID instalasi dalam bentuk terenkripsi sampai kamu menonaktifkan notifikasi, logout, atau sesi aplikasi berakhir.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Mainkan kartu Pendukung. Pada tugas berikutnya, terima operan dengan kartu lain lalu lakukan presentasi besar. Selesaikan duel. Kamu tidak harus menang.",
+  "Noch mal in Zeitlupe!": "Putar ulang dalam gerak lambat!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 untuk tugas tepat setelah presentasi besarmu.",
+  "Klappe, die Erste!": "Pengambilan pertama!",
+  "Captain Replay gesammelt": "Captain Replay masuk koleksimu",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Kartu ini hanya bisa didapat lewat duel. Berlangganan kanal YouTube bersifat opsional.",
+  "Kombi geschafft! Schließe das Duell ab.": "Kombo berhasil! Selesaikan duel.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Sekarang lakukan presentasi besar dengan kartu lain!"
 };

@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Le abilità sociali durano un incarico. L’hardware resta in sala. Ogni nuovo dispositivo sostituisce il precedente.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "Gli MVP ottengono abilità ai livelli 3, 5, 8 e 10. La lega limita il livello attivo.",
   "Push in der App verwalten": "Gestisci le notifiche nell’app",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Con il tuo consenso, Firebase Cloud Messaging invia gli avvisi scelti. L’identificatore di installazione viene conservato in forma cifrata finché non disattivi gli avvisi, esci o termina la sessione dell’app."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Con il tuo consenso, Firebase Cloud Messaging invia gli avvisi scelti. L’identificatore di installazione viene conservato in forma cifrata finché non disattivi gli avvisi, esci o termina la sessione dell’app.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Gioca una carta Supporto. Nell’incarico successivo ricevi il passaggio con un’altra carta e fai la grande presentazione. Termina il duello. Non serve vincere.",
+  "Noch mal in Zeitlupe!": "Rivediamola al rallentatore!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 nell’incarico subito dopo la tua grande presentazione.",
+  "Klappe, die Erste!": "Ciak, si gira!",
+  "Captain Replay gesammelt": "Hai ottenuto Captain Replay",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "La carta si ottiene in duello. L’iscrizione al canale YouTube è facoltativa.",
+  "Kombi geschafft! Schließe das Duell ab.": "Combo riuscita! Termina il duello.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Fai subito la grande presentazione con un’altra carta!"
 };

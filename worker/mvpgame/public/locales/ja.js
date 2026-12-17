@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "ソフトスキルは1案件のみ。機材は会議室に残り、新しい機材を置くと入れ替わります。",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVPはレベル3、5、8、10で能力を獲得。対戦時のレベル上限はリーグで決まります。",
   "Push in der App verwalten": "アプリでプッシュ通知を管理",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "同意すると、選択した通知が Firebase Cloud Messaging から届きます。インストール IDは、通知をオフにするか、ログアウトするか、アプリのセッションが終了するまで暗号化して保存します。"
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "同意すると、選択した通知が Firebase Cloud Messaging から届きます。インストール IDは、通知をオフにするか、ログアウトするか、アプリのセッションが終了するまで暗号化して保存します。",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "サポートカードを使い、次の案件で別のカードに引き継いで「勝負のプレゼン」をしよう。対戦を最後までプレイすれば、負けても獲得できるよ。",
+  "Noch mal in Zeitlupe!": "スローでもう一度！",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "自分の「勝負のプレゼン」の直後の案件で＋3。",
+  "Klappe, die Erste!": "テイクワン！",
+  "Captain Replay gesammelt": "Captain Replay を獲得",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "このカードは対戦でのみ獲得できます。YouTube のチャンネル登録は任意です。",
+  "Kombi geschafft! Schließe das Duell ab.": "コンボ成功！対戦を最後までプレイしよう。",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "今こそ別のカードで「勝負のプレゼン」をしよう！"
 };

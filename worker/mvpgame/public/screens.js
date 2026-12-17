@@ -1,4 +1,4 @@
-import {roleOf,ROLES} from './meeting.js';
+import {roleOf,ROLES,studioTake,canPitch} from './meeting.js';
 import {cupButton} from './cup.js';
 import {allianceButton} from './clubs.js';
 import {finished,prizeCount} from './format.js';
@@ -8,7 +8,7 @@ import {actionShop,actionCard,drawer,productsPanel,rack} from './arsenal.js';
 import {arena,breakdown} from './arena.js';
 import {shareButtons} from './share.js';
 import {ledger,career,QUALITY} from './enterprise.js';
-import {album as sessionAlbum} from './con.js';
+import {album as sessionAlbum,studio} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang} from './lang.js';
 import {btn,ib,roleMenu,roleLabel,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo} from './view.js';
@@ -17,7 +17,7 @@ import {
   signature,TACTICS,odds,SHOP_PACKS,definition,BOTS,prizes
 } from './world.js';
 import {achievements,projects,metrics,projectProgress,isMvp,inventory,challenges,titleFor,missionFor} from './goals.js';
-import {SPECIALS} from './specials.js';
+import {SPECIALS,YOUTUBE} from './specials.js';
 const pageTitle=(h,extra='')=>`<div class="page-title">${title(h)}${extra}</div>`;
 const owned=(s,id)=>Object.values(s.cards).some(c=>c.gear===id);
 export const medal=(art,cls='')=>sprite('medals',art,'medal '+cls);
@@ -257,6 +257,15 @@ function progress(b,i){
  return `<div class="contract-run"><span><span>Auftrag</span> <bdi dir="ltr">${b.rounds.length} / ${b.tasks.length}</bdi></span>
    <span class="contract-meter" dir="ltr" aria-hidden="true">${dots}</span></div>`;
 }
+function studioCue(s,b,i,r){
+ if(!b.meeting||s.cards[YOUTUBE])return '';
+ const ready=studioTake(b,i);
+ const cards=b.teams[i].cards;
+ const pass=r.effects?.[i]?.sent&&roleOf(cards[r.moves[i].slot].id)==='support'&&
+   cards.some((f,j)=>j!==r.moves[i].slot&&!hasPlayed(b,i,j)&&canPitch(b,i,f));
+ if(!ready&&!pass)return '';
+ return `<div class="shoot-cue">${sprite('studio',0)} <strong dir="ltr">Captain Replay</strong> <span>${ready?'Kombi geschafft! Schließe das Duell ab.':'Jetzt mit einer anderen Karte den großen Pitch halten!'}</span></div>`;
+}
 function roundSummary({s,db}){
  const b=s.battle,i=b.side||0,r=b.rounds.at(-1),n=b.rounds.length;
  const won=r.winner===i,tie=r.winner===-1;
@@ -275,6 +284,7 @@ function roundSummary({s,db}){
     ${b.tasks.length>3?progress(b,i):''}
     ${title(tie?'Gleichstand!':won?'Auftrag gewonnen!':'Auftrag verpasst!')}
     <div class="clash">${entry(i)}<div class="vs-burst">${I('Zap',44,'fill')}<b>VS</b></div>${entry(1-i)}</div>
+    ${studioCue(s,b,i,r)}
     ${!finished(b)&&n%3===0?'<div class="hand-refresh">'+I('RotateCcw',17)+' <span>Team und Energie wieder voll</span></div>':''}
     ${btn(finished(b)?'finish':'nextRound','<span>'+(finished(b)?'Duell auswerten':'Nächster Auftrag')+'</span>'+I('ChevronRight'),'btn primary big')}
     </section>`;
@@ -298,6 +308,7 @@ export function report({s,db}){
   ${title(p.outcome==='win'?'Sieg!':p.outcome==='draw'?'Unentschieden!':'Kopf hoch!')}
   <p class="subtitle"><span>Aufträge</span> ${p.wins.join(' – ')} · <span>Stärke</span> ${p.scores.join(' – ')}</p>
   <div class="loot-bar pane"><b>+${coin(p.loot.credits,24)}</b><b>${I('GraduationCap',23)} +${p.loot.xp} <span>EP pro Einsatz</span></b>${p.loot.factor===3?'<strong>3× PvP</strong>':''}</div>
+  ${p.studio?studio({s,db},'prize'):''}
   ${ledger(p)}
   ${p.teamWork?.delta?'<div class="team-line">'+I('Network',18)+' <span>Allianz</span> +'+p.teamWork.delta+' · <span>Dein Beitrag</span> <bdi dir="ltr">'+p.teamWork.total+' / 12</bdi></div>':''}
   <div class="progress-list">${[...appearances.values()].map(c=>`<span>${portrait(lookup(db,c.id),'mini-pic')} <span>${c.n>1?c.n+'× · ':''}${c.up?'<em>↑ '+tr('Stufe')+' '+level(s.cards[c.id].xp)+'</em>':c.delta?'+'+c.delta+' '+tr('EP'):'Holo'}</span></span>`).join('')}</div>

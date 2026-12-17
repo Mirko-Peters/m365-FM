@@ -64,6 +64,7 @@ function art(data,c){
  return `<rect x="32" y="32" width="566" height="554" fill="#193685"/>${repeat(30,i=>`<path transform="rotate(${i*12} 315 287)" d="M315 287L285 -110H321Z" fill="#49e3ff" opacity=".42"/>`)}${text(315,358,191,letters,'white','middle')}`;
 }
 const scheme=(c)=>({
+ replay:['#fc3d47','#fff1b1','#430c24','#79fff0'],
  ticket:['#ffb635','#fff5b0','#6b1347','#ff41a8'],pin:['#63ebeb','#ebfffa','#01353f','#52ffa9'],
  champion:['#ffc933','#fff7a7','#8a4206','#ff2876'],stage:['#ff4088','#ffeda3','#570a36','#fff654'],
  link:['#67deff','#ccffff','#101457','#ffdf42'],hardware:['#ffb347','#ffefca','#56280a','#ff964c'],

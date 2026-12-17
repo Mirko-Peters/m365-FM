@@ -14,7 +14,7 @@ import {signInPage} from './access.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
 import {LEVELS,isMvp,ROLES,roleOf} from './meeting.js';
 import {achievements,projects,metrics} from './goals.js';
-import {NETWORK,FOLLOW,SPECIALS,SESSIONS} from './specials.js';
+import {NETWORK,FOLLOW,YOUTUBE,SPECIALS,SESSIONS} from './specials.js';
 import {COLLECTIBLES,TREFF,CON,CON_ID} from './collectibles.js';
 import {attendees,fingerprint,followers,followerHash,registrations} from './attendance.js';
 import {language,lang,localize,tr,game,home} from './lang.js';
@@ -199,7 +199,7 @@ async function action(type,args={},after){
    if(s.battle&&s.battle.rounds.length>before){
      dismiss();moveReset();ui.lastRound=before;hit(s.battle);
    }else if(type==='play'){moveReset();if(!s.battle.locked)revealPhase(s.battle);}
-   if(type==='finish'){dismiss();ui.nav='game';hear(s.report.outcome==='win'?'win':'loss');if(s.report.outcome==='win')sparkle('win');}
+   if(type==='finish'){dismiss();ui.nav='game';hear(s.report.outcome==='win'?'win':'loss');if(s.report.studio){hear('rare');sparkle('win');}else if(s.report.outcome==='win')sparkle('win');}
    if(after)after();
    if(s.pack||s.report||s.battle||s.room||type==='close'||type==='leave')window.scrollTo(0,0);
    draw();
@@ -239,10 +239,10 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>(shopTarget(value)||/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value))?value:'';
+const safeFragment=value=>(shopTarget(value)||/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|youtube|treff|conbonus|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value))?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
- const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
+ const hash=dialogs.some(d=>d.key==='studio'||d.id===YOUTUBE)?'#youtube':proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
  try{
    sessionStorage.setItem('rush-return',JSON.stringify({time:Date.now(),hash:safeFragment(hash),topic:topicIds[ui.topic]}));
  }catch{}
@@ -284,6 +284,10 @@ function invite(){
    navigate('specials');open('relic',souvenir.id);
    if(souvenir.id===TREFF&&data.events?.[TREFF]==='ready')return collectVisit();
    return;
+ }
+ if(location.hash==='#youtube'&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
+   history.replaceState(null,'',location.pathname);
+   navigate('specials');open(S().cards[YOUTUBE]?'detail':'studio',YOUTUBE);return;
  }
  if(['#linkedin','#show'].includes(location.hash)&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
    const special=location.hash==='#show'?FOLLOW:NETWORK;
@@ -352,12 +356,12 @@ async function copy(value,localOutput=null){
   if(el)el.textContent='✓ '+tr('Kopiert!');
  }else notify(tr('Kopiert!'));
 }
-const modalKeys=new Set(['leaveTeam','catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','relic','zoomEvent','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
+const modalKeys=new Set(['leaveTeam','catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','studio','proof','relic','zoomEvent','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
 async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
- if(modalKeys.has(a)){if(a==='pvp')ui.stake=0;if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a='proof';open(a,v);return;}
+ if(modalKeys.has(a)){if(a==='pvp')ui.stake=0;if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a=v===YOUTUBE?'studio':'proof';open(a,v);return;}
  switch(a){
   case 'nav':
     navigate(v);

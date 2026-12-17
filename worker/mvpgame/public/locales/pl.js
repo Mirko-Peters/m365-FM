@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Kompetencje miękkie działają przez jedno zlecenie. Sprzęt zostaje w sali. Nowe urządzenie zastępuje poprzednie.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP zyskują zdolności na poziomach 3, 5, 8 i 10. Liga ogranicza aktywny poziom.",
   "Push in der App verwalten": "Zarządzaj powiadomieniami w aplikacji",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Za Twoją zgodą Firebase Cloud Messaging wysyła wybrane powiadomienia. Zaszyfrowany identyfikator instalacji przechowujemy do wyłączenia powiadomień, wylogowania lub zakończenia sesji w aplikacji."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Za Twoją zgodą Firebase Cloud Messaging wysyła wybrane powiadomienia. Zaszyfrowany identyfikator instalacji przechowujemy do wyłączenia powiadomień, wylogowania lub zakończenia sesji w aplikacji.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Zagraj kartę Wsparcia. W następnym zleceniu przejmij przekazanie inną kartą i wykonaj wielką prezentację. Dokończ pojedynek. Nie musisz wygrać.",
+  "Noch mal in Zeitlupe!": "Powtórka w zwolnionym tempie!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 w zleceniu zaraz po twojej wielkiej prezentacji.",
+  "Klappe, die Erste!": "Pierwszy klaps!",
+  "Captain Replay gesammelt": "Captain Replay w twojej kolekcji",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Kartę zdobywasz w pojedynku. Subskrypcja na YouTube jest dobrowolna.",
+  "Kombi geschafft! Schließe das Duell ab.": "Kombinacja udana! Dokończ pojedynek.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Teraz wykonaj wielką prezentację inną kartą!"
 };

@@ -56,7 +56,7 @@ Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ z�
 
 Mit dem Einladungscode oder dem persönlichen Link können sich zwei bis acht Firmen zusammenschließen. In der Allianz sind Firmenname und Punktestand sichtbar. Jede Woche wechselt das Thema am Montag um 00 Uhr UTC. Im abgeschlossenen Duell zählt jeder Auftrag einen Punkt. Ein passendes Fachgebiet und ein menschliches Gegenüber bringen je einen weiteren Punkt. Eine Firma kann höchstens zwölf Punkte pro Woche beisteuern. Ab insgesamt 18 Punkten kann jede Firma mit mindestens drei eigenen Punkten bis zum Wochenwechsel einmal 150 Credits abholen. Ein Austritt lässt erspielte Punkte im Team. Nach einem Beitrag ist ein Teamwechsel erst in der Folgewoche möglich.
 
-Unter **Erfolge** gibt es 660 Abzeichen. Langstreckenduelle, Siege in 18 Runden, Eventkarten, Allianzprämien, Teampunkte, Mirko mit Red Bull und der Monatspokal haben eigene Serien.
+Unter **Erfolge** gibt es 661 Abzeichen. Langstreckenduelle, Siege in 18 Runden, Eventkarten, Allianzprämien, Teampunkte, Mirko mit Red Bull und der Monatspokal haben eigene Serien.
 
 ### [Monatspokal](https://mvprush.m365.fm/de/play/#cup)
 
@@ -102,6 +102,7 @@ Die Anmeldung wird auf ausdrücklichen Wunsch über die [bestätigte M365.FM-Adr
 * [Marcel Broschk bei der Eröffnung](https://mvprush.m365.fm/de/play/#session=917909) bringt im letzten Auftrag zwei zusätzliche Punkte. Marcel ist eine eigenständige Eventkarte. Die gemeinsame [Abschlusssession](https://mvprush.m365.fm/de/play/#session=1105812) zählt für ihn und Mirko Peters.
 * [Mirko, der Vernetzer](https://mvprush.m365.fm/de/play/#linkedin) hat „Lass uns kurz syncen“. Die Karte erhält zwei Punkte, wenn im vorherigen Auftrag eine Karte aus einem normalen Booster gespielt wurde. Diese Edition ist unabhängig von der Speakerkarte und der normalen MVP-Karte.
 
+* [Captain Replay](https://mvprush.m365.fm/de/card/special-youtube/) ist die Sonderedition der [M365 Show auf YouTube](https://www.youtube.com/@m365-show). Die Freischaltung erfolgt einmal pro Spielstand bei der Auswertung eines abgeschlossenen Computer- oder Spielerduells. Nach einem Support-Einsatz muss eine andere Karte die erfolgreiche Übergabe im direkt folgenden Auftrag mit einem großen Pitch verbinden. Ein Sieg ist nicht nötig. Abgeblockte Übergaben und reine Item-Pässe zählen nicht. Dazu gibt es das teilbare Abzeichen **Klappe, die Erste!**. Captain Replay selbst erhält direkt nach dem eigenen großen Pitch +3. Es gibt keine Belohnung für Kanalaktivität, keinen Zugriff auf Abos und keine Anforderung an den Login-Anbieter.
 * [Stammgast der M365 Show](https://mvprush.m365.fm/de/play/#show) bringt zwei Punkte nach einem erfolgreichen Block. Der LinkedIn-Login allein bestätigt keinen Follow.
 
 ### Persönliche Kennung

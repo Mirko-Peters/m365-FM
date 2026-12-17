@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "소프트 스킬은 의뢰 하나에만 적용됩니다. 장비는 회의실에 남고 새 장비를 놓으면 교체됩니다.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP는 레벨 3, 5, 8, 10에서 능력을 얻습니다. 사용 가능한 레벨은 리그에 따라 제한됩니다.",
   "Push in der App verwalten": "앱에서 푸시 알림 관리",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "동의하면 Firebase Cloud Messaging이 선택한 알림을 보냅니다. 설치 ID는 알림을 끄거나 로그아웃하거나 앱 세션이 끝날 때까지 암호화해 보관합니다."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "동의하면 Firebase Cloud Messaging이 선택한 알림을 보냅니다. 설치 ID는 알림을 끄거나 로그아웃하거나 앱 세션이 끝날 때까지 암호화해 보관합니다.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "지원 카드를 내세요. 바로 다음 의뢰에서 다른 카드로 인계를 받고 결정적 발표를 하세요. 대결을 끝까지 진행하세요. 이기지 않아도 돼요.",
+  "Noch mal in Zeitlupe!": "슬로 모션으로 다시 한 번!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "내 결정적 발표 직후의 의뢰에서 +3.",
+  "Klappe, die Erste!": "첫 번째 테이크!",
+  "Captain Replay gesammelt": "Captain Replay 수집 완료",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "이 카드는 대결에서만 얻을 수 있어요. YouTube 채널 구독은 선택 사항이에요.",
+  "Kombi geschafft! Schließe das Duell ab.": "콤보 성공! 대결을 마무리하세요.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "지금 다른 카드로 결정적 발표를 하세요!"
 };

@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Soft skills last one contract. Hardware stays in the room. A new device replaces the old one.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVPs gain abilities at levels 3, 5, 8 and 10. Your league caps the active level.",
   "Push in der App verwalten": "Manage push in the app",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "With your permission, Firebase Cloud Messaging delivers the alerts you choose. We store the installation ID encrypted until you turn off push, sign out or your app session ends."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "With your permission, Firebase Cloud Messaging delivers the alerts you choose. We store the installation ID encrypted until you turn off push, sign out or your app session ends.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Play a Support card. On the next contract, use a different card to take the handoff and make the big pitch. Finish the duel. You don’t have to win.",
+  "Noch mal in Zeitlupe!": "Run it back in slow motion!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 on the contract right after your big pitch.",
+  "Klappe, die Erste!": "Take one!",
+  "Captain Replay gesammelt": "Collected Captain Replay",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Earn this card in a duel. Subscribing on YouTube is optional.",
+  "Kombi geschafft! Schließe das Duell ab.": "Combo complete! Finish the duel.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Use another card for the big pitch now!"
 };

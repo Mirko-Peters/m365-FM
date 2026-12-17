@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Le savoir-être dure une mission. Le matériel reste en salle. Un nouvel appareil remplace le précédent.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "Les MVP gagnent des capacités aux niveaux 3, 5, 8 et 10. Ta ligue limite le niveau actif.",
   "Push in der App verwalten": "Gérer les notifications dans l’appli",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Avec ton accord, Firebase Cloud Messaging envoie les alertes choisies. Nous conservons l’identifiant d’installation sous forme chiffrée jusqu’à la désactivation des notifications, ta déconnexion ou la fin de la session."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Avec ton accord, Firebase Cloud Messaging envoie les alertes choisies. Nous conservons l’identifiant d’installation sous forme chiffrée jusqu’à la désactivation des notifications, ta déconnexion ou la fin de la session.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Joue une carte de Soutien. À la mission suivante, prends le relais avec une autre carte et lance le grand pitch. Termine le duel. Pas besoin de gagner.",
+  "Noch mal in Zeitlupe!": "On la refait au ralenti !",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 à la mission qui suit immédiatement ton grand pitch.",
+  "Klappe, die Erste!": "Première prise !",
+  "Captain Replay gesammelt": "Captain Replay rejoint ta collection",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Cette carte se gagne en duel. L’abonnement YouTube est facultatif.",
+  "Kombi geschafft! Schließe das Duell ab.": "Combo réussi ! Termine le duel.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Lance le grand pitch maintenant avec une autre carte !"
 };

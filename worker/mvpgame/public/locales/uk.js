@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Гнучкі навички діють одне завдання. Техніка залишається в залі. Новий пристрій замінює попередній.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP отримують здібності на рівнях 3, 5, 8 і 10. Ліга обмежує активний рівень.",
   "Push in der App verwalten": "Керувати сповіщеннями в застосунку",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "За вашою згодою Firebase Cloud Messaging надсилає вибрані сповіщення. Ми зберігаємо ідентифікатор встановлення в зашифрованому вигляді до вимкнення сповіщень, виходу з облікового запису або завершення сеансу."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "За вашою згодою Firebase Cloud Messaging надсилає вибрані сповіщення. Ми зберігаємо ідентифікатор встановлення в зашифрованому вигляді до вимкнення сповіщень, виходу з облікового запису або завершення сеансу.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Зіграй карту підтримки. У наступному завданні прийми передачу іншою картою та проведи великий пітч. Заверши дуель. Перемагати не обов’язково.",
+  "Noch mal in Zeitlupe!": "Ще раз в уповільненому режимі!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 у завданні відразу після твого великого пітчу.",
+  "Klappe, die Erste!": "Дубль перший!",
+  "Captain Replay gesammelt": "Captain Replay у твоїй колекції",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Карту можна отримати лише в дуелі. Підписка на YouTube за бажанням.",
+  "Kombi geschafft! Schließe das Duell ab.": "Комбінація вдалася! Заверши дуель.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Зараз проведи великий пітч іншою картою!"
 };

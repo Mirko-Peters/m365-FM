@@ -1168,5 +1168,13 @@ export default {
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Soft skills gelden voor één opdracht. Hardware blijft in de ruimte. Een nieuw apparaat vervangt het vorige.",
   "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP’s krijgen vaardigheden op niveau 3, 5, 8 en 10. Je divisie begrenst het actieve niveau.",
   "Push in der App verwalten": "Meldingen in de app beheren",
-  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Met jouw toestemming verstuurt Firebase Cloud Messaging de gekozen meldingen. We bewaren de installatie-ID versleuteld tot je meldingen uitzet, uitlogt of je appsessie eindigt."
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Met jouw toestemming verstuurt Firebase Cloud Messaging de gekozen meldingen. We bewaren de installatie-ID versleuteld tot je meldingen uitzet, uitlogt of je appsessie eindigt.",
+  "Spiele eine Support-Karte. Nimm ihre Übergabe im nächsten Auftrag mit einer anderen Karte an und halte dabei den großen Pitch. Schließe das Duell ab. Ein Sieg ist nicht nötig.": "Speel een Helper. Neem de overdracht bij de volgende opdracht met een andere kaart aan en geef de grote pitch. Maak het duel af. Je hoeft niet te winnen.",
+  "Noch mal in Zeitlupe!": "Nog eens in slow motion!",
+  "+3 im Auftrag direkt nach deinem großen Pitch.": "+3 bij de opdracht direct na je grote pitch.",
+  "Klappe, die Erste!": "Eerste opname!",
+  "Captain Replay gesammelt": "Captain Replay verzameld",
+  "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Je verdient deze kaart in een duel. Een YouTube-abonnement is vrijwillig.",
+  "Kombi geschafft! Schließe das Duell ab.": "Combinatie gelukt! Maak het duel af.",
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Geef nu de grote pitch met een andere kaart!"
 };

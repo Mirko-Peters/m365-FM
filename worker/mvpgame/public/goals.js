@@ -1,7 +1,7 @@
 import {T,TOPICS,energyLeft,level} from './world.js';
 import {GEAR} from './products.js';
 import {companyLevel} from './firm.js';
-import {NETWORK,FOLLOW,SPEAKERS} from './specials.js';
+import {NETWORK,FOLLOW,SPEAKERS,YOUTUBE} from './specials.js';
 import {isMvp} from './meeting.js';
 export {isMvp};
 export const projects=[
@@ -163,7 +163,8 @@ for(const [category,key,name,n,art,tip] of [
  ['duels','cups','Pokalfieber',[1,3,6,12,24],1,'Monatspokale mit abgeholter Prämie'],
  ['duels','cupWins','K.-o.-Profi',[1,3,5,10,20,40,80],2,'Gewonnene Pokalduelle'],
  ['duels','finals','Finalist',[1,3,6,12],5,'Erreichte Endspiele'],
- ['duels','titles','Pokalsieger',[1,2,5,10],11,'Gewonnene Monatspokale']
+ ['duels','titles','Pokalsieger',[1,2,5,10],11,'Gewonnene Monatspokale'],
+ ['special','studio','Klappe, die Erste!',[1],9,'Captain Replay gesammelt']
 ])ladder(category,key,name,n,art,tip);
 export function recordMilestones(s,b,side,won){
  const add=key=>s.stats[key]=(s.stats[key]||0)+1;
@@ -195,7 +196,7 @@ export function metrics(s,db){
   mvps:ids.filter(isMvp).length,team:ids.filter(id=>/^[phxa]-/.test(id)).length,
   items:Object.keys(s.items).length,maxgear:Object.values(s.items).filter(n=>n>=3).length,
   actions:Object.keys(s.actions||{}).length,clutter:Object.keys(s.junk||{}).length,
-  league:companyLevel(s),office:s.office?.hq||1,masters:all.filter(c=>level(c.xp)===10).length,show:s.cards[FOLLOW]?1:0,
+  league:companyLevel(s),office:s.office?.hq||1,masters:all.filter(c=>level(c.xp)===10).length,show:s.cards[FOLLOW]?1:0,studio:s.cards[YOUTUBE]?1:0,
   holo:all.filter(c=>level(c.xp)>=5).length,talent:all.reduce((n,c)=>n+c.skills.length,0),
   missions:Object.keys(s.projects).length,pioneer:s.founded&&s.founded<'2027-02'?1:0,
   speakers:ids.filter(id=>SPEAKERS[id]).length,vintage:ids.some(id=>isMvp(id)&&!db.people[id])?1:0,network:s.cards[NETWORK]?1:0,con27:ids.some(id=>SPEAKERS[id])?1:0};

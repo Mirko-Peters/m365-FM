@@ -87,7 +87,7 @@ function cardPage(c,l,t){
    <div class="print-label"><span class="sticker">${esc(c.kind)}</span><bdi dir="ltr">${esc(c.serial)}</bdi></div>
    <h1 class="headline${name.length>32||name.split(/\s/).some(k=>k.length>16)?' long':''}" dir="auto">${esc(name)}</h1>
    <h2>${esc([...new Set([topic,...c.category.split(' · ')])].join(' · '))}</h2>
-   <p>${esc(c.info)}</p>
+   <p>${esc(c.info)}</p>${c.channel?`<a class="small-link" href="${esc(c.channel)}" target="_blank" rel="noopener noreferrer" dir="ltr">@m365-show · YouTube ${I('ExternalLink',15)}</a>`:''}
    <div class="habit-box"><b>${I('Sparkles',19)} ${esc(c.perk)}</b>${esc(c.rule)}</div>
    ${c.role?`<div class="share-role"><b>${I('UsersRound',17)} ${esc(c.role)}</b> ${esc(c.roleText)}
     ${c.levels.length?`<details><summary>${esc(t('MVP-Fähigkeiten'))} · 3 / 5 / 8 / 10</summary>
