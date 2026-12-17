@@ -34,11 +34,20 @@ jobs:
           test -c /dev/kvm
           if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
           sdkmanager --install emulator "$image" </dev/null > "$RUNNER_TEMP/sdk.log"
-          echo no | avdmanager create avd --name rush --package "$image" --device pixel_6
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force -n rush --package "$image" --device pixel_6 --path "$ANDROID_AVD_HOME/rush.avd"
+          test -f "$ANDROID_AVD_HOME/rush.avd/config.ini"
+          if ! test -s "$ANDROID_AVD_HOME/rush.ini"; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/rush.avd" > "$ANDROID_AVD_HOME/rush.ini"
+          fi
+          avdmanager list avd | head -15
           adb start-server
           export ANDROID_SERIAL=emulator-5554
           emulator="$ANDROID_HOME/emulator/emulator"
-          "$emulator" -list-avds | grep -w rush
+          "$emulator" -list-avds
           "$emulator" -accel-check
           "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
@@ -50,7 +59,7 @@ jobs:
             sleep 2
           done
           if ! $ready; then
-            grep -Ei 'error|fail|unknown|unable|missing|invalid|panic|not found|unsupported|space' "$RUNNER_TEMP/emulator.log" | grep -Eiv 'key|auth|token' | tail -18
+            grep -Eiv 'key|auth|token|Bearer|private' "$RUNNER_TEMP/emulator.log" | tail -26 || true
             exit 1
           fi
           adb shell input keyevent 82
