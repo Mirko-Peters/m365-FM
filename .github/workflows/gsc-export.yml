@@ -12,6 +12,11 @@ on:
     - cron: "23 5 * * 2"   # dienstags: die Tage bis Samstag sind dann vollstaendig
   workflow_dispatch:
     inputs:
+      mvprush:
+        description: "MVP Rush gesondert einrichten (nur auf main, kein Export)"
+        type: choice
+        options: [export, check, submit]
+        default: export
       site:
         description: "Property (sc-domain:m365.fm oder https://www.m365.fm/); leer = Repo-Variable GSC_SITE bzw. sc-domain:m365.fm"
         required: false
@@ -26,7 +31,33 @@ concurrency:
   group: gsc-export
   cancel-in-progress: false
 jobs:
+  # No schedule or arbitrary URL can activate this path. This manual mode
+  # only manages the MVP Rush prefix and its two public sitemap URLs.
+  mvprush:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.mvprush == 'check' || inputs.mvprush == 'submit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gsc_mvprush.py
+            /tests/test_gsc_mvprush.py
+            /tools/update_ai_stats.py
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Signatur und Tests ohne Zugangsdaten
+        run: |
+          python -m pip install -q cryptography
+          python -B -m unittest discover -s tests -p test_gsc_mvprush.py
+      - name: MVP Rush in Search Console
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: python -B tools/gsc_mvprush.py ${{ inputs.mvprush == 'submit' && !inputs.dry_run && '--apply' || '' }}
   export:
+    if: github.event_name != 'workflow_dispatch' || !inputs.mvprush || inputs.mvprush == 'export'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

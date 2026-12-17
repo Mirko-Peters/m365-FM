@@ -450,11 +450,11 @@ def token_uri(sa):
     return u if u in TOKEN_URIS else TOKEN_URIS[0]
 
 
-def jwt_assertion(sa, now):
+def jwt_assertion(sa, now, *, scope=GSC_SCOPE):
     hdr = {"alg": "RS256", "typ": "JWT"}
     if sa.get("private_key_id"):
         hdr["kid"] = sa["private_key_id"]
-    claims = {"iss": sa["client_email"], "scope": GSC_SCOPE, "aud": token_uri(sa), "iat": now, "exp": now + 3600}
+    claims = {"iss": sa["client_email"], "scope": scope, "aud": token_uri(sa), "iat": now, "exp": now + 3600}
     head = b64(json.dumps(hdr, separators=(",", ":")).encode()) + "." + b64(json.dumps(claims, separators=(",", ":")).encode())
     return head + "." + b64(sign_rs256(sa["private_key"], head.encode()))
 
