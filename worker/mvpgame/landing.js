@@ -52,16 +52,21 @@ function schema(l,t,qa){
      playMode:['https://schema.org/SinglePlayer','https://schema.org/MultiPlayer'],
      numberOfPlayers:{'@type':'QuantitativeValue',minValue:1,maxValue:2}},
    {'@type':'WebPage','@id':url(l),name:t.title,inLanguage:l,description:t.meta,
-     url:url(l),mainEntity:{'@id':url(l)+'#game'},hasPart:[{'@id':url(l)+'#faq'},{'@id':url(l)+'cards/'}]},
+     url:url(l),isPartOf:{'@id':host+'/#site'},mainEntity:{'@id':url(l)+'#game'},hasPart:[{'@id':url(l)+'#faq'},{'@id':url(l)+'cards/'}]},
    {'@type':'FAQPage','@id':url(l)+'#faq',inLanguage:l,mainEntity:qa.map(([q,a])=>({
-     '@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
+     '@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},
+   {'@type':'WebSite','@id':host+'/#site',url:host+'/',name:'MVP Rush!',alternateName:'MVP Rush',
+     inLanguage:locales,publisher:{'@id':site+'/#org'}}
  ]}).replace(/</g,'\\u003c');
 }
 export function languages(l,section=''){
  return `<details class="lang-menu"><summary>${I('Globe',19)}<span>${l.toUpperCase()}</span>${I('ChevronDown',15)}</summary>
   <div>${locales.map(k=>`<a lang="${k}" hreflang="${k}" dir="${rtl(k)?'rtl':'ltr'}" href="${home(k)}${section}"${l===k?' aria-current="true"':''}>${LANGS[k]}${l===k?I('Check',16):''}</a>`).join('')}</div></details>`;
 }
-export function landing(l,db){
+export function landing(l,db,ownerToken){
+ // Search Console looks for a property owner's public meta token on the canonical root.
+ // Only the deployment binding can supply it. Never take a token from the request.
+ const verified=l==='en'&&typeof ownerToken==='string'&&/^[A-Za-z0-9_-]{20,128}$/.test(ownerToken);
  const t=localized(l),lineup=showcase(db,l,t);
  const qa=[1,2,3,4,5,6].map(n=>[t['q'+n],t['a'+n]]);
  const link=(cls='',icon='Gamepad2')=>`<a class="btn primary launch ${cls}" href="${game(l)}">${I(icon,23)}<span>${esc(t.play)}</span>${I('ArrowRight',22,'flip')}</a>`;
@@ -72,6 +77,7 @@ export function landing(l,db){
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.meta)}">
+${verified?`<meta name="google-site-verification" content="${ownerToken}">`:''}
 <meta name="theme-color" content="#070c23">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url(l)}">
@@ -166,13 +172,21 @@ export function updates(l){
  const title=esc(t.updates+' · MVP Rush! | M365.FM'),desc=esc(t.aboutReleases);
  const ld=JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:t.updates+' · MVP Rush!',
    url:canonical,inLanguage:l,dateModified:releases[0][1],about:{'@id':url(l)+'#game'},
+   description:t.aboutReleases,image:host+'/art/share.webp',isPartOf:{'@id':host+'/#site'},
+   breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+     {'@type':'ListItem',position:1,name:'MVP Rush!',item:url(l)},
+     {'@type':'ListItem',position:2,name:t.updates,item:canonical}
+   ]},
    mainEntity:{'@type':'ItemList',itemListElement:releases.map(([id,date,v,icon,key],i)=>({
      '@type':'ListItem',position:i+1,item:{'@type':'CreativeWork',name:t[key],datePublished:date,version:v,url:canonical+'#'+id,description:t[key+'Text']}
     }))}}).replaceAll('<','\\u003c');
  return `<!doctype html><html lang="${l}" dir="${rtl(l)?'rtl':'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${desc}"><meta name="theme-color" content="#070c23">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${canonical}">${altLinks('link',path)}
+<meta property="og:site_name" content="MVP Rush! · M365.FM"><meta property="og:image:alt" content="${title}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${host}/art/share.webp"><meta property="og:locale" content="${region[l]}">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/bolt.svg"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/home.css">

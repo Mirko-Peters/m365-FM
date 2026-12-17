@@ -284,7 +284,7 @@ export async function gameSite(env,request,ctx){
     if(path!==target)return Response.redirect(origin(env)+target+url.search,301);
     if(route.bio)return page(aboutMirko(l,await featuredEdition(env).catch(()=>null)),'text/html',l);
     if(route.news)return page(updates(l),'text/html',l);
-    if(!play)return page(landing(l,await featuredEdition(env).catch(()=>null)),'text/html',l);
+    if(!play)return page(landing(l,await featuredEdition(env).catch(()=>null),env.MVP_GOOGLE_SITE_VERIFICATION),'text/html',l);
     if(!env.MVP_FILES)return missing();
     const file=await env.MVP_FILES.fetch(new Request(new URL('/',request.url)));
     if(!file.ok)return missing();

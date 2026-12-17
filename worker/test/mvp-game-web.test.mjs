@@ -44,6 +44,11 @@ test('Search engines get 15 unique complete landing pages and reciprocal transla
   assert.equal(ld[1].inLanguage,l);assert.equal(ld[2]['@type'],'FAQPage');
   assert.equal(ld[2].mainEntity.length,6);
   assert.deepEqual(ld[0].inLanguage,langs);
+  const website=ld.find(x=>x['@type']==='WebSite');
+  assert.equal(website.name,'MVP Rush!');assert.equal(website.url,site+'/');
+  assert.equal(ld[1].isPartOf['@id'],website['@id']);
+  assert.deepEqual(website.inLanguage,langs);
+  assert.ok(!html.includes('google-site-verification'));
   for(const lang of langs)assert.ok(html.includes(`hreflang="${lang}" href="${site+home(lang)}"`));
   for(const t of TOPICS)assert.ok(html.includes(`href="${game(l)}?topic=${t.id}"`));
   titles.add(copy[l].title);descriptions.add(copy[l].meta);
@@ -179,6 +184,10 @@ test('Creator profile and change log are localized and linked, visible answers a
      const ld=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
      if(path==='updates/'){
        assert.equal(ld['@type'],'CollectionPage');
+       assert.equal(ld.breadcrumb.itemListElement[1].item,site+root+path);
+       assert.equal(ld.isPartOf['@id'],site+'/#site');
+       assert.ok(html.includes('name="robots" content="index,follow,max-image-preview:large"'));
+       assert.ok(html.includes('property="og:image:width" content="1200"'));
        assert.equal(ld.mainEntity.itemListElement.length,releases.length);
        for(const [id,,,icon,key] of releases){
          assert.ok(html.includes('id="'+id+'"')&&copy[l][key]&&copy[l][key+'Text'],id+' / '+l);
@@ -193,5 +202,23 @@ test('Creator profile and change log are localized and linked, visible answers a
        }
      }
    }
+ }
+});
+test('Only an explicit deployment token on the domain root can confirm Search Console ownership',async()=>{
+ const token='Probe_token-for-local-tests_1-2-3-4';
+ const tag='<meta name="google-site-verification" content="'+token+'">';
+ const check=async (path,owner)=> {
+   const env={MVP_GAME_SITE:site,MVP_GOOGLE_SITE_VERIFICATION:owner};
+   return (await gameSite(env,new Request(site+path))).text();
+ };
+ const homepage=await check('/',token);
+ assert.ok(homepage.split('</head>')[0].includes(tag));
+ assert.equal(homepage.split(tag).length,2);
+ for(const value of [undefined,5,{token},[token],'tiny',token.repeat(8),token+'"><script>',token+' ',token+'\n']){
+  const html=await check('/?google-site-verification='+token,value);
+  assert.ok(!html.includes('google-site-verification'));
+ }
+ for(const path of ['/de/','/updates/','/de/about/mirko-peters/','/robots.txt','/sitemap.xml','/sitemap-cards.xml']){
+   assert.ok(!(await check(path,token)).includes(token));
  }
 });

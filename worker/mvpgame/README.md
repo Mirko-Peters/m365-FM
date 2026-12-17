@@ -165,6 +165,12 @@ Unter [Kartenlexikon](https://mvprush.m365.fm/de/cards/) gibt es eine Übersicht
 
 Die Hauptsitemap `/sitemap.xml` enthält die Einstiegsseiten, Updates, Autorenseiten und Themenführer der 15 Sprachen. In `/sitemap-cards.xml` stehen die ausgewählten Spezialisten, je ein Produkt pro Thema, ein Beispiel pro Aktionswirkung, die zwei öffentlichen Sammlerstücke und das Training. Die übrigen Druckvarianten bleiben direkt aufrufbar. Die HTML-Seiten enthalten wechselseitige Sprachverweise, kanonische URLs und strukturierte Daten. Beide Sitemaps stehen in `robots.txt`. Das ist ein Hinweis für Suchmaschinen und keine Zusage einer Aufnahme in den Index.
 
+### Google Search Console
+
+Die Domain-Property `sc-domain:m365.fm` umfasst die Subdomain. Für eine eigene Auswertung kann der Eigentümer zusätzlich den URL-Präfix `https://mvprush.m365.fm/` anlegen. Google kann die Eltern-Domain zur Verifizierung übernehmen. Falls Google ein HTML-Tag verlangt, darf nur der Kontoinhaber den **öffentlichen Inhalt** des `content`-Attributs als Worker-Binding `MVP_GOOGLE_SITE_VERIFICATION` setzen. Die Ausgabe erfolgt ausschließlich im HTML-Kopf der Startseite `/`. Das Feld ist kein Platz für Zugangsdaten.
+
+Im [manuellen Prüflauf](https://github.com/Mirko-Peters/m365-FM/actions/workflows/gsc-export.yml) liest `mvprush=check` die sichtbare Property, beide Sitemaps und den Indexstatus von sechs öffentlichen Beispielseiten. Der Modus `submit` prüft zunächst die beiden XML-Dateien. Er kann bei ausreichenden Rechten die Sitemaps einreichen, wenn `dry_run=false` gesetzt ist. Die Abfrage erteilt keine Berechtigungen. Die Entscheidung über die Indexierung liegt bei Google.
+
 ### App Links und Universal Links
 
 Die Apps öffnen dieselben öffentlichen HTTPS-Adressen wie der Browser. Erst nach Einrichtung der Entwicklerkonten können beide Betriebssysteme den Eigentümer verifizieren. Der Worker liefert erst mit gültiger Konfiguration die jeweiligen JSON-Dateien aus. Ohne Kennungen antwortet er mit 404.
@@ -174,6 +180,8 @@ Die Apps öffnen dieselben öffentlichen HTTPS-Adressen wie der Browser. Erst na
 * Die Testschlüssel aus den automatischen Tests dürfen nie als produktive Werte verwendet werden. Bei fehlender App bleibt die Website das Ziel. Die Anmeldung und der Codeaustausch behalten ihre festen Ziele.
 
 ### Firebase für die Apps
+
+[Android und iOS bauen und testen](../../apps/mvprush/README.md)
 
 Die Apps übernehmen den Spielstand nach dem Anmelden im Systembrowser. Android und iOS bieten im Konto getrennte Schalter für Duellzüge und Tagesbonus an. Die Apps verwenden Firebase Cloud Messaging (FCM). Beide Schalter sind anfangs ausgeschaltet. Die Web-Version verwendet weiterhin Web Push mit VAPID.
 
