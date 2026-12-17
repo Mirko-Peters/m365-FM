@@ -35,7 +35,7 @@ export function localGamePage(html,l){
    .replace(/<title>.*?<\/title>/,()=>`<title>${esc(t.title)}</title>`)
    .replace(/<meta name="description" content=".*?">/,()=>`<meta name="description" content="${esc(t.meta)}">`)
    .replace('Die Liga wird geladen …',()=>esc(t.load)).replace('Für dieses Spiel brauchst du JavaScript.',()=>esc(t.js))
-   .replace('</head>',()=>`${l!=='de'?'<link rel="modulepreload" href="/locales/'+l+'.js">':''}</head>`);
+   .replace('</head>',()=>`<link rel="manifest" href="${home(l)}manifest.webmanifest"><link rel="apple-touch-icon" href="/art/icon-180.png">${l!=='de'?'<link rel="modulepreload" href="/locales/'+l+'.js">':''}</head>`);
 }
 function schema(l,t,qa){
  return JSON.stringify({'@context':'https://schema.org','@graph':[
@@ -77,6 +77,7 @@ ${altLinks()}
 <meta property="og:image" content="${host}/art/share.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MVP Rush! · M365.FM">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(t.title)}"><meta name="twitter:description" content="${esc(t.meta)}"><meta name="twitter:image" content="${host}/art/share.webp">
 <link rel="icon" href="/bolt.svg">
+<link rel="manifest" href="${home(l)}manifest.webmanifest"><link rel="apple-touch-icon" href="/art/icon-180.png">
 <link rel="preload" href="/fonts/boom.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/art/splash.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/home.css">
@@ -117,7 +118,7 @@ ${altLinks()}
 </section>
 <section class="block rare-section">
  <h2>${esc(t.exclusives)}</h2>
- <div>${[EVENT,NETWORK].map((k,i)=>`<article><a href="${game(l)}#${i?'linkedin':'session=917909'}" aria-label="${i?'Mirko Peters':'Marcel Broschk'}">${card({},{cards:{}},k,{sample:true,label:i?'LinkedIn':'M365Con',name:i?'Mirko Peters':'Marcel Broschk'})}</a><div><h3 dir="ltr">${i?'LinkedIn · 1°':'M365Con 2027'}</h3><p>${esc(i?t.net:t.con)}</p><a class="small-link" href="${SPECIALS[k].link}" rel="noopener noreferrer" target="_blank">${i?'LinkedIn':'M365Con.net'} ${I('ExternalLink',16)}</a></div></article>`).join('')}</div>
+ <div>${[EVENT,NETWORK].map((k,i)=>`<article><a href="${game(l)}#${i?'linkedin':'session=917909'}" aria-label="${i?'Mirko Peters':'Marcel Broschk'}">${card({},{cards:{}},k,{sample:true,label:i?'LinkedIn':'M365Con',name:i?'Mirko Peters':'Marcel Broschk'})}</a><div><h3 dir="ltr">${i?'LinkedIn · 1°':'M365Con 2027'}</h3><p>${esc(i?t.net:t.con)}</p><a class="small-link card-preview" href="${home(l)}card/${k}/">${esc(t.see)} ${I('ArrowRight',16)}</a> <a class="small-link" href="${SPECIALS[k].link}" rel="noopener noreferrer" target="_blank">${i?'LinkedIn':'M365Con.net'} ${I('ExternalLink',16)}</a></div></article>`).join('')}</div>
 </section>
 <section class="block faq" id="faq"><h2>${esc(t.faq)}</h2>
  ${qa.map(([q,a])=>`<details><summary>${esc(q)}${I('Plus',24)}</summary><p>${esc(a)}</p></details>`).join('')}

@@ -188,3 +188,25 @@ test('No first-seat advantage in simultaneous reactions, including mirrors, veto
  const veto=resolveRound(b,[move(1,9),move(3,9)]);
  assert.ok(veto.effects.every(e=>e.countered));
 });
+
+test('The cashbook reconciles fees, refunds, stakes, duplicates, office and shop charges and is bounded',async()=>{
+ const {reserve,refund,spend}=await import('../mvpgame/engine.js');
+ const s=start();s.rep=4;s.credits=600;
+ const before=s.credits;
+ assert.equal(awardDay(s,4*86400000),true);
+ act(s,{type:'build',dept:'hq'},db,rand);
+ reserve(s,2,10);refund(s);
+ assert.deepEqual(s.cashbook.map(e=>[e.reason,e.amount]),[['refund',16],['stake',-10],['prep',-6],['office',-180],['daily',30]]);
+ for(const id of Object.keys(ACTIONS))s.actions[id]=1;
+ act(s,{type:'buyPack',topic:'azure'},db,rand);
+ assert.ok(s.cashbook.some(r=>r.reason==='pack'));
+ assert.ok(s.cashbook.some(r=>r.reason==='duplicate'));
+ assert.equal(s.cashbook.reduce((sum,row)=>sum+row.amount,before),s.credits);
+ const recent=s.cashbook[0];
+ assert.throws(()=>spend(s,9999));
+ assert.equal(recent,s.cashbook[0]);
+ for(let i=0;i<40;i++)spend(s,1);
+ assert.equal(s.cashbook.length,18);
+ assert.equal(s.cashbook[0].balance,s.credits);
+ for(let i=1;i<s.cashbook.length;i++)assert.equal(s.cashbook[i-1].balance,s.cashbook[i].balance+s.cashbook[i-1].amount);
+});

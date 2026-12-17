@@ -1,6 +1,6 @@
 import {T,topicIds,STAFF,SKILLS,level,available,fighter,result,odds,TICKET,PRODUCT_PRICE,MAX_XP,squadSize,fusion} from './public/world.js';
 import {completeProjects,awardBadges,recordMilestones,achievements} from './public/goals.js';
-import {companyLevel,leagueCost,money,newOffice,quote,rating,salary,seats,selected,strategy,upgrades} from './public/firm.js';
+import {book,companyLevel,leagueCost,money,newOffice,quote,rating,salary,seats,selected,strategy,upgrades} from './public/firm.js';
 import {GEAR,GEAR_LIMIT,productPools} from './public/products.js';
 import {ACTIONS} from './public/tactics.js';
 import {JUNK_RATE,duplicateJunk} from './public/junk.js';
@@ -32,18 +32,20 @@ export function upgradeState(s){
  }
  return s;
 }
-export function spend(s,price){
+export function spend(s,price,reason='shop'){
   check(Number.isInteger(price)&&price>=0&&s.credits>=price,'Dir fehlen noch Credits. Spiele ein Duell.');
-  s.credits-=price;
+  book(s,reason,-price);
 }
 export function reserve(s,league,stake=0){
  check(!s.reserve&&Number.isInteger(league)&&league>0&&league<=companyLevel(s));
  const prep=leagueCost(league);
- spend(s,prep+stake);
+ check(s.credits>=prep+stake,'Dir fehlen noch Credits. Spiele ein Duell.');
+ spend(s,prep,'prep');
+ spend(s,stake,'stake');
  s.reserve={prep,stake};
 }
 export function refund(s){
- if(s.reserve)s.credits+=s.reserve.stake+s.reserve.prep;
+ if(s.reserve)book(s,'refund',s.reserve.stake+s.reserve.prep);
  s.reserve=null;
 }
 function train(c,xp){
@@ -53,14 +55,14 @@ function train(c,xp){
 }
 function giveItem(s,topic){
   const old=s.items[topic]||0;
-  if(old>=GEAR_LIMIT){s.credits+=30;return {type:'item',id:topic,note:'+30 Credits'};}
+  if(old>=GEAR_LIMIT){book(s,'duplicate',30);return {type:'item',id:topic,note:'+30 Credits'};}
   s.items[topic]=old+1;
   return {type:'item',id:topic,note:old?'Upgrade · Stufe '+(old+1):'Neu'};
 }
 function recruit(s,id,topic,theme,person){
   const old=s.cards[id];
   if(old){
-    if(old.xp===MAX_XP){s.credits+=25;return {type:'hero',id,note:'+25 Credits'};}
+    if(old.xp===MAX_XP){book(s,'duplicate',25);return {type:'hero',id,note:'+25 Credits'};}
     const xp=Math.min(10,MAX_XP-old.xp);
     const up=train(old,xp);
     return {type:'hero',id,note:up?'Stufe '+level(old.xp)+' ↑':'+'+xp+' EP'};
@@ -71,7 +73,7 @@ function recruit(s,id,topic,theme,person){
 }
 function giveAction(s,id){
   const {kind}=ACTIONS[id];
-  if(s.actions[id]){s.credits+=12;return {type:'action',id,note:'+12 Credits'};}
+  if(s.actions[id]){book(s,'duplicate',12);return {type:'action',id,note:'+12 Credits'};}
   s.actions[id]=true;
   if(s.kit[kind].length<seats(s.office))s.kit[kind].push(id);
   return {type:'action',id,note:'Neu'};
@@ -164,7 +166,10 @@ export function settle(s,b,side){
     return {id,up,delta:c.xp-before,fee};
   });
   const net=loot.credits-fees-prep+pot-stake;
-  s.credits+=loot.credits-fees+pot+rebate;
+  book(s,'refund',rebate);
+  book(s,'duel',loot.credits);
+  book(s,'wage',-fees);
+  book(s,outcome==='win'?'pot':'refund',pot);
   check(s.credits>=0);
   s.reserve=null;
   if(afterLevel>beforeLevel&&s.division===beforeLevel)s.division=afterLevel;
@@ -188,7 +193,7 @@ export function settle(s,b,side){
   recordMilestones(s,b,side,outcome==='win');
   const done=completeProjects(s,played.map(p=>s.cards[p.id]),outcome==='win',b,side);
   const extra=done.length*30;
-  s.credits+=extra;
+  book(s,'project',extra);
   s.report={done,extra,mode:b.mode,outcome,loot,played,stars,league,fees,prep,stake,pot,net,rep,beforeLevel,afterLevel,opponent:b.teams[1-side].name,
     scores:[tally.scores[side],tally.scores[1-side]],wins:[tally.wins[side],tally.wins[1-side]]};
   s.history.unshift({mode:b.mode,outcome,wins:s.report.wins,league,tier:stars.tier,net:net+extra});
@@ -257,7 +262,7 @@ function applyAction(s,a,db,rng){
     check(upgrades.includes(a.dept));
     const q=quote(s,a.dept);
     check(q.ready,'Diese Ausbaustufe ist noch gesperrt.');
-    spend(s,q.cost);
+    spend(s,q.cost,'office');
     if(q.branch<0)s.office[a.dept]++;
     else{s.office.research[q.branch]++;s.office.focus=q.branch;}
     for(const id of Object.keys(s.actions)){
@@ -305,13 +310,13 @@ function applyAction(s,a,db,rng){
   }
   if(a.type==='buyPack'){
     check(isTopic(a.topic)&&!s.inbox.length);
-    spend(s,TICKET);drawPack(s,db,'shop',a.topic,rng);return;
+    spend(s,TICKET,'pack');drawPack(s,db,'shop',a.topic,rng);return;
   }
   if(a.type==='buyProduct'){
     check(typeof a.topic==='string'&&GEAR[a.topic]);
     const lv=s.items[a.topic]||0;
     check(lv<GEAR_LIMIT,'Das Produkt hat die höchste Stufe.');
-    spend(s,PRODUCT_PRICE[lv]);giveItem(s,a.topic);return;
+    spend(s,PRODUCT_PRICE[lv],'product');giveItem(s,a.topic);return;
   }
   if(a.type==='battle'){
     check(!s.inbox.length&&a.mode==='cpu');

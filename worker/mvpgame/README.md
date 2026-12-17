@@ -6,18 +6,24 @@ Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firm
 
 ## Die ersten fünf Minuten
 
-1. Melde dich über LinkedIn, GitHub oder Google an. Wähle einen von zwölf Themenboostern. Du bekommst einen Microsoft MVP mit passendem Produkt, zwei Spezialisten und ein Training. Der zweite Booster hat ein anderes, zufälliges Thema.
-2. Stell vier Karten auf. Für die drei Aufträge kannst du jede davon einmal einsetzen. Der Fachbonus bringt drei Punkte. Fünf Energiepunkte stehen für das gesamte Duell zur Verfügung.
-3. Tempo schlägt Planung, Planung schlägt Qualität und Qualität schlägt Tempo. Ein erfolgreicher Konter gibt drei Punkte. Es zählen erst gewonnene Aufträge, bei Gleichstand die Gesamtpunkte.
-4. In einem abgeschlossenen Duell gewinnen beide Firmen einen Booster. Wer gewinnt, wählt aus drei Themen. In Online-Duellen werden Einsatz und Belohnung pro Firma gespeichert. Ein Privatduell erfordert zwei getrennt angemeldete Konten.
-5. Verbessere Produkte bis Stufe 3, trainiere die Karten bis Stufe 5 und verteile vier Punkte auf sechs Talente. Ab Stufe 5 hat die Karte einen Holo-Rahmen. Ein Produkt lässt sich kostenlos auf eine andere Karte übertragen.
+1. Melde dich über LinkedIn, GitHub oder Google an. Wähle einen von zwölf Themenboostern. Von den acht Karten ist ein Microsoft MVP garantiert. Zwei Spezialisten, ein Produkt, ein Training und drei Aktionen ergänzen das Team. Der zweite Booster ist kostenlos und hat ein anderes, zufälliges Thema.
+2. Stell vier Karten auf und bestücke die beiden Ablagen mit Items und Blocks. Für die drei Aufträge kannst du jede Teamkarte einmal einsetzen. Einzelne Fähigkeiten wie „Bin wieder da!“ erlauben einen zweiten Einsatz. Du hast für das ganze Duell fünf Energiepunkte.
+3. In jedem Auftrag wählst du zuerst eine Teamkarte und eine Taktik. Tempo schlägt Planung, Planung schlägt Qualität und Qualität schlägt Tempo. Ein erfolgreicher Konter gibt drei Punkte, das passende Fachgebiet ebenfalls. Danach spielst du ein Item oder passt und setzt bis zu drei Boostpunkte. Zum Schluss kannst du blocken oder passen. Die gespielten Aktionskarten bleiben in deiner Sammlung.
+4. Es zählen erst gewonnene Aufträge, bei Gleichstand die Gesamtpunkte. In einem abgeschlossenen Duell gewinnen beide Firmen einen Booster. Wer gewinnt, wählt aus drei Themen. Für **Spiel gegen mich** teilst du eine Einladung mit einem zweiten Konto. Über LinkedIn kannst du den Link öffentlich posten oder privat als Nachricht verschicken. Der erste Beitritt schließt die Einladung. Die Vorschau zeigt Liga, Einsatz und Bedingungen ohne Kontodaten.
+5. Werte deine Karten und Produkte bis Stufe 10 auf. Zwei gleiche Stufen ergeben jeweils die nächste Stufe. Zehn EP entsprechen einem weiteren Exemplar, Stufe 10 benötigt insgesamt 512 Exemplare einschließlich der ersten Karte. Jede Stufe nach der ersten gibt einer Teamkarte einen Talentpunkt für einen der sechs Zweige mit je vier Talenten. Es gibt Holo-Rahmen ab Stufe 5 und Legenden ab Stufe 10. Ausrüstung lässt sich kostenlos übertragen.
 
-| Duell | Sieg | Unentschieden | Niederlage | MVP-Chance |
+### Booster und Firmenkonto
+
+| Duell in Liga 1 bei Bürostufe 1 | Sieg | Unentschieden | Niederlage | MVP-Chance je nach Leistung |
 | --- | --- | --- | --- | --- |
-| Computer | 90 Credits, 10 EP | 60 Credits, 8 EP | 35 Credits, 5 EP | 20 % |
-| Mensch | 270 Credits, 30 EP | 180 Credits, 24 EP | 105 Credits, 15 EP | 40 % |
+| Computer | 90 Credits, 10 EP | 60 Credits, 8 EP | 35 Credits, 5 EP | 10 / 15 / 20 % |
+| Mensch | 270 Credits, 30 EP | 180 Credits, 24 EP | 105 Credits, 15 EP | 20 / 30 / 40 % |
 
-Die EP zählen je gespielter Karte. Reguläre Kaufbooster und der zweite Startbooster haben 20 % MVP-Chance. Nach vier Boostern ohne MVP enthält der nächste garantiert einen. Unter **Sammlung → MVP-Verzeichnis** kannst du einen Wunsch hinterlegen. Nach fünf weiteren Duellen gehört der nächste MVP-Treffer im Duellbooster diesem Profil, sofern es weiter im Verzeichnis steht.
+Die EP zählen je gespielter Karte. Jeder gewonnene Auftrag bringt zwei Leistungspunkte. Jeder Konter, jede Item-Kombo und jeder erfolgreiche Block bringen einen weiteren. Ab vier Punkten gibt es Silber mit neun Karten, ab acht Punkten Gold mit zehn Karten. Reguläre Kaufbooster und der zweite Startbooster haben 10 % MVP-Chance. Nach vier Boostern ohne MVP enthält der nächste garantiert einen. Unter **Sammlung → MVP-Verzeichnis** kannst du einen Wunsch hinterlegen. Nach fünf weiteren Duellen gehört der nächste MVP-Treffer im Duellbooster diesem Profil, sofern es weiter im Verzeichnis steht.
+
+Die Firma startet mit 120 Credits. Der tägliche Bonus steigt über sieben aufeinanderfolgende UTC-Tage von 30 auf 100 Credits. Unter **Büro** findest du die letzten 18 Buchungen, baust die Zentrale, die Akademie, die Finanzabteilung und sechs Forschungsschwerpunkte aus. Ein Schwerpunkt gilt jeweils für das ganze Team. Der Firmenruf eröffnet zehn Ligen. Jede Liga begrenzt die Karten- und Produktstufen und erhöht den Vorbereitungsaufwand. Für eingesetzte Karten fallen Honorare an. Liga 1 hat keine Vorbereitungskosten. Optionale Einsätze in höheren Ligen sind begrenzt. Sämtliche Beträge sind reine Spielcredits ohne Ein- oder Auszahlung.
+
+Im Katalog stehen 4.488 ausbaubare Produkte, Dienste, Befehle, Module und SDKs. Die Edition ist ein dokumentierter Auszug aus den Microsoft-Katalogen. `tools/catalogue.mjs` erzeugt reproduzierbare IDs. Manche Produktnamen stammen aus älteren Katalogen. Der Katalog enthält weder Zugangsdaten noch Freischaltungen für echte Lizenzen.
 
 Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ zählt die Herkunft aus je einem Azure- und einem Fabric-Booster. Für „Projekt 365“ müssen drei Karten aus drei Boostern alle drei Aufträge gewinnen und dabei die gesamte Energie einsetzen. Unter **Erfolge** lassen sich Projekte markieren und verdiente Abzeichen als Firmenwappen anheften. Duelle haben kein Saisonende. „Erste Stunde“ erhalten Firmen, die bis einschließlich Januar 2027 gegründet wurden.
 
@@ -28,12 +34,20 @@ Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ z�
 * [Marcel Broschk bei der Eröffnung](https://mvprush.m365.fm/de/play/#session=917909) bringt im letzten Auftrag zwei zusätzliche Punkte. Marcel ist eine eigenständige Eventkarte. Die gemeinsame [Abschlusssession](https://mvprush.m365.fm/de/play/#session=1105812) zählt für ihn und Mirko Peters.
 * [Mirko, der Vernetzer](https://mvprush.m365.fm/de/play/#linkedin) hat „Lass uns kurz syncen“. Die Karte erhält zwei Punkte, wenn im vorherigen Auftrag eine Karte aus einem normalen Booster gespielt wurde. Diese Edition ist unabhängig von der Speakerkarte und der normalen MVP-Karte.
 
+* [Stammgast der M365 Show](https://mvprush.m365.fm/de/play/#show) bringt zwei Punkte nach einem erfolgreichen Block. Der LinkedIn-Login allein bestätigt keinen Follow.
+
 ### Persönliche Kennung
 
-1. Mit M365.FM anmelden und unter **Sammlung → Specials** die Person sowie gegebenenfalls den Vortrag auswählen. Die Anmeldung übernimmt eine Gastfirma, falls das Konto noch keinen Spielstand hat. Du kannst vor der Prüfung eine Kennung erstellen.
-2. Für eine Session prüft die Eventleitung die Anwesenheit im Live-Bericht. Für die LinkedIn-Karte teilt der Spieler Mirko seine Kennung im bestehenden persönlichen LinkedIn-Chat mit. Mirko prüft, ob eine direkte Verbindung besteht. Folgen oder OAuth-Anmeldung allein reichen nicht.
-3. Ein anderer M365.FM-Administrator öffnet **Sammlung → Specials → Kennung prüfen**. Er wählt die genaue Session oder „LinkedIn · 1°“, trägt die Kennung ein und bestätigt die erfolgte Prüfung. Selbstbestätigung ist ausgeschlossen.
+1. Mit M365.FM anmelden und unter **Sammlung → Specials** die Person sowie gegebenenfalls den Vortrag auswählen. Die Kennung gehört zum angemeldeten Spielkonto und zur gewählten Aktion.
+2. Für die [LinkedIn-Karte](https://mvprush.m365.fm/de/card/special-link/) vernetzt sich der Spieler direkt mit [Mirko Peters](https://www.linkedin.com/in/m365showpodcast/). Im Spiel schreibt er eine Idee, kopiert den Entwurf samt Kennung und sendet beides in seinem persönlichen LinkedIn-Chat. Der Entwurf bleibt bis zum Kopieren im aktuellen Tab. Das Spiel versendet keine Nachrichten, liest keine Chats oder Kontakte und speichert den Ideentext nicht.
+3. Mirko prüft die direkte Verbindung und den Eingang der Idee samt Kennung. In **Sammlung → Specials → Kennung prüfen** wählt er mit dem berechtigten M365.FM-Konto „LinkedIn · 1°“, trägt die Kennung ein und bestätigt beides. Ein Admin kann keine eigene Kennung freigeben. Für eine Session bestätigt stattdessen die Eventleitung die Teilnahme laut Live-Bericht.
 4. Auf der Karte **Erneut prüfen** und anschließend **Karte abholen** wählen. Vor dem Abholen beide Startbooster öffnen und ein laufendes Duell beenden.
+
+### Bestätigte Follower
+
+Der Worker kann bestätigte Followerdaten für [M365 Show](https://www.linkedin.com/company/m365-show/) mit der LinkedIn-Identität des angemeldeten Spielkontos abgleichen. Eine direkte Einzelabfrage über die übliche OAuth-Anmeldung ist nicht verfügbar. Wenn keine autorisierte Liste mit genau denselben LinkedIn-Subjektkennungen vorliegt, prüft die Seitenleitung den Follow persönlich und bestätigt die Kennung unter **M365 Show · LinkedIn**. Profil-URLs oder Namen sind keine Ersatzkennungen.
+
+Für den Abgleich akzeptiert die Importfunktion die Spalten `Page,LinkedIn Sub,Following`. Sie verarbeitet nur positive Einträge für `m365-show` aus derselben LinkedIn-App. Der Browser sendet Hashes, der Worker speichert HMAC-Werte für maximal sieben Tage. Jede bestätigte Identität lässt sich einmal einlösen.
 
 ### Live-Bericht für mehrere Teilnehmer
 
@@ -60,9 +74,15 @@ Teilnehmer wählen **Teilnahme abgleichen**. Die im M365.FM-Konto bestätigte Ma
 * Die Route `/api/mvpgame` liegt auf `api-dub.m365.fm` und akzeptiert nur den Spielursprung. Sie nutzt die dort bereits konfigurierten Anbieter, Callback-URLs und Sitzungen. Geheimnisse und Tokens gehören weder in den Browsercode noch ins Repository. Der Server berechnet Kartenziehungen, Kosten, Fortschritt, verdeckte Züge und Belohnungen. Versionsprüfungen verhindern, dass zwei Tabs dieselbe Belohnung zweimal buchen.
 * Die öffentliche Startseite ist ohne Anmeldung lesbar. Das Spiel verlangt die M365.FM-Sitzung und den beim OAuth-Rücksprung gesetzten, an diese Sitzung gebundenen Anbieternachweis. Beide Cookies sind auf den API-Host beschränkt und maximal 60 Tage gültig. Ein alter Gastspielstand kann binnen 30 Tagen einmalig nach Anmeldung auf ein leeres Konto übertragen werden. Danach werden inaktive Gastspielstände gelöscht. Einladungen gelten 30 Minuten, aktive Räume eine Stunde nach dem letzten Zug, abgeschlossene Duelle sieben Tage. **Konto → Spielstand löschen** entfernt die eigene Firma samt Sammlung und Bestätigungen. Bereits erspielte Belohnungen der Gegenseite bleiben verfügbar.
 
+### Teilen und Benachrichtigungen
+
+Jede veröffentlichte Basis-Karte hat eine eigene URL, Open-Graph-Daten und ein 1200 × 630 Pixel großes PNG. Die Vorschau enthält keine individuellen Stufen, Konten oder Spielstände. Die Spielseite, private Einladungen und personenbezogene Karten sind von der Indexierung ausgenommen. Beim Aktualisieren der Illustrationen lassen sich die Bildausschnitte über `cd tools && npm ci && node prints.mjs` neu erstellen.
+
+Unter **Konto** lassen sich Zugmeldungen und der Tagesbonus getrennt aktivieren. Beide sind standardmäßig aus. Die Übertragung nutzt die M365.FM-Web-Push-Schlüssel, bei Chrome über den Firebase-Dienst des Browsers. Auf dem iPhone ist für Web Push eine installierte Web-App erforderlich. Der Worker speichert nur die für das Gerät benötigten Daten und entfernt inaktive Abos nach 90 Tagen. Im Benachrichtigungstext stehen weder Namen noch Spielzüge oder Guthaben.
+
 ## Veröffentlichung und Tests
 
-Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migration `0059_mvp_game.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
+Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` und `0060_mvp_game_push.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
 
 Ab `worker/` mit Node 24 und installierten Abhängigkeiten ausführen
 

@@ -10,6 +10,8 @@ export function gameDb(path=':memory:') {
   raw.exec('CREATE TABLE IF NOT EXISTS user_identities (id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL,provider TEXT NOT NULL,sub TEXT NOT NULL,created INTEGER DEFAULT 0,UNIQUE(provider,sub))');
   const ddl=readFileSync(new URL('../migrations/0059_mvp_game.sql', import.meta.url),'utf8');
   raw.exec(ddl); raw.exec(ddl);
+  const push=readFileSync(new URL('../migrations/0060_mvp_game_push.sql',import.meta.url),'utf8');
+  raw.exec(push);raw.exec(push);
   return {raw,prepare(sql){
     const stmt=raw.prepare(sql);
     let args=[];

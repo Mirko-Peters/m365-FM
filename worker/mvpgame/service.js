@@ -4,6 +4,9 @@ import {act,check,displayBattle,displayState,fresh,upgradeState,RuleError} from 
 import {awardDay} from './public/firm.js';
 import {changed,Conflict,saveQuery} from './storage.js';
 import {seat,activeRoom,createOrJoin,offer,roomAction,closeExpired} from './rooms.js';
+import {subscriptionKey,preference,forgetDevice,present,turnReminder,dailyReminder,prunePush} from './notifications.js';
+import {gameManifest} from './manifest.js';
+import {socialRoute,social} from './social.js';
 import {landing,localGamePage,pageRoute,robots,sitemap} from './landing.js';
 import {directory,GUID,listing,PHOTO,refresh} from './directory.js';
 import {SPECIALS} from './public/specials.js';
@@ -60,7 +63,7 @@ function view(u,r,db,providers){
     noPhoto:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]?.photo).map(p=>p.id),
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
 }
-export async function playAPI(env,request,providers){
+export async function playAPI(env,request,providers,ctx){
   const allowed=origin(env);
   if(!allowed||request.headers.get('origin')!==allowed)return json({error:'origin'},noCache,403);
   const headers=new Headers({...noCache,vary:'Origin','access-control-allow-origin':allowed,
@@ -89,6 +92,13 @@ export async function playAPI(env,request,providers){
       return action?send({...login,error:'Melde dich zuerst mit M365.FM an.'},401):send(login,200);
     }
     const query=new URL(request.url).searchParams;
+    const pushKey=subscriptionKey(env);
+    if(action?.type==='pushSave'||action?.type==='pushStatus'){
+      check(u.scope===action.scope,'Dieser Spielstand hat sich geändert.');
+      return send({notifications:await preference(env,u.member.id,action)});
+    }
+    if(!action&&query.has('watch')&&query.get('present')==='1'&&query.get('scope')===u.scope&&pushKey&&u.state.room)
+      ctx?.waitUntil(present(d,u.member.id).catch(()=>{}));
     if(!action&&!query.has('watch')&&awardDay(u.state)){
       const write=await saveQuery(d,u).run();
       if(write.meta.changes){u.rev++;u.dailyBonus=u.state.daily.credits;}
@@ -110,6 +120,7 @@ export async function playAPI(env,request,providers){
         return send({offer:await offer(d,u,action)});
       }
       if(action.type==='logout'){
+        await forgetDevice(d,u.member.id,action.endpoint);
         headers.append('set-cookie',cookie('m365s','',0));
         headers.append('set-cookie',clearGameLogin());
         return send({logout:true});
@@ -121,7 +132,7 @@ export async function playAPI(env,request,providers){
         const uid=u.member.id;
         const batch=[];
         if(uid){
-          for(const [table,column] of [['mvp_game_proofs','user_id'],['mvp_game_attendance','claimed_by']]){
+          for(const [table,column] of [['mvp_game_proofs','user_id'],['mvp_game_attendance','claimed_by'],['mvp_game_push','user_id']]){
             batch.push(d.prepare(`DELETE FROM ${table} WHERE ${column}=? AND COALESCE((SELECT rev FROM mvp_game_players WHERE user_id=?),0)=?`).bind(uid,uid,u.rev));
           }
         }
@@ -155,7 +166,11 @@ export async function playAPI(env,request,providers){
         u.rev++;
       }
     }
-    return send(view(u,r,db,providers));
+    if(pushKey&&r?.guest&&['join','play'].includes(action?.type))
+      ctx?.waitUntil(turnReminder(env,r,u.pid).catch(()=>{}));
+    const state=view(u,r,db,providers);
+    if(!action&&!query.has('watch')&&pushKey)state.pushKey=pushKey;
+    return send(state);
   }catch(e){
     if(e instanceof RuleError)return send({error:e.message},400);
     if(e instanceof Conflict)return send({error:'Dieser Spielstand hat sich geändert.'},409);
@@ -165,7 +180,7 @@ export async function playAPI(env,request,providers){
 }
 
 const strongHeaders={...noIndex,
-  'content-security-policy':"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://img.m365.fm; connect-src 'self' https://api-dub.m365.fm; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+  'content-security-policy':"default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://img.m365.fm; connect-src 'self' https://api-dub.m365.fm; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
   'x-frame-options':'DENY','permissions-policy':'camera=(), microphone=(), geolocation=()'};
 const missing=()=>new Response('Nicht gefunden',{status:404,headers:noCache});
 async function portrait(id,env,request){
@@ -202,6 +217,8 @@ export async function gameSite(env,request,ctx){
     if(publicPage)headers.delete('x-robots-tag');
     return new Response(request.method==='HEAD'?null:body,{headers});
   };
+  const manifest=gameManifest(path);
+  if(manifest)return page(JSON.stringify(manifest),'application/manifest+json',manifest.lang);
   if(path==='/robots.txt')return page(robots,'text/plain');
   if(path==='/sitemap.xml')return page(sitemap(),'application/xml');
   if(path==='/index.html')return Response.redirect(origin(env)+'/',301);
@@ -213,6 +230,11 @@ export async function gameSite(env,request,ctx){
     const file=await env.MVP_FILES.fetch(new Request(new URL('/',request.url)));
     if(!file.ok)return missing();
     return page(localGamePage(await file.text(),l),'text/html',l,false);
+  }
+  const shared=socialRoute(path);
+  if(shared){
+    if(!env.MVP_FILES||!await rate(env,'social/'+(request.headers.get('cf-connecting-ip')||'local')))return new Response(null,{status:429,headers:noCache});
+    return social(env,request,ctx,shared,page,missing,portrait);
   }
   if(path.startsWith('/portrait/'))return portrait(path.slice(10),env,request).catch(missing);
   if(path==='/directory'){
@@ -235,6 +257,8 @@ export async function gameSite(env,request,ctx){
 export async function maintain(env){
   const time=seconds();
   await closeExpired(env.DB,time);
+  await prunePush(env.DB,time);
+  if(subscriptionKey(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
   await env.DB.batch([
     env.DB.prepare("DELETE FROM mvp_game_attendance WHERE expires<?").bind(time),
     env.DB.prepare('DELETE FROM mvp_game_players WHERE user_id IS NULL AND touched<?').bind(time-30*86400)

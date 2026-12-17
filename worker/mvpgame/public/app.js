@@ -1,6 +1,7 @@
 import {choose as battleChoice} from './arena.js';
-import {office} from './enterprise.js';
+import {office,noticeText} from './enterprise.js';
 import {selected} from './firm.js';
+import {startReminders,toggleReminder,advertisePresence,pushEndpoint,forget} from './reminders.js';
 import {inviteText} from './share.js';
 import {ink} from './ink.js';
 import {signInPage} from './access.js';
@@ -42,6 +43,16 @@ function apply(next){
  for(const p of next.people)db.people[p.id]=p;
  if(ui.tracked&&next.state.projects[ui.tracked]){ui.tracked='';pref('tracked','');}
 }
+function announceBalance(){
+ const note=S().notice;
+ const messages=[];
+ if(data.dailyBonus)messages.push(tr('Tagesbonus')+' +'+data.dailyBonus+' C');
+ if(note?.key&&getPref('room-note')!==note.key&&noticeText[note.kind]){
+   pref('room-note',note.key);
+   messages.push(tr(noticeText[note.kind])+(note.amount?' · +'+note.amount+' C':''));
+ }
+ if(messages.length)notify(messages.join(' · '),4);
+}
 function moveReset(){
  ui.ready=false;ui.item=null;ui.block=null;ui.slot=null;ui.boost=0;ui.tactic=0;ui.lastRound=null;
 }
@@ -81,6 +92,11 @@ function redrawDialog(keep=false){
  const old=modal.querySelector('.dialog-body')?.scrollTop||0;
  modal.innerHTML=dialog(ctx(),active());
  localize(modal);ink(modal);
+ const draft=modal.querySelector('#rush-idea');
+ if(draft&&active().draft){
+   draft.value=active().draft;
+   modal.querySelector('[data-a=ideaCopy]').disabled=!draft.value.trim();
+ }
  if(!modal.open){modal.showModal();document.documentElement.classList.add('showing');}
  modal.scrollTop=scroll;
  if(keep&&old)modal.querySelector('.dialog-body').scrollTop=old;
@@ -151,7 +167,7 @@ async function action(type,args={},after){
  const old=S(),before=old.battle?.rounds.length||0;
  try{
    const next=await request({type,...args});
-   if(next.reset||next.logout){location.replace(game(lang));return;}
+   if(next.reset||next.logout){await forget();location.replace(game(lang));return;}
    apply(next);
    const s=S();
    const freshBadge=Object.keys(s.badges).find(k=>!old.badges[k]);
@@ -174,6 +190,7 @@ async function action(type,args={},after){
      if(a)notify(tr('Neues Abzeichen')+' · '+tr(a.name)+' '+a.n,a.art);
    }
    if(type==='close')invite();
+   if(type==='leave')announceBalance();
  }catch(e){showError(e);}
  finally{busy=false;document.body.classList.remove('busy');}
 }
@@ -191,11 +208,11 @@ async function watch(){
  const serial=requestSerial;
  watching=true;
  try{
-   const next=await request(null,'?watch='+r.code+'&version='+r.rev+'&scope='+data.scope,AbortSignal.timeout(12000));
+   const next=await request(null,'?watch='+r.code+'&version='+r.rev+'&scope='+data.scope+(advertisePresence()?'&present=1':''),AbortSignal.timeout(12000));
    if(next.unchanged||serial!==requestSerial||busy||r.code!==data?.live?.code)return;
    const phase=S().battle?.phase,before=S().battle?.rounds.length||0;
    apply(next);
-   if(!data.live){dismiss();moveReset();notify(tr('Dieser Raum wurde geschlossen.'));}
+   if(!data.live){dismiss();moveReset();if(S().notice)announceBalance();else notify(tr('Dieser Raum wurde geschlossen.'));}
    else if(S().battle&&S().battle.rounds.length>before){dismiss();moveReset();ui.lastRound=before;hit(S().battle);}
    else if(S().battle&&S().battle.phase!==phase){dismiss();moveReset();window.scrollTo(0,0);if(!phase)hear('shuffle');else revealPhase(S().battle);}
    draw();
@@ -204,7 +221,7 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}|session=[0-9]{1,14}|linkedin|show)$/i.test(value)?value:'';
+const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show)$/i.test(value)?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
  const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
@@ -236,10 +253,11 @@ function invite(){
      navigate('specials');dialogs=[{key:'proof',id:x.cards[0],session:key}];redrawDialog();return;
    }
  }
- const inv=location.hash.match(/^#join=([A-HJ-NP-Z2-9]{6})$/i);
+ const inv=location.hash.match(/^#join=([A-HJ-NP-Z2-9]{6})(?:\.([\w-]{16}))?$/i);
  if(!inv||S().room||S().battle||S().pack||S().inbox.length||!S().starter)return;
  history.replaceState(null,'',location.pathname);
  open('join',inv[1].toUpperCase());
+ if(inv[2])active().linked={code:inv[1].toUpperCase(),token:inv[2]};
 }
 async function loadDirectory(){
  const token=++loadId;
@@ -378,7 +396,8 @@ function handle(a,v,el){
   }
   case 'buyProduct':return action('buyProduct',{topic:v},()=>hear('up'));
   case 'buyPack':return action('buyPack',{topic:v});
-  case 'logout':return action('logout');
+  case 'remind':return toggleReminder(v,request,refreshAccount,showError);
+  case 'logout':return action('logout',{endpoint:pushEndpoint()});
   case 'resetConfirm':return action('reset');
   case 'matchFollower':case 'matchAttendance':return action(a,{special:v},()=>hear('up'));
   case 'requestProof':return action('requestProof',{special:v});
@@ -390,7 +409,8 @@ async function confirmOffer(code){
  if(busy)return;
  busy=true;
  try{
-   const {offer}=await request({type:'quote',code});
+   const linked=active()?.linked;
+   const {offer}=await request({type:'quote',code,...(linked?.code===code?{token:linked.token}:{})});
    if(active()?.key==='join'){ui.offer=offer;open('accept');}
  }catch(e){showError(e);}
  finally{busy=false;}
@@ -503,6 +523,8 @@ modal.addEventListener('click',e=>{
 modal.addEventListener('cancel',e=>{e.preventDefault();dismiss(false);});
 document.addEventListener('input',e=>{
  if(e.target.id==='rush-idea'){
+    active().draft=e.target.value;
+    modal.querySelector('.idea-output').textContent='';
     modal.querySelector('[data-a=ideaCopy]').disabled=!e.target.value.trim();
     modal.querySelector('.idea-output').textContent='';
  }
@@ -525,11 +547,14 @@ async function startRequest(){
    }
  }
 }
+function refreshAccount(){if(active()?.key==='account'&&modal.open)redrawDialog(true);}
 async function start(){
  try{
    const [,next]=await Promise.all([language(),startRequest()]);
    if(next.loginRequired){data=next;draw();return;}
    apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
+   startReminders(next,request,refreshAccount,watch);
+   announceBalance();
    if(S().battle?.phase==='hero'&&S().battle.rounds.length&&S().battle.rounds.length!==3&&!S().battle.locked){
     ui.lastRound=S().battle.rounds.length-1;draw();
    }

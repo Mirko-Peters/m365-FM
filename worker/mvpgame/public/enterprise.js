@@ -1,5 +1,5 @@
 import {icon as I} from './icons.js';
-import {tr} from './lang.js';
+import {tr,lang} from './lang.js';
 import {PATHS} from './world.js';
 import {companyLevel,RANKS,leagueCost,seats,quote,selected,floors,dailyPrize,departments,researchHints,canStake,STAKES,quotePitch,strategy} from './firm.js';
 import {btn,coin,title,esc,fmt} from './view.js';
@@ -65,7 +65,7 @@ export function office({s}){
   <div class="departments">${departments.map((id,i)=>upgrade(s,id,i)).join('')}</div>
   <div class="section-title"><h2>Forschung</h2>${q?`<span class="sticker">${I(PATHS[q.branch].icon,17)}<span>${PATHS[q.branch].name}</span> +${q.n}</span>`:''}</div>
   <p class="muted-copy">Ein Schwerpunkt gilt für alle Karten. Ausbauen aktiviert ihn sofort. Ab Liga 5 und 9 steigt das Limit auf +2 und +3.</p>
-  <div class="departments">${PATHS.map((_,i)=>upgrade(s,'focus-'+i)).join('')}</div>${daily(s)}
+  <div class="departments">${PATHS.map((_,i)=>upgrade(s,'focus-'+i)).join('')}</div>${daily(s)}${cashbook(s)}
  </section>`;
 }
 export function leagues(s){
@@ -115,4 +115,16 @@ export function ledger(p){
   <div class="stars-result"><b>${r.score} <span>Punkte</span></b> · <span>Siege</span> ${r.won} × 2 · <span>Konter</span> ${r.counters} · <span>Kombos</span> ${r.combos} · <span>Blocks</span> ${r.blocks}</div>
   <small>Silber ab 4 Punkten, Gold ab 8.</small>
  </div>`;
+}
+
+const reasons={daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
+ shop:'Shop',office:'Büro',prep:'Vorbereitung',stake:'Einsatz',pot:'Topf',wage:'Honorare',refund:'Rückerstattung'};
+export const noticeText={cancel:'Raum geschlossen',forfeit:'Duell kampflos gewonnen',left:'Duell abgebrochen',expired:'Duell abgelaufen'};
+function cashbook(s){
+ const rows=s.cashbook||[];
+ if(!rows.length)return '';
+ const date=new Intl.DateTimeFormat(lang,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+ return `<details class="cashbook pane"><summary>${I('Wallet',23)}<strong>Abrechnung</strong>${coin(s.credits,20)}${I('ChevronDown',17)}</summary>
+   <div class="transactions">${rows.map(e=>`<div><div><b>${reasons[e.reason]||'Credits'}</b><small>${date.format(e.at*1000)}</small></div>
+    <strong class="${e.amount>0?'credit-in':'fee'}" dir="ltr">${e.amount>0?'+':'−'}${fmt(Math.abs(e.amount))}</strong>${coin(e.balance,15)}</div>`).join('')}</div></details>`;
 }

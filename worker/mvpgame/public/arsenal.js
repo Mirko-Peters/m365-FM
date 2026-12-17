@@ -10,7 +10,7 @@ import {JUNK,JUNK_RATE,duplicateJunk} from './junk.js';
 import {seats} from './firm.js';
 const types={item:'Item',block:'Block',junk:'Bürokram'};
 export function actionCard(id,opts={}){
- const p=ACTIONS[id]||JUNK[id],isJunk=p.kind==='junk',name=tr(p.name),t=T[p.topic];
+ const p=ACTIONS[id]||JUNK[id],isJunk=p.kind==='junk',name=opts.name||tr(p.name),t=T[p.topic];
  const label=types[p.kind];
  const style=t?styleT(t):'--accent:#ffce9b;--base:#8d3a3c;--hue:'+(p.variant*47)+'deg';
  const face=`<span class="card edition-${p.sheet}" style="${style}">${bezel(p.sheet)}<span class="card-frame">

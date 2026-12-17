@@ -1,6 +1,6 @@
 import {battle,check,dice,play,settle,team,upgradeState,prepareBattle,reserve,refund} from './engine.js';
 import {awardBadges} from './public/goals.js';
-import {selected,canStake,leagueCost} from './public/firm.js';
+import {book,selected,canStake,leagueCost} from './public/firm.js';
 import {randomToken} from '../src/util.js';
 import {saveQuery,changed,Conflict} from './storage.js';
 const seconds=()=>Math.floor(Date.now()/1000);
@@ -50,7 +50,8 @@ export async function closeRoom(d,r,quitter=null){
    if(!joined)refund(s);
    else if(s.reserve){
      const pot=(winner===-1?1:winner===i?2:0)*s.reserve.stake;
-     s.credits+=pot+Math.max(0,s.reserve.prep-leagueCost(g.league||1));
+     book(s,winner===i?'pot':'refund',pot);
+     book(s,'refund',Math.max(0,s.reserve.prep-leagueCost(g.league||1)));
    }
    s.notice={key:nonce,kind:!joined?'cancel':winner===i?'forfeit':winner<0?'expired':'left',amount:s.credits-start};
    s.room=null;s.reserve=null;
@@ -90,6 +91,7 @@ export async function offer(d,u,a){
  const r=await loadRoom(d,code);
  check(r&&!r.guest&&r.host!==u.pid,absent);
  const {host,stake=0,token=''}=JSON.parse(r.data);
+ check(!Object.hasOwn(a,'token')||a.token===token,absent);
  const league=Math.min(selected(u.state),host.league||1);
  return {code,token,name:host.name,league,stake,prep:leagueCost(league),expires:r.expires};
 }

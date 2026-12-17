@@ -71,6 +71,16 @@ export function awardDay(s,ms=Date.now()){
  const streak=last.day===day-1?last.streak+1:1;
  const credits=dailyPrize(streak);
  s.daily={day,streak,credits,days:(last.days||0)+1};
- s.credits+=credits;
+ book(s,'daily',credits,ms);
  return true;
+}
+
+// The ledger belongs to the save transaction. No independent debit, no
+// player identity and no copy of private moves. Keep just the latest entries.
+export function book(s,reason,amount,ms=Date.now()){
+ if(!amount)return;
+ s.credits+=amount;
+ const entries=s.cashbook??=[];
+ entries.unshift({at:Math.floor(ms/1000),reason,amount,balance:s.credits});
+ entries.length=Math.min(entries.length,18);
 }

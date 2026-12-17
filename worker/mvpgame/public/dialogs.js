@@ -107,10 +107,11 @@ function help(){
    ${section('7. Büro und Liga','<p>Mit Ruf steigen Firmenstufe und Liga. Die Liga begrenzt die nutzbare Stufe. Es gelten die zuerst erlernten Talente und die ersten Deckplätze.</p><p>Die Vorbereitung zahlst du vor dem Pitch. Für jeden Einsatz wird nach dem Duell ein Honorar fällig. Beim Abbruch nach dem Start verfällt der Einsatz, nach einer Stunde ohne Gegenzug gewinnt die wartende Firma den Topf.</p>')}
  </div>`;
 }
+import {reminders} from './reminders.js';
 function account(ctx){
  const {s,data}=ctx;
  const loggedIn=`<h3 class="user-text">${esc(data.member)}</h3><p>Deine Firma ist mit M365.FM verbunden.</p>${btn('logout',I('LogOut')+'<span>Bei M365.FM abmelden</span>','btn')}`;
- return shell('Konto',`<div class="account signed">${loggedIn}
+ return shell('Konto',`<div class="account signed">${loggedIn}${reminders()}
    <hr><div class="account-links">${btn('languages',I('Globe',17)+'<span>Sprache</span>','small-link')}
    ${btn('reduce',I('Sparkles',17)+'<span>'+(ctx.ui.reduced?'Animationen einschalten':'Animationen reduzieren')+'</span>','small-link','','aria-pressed="'+ctx.ui.reduced+'"')}
    ${btn('privacy','Datenschutz','small-link')}${s.starter||data.proofs?.length||s.wish?btn('reset','Spielstand löschen','small-link red'):''}</div></div>`);
@@ -194,6 +195,7 @@ export function dialog(ctx,m){
    <p>Mit Login wird die Sammlung mit deinem M365.FM-Konto verknüpft. Im Privatduell sieht die andere Firma deinen Firmennamen und dein Team. Abgeschlossene Räume verfallen nach sieben Tagen.</p>
    <p>Die Sonderkartenprüfung speichert eine persönliche Kennung und die Bestätigung. Beim freiwilligen Session-Abgleich verwenden wir die bestätigte E-Mail und speichern geschützte Prüfsummen für bis zu 180 Tage nach der Session. Das Spiel liest weder Chats noch Kontaktlisten. Den Spielstand kannst du im Konto löschen.</p>
    <p>Beim freiwilligen Follower-Abgleich nutzt das Spiel die Kennung deines verbundenen LinkedIn-Kontos. Bestätigte Einträge werden als geschützte Prüfsumme bis zu sieben Tage abgeglichen.</p>
+   <p>Bei aktivem Push speichern wir die Geräteadresse und Schlüssel für verschlüsselte Nachrichten. Abschalten, Abmelden oder 90 Tage Inaktivität entfernen die Registrierung.</p>
    <p>Ton, Bewegung und markierte Projekte werden in diesem Browser gespeichert.</p>${ext('https://www.m365.fm/datenschutz/','Datenschutz bei M365.FM')}</div>`);
  case 'about':return shell('Daten & Quellen',`<div class="rules">
    <p>MVP Rush ist ein unabhängiges Fan-Spiel von M365.FM. Microsoft und die dargestellten Personen sind keine Sponsoren des Spiels.</p>

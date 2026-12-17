@@ -6,7 +6,12 @@ import {LANGS,rtl,home,game} from '../mvpgame/public/lang.js';
 import {LANGS as community} from '../src/util.js';
 import {copy} from '../mvpgame/landing-copy.js';
 import {gameSite} from '../mvpgame/service.js';
-import {TOPICS} from '../mvpgame/public/world.js';
+import {TOPICS,SKILLS,PATHS,TACTICS,QUALITY} from '../mvpgame/public/world.js';
+import {QUIRKS} from '../mvpgame/public/quirks.js';
+import {ACTIONS,LABELS} from '../mvpgame/public/tactics.js';
+import {JUNK} from '../mvpgame/public/junk.js';
+import {researchHints} from '../mvpgame/public/firm.js';
+import {GEAR_EFFECTS} from '../mvpgame/public/products.js';
 
 const site='https://mvprush.m365.fm';
 const publicDir=new URL('../mvpgame/public/',import.meta.url);
@@ -68,6 +73,19 @@ test('Translated text and interpolations have complete key parity',async()=>{
    assert.ok(dict[key].trim(),l+' / '+key);
    assert.deepEqual(tokens(dict[key]),tokens(key),l+' / '+key);
   }
+ }
+});
+test('Every playable talent, tactic, card effect and collectible has translated text',async()=>{
+ const keys=new Set([
+  ...QUIRKS.flat(),...researchHints,...GEAR_EFFECTS,...QUALITY,...Object.values(LABELS),
+  ...Object.values(JUNK).map(v=>v.name),...PATHS.map(p=>p.name),
+  ...TACTICS.flatMap(t=>[t.name,t.tip]),
+  ...[...SKILLS,...Object.values(ACTIONS)].flatMap(v=>[v.name,v.text]),
+ ]);
+ for(const l in LANGS){
+  if(l==='de')continue;
+  const dict=(await import('../mvpgame/public/locales/'+l+'.js')).default;
+  assert.deepEqual([...keys].filter(k=>!Object.hasOwn(dict,k)||!dict[k].trim()),[],l);
  }
 });
 test('Local fonts, images and models are present. Only allowlisted static assets are served',async()=>{

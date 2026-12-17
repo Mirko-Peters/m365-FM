@@ -42,14 +42,14 @@ async function vapidJwt(env, endpoint) {
 }
 
 // Rueckgabe: {ok, gone}  gone=true -> Abo loeschen (404/410)
-export async function sendPush(env, sub, payloadObj) {
+export async function sendPush(env, sub, payloadObj, options = {}) {
   const body = await encryptPayload(JSON.stringify(payloadObj), sub.p256dh, sub.auth);
   const jwt = await vapidJwt(env, sub.endpoint);
   const r = await fetch(sub.endpoint, {
     method: "POST",
-    headers: { "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "86400", urgency: "normal",
+    headers: { "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(options.ttl ?? 86400), urgency: options.urgency || "normal",
       authorization: `vapid t=${jwt}, k=${env.VAPID_PUBLIC}` },
-    body,
+    body, redirect: options.redirect ?? "follow", signal: options.signal,
   });
   const gone = r.status === 404 || r.status === 410;
   if (gone && env.DB) await env.DB.batch([

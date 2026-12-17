@@ -1,4 +1,5 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
+import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } from "../mvpgame/notifications.js";
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
 import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin } from "../mvpgame/login.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
@@ -675,7 +676,7 @@ const handlers = {
       if (url.origin === gameOrigin(env)) return await gameSite(env, request, ctx);
       if (url.origin === env.API && path === "/api/mvpgame" && gameOrigin(env)) {
         const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
-        return await playAPI(env, request, providers);
+        return await playAPI(env, request, providers, ctx);
       }
       // Kurzlink-Domain (GO_BASE, c.m365.fm): nur /<code> zaehlt und leitet weiter; sonst nichts (keine API, kein Login, keine Cookies).
       // robots: alles gesperrt; die Startseite fuehrt auf die Website. Der Code wird wie unter /go/<code> geprueft (nur bekannte Codes, kein offener Redirect).
@@ -714,6 +715,8 @@ const handlers = {
     // Jede Aufgabe bekommt ihr eigenes env (Messhuelle um D1, track); die Funktionen nehmen es als Parameter env.
     const T = (name, fn) => { const p = track(env, name, fn, { daily }); ctx.waitUntil(p); return p; };
     if (event.cron === "*/15 * * * *") {
+      if (gameOrigin(env) && gamePushKey(env) && tick.getUTCHours() >= 6 && tick.getUTCHours() < 12 && !(tick.getUTCHours() === 6 && tick.getUTCMinutes() === 0))
+        T("mvpReminders", (env) => gameDailyReminder(env));
       const cleanup = tick.getUTCHours() === 6 && tick.getUTCMinutes() === 0;   // Aufraeumen der Themen-Benachrichtigungen einmal am Tag
       const reminders = T("topicSessionReminders", async (env) => {
         const queued = await queueSessionReminders(env);

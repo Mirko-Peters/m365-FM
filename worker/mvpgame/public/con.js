@@ -57,7 +57,7 @@ export function evidence({s,data,db},m){
   <div class="proof-feature">${card(db,s,spec.id,{action:'artZoom',hint:false})}
   <div><h3>${esc(spec.name)}</h3>${spec.company?' <p class="user-text">'+esc(spec.company)+'</p>':''}
    <b>${spec.power}</b><p>${spec.hint}</p>
-   <a class="small-link" href="${esc(spec.link)}" target="_blank" rel="noopener noreferrer">${x?'M365Con.net':'LinkedIn'} ${I('ExternalLink',16)}</a>${db.unavailable?.has(spec.id)?'':shareButtons(spec.id)}</div>
+   <a class="small-link" href="${esc(spec.link)}" target="_blank" rel="noopener noreferrer">${x?'M365Con.net':'LinkedIn'} ${I('ExternalLink',16)}</a></div>
   </div><div class="ticket-panel">
    ${x?`${spec.sessions.length>1?`<label for="choose-session">Session wählen</label>
        <select id="choose-session">${spec.sessions.map(t=>`<option value="${t.key}" ${key===t.key?'selected':''}>${eventTime(t,lang)} · #${t.id}</option>`).join('')}</select>`:''}
@@ -77,12 +77,13 @@ export function evidence({s,data,db},m){
        <p>Bestätigung offen</p>${btn('checkProof',I('RefreshCw',19)+'<span>Erneut prüfen</span>','btn',key)}`:
        btn('requestProof','Kennung erstellen','btn '+(x||key===FOLLOW?'':'primary'),key)}`}
   </div>
+  ${db.unavailable?.has(spec.id)?'':`<details class="proof-share"><summary>${I('ExternalLink',16)} <span>Kartenvorschau teilen</span></summary>${shareButtons(spec.id)}</details>`}
  </div>`;
 }
 function ideaBox(spec){
  return `<div class="idea-panel">
   <label for="rush-idea">Deine Idee für MVP Rush</label>
-  <textarea id="rush-idea" maxlength="900" rows="3" placeholder="Welche Karte, Kombo oder Büroidee fehlt noch?"></textarea>
+  <textarea id="rush-idea" autocomplete="off" dir="auto" maxlength="900" rows="3" placeholder="Welche Karte, Kombo oder Büroidee fehlt noch?"></textarea>
   <p class="fine">Deine Idee bleibt in diesem Tab. Kopiere den Text und sende ihn selbst auf LinkedIn.</p>
   ${btn('ideaCopy',I('Copy',18)+'<span>Idee mit Kennung kopieren</span>','btn','', 'disabled')}
   <a class="share-post" href="${esc(spec.link)}" target="_blank" rel="noopener noreferrer"><span class="in-logo">in</span><span>Zu Mirkos LinkedIn-Profil</span>${I('ExternalLink',15)}</a>
