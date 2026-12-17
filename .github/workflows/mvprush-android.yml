@@ -35,10 +35,24 @@ jobs:
           if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
           sdkmanager --install emulator "$image" </dev/null > "$RUNNER_TEMP/sdk.log"
           echo no | avdmanager create avd --name rush --package "$image" --device pixel_6
-          emulator -avd rush -no-boot-anim -no-window -no-snapshot -no-audio -no-metrics -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb start-server
+          export ANDROID_SERIAL=emulator-5554
+          emulator="$ANDROID_HOME/emulator/emulator"
+          "$emulator" -list-avds | grep -w rush
+          "$emulator" -accel-check
+          "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
           trap 'adb emu kill || true' EXIT
-          timeout 150 adb wait-for-device
-          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          ready=false
+          for n in {1..120}; do
+            if ! kill -0 "$pid"; then break; fi
+            if timeout 4 adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then ready=true; break; fi
+            sleep 2
+          done
+          if ! $ready; then
+            grep -Ei 'error|fail|unknown|unable|missing|invalid|panic|not found|unsupported|space' "$RUNNER_TEMP/emulator.log" | grep -Eiv 'key|auth|token' | tail -18
+            exit 1
+          fi
           adb shell input keyevent 82
           adb install app/build/outputs/apk/preview/debug/app-preview-debug.apk
           python3 ../tests/AndroidScreen.py
