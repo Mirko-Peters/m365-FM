@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {act,battle,team,play,displayBattle,fresh,upgradeState,RuleError} from '../mvpgame/engine.js';
 import {catalog,topicIds,level,MAX_XP,XP_MARKS,SKILLS,available,fighter,points,hasPlayed,energyLeft,odds,PRODUCT_PRICE,productPrice} from '../mvpgame/public/world.js';
 import {quirkId,QUIRKS,revive} from '../mvpgame/public/quirks.js';
+import {ask,affordable} from '../mvpgame/public/market.js';
 import {ACTIONS,resolveRound,expense,actionSpent} from '../mvpgame/public/tactics.js';
 import {GEAR,GEAR_LIST,GEAR_EFFECTS,CATEGORIES,documentation,gearArt,productPools} from '../mvpgame/public/products.js';
 import {JUNK,duplicateJunk} from '../mvpgame/public/junk.js';
@@ -38,8 +39,13 @@ test('Catalogue entries are addressable, with working equipment, level 10 caps a
   const cost=PRODUCT_PRICE.reduce((sum,v,n)=>sum+productPrice(p.id,n),0);
   s.credits=cost;s.items={};
   for(let grade=1;grade<=10;grade++){
+    const quoted=ask(s,p.id),prior=s.credits;
+    assert.ok(quoted>0&&affordable(s,p.id));
     act(s,{type:'buyProduct',topic:p.id},db,rand);assert.equal(s.items[p.id],grade);
+    assert.equal(prior-s.credits,quoted,p.id);
   }
+  assert.equal(ask(s,p.id),0);
+  assert.equal(affordable({...s,credits:100000},p.id),false);
   assert.equal(s.credits,0);
   act(s,{type:'equip',id,topic:p.id},db);
   const f=fighter(db,s,id);
@@ -216,6 +222,31 @@ test('The cashbook reconciles fees, refunds, stakes, duplicates, office and shop
 
 import {MIRKO,HOST,NETWORK} from '../mvpgame/public/specials.js';
 import {favorite,quirk} from '../mvpgame/public/quirks.js';
+test('All item and block quotes are payable at the displayed price, for each topic and each restock',()=>{
+ const s=start(),variants=new Map();
+ s.kit={item:[],block:[]};s.actions={};
+ for(const {id,name,price,single} of Object.values(ACTIONS)){
+   const purchase={type:'buyAction',id,price:0,quantity:10};
+   if(variants.has(name))assert.equal(price,variants.get(name),name);
+   variants.set(name,price);
+   for(let count=0;count<(single?2:1);count++){
+     s.credits=price-1;
+     assert.equal(ask(s,id),price,id);
+     assert.ok(!affordable(s,id));
+     assert.throws(()=>act(s,purchase,db),RuleError);
+     assert.equal(s.credits,price-1);assert.equal(s.actions[id]||0,count);
+     s.credits=price;assert.ok(affordable(s,id));
+     act(s,purchase,db);
+     assert.equal(s.credits,0);assert.equal(s.actions[id],count+1);
+   }
+   if(!single){
+     s.credits=1000;
+     assert.equal(ask(s,id),0);assert.ok(!affordable(s,id));
+     assert.throws(()=>act(s,purchase,db),RuleError);assert.equal(s.credits,1000);
+   }
+ }
+});
+
 test('Action shop prices and quantities are authoritative. Consumables are committed once, durable cards stay',()=>{
  const s=start();s.credits=5000;
  const coffee='item-azure-2',laptop='item-azure-0',lasting='block-azure-12';
