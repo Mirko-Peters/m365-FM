@@ -49,11 +49,24 @@ export async function memberSession(env,request,upgrade=null){
 // target can opt in, with a SHA-256 proof. The callback is fixed in code.
 const appName='__Host-mvp-app';
 const clock=()=>Math.floor(Date.now()/1000);
+// Only the first edition had guest saves. The guest cookie is host-only
+// on api-dub, so migrate there before handing a browser back to the game.
+export async function recoverGuest(env,request,headers,uid){
+ const token=/(?:^|;\s*)__Host-mvprush=([A-Za-z0-9_-]{32})(?:;|$)/.exec(request.headers.get('cookie')||'')?.[1];
+ if(!token)return;
+ const t=clock();
+ await env.DB.prepare('UPDATE OR IGNORE mvp_game_players SET user_id=?,rev=rev+1,touched=? WHERE pid=? AND user_id IS NULL AND touched>=? AND NOT EXISTS (SELECT 1 FROM mvp_game_players WHERE user_id=?)')
+   .bind(uid,t,'g:'+await sha256hex(token),t-30*86400,uid).run();
+ headers.append('set-cookie',cookie('__Host-mvprush','',0));
+}
 const valid=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{43}$/.test(v);
 export const clearMobileLogin=()=>cookie(appName,'',0);
 export function gameReturn(x,base){
- const tag=x.searchParams.get('app_sha256');
- return valid(tag)&&x.href===base+'?app_sha256='+tag?x.href:base;
+ for(const name of ['app_sha256','web_sha256']){
+   const tag=x.searchParams.get(name);
+   if(valid(tag)&&x.href===base+'?'+name+'='+tag)return x.href;
+ }
+ return base;
 }
 export async function mobileRedirect(env,ret,user,provider){
  const x=new URL(ret),challenge=x.searchParams.get('app_sha256');

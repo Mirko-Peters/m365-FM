@@ -13,6 +13,7 @@ import {inviteText} from './share.js';
 import {feedback,nativeNavigation} from './native.js';
 import {ink} from './ink.js';
 import {signInPage} from './access.js';
+import {connect,endpointOptions,signoutLink,recentLogin} from './session.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
 import {LEVELS,isMvp,ROLES,roleOf} from './meeting.js';
 import {achievements,projects,metrics} from './goals.js';
@@ -25,7 +26,7 @@ import {packScreen,lobby,collection,shop,goals,inboxScreen,field,report,waiting,
 import {dialog} from './dialogs.js';
 import {sound,sparkle} from './effects.js';
 const app=document.getElementById('app'),modal=document.getElementById('modal'),status=document.getElementById('live');
-const api=(location.hostname==='mvprush.m365.fm'?'https://api-dub.m365.fm':'')+'/api/mvpgame';
+let api;
 const getPref=(k,d='')=>{try{return localStorage.getItem('rush-'+k)??d;}catch{return d;}};
 const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
 const initial=new URLSearchParams(location.search).get('topic');
@@ -146,14 +147,14 @@ function navigate(target){
  }
  draw({top:true});
 }
-async function request(action=null,query='',signal=null){
- const options={credentials:'include',cache:'no-store',signal:signal||AbortSignal.timeout(80000)};
+async function request(action=null,query='',signal=null,endpoint=api){
+ const options={...endpointOptions(endpoint),credentials:'include',cache:'no-store',signal:signal||AbortSignal.timeout(80000)};
  if(action){
     options.method='POST';
     options.headers={'content-type':'application/json','x-requested-with':'m365'};
     options.body=JSON.stringify({...action,rev:data.rev,scope:data.scope});
  }
- const response=await fetch(api+query,options);
+ const response=await fetch(endpoint+query,options);
  let json={};try{json=await response.json();}catch{}
  if(json.loginRequired&&data?.member){
     dismiss();data=json;db={people:Object.create(null)};draw();
@@ -192,7 +193,7 @@ async function action(type,args={},after){
  const old=S(),before=old.battle?.rounds.length||0;
  try{
    const next=await request({type,...args});
-   if(next.reset||next.logout){await forget();location.replace(game(lang));return;}
+   if(next.reset||next.logout){await forget();location.replace(signoutLink(next.signout));return;}
    apply(next);
    const s=S();
    const freshBadge=Object.keys(s.badges).find(k=>!old.badges[k]);
@@ -406,6 +407,7 @@ const modalKeys=new Set(['leaveTeam','catalogInfo','pitch','leagues','inspectOwn
 async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
+ if(data.loginRequired&&a==='copyGame')return copy('https://mvprush.m365.fm'+game(lang));
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
  if(a==='practice')return startPractice();
  if(trial){
@@ -556,7 +558,7 @@ async function handle(a,v,el){
   }
   case 'buyPack':return action('buyPack',{topic:v,tier:ui.tier});
   case 'remind':return toggleReminder(v,request,refreshAccount,showError);
-  case 'logout':return action('logout',{endpoint:pushEndpoint()});
+  case 'logout':return action('logout',{endpoint:pushEndpoint(),lang});
   case 'resetConfirm':return action('reset');
   case 'startVisit':return goToTreff();
   case 'checkRegistration':return action('checkRegistration',{confirm:true},()=>hear('up'));
@@ -740,12 +742,23 @@ document.addEventListener('change',e=>{if(e.target.id==='topic-filter'){ui.filte
 document.addEventListener('error',e=>{
  if(e.target instanceof HTMLImageElement&&e.target.closest('.mvp-photo'))e.target.hidden=true;
 },true);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch();});
+// An in-app browser may finish in a second tab. On return, recheck once
+// without replaying a move, opening OAuth again or trusting local hints.
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden)return;
+ if(!data?.loginRequired||!recentLogin()||watching)return watch();
+ watching=true;
+ try{
+   const {next}=await connect(startRequest);
+   if(next.member&&data.loginRequired)location.reload();
+   else if(data.loginRequired&&!data.loginProblem){data.loginProblem=true;draw();}
+ }catch{}finally{watching=false;}
+});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
-window.addEventListener('hashchange',()=>{if(data)invite();});
-async function startRequest(){
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#rush-login='))location.reload();else if(data)invite();});
+async function startRequest(endpoint,timeout){
  for(let n=0;;n++){
-   try{return await request();}
+   try{return await request(null,'',timeout?AbortSignal.timeout(timeout):null,endpoint);}
    catch(e){
      if(!e.initializing||n>=12)throw e;
      const boot=app.querySelector('.boot p');
@@ -757,7 +770,8 @@ async function startRequest(){
 function refreshAccount(){if(active()?.key==='account'&&modal.open)redrawDialog(true);}
 async function start(){
  try{
-   const [,next]=await Promise.all([language(),startRequest()]);
+   const [,{endpoint,next}]=await Promise.all([language(),connect(startRequest)]);
+   api=endpoint;
    if(next.loginRequired){data=next;draw();return;}
    apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
    startReminders(next,request,refreshAccount,watch);

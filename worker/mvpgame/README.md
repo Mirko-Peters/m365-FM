@@ -147,6 +147,12 @@ Teilnehmer wählen **Teilnahme abgleichen**. Die im M365.FM-Konto bestätigte Ma
 
 ### M365.FM als Einstieg
 
+Für den Browser startet `/signin/linkedin?lang=de` die Anmeldung auf der Spieldomain. Google und GitHub nutzen denselben Weg mit ihrem Anbieternamen. Die Freigabe und der Austausch mit dem Anbieter laufen weiterhin über `https://api-dub.m365.fm/auth/callback/{anbieter}`. Es sind keine zusätzlichen Redirect-URLs oder JavaScript-Origins beim Anbieter erforderlich.
+
+Der Browser erhält ein zehn Minuten gültiges HttpOnly-Cookie für den Start. Nach erfolgreicher Anmeldung liefert die API einen einmaligen, 90 Sekunden gültigen Code im URL-Fragment zurück. Das Spiel entfernt ihn sofort aus der Adressleiste. Nur das passende Start-Cookie, der Anbieter und der Sprachpfad können diesen Code auf `/play-data` gegen eine eigene HttpOnly-Spielsitzung einlösen. Dadurch bleibt die Anmeldung erhalten, wenn der Browser bei Anfragen an die API-Subdomain keine Cookies mitsendet. Die Datenbank enthält nur Prüfsummen der zufälligen Sitzungskennungen. Die Spielsitzung läuft nach spätestens 60 Tagen ab und wird bei Abmeldung oder Wechsel der zugehörigen M365.FM-Sitzung widerrufen. Bestehende Community-Sitzungen und die nativen Clients nutzen weiter die API auf `api-dub.m365.fm`.
+
+Die Tests unter `node --test test/mvp-game-web-login.test.mjs` im Verzeichnis `worker` simulieren die Antworten aller drei Anmeldedienste und prüfen getrennte Browser, Abmeldung, Einmalcodes und bestehende Spielstände. Bei Problemen in der LinkedIn-App öffnet man den Spiellink im normalen Browser. Ein Link aus dem Anmeldevorgang selbst gehört nicht in eine Supportanfrage.
+
 [Über M365.FM zum Spiel](https://api-dub.m365.fm/auth/mvprush?lang=de) öffnet den Spielstand oder die Anmeldung in der gewünschten Sprache. Optional startet `provider=linkedin`, `provider=github` oder `provider=google` den passenden Login, wenn keine gültige Sitzung vorliegt. Der Einstieg akzeptiert keine freie Rücksprungadresse und bleibt auf die 15 Sprachpfade von MVP Rush beschränkt. Die OAuth-Callbacks der Community ändern sich nicht.
 
 Apps übergeben zusätzlich eine mit SHA-256 gebildete `app_sha256`-Challenge. Die normale Anbieteranmeldung läuft im Systembrowser. Nur die App mit dem passenden zufälligen Schlüssel kann innerhalb von 90 Sekunden den einmal verwendbaren Code vom festen Rücksprung `fm.m365.mvprush://login/complete` über die Spiel-API einlösen. Sie erhält ein signiertes, auf das Spiel beschränktes HttpOnly-Cookie ohne allgemeine Community-Sitzung.

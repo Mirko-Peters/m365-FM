@@ -3,7 +3,8 @@ import {shopTarget} from './market.js';
 import {COLLECTIBLES} from './collectibles.js';
 import {relicCard} from './relics.js';
 import {icon as I} from './icons.js';
-import {tr,lang,home,game} from './lang.js';
+import {tr,lang,home} from './lang.js';
+import {loginLink} from './session.js';
 import {btn,ib,logo,card,esc,foil,itemCard} from './view.js';
 import {T} from './world.js';
 import {NETWORK,FOLLOW,YOUTUBE,showQuest,SESSIONS} from './specials.js';
@@ -16,6 +17,8 @@ export function signInPage(data,selected){
  const session=SESSIONS[location.hash.slice(1).replace('session=','session-')];
  const key=location.hash==='#youtube'?YOUTUBE:location.hash==='#linkedin'?NETWORK:location.hash==='#show'?FOLLOW:session?.cards[0];
  const allowed=Object.keys(providers).filter(k=>data.providers.includes(k));
+ const help=data.loginProblem||!navigator.cookieEnabled?'Die Anmeldung wurde nicht gespeichert. Öffne das Spiel in Chrome, Edge oder Safari und erlaube Cookies für M365.FM.':
+   /LinkedInApp|LinkedIn\/|\bLinkedIn\b/i.test(navigator.userAgent)?'Falls die Anmeldung in LinkedIn hängen bleibt, öffne das Spiel über das Menü im Browser.':'';
  const gift=Object.values(COLLECTIBLES).find(x=>x.hash===location.hash);
  const offer=shopTarget(location.hash);
  const trial=location.hash==='#practice';
@@ -34,10 +37,11 @@ export function signInPage(data,selected){
     <h1 class="headline">Anmelden</h1>
     ${trial?'<div class="studio-tease"><b>Probeduell</b><p>Leihdeck · Keine Kosten oder Belohnungen</p></div>':''}
     ${key===YOUTUBE?`<div class="studio-tease"><b dir="ltr">Captain Replay · M365 Show</b><p>${showQuest}</p></div>`:''}
-    <p>Zum Spielen ist eine Anmeldung erforderlich. Deine Sammlung bleibt mit deinem M365.FM-Konto verbunden.</p>
+    ${help?`<aside class="login-help" role="status"><p>${help}</p>${btn('copyGame',I('Copy',16)+'<span>Link kopieren</span>','small-link')}</aside>`:
+     '<p>Zum Spielen ist eine Anmeldung erforderlich. Deine Sammlung bleibt mit deinem M365.FM-Konto verbunden.</p>'}
     <div class="entry-links">${allowed.map(k=>{
       const [name,image]=providers[k];
-      return `<a class="login-choice auth-${k}" href="https://api-dub.m365.fm/auth/login/${k}?return=${encodeURIComponent('https://mvprush.m365.fm'+game(lang))}">
+      return `<a class="login-choice auth-${k}" href="${esc(loginLink(k))}">
         <b aria-hidden="true">${image}</b><span>${esc(tr('Weiter mit {0}',name))}</span>${I('ArrowRight',20,'flip')}</a>`;
     }).join('')||'<p>Die Anmeldung ist nur auf der Live-Seite verfügbar.</p>'}</div>
     <a class="entry-back" href="${home(lang)}">${I('ChevronLeft',17,'flip')}<span>Zurück</span></a>

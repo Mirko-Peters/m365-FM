@@ -225,7 +225,7 @@ export function dialog(ctx,m){
  case 'leave':return shell('Duell verlassen?',`<p>Beim Abbruch nach dem Start verlierst du Vorbereitung und Einsatz. Ein wartender Raum wird vollständig erstattet.</p><p>Gespielte Einwegkarten bleiben verbraucht.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
  case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><p>Du scheidest aus dem laufenden Monatspokal aus.</p><p>Bereits abgeholte Eventprämien kannst du nicht erneut erhalten.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
  case 'privacy':return shell('Datenschutz',`<div class="rules">
-   <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Zwei geschützte Cookies bestätigen deine M365.FM-Sitzung und die Anmeldung im Spiel.</p>
+   <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Geschützte Cookies halten dich bis zu 60 Tage angemeldet. Du kannst dich jederzeit im Konto abmelden.</p>
    <p>Mit Login wird die Sammlung mit deinem M365.FM-Konto verknüpft. Im Privatduell sieht die andere Firma deinen Firmennamen und dein Team. Abgeschlossene Räume verfallen nach sieben Tagen.</p>
    <p>Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.</p>
    <p>In deiner Allianz sehen die Mitglieder deinen Firmennamen und deinen Beitrag. Die Wochenpunkte werden bis zum Ende der Folgewoche gespeichert.</p>

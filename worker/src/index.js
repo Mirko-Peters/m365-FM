@@ -1,7 +1,8 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
 import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } from "../mvpgame/notifications.js";
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
-import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin } from "../mvpgame/login.js";
+import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin, recoverGuest } from "../mvpgame/login.js";
+import { beginWebLogin, webApproval, revokeWebLogin, endCommunityLogin } from "../mvpgame/web-login.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -168,6 +169,7 @@ async function oauthStart(env, provider, ret, intent = "", scope = "") {
 }
 
 async function auth(env, request, url, path) {
+  if (path === "/auth/mvprush/logout") return endCommunityLogin(env, request);
   if (path === "/auth/factory-legends" || path.startsWith("/auth/factory-legends/")) {
     const enabled = Object.keys(PROVIDERS).filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
     return factoryLegends(env, request, enabled);
@@ -183,7 +185,9 @@ async function auth(env, request, url, path) {
     if (p && (!providersForGame.includes(p) || !PROVIDERS[p].id(env) || !PROVIDERS[p].secret(env))) return new Response(null, { status: 403, headers: h });
     if (challenge !== null && (!p || !/^[a-zA-Z0-9_-]{43}$/.test(challenge))) return new Response(null, { status: 400, headers: h });
     const signedIn = !challenge && await gameSession(env, request, h);
-    h.set("location", !p || signedIn ? ret : env.API + "/auth/login/" + p + "?return=" + encodeURIComponent(ret + (challenge ? "?app_sha256=" + challenge : "")));
+    h.set("location", !p || signedIn ? ret : challenge
+      ? env.API + "/auth/login/" + p + "?return=" + encodeURIComponent(ret + "?app_sha256=" + challenge)
+      : gameOrigin(env) + "/signin/" + p + "?lang=" + (isLang(lang) ? lang : "en"));
     return new Response(null, { status: 302, headers: h });
   }
   const m = /^\/auth\/(login|callback)\/(google|microsoft|linkedin|github)$/.exec(path);
@@ -235,7 +239,7 @@ async function auth(env, request, url, path) {
       return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie, "cache-control": "no-store" } });
     }
     const o = await oauthStart(env, m[2], ret);
-    return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie } });
+    return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie, "cache-control": "private, no-store", "referrer-policy": "no-referrer" } });
   }
   // callback
   const c = /(?:^|;\s*)m365o=([^;]+)/.exec(request.headers.get("cookie") || "");
@@ -278,13 +282,14 @@ async function auth(env, request, url, path) {
   if (u.banned) return html("<p>This account is blocked.</p>", 403);
   const handoff = await mobileRedirect(env, ret, u.id, m[2]);
   if (handoff) return handoff;
-  const h = new Headers({ location: ret });
+  const h = new Headers({ location: ret, "cache-control": "private, no-store", "referrer-policy": "no-referrer" });
   if (m[2] === "linkedin") {
     const target = new URL(ret), claim = target.searchParams.get("claim");
     const match = claim === "linkedin" && /^\/(?:[a-z]{2}\/)?entity\/([a-z0-9][a-z0-9-]{1,78})\/?$/i.exec(target.pathname);
     if (match) {
       const result = await claimLinkedinEntity(env, u, raw, match[1]);
       if (result.error === "claimed") {
+        await revokeWebLogin(env, request);
         const response = html("<p>Dieses Profil wurde bereits beansprucht.</p>", 409);
         response.headers.append("set-cookie", cookie("m365s", await makeSession(env, u.id), 5184000));
         response.headers.append("set-cookie", cookie("m365o", "", 0));
@@ -298,6 +303,11 @@ async function auth(env, request, url, path) {
   const session = await makeSession(env, u.id);
   h.append("set-cookie", cookie("m365s", session, 5184000));
   if (gameOrigin(env)) {
+    await revokeWebLogin(env, request);
+    if (new URL(ret).origin === gameOrigin(env)) {
+      await recoverGuest(env, request, h, u.id);
+      h.set("location", await webApproval(env, ret, u.id, m[2], session));
+    }
     // The proof follows a successful M365.FM sign-in, even when the member
     // opened the community first. No game save is created at this point.
     h.append("set-cookie", providersForGame.includes(m[2]) ? await gameLogin(env, m[2], session) : clearGameLogin());
@@ -442,6 +452,7 @@ async function api(env, request, url, path, asUser, ctx) {
     }
   }
   if (path === "/api/logout" && method === "POST") {
+    await revokeWebLogin(env, request);
     const out = J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
     if (gameOrigin(env)) {
       out.headers.append("set-cookie", clearGameLogin());
@@ -707,7 +718,14 @@ const handlers = {
         // Fixed origin. A double slash is part of the path, never a new host.
         return Response.redirect(gameOrigin(env) + url.pathname + url.search, 301);
       }
-      if (url.origin === gameOrigin(env)) return await gameSite(env, request, ctx);
+      if (url.origin === gameOrigin(env)) {
+        if (url.pathname === "/play-data" || url.pathname.startsWith("/signin/")) {
+          const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+          if (url.pathname === "/play-data") return await playAPI(env, request, providers, ctx);
+          return await beginWebLogin(env, request, providers);
+        }
+        return await gameSite(env, request, ctx);
+      }
       if (url.origin === env.API && path === "/api/mvpgame" && gameOrigin(env)) {
         const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
         return await playAPI(env, request, providers, ctx);

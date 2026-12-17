@@ -22,10 +22,10 @@ import {SPECIALS} from './public/specials.js';
 import {awardBadges} from './public/goals.js';
 import {proof,proofList,specialActions} from './rewards.js';
 import {isAdmin,cookie,sha256hex} from '../src/util.js';
-import {origin,providersForGame,memberSession,clearGameLogin,clearMobileLogin,mobileExchange} from './login.js';
+import {origin,providersForGame,memberSession,clearGameLogin,clearMobileLogin,mobileExchange,recoverGuest} from './login.js';
+import {webSession,exchangeWebLogin,endWebLogin,revokeWebLogin} from './web-login.js';
 
 const seconds=()=>Math.floor(Date.now()/1000);
-const guestCookie='__Host-mvprush';
 const json=(value,headers,status=200)=>Response.json(value,{status,headers});
 const noIndex={'x-robots-tag':'noindex, nofollow, noarchive','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const noCache={...noIndex,'cache-control':'private, no-store'};
@@ -33,23 +33,14 @@ async function rate(env,key){
   if(!env.RL_GAME)return true;
   return (await env.RL_GAME.limit({key})).success;
 }
-async function account(env,request,headers){
-  const session=await memberSession(env,request,headers);
+async function account(env,request,headers,local){
+  const session=local?await webSession(env,request,headers):await memberSession(env,request,headers);
   if(!session)return null;
   const d=env.DB,uid=session.uid;
-  const member=await d.prepare('SELECT id,name,provider,sub,role FROM users WHERE id=? AND banned=0 AND merged_into IS NULL').bind(uid).first();
+  const member=session.member||await d.prepare('SELECT id,name,provider,sub,role FROM users WHERE id=? AND banned=0 AND merged_into IS NULL').bind(uid).first();
   if(!member)return null;
-  const token=/(?:^|;\s*)__Host-mvprush=([A-Za-z0-9_-]{32})(?:;|$)/.exec(request.headers.get('cookie')||'')?.[1];
-  let record=await d.prepare('SELECT * FROM mvp_game_players WHERE user_id=?').bind(uid).first();
-  // Only the initial release issued guest saves. A pre-existing token can
-  // migrate a save exactly once, after OAuth and only into an empty account.
-  if(!record&&token){
-    const guest='g:'+await sha256hex(token);
-    await d.prepare('UPDATE OR IGNORE mvp_game_players SET user_id=?,rev=rev+1,touched=? WHERE pid=? AND user_id IS NULL AND touched>=?')
-      .bind(uid,seconds(),guest,seconds()-30*86400).run();
-    record=await d.prepare('SELECT * FROM mvp_game_players WHERE user_id=?').bind(uid).first();
-  }
-  if(token)headers.append('set-cookie',cookie(guestCookie,'',0));
+  if(!local)await recoverGuest(env,request,headers,uid);
+  const record=await d.prepare('SELECT * FROM mvp_game_players WHERE user_id=?').bind(uid).first();
   const pid=record?.pid||'u:'+await sha256hex('mvprush/account/'+uid);
   const scope=(await sha256hex('ui/'+pid+'/'+uid)).slice(0,20);
   return {pid,member,mobile:!!session.mobile,admin:isAdmin(env,member),scope,rev:record?.rev||0,state:record?upgradeState(JSON.parse(record.state)):fresh()};
@@ -75,12 +66,19 @@ function view(u,r,db,providers){
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
 }
 export async function playAPI(env,request,providers,ctx){
-  const allowed=origin(env);
-  if(!allowed||request.headers.get('origin')!==allowed)return json({error:'origin'},noCache,403);
-  const headers=new Headers({...noCache,vary:'Origin','access-control-allow-origin':allowed,
+  const allowed=origin(env),url=new URL(request.url),incoming=request.headers.get('origin');
+  const local=url.origin===allowed&&url.pathname==='/play-data';
+  // Same-origin GETs often omit Origin. Require a custom header even then.
+  // No CORS, native exchange, or community cookies on the game host.
+  if(!allowed||(local?(
+      request.headers.get('x-requested-with')!=='m365'||
+      ![null,'same-origin'].includes(request.headers.get('sec-fetch-site'))||
+      (incoming!==allowed&&!(request.method==='GET'&&incoming===null))
+    ):incoming!==allowed))return json({error:'origin'},noCache,403);
+  const headers=new Headers(local?noCache:{...noCache,vary:'Origin','access-control-allow-origin':allowed,
     'access-control-allow-credentials':'true','access-control-allow-headers':'content-type, x-requested-with',
     'access-control-allow-methods':'GET, POST, OPTIONS','access-control-max-age':'7200'});
-  if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
+  if(!local&&request.method==='OPTIONS')return new Response(null,{status:204,headers});
   const send=(value,status)=>json(value,headers,status);
   if(!['GET','POST'].includes(request.method))return send({error:'Methode nicht erlaubt.'},405);
   const ip=request.headers.get('cf-connecting-ip')||'local';
@@ -97,11 +95,15 @@ export async function playAPI(env,request,providers,ctx){
       check(action&&typeof action.type==='string','Leere Aktion.');
     }
     const d=env.DB;
-    if(action?.type==='appLogin'){
-      const ok=await mobileExchange(env,action,headers,providers);
+    if(action?.type==='webLogin'){
+      const ok=local&&await exchangeWebLogin(env,request,action,headers,providers);
       return send({ok},ok?200:401);
     }
-    let u=await account(env,request,headers);
+    if(action?.type==='appLogin'){
+      const ok=!local&&await mobileExchange(env,action,headers,providers);
+      return send({ok},ok?200:401);
+    }
+    let u=await account(env,request,headers,local);
     if(!u){
       const login={loginRequired:true,providers:providersForGame.filter(k=>providers.includes(k))};
       return action?send({...login,error:'Melde dich zuerst mit M365.FM an.'},401):send(login,200);
@@ -122,7 +124,7 @@ export async function playAPI(env,request,providers,ctx){
       const write=await saveQuery(d,u).run();
       if(write.meta.changes){u.rev++;u.dailyBonus=u.state.daily.credits;}
       else{
-        u=await account(env,request,headers);
+        u=await account(env,request,headers,local);
         if(!u)throw new Conflict();
       }
     }
@@ -143,6 +145,8 @@ export async function playAPI(env,request,providers,ctx){
       if(action.type==='logout'){
         if(u.mobile)await forgetNative(d,u.member.id,request);
         else await forgetDevice(d,u.member.id,action.endpoint);
+        if(local)return send({logout:true,signout:await endWebLogin(env,request,headers,action.lang)});
+        await revokeWebLogin(env,request);
         headers.append('set-cookie',cookie('m365s','',0));
         headers.append('set-cookie',clearGameLogin());
         headers.append('set-cookie',clearMobileLogin());
@@ -334,6 +338,7 @@ export async function maintain(env){
     ...cleanupEvents(env.DB,time),
     cleanupAlliance(env.DB,time),
     env.DB.prepare("DELETE FROM mvp_game_app_codes WHERE expires<=?").bind(time),
+    env.DB.prepare("DELETE FROM mvp_game_web_sessions WHERE expires<=?").bind(time),
     env.DB.prepare("DELETE FROM mvp_game_attendance WHERE expires<?").bind(time),
     env.DB.prepare('DELETE FROM mvp_game_players WHERE user_id IS NULL AND touched<?').bind(time-30*86400)
   ]);
