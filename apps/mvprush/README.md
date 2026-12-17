@@ -55,6 +55,28 @@ Die Simulator-App ist nur für den Simulator gebaut. Eine Installation auf dem i
 - Für Push können Spieler Duellzüge und Ergebnisse sowie den Tagesbonus getrennt aktivieren. Beide Optionen sind zunächst aus. Die Registrierung erfolgt nach Einwilligung über die Firebase Installation ID. Die App speichert lokal Prüfsummen, die API verschlüsselt die Kennung. Die Zuordnung gilt für die aktuelle Spielsitzung.
 - Die Vorschau funktioniert ohne Firebase. Im Web bleibt die vorhandene Web-Push-Lösung aktiv. Firebase Analytics ist im mobilen Projekt deaktiviert.
 
+## Firebase-Projekt und Apps einrichten
+
+Im Ordner `setup/` liegen die offizielle Firebase CLI als fixierte npm-Abhängigkeit, ein Einrichtungsprogramm und eine Prüfung der App-Verknüpfungen. Nutze Node.js ab 22.12. Setze `MVP_FIREBASE_ACCOUNT` in der lokalen Shell auf die gewünschte Google-Kontoadresse. Optional legt eine lokale Datei `setup/.firebase-owner` genau ein Konto fest. Ihr Inhalt hat Vorrang. Die Datei ist von Git ausgeschlossen.
+
+```sh
+cd setup
+npm ci --ignore-scripts
+npm test
+npm run login
+node firebase.mjs PROJEKT-ID --create
+```
+
+Ersetze `PROJEKT-ID` durch eine gültige, verfügbare Kennung. Der letzte Befehl zeigt die geplanten Schritte an. Nur mit zusätzlichem `--apply` legt er das Projekt **MVP Rush** an. Für die App-Registrierungen in einem vorhandenen Firebase-Projekt `--create` weglassen. Bei mehreren Konten kann `npm run add-account` die zusätzliche Google-Anmeldung starten. Der Einrichter bindet alle Projekt- und App-Befehle an das gewählte Konto. Er richtet keine Abrechnung ein.
+
+```sh
+node firebase.mjs PROJEKT-ID --apply
+npm run check
+npm run check:live
+```
+
+Das Programm verwendet vorhandene Registrierungen für `fm.m365.mvprush` oder legt sie bei Bedarf an. Vor der Installation prüft es beide SDK-Dateien auf App, Projektnummer und Paket. Abweichende oder fremde Konfigurationen bleiben unverändert. Der Live-Check liest ausschließlich die öffentlichen HTTPS-Dateien der Spieldomain. Für einen strikten Abgleich `MVP_FIREBASE_PROJECT_ID`, `MVP_ANDROID_CERT_SHA256` und `MVP_APPLE_APP_ID_PREFIX` lokal setzen und `node check.mjs --strict` aufrufen.
+
 ## Vor dem Store-Test
 
 1. Beide App-Registrierungen im selben Firebase-Projekt prüfen. Für Apple die Capabilities **Push Notifications** und **Associated Domains** aktivieren. Im Apple-Entwicklerkonto einen APNs-Schlüssel für das richtige Team einrichten und direkt im Firebase-Projekt hinterlegen.
