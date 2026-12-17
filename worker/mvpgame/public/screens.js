@@ -1,7 +1,7 @@
 import {cupButton} from './cup.js';
 import {allianceButton} from './clubs.js';
 import {finished,prizeCount} from './format.js';
-import {packShop} from './shop-packs.js';
+import {packReceipt,packShop} from './shop-packs.js';
 import {COLLECTIBLES} from './collectibles.js';
 import {actionShop,actionCard,drawer,productsPanel,rack} from './arsenal.js';
 import {arena,breakdown} from './arena.js';
@@ -46,7 +46,7 @@ export function packScreen({s,db,ui}){
   return `<section class="reveal page center">
     <div class="pack-caption">${tag(p.theme)}<strong class="quality q-${p.tier||0}">${p.kind==='shop'?SHOP_PACKS[p.tier||0].label:QUALITY[p.tier||0]}</strong><span><span>Booster</span> #${s.packs}</span></div>
     ${title(h)}
-    <p class="subtitle">${p.kind==='starter'?'Die ersten drei Karten sind im Team. Dein MVP trägt bereits das Produkt.':p.rare?'Eine seltene Karte für deine Sammlung.':'Doppelte Karten bringen Erfahrung, Upgrades oder Credits.'}</p>
+    ${packReceipt(p)||`<p class="subtitle">${p.kind==='starter'?'Die ersten drei Karten sind im Team. Dein MVP trägt bereits das Produkt.':p.rare?'Eine seltene Karte für deine Sammlung.':'Doppelte Karten bringen Erfahrung, Upgrades oder Credits.'}</p>`}
     <div class="new-cards size-${order.length} ${ui.reveal?'dealing':''}">${order.map((i,n)=>{
       const drop=p.opened[i];
       const isRare=drop.type==='hero'&&isMvp(drop.id);

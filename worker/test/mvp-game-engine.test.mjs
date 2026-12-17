@@ -4,6 +4,8 @@ import {act,battle,displayBattle,fresh,play,RuleError,team} from '../mvpgame/eng
 import {achievements,projects,metrics,awardBadges,completeProjects,isMvp} from '../mvpgame/public/goals.js';
 import {STAFF,MAX_XP,XP_MARKS,fusion,SKILLS,boostCost,catalog,duo,energyLeft,fighter,level,odds,points,prizes,signature,strength,topicIds} from '../mvpgame/public/world.js';
 import {ACTIONS} from '../mvpgame/public/tactics.js';
+import {GEAR_LIST} from '../mvpgame/public/products.js';
+import {packDetails,packReceipt} from '../mvpgame/public/shop-packs.js';
 import {EVENT,HOST,NETWORK,SPECIALS} from '../mvpgame/public/specials.js';
 import {collectorId,edition} from '../mvpgame/public/frames.js';
 
@@ -263,4 +265,28 @@ test('Kit refills are theme-limited. Legend guarantees one MVP with a second ind
     assert.ok(ids.every(id=>db.people[id].topics.includes(topic)));
   }
  }
+});
+
+test('Only paid packs with duplicate credits show a receipt, using the full price and this draw alone',()=>{
+ const s=start(),buy=tier=>act(s,{type:'buyPack',tier,topic:'azure',rebate:999,price:1},db,low);
+ assert.equal(packReceipt({kind:'shop'}),'');
+ assert.equal(packReceipt({kind:'room',receipt:{price:100,rebate:75}}),'');
+ s.credits=60;
+ assert.match(packDetails(s,'azure',4),/Mindestens übrig/);
+ assert.match(packDetails(s,'azure',3),/Dir fehlen/);
+ for(const a of Object.values(ACTIONS))if(!a.single)s.actions[a.id]=1;
+ buy(4);
+ assert.deepEqual(s.pack.receipt,{price:60,rebate:12});assert.equal(s.credits,12);
+ assert.match(packReceipt(s.pack),/Gesamtkosten.*48/);
+ const receipt=JSON.parse(JSON.stringify(s.pack));
+ act(s,{type:'close'},db);assert.equal(s.pack,null);
+ for(const p of GEAR_LIST)s.items[p.id]=10;
+ s.credits=239;assert.throws(()=>buy(6),RuleError);assert.equal(s.credits,239);
+ s.credits=240;buy(6);
+ assert.deepEqual(s.pack.receipt,{price:240,rebate:90});assert.equal(s.credits,90);
+ assert.match(packReceipt(s.pack),/Gesamtkosten.*150/);
+ assert.match(packReceipt(receipt),/Gesamtkosten.*48/);
+ act(s,{type:'close'},db);
+ s.items={};s.credits=240;buy(6);
+ assert.equal(s.credits,0);assert.equal(packReceipt(s.pack),'');
 });

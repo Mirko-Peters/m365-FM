@@ -375,7 +375,14 @@ function applyAction(s,a,db,rng){
     check(isTopic(a.topic)&&!s.inbox.length);
     const tier=a.tier===undefined?0:a.tier;
     check(int(tier,SHOP_PACKS.length-1));
-    spend(s,SHOP_PACKS[tier].price,'pack');drawPack(s,db,'shop',a.topic,rng,tier);return;
+    const price=SHOP_PACKS[tier].price;
+    spend(s,price,'pack');
+    const afterPayment=s.credits;
+    drawPack(s,db,'shop',a.topic,rng,tier);
+    // Store only the duplicate credits from this draw, before other rewards.
+    const rebate=s.credits-afterPayment;
+    if(rebate>0)s.pack.receipt={price,rebate};
+    return;
   }
   if(a.type==='buyProduct'){
     check(typeof a.topic==='string'&&GEAR[a.topic]);

@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "ستخرج من كأس هذا الشهر.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "بعد إعلان النتيجة يرى منافسك في كأس الشهر اسم شركتك وحركاتك. نحتفظ ببيانات البطولة حتى نهاية الشهر التالي.",
   "Jetzt bezahlbar": "ضمن الميزانية",
+  "Mindestens übrig": "الحد الأدنى المتبقي",
   "Nach dem Kauf": "بعد الشراء",
   "Dir fehlen": "ينقصك"
 };

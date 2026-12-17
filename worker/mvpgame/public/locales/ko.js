@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "진행 중인 월간 컵에서 기권합니다.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "월간 컵 결과 발표 후 상대방에게 회사 이름과 행동이 공개됩니다. 대회 데이터는 다음 달 말까지 보관합니다.",
   "Jetzt bezahlbar": "구매 가능",
+  "Mindestens übrig": "구매 후 최소 잔액",
   "Nach dem Kauf": "구매 후 잔액",
   "Dir fehlen": "부족한 금액"
 };

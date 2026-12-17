@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "Kamu akan keluar dari piala bulan ini.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Lawan piala bulanan melihat nama perusahaan dan langkahmu setelah hasil keluar. Data turnamen disimpan hingga akhir bulan berikutnya.",
   "Jetzt bezahlbar": "Sesuai anggaran",
+  "Mindestens übrig": "Sisa minimal",
   "Nach dem Kauf": "Setelah pembelian",
   "Dir fehlen": "Masih kurang"
 };

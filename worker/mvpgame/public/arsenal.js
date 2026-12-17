@@ -88,10 +88,10 @@ export function drawer(s,ui,{pages,zero}){
   <div class="minor-row"><span>Kein Effekt</span>${btn('showMissing',I(ui.showMissing?'EyeOff':'Eye',16)+'<span>'+(ui.showMissing?'Nur gesammelt':'Alle Karten')+'</span>','small-link')}</div>
   ${ids.length?`<div class="gallery">${ids.slice(ui.page*12,ui.page*12+12).map(id=>`<div class="owned-card ${!s.junk[id]?'not-yet':''}">${actionCard(id)}<small>${s.junk[id]?'× '+s.junk[id]:I('Lock',17)}</small></div>`).join('')}</div>`+pages('albumPage',ui.page,Math.ceil(ids.length/12)):zero('Noch nicht gesammelt')}`;
 }
-export function afterPurchase(s,cost){
+export function afterPurchase(s,cost,label='Nach dem Kauf'){
  if(!cost||!editable(s))return '';
  const left=s.credits-cost;
- return `<div class="after-purchase ${left<0?'short':''}"><span>${I('Wallet',17)} <span>${left<0?'Dir fehlen':'Nach dem Kauf'}</span></span> ${coin(Math.abs(left),17)}</div>`;
+ return `<div class="after-purchase ${left<0?'short':''}"><span>${I('Wallet',17)} <span>${left<0?'Dir fehlen':label}</span></span> ${coin(Math.abs(left),17)}</div>`;
 }
 function buyingGuide(s,ui){
  const item=ui.shop!=='gear';

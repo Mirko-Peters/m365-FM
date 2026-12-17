@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "Opuścisz puchar w tym miesiącu.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Po ogłoszeniu wyniku przeciwnik widzi nazwę firmy i twoje ruchy. Dane turnieju przechowujemy do końca następnego miesiąca.",
   "Jetzt bezahlbar": "W budżecie",
+  "Mindestens übrig": "Zostanie co najmniej",
   "Nach dem Kauf": "Po zakupie",
   "Dir fehlen": "Brakuje"
 };

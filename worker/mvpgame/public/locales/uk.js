@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "Ви вийдете з кубка цього місяця.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Після підбиття підсумків суперник бачить назву компанії та ваші ходи. Дані турніру зберігаються до кінця наступного місяця.",
   "Jetzt bezahlbar": "У межах бюджету",
+  "Mindestens übrig": "Залишиться щонайменше",
   "Nach dem Kauf": "Після покупки",
   "Dir fehlen": "Бракує"
 };

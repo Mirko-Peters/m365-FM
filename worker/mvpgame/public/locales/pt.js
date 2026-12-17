@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "Você sairá da copa deste mês.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Na copa mensal, o oponente vê o nome da sua empresa e suas jogadas após a apuração. Guardamos os dados até o fim do mês seguinte.",
   "Jetzt bezahlbar": "Cabe no orçamento",
+  "Mindestens übrig": "Saldo mínimo",
   "Nach dem Kauf": "Após a compra",
   "Dir fehlen": "Faltam"
 };

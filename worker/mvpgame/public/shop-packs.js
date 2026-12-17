@@ -59,7 +59,17 @@ export function packDetails(s,id,tier=0){
    ${conditions(s,o)}
    <div class="purchase-action">
     ${!s.starter?btn('nav','Starter wählen','btn primary','game'):btn('buyPack','<span>Kaufen</span> · '+coin(total),'btn primary',id,can?'':'disabled')}
-    ${s.inbox.length||s.pack?btn('nav','Zum Booster','small-link','game'):afterPurchase(s,total)}
+    ${s.inbox.length||s.pack?btn('nav','Zum Booster','small-link','game'):afterPurchase(s,total,'Mindestens übrig')}
    </div>
   </div>`;
+}
+
+export function packReceipt(pack){
+ if(pack.kind!=='shop'||!pack.receipt)return '';
+ const {price,rebate}=pack.receipt;
+ return `<div class="pack-receipt">
+  <span><span>Booster</span> ${coin(price,17)}</span>
+  <span class="rebate"><span>Doppelte Karten</span> <bdi dir="ltr">+${coin(rebate,17)}</bdi></span>
+  <span><span>Gesamtkosten</span> ${coin(price-rebate,17)}</span>
+ </div>`;
 }

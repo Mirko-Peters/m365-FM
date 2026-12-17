@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "Je verlaat de beker van deze maand.",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Bij de maandbeker ziet je tegenstander na de uitslag je bedrijfsnaam en zetten. We bewaren toernooigegevens tot het einde van de volgende maand.",
   "Jetzt bezahlbar": "Binnen budget",
+  "Mindestens übrig": "Je houdt minstens over",
   "Nach dem Kauf": "Na aankoop",
   "Dir fehlen": "Je mist nog"
 };

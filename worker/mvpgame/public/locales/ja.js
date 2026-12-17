@@ -1089,6 +1089,7 @@ export default {
   "Du scheidest aus dem laufenden Monatspokal aus.": "今月のカップを棄権します。",
   "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "月間カップの結果発表後、対戦相手には会社名と手順が表示されます。大会データは翌月末まで保存されます。",
   "Jetzt bezahlbar": "予算内のみ",
+  "Mindestens übrig": "購入後の最低残高",
   "Nach dem Kauf": "購入後の残高",
   "Dir fehlen": "不足分"
 };
