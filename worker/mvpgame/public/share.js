@@ -18,7 +18,7 @@ export function shareButtons(id,room){
  const url=room?inviteURL(room):cardURL(id);
  return `<div class="share-links">
   ${room?'<a class="share-post" href="'+esc(linkedin(url))+'" rel="noopener noreferrer" target="_blank"><span class="in-logo">in</span><span>Spiel gegen mich auf LinkedIn</span>'+I('ExternalLink',15)+'</a>':
-    '<button type="button" class="share-post" data-print="'+esc(base+home(lang)+'image/'+id+'.png?v=4')+'"><span class="in-logo">in</span><span>Bild für LinkedIn</span>'+I('Share2',16)+'</button>'}
+    '<button type="button" class="share-post" data-print="'+esc(base+home(lang)+'image/'+id+'.png?v=5')+'"><span class="in-logo">in</span><span>Bild für LinkedIn</span>'+I('Share2',16)+'</button>'}
   ${room?btn('dm',I('Mail',16)+'<span>Per DM einladen</span>','small-link',url):''}
   ${deviceShare(url)}
   ${btn('qr',qr+'<span>QR-Code</span>','small-link',url)}

@@ -5,6 +5,7 @@ import {gameDb} from './mvp-game-db.mjs';
 import {catalog,STAFF} from '../mvpgame/public/world.js';
 import {GEAR} from '../mvpgame/public/products.js';
 import {SPECIALS,NETWORK,MIRKO} from '../mvpgame/public/specials.js';
+import {COLLECTIBLES} from '../mvpgame/public/collectibles.js';
 import {ACTIONS} from '../mvpgame/public/tactics.js';
 import {JUNK} from '../mvpgame/public/junk.js';
 import {LANGS,home} from '../mvpgame/public/lang.js';
@@ -34,7 +35,7 @@ function fixture(t){
 test('Every card, tool, action, training and event has a unique post URL and a valid printable face or portrait source',()=>{
  const people=new Set([MIRKO,...Object.values(SPECIALS).map(k=>k.source).filter(Boolean)]);
  const db=catalog({profiles:[...people].map(id=>({...model,id}))});
- const types=[...Object.keys(STAFF),...Object.keys(SPECIALS),...Object.keys(GEAR),...Object.keys(ACTIONS),...Object.keys(JUNK),'training',MIRKO];
+ const types=[...Object.keys(COLLECTIBLES),...Object.keys(STAFF),...Object.keys(SPECIALS),...Object.keys(GEAR),...Object.keys(ACTIONS),...Object.keys(JUNK),'training',MIRKO];
  assert.equal(types.length,new Set(types).size);
  const pictures=new Set();
  for(const id of types){
@@ -56,7 +57,7 @@ test('A card is a localized public base edition with a PNG, schema and safe retu
  for(const l of Object.keys(LANGS)){
    const path=home(l)+'card/'+NETWORK+'/';
    const r=await load(path);assert.equal(r.status,200);
-   const html=await r.text(),img=home(l)+'og/'+NETWORK+'.png?v=4';
+   const html=await r.text(),img=home(l)+'og/'+NETWORK+'.png?v=5';
    assert.equal(r.headers.get('content-language'),l);
    assert.ok(html.includes('href="'+home(l)+'play/#linkedin"'));
    assert.ok(html.includes('property="og:image" content="'+site+img+'"'));
@@ -68,11 +69,11 @@ test('A card is a localized public base edition with a PNG, schema and safe retu
    assert.equal(ld.inLanguage,l);
    const png=await load(img);
    assert.equal(png.headers.get('content-type'),'image/png');
-   const tall=await load(home(l)+'image/'+NETWORK+'.png?v=4');
+   const tall=await load(home(l)+'image/'+NETWORK+'.png?v=5');
    assert.equal(tall.headers.get('content-type'),'image/png');
    assert.match(tall.headers.get('content-disposition'),/MVP-Rush-special-link.png/);
    assert.ok(html.includes('property="og:description" content="MVP Rush!"'));
-   assert.ok(html.includes('data-print="'+site+home(l)+'image/'+NETWORK+'.png?v=4"'));
+   assert.ok(html.includes('data-print="'+site+home(l)+'image/'+NETWORK+'.png?v=5"'));
    assert.equal((await load(img,{method:'HEAD'})).body,null);
  }
  const profile=await load('/de/card/'+MIRKO+'/');

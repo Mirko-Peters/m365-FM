@@ -489,3 +489,48 @@ test('The M365.FM game entry preserves supported languages, ignores arbitrary ta
   assert.equal(login.headers.get('set-cookie'),null);
  }
 });
+
+test('PvP consumes a single-use card atomically on commitment even on forfeit and concurrent play',async t=>{
+ const f=await setup(t),a=player(f),b=player(f);
+ await a.starter();await b.starter('bi');
+ const left='item-azure-2',right='item-bi-2';
+ await a.call({type:'buyAction',id:left,price:0});
+ assert.equal(a.data.state.actions[left],2);
+ const {live:{code}}=await a.call({type:'host',league:1});await b.join(code);await a.call();
+ const hero={type:'play',code,round:0,phase:'hero',move:{slot:0,tactic:0}};
+ await Promise.all([a.call(hero),b.call(hero)]);
+ const item=id=>({type:'play',code,round:0,phase:'item',move:{item:id,boost:0}});
+ const old=a.data.rev;
+ await a.call(item('item-apps-2'),400);
+ await Promise.all([a.call(item(left)),b.call(item(right))]);
+ await a.call();await b.call();
+ assert.equal(a.data.state.actions[left],1);
+ assert.ok(a.data.state.kit.item.includes(left));
+ assert.equal(b.data.state.actions[right],undefined);
+ assert.ok(!b.data.state.kit.item.includes(right));
+ assert.equal(a.data.state.battle.debit,undefined);
+ assert.equal(b.data.state.battle.teams[0].kit,undefined);
+ assert.equal(a.data.state.battle.picks[0].item,left);
+ await a.call({...item(left),rev:old},409);
+ await a.call({type:'leave',code});await b.call();
+ assert.equal(a.data.state.actions[left],1);
+ assert.equal(b.data.state.actions[right],undefined);
+ assert.equal(b.data.state.actions['item-bi-0'],1);
+});
+test('Event click, verified handoff, account-bound claim and replay after a reset',async t=>{
+ const f=await setup(t),a=player(f),b=player(f);
+ await a.starter();await b.starter();
+ const prize='event-treff',credits=a.data.state.credits;
+ const {visit}=await a.call({type:'startVisit'});
+ assert.match(visit,/^\/visit\/[\w-]{32}$/);
+ const nav=await f.request(site+visit,{headers:{'sec-fetch-mode':'navigate','sec-fetch-dest':'document','sec-fetch-site':'same-origin'}});
+ assert.equal(nav.status,303);assert.equal(nav.headers.get('location'),'https://mvptreff.de/');
+ await b.call({type:'collectEvent',prize,token:visit},400);
+ await a.call({type:'collectEvent',prize,amount:5000});
+ assert.equal(a.data.state.credits,credits+100);
+ await a.call({type:'reset'});
+ await a.starter('bi');
+ assert.equal((await a.call()).events[prize],'claimed');
+ await a.call({type:'startVisit'},400);
+ await a.call({type:'collectEvent',prize},400);
+});

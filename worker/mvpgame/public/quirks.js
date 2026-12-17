@@ -1,3 +1,5 @@
+import {MIRKO,NETWORK,HOST} from './specials.js';
+export const isMirko=id=>id===MIRKO||id===NETWORK||id===HOST;
 // Fictional rules of this edition. Assignment is stable and independent
 // of the person's name, region, biography, photo, popularity or reputation.
 export const QUIRKS=[
@@ -24,12 +26,22 @@ export const QUIRKS=[
  ['Noch im Support','+2 mit einem Produkt der Stufe 1.'],
  ['Meeting abgesagt','Ohne Boost gibt es 1 Energie für später.'],
  ['Bitte nicht stören','+2 mit Qualität und einer Blockkarte.'],
- ['Antwort an alle','+2 nach einer Karte aus demselben Booster-Thema.']
+ ['Antwort an alle','+2 nach einer Karte aus demselben Booster-Thema.'],
+ ['Red Bull vor dem Call','Mit Red Bull bekommt Mirko 1 Energie zurück und beim Abschluss 2 zusätzliche EP.']
 ];
-export function quirkId(id){
+function seed(id){
  let hash=2166136261;
  for(const c of id)hash=Math.imul(hash^c.charCodeAt(0),16777619)>>>0;
- return hash%QUIRKS.length;
+ return hash;
+}
+export function quirkId(id){
+ // Never reshuffle the original print run when adding a specific ability.
+ return isMirko(id)?24:seed(id)%24;
+}
+export function favorite(id){
+ if(isMirko(id)||!/^[a-f0-9]{8}-/.test(id))return null;
+ const value=seed('rush/favorite/'+id);
+ return {item:value%13,tactic:Math.floor(value/13)%3};
 }
 export const quirk=id=>QUIRKS[quirkId(id)];
 export function revive(b,side,slot){

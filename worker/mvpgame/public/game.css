@@ -1501,3 +1501,20 @@ html:is(:lang(uk),:lang(ru)) .entry-box .headline{font-size:clamp(36px,4.5vw,60p
 footer a.release-link{color:var(--aqua)}
 footer a.release-link:hover{color:var(--yellow)}
 footer>span:has(.release-link){flex-wrap:wrap;row-gap:8px}
+
+/* Minted album cards */
+.card.edition-ticket{--rail:#ffb635;--light:#fff5b0;--deep:#6b1347;--jewel:#ff41a8}
+.card.edition-pin{--rail:#63ebeb;--light:#ebfffa;--deep:#01353f;--jewel:#52ffa9}
+.card.souvenir{background:linear-gradient(147deg,var(--light),var(--rail) 9%,var(--base) 18%,var(--rail) 39%,var(--light) 42%,var(--base) 49%,var(--rail) 67%,var(--light) 77%,var(--base) 86%,var(--rail));box-shadow:0 0 0 .7cqi #040b26,0 0 0 1cqi var(--rail)}
+.souvenir .card-frame{background:linear-gradient(150deg,transparent 57%,#05112e 69%,#01051e 83%,transparent 99%),radial-gradient(#ffffff26 .44cqi,transparent .6cqi),var(--base);background-size:100% 100%,3cqi 3cqi}
+.souvenir .card-strip{background:linear-gradient(109deg,var(--rail),var(--light) 53%,var(--rail) 86%)}
+.souvenir .card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 56%}
+.souvenir .rank-tag,.souvenir .mint{color:var(--light)}
+.souvenir .grade{background:var(--accent);box-shadow:0 .9cqi var(--deep)}
+.souvenir .card-meta{justify-content:center;color:var(--light);font:800 6.3cqi/1 var(--cond);gap:3cqi;text-align:center;text-wrap:balance}
+.souvenir .card-meta svg{color:var(--rail);width:5cqi;height:5cqi}
+.souvenir .card-art:after{content:'';position:absolute;inset:-20% -50%;pointer-events:none;transform:translateX(-65%);background:linear-gradient(114deg,transparent 42%,#fdfefc21 45%,#fff9 48%,#bbffff55 50%,transparent 52%);z-index:0}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduced) .card-button:is(:hover,:focus-visible) .souvenir .card-art:after{animation:shimmer-event .87s both}
+ @keyframes shimmer-event{to{transform:translateX(65%)}}
+}

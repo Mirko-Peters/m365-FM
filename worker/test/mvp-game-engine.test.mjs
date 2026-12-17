@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {act,battle,displayBattle,fresh,play,RuleError,team} from '../mvpgame/engine.js';
 import {achievements,projects,metrics,awardBadges,completeProjects,isMvp} from '../mvpgame/public/goals.js';
 import {STAFF,MAX_XP,XP_MARKS,fusion,SKILLS,boostCost,catalog,duo,energyLeft,fighter,level,odds,points,prizes,signature,strength,topicIds} from '../mvpgame/public/world.js';
+import {ACTIONS} from '../mvpgame/public/tactics.js';
 import {EVENT,HOST,NETWORK,SPECIALS} from '../mvpgame/public/specials.js';
 import {collectorId,edition} from '../mvpgame/public/frames.js';
 
@@ -172,11 +173,15 @@ test('Long-run solo economy never runs out of duels, gives one booster per match
    run('battle',{mode:'cpu',league:s.division});
    assert.throws(()=>run('finish'),RuleError);
    for(let round=0;round<3;round++)for(const phase of ['hero','item','block']){
-     const kit=s.kit;
-     run('play',{round,phase,move:{slot:round,boost:1,tactic:(round+i)%3,item:kit.item[round],block:kit.block[round]}});
+     const {kit}=s.battle.teams[0],pick=s.battle.picks[0],n=energyLeft(s.battle,0);
+     const supply=(key,budget)=>ACTIONS[kit[key][round]]?.cost<=budget?kit[key][round]:null;
+     const boost=Math.min(1,n);
+     const item=supply('item',n-boost),block=supply('block',n-boost-(ACTIONS[pick.item]?.cost||0));
+     run('play',{round,phase,move:{slot:round,boost,tactic:(round+i)%3,item,block}});
    }
    run('finish');
    assert.equal(s.duels,i+1);assert.ok(s.credits>coins);
+   assert.equal(s.division,1,'a promotion never silently enters a more expensive league');
    assert.equal(s.inbox.length,1);assert.ok(s.report.played.length===3);
    assert.throws(()=>run('finish'),RuleError);
    run('open',{topic:s.inbox[0].options?.[0]});
@@ -204,6 +209,58 @@ test('Veteran CPU rivals never exceed their level and use legal skill trees',()=
     const req=SKILLS.find(x=>x.id===skill).requires;
     if(req!==null)assert.ok(f.skills.includes(SKILLS[req].id));
    }
+  }
+ }
+});
+
+test('Booster shop uses server-side prices, exact rarity boundaries and common pity',()=>{
+ for(const [tier,cost,chance] of [[0,180,10],[1,320,20],[2,580,35]]){
+  for(const v of [chance/100-.00001,chance/100,.99]){
+   const s=start();
+   s.credits=cost;
+   act(s,{type:'buyPack',tier,topic:'fabric',price:0,rare:true,chance:100},db,()=>v);
+   assert.equal(s.pack.opened.length,8+2*tier);
+   assert.equal(s.pack.chance,chance);
+   assert.equal(s.pack.rare,v<chance/100);
+   assert.equal(s.cashbook.find(k=>k.reason==='pack').amount,-cost);
+   assert.ok(!Object.keys(s.cards).some(k=>Object.hasOwn(SPECIALS,k)));
+  }
+  const s=start();s.credits=cost-1;
+  assert.throws(()=>act(s,{type:'buyPack',tier,topic:'azure'},db),RuleError);
+  s.pity=4;s.credits+=1;
+  assert.equal(odds(s,'shop',tier),100);
+  act(s,{type:'buyPack',tier,topic:'azure'},db,high);
+  assert.equal(s.pack.rare,true);assert.equal(s.pity,0);
+ }
+ for(const tier of [-1,1.5,'1',null,false,7,{},[1]]){
+   const s=start();s.credits=1000;
+   assert.throws(()=>act(s,{type:'buyPack',tier,topic:'azure'},db),RuleError);
+   assert.equal(s.credits,1000);
+ }
+});
+
+test('Kit refills are theme-limited. Legend guarantees one MVP with a second independent roll. Neither spends pity.',()=>{
+ for(const topic of topicIds){
+  for(const [tier,cost,kind] of [[4,60,'item'],[5,60,'block'],[6,240,'product']]){
+    const s=start();s.credits=cost;s.pity=4;
+    assert.equal(odds(s,'shop',tier),0);
+    act(s,{type:'buyPack',tier,topic},db,high);
+    assert.equal(s.pack.rare,false);assert.equal(s.pity,4);
+    assert.equal(s.pack.opened.length,tier===6?3:4);
+    const ids=s.pack.opened.map(k=>k.id);
+    assert.equal(new Set(ids).size,ids.length);
+    assert.ok(s.pack.opened.every(x=>tier===6?x.type==='item':x.id.startsWith(kind+'-'+topic+'-')));
+    assert.equal(s.cashbook.find(x=>x.reason==='pack').amount,-cost);
+  }
+  for(const rng of [high,low]){
+    const s=start();s.credits=1200;s.pity=3;
+    act(s,{type:'buyPack',tier:3,topic},db,rng);
+    const ids=s.pack.opened.map(k=>k.id).filter(isMvp);
+    assert.equal(s.cashbook.find(x=>x.reason==='pack').amount,-1200);
+    assert.equal(s.pack.opened.length,16);assert.equal(s.pack.chance,100);
+    assert.equal(s.pity,3);assert.equal(ids.length,rng===low?2:1);
+    assert.equal(new Set(ids).size,ids.length);
+    assert.ok(ids.every(id=>db.people[id].topics.includes(topic)));
   }
  }
 });

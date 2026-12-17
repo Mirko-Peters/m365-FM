@@ -1,4 +1,4 @@
-import {battle,check,dice,play,settle,team,upgradeState,prepareBattle,reserve,refund} from './engine.js';
+import {battle,check,dice,play,settle,team,upgradeState,prepareBattle,reserve,refund,consumeAction} from './engine.js';
 import {awardBadges} from './public/goals.js';
 import {book,selected,canStake,leagueCost} from './public/firm.js';
 import {randomToken} from '../src/util.js';
@@ -145,8 +145,26 @@ export async function roomAction(d,u,a,r,db){
    check(a.round===game.rounds.length&&a.phase===game.phase&&!game.pending[side],'Dein Zug wurde schon gespeichert.');
    play(game,side,a.move);
    const expiry=seconds()+(game.rounds.length===3?7*86400:3600);
-   const commit=await d.prepare('UPDATE mvp_game_rooms SET rev=rev+1,data=?,expires=? WHERE code=? AND rev=? AND expires>?')
-     .bind(JSON.stringify(game),expiry,r.code,r.rev,seconds()).run();
+   const state=game.consumables&&a.phase!=='hero'?structuredClone(u.state):null;
+   let commit;
+   if(state&&consumeAction(state,a)){
+     // Charge the submitter even if a later move is abandoned. A stale
+     // room revision can never debit a second copy or reveal a hidden move.
+     game.debit=randomToken(12);
+     const [room,account]=await d.batch([
+       d.prepare(`UPDATE mvp_game_rooms SET rev=rev+1,data=?,expires=? WHERE code=? AND rev=? AND expires>?
+           AND EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND user_id=? AND rev=? AND json_extract(state,'$.room')=?)`)
+        .bind(JSON.stringify(game),expiry,r.code,r.rev,seconds(),u.pid,u.member.id,u.rev,r.code),
+       saveQuery(d,{...u,state},`AND EXISTS(SELECT 1 FROM mvp_game_rooms WHERE code=? AND rev=? AND json_extract(data,'$.debit')=?)`,
+        [r.code,r.rev+1,game.debit])
+     ]);
+     commit=room;
+     if(room.meta.changes){changed(account);u.rev++;u.state=state;}
+   }else{
+     delete game.debit;
+     commit=await d.prepare('UPDATE mvp_game_rooms SET rev=rev+1,data=?,expires=? WHERE code=? AND rev=? AND expires>?')
+      .bind(JSON.stringify(game),expiry,r.code,r.rev,seconds()).run();
+   }
    r=await loadRoom(d,r.code);
    if(commit.meta.changes){
      if(!r)throw new Conflict();

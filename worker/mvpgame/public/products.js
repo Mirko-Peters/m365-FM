@@ -3,6 +3,9 @@ export const GEAR=Object.create(null);
 export const CATEGORIES={cloud:'Azure-Kataloge',apps:'Microsoft-Tools',toys:'PowerToys',it:'Sysinternals',cli:'Azure CLI',sdk:'Azure SDK',arm:'Azure Resource Manager',azps:'Azure PowerShell',graph:'Microsoft Graph PowerShell',pac:'Power Platform CLI',win:'Windows CMD',gh:'GitHub CLI'};
 export const GEAR_LIMIT=10;
 export const GEAR_EFFECTS=['Tempo','Planung','Qualität','Erster Auftrag','Zweiter Auftrag','Letzter Auftrag','Ohne Boost','Volle Ladung','Item-Kombo','Fachbonus','Taktikkonter','Themenwechsel'];
+// Easy, player-controlled triggers give +1. More specific windows grant
+// +2. Full charge, item combos and counters require extra commitment.
+const LICENSE=[1,1,1,2,2,2,1,3,3,2,3,2];
 const hash=s=>{
  let n=2166136261;
  for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619)>>>0;
@@ -14,7 +17,7 @@ function register(name,topic,category,source,key='',language=''){
  const id=key||'svc-'+token.toString(36);
  if(GEAR[id])throw Error('Duplicate product ID '+id);
  const label=language?name+' · '+language:name;
- const p={id,name:label,product:label,topic,category,source,language,effect:token%12,
+ const p={id,name:label,product:label,topic,category,source,language,effect:token%12,license:LICENSE[token%12],
    short:token.toString(36).toUpperCase().padStart(7,'0'),hue:key?0:token%115-57,alt:Math.floor(token/12)%3};
  GEAR[id]=p;
  inventory.push(p);
@@ -40,7 +43,7 @@ export function productExtra(b,side,m,f,counter,different,combo){
  const p=GEAR[f.product||f.gear];
  if(!p)return 0;
  const n=b.rounds.length;
- return Number([m.tactic===0,m.tactic===1,m.tactic===2,n===0,n===1,n===2,m.boost===0,m.boost===3,combo,
+ return p.license*Number([m.tactic===0,m.tactic===1,m.tactic===2,n===0,n===1,n===2,m.boost===0,m.boost===3,combo,
    f.topics.includes(b.tasks[n]),counter,different][p.effect]);
 }
 

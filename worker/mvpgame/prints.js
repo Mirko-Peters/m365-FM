@@ -1,8 +1,10 @@
 // No save data, user names, access proofs or challenge metadata are read
 // when describing a card. Public links always show the same base edition.
+import {COLLECTIBLES} from './public/collectibles.js';
+import {relicCard} from './public/relics.js';
 import {HEROES} from './public/heroes.js';
 import {GEAR,gearArt,GEAR_EFFECTS,CATEGORIES} from './public/products.js';
-import {ACTIONS} from './public/tactics.js';
+import {ACTIONS,actionArt,useRule,useLabel} from './public/tactics.js';
 import {JUNK} from './public/junk.js';
 import {STAFF,T,lookup,basePower} from './public/world.js';
 import {SPECIALS,NETWORK,MIRKO,HOST,EVENT,FOLLOW,issuable} from './public/specials.js';
@@ -13,7 +15,7 @@ import {actionCard} from './public/arsenal.js';
 import {GUID,directory} from './directory.js';
 const blank={cards:{},items:{}};
 const prefix={item:'I',block:'B',junk:'404'};
-const labels=new Set(['Erfahrung','Training','Produkt','Ausrüstung','Block','Item','Bürokram','Kein Effekt','Verstärken','Blocken','EP','Stufe','Spezialist','Sidekick',...Object.values(T).map(x=>x.name)]);
+const labels=new Set(['Erfahrung','Training','Produkt','Ausrüstung','Block','Item','Bürokram','Kein Effekt','Einmalig','Dauerhaft','Verstärken','Blocken','EP','Stufe','Spezialist','Sidekick',...Object.values(T).map(x=>x.name)]);
 function staticAttrs(html,t){
  return html.replace(/>([^<>]+)</g,(all,v)=>{
    const key=v.trim().replace(/^\+\d+ | \+?\d+$/g,'');
@@ -22,12 +24,17 @@ function staticAttrs(html,t){
  }).replace('title="Stärke"','title="'+t('Stärke').replaceAll('"','&quot;')+'"');
 }
 export function printInfo(db,id,t,face=true){
+ if(Object.hasOwn(COLLECTIBLES,id)){
+    const x=COLLECTIBLES[id];
+    return {id,kind:t('Eventkarte'),name:t(x.name),category:x.edition,serial:x.serial,points:'+1',tint:x.tint,frame:x.frame,art:['relic',x.art],
+      info:t(x.entry),perk:t(x.perk),rule:t(x.rule),cta:x.hash,face:face?relicCard(id,t,null):''};
+ }
  const item=GEAR[id],act=ACTIONS[id]||(Object.hasOwn(JUNK,id)?JUNK[id]:null);
  if(item){
    const theme=T[item.topic];
    return {id,topic:theme.id,tint:theme.accent,name:item.name,kind:t('Produkt'),category:t(CATEGORIES[item.category]),serial:item.short,
     info:t('+1 Stärke je Stufe. Je ein weiterer Punkt, wenn das Thema zur Karte oder zum Auftrag passt.'),
-    perk:t('Lizenz')+' +1',rule:t(GEAR_EFFECTS[item.effect]),art:gearArt(item,theme.art),frame:'hardware',points:'+1',cta:'?topic='+theme.id,
+    perk:t('Lizenz')+' +'+item.license,rule:t(GEAR_EFFECTS[item.effect]),art:gearArt(item,theme.art),frame:'hardware',points:'+1',cta:'?topic='+theme.id,
     face:face?staticAttrs(itemCard(blank,id,'',true),t):''};
  }
  if(act){
@@ -35,8 +42,8 @@ export function printInfo(db,id,t,face=true){
    const kind=t(({item:'Item',block:'Block',junk:'Bürokram'})[k]),name=t(act.name);
    return {id,name,topic:act.topic,tint:theme?.accent||'#ffbf76',kind,category:junk?t('Kein Effekt'):t(k==='item'?'Verstärken':'Blocken'),
      serial:prefix[k]+' · '+String(act.number).padStart(3,'0'),info:t(junk?'Hat exakt null Einfluss auf dein Duell. Sieht dafür im Regal gut aus.':act.text),
-     perk:junk?t('Recyceln'):t('Energie')+' · '+act.cost,rule:t(junk?'Drei doppelte Karten ergeben eine neue Aktionskarte. Das erste Exemplar bleibt im Regal.':'Einmal pro Duell. Die Karte bleibt in deiner Sammlung.'),
-     art:[act.sheet,act.art],points:junk?'0':String(act.cost),frame:act.sheet,cta:theme?'?topic='+theme.id:'',
+     perk:junk?t('Recyceln'):t(useLabel(act))+' · '+act.price+' C',rule:t(junk?'Drei doppelte Karten ergeben eine neue Aktionskarte. Das erste Exemplar bleibt im Regal.':useRule(act)),
+     art:actionArt(act),points:junk?'0':String(act.cost),frame:act.sheet,cta:theme?'?topic='+theme.id:'',
      face:face?staticAttrs(actionCard(id,{sample:true,name}),t):''};
  }
  if(id==='training'){

@@ -16,6 +16,7 @@ const langs=[...locales,'x-default'];
 export const altLinks=(tag='link',section='')=>langs.map(l=>`<${tag} rel="alternate" hreflang="${l}" href="${url(l==='x-default'?'en':l)}${section}" />`).join('\n');
 export const robots=`User-agent: *
 Allow: /
+Disallow: /visit/
 Disallow: /portrait/
 Disallow: /hero/
 Disallow: /directory
@@ -137,6 +138,8 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 // One entry per shipped player-facing release, newest first. The localized
 // changelog, direct links and metadata share these stable slugs.
 export const releases=[
+ ['supplies','2026-12-17','0.6','ShoppingBag','shopRelease','play/#packs'],
+ ['events','2026-12-17','0.5','Gift','eventRelease','play/#treff'],
  ['squad','2026-12-17','0.4','UsersRound','teamRelease',''],
  ['sharing','2026-12-17','0.3','Share2','socialRelease','card/special-link/'],
  ['league','2026-12-17','0.2','Gamepad2','leagueRelease','#rules'],

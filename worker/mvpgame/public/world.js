@@ -107,14 +107,30 @@ export const energyLeft=(battle,i)=>battle.rounds.reduce((v,r)=>Math.min(5,v-r.c
 export const hasPlayed=(battle,i,slot)=>battle.rounds.some(r=>r.moves[i].slot===slot)&&!revive(battle,i,slot);
 export const duo=(i,j)=>((i+1)%3)===j;
 export const squadSize=4;
-export const TICKET=180;
+export const SHOP_PACKS=[
+ {label:'Standard',price:180,chance:10,count:8,art:'Package'},
+ {label:'Silber',price:320,chance:20,count:10,art:'Star'},
+ {label:'Gold',price:580,chance:35,count:12,art:'Trophy'},
+ {label:'Legende',price:1200,chance:100,count:16,second:50,art:'Crown'},
+ {label:'Nur Items',price:60,chance:0,count:4,only:'item',art:'Zap'},
+ {label:'Nur Blocks',price:60,chance:0,count:4,only:'block',art:'ShieldCheck'},
+ {label:'Nur Produkte',price:240,chance:0,count:3,only:'product',art:'Package'}
+];
+export const TICKET=SHOP_PACKS[0].price;
 export const PRODUCT_PRICE=[100,160,240,360,540,810,1220,1830,2750,4120];
+export function productPrice(id,grade=0){
+ const amount=PRODUCT_PRICE[grade],p=GEAR[id];
+ if(!amount||!p)return 0;
+ return 5*Math.round(amount*(100+40*(p.license-1))/500);
+}
 export const CREDIT_PRICE=90;
 export const isHuman=mode=>mode==='room';
 export const CHANCE={starter:100,bonus:10,shop:10,cpu:10,room:20};
 export const QUALITY=['Standard','Silber','Gold'];
 export function odds(s,kind,tier=0){
+ if(kind==='shop'&&SHOP_PACKS[tier]?.only)return 0;
  if(s.pity>=4||kind==='starter')return 100;
+ if(kind==='shop')return SHOP_PACKS[tier]?.chance??SHOP_PACKS[0].chance;
  return (CHANCE[kind]||10)+tier*(isHuman(kind)?10:5);
 }
 export const BOTS=['Stack Attack','Inbox Inferno','Robo Consulting'];

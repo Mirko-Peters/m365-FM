@@ -1,16 +1,19 @@
+import {relicInfo,relicCard} from './relics.js';
+import {COLLECTIBLES} from './collectibles.js';
+import {packDetails} from './shop-packs.js';
 import {leagues,pitch} from './enterprise.js';
 import {gearArt,GEAR,CATEGORIES,GEAR_LIST,GEAR_EFFECTS,productGroup,documentation} from './products.js';
 import {sources} from './product-data.js';
 import {quirk} from './quirks.js';
 import {shareButtons} from './share.js';
-import {ACTIONS} from './tactics.js';
+import {ACTIONS,signatureHint} from './tactics.js';
 import {JUNK} from './junk.js';
 import {effectDetail,swapAction} from './arsenal.js';
 import {evidence,verify} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang,LANGS,game,home} from './lang.js';
 import {btn,ib,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo,xp} from './view.js';
-import {TOPICS,T,lookup,level,fusion,MAX_XP,XP_MARKS,available,SKILLS,PATHS,TICKET,PRODUCT_PRICE,odds,TACTICS,prizes,STAFF} from './world.js';
+import {TOPICS,T,lookup,level,fusion,MAX_XP,XP_MARKS,available,SKILLS,PATHS,productPrice,odds,TACTICS,prizes,STAFF} from './world.js';
 import {achievements,projects,metrics,isMvp} from './goals.js';
 import {SPECIALS,EVENT,NETWORK} from './specials.js';
 import {medal,insignia} from './screens.js';
@@ -38,7 +41,7 @@ function skillTree(c,ui){
     <div class="talent-foot"><span>${I('Gem',16)} <span>Holo ab Stufe 5 (+1), Legende ab Stufe 10 (+2).</span></span>${c.skills.length?btn('respec',I('RotateCcw',14)+'<span>Neu verteilen</span>','small-link'):''}</div>
    </div>`;
 }
-const ability=id=>`<div class="habit-box"><b>${I('Sparkles',16)} ${esc(tr(quirk(id)[0]))}</b><span>${quirk(id)[1]}</span></div>`;
+const ability=id=>`<div class="habit-box"><b>${I('Sparkles',16)} ${esc(tr(quirk(id)[0]))}</b><span>${quirk(id)[1]}</span>${signatureHint(id,tr)?'<small>'+esc(signatureHint(id,tr))+'</small>':''}</div>`;
 function detail({s,db,ui},id){
  const c=s.cards[id],p=lookup(db,id,c?.topic),busy=!!(s.pack||s.room||s.battle||s.report);
  const spec=SPECIALS[id];
@@ -76,14 +79,14 @@ function detail({s,db,ui},id){
    </div></div>`,'wide');
 }
 function product({s,db},id){
- const t=GEAR[id],grade=s.items[id]||0,price=PRODUCT_PRICE[grade];
+ const t=GEAR[id],grade=s.items[id]||0,price=productPrice(id,grade);
  const owner=Object.keys(s.cards).find(k=>s.cards[k].gear===id);
  const editable=s.starter&&!s.battle&&!s.pack&&!s.room&&!s.report;
  return shell(esc(t.product),`<div class="detail-view item-detail">
    <div class="detail-left">${itemCard(s,id,'',true)}${shareButtons(id)}</div>
    <div><h3><span>Stufe</span> <bdi dir="ltr">${grade} / 10</bdi></h3>
    <p>+1 Stärke je Stufe. Je ein weiterer Punkt, wenn das Thema zur Karte oder zum Auftrag passt.</p>${tag(t.topic)}
-   <div class="habit-box"><b>${I('Zap',17)} <span>Lizenz</span> +1</b><span>${GEAR_EFFECTS[t.effect]}</span></div>
+   <div class="habit-box"><b>${I('Zap',17)} <span>Lizenz</span> +${t.license}</b><span>${GEAR_EFFECTS[t.effect]}</span></div>
    <p>${ext(documentation(t),CATEGORIES[t.category])}</p>
    ${price?'<p><span>Produktbonus</span> <bdi dir="ltr">+'+grade+' → +'+(grade+1)+'</bdi></p>':'<p>Maximal</p>'}
    <small>Die Liga begrenzt die wirksame Produktstufe.</small>
@@ -132,6 +135,8 @@ export function dialog(ctx,m){
     btn('back',I('ChevronLeft',17)+'<span>Zurück</span>','small-link')+'</div>');
  }
  case 'help':case 'duelHelp':return shell('Spielregeln',help(),'medium');
+ case 'relic':return shell(COLLECTIBLES[id].edition,relicInfo(ctx,id),'medium');
+ case 'zoomEvent':return shell(esc(tr(COLLECTIBLES[id].name)),'<div class="zoomed">'+relicCard(id,tr,'back')+'</div>');
  case 'proof':return shell(SPECIALS[id].edition,evidence(ctx,m),'medium');
  case 'verify':return shell('Kennung prüfen',verify(),'medium');
  case 'company':return shell('Firma umbenennen',`<form data-form="rename" class="form"><label for="company">Firmenname</label>
@@ -151,13 +156,7 @@ export function dialog(ctx,m){
    }).join('')}</div><div class="btn-row">${c.gear?btn('equip','Ablegen','btn',''):''}${btn('nav','Zum Shop','btn','shop')}</div>`);
  }
  case 'equipTo':return shell(esc(GEAR[id].product), '<p>Wem gibst du dieses Produkt?</p>'+rows(s,db,Object.keys(s.cards),'assign'));
- case 'packInfo':return shell(T[id].name,`<div class="detail-view item-detail"><div class="detail-left"><div class="detail-foil">${foil(T[id])}</div></div><div>
-    <h3>${odds(s,'shop')} % <span>MVP-Chance</span></h3>
-    <p>Zwei Spezialisten, ein Produkt, ein Training, drei Aktionskarten und eine Überraschung.</p>
-    <p><span>Booster ohne MVP</span> · <bdi dir="ltr">${s.pity} / 4</bdi></p>
-    ${!s.starter?btn('nav','Starter wählen','btn primary','game'):btn('buyPack','<span>Kaufen</span> · '+coin(TICKET),'btn primary',id,(!s.inbox.length&&!s.pack&&!s.battle&&!s.room&&s.credits>=TICKET)?'':'disabled')}
-    ${s.starter&&s.credits<TICKET?'<small>Dir fehlen noch Credits. Spiele ein Duell.</small>':''}
-   </div></div>`,'medium');
+ case 'packInfo':return shell(T[id].name,packDetails(s,id,ui.tier),'medium');
  case 'stats':return shell('Deine Firma',`<div class="company-stats">${[['Duelle',s.duels],['Siege',s.wins],['Remis',s.draws],['Beste Serie',s.best],['PvP',s.human],['Booster',s.packs],['Großprojekte',Object.keys(s.projects).length],['Abzeichen',Object.keys(s.badges).length]]
     .map(([key,n])=>'<span><span>'+key+'</span><b>'+fmt(n)+'</b></span>').join('')}</div><p><span>Booster ohne MVP</span> · <bdi dir="ltr">${s.pity} / 4</bdi></p><p>Nach vier Boostern ohne MVP ist die nächste seltene Karte garantiert.</p>`);
  case 'badge':{
@@ -197,11 +196,12 @@ export function dialog(ctx,m){
     ${ability(f.id)}${f.skills.map(k=>'<div class="node active">'+SKILLS.find(x=>x.id===k).text+'</div>').join('')}</div>`);
  }
  case 'leave':return shell('Duell verlassen?',`<p>Beim Abbruch nach dem Start verlierst du Vorbereitung und Einsatz. Ein wartender Raum wird vollständig erstattet.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
- case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
+ case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><p>Bereits abgeholte Eventprämien kannst du nicht erneut erhalten.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
  case 'privacy':return shell('Datenschutz',`<div class="rules">
    <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Zwei geschützte Cookies bestätigen deine M365.FM-Sitzung und die Anmeldung im Spiel.</p>
    <p>Mit Login wird die Sammlung mit deinem M365.FM-Konto verknüpft. Im Privatduell sieht die andere Firma deinen Firmennamen und dein Team. Abgeschlossene Räume verfallen nach sieben Tagen.</p>
    <p>Die Sonderkartenprüfung speichert eine persönliche Kennung und die Bestätigung. Beim freiwilligen Session-Abgleich verwenden wir die bestätigte E-Mail und speichern geschützte Prüfsummen für bis zu 180 Tage nach der Session. Das Spiel liest weder Chats noch Kontaktlisten. Den Spielstand kannst du im Konto löschen.</p>
+   <p>Für Eventkarten speichern wir den Aufruf aus dem Spiel oder einen geschützten Anmeldenachweis. Der Nachweis zur M365Con verfällt nach der Aktion. Ein Einlösevermerk bleibt bis zur Kontolöschung.</p>
    <p>Beim freiwilligen Follower-Abgleich nutzt das Spiel die Kennung deines verbundenen LinkedIn-Kontos. Bestätigte Einträge werden als geschützte Prüfsumme bis zu sieben Tage abgeglichen.</p>
    <p>Bei aktivem Push speichern wir die Geräteadresse und Schlüssel für verschlüsselte Nachrichten. Abschalten, Abmelden oder 90 Tage Inaktivität entfernen die Registrierung.</p>
    <p>Ton, Bewegung und markierte Projekte werden in diesem Browser gespeichert.</p>${ext('https://www.m365.fm/datenschutz/','Datenschutz bei M365.FM')}</div>`);
