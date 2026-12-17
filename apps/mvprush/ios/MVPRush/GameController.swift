@@ -56,8 +56,9 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     init(entry: URL?) {
         current = RushLinks.entry(entry) ?? RushLinks.play(Self.lastLanguage)
         let config = WKWebViewConfiguration()
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
         config.applicationNameForUserAgent =
-            "MvpRushNative/13" + (PushCenter.shared.isReady ? " MvpRushFCM/1" : "")
+            "MvpRushNative/\(build)" + (PushCenter.shared.isReady ? " MvpRushFCM/1" : "")
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         config.userContentController.add(GameFeedback(), name: "rushFeedback")
         config.allowsInlineMediaPlayback = true

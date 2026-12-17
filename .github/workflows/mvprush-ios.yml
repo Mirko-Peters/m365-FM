@@ -40,10 +40,13 @@ jobs:
           test -f "$app/PrivacyInfo.xcprivacy"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/MVPRush-Simulator.zip"
       - name: Launch the signed-out game on a clean iPhone simulator
+        timeout-minutes: 10
         run: |
           set -euo pipefail
           device=$(xcrun simctl list -j devices available | python3 -c 'import json,sys; print(next(d["udid"] for r,g in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if ".iOS-" in r for d in g if d["name"].startswith("iPhone")))')
+          echo 'Booting simulator'
           xcrun simctl bootstatus "$device" -b
+          echo 'Simulator is ready'
           xcrun simctl install "$device" "$RUNNER_TEMP/preview/Build/Products/Debug-iphonesimulator/MVPRushPreview.app"
           xcrun simctl launch "$device" fm.m365.mvprush -AppleLanguages "(de)" -AppleLocale de_DE
           python3 - "$device" <<'PY'

@@ -112,7 +112,8 @@ public final class GameActivity extends ComponentActivity {
     settings.setGeolocationEnabled(false);
     settings.setUserAgentString(
         settings.getUserAgentString()
-            + " MvpRushNative/13"
+            + " MvpRushNative/"
+            + BuildConfig.VERSION_CODE
             + (BuildConfig.HAS_FCM ? " MvpRushFCM/1" : ""));
     CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
     web.setWebViewClient(
@@ -153,6 +154,7 @@ public final class GameActivity extends ComponentActivity {
             if (!RushLinks.inside(url) || failed) return;
             retried = false;
             cover.setVisibility(View.GONE);
+            if (BuildConfig.DEBUG) Log.i("MvpRushScreen", "Main frame ready");
             if (RushApi.session() == null) push.sessionCleared();
             else push.resume();
           }

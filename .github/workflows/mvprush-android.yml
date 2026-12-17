@@ -51,7 +51,8 @@ jobs:
           emulator="$ANDROID_HOME/emulator/emulator"
           "$emulator" -list-avds
           "$emulator" -accel-check
-          "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader -feature -Vulkan -cores 2 -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          ulimit -c 0
+          "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu off -feature -Vulkan -cores 2 -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           trap 'timeout -k 2s 8s adb emu kill || true' EXIT
           ready=false
@@ -65,13 +66,15 @@ jobs:
             exit 1
           fi
           echo 'Android booted'
+          timeout 20s adb shell wm size 720x1600
+          timeout 20s adb shell wm density 300
           timeout 20s adb shell input keyevent 82
-          timeout 25s adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
+          timeout 30s adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
           echo 'Installing the preview'
           timeout 75s adb install app/build/outputs/apk/preview/debug/app-preview-debug.apk
           echo 'Checking public screens'
           if ! timeout -k 5s 330s python3 -u ../tests/AndroidScreen.py; then
-            timeout 15s adb logcat -d -s MvpRushScreen:I | grep -Eo 'Main frame status -?[0-9]+' | tail -10 || true
+            timeout -k 2s 15s adb logcat -d -s MvpRushScreen:I | grep -Eo 'Main frame status -?[0-9]+' | tail -10 || true
             grep -Ei 'error|fail|unsupported|fatal|panic|segmentation' "$RUNNER_TEMP/emulator.log" | grep -Eiv 'key|auth|token|Bearer|private' | tail -12 || true
             exit 1
           fi
