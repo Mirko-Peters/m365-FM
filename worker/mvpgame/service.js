@@ -6,59 +6,48 @@ import {directory,GUID,listing,PHOTO,refresh} from './directory.js';
 import {SPECIALS} from './public/specials.js';
 import {awardBadges} from './public/goals.js';
 import {proof,proofList,specialActions} from './rewards.js';
-import {isAdmin,readSession,cookie,randomToken,sha256hex} from '../src/util.js';
+import {isAdmin,cookie,sha256hex} from '../src/util.js';
+import {origin,providersForGame,memberSession,clearGameLogin} from './login.js';
 
 const seconds=()=>Math.floor(Date.now()/1000);
 const guestCookie='__Host-mvprush';
-export const origin=env=>env.MVP_GAME_SITE==='https://mvpgame.m365.fm'?env.MVP_GAME_SITE:'';
 const roomKey=()=>Array.from({length:6},()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(dice()*32)]).join('');
 const json=(value,headers,status=200)=>Response.json(value,{status,headers});
 const noIndex={'x-robots-tag':'noindex, nofollow, noarchive','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const noCache={...noIndex,'cache-control':'private, no-store'};
-const tokenCookie=(token,max)=>cookie(guestCookie,token,max);
 class Conflict extends Error {}
 function changed(x){if(!x?.meta?.changes)throw new Conflict();}
 async function rate(env,key){
   if(!env.RL_GAME)return true;
   return (await env.RL_GAME.limit({key})).success;
 }
-const playerById=(d,pid)=>d.prepare('SELECT * FROM mvp_game_players WHERE pid=? AND user_id IS NULL').bind(pid).first();
 async function account(env,request,headers){
-  const d=env.DB;
-  const uid=await readSession(env,request);
-  const member=uid?await d.prepare('SELECT id,name,provider,sub,role FROM users WHERE id=? AND banned=0 AND merged_into IS NULL').bind(uid).first():null;
+  const session=await memberSession(env,request);
+  if(!session)return null;
+  const d=env.DB,uid=session.uid;
+  const member=await d.prepare('SELECT id,name,provider,sub,role FROM users WHERE id=? AND banned=0 AND merged_into IS NULL').bind(uid).first();
+  if(!member)return null;
   const token=/(?:^|;\s*)__Host-mvprush=([A-Za-z0-9_-]{32})(?:;|$)/.exec(request.headers.get('cookie')||'')?.[1];
-  let pid,record;
-  if(member){
+  let record=await d.prepare('SELECT * FROM mvp_game_players WHERE user_id=?').bind(uid).first();
+  // Only the initial release issued guest saves. A pre-existing token can
+  // migrate a save exactly once, after OAuth and only into an empty account.
+  if(!record&&token){
+    const guest='g:'+await sha256hex(token);
+    await d.prepare('UPDATE OR IGNORE mvp_game_players SET user_id=?,rev=rev+1,touched=? WHERE pid=? AND user_id IS NULL AND touched>=?')
+      .bind(uid,seconds(),guest,seconds()-30*86400).run();
     record=await d.prepare('SELECT * FROM mvp_game_players WHERE user_id=?').bind(uid).first();
-    // An existing account always wins. On its first visit bind the anonymous
-    // save to that account, invalidating guest access to it in the same write.
-    if(!record&&token){
-      const guest='g:'+await sha256hex(token);
-      const old=await playerById(d,guest);
-      if(old){
-        const merged=await d.prepare('UPDATE OR IGNORE mvp_game_players SET user_id=?,rev=rev+1,touched=? WHERE pid=? AND user_id IS NULL')
-          .bind(uid,seconds(),guest).run();
-        record=await d.prepare('SELECT * FROM mvp_game_players WHERE user_id=?').bind(uid).first();
-        if(merged.meta.changes)headers.append('set-cookie',tokenCookie('',0));
-      }
-    }
-    pid=record?.pid||'u:'+await sha256hex('mvprush/account/'+uid);
-  }else{
-    const key=token||randomToken(24);
-    pid='g:'+await sha256hex(key);
-    record=token?await playerById(d,pid):null;
-    if(!token||request.method==='POST')headers.append('set-cookie',tokenCookie(key,30*86400));
   }
-  const scope=(await sha256hex('ui/'+pid+'/'+(member?.id||0))).slice(0,20);
-  return {pid,member,admin:!!member&&isAdmin(env,member),scope,rev:record?.rev||0,state:record?JSON.parse(record.state):fresh()};
+  if(token)headers.append('set-cookie',cookie(guestCookie,'',0));
+  const pid=record?.pid||'u:'+await sha256hex('mvprush/account/'+uid);
+  const scope=(await sha256hex('ui/'+pid+'/'+uid)).slice(0,20);
+  return {pid,member,admin:isAdmin(env,member),scope,rev:record?.rev||0,state:record?JSON.parse(record.state):fresh()};
 }
 function saveQuery(d,u,extra='',values=[]){
   const state=JSON.stringify(u.state);
   if(!u.rev)return d.prepare('INSERT OR IGNORE INTO mvp_game_players(pid,user_id,rev,state,touched) VALUES(?,?,1,?,?)')
-    .bind(u.pid,u.member?.id||null,state,seconds());
+    .bind(u.pid,u.member.id,state,seconds());
   return d.prepare('UPDATE mvp_game_players SET state=?,rev=rev+1,touched=? WHERE pid=? AND rev=? AND user_id IS ? '+extra)
-    .bind(state,seconds(),u.pid,u.rev,u.member?.id||null,...values);
+    .bind(state,seconds(),u.pid,u.rev,u.member.id,...values);
 }
 async function loadRoom(d,code){
   const r=await d.prepare('SELECT * FROM mvp_game_rooms WHERE code=? AND expires>?').bind(code,seconds()).first();
@@ -154,7 +143,7 @@ function view(u,r,db,providers){
   }
   const ids=new Set([...Object.keys(s.cards),s.wish?.id]);
   for(const t of s.battle?.teams||[])for(const c of t.cards)ids.add(c.id);
-  return {state:s,admin:u.admin,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member?.name||null,
+  return {state:s,admin:u.admin,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
     unavailable:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]).map(p=>p.id),
     noPhoto:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]?.photo).map(p=>p.id),
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
@@ -183,6 +172,10 @@ export async function playAPI(env,request,providers){
     }
     const d=env.DB;
     const u=await account(env,request,headers);
+    if(!u){
+      const login={loginRequired:true,providers:providersForGame.filter(k=>providers.includes(k))};
+      return action?send({...login,error:'Melde dich zuerst mit M365.FM an.'},401):send(login,200);
+    }
     const query=new URL(request.url).searchParams;
     let r=await activeRoom(d,u);
     if(!action&&r&&query.get('watch')===r.code&&Number(query.get('version'))===r.rev&&query.get('scope')===u.scope)
@@ -193,15 +186,15 @@ export async function playAPI(env,request,providers){
     if(action){
       if(u.rev!==action.rev||u.scope!==action.scope)return send({error:'Spielstand aktualisiert.',current:view(u,r,db,providers)},409);
       if(action.type==='logout'){
-        check(u.member,'Du bist bereits als Gast unterwegs.');
         headers.append('set-cookie',cookie('m365s','',0));
+        headers.append('set-cookie',clearGameLogin());
         return send({logout:true});
       }
       if(action.type==='reset'){
         check(!u.state.room,'Verlasse zuerst das Duell.');
         // A stale tab must not erase the proofs of a newer save. All
         // predicates see the same transaction, including a proof-only account.
-        const uid=u.member?.id||null;
+        const uid=u.member.id;
         const batch=[];
         if(uid){
           for(const [table,column] of [['mvp_game_proofs','user_id'],['mvp_game_attendance','claimed_by']]){
@@ -221,7 +214,6 @@ export async function playAPI(env,request,providers){
           const writes=await d.batch(batch);
           if(u.rev)changed(writes.at(-1));
         }
-        if(!u.member)headers.append('set-cookie',tokenCookie('',0));
         return send({reset:true});
       }
       if(specialActions.includes(action.type)){

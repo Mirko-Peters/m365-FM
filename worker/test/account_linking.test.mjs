@@ -517,3 +517,32 @@ test("KI-Token (MCP) duerfen Anmeldungen weder lesen noch aendern", async () => 
   assert.ok(!/identities|merge/.test(text), "kein MCP-Tool fuer Anmeldungen oder Zusammenfuehren");
   assert.ok(uid > 0);
 });
+
+test("MVP Rush issues a game proof only on a game callback via LinkedIn, GitHub or Google", async (t) => {
+  const { db, raw } = await d1();
+  t.after(() => raw.close());
+  const game = "https://mvpgame.m365.fm", env = { ...ENV, MVP_GAME_SITE: game, DB: db };
+  const { memberSession } = await import("../mvpgame/login.js");
+  for (const [target, code] of [[game + "/de/play/", "li-anna"], [game + "/play/", "gh-anna"],
+    [game + "/ar/play/", "go-anna"], [RET, "go-anna"], [RET, "ms-anna"]]) {
+    const provider = providerOf(code);
+    const begin = await W.fetch(new Request(API + "/auth/login/" + provider + "?return=" + encodeURIComponent(target)), env);
+    assert.equal(begin.status, 302);
+    const state = new URL(begin.headers.get("location")).searchParams.get("state");
+    const callback = await W.fetch(new Request(API + "/auth/callback/" + provider + "?code=" + code + "&state=" + state,
+      { headers: { cookie: "m365o=" + cookieOf(begin, "m365o") } }), env);
+    assert.equal(callback.status, 302);
+    assert.equal(callback.headers.get("location"), target);
+    const proof = cookieOf(callback, "__Host-mvp-login");
+    const session = cookieOf(callback, "m365s");
+    assert.ok(session);
+    if (target === RET) {
+      assert.equal(proof, null);
+    } else {
+      assert.ok(proof.startsWith(provider + "."));
+      const cookie = "m365s=" + session + "; __Host-mvp-login=" + proof;
+      const req = new Request(API + "/api/mvpgame", { headers: { origin: game, cookie } });
+      assert.deepEqual(await memberSession(env, req), { uid: uidOf(session), provider });
+    }
+  }
+});

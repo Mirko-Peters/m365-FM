@@ -1,5 +1,6 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
-import { gameSite, playAPI, origin as gameOrigin, maintain as maintainGame } from "../mvpgame/service.js";
+import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
+import { origin as gameOrigin, providersForGame, gameLogin } from "../mvpgame/login.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -203,6 +204,7 @@ async function auth(env, request, url, path) {
   const back = (ret, k, v) => { const t = new URL(ret); t.searchParams.set(k, v); return new Response(null, { status: 302, headers: { location: t.href, "set-cookie": cookie("m365o", "", 0), "cache-control": "no-store" } }); };
   if (m[1] === "login") {
     const ret = safeReturn(env, url.searchParams.get("return") || env.SITE);
+    if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env) && !providersForGame.includes(m[2])) return html("<p>This sign-in provider is unavailable for MVP Rush.</p>", 403);
     if (url.searchParams.get("purpose") === "certmail") {   // nur E-Mail holen, die normale Anmeldung (Scopes, Ablauf) bleibt unberuehrt
       const ci = await certMailIntent(env, request, m[2], url.searchParams.get("path"));
       if (ci.error) return back(ret, "certmail", ci.error);
@@ -268,7 +270,11 @@ async function auth(env, request, url, path) {
       h.set("location", target.href);
     }
   }
-  h.append("set-cookie", cookie("m365s", await makeSession(env, u.id), 5184000));
+  const session = await makeSession(env, u.id);
+  h.append("set-cookie", cookie("m365s", session, 5184000));
+  if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env) && providersForGame.includes(m[2])) {
+    h.append("set-cookie", await gameLogin(env, m[2], session));
+  }
   h.append("set-cookie", cookie("m365o", "", 0));
   return new Response(null, { status: 302, headers: h });
 }
@@ -663,7 +669,7 @@ const handlers = {
       // Game-only host and credential boundary. No access to other community API routes.
       if (url.origin === gameOrigin(env)) return await gameSite(env, request, ctx);
       if (url.origin === env.API && path === "/api/mvpgame" && gameOrigin(env)) {
-        const providers = Object.keys(PROVIDERS).filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+        const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
         return await playAPI(env, request, providers);
       }
       // Kurzlink-Domain (GO_BASE, c.m365.fm): nur /<code> zaehlt und leitet weiter; sonst nichts (keine API, kein Login, keine Cookies).

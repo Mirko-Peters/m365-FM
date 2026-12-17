@@ -1080,8 +1080,8 @@ dialog{overflow-x:hidden}
  .in-battle .balance{display:none}
 }
 @media(max-width:550px){
- .top-inner nav{gap:4px;grid-template-columns:1fr 1.15fr 1fr .87fr}
- .nav-link{padding-inline:1px;font-size:12px;gap:4px}
+ .top-inner nav{gap:4px;grid-template-columns:repeat(4,auto)}
+ .nav-link{padding-inline:1px;font-size:12px;gap:4px;white-space:nowrap}
  .utilities:has(.balance) .lang-switch .icon{display:none}
  .utilities{gap:1px}
  .brand{width:109px}
@@ -1452,3 +1452,43 @@ html[dir=rtl] :is(.boost .option,.count,.card-count,.counter-hint strong,.move-t
 html[dir=rtl] .scoreboard{direction:ltr}
 html[dir=rtl] :is(.scoreboard .user-text,.played-card .user-text){unicode-bidi:plaintext}
 html[dir=rtl] .hand-notice{display:inline-flex}
+
+/* Sign-in and themed invitation */
+.sign-in .top-inner{display:flex;justify-content:space-between;gap:12px}
+.sign-in .topbar{height:clamp(62px,9vh,80px)}
+.entry-page{flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);width:min(1150px,92vw);gap:2%;margin:auto;padding:42px 0 54px}
+.entry-art{isolation:isolate;position:relative;display:flex;justify-content:center;align-items:center;min-width:0}
+.entry-art:before{content:"";position:absolute;z-index:-1;inset:-17% -12%;background:repeating-conic-gradient(from 1deg,#21f2fe3d 0 4deg,transparent 4.1deg 11deg),radial-gradient(ellipse,#08c9fa7a,transparent 72%);mask-image:radial-gradient(ellipse,#0009,transparent 73%)}
+.entry-art img{display:block;width:min(103%,68vh);height:auto;filter:drop-shadow(0 14px 24px #0205237d)}
+.entry-edition{width:min(65%,38vh);max-width:336px;transform:rotate(-6deg);filter:drop-shadow(0 12px 24px #03051f)}
+.entry-foil{width:min(44%,34vh);aspect-ratio:1/1.45;position:relative;transform:rotate(-9deg);filter:drop-shadow(0 16px 26px #03051f)}
+.entry-foil .wrapper{position:absolute;inset:0}
+.entry-box{width:100%;max-width:463px;justify-self:center;background:linear-gradient(155deg,#203579fb,#0e1b48fa 53%,#080f2ffa);padding:clamp(24px,3.1vw,45px);border:2px solid #6089ef;border-radius:21px;box-shadow:0 0 0 4px var(--ink),0 8px var(--ink),0 19px 48px #02041d96;position:relative}
+.entry-box .headline{font-size:clamp(45px,5.2vw,73px);line-height:1.14;color:#fff;letter-spacing:1.5px;margin:12px 0 9px}
+.entry-box p{font-size:clamp(15px,1.25vw,17px);line-height:1.45;color:#cfdeff;text-wrap:pretty}
+.entry-links{display:grid;gap:13px;margin:25px 0 20px}
+.entry-links .login-choice{min-height:54px;gap:16px;border:2px solid #060921;box-shadow:0 3px #060921;border-radius:11px;font-size:17px;line-height:1.25;color:white;padding:12px 18px;transition:transform .2s,box-shadow .2s}
+.entry-links .login-choice:hover{transform:translateY(-2px);box-shadow:0 4px var(--ink),0 0 0 2px var(--aqua)}
+.entry-links .login-choice:active{transform:translateY(2px)}
+.entry-links .login-choice b{display:grid;place-items:center;min-width:26px}
+.entry-links .auth-linkedin{background:#0968bf}
+.in-logo{display:block;border-radius:3px;width:23px;height:23px;background:#fff;color:#0968bf;font:1000 21px/25px Arial,sans-serif;text-align:center;direction:ltr}
+.entry-links .auth-github{background:#222737;border-color:#4c5570}
+.entry-links .auth-google{background:white;color:#172035}
+.entry-back{display:inline-flex;gap:5px;align-items:center;font-size:15px;font-weight:900;color:var(--faint)}
+.entry-back:hover{color:white}
+html[dir=rtl] .entry-back svg{transform:scaleX(-1)}
+html:is(:lang(uk),:lang(ru)) .entry-box .headline{font-size:clamp(36px,4.5vw,60px)}
+@media(max-width:730px){
+ .entry-page{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 0 32px;gap:0}
+ .entry-art{height:clamp(113px,22svh,230px);width:100%}
+ .entry-art img{width:auto;height:130%;position:absolute;top:-14%}
+ .entry-edition{width:auto;height:115%;aspect-ratio:63/88}
+ .entry-foil{width:auto;height:116%}
+ .entry-box{max-width:406px;padding:20px 24px 16px;border-radius:16px}
+ .entry-box .headline{font-size:clamp(38px,10.4vw,52px);line-height:1.05;margin:6px 0 10px}
+ .entry-box p{font-size:15px}
+ .entry-links{gap:11px;margin:18px 0 16px}
+ .entry-links .login-choice{font-size:16px;min-height:48px;padding:9px 12px;gap:12px}
+}
+@media(max-width:360px){.entry-box{padding:16px}.entry-links .login-choice{gap:8px;font-size:15px}}

@@ -90,14 +90,8 @@ function help(){
 }
 function account(ctx){
  const {s,data}=ctx;
- const login=`<p>Als Gast bleibt deine Firma auf diesem Gerät. Mit einem M365.FM-Konto spielst du auf mehreren Geräten weiter.</p>
-   <p class="fine">Beim ersten Login übernimmt ein neues Konto den Gastspielstand. Hat das Konto bereits eine Firma, wird sie geladen.</p>
-   <div class="stack-actions">${data.providers.map(p=>`<a class="login-choice" href="https://api-dub.m365.fm/auth/login/${p}?return=${encodeURIComponent('https://mvpgame.m365.fm'+game(lang))}">
-     <b class="provider ${p}">${({google:'G',linkedin:'in',github:'GH',microsoft:'M'})[p]}</b>
-     <span>${tr('Weiter mit {0}',({google:'Google',linkedin:'LinkedIn',github:'GitHub',microsoft:'Microsoft'})[p])}</span>${I('ChevronRight',17)}</a>`).join('')}
-    ${!data.providers.length?'<p>Die Anmeldung ist nur auf der Live-Seite verfügbar.</p>':''}</div>`;
  const loggedIn=`<h3 class="user-text">${esc(data.member)}</h3><p>Deine Firma ist mit M365.FM verbunden.</p>${btn('logout',I('LogOut')+'<span>Bei M365.FM abmelden</span>','btn')}`;
- return shell('Konto',`<div class="account ${data.member?'signed':''}">${data.member?loggedIn:login}
+ return shell('Konto',`<div class="account signed">${loggedIn}
    <hr><div class="account-links">${btn('languages',I('Globe',17)+'<span>Sprache</span>','small-link')}
    ${btn('reduce',I('Sparkles',17)+'<span>'+(ctx.ui.reduced?'Animationen einschalten':'Animationen reduzieren')+'</span>','small-link','','aria-pressed="'+ctx.ui.reduced+'"')}
    ${btn('privacy','Datenschutz','small-link')}${s.starter||data.proofs?.length||s.wish?btn('reset','Spielstand löschen','small-link red'):''}</div></div>`);
@@ -107,7 +101,7 @@ export function dialog(ctx,m){
  const {s,db,ui,data}=ctx;
  const {key:k,id}=m, c=s.cards[id];
  switch(k){
- case 'languages':return shell('Sprache',`<div class="langs">${Object.entries(LANGS).map(([l,name])=>`<a translate="no" lang="${l}" class="language ${l===lang?'active':''}" href="${game(l)}${location.hash.startsWith('#join=')?'#join='+encodeURIComponent(location.hash.slice(6)):''}">${name}${l===lang?I('Check',18):''}</a>`).join('')}</div>`);
+ case 'languages':return shell('Sprache',`<div class="langs">${Object.entries(LANGS).map(([l,name])=>`<a translate="no" lang="${l}" class="language ${l===lang?'active':''}" href="${game(l)}${esc(location.search+location.hash)}">${name}${l===lang?I('Check',18):''}</a>`).join('')}</div>`);
  case 'themes':return shell('Alle Themen',`<div class="themes-grid">${TOPICS.map((t,i)=>btn('pickTheme',foil(t),'mini-foil '+(i===ui.topic?'selected':''),i,'aria-label="'+t.name+'"')).join('')}</div>`,'wide');
  case 'account':return account(ctx);
  case 'help':case 'duelHelp':return shell('Spielregeln',help(),'medium');
@@ -150,8 +144,7 @@ export function dialog(ctx,m){
  case 'pvp':return shell('Gegen Spieler',`<p>Beide Firmen erhalten dreifache Credits und Erfahrung sowie 40 % MVP-Chance.</p>
   <div class="stack-actions">${btn('host',I('Globe',21)+'<span>Privaten Raum erstellen</span>','btn primary big')}
    ${btn('join',I('LogIn')+'<span>Mit Code beitreten</span>','btn')}
-   ${btn('local',I('UsersRound')+'<span>An einem Gerät spielen</span>','btn')}
-  </div><p class="fine">An einem Gerät spielen beide mit dem gleichen Team. Die Belohnung geht an die aktive Firma.</p>`);
+  </div><p class="fine">Zwei Firmen, zwei Konten. Teile den Raumcode mit deinem Gegenüber.</p>`);
  case 'join':return shell('Mit Code beitreten',`<form data-form="join" class="form"><label for="join">Raumcode</label>
    <input id="join" name="code" class="code" autocomplete="off" placeholder="ABC234" autofocus maxlength="6" minlength="6" required value="${esc(id||'')}">
    <button type="submit" class="btn primary">Beitreten</button></form>`);
@@ -171,13 +164,13 @@ export function dialog(ctx,m){
  case 'leave':return shell('Duell verlassen?',`<p>Abgebrochene Duelle bringen keine Belohnung. Deine Karten bleiben erhalten.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
  case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
  case 'privacy':return shell('Datenschutz',`<div class="rules">
-   <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Gäste erhalten ein zufälliges Sitzungscookie. Gastspielstände werden nach 30 Tagen ohne Spielaktion gelöscht.</p>
+   <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Zwei geschützte Cookies bestätigen deine M365.FM-Sitzung und die Anmeldung im Spiel.</p>
    <p>Mit Login wird die Sammlung mit deinem M365.FM-Konto verknüpft. Im Privatduell sieht die andere Firma deinen Firmennamen und dein Team. Abgeschlossene Räume verfallen nach sieben Tagen.</p>
    <p>Die Sonderkartenprüfung speichert eine persönliche Kennung und die Bestätigung. Beim freiwilligen Session-Abgleich verwenden wir die bestätigte E-Mail und speichern geschützte Prüfsummen für bis zu 180 Tage nach der Session. Das Spiel liest weder Chats noch Kontaktlisten. Den Spielstand kannst du im Konto löschen.</p>
    <p>Ton, Bewegung und markierte Projekte werden in diesem Browser gespeichert.</p>${ext('https://www.m365.fm/datenschutz/','Datenschutz bei M365.FM')}</div>`);
  case 'about':return shell('Daten & Quellen',`<div class="rules">
    <p>MVP Rush ist ein unabhängiges Fan-Spiel von M365.FM. Microsoft und die dargestellten Personen sind keine Sponsoren des Spiels.</p>
-   <p><b>${fmt(db.size)} <span>Profile</span> · ${stamp(db.date)}</b></p>
+   <p><b>${db.size?fmt(db.size)+' <span>Profile</span> · '+stamp(db.date):''}</b></p>
    <p>Name, Region, Fachgebiete und verfügbare Profilbilder stammen aus der öffentlichen Microsoft-MVP-Suche. Aktualisierung monatlich. Spielwerte und Talente sind frei erfunden.</p>
    ${ext('https://mvp.microsoft.com/'+(lang==='de'?'de-DE':'en-US')+'/search?target=Profile&program=MVP','Microsoft MVP')}
    <p>Ist ein Profil nicht mehr gelistet, bleibt die gewonnene Edition im privaten Archiv. Das allein sagt nichts über den Grund des Wegfalls aus.</p>

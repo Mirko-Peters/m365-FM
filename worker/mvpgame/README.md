@@ -6,10 +6,10 @@ Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firm
 
 ## Die ersten fünf Minuten
 
-1. Wähle einen von zwölf Themenboostern. Du bekommst einen Microsoft MVP mit passendem Produkt, zwei Spezialisten und ein Training. Der zweite Booster hat ein anderes, zufälliges Thema.
+1. Melde dich über LinkedIn, GitHub oder Google an. Wähle einen von zwölf Themenboostern. Du bekommst einen Microsoft MVP mit passendem Produkt, zwei Spezialisten und ein Training. Der zweite Booster hat ein anderes, zufälliges Thema.
 2. Stell vier Karten auf. Für die drei Aufträge kannst du jede davon einmal einsetzen. Der Fachbonus bringt drei Punkte. Fünf Energiepunkte stehen für das gesamte Duell zur Verfügung.
 3. Tempo schlägt Planung, Planung schlägt Qualität und Qualität schlägt Tempo. Ein erfolgreicher Konter gibt drei Punkte. Es zählen erst gewonnene Aufträge, bei Gleichstand die Gesamtpunkte.
-4. In einem abgeschlossenen Duell gewinnen beide Firmen einen Booster. Wer gewinnt, wählt aus drei Themen. In Online-Duellen werden Einsatz und Belohnung pro Firma gespeichert. Am selben Gerät spielt der Gast mit einem Spiegelteam und nur die aktive Firma sammelt.
+4. In einem abgeschlossenen Duell gewinnen beide Firmen einen Booster. Wer gewinnt, wählt aus drei Themen. In Online-Duellen werden Einsatz und Belohnung pro Firma gespeichert. Ein Privatduell erfordert zwei getrennt angemeldete Konten.
 5. Verbessere Produkte bis Stufe 3, trainiere die Karten bis Stufe 5 und verteile vier Punkte auf sechs Talente. Ab Stufe 5 hat die Karte einen Holo-Rahmen. Ein Produkt lässt sich kostenlos auf eine andere Karte übertragen.
 
 | Duell | Sieg | Unentschieden | Niederlage | MVP-Chance |
@@ -58,7 +58,7 @@ Teilnehmer wählen **Teilnahme abgleichen**. Die im M365.FM-Konto bestätigte Ma
 * `public/program.js` wird in `worker/mvpgame` mit `node build-event.mjs` aus `data/m365con_program.json` erzeugt. Die ursprünglichen Speaker- und Talk-IDs bleiben erhalten. `public/links.js` enthält einzeln zugeordnete Verweise auf öffentliche MVP-Profile für die Illustrationen. Prüfe bei Programmänderungen insbesondere Namensgleichheiten, alle Links und die Zahlen auf den Startseiten. Die Redaktion kann einen Verweis für eine Korrektur entfernen. Das Spiel ordnet Personen nie automatisch nach ähnlich klingenden Namen zu.
 * Die Startseite und die Sprachvarianten werden serverseitig erzeugt. Die Sprachcodes entsprechen M365.FM. Englisch liegt auf `/`, Deutsch auf `/de/`. Die Spielansichten unter `play/` sind von der Indexierung ausgenommen.
 * Die Route `/api/mvpgame` liegt auf `api-dub.m365.fm` und akzeptiert nur den Spielursprung. Sie nutzt die dort bereits konfigurierten Anbieter, Callback-URLs und Sitzungen. Geheimnisse und Tokens gehören weder in den Browsercode noch ins Repository. Der Server berechnet Kartenziehungen, Kosten, Fortschritt, verdeckte Züge und Belohnungen. Versionsprüfungen verhindern, dass zwei Tabs dieselbe Belohnung zweimal buchen.
-* Das Gast-Cookie ist auf den API-Host beschränkt und 30 Tage gültig. Inaktive Gastspielstände werden nach 30 Tagen gelöscht. Einladungen gelten 30 Minuten, aktive Räume eine Stunde nach dem letzten Zug, abgeschlossene Duelle sieben Tage. **Konto → Spielstand löschen** entfernt die eigene Firma samt Sammlung und Bestätigungen. Bereits erspielte Belohnungen der Gegenseite bleiben verfügbar.
+* Die öffentliche Startseite ist ohne Anmeldung lesbar. Das Spiel verlangt die M365.FM-Sitzung und den beim OAuth-Rücksprung gesetzten, an diese Sitzung gebundenen Anbieternachweis. Beide Cookies sind auf den API-Host beschränkt und maximal 60 Tage gültig. Ein alter Gastspielstand kann binnen 30 Tagen einmalig nach Anmeldung auf ein leeres Konto übertragen werden. Danach werden inaktive Gastspielstände gelöscht. Einladungen gelten 30 Minuten, aktive Räume eine Stunde nach dem letzten Zug, abgeschlossene Duelle sieben Tage. **Konto → Spielstand löschen** entfernt die eigene Firma samt Sammlung und Bestätigungen. Bereits erspielte Belohnungen der Gegenseite bleiben verfügbar.
 
 ## Veröffentlichung und Tests
 
@@ -73,4 +73,4 @@ node ../tools/check_mcp_coverage.mjs
 npx wrangler deploy --dry-run --outdir /tmp/mvp-rush-build
 ```
 
-Vor dem Start einer neuen Edition den Katalogzeitpunkt, alle zwölf Themen, die Anmeldung, ein Gastduell und eine zweite getrennte Browsersitzung prüfen. Eine echte Teilnahme nur anhand des belegten Live-Berichts freigeben.
+Vor dem Start einer neuen Edition den Katalogzeitpunkt, alle zwölf Themen, die Anmeldung, ein Duell gegen den Computer und eine zweite getrennte Browsersitzung prüfen. Eine echte Teilnahme nur anhand des belegten Live-Berichts freigeben.

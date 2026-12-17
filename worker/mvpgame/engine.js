@@ -104,6 +104,11 @@ function aiTeam(a,rng,n){
     const extra=Math.max(0,avg-base-1+(i===0?1:0)+(n<2?-1:0));
     const grade=Math.min(3,Math.max(0,extra-1));
     const skills=extra>4?['tuning','stack']:extra===4?['tuning']:[];
+    // Experienced teams can field four fully developed cards. Give their
+    // rivals the same two legal expertise talents, without changing the
+    // introduction, inspecting a move or adding hidden score multipliers.
+    if(n>=10&&avg>=13)skills.push('wissen');
+    if(n>=20&&avg>=14)skills.push('leitung');
     return {id,topic:t,topics:[t],lv:extra>=6?5:Math.min(4,skills.length+1),skills,
         gear:grade?t:null,grade,base};
   });
@@ -247,6 +252,7 @@ function applyAction(s,a,db,rng){
   }
   check(!s.pack&&!s.report,'Schließe zuerst die Kartenansicht.');
   if(a.type==='emblem'){
+    awardBadges(s,db);
     check(a.id===null||typeof a.id==='string'&&s.badges[a.id]===true&&achievements.some(e=>e.id===a.id));
     s.emblem=a.id;return;
   }
@@ -261,7 +267,7 @@ function applyAction(s,a,db,rng){
     spend(s,PRODUCT_PRICE[lv]);giveItem(s,a.topic);return;
   }
   if(a.type==='battle'){
-    check(!s.inbox.length&&['cpu','local'].includes(a.mode));
+    check(!s.inbox.length&&a.mode==='cpu');
     s.battle=battle(a.mode,team(s,db),null,rng,s.duels);return;
   }
   const c=typeof a.id==='string'&&Object.hasOwn(s.cards,a.id)?s.cards[a.id]:null;

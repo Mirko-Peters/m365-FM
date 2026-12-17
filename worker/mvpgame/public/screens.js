@@ -228,12 +228,18 @@ export function waiting({s,data}){
   </section>`;
 }
 export const sideOf=b=>b.mode==='local'&&b.handover?1:b.side;
+function firmLabel(b,j){
+ const name=b.teams[j].name;
+ if(b.mode==='local'&&j===1)return tr(name);
+ if(b.mode==='room'&&j===b.side&&name===b.teams[1-j].name)return tr('Deine Firma');
+ return name;
+}
 function scorebar(b,side){
  const summary=result(b);
  return `<div class="scoreboard">
-  <span class="name left-side">${symbol(b.teams[side],I('BriefcaseBusiness',19))}<span class="user-text">${esc(b.mode==='local'&&side===1?tr(b.teams[side].name):b.teams[side].name)}</span></span>
+  <span class="name left-side">${symbol(b.teams[side],I('BriefcaseBusiness',19))}<span class="user-text">${esc(firmLabel(b,side))}</span></span>
   <span class="score" dir="ltr"><b>${summary.wins[side]}</b><span>VS</span><b>${summary.wins[1-side]}</b></span>
-  <span class="name right-side"><span class="user-text">${esc(b.mode==='local'&&side===0?tr(b.teams[1-side].name):b.teams[1-side].name)}</span>${symbol(b.teams[1-side],I(b.mode==='cpu'?'Bot':'UsersRound',20))}</span>
+  <span class="name right-side"><span class="user-text">${esc(firmLabel(b,1-side))}</span>${symbol(b.teams[1-side],I(b.mode==='cpu'?'Bot':'UsersRound',20))}</span>
  </div>`;
 }
 export function field(ctx){
@@ -295,7 +301,7 @@ function roundSummary({s,db}){
   const m=r.moves[j], f=b.teams[j].cards[m.slot], mark=TACTICS[m.tactic],p=r.details[j];
   const rows=[['Basis',p.basis],['Fachbonus',p.fach],['Produkt',p.produkt],['Talente',p.talent],['Holo',p.holo],['Special',p.special],['Boost',p.boost]];
   return `<div class="played-card ${j===r.winner?'round-winner':''}">
-    <span class="user-text">${esc(b.mode==='local'&&j===1?tr(b.teams[j].name):b.teams[j].name)}</span>
+    <span class="user-text">${esc(firmLabel(b,j))}</span>
     ${card(db,s,f.id,{f,power:r.total[j],action:'inspect',value:j,hint:false})}
     <span class="move-type" style="color:${mark.color}">${I(mark.icon,18)}<span>${mark.name}</span>${p.taktik?' <small>+3</small>':''}</span>
     <b class="huge-score">${r.total[j]}</b>

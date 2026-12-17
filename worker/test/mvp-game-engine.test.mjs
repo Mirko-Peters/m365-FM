@@ -177,3 +177,23 @@ test('Long-run solo economy never runs out of duels, gives one booster per match
  }
  assert.ok(s.badges['duels-100']);assert.ok(s.wins>0&&s.wins<s.duels);
 });
+
+test('Veteran CPU rivals can spend four visible talent points and never exceed their level',()=>{
+ const s=start();
+ const rookie=battle('cpu',team(s,db),null,low,0);
+ assert.ok(rookie.teams[1].cards.every(f=>f.skills.length<3));
+ for(const [i,topic] of ['apps','ai','data','fabric'].entries()){
+  const id=db.pools[topic][0];s.squad[i]=id;
+  s.cards[id]={topic,origin:topic,xp:100,skills:['tuning','stack','wissen','leitung'],gear:topic};
+  s.items[topic]=3;
+ }
+ const a=team(s,db);
+ for(const [n,count] of [[0,2],[10,3],[20,4],[1000,4]]){
+  const cpu=battle('cpu',a,null,high,n).teams[1];
+  for(const f of cpu.cards){
+    assert.equal(f.skills.length,count);
+    assert.ok(f.skills.length<f.lv);
+    assert.deepEqual(f.skills,['tuning','stack','wissen','leitung'].slice(0,count));
+  }
+ }
+});

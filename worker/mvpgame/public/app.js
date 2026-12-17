@@ -1,4 +1,5 @@
 import {ink} from './ink.js';
+import {signInPage} from './access.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup} from './world.js';
 import {achievements,projects,metrics} from './goals.js';
 import {NETWORK,SPECIALS,SESSIONS} from './specials.js';
@@ -21,7 +22,7 @@ const ui={
 };
 let data=null,db={people:Object.create(null),size:0,date:null};
 let dialogs=[],busy=false,watching=false,loadId=0,timer,toastTimer,showcase=0,requestSerial=0;
-const ctx=()=>({s:data.state,db,ui,data});
+const ctx=()=>({s:data.state||{cards:{}},db,ui,data});
 const active=()=>dialogs.at(-1);
 const S=()=>data.state;
 function hear(kind){sound(kind,ui.sound);}
@@ -54,6 +55,10 @@ function showPage(){
  return lobby(ctx());
 }
 function draw({top=false}={}){
+ if(data.loginRequired){
+   document.body.className='sign-in';
+   app.innerHTML=signInPage(data,initial)+footer();localize(app);ink(app);return;
+ }
  const state=S(),intro=!state.starter&&ui.nav==='game';
  document.body.classList.toggle('intro',intro);
  document.body.classList.toggle('reduced',ui.reduced);
@@ -104,6 +109,10 @@ async function request(action=null,query='',signal=null){
  }
  const response=await fetch(api+query,options);
  let json={};try{json=await response.json();}catch{}
+ if(json.loginRequired&&data?.member){
+    dismiss();data=json;db={people:Object.create(null)};draw();
+    throw new Error('Mit M365.FM anmelden');
+ }
  if(!response.ok){
     if(response.status===409){
       apply(json.current||await request());dismiss();moveReset();ui.nav='game';draw();
@@ -198,6 +207,7 @@ function resumeChoice(){
  }catch{}
 }
 function invite(){
+ if(data.loginRequired){draw();return;}
  if(location.hash==='#linkedin'&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
    history.replaceState(null,'',location.pathname);
    navigate('specials');open('proof',NETWORK);return;
@@ -266,6 +276,7 @@ const modalKeys=new Set(['help','duelHelp','account','about','privacy','company'
 function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
+ if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
  if(modalKeys.has(a)){if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a='proof';open(a,v);return;}
  switch(a){
   case 'nav':return navigate(v);
@@ -281,7 +292,7 @@ function handle(a,v,el){
   case 'open':return action('open',{topic:v});
   case 'closePack':return action('close',{},()=>{ui.nav='game';dismiss();});
   case 'host':return action('host',{},()=>{dismiss();moveReset();});
-  case 'cpu':case 'local':return action('battle',{mode:a},()=>{dismiss();moveReset();});
+  case 'cpu':return action('battle',{mode:a},()=>{dismiss();moveReset();});
   case 'leaveConfirm':return action('leave',{code:data.live?.code},()=>{dismiss();moveReset();});
   case 'ready':ui.ready=true;draw();break;
   case 'slot':ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
@@ -394,7 +405,7 @@ document.addEventListener('submit',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||modal.open||busy||!data||e.target.matches('input,select,textarea'))return;
+ if(e.altKey||e.ctrlKey||e.metaKey||modal.open||busy||!data||data.loginRequired||e.target.matches('input,select,textarea'))return;
  if(document.body.classList.contains('intro')){
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(ui.topic+(e.key==='ArrowRight'?1:-1));}
     if(e.key==='Enter'&&e.target===document.body)handle('starter','');
@@ -449,6 +460,7 @@ async function startRequest(){
 async function start(){
  try{
    const [,next]=await Promise.all([language(),startRequest()]);
+   if(next.loginRequired){data=next;draw();return;}
    apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
    if(S().battle&&S().battle.rounds.length&&S().battle.rounds.length!==3&&!S().battle.locked){
     ui.lastRound=S().battle.rounds.length-1;draw();

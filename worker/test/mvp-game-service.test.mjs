@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../src/index.js';
-import {b64u,makeSession} from '../src/util.js';
+import {b64u,makeSession,randomToken,sha256hex,sign} from '../src/util.js';
+import {gameLogin,providersForGame} from '../mvpgame/login.js';
 import {gameDb} from './mvp-game-db.mjs';
 import {refresh,due,directory,profile,search} from '../mvpgame/directory.js';
 import {topicIds} from '../mvpgame/public/world.js';
@@ -19,14 +20,19 @@ const setup=async t=>{
  const env={DB,API:api,SITE:main,MVP_GAME_SITE:site,SESSION_SECRET:crypto.randomUUID(),
    GOOGLE_CLIENT_ID:'g',GOOGLE_CLIENT_SECRET:'fixture',GH_OAUTH_CLIENT_ID:'gh',GH_OAUTH_CLIENT_SECRET:'fixture',
    LINKEDIN_CLIENT_ID:'li',LINKEDIN_CLIENT_SECRET:'fixture'};
- DB.raw.exec("INSERT INTO users (id,name,provider,sub,role) VALUES (10,'User A','google','1',''), (11,'User B','google','2','admin')");
+ DB.raw.exec("INSERT INTO users (id,name,provider,sub,role) VALUES (10,'User A','google','1',''), (11,'User B','google','2','admin'), (12,'User C','google','3','')");
  await refresh(env,async()=>sample());
  const request=(url,options)=>worker.fetch(new Request(url,options),env,{waitUntil(){}});
- return {env,DB,request};
+ let uid=10;
+ return {env,DB,request,nextId:()=>uid++};
 };
-function player({env,request}){
- const p={cookie:'',data:null,async login(uid){p.cookie+='; m365s='+await makeSession(env,uid);},
+function player({env,request,nextId},uid=nextId()){
+ const p={cookie:'',data:null,async login(id){
+   const session=await makeSession(env,id);
+   p.cookie='m365s='+session+'; '+(await gameLogin(env,'google',session)).split(';')[0];
+  },
   async call(a,status=200,path=''){
+   if(!p.cookie)await p.login(uid);
    const headers={origin:site,cookie:p.cookie,'content-type':'application/json','x-requested-with':'m365'};
    const opts=a?{method:'POST',body:JSON.stringify({rev:p.data.rev,scope:p.data.scope,...a})}:{};
    const r=await request(api+'/api/mvpgame'+path,{...opts,headers});
@@ -34,11 +40,6 @@ function player({env,request}){
    assert.equal(r.status,status,a?.type+': '+data.error);
    assert.equal(r.headers.get('access-control-allow-origin'),site);
    assert.match(r.headers.get('cache-control'),/no-store/);
-   if(!p.cookie){
-    const c=r.headers.get('set-cookie');
-    assert.match(c,/^__Host-mvprush=[\w-]{32};.*HttpOnly; Secure; SameSite=Lax/);
-    p.cookie=c.split(';')[0];
-   }
    if(data.state)p.data=data;
    return data;
   },
@@ -82,19 +83,58 @@ test('OAuth keeps the current game locale, never accepts a foreign return or a c
   assert.equal(new TextDecoder().decode(b64u.dec(val)),back);
  }
 });
-test('Guest transfer is one-way, signed-in saves win, reset is revision-guarded, deleting a user cascades',async t=>{
+test('Only a successful allowed sign-in grants play. No new anonymous state is created',async t=>{
+ const {env,request,DB}=await setup(t);
+ const one=await makeSession(env,10),two=await makeSession(env,11);
+ const proof=async(provider,session)=>(await gameLogin(env,provider,session)).split(';')[0];
+ const expired='10.1.'+await sign(env.SESSION_SECRET,'10.1');
+ await assert.rejects(gameLogin(env,'microsoft',one));
+ const valid=await proof('linkedin',one);
+ for(const cookie of ['', 'm365s='+one,valid,'__Host-mvprush='+randomToken(),
+  'm365s='+two+'; '+valid,'m365s='+one+'; '+valid.replace('linkedin','github'),
+  'm365s='+one+'; '+valid+'x','m365s='+expired+'; '+await proof('google',expired)]){
+   const headers={origin:site,cookie,'content-type':'application/json','x-requested-with':'m365'};
+   const read=await request(api+'/api/mvpgame',{headers});
+   assert.deepEqual(await read.json(),{loginRequired:true,providers:providersForGame});
+   assert.equal(read.headers.get('set-cookie'),null);
+   const write=await request(api+'/api/mvpgame',{method:'POST',headers,body:JSON.stringify({type:'starter',topic:'azure'})});
+   assert.equal(write.status,401);assert.equal((await write.json()).loginRequired,true);
+ }
+ assert.equal(DB.raw.prepare('SELECT COUNT(*) n FROM mvp_game_players').get().n,0);
+ for(const provider of providersForGame){
+   const headers={origin:site,cookie:'m365s='+one+'; '+await proof(provider,one)};
+   const r=await request(api+'/api/mvpgame',{headers});
+   const u=await r.json();
+   assert.equal(u.member,'User A');assert.equal(u.state.starter,null);
+   const out=await request(api+'/api/mvpgame',{headers:{...headers,'content-type':'application/json','x-requested-with':'m365'},
+      method:'POST',body:JSON.stringify({type:'logout',rev:u.rev,scope:u.scope})});
+   assert.equal(out.status,200);
+   assert.ok(out.headers.getSetCookie().some(c=>c.startsWith('__Host-mvp-login=; Max-Age=0')));
+   assert.ok(out.headers.getSetCookie().some(c=>c.startsWith('m365s=; Max-Age=0')));
+ }
+ DB.raw.exec('UPDATE users SET banned=1 WHERE id=10');
+ const banned=await request(api+'/api/mvpgame',{headers:{origin:site,cookie:'m365s='+one+'; '+valid}});
+ assert.equal((await banned.json()).loginRequired,true);
+ Object.assign(env,{MS_CLIENT_ID:'ms',MS_CLIENT_SECRET:'fixture'});
+ assert.equal((await request(api+'/auth/login/microsoft?return='+encodeURIComponent(site+'/de/play/'))).status,403);
+ assert.equal((await request(api+'/auth/login/microsoft?return='+encodeURIComponent(main+'/de/'))).status,302);
+});
+test('A legacy guest can only migrate once after login. Existing saves win. Reset and account deletion are guarded',async t=>{
  const f=await setup(t),alice=player(f),other=player(f);
  await alice.starter();
- const old=alice.cookie,prev=alice.data;
- await alice.login(10);
+ const old=randomToken(),prev=alice.data;
+ f.DB.raw.prepare('UPDATE mvp_game_players SET user_id=NULL,pid=? WHERE user_id=10').run('g:'+await sha256hex(old));
+ alice.cookie+='; __Host-mvprush='+old;
  const profile=await alice.call();
  assert.equal(profile.member,'User A');assert.equal(profile.admin,false);
  assert.equal(profile.state.packs,2);assert.notEqual(profile.scope,prev.scope);
- const legacy=player(f);legacy.cookie=old;
+ const legacy=player(f);legacy.cookie='__Host-mvprush='+old;
+ assert.equal((await legacy.call()).loginRequired,true);
+ await legacy.login(12);legacy.cookie+='; __Host-mvprush='+old;
  assert.equal((await legacy.call()).state.starter,null);
- await legacy.call({type:'starter',topic:'fabric'},409);
  await other.starter('security');await other.login(10);
  assert.equal((await other.call()).state.starter,'azure');
+ await alice.call({type:'battle',mode:'local'},400);
  await alice.call({type:'requestProof',special:NETWORK});
  await alice.call({type:'rename',name:'Blue Cloud'});
  assert.equal((await other.call({type:'reset'},409)).current.state.company,'Blue Cloud');
@@ -153,9 +193,10 @@ test('An abandoned or expired room is recoverable and inactive guest records are
  f.DB.raw.exec('UPDATE mvp_game_rooms SET expires=0');
  assert.equal((await a.call()).state.room,null);
  await b.login(11);assert.ok((await b.call()).admin);
- f.DB.raw.exec('UPDATE mvp_game_players SET touched=0');
+ f.DB.raw.exec("UPDATE mvp_game_players SET touched=0; INSERT INTO mvp_game_players(pid,rev,state,touched) VALUES('g:old',1,'{}',0)");
  await maintain(f.env);
- assert.equal((await a.call()).state.starter,null);
+ assert.equal(f.DB.raw.prepare('SELECT count(*) n FROM mvp_game_players WHERE user_id IS NULL').get().n,0);
+ assert.equal((await a.call()).state.starter,'azure');
  assert.equal((await b.call()).state.starter,'azure');
 });
 test('Public directory listing is paginated, searchable and contains no credentials',async t=>{
