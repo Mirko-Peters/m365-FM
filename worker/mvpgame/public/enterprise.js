@@ -1,0 +1,118 @@
+import {icon as I} from './icons.js';
+import {tr} from './lang.js';
+import {PATHS} from './world.js';
+import {companyLevel,RANKS,leagueCost,seats,quote,selected,floors,dailyPrize,departments,researchHints,canStake,STAKES,quotePitch,strategy} from './firm.js';
+import {btn,coin,title,esc,fmt} from './view.js';
+export const QUALITY=['Standard','Silber','Gold'];
+const LABELS=['Zentrale','Akademie','Finanzen'];
+const ICONS=['House','GraduationCap','Wallet'];
+const bar=(n,max)=>`<span class="mini-progress"><i style="width:${100*Math.min(n/max,1)}%"></i></span>`;
+export function career(s){
+ const o=s.office,d=s.daily;
+ return `<div class="career">
+ ${btn('nav',`<span class="office-pic office-${floors(o.hq)}"></span><span><b>Büro</b> <small><span>Stufe</span> ${o.hq}</small></span>`,'quick-office','office')}
+ ${btn('leagues',I('Trophy',24)+`<span><b><span>Liga</span> ${selected(s)}</b> <small>${fmt(s.rep)} <span>Ruf</span></small></span>`,'quick-office')}
+ ${btn('nav',I('SquareStack',25)+`<span><b>Deck</b> <small>${s.kit.item.length} <span>Items</span> · ${s.kit.block.length} <span>Blocks</span></small></span>`,'quick-office','rack')}
+ ${btn('nav',I('CalendarClock',24)+`<span><b>Tagesbonus</b> <small>+${coin(d?.credits||0,15)} · <span>Tag</span> ${d?.streak||1}</small></span>`,'quick-office','office')}
+ </div>`;
+}
+function daily(s){
+ const n=s.daily?.streak||1;
+ return `<section class="daily-box pane">
+  <div class="minor-row"><h3>${I('CalendarClock',23)} <span>Tagesbonus</span></h3><b>${n} ×</b></div>
+  <p>Einmal pro UTC-Tag beim Einloggen. Nach sieben Tagen beginnt die Reihe von vorn.</p>
+  <div class="bonus-sequence">${Array.from({length:7},(_,i)=>{
+   const done=i<(n-1)%7,current=i===(n-1)%7;
+   return `<div class="day ${done?'claimed':current?'today':''}"><small>${current?tr('Heute'):tr('Tag')+' '+(i+1)}</small>${coin(dailyPrize(i+1),17)}${I(done||current?'Check':'Lock',14)}</div>`;
+  }).join('')}</div>
+ </section>`;
+}
+function upgrade(s,id,index){
+ const o=s.office,q=quote(s,id),i=q.branch,path=PATHS[i];
+ const active=i>=0&&o.focus===i;
+ const label=path?path.name:LABELS[index];
+ const summary=path?`<b>+${q.lv}</b> <span>${researchHints[i]}</span>`:
+ [`<b>+${(o.hq-1)*3}</b> <span>Credits pro Duell</span> · ${seats(o)} <span>Deckplätze je Typ</span>`,
+ `<b>+${o.academy*10} %</b> <span>EP pro Karte</span>`,
+ `<b>−${o.finance*4} %</b> <span>Honorare</span>`][index];
+ const benefit=path?'+1':index===0?'+3 C'+([2,4,7].includes(q.lv+1)?' · +1 '+tr('Deckplatz'):''):index===1?'+10 %':'−4 %';
+ return `<article class="dept pane ${active?'active':''}" style="--tint:${path?.color||['#5bd8ff','#cda0ff','#ffdc51'][index]}">
+  <h3>${I(path?.icon||ICONS[index],22)} <span>${label}</span> <small>${q.lv} / ${q.max}</small></h3>
+  ${bar(q.lv,q.max)}<p>${summary}</p>
+  <div class="minor-row">
+  ${q.lv===q.max?'<b>'+I('Check',18)+' <span>Maximal</span></b>':btn('build',I(q.have<q.need?'Lock':'ChevronUp',17)+'<span>'+benefit+'</span>'+coin(q.cost,17),'btn upgrade',id,q.ready?'':'disabled')}
+  ${path&&q.lv?btn('focus',I(active?'Check':'Target',17)+'<span>'+(active?'Aktiv':'Aktivieren')+'</span>','small-link',i,active?'disabled':''):''}
+  </div>
+  ${q.need>q.have?`<small>${I('Lock',15)} <span>${id==='hq'?'Firmenstufe':'Zentrale'}</span> ${q.need}</small>`:''}
+ </article>`;
+}
+export function office({s}){
+ const o=s.office,lv=companyLevel(s),q=strategy(o,selected(s));
+ return `<section class="page firm-page">
+  <div class="page-title">${title('Dein Büro')}${btn('nav',I('ArrowLeft',18)+'<span>Zur Firma</span>','btn','game')}</div>
+  <div class="headquarters pane">
+   <div class="office-pic office-${floors(o.hq)}"><span class="sticker"><span>Zentrale</span> ${o.hq} / 10</span></div>
+   <div class="firm-rank"><div><span class="sticker"><span>Firmenstufe</span> ${lv} / 10</span>
+     <h2 class="user-text">${esc(s.company)}</h2>
+     <b>${I('Trophy',17)} ${fmt(s.rep)} ${lv<10?'/ '+fmt(RANKS[lv]):''} <span>Ruf</span></b>
+     ${bar(s.rep-(RANKS[lv-1]||0),lv===10?1:RANKS[lv]-RANKS[lv-1])}
+     <p>${lv===10?tr('Maximal'):tr('Noch {0} Ruf bis zur nächsten Liga.',RANKS[lv]-s.rep)}</p>
+   </div><div class="btn-row">
+    ${btn('leagues',I('Trophy',18)+'<span>Liga wählen</span>','btn primary')}
+    ${btn('nav',I('Layers',18)+'<span>Dein Deck</span>','btn','rack')}
+   </div></div>
+  </div>
+  <div class="departments">${departments.map((id,i)=>upgrade(s,id,i)).join('')}</div>
+  <div class="section-title"><h2>Forschung</h2>${q?`<span class="sticker">${I(PATHS[q.branch].icon,17)}<span>${PATHS[q.branch].name}</span> +${q.n}</span>`:''}</div>
+  <p class="muted-copy">Ein Schwerpunkt gilt für alle Karten. Ausbauen aktiviert ihn sofort. Ab Liga 5 und 9 steigt das Limit auf +2 und +3.</p>
+  <div class="departments">${PATHS.map((_,i)=>upgrade(s,'focus-'+i)).join('')}</div>${daily(s)}
+ </section>`;
+}
+export function leagues(s){
+ const lv=companyLevel(s);
+ return `<p><span>Firmenstufe</span> ${lv} · ${s.rep} <span>Ruf</span></p>
+ <p>Pro Sieg, Remis oder Niederlage erhältst du 3, 2 oder 1 Ruf. Gegen Menschen zählt der Ruf doppelt.</p>
+ <p>Die Liga begrenzt Karten, Produkte und Talente. Im Duell gilt die niedrigere Auswahl.</p>
+ <div class="league-grid">${RANKS.map((n,i)=>btn('division',I(lv<=i?'Lock':selected(s)===i+1?'Check':'Swords',20)+
+ `<b><span>Liga</span> ${i+1}</b><small>${n} <span>Ruf</span></small>${coin(leagueCost(i+1),16)}`,
+ 'league '+(selected(s)===i+1?'chosen':''),i+1,lv<=i?'disabled':'')).join('')}</div>
+ <p>Der Preis ist die Vorbereitung für ein Duell. Liga 1 bleibt kostenlos.</p>`;
+}
+export function pitch(s,ui,mode='cpu'){
+ const joining=mode==='join',room=mode!=='cpu',plan=joining?ui.offer:null;
+ const level=plan?.league||selected(s),stake=joining?plan.stake:room?ui.stake||0:0;
+ const q=quotePitch(s,room?'room':'cpu',level,stake),possible=canStake(s,level,stake);
+ return `<div class="pitch">
+  ${joining?`<h3 class="user-text">${esc(plan.name)}</h3>`:''}
+  <div class="minor-row"><span class="sticker">${I(room?'UsersRound':'Monitor',18)}<span>Liga</span> ${level}</span>
+   ${!joining?btn('leagues',I('Trophy',17)+'<span>Liga wählen</span>','small-link'):''}${coin(s.credits)}</div>
+  <p>${room?'PvP bringt dreifache Credits und EP sowie bis zu 40 % MVP-Chance vor der Garantie.':'Drei Aufträge, fünf Energiepunkte. Du stellst das Team.'}</p>
+  ${mode==='room'?`<b>Einsatz</b><div class="stake-menu">${STAKES.map(n=>btn('stake',coin(n,16),'option '+(n===stake?'chosen':''),n,'aria-pressed="'+(n===stake)+'" '+(canStake(s,level,n)?'':'disabled'))).join('')}</div>
+   <p>Optional ab Liga 2 und zwei Duellen. Riskiere höchstens ein Viertel deines Guthabens nach Vorbereitung.</p>`:''}
+  <dl class="balance">
+    <dt>Vorbereitung</dt><dd>−${coin(q.prep,16)}</dd>
+    ${room?`<dt>Einsatz</dt><dd>−${coin(stake,16)}</dd>`:''}
+    <dt>Honorare</dt><dd>−${q.max===q.min?'':q.min+' … '}${coin(q.max,16)}</dd>
+    <dt>Auszahlung bei Sieg</dt><dd>+${coin(q.gross,16)}</dd>
+    <dt>Gewinn bei Sieg</dt><dd>+${q.max===q.min?'':(q.net+q.min-q.max)+' … '}${coin(q.net,16)}</dd>
+  </dl>
+  <p>Nur Spielcredits. Kein Kauf, Verkauf oder Auszahlen.</p>
+  ${stake?'<p>Beide zahlen den Einsatz. Wer gewinnt, bekommt den Topf. Bei Remis gibt es den Einsatz zurück.</p>':''}
+  ${possible?'':`<p class="warning">${level>companyLevel(s)?'Diese Liga ist noch gesperrt.':'Einsatz oder Vorbereitung zu hoch.'}</p>`}
+  <div class="stack-actions">
+    ${btn(joining?'accept':room?'host':'cpu',I(room?'Globe':'Swords',20)+'<span>'+(joining?'Duell annehmen':room?'Raum erstellen':'Pitch starten')+'</span>','btn primary big','',possible?'':'disabled')}
+    ${mode==='room'?btn('join',I('LogIn',20)+'<span>Mit Code beitreten</span>','btn'):''}
+  </div>
+ </div>`;
+}
+export function ledger(p){
+ if(!p.stars)return '';
+ const r=p.stars;
+ return `<div class="ledger">
+  <p>${I('Trophy',16)} <span>Liga</span> ${p.league} · +${p.rep} <span>Ruf</span> ${p.afterLevel>p.beforeLevel?' · <strong><span>Firmenstufe</span> ↑ '+p.afterLevel+'</strong>':''}</p>
+  <p><span>Vorbereitung</span> −${p.prep} · <span>Honorare</span> −${p.fees} ${p.stake?`· <span>Einsatz</span> −${p.stake} · <span>Topf</span> +${p.pot}`:''}
+   · <b><span>Netto</span> ${p.net>=0?'+':''}${coin(p.net,17)}</b></p>
+  <div class="stars-result"><b>${r.score} <span>Punkte</span></b> · <span>Siege</span> ${r.won} × 2 · <span>Konter</span> ${r.counters} · <span>Kombos</span> ${r.combos} · <span>Blocks</span> ${r.blocks}</div>
+  <small>Silber ab 4 Punkten, Gold ab 8.</small>
+ </div>`;
+}

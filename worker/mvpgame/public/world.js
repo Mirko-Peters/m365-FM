@@ -1,3 +1,5 @@
+import {GEAR} from './products.js';
+import {revive} from './quirks.js';
 import {SPECIALS,stageBonus} from './specials.js';
 // The art belongs to fictional crew and items only. An MVP portrait comes from
 // the matching Microsoft profile, never from an illustration or a name match.
@@ -18,10 +20,15 @@ export const TOPICS = [
 ].map(([id,name,art,accent,base,icon,product,hero,pet,job])=>({id,name,art,accent,base,icon,product,hero,pet,job}));
 export const T = Object.fromEntries(TOPICS.map(t=>[t.id,t]));
 export const topicIds=TOPICS.map(t=>t.id);
-export const STAFF=Object.fromEntries(TOPICS.flatMap(t=>[
+const experts=['Asha Sky','Eli Prism','Rana Ruby','Ivy Stream','Roger Relay','Tia Trend','Ravi Ray','Nika North','Kaito Key','Aya Array','Tom Titan','Luz Link'];
+const analysts=['Gala Glide','Zuri Zoom','Victor Vault','Jo Jade','Mina Memo','Theo Trace','Ella Echo','Paco Peak','Mei Matrix','Kai Kernel','Olivia Orbit','Sam Spark'];
+export const STAFF=Object.fromEntries(TOPICS.flatMap((t,i)=>[
   ['h-'+t.id,{id:'h-'+t.id,name:t.hero,art:t.art,sheet:'crew',topics:[t.id],kind:'crew'}],
   ['p-'+t.id,{id:'p-'+t.id,name:t.pet,art:t.art,sheet:'pets',topics:[t.id],kind:'crew'}],
+  ['x-'+t.id,{id:'x-'+t.id,name:experts[t.art],art:t.art,sheet:'expert',topics:[t.id,topicIds[(i+5)%12]],kind:'crew'}],
+  ['a-'+t.id,{id:'a-'+t.id,name:analysts[t.art],art:t.art,sheet:'analyst',topics:[t.id],kind:'crew'}]
 ]));
+export const basePower=id=>['p-','x-'].includes(id.slice(0,2))?4:STAFF[id]?5:6;
 export function catalog(edition) {
   const people=Object.create(null), pools=Object.fromEntries(topicIds.map(t=>[t,[]]));
   for(const p of edition.profiles){
@@ -50,33 +57,67 @@ export const TACTICS=[
 export const PATHS=[
  {name:'Expertise',icon:'GraduationCap',color:'#5bd8ff'},
  {name:'Produkte',icon:'Blocks',color:'#cda0ff'},
- {name:'Energie',icon:'Zap',color:'#ffdc51'}
+ {name:'Energie',icon:'Zap',color:'#ffdc51'},
+ {name:'Teamwork',icon:'UsersRound',color:'#56efbc'},
+ {name:'Kombos',icon:'Sparkles',color:'#ff8ad0'},
+ {name:'Abwehr',icon:'ShieldCheck',color:'#ff9464'}
 ];
 export const SKILLS=[
  ['wissen','Tiefenwissen','+2 Stärke bei einem passenden Auftrag.','BookOpen'],
  ['leitung','Projektleitung','+1 Stärke bei jedem Einsatz.','Crown'],
+ ['lesen','Menschenkenntnis','+1 bei einem Taktikkonter.','Eye'],
+ ['mentor','Mentoring','+2 nach einem anderen Boosterthema.','UsersRound'],
  ['tuning','Feinschliff','+1 Stärke mit ausgerüstetem Produkt.','Wrench'],
  ['stack','Tech-Stack','+2, wenn Produkt und Karte ein Fachgebiet teilen.','Layers'],
+ ['modul','Modulbau','+1 mit einem fachlich passenden Item.','Blocks'],
+ ['gold','Pro-Lizenz','+1 mit einem Produkt ab Stufe 2.','Gem'],
  ['spar','Energiesparen','Der erste Boostpunkt dieser Karte ist kostenlos.','BatteryCharging'],
- ['turbo','Vollgas','+2 Stärke, wenn du den Boost auf 3 setzt.','Rocket']
-].map(([id,name,text,icon],i)=>({id,name,text,icon,branch:Math.floor(i/2),requires:i%2?i-1:null}));
-export const XP_MARKS=[0,10,30,60,100];
+ ['turbo','Vollgas','+2 Stärke, wenn du den Boost auf 3 setzt.','Rocket'],
+ ['fokus','Fokus','+1 ohne Boost.','Lightbulb'],
+ ['reflex','Reflex','+1 für einen erfolgreichen Block.','ShieldCheck'],
+ ['auftakt','Auftakt','+1 im ersten Auftrag.','Rocket'],
+ ['rettung','Krisenteam','+2 nach einer Niederlage im letzten Auftrag.','UsersRound'],
+ ['wechsel','Stabwechsel','+1 nach einem Taktikwechsel.','ArrowRight'],
+ ['finale','Schlussspurt','+2 im letzten Auftrag.','Trophy'],
+ ['plan','Plan B','+1 mit Planung.','Lightbulb'],
+ ['prototyp','Prototyp','+1 mit einem kostenlosen Item.','Wrench'],
+ ['tempo','Express','+1 mit Tempo.','Rocket'],
+ ['kette','Kettenreaktion','+2 bei zwei Item-Kombos in Folge.','Sparkles'],
+ ['siegel','Gütesiegel','+1 mit Qualität.','ShieldCheck'],
+ ['schild','Deckung','+1 beim Spielen einer Blockkarte.','ShieldCheck'],
+ ['stand','Standfest','Mindert gegnerische Abzüge um 1.','ShieldCheck'],
+ ['revue','Revanche','+2, wenn deine Taktik gekontert wird.','RotateCcw']
+].map(([id,name,text,icon],i)=>({id,name,text,icon,branch:Math.floor(i/4),requires:i%4?i-1:null}));
+// Automatic pairwise fusion. The owned original is the first unit, ten
+// points from play, a duplicate or a training card supply one further unit.
+// Fractions carry over. Sums are exact even when several levels fuse at once.
+export const MAX_LEVEL=10;
+export const XP_MARKS=Array.from({length:MAX_LEVEL},(_,i)=>(2**i-1)*10);
+export const MAX_XP=XP_MARKS.at(-1);
 export const level=xp=>XP_MARKS.filter(v=>xp>=v).length;
 export const available=c=>level(c.xp)-1-c.skills.length;
-export const cap=c=>level(c.xp)===5;
+export const cap=c=>level(c.xp)===MAX_LEVEL;
+export function fusion(c){
+ const lv=level(c.xp),need=2**(lv-1),have=Math.floor(c.xp/10)+1;
+ const progress=cap(c)?100:Math.floor((c.xp-XP_MARKS[lv-1])*100/(need*10));
+ return {lv,have,need,target:cap(c)?need:need*2,progress,training:cap(c)?0:need*2-have};
+}
 export const boostCost=(card,n)=>Math.max(0,n-(card?.skills.includes('spar')?1:0));
 export const rankName=n=>['Start-up','Agentur','Beratungshaus','Tech-Pioniere','Cloud-Legenden'][Math.min(4,Math.floor(n/5))];
-export const energyLeft=(battle,i)=>5-battle.rounds.reduce((sum,r)=>sum+r.cost[i],0);
-export const hasPlayed=(battle,i,slot)=>battle.rounds.some(r=>r.moves[i].slot===slot);
+export const energyLeft=(battle,i)=>battle.rounds.reduce((v,r)=>Math.min(5,v-r.cost[i]+(r.refund?.[i]||0)),5);
+export const hasPlayed=(battle,i,slot)=>battle.rounds.some(r=>r.moves[i].slot===slot)&&!revive(battle,i,slot);
 export const duo=(i,j)=>((i+1)%3)===j;
 export const squadSize=4;
 export const TICKET=180;
-export const PRODUCT_PRICE=[100,160,240];
+export const PRODUCT_PRICE=[100,160,240,360,540,810,1220,1830,2750,4120];
 export const CREDIT_PRICE=90;
-export const MAX_XP=100;
-export const CHANCE={starter:100,bonus:20,shop:20,cpu:20,room:40,local:40};
-export function odds(s,kind){return s.pity>=4?100:CHANCE[kind];}
-export const isHuman=mode=>['room','local'].includes(mode);
+export const isHuman=mode=>mode==='room';
+export const CHANCE={starter:100,bonus:10,shop:10,cpu:10,room:20};
+export const QUALITY=['Standard','Silber','Gold'];
+export function odds(s,kind,tier=0){
+ if(s.pity>=4||kind==='starter')return 100;
+ return (CHANCE[kind]||10)+tier*(isHuman(kind)?10:5);
+}
 export const BOTS=['Stack Attack','Inbox Inferno','Robo Consulting'];
 export const GOALS=[
  ['Cloud','Das Backup ist weg. Hole die Daten vor der Demo zurück.'],
@@ -103,7 +144,7 @@ export function definition(topic) {
 export function fighter(db,s,id){
   const c=s.cards[id], info=lookup(db,id,c.topic);
   return {id,origin:c.origin,topic:info.topics[0],topics:info.topics,lv:level(c.xp),skills:[...c.skills],
-   gear:c.gear,grade:s.items[c.gear]||0,base:info.kind!=='crew'?6:(id.startsWith('h-')?5:4)};
+   gear:GEAR[c.gear]?.topic||null,product:c.gear,grade:s.items[c.gear]||0,base:basePower(id)};
 }
 // No score, rarity or skill is inferred from individual reputation.
 export function points(f,task,boost=0){
@@ -112,8 +153,9 @@ export function points(f,task,boost=0){
     basis:f.base,
     fach:match?3:0,
     produkt:f.gear?(f.grade+(affinity?1:0)+(f.gear===task?1:0)):0,
-    talent:(knows('wissen')&&match?2:0)+(knows('leitung')?1:0)+(knows('tuning')&&f.gear?1:0)+(knows('stack')&&affinity?2:0)+(knows('turbo')&&boost===3?2:0),
-    holo:f.lv===5?1:0,
+    talent:(knows('wissen')&&match?2:0)+(knows('leitung')?1:0)+(knows('tuning')&&f.gear?1:0)+(knows('stack')&&affinity?2:0)+(knows('turbo')&&boost===3?2:0)+
+      (knows('gold')&&f.grade>=2?1:0)+(knows('fokus')&&!boost?1:0),
+    holo:f.lv===10?2:f.lv>=5?1:0,
     boost:boost+(f.id.startsWith('p-')&&boost>=2?2:0)
   };
 }

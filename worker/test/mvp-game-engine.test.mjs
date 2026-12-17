@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {act,battle,displayBattle,fresh,play,RuleError,team} from '../mvpgame/engine.js';
 import {achievements,projects,metrics,awardBadges,completeProjects,isMvp} from '../mvpgame/public/goals.js';
-import {STAFF,boostCost,catalog,duo,energyLeft,fighter,level,odds,points,prizes,signature,strength,topicIds} from '../mvpgame/public/world.js';
+import {STAFF,MAX_XP,XP_MARKS,fusion,SKILLS,boostCost,catalog,duo,energyLeft,fighter,level,odds,points,prizes,signature,strength,topicIds} from '../mvpgame/public/world.js';
 import {EVENT,HOST,NETWORK,SPECIALS} from '../mvpgame/public/specials.js';
 import {collectorId,edition} from '../mvpgame/public/frames.js';
 
@@ -24,7 +24,7 @@ test('Every starter has the chosen theme, an illustrated MVP and a distinct rand
  for(const topic of topicIds){
    const s=fresh();
    act(s,{type:'starter',topic},db,low);
-   assert.equal(s.pack.opened.length,5);assert.equal(s.pack.rare,true);
+   assert.equal(s.pack.opened.length,8);assert.equal(s.pack.rare,true);
    assert.equal(s.cards[s.squad[0]].gear,topic);
    assert.equal(s.items[topic],1);assert.equal(s.training,1);
    assert.ok(db.people[s.squad[0]].photo);
@@ -41,15 +41,16 @@ test('Every starter has the chosen theme, an illustrated MVP and a distinct rand
 test('Booster rarity is server-assigned and has a hard five-pack backstop',()=>{
  const s=start();
  s.credits=5000;
- assert.equal(odds(s,'shop'),20);assert.equal(odds(s,'cpu'),20);assert.equal(odds(s,'room'),40);
+ assert.equal(odds(s,'shop'),10);assert.equal(odds(s,'cpu'),10);assert.equal(odds(s,'room'),20);
  for(let i=0;i<4;i++){
    act(s,{type:'buyPack',topic:'fabric',rare:true,credits:999999},db,high);
    assert.equal(s.pack.rare,i===3);
    act(s,{type:'close'},db);
  }
- assert.equal(s.pity,0);assert.equal(odds(s,'bonus'),20);
+ assert.equal(s.pity,0);assert.equal(odds(s,'bonus'),10);
  assert.ok(s.credits<5000);
- assert.equal(s.items.fabric,3);
+ assert.ok(Object.values(s.items).some(n=>n===4));
+ s.items.fabric=10;
  assert.throws(()=>act(s,{type:'buyProduct',topic:'fabric'},db),RuleError);
  assert.ok(!Object.keys(s.cards).some(k=>Object.hasOwn(SPECIALS,k)));
 });
@@ -84,7 +85,7 @@ test('Training, dependencies, holo, reallocation and product transfers obey limi
  assert.throws(()=>act(s,{type:'skill',id,skill:'leitung'},db),RuleError);
  act(s,{type:'skill',id,skill:'wissen'},db);
  assert.equal(strength(F(),'azure'),14);
- s.training=10;for(let i=0;i<9;i++)act(s,{type:'train',id},db);
+ s.training=14;for(let i=0;i<14;i++)act(s,{type:'train',id},db);
  assert.equal(level(s.cards[id].xp),5);
  assert.throws(()=>act(s,{type:'train',id},db),RuleError);
  for(const skill of ['leitung','tuning','stack'])act(s,{type:'skill',id,skill},db);
@@ -110,26 +111,30 @@ test('Energy cannot be overspent, moves stay private, tactics form a strict cycl
  for(let i=0;i<3;i++){
   assert.ok(duo(i,(i+1)%3));assert.ok(!duo(i,i));assert.ok(!duo(i,(i+2)%3));
  }
- const m={slot:0,boost:3,tactic:0};
- for(const move of [{...m,boost:-1},{...m,slot:4},{...m,tactic:3},{...m,boost:2.5}])assert.throws(()=>play(b,0,move),RuleError);
+ const m={slot:0,tactic:0};
+ for(const move of [{...m,slot:4},{...m,tactic:3},{...m,slot:.5}])assert.throws(()=>play(b,0,move),RuleError);
  play(b,0,m);
- assert.equal(displayBattle(b).handover,true);
+ assert.equal(displayBattle(b).locked,true);
  assert.equal(displayBattle(b,1).pending,undefined);
  assert.throws(()=>play(b,0,m),RuleError);
  play(b,1,{...m,tactic:1});
- assert.equal(b.rounds[0].winner,0);
- assert.equal(b.rounds[0].total[0]-b.rounds[0].total[1],3);
+ assert.equal(b.phase,'item');
+ for(const bad of [-1,4,2.5])assert.throws(()=>play(b,0,{item:null,boost:bad}),RuleError);
+ for(const i of [0,1])play(b,i,{item:null,boost:3});
+ for(const i of [0,1])play(b,i,{block:b.teams[i].kit.block[1]});
+ assert.equal(b.rounds[0].details[0].taktik,3);
  assert.equal(energyLeft(b,0),2);
- assert.throws(()=>play(b,0,{...m,boost:0}),RuleError);
- assert.throws(()=>play(b,0,{...m,slot:1}),RuleError);
+ assert.throws(()=>play(b,0,m),RuleError);
+ for(const i of [0,1])play(b,i,{slot:1,tactic:2});
+ assert.throws(()=>play(b,0,{boost:3,item:null}),RuleError);
  assert.equal(new Set(b.tasks).size,3);
- for(const outcome of ['win','draw','loss'])for(const kind of ['local','room']){
-   for(const key of ['credits','xp'])assert.equal(prizes(kind,outcome)[key],3*prizes('cpu',outcome)[key]);
+ for(const outcome of ['win','draw','loss']){
+   for(const key of ['credits','xp'])assert.equal(prizes('room',outcome)[key],3*prizes('cpu',outcome)[key]);
  }
 });
-test('365 unique projects, all possible pairs and triples, 512 unique milestones',()=>{
+test('365 unique projects, all possible pairs and triples, 600 unique milestones',()=>{
  assert.equal(projects.length,365);assert.equal(new Set(projects.map(p=>p.id)).size,365);
- assert.equal(achievements.length,512);assert.equal(new Set(achievements.map(a=>a.id)).size,512);
+ assert.equal(achievements.length,600);assert.equal(new Set(achievements.map(a=>a.id)).size,600);
  for(const [kind,count] of [['pair',66],['triple',220]]){
    const keys=projects.filter(p=>p.kind===kind).map(p=>p.topics.slice().sort().join());
    assert.equal(new Set(keys).size,count);
@@ -151,7 +156,7 @@ test('Specials have different frames, stable IDs and conditional bonuses',()=>{
  const s=start(),b=battle('local',team(s,db),null,low);
  const bonus=id=>signature(b,0,{id});
  assert.equal(bonus(HOST),2);assert.equal(bonus(NETWORK),0);assert.equal(bonus(EVENT),0);
- for(let n=0;n<2;n++)for(const side of [0,1])play(b,side,{slot:n,boost:0,tactic:1});
+ for(let n=0;n<2;n++)for(const phase of ['hero','item','block'])for(const side of [0,1])play(b,side,{slot:n,boost:0,tactic:1,item:null,block:null});
  assert.equal(bonus(EVENT),2);assert.equal(bonus(HOST),0);assert.equal(bonus(NETWORK),2);
  const items=[...Object.values(STAFF),...Object.values(SPECIALS)];
  assert.equal(new Set(items.map(collectorId)).size,items.length);
@@ -164,9 +169,12 @@ test('Long-run solo economy never runs out of duels, gives one booster per match
  const run=(type,body={})=>act(s,{type,...body},db,random);
  for(let i=0;i<120;i++){
    const coins=s.credits;
-   run('battle',{mode:'cpu'});
+   run('battle',{mode:'cpu',league:s.division});
    assert.throws(()=>run('finish'),RuleError);
-   for(let round=0;round<3;round++)run('play',{round,move:{slot:round,boost:[2,2,1][round],tactic:(round+i)%3}});
+   for(let round=0;round<3;round++)for(const phase of ['hero','item','block']){
+     const kit=s.kit;
+     run('play',{round,phase,move:{slot:round,boost:1,tactic:(round+i)%3,item:kit.item[round],block:kit.block[round]}});
+   }
    run('finish');
    assert.equal(s.duels,i+1);assert.ok(s.credits>coins);
    assert.equal(s.inbox.length,1);assert.ok(s.report.played.length===3);
@@ -178,22 +186,24 @@ test('Long-run solo economy never runs out of duels, gives one booster per match
  assert.ok(s.badges['duels-100']);assert.ok(s.wins>0&&s.wins<s.duels);
 });
 
-test('Veteran CPU rivals can spend four visible talent points and never exceed their level',()=>{
+test('Veteran CPU rivals never exceed their level and use legal skill trees',()=>{
  const s=start();
  const rookie=battle('cpu',team(s,db),null,low,0);
- assert.ok(rookie.teams[1].cards.every(f=>f.skills.length<3));
- for(const [i,topic] of ['apps','ai','data','fabric'].entries()){
-  const id=db.pools[topic][0];s.squad[i]=id;
-  s.cards[id]={topic,origin:topic,xp:100,skills:['tuning','stack','wissen','leitung'],gear:topic};
-  s.items[topic]=3;
- }
- const a=team(s,db);
- for(const [n,count] of [[0,2],[10,3],[20,4],[1000,4]]){
-  const cpu=battle('cpu',a,null,high,n).teams[1];
+ assert.ok(rookie.teams[1].cards.every(f=>!f.skills.length));
+ for(const id of s.squad)s.cards[id].xp=MAX_XP;
+ s.rep=900;
+ for(let lv=1;lv<=10;lv++){
+  s.division=lv;
+  const cpu=battle('cpu',team(s,db),null,high,lv).teams[1];
   for(const f of cpu.cards){
-    assert.equal(f.skills.length,count);
+   const count=f.lv-1;
+   assert.ok(f.lv<=lv);
+   assert.equal(f.skills.length,count);
     assert.ok(f.skills.length<f.lv);
-    assert.deepEqual(f.skills,['tuning','stack','wissen','leitung'].slice(0,count));
+    for(const skill of f.skills){
+    const req=SKILLS.find(x=>x.id===skill).requires;
+    if(req!==null)assert.ok(f.skills.includes(SKILLS[req].id));
+   }
   }
  }
 });

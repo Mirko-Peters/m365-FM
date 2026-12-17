@@ -1,10 +1,10 @@
 import {check} from './engine.js';
-import {NETWORK,issuable,SPECIALS,SESSIONS,proofCards} from './public/specials.js';
-import {fingerprint} from './public/attendance.js';
+import {NETWORK,FOLLOW,issuable,SPECIALS,SESSIONS,proofCards} from './public/specials.js';
+import {fingerprint,followerHash} from './public/attendance.js';
 import {awardBadges} from './public/goals.js';
 import {sign} from '../src/util.js';
 
-export const specialActions=['requestProof','grantProof','redeemProof','recordAttendance','matchAttendance'];
+export const specialActions=['requestProof','grantProof','redeemProof','recordAttendance','matchAttendance','recordFollowers','matchFollower'];
 const ticket=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),
   b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
 const opaque=(secret,digest)=>sign(secret,'mvp-rush/attendance/v1/'+digest);
@@ -18,24 +18,27 @@ export async function proofList(db,uid){
 export async function proof(env,user,action,people,time=Math.floor(Date.now()/1000)){
   const uid=user.member?.id,key=action.special,d=env.DB;
   check(uid,'Melde dich zuerst mit M365.FM an.');
-  check(typeof key==='string'&&(key===NETWORK||Object.hasOwn(SESSIONS,key)));
+  check(typeof key==='string'&&([NETWORK,FOLLOW].includes(key)||Object.hasOwn(SESSIONS,key)));
   const talk=SESSIONS[key],start=talk?Date.parse(talk.start)/1000:0;
   if(action.type==='requestProof'){
     await confirmation(d,uid,key,time).run();
     return false;
   }
   check(!talk||time>=start,'Diese Session hat noch nicht begonnen.');
-  if(action.type==='grantProof'||action.type==='recordAttendance'){
+  if(action.type==='grantProof'||action.type==='recordAttendance'||action.type==='recordFollowers'){
     check(user.admin===true,'Nur die Eventleitung kann die Teilnahme bestätigen.');
     check(action.confirm===true,'Bestätige die Prüfung.');
-    if(action.type==='recordAttendance'){
-      check(talk&&time<start+180*86400&&env.SESSION_SECRET);
+    if(action.type==='recordAttendance'||action.type==='recordFollowers'){
+      const follow=action.type==='recordFollowers';
+      check((follow?key===FOLLOW:talk&&time<start+180*86400)&&env.SESSION_SECRET);
       const hashes=action.hashes;
       check(Array.isArray(hashes)&&hashes.length>0&&hashes.length<=24&&hashes.every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)));
       const values=await Promise.all(hashes.map(x=>opaque(env.SESSION_SECRET,x)));
-      await d.batch(values.map(v=>d.prepare('INSERT OR IGNORE INTO mvp_game_attendance(session_key,proof,expires) VALUES(?,?,?)').bind(key,v,start+180*86400)));
+      const expiry=follow?time+7*86400:start+180*86400;
+      await d.batch(values.map(v=>d.prepare('INSERT INTO mvp_game_attendance(session_key,proof,expires) VALUES(?,?,?) ON CONFLICT(session_key,proof) DO UPDATE SET expires=excluded.expires WHERE claimed_by IS NULL').bind(key,v,expiry)));
       return false;
     }
+    if(key===NETWORK)check(action.ideaReceived===true,'Bestätige auch den Eingang der Spielidee.');
     const code=String(action.ticket||'').replace(/[\s-]/g,'').toUpperCase();
     check(/^[A-HJ-NP-Z2-9]{16}$/.test(code),'Ungültige Kennung.');
     const res=await d.prepare('UPDATE mvp_game_proofs SET verified=?,verified_by=? WHERE ticket=? AND special=? AND user_id<>? AND verified IS NULL')
@@ -43,11 +46,20 @@ export async function proof(env,user,action,people,time=Math.floor(Date.now()/10
     check(res.meta.changes===1,'Diese Kennung ist falsch oder bereits bestätigt.');
     return false;
   }
-  if(action.type==='matchAttendance'){
-    check(talk&&env.SESSION_SECRET);
-    const mail=await d.prepare('SELECT email FROM mail_addr WHERE user_id=? AND verified=1').bind(uid).first();
-    check(mail?.email,'Bestätige zuerst deine E-Mail bei M365.FM.');
-    const marker=await opaque(env.SESSION_SECRET,await fingerprint(key,mail.email));
+  if(action.type==='matchAttendance'||action.type==='matchFollower'){
+    const follow=action.type==='matchFollower';
+    check((follow?key===FOLLOW:talk)&&env.SESSION_SECRET);
+    let digest;
+    if(follow){
+      const person=await d.prepare("SELECT sub FROM user_identities WHERE user_id=? AND provider='linkedin' ORDER BY id LIMIT 1").bind(uid).first();
+      check(person?.sub,'Verknüpfe zuerst LinkedIn mit deinem M365.FM-Konto.');
+      digest=await followerHash(person.sub);
+    }else{
+      const mail=await d.prepare('SELECT email FROM mail_addr WHERE user_id=? AND verified=1').bind(uid).first();
+      check(mail?.email,'Bestätige zuerst deine E-Mail bei M365.FM.');
+      digest=await fingerprint(key,mail.email);
+    }
+    const marker=await opaque(env.SESSION_SECRET,digest);
     const [claim]=await d.batch([
       d.prepare('UPDATE mvp_game_attendance SET claimed_by=? WHERE session_key=? AND proof=? AND expires>? AND (claimed_by IS NULL OR claimed_by=?)')
         .bind(uid,key,marker,time,uid),
@@ -55,7 +67,7 @@ export async function proof(env,user,action,people,time=Math.floor(Date.now()/10
       d.prepare('UPDATE mvp_game_proofs SET verified=? WHERE user_id=? AND special=? AND verified IS NULL AND EXISTS (SELECT 1 FROM mvp_game_attendance WHERE session_key=? AND proof=? AND expires>? AND claimed_by=?)')
         .bind(time,uid,key,key,marker,time,uid)
     ]);
-    check(claim.meta.changes,'Noch kein Teilnahmenachweis für diese Session gefunden.');
+    check(claim.meta.changes,follow?'Kein bestätigter Follower-Eintrag. Nutze deine Kennung.':'Noch kein Teilnahmenachweis für diese Session gefunden.');
     return false;
   }
   check(action.type==='redeemProof'&&user.state.starter&&!user.state.inbox.length,'Öffne erst beide Startbooster.');

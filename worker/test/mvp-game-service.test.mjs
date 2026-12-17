@@ -43,6 +43,10 @@ function player({env,request,nextId},uid=nextId()){
    if(data.state)p.data=data;
    return data;
   },
+  async join(code){
+   const {offer}=await p.call({type:'quote',code});
+   return p.call({type:'join',...offer,accept:true});
+  },
   async starter(topic='azure'){
    await p.call();
    await p.call({type:'starter',topic});
@@ -151,14 +155,14 @@ test('A legacy guest can only migrate once after login. Existing saves win. Rese
 test('Room moves are private, simultaneous writes resolve once and both players collect once',async t=>{
  const f=await setup(t),a=player(f),b=player(f),visitor=player(f);
  await Promise.all([a.starter(),b.starter('apps'),visitor.starter('ai')]);
- const {live:{code}}=await a.call({type:'host'});
+ const {live:{code}}=await a.call({type:'host',league:1});
  assert.match(code,/^[A-HJ-NP-Z2-9]{6}$/);
- await b.call({type:'join',code:code.toLowerCase()});
+ await b.join(code.toLowerCase());
  await visitor.call({type:'join',code},400);
  await a.call();assert.equal(a.data.live.side,0);assert.equal(b.data.live.side,1);
  await b.call({type:'reset'},400);
  assert.deepEqual(await a.call(null,200,`?watch=${code}&version=${a.data.live.rev}&scope=${a.data.scope}`),{unchanged:true});
- const move=(round,tactic)=>({type:'play',code,round,move:{slot:round,tactic,boost:round===2?1:2}});
+ const move=(round,tactic,phase='hero')=>({type:'play',code,round,phase,move:{slot:round,tactic,boost:round===2?1:2,item:null,block:null}});
  await a.call(move(0,1));
  await a.call(move(0,2),400);
  await b.call();
@@ -167,7 +171,13 @@ test('Room moves are private, simultaneous writes resolve once and both players 
  assert.equal(b.data.state.battle.pending,undefined);
  assert.deepEqual(b.data.state.battle.rounds,[]);
  await b.call(move(0,0));await a.call();
- for(let n=1;n<3;n++)await Promise.all([a.call(move(n,2)),b.call(move(n,1))]);
+ assert.equal(a.data.state.battle.phase,'item');
+ assert.equal(b.data.state.battle.teams[0].kit,undefined);
+ await a.call(move(0,2),400);
+ for(let n=0;n<3;n++)for(const phase of ['hero','item','block']){
+  if(!n&&phase==='hero')continue;
+  await Promise.all([a.call(move(n,2,phase)),b.call(move(n,1,phase))]);
+ }
  for(const p of [a,b]){
   await p.call();assert.equal(p.data.state.battle.rounds.length,3);
   assert.deepEqual(p.data.state.battle.rounds[0].moves.map(m=>m.tactic),[1,0]);
@@ -185,11 +195,11 @@ test('Room moves are private, simultaneous writes resolve once and both players 
 test('An abandoned or expired room is recoverable and inactive guest records are purged',async t=>{
  const f=await setup(t),a=player(f),b=player(f);
  await a.starter();await b.starter();
- await a.call({type:'host'});
- await b.call({type:'join',code:a.data.live.code});
+ await a.call({type:'host',league:1});
+ await b.join(a.data.live.code);
  await a.call({type:'leave',code:a.data.live.code});
  assert.equal((await b.call()).live,null);
- await a.call({type:'host'});
+ await a.call({type:'host',league:1});
  f.DB.raw.exec('UPDATE mvp_game_rooms SET expires=0');
  assert.equal((await a.call()).state.room,null);
  await b.login(11);assert.ok((await b.call()).admin);
@@ -242,9 +252,9 @@ test('The last player keeps an independent reward if the other firm resets after
   await a.starter();await b.starter();await outsider.starter();
   const paid=first?a:b,unpaid=first?b:a;
   await paid.call({type:'rename',name:'Temporary Inc'});
-  const {live:{code}}=await a.call({type:'host'});
-  await b.call({type:'join',code});
-  for(let round=0;round<3;round++)for(const p of [a,b])await p.call({type:'play',code,round,move:{slot:round,tactic:round,boost:1}});
+  const {live:{code}}=await a.call({type:'host',league:1});
+  await b.join(code);
+  for(let round=0;round<3;round++)for(const phase of ['hero','item','block'])for(const p of [a,b])await p.call({type:'play',code,round,phase,move:{slot:round,tactic:round,boost:1,item:null,block:null}});
   await paid.call({type:'finish',code});
   await paid.call({type:'reset'});
   const state=f.DB.raw.prepare('SELECT data FROM mvp_game_rooms').get();
@@ -305,6 +315,83 @@ test('The workerd portrait relay allows current profiles, detects image bytes an
  assert.equal((await get()).status,404);
  assert.equal(calls,4);
 });
+
+test('Two simultaneous sign-ins only grant one UTC daily reward',async t=>{
+ const f=await setup(t),a=player(f,10),b=player(f,10);
+ const views=await Promise.all([a.call(),b.call()]);
+ assert.deepEqual(views.map(x=>x.state.credits),[150,150]);
+ assert.equal(views[0].dailyBonus+views[1].dailyBonus,30);
+ assert.equal((await a.call()).dailyBonus,0);
+ f.DB.raw.exec("UPDATE mvp_game_players SET state=json_set(state,'$.daily.day',json_extract(state,'$.daily.day')-1)");
+ assert.equal((await a.call()).dailyBonus,35);
+ assert.equal((await b.call()).state.credits,185);
+});
+async function firmsWithFunds(t){
+ const f=await setup(t),a=player(f),b=player(f);
+ await a.starter();await b.starter('data');
+ f.DB.raw.exec("UPDATE mvp_game_players SET state=json_set(state,'$.rep',50,'$.division',5,'$.duels',30,'$.credits',1000)");
+ await a.call();await b.call();
+ return {f,a,b};
+}
+test('Stakes need a two-sided agreement. Refund an unanswered invite, pay walkovers once',async t=>{
+ const {f,a,b}=await firmsWithFunds(t);
+ await a.call({type:'host',league:5,stake:100},400);
+ const plan={type:'host',league:5,stake:50};
+ const empty=await a.call(plan);
+ assert.equal(empty.state.credits,920);
+ await a.call({type:'leave',code:empty.live.code});
+ assert.equal(a.data.state.credits,1000);
+ const {live:{code,token}}=await a.call(plan);
+ const q=(await b.call({type:'quote',code})).offer;
+ assert.equal(q.token,token);assert.equal(q.prep,30);assert.equal(q.stake,50);
+ for(const fields of [{accept:false},{stake:0},{league:2},{token:'bad'}])
+   await b.call({type:'join',...q,accept:true,...fields},400);
+ assert.equal((await b.call()).state.credits,1000);
+ await b.join(code);
+ assert.equal(b.data.state.credits,920);
+ await a.call({type:'leave',code});
+ assert.equal(a.data.state.credits,920);
+ assert.equal((await b.call()).state.credits,1020);
+ assert.equal((await b.call()).state.credits,1020);
+ assert.equal(b.data.state.notice.kind,'forfeit');
+ assert.equal(f.DB.raw.prepare('SELECT count(*) n FROM mvp_game_rooms').get().n,0);
+});
+test('A timed out room pays the side that had already committed. Idle players split the stake',async t=>{
+ for(const played of [true,false]){
+  const {f,a,b}=await firmsWithFunds(t);
+  const {live:{code}}=await a.call({type:'host',league:5,stake:25});
+  await b.join(code);
+  if(played)await a.call({type:'play',code,phase:'hero',round:0,move:{slot:0,tactic:2}});
+  f.DB.raw.exec('UPDATE mvp_game_rooms SET expires=0');
+  await maintain(f.env);await maintain(f.env);
+  assert.equal((await a.call()).state.credits,played?995:970);
+  assert.equal((await b.call()).state.credits,played?945:970);
+  assert.equal(a.data.state.room,null);assert.equal(b.data.state.room,null);
+ }
+});
+test('A completed duel awards exactly one stake pool and preserves both prizes after expiry',async t=>{
+ const {f,a,b}=await firmsWithFunds(t);
+ const {live:{code}}=await a.call({type:'host',league:5,stake:25});
+ await b.call({type:'division',league:3});
+ await b.join(code);
+ assert.equal(b.data.state.battle.league,3);
+ assert.equal(b.data.state.reserve.prep,12);
+ for(let round=0;round<3;round++)for(const phase of ['hero','item','block'])for(const p of [a,b]){
+  await p.call({type:'play',code,round,phase,move:{slot:round,tactic:p===a?0:1,boost:0,item:null,block:null}});
+ }
+ await a.call({type:'finish',code});
+ f.DB.raw.exec('UPDATE mvp_game_rooms SET expires=0');
+ await maintain(f.env);
+ await a.call();await b.call();
+ assert.equal(a.data.state.report.pot+b.data.state.report.pot,50);
+ for(const p of [a,b]){
+  const s=p.data.state,r=s.report;
+  assert.equal(s.credits,1000+r.net+r.extra);
+  assert.equal(r.prep,12);assert.equal(s.duels,31);assert.equal(s.inbox.length,1);
+  assert.equal(s.room,null);assert.equal(s.reserve,null);
+ }
+});
+
 
 test('The original host redirects to the same path on MVP Rush without changing the API trust boundary',async t=>{
  const {request}=await setup(t),previous='https://mvpgame.m365.fm';

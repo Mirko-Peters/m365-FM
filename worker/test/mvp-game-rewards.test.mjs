@@ -3,8 +3,8 @@ import test from 'node:test';
 import {gameDb} from './mvp-game-db.mjs';
 import {fresh,RuleError} from '../mvpgame/engine.js';
 import {proof,proofList} from '../mvpgame/rewards.js';
-import {MIRKO,NETWORK,SPECIALS,EVENT,HOST,SESSIONS,SPEAKERS,PROGRAM} from '../mvpgame/public/specials.js';
-import {attendees,fingerprint} from '../mvpgame/public/attendance.js';
+import {MIRKO,NETWORK,FOLLOW,SPECIALS,EVENT,HOST,SESSIONS,SPEAKERS,PROGRAM} from '../mvpgame/public/specials.js';
+import {attendees,fingerprint,followers,followerHash} from '../mvpgame/public/attendance.js';
 import {readFileSync} from 'node:fs';
 import {catalog} from '../mvpgame/public/world.js';
 
@@ -64,13 +64,15 @@ test('Attendance requires both the correct session and positive live evidence',(
  assert.throws(()=>attendees('Email,Attended Live\na@example.test,yes',917909));
  assert.throws(()=>attendees('Talk ID,Email,Live Minutes\n"oops',917909));
 });
-test('A direct connection needs independent confirmation and is bound to the signed-in user',async t=>{
+test('A direct connection and a game idea need independent approval, bound to the signed-in user',async t=>{
  const {alice,bob,operator,DB,call}=setup(t);
  await assert.rejects(call({state:fresh()},'requestProof',NETWORK),RuleError);
  await call(alice,'requestProof',NETWORK);
  const [p]=await proofList(DB,alice.member.id);
  assert.equal(p.verified,false);assert.equal(p.ticket.length,16);
- const grant={ticket:p.ticket,confirm:true};
+ const grant={ticket:p.ticket,confirm:true,ideaReceived:true};
+ await assert.rejects(call(operator,'grantProof',NETWORK,{...grant,ideaReceived:false}),/Spielidee/);
+ await assert.rejects(call(operator,'grantProof',NETWORK,{ticket:p.ticket,confirm:true}),/Spielidee/);
  await assert.rejects(call(alice,'redeemProof',NETWORK),RuleError);
  await assert.rejects(call(alice,'grantProof',NETWORK,grant),RuleError);
  await assert.rejects(call({...alice,admin:true},'grantProof',NETWORK,grant),RuleError);
@@ -121,4 +123,25 @@ test('Session matching binds one verified email to one account and expires',asyn
  await call(alice,'redeemProof',opening);
  assert.deepEqual(Object.keys(alice.state.cards),[EVENT]);
  await assert.rejects(call(alice,'matchAttendance',opening,{},start+180*86400),RuleError);
+});
+test('Page following requires a verified source, linked subject and unexpired positive proof',async t=>{
+ const {DB,alice,bob,operator,call}=setup(t);
+ assert.deepEqual(followers('Page,LinkedIn Sub,Following\nm365-show,Id-A,yes\nother,Id-B,yes\nm365-show,Id-D,no\nm365-show,Id-D,true\nm365-show,ID-c,0'),['Id-A']);
+ assert.throws(()=>followers('Name,Followers\nM365,3000'));
+ assert.notEqual(await followerHash('Id-A'),await followerHash('id-a'));
+ const hashes=[await followerHash('Id-A'),await followerHash('Id-B')];
+ await assert.rejects(call(alice,'recordFollowers',FOLLOW,{hashes,confirm:true}),RuleError);
+ await assert.rejects(call(operator,'recordFollowers',NETWORK,{hashes,confirm:true}),RuleError);
+ await assert.rejects(call(alice,'matchFollower',FOLLOW),/LinkedIn/);
+ DB.raw.exec("INSERT INTO user_identities(user_id,provider,sub) VALUES(10,'linkedin','Id-A'), (11,'linkedin','Id-B')");
+ await assert.rejects(call(alice,'matchFollower',FOLLOW),RuleError);
+ await assert.rejects(call(alice,'redeemProof',FOLLOW),RuleError);
+ await call(operator,'recordFollowers',FOLLOW,{hashes,confirm:true});
+ assert.equal((await call(alice,'matchFollower',FOLLOW)),false);
+ assert.ok(!(await proofList(DB,alice.member.id)).some(x=>x.special===NETWORK));
+ assert.equal(await call(alice,'redeemProof',FOLLOW),true);
+ assert.ok(alice.state.cards[FOLLOW]);assert.ok(!alice.state.cards[NETWORK]);
+ await assert.rejects(call(alice,'redeemProof',FOLLOW),RuleError);
+ await assert.rejects(call(bob,'matchFollower',FOLLOW,{},end+7*86400),RuleError);
+ assert.ok(!JSON.stringify(DB.raw.prepare('SELECT * FROM mvp_game_attendance').all()).includes('Id-A'));
 });

@@ -1,0 +1,190 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {act,battle,team,play,displayBattle,fresh,upgradeState,RuleError} from '../mvpgame/engine.js';
+import {catalog,topicIds,level,MAX_XP,XP_MARKS,SKILLS,available,fighter,points,hasPlayed,energyLeft,odds,PRODUCT_PRICE} from '../mvpgame/public/world.js';
+import {quirkId,QUIRKS,revive} from '../mvpgame/public/quirks.js';
+import {ACTIONS,resolveRound,expense,actionSpent} from '../mvpgame/public/tactics.js';
+import {GEAR,GEAR_LIST,GEAR_EFFECTS,CATEGORIES,documentation,gearArt,productPools} from '../mvpgame/public/products.js';
+import {JUNK,duplicateJunk} from '../mvpgame/public/junk.js';
+import {RANKS,companyLevel,quote,quotePitch,seats,rating,selected,strategy,awardDay,dailyPrize,money,salary} from '../mvpgame/public/firm.js';
+
+const db=catalog({profiles:topicIds.map((t,i)=>({
+ id:'01234567-890a-4bcd-efed-0000000000'+String(i).padStart(2,'0'),name:t,photo:true,topics:[t],fields:[t]
+}))});
+const rand=()=>.33;
+function start(){
+ const s=fresh();
+ for(const type of ['starter','open','close'])act(s,{type,topic:'azure'},db,rand);
+ return s;
+}
+test('Catalogue entries are addressable, with working equipment, level 10 caps and a real source for each family',()=>{
+ assert.ok(GEAR_LIST.length>=4400);
+ assert.equal(Object.keys(GEAR).length,GEAR_LIST.length);
+ assert.equal(new Set(GEAR_LIST.map(p=>p.short)).size,GEAR_LIST.length);
+ for(const t of topicIds){
+  const {all,core}=productPools(t);
+  assert.ok(core.length&&all.includes(GEAR[t]),t);
+ }
+ for(const name of ['Azure Functions','Azure Monitor','Azure SQL Database','Azure DevOps','Microsoft Teams','GitHub Copilot','Microsoft Fabric','Microsoft.Graph.Teams','Az.Compute','pac auth','az vm','CMD · xcopy','gh repo']){
+  assert.ok(GEAR_LIST.some(p=>p.name===name),name);
+ }
+ const s=start(),id=s.squad[0];
+ const cost=PRODUCT_PRICE.reduce((a,b)=>a+b,0);
+ for(const p of GEAR_LIST){
+  assert.ok(CATEGORIES[p.category]);assert.ok(GEAR_EFFECTS[p.effect]);assert.ok(topicIds.includes(p.topic));
+  assert.match(documentation(p),/^https:\/\//);assert.ok(gearArt(p,2)[1]<12);
+  s.credits=cost;s.items={};
+  for(let grade=1;grade<=10;grade++){
+    act(s,{type:'buyProduct',topic:p.id},db,rand);assert.equal(s.items[p.id],grade);
+  }
+  assert.equal(s.credits,0);
+  act(s,{type:'equip',id,topic:p.id},db);
+  const f=fighter(db,s,id);
+  assert.equal(f.grade,10);assert.equal(f.product,p.id);
+  assert.ok(points(f,p.topic).produkt>=11);
+  assert.throws(()=>act(s,{type:'buyProduct',topic:p.id},db),/höchste Stufe/);
+ }
+});
+test('All equal-level fusions, nine ordered skill slots and the level 10 cap are exact',()=>{
+ const s=start(),id=s.squad[0],c=s.cards[id];s.training=1000;
+ for(let lv=1;lv<10;lv++){
+   assert.equal(level(c.xp),lv);
+   act(s,{type:'train',id,n:2**(lv-1)},db);
+   assert.equal(c.xp,XP_MARKS[lv]);assert.equal(available(c),1);
+   act(s,{type:'skill',id,skill:SKILLS[lv-1].id},db);
+   assert.equal(available(c),0);
+ }
+ assert.equal(c.xp,MAX_XP);assert.equal(c.xp,5110);assert.equal(c.skills.length,9);
+ assert.throws(()=>act(s,{type:'train',id},db),RuleError);
+ assert.throws(()=>act(s,{type:'skill',id,skill:SKILLS[9].id},db),RuleError);
+ act(s,{type:'respec',id},db);
+ assert.equal(available(c),9);
+ for(const [i,skill] of SKILLS.entries()){
+   if(i%4===0&&c.skills.length)act(s,{type:'respec',id},db);
+   act(s,{type:'skill',id,skill:skill.id},db);
+ }
+ assert.equal(SKILLS.length,24);
+});
+test('Migration keeps older hero ranks, limits, cards and previous profile titles',()=>{
+ const s=start();s.version=1;s.duels=10;s.wins=7;s.draws=1;
+ const values=[0,60,99,100];
+ for(const [j,id] of s.squad.entries())s.cards[id].xp=values[j];
+ const names=Object.keys(s.cards);
+ upgradeState(s);
+ assert.deepEqual(s.squad.map(id=>level(s.cards[id].xp)),[1,4,4,5]);
+ assert.deepEqual(Object.keys(s.cards),names);assert.equal(s.rep,25);
+ const v=JSON.stringify(s);
+ upgradeState(s);assert.equal(JSON.stringify(s),v);
+ assert.equal(s.kit.block.length,3);assert.equal(s.kit.item.length,3);
+});
+test('Every action uses its own phase and energy. A move is private until both sides lock',()=>{
+ const s=start(),b=battle('room',team(s,db),team(s,db),rand);
+ const go=(x,i=0)=>play(b,i,x,rand);
+ go({slot:0,tactic:0});
+ const shown=displayBattle(b,1);assert.deepEqual(shown.picks,[{},{}]);
+ assert.equal(shown.teams[0].kit,undefined);assert.equal(shown.pending,undefined);
+ go({slot:1,tactic:1},1);assert.equal(b.phase,'item');
+ const [item]=b.teams[0].kit.item,[block]=b.teams[0].kit.block;
+ assert.throws(()=>go({item:block,boost:0}),RuleError);
+ go({item,boost:3});assert.equal(displayBattle(b,1).picks[0].item,undefined);
+ go({item:null,boost:0},1);assert.equal(b.phase,'block');
+ go({block});go({block:null},1);
+ assert.equal(b.phase,'hero');assert.ok(actionSpent(b,0,item));assert.ok(actionSpent(b,0,block));
+ assert.equal(energyLeft(b,0),1);
+ go({slot:2,tactic:1});go({slot:2,tactic:0},1);
+ assert.throws(()=>go({item,boost:0}),RuleError);
+ assert.throws(()=>go({item:null,boost:2}),RuleError);
+ go({item:null,boost:1});go({item:null,boost:0},1);
+ go({block:null});go({block:null},1);assert.equal(energyLeft(b,0),1);
+});
+test('Office research has one live focus. League, team, gear and tactic slots cap independently',()=>{
+ const s=start();
+ s.credits=100000;
+ assert.throws(()=>act(s,{type:'division',league:2},db),RuleError);
+ assert.throws(()=>act(s,{type:'build',dept:'hq'},db),RuleError);
+ for(const [index,rep] of RANKS.entries()){
+   s.rep=rep;assert.equal(companyLevel(s),index+1);
+   act(s,{type:'division',league:index+1},db);
+   if(index)act(s,{type:'build',dept:'hq'},db);
+ }
+ for(const dept of ['academy','finance','focus-0','focus-1','focus-2','focus-3','focus-4','focus-5']){
+   while(quote(s,dept).ready)act(s,{type:'build',dept},db);
+   assert.equal(quote(s,dept).max,quote(s,dept).lv);
+ }
+ assert.equal(seats(s.office),6);assert.deepEqual(strategy(s.office,10),{branch:5,n:3});
+ act(s,{type:'focus',index:1},db);assert.deepEqual(strategy(s.office,4),{branch:1,n:1});
+ const id=s.squad[0];s.cards[id].xp=MAX_XP;s.cards[id].skills=SKILLS.slice(0,9).map(x=>x.id);
+ s.items.azure=10;
+ for(const v of [3,4,5]){const id='item-azure-'+v;s.actions[id]=true;act(s,{type:'deck',id},db);}
+ const rival=team(s,db);rival.league=2;
+ const b=battle('room',team(s,db),rival,rand);
+ assert.equal(b.teams[0].kit.item.length,4);assert.equal(b.teams[0].cards[0].lv,2);
+ assert.equal(b.teams[0].cards[0].grade,2);assert.equal(b.teams[0].cards[0].skills.length,1);
+ assert.equal(b.teams[0].focus.n,1);
+ assert.equal(selected(s),10);assert.equal(s.items.azure,10);assert.equal(s.kit.item.length,6);
+ assert.ok(salary(b.teams[0].cards[0],2,s.office)<salary(b.teams[0].cards[0],2));
+ assert.equal(money('room','win',10,s.office).credits,3*money('cpu','win',10,s.office).credits);
+ assert.ok(quotePitch(s,'room',10,50).net>0);
+});
+test('Reward tiers and the seven-day UTC cycle never pay twice for the same event',()=>{
+ const s=start(),b={rounds:[]};
+ const round={details:[{taktik:3}],effects:[{blocked:1,combo:true}],winner:0};
+ b.rounds.push(round);assert.equal(rating(b,0).tier,1);
+ b.rounds.push(round);assert.equal(rating(b,0).tier,2);
+ assert.deepEqual([0,1,2].map(i=>odds(s,'cpu',i)),[10,15,20]);
+ assert.deepEqual([0,1,2].map(i=>odds(s,'room',i)),[20,30,40]);
+ for(let day=1;day<=10;day++){
+  const prev=s.credits,ms=day*86400000;
+  assert.ok(awardDay(s,ms));assert.ok(!awardDay(s,ms+86399999));
+  assert.equal(s.credits-prev,dailyPrize(day));assert.equal(s.daily.streak,day);
+ }
+ assert.ok(awardDay(s,12*86400000));assert.equal(s.daily.streak,1);
+ for(const tier of [0,1,2]){
+   s.inbox.push({kind:'cpu',tier,league:10});
+   act(s,{type:'open'},db,rand);
+   assert.equal(s.pack.opened.length,8+tier);assert.equal(s.pack.opened[3].quantity,4);
+   act(s,{type:'close'},db);
+ }
+});
+test('Duplicate clutter converts to an undiscovered playable action without consuming originals',()=>{
+ const s=start(),ids=Object.keys(JUNK);
+ assert.equal(ids.length,48);assert.equal(Object.keys(ACTIONS).length,288);
+ s.junk={[ids[0]]:3,[ids[1]]:2};
+ assert.equal(duplicateJunk(s),3);act(s,{type:'recycle'},db,rand);
+ assert.equal(duplicateJunk(s),0);assert.equal(s.junk[ids[0]],1);assert.equal(s.junk[ids[1]],1);
+ assert.ok(s.actions[s.salvage]);assert.throws(()=>act(s,{type:'recycle'},db),RuleError);
+});
+function idWithTrait(n){
+ for(let i=0;i<5000;i++){const id='fixture-'+i;if(quirkId(id)===n)return id;}
+ throw Error('Fixture missing');
+}
+test('Quirks include a one-use revival, a team aura and a Power BI penalty',()=>{
+ const s=start(),b=battle('room',team(s,db),team(s,db),rand);
+ assert.equal(QUIRKS.length,24);
+ const cards=b.teams[0].cards;
+ cards[0].id=idWithTrait(2);cards[1].id=idWithTrait(0);cards[2].id=idWithTrait(1);
+ const move=slot=>({slot,tactic:1,boost:0,item:null,block:null});
+ b.tasks[2]='bi';
+ b.rounds.push({moves:[move(0),move(0)],cost:[0,0],winner:1});
+ assert.equal(revive(b,0,0),true);assert.equal(hasPlayed(b,0,0),false);
+ b.rounds.push({moves:[move(1),move(1)],cost:[0,0],winner:0});
+ const x=resolveRound(b,[move(2),move(2)]);
+ assert.equal(x.details[0].aura,1);assert.equal(x.details[0].quirk,-Math.ceil(cards[2].base/2));
+ b.rounds.push({moves:[move(0),move(2)],winner:1});assert.equal(hasPlayed(b,0,0),true);
+});
+test('No first-seat advantage in simultaneous reactions, including mirrors, vetoes and shields',()=>{
+ const s=start(),b=battle('room',team(s,db),team(s,db),rand);
+ const move=(item,block)=>({slot:1,tactic:item%3,boost:2,item:'item-azure-'+item,block:block===12?null:'block-azure-'+block});
+ for(let item=0;item<12;item++)for(let x=0;x<=12;x++)for(let y=0;y<=12;y++){
+   const a=move(item,x),c=move(11-item,y);
+   const r=resolveRound(b,[a,c]),mirror=resolveRound(b,[c,a]);
+   assert.deepEqual(r.total,mirror.total.reverse());assert.deepEqual(r.effects,mirror.effects.reverse());
+   assert.equal(expense(b.teams[0].cards[1],a),r.cost[0]);
+   assert.ok(r.total.every(Number.isSafeInteger));
+ }
+ const combo=move(0,0),protect=move(0,4);
+ const locked=resolveRound(b,[combo,protect]);assert.equal(locked.details[1].loss,0);
+ assert.equal(locked.effects[1].prevented,4);
+ const veto=resolveRound(b,[move(1,9),move(3,9)]);
+ assert.ok(veto.effects.every(e=>e.countered));
+});

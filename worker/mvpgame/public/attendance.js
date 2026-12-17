@@ -45,3 +45,25 @@ export async function fingerprint(key,address){
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(attendanceInput(key,address)));
  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
 }
+
+// Accept a verified, organisation-specific roster using LinkedIn OIDC
+// subjects for the SAME client. Aggregate statistics, vanity URLs and clicks
+// cannot be tied to a person. Never lowercase the case-sensitive subject.
+export function followers(text){
+ const [head,...rows]=readRows(text);
+ const columns=(head||[]).map(normalize);
+ const member=columns.indexOf('linkedin sub'),org=columns.indexOf('page'),follow=columns.indexOf('following');
+ if([member,org,follow].some(k=>k<0)||new Set(columns).size!==columns.length)throw Error('Erforderliche Spalten fehlen.');
+ const map=new Map();
+ for(const r of rows){
+   if(r.length!==columns.length||r[org]!=='m365-show'||!/^[a-zA-Z0-9_.-]{2,255}$/.test(r[member]))continue;
+   const yes=['yes','ja','true','1'].includes(normalize(r[follow]));
+   map.set(r[member],yes&&map.get(r[member])!==false);
+ }
+ return [...map.keys()].filter(sub=>map.get(sub));
+}
+export async function followerHash(sub){
+ const bytes=new TextEncoder().encode('MVP Rush · m365-show · LinkedIn/v1\n'+sub);
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+}

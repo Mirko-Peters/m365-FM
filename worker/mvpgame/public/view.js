@@ -1,5 +1,6 @@
 import {edition,bezel,collectorId} from './frames.js';
-import {MIRKO,NETWORK,EVENT,HOST} from './specials.js';
+import {GEAR,gearArt} from './products.js';
+import {MIRKO,NETWORK,EVENT,HOST,FOLLOW} from './specials.js';
 import {lang,tr} from './lang.js';
 import {icon as I} from './icons.js';
 import {T,TOPICS,STAFF,level,XP_MARKS,available,fighter,strength,lookup,odds} from './world.js';
@@ -21,6 +22,7 @@ export function sprite(sheet,num,cls=''){
   return `<span aria-hidden="true" class="pic ${sheet} ${cls}" style="--at:${pos}"></span>`;
 }
 export function portrait(info,cls=''){
+  if(info.id===FOLLOW)return sprite('audience',0,cls);
   if(info.id===EVENT||info.id===HOST&&!info.archived)return sprite('stage-art',info.id===EVENT?0:3,cls);
   if(info.id===NETWORK&&!info.archived||info.id===MIRKO&&!info.archived&&cls!=='mini-pic')return sprite('mirko',info.id===NETWORK?3:0,cls);
   if(info.kind==='crew')return sprite(info.sheet,info.art,cls);
@@ -32,7 +34,7 @@ export function tag(topic,label=false){
   return `<span class="topic" style="${styleT(t)}">${I(t.icon,16)}${esc(label||t.name)}</span>`;
 }
 export const coin=(number,size=20)=>`<span class="money"><span aria-hidden="true" class="coin" style="--coin:${size}px">C</span>${fmt(number)}<span class="sr"> Credits</span></span>`;
-export function foil(t){
+export function foil(t,n=8){
   return `<span class="wrapper" style="${styleT(t)}">
     <span class="crimp"></span><span class="crimp bottom"></span>
     <span class="foilprint">
@@ -41,7 +43,7 @@ export function foil(t){
       <span class="foil-brand">${logo()}</span>
       <span class="pack-bottom">
         <span class="pack-title" style="--letters:${t.name.length}">${esc(t.name)}</span>
-        <span class="pack-count"><i></i>5 Karten<i></i></span>
+        <span class="pack-count"><i></i>${n} Karten<i></i></span>
       </span>
       <span class="gloss"></span>
     </span>
@@ -103,19 +105,19 @@ export function footer(){
 export const title=(white,gold='')=>`<h1 class="headline small">${white} <em>${gold}</em></h1>`;
 export function xp(c){
   const lv=level(c.xp);
-  return `<span class="xp"><i style="width:${lv===5?100:Math.round((c.xp-XP_MARKS[lv-1])/(XP_MARKS[lv]-XP_MARKS[lv-1])*100)}%"></i></span>`;
+  return `<span class="xp"><i style="width:${lv===10?100:Math.round((c.xp-XP_MARKS[lv-1])/(XP_MARKS[lv]-XP_MARKS[lv-1])*100)}%"></i></span>`;
 }
-export const typeName=info=>info.kind==='event'?'Special':info.archived?'Archiv':info.kind==='mvp'?'MVP':info.sheet==='crew'?'Spezialist':'Sidekick';
+export const typeName=info=>info.kind==='event'?'Special':info.archived?'Archiv':info.kind==='mvp'?'MVP':info.sheet==='pets'?'Sidekick':'Spezialist';
 export function card(db,s,id,opts={}){
   const c=s.cards[id], f=opts.f||c&&fighter(db,s,id);
   const raw=lookup(db,id,f?.topic||opts.topic);
   const info=raw.kind==='event'?{...raw,archived:db.unavailable?.has(id),noPhoto:db.noPhoto?.has(id)}:raw;
-  const t=T[info.topics[0]],lv=f?.lv||1, rare=info.kind!=='crew', gear=T[f?.gear];
+  const t=T[info.topics[0]],lv=f?.lv||1, rare=info.kind!=='crew', gear=GEAR[f?.product||f?.gear];
   const power=opts.power??(f?strength(f,null):6);
-  const nm=opts.name??(info.id===NETWORK?tr(info.name):info.name),word=Math.max(...nm.split(' ').map(w=>w.length));
+  const nm=opts.name??([NETWORK,FOLLOW].includes(info.id)?tr(info.name):info.name),word=Math.max(...nm.split(' ').map(w=>w.length));
   const size=Math.max(5.3,Math.min(11.5,131/word,281/nm.length));
   const label=opts.label??typeName(info),frame=edition(info);
-  const content=`<span class="card edition-${frame} ${rare?'rare':''} ${lv===5?'holo':''} ${c?'':'unowned'}" style="${styleT(t)}">
+  const content=`<span class="card edition-${frame} ${rare?'rare':''} ${lv>=5?'holo':''} ${lv===10?'legend':''} ${c?'':'unowned'}" style="${styleT(t)}">
      ${bezel(frame)}<span class="card-frame">
        <span class="card-art">${portrait(info)}
         <span class="grade" title="Stärke">${I('Zap',16,'fill')}${power}</span>
@@ -127,7 +129,7 @@ export function card(db,s,id,opts={}){
        <span class="card-name" dir="auto" style="--name-size:${size}cqi">${esc(nm)}</span>
        <span class="card-meta">
           <span class="level">${tr('Stufe')} ${lv}</span>
-          ${gear?`<span class="gear-mark" title="${gear.product}">${I(gear.icon,15)} +${f.grade+(info.topics.includes(gear.id)?1:0)}</span>`:c&&!opts.f?xp(c):I(rare?'Star':'Bolt',16)}
+          ${gear?`<span class="gear-mark" title="${esc(gear.product)}">${I(T[gear.topic].icon,15)} +${f.grade+(info.topics.includes(gear.topic)?1:0)}</span>`:c&&!opts.f?xp(c):I(rare?'Star':'Bolt',16)}
        </span>
      </span>
     </span>`;
@@ -135,20 +137,28 @@ export function card(db,s,id,opts={}){
   return btn(opts.action||'detail',content,'card-button '+(opts.cls||''),opts.value??id,
     `aria-label="${esc(nm)}, ${esc(tr(label))}, ${esc(tr(t.name))}, ${esc(tr('Stufe'))} ${lv}, ${esc(tr('Stärke'))} ${power}" ${opts.attrs||''}`);
 }
-export function itemCard(s,id,cls=''){
-  const t=T[id],grade=s.items[id]||0;
-  return btn('item',`<span class="card edition-hardware" style="${styleT(t)}">${bezel("hardware")}<span class="card-frame">
-    <span class="card-art">${sprite('gear',t.art)}<span class="grade">+${Math.max(1,grade)}</span><span class="rank-tag">Produkt</span></span>
-    <span class="card-strip">${I(t.icon,16)}${t.name}</span>
-    <span class="card-name" style="--name-size:${t.product.length>15?9.8:11.2}cqi">${t.product}</span>
-    <span class="card-meta">${grade?'Stufe '+grade:'Basis'} <span class="stars">${[1,2,3].map(n=>I('Star',14,n<=grade?'fill':'')).join('')}</span></span>
-    </span></span>`,'card-button '+cls,id,'aria-label="'+t.product+'"');
+export function nameSize(name){
+ const words=Array.from(name),length=words.length,longest=Math.max(...name.split(/\s+/).map(k=>k.length));
+ return Math.max(4.6,Math.min(11.3,Math.floor(133/longest*10)/10,Math.sqrt(2180/Math.max(length,1))));
 }
-export function trainingCard(){
+export function itemCard(s,id,cls='',sample=false){
+  const p=GEAR[id],t=T[p.topic],grade=s.items[id]||0,level=grade||1;
+  const name=p.name;
+  const inner=`<span class="card edition-hardware ${level===10?'legend':''}" style="${styleT(t)};--product-hue:${p.hue}deg">${bezel("hardware")}<span class="card-frame">
+    <span class="card-art">${sprite(...gearArt(p,t.art))}<span class="grade">+${level}</span><span class="rank-tag">${p.category==='sdk'?'SDK':['cli','pac','gh'].includes(p.category)?'CLI':p.category==='arm'?'ARM':p.category==='win'?'CMD':['azps','graph'].includes(p.category)?'PS':'Produkt'}</span></span>
+    <span class="card-strip">${I(t.icon,16)}${t.name}</span>
+    <span class="mint" translate="no">${esc(p.short)}</span>
+    <span dir="auto" class="card-name gear-name" style="--name-size:${nameSize(name)}cqi">${esc(name)}</span>
+    <span class="card-meta"><span>${tr('Stufe')} ${level}</span><span class="stars">${I('Star',14,'fill')} ${level} / 10</span></span>
+    </span></span>`;
+  if(sample)return `<span class="card-button" dir="ltr">${inner}</span>`;
+  return btn('item',inner,'card-button '+cls,id,'aria-label="'+esc(name)+'"');
+}
+export function trainingCard(quantity=1){
   return btn('trainingInfo',`<span class="card train-card edition-academy" style="--accent:#ffd94d;--base:#ff5431">${bezel("academy")}<span class="card-frame">
-    <span class="card-art"><span class="book">${I('GraduationCap',92)}</span><span class="grade">+10</span><span class="rank-tag">Training</span></span>
+    <span class="card-art"><span class="book">${I('GraduationCap',92)}</span><span class="grade">+${quantity*10}</span><span class="rank-tag">Training</span></span>
     <span class="card-strip">${I('BookOpen',16)}Erfahrung</span>
     <span class="card-name">Bootcamp</span>
-    <span class="card-meta">+10 EP ${I('ArrowUp',17)}</span>
+    <span class="card-meta">+${quantity*10} ${tr('EP')} ${I('ArrowUp',17)}</span>
     </span></span>`,'card-button');
 }

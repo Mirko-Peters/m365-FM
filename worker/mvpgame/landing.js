@@ -61,7 +61,7 @@ export function landing(l){
  const qa=[1,2,3,4,5,6].map(n=>[t['q'+n],t['a'+n]]);
  const link=(cls='',icon='Gamepad2')=>`<a class="btn primary launch ${cls}" href="${game(l)}">${I(icon,23)}<span>${esc(t.play)}</span>${I('ArrowRight',22,'flip')}</a>`;
  const metrics=[['GalleryVerticalEnd',TOPICS.length,t.statsPacks],['BriefcaseBusiness',projects.length,t.statsProjects],['Medal',achievements.length,t.statsBadges],['Globe',locales.length,t.statsLanguage]];
- const localPack=a=>foil(a).replace('5 Karten',()=>esc(t.five)).replace('KI &amp; Foundry',l==='de'?'KI &amp; Foundry':'AI &amp; Foundry');
+ const localPack=a=>foil(a).replace('8 Karten',()=>esc(t.five)).replace('KI &amp; Foundry',l==='de'?'KI &amp; Foundry':'AI &amp; Foundry');
  return `<!doctype html>
 <html lang="${l}" dir="${rtl(l)?'rtl':'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

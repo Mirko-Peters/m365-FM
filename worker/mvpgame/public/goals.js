@@ -1,5 +1,7 @@
 import {TOPICS,energyLeft,level} from './world.js';
-import {NETWORK,SPEAKERS} from './specials.js';
+import {GEAR} from './products.js';
+import {companyLevel} from './firm.js';
+import {NETWORK,FOLLOW,SPEAKERS} from './specials.js';
 export const isMvp=id=>/^[a-f0-9]{8}-/.test(id);
 export const projects=[
  {id:'mix',n:2,art:3,name:'Bunt gemischt',kind:'mix'},
@@ -48,7 +50,7 @@ export function projectProgress(s,p,inv=inventory(s)){
  if(!p.topics)return Math.min(p.n,inv.packs);
  const have=p.topics.filter(t=>inv.themes.has(t)).length;
  if(!challenges[p.kind])return have;
- if(!have||p.kind==='tool'&&!s.items[p.topics[0]])return 0;
+ if(!have||p.kind==='tool'&&!Object.keys(s.items).some(id=>GEAR[id]?.topic===p.topics[0]))return 0;
  return Math.min(p.n,inv.packs);
 }
 export function completeProjects(s,cards,won,b,side){
@@ -69,7 +71,7 @@ export function completeProjects(s,cards,won,b,side){
      case 'combo':return won;
      case 'rival':return b.mode!=='cpu';
      case 'expert':return r.winner===side&&r.details[side].fach>0;
-     case 'tool':return c.gear===c.origin;
+     case 'tool':return GEAR[c.gear]?.topic===c.origin;
      case 'counter':return r.details[side].taktik>0;
      case 'finish':return i===2&&r.winner===side;
     }
@@ -133,6 +135,22 @@ for(const [category,stat,name,art,tip,steps] of [
  ['projects','trios','Dreierbündnis',8,'Abgeschlossene Dreierkombinationen',[1,10,30,70,120,220]],
  ['projects','challenges','Branchenkenner',9,'Abgeschlossene Themenaufgaben',[1,6,12,24,48,72]]
 ])ladder(category,stat,name,steps||[1,3,7,15,30,60],art,tip);
+// Expansion milestones follow the founding set, preserving collector numbers.
+for(const [category,key,name,n,art,tip] of [
+ ['duels','league','Ligaaufstieg',[2,3,4,5,6,7,8,9,10],0,'Firmenstufe'],
+ ['duels','gold','Goldrausch',[1,5,10,25,50,100,250,500],0,'Goldbooster verdient'],
+ ['duels','silver','Silberstreif',[1,5,10,25,50,100,250,500],4,'Silberbooster verdient'],
+ ['duels','combos','Kombokünstler',[1,10,25,50,100,250,500,1000],6,'Aktivierte Item-Kombos'],
+ ['duels','blocks','Türsteher',[1,10,25,50,100,250,500,1000],2,'Erfolgreiche Blocks'],
+ ['duels','pitch','Pokergesicht',[1,3,10,25,50,100],3,'Gewonnene Pitches mit Einsatz'],
+ ['duels','elite','Vorstand',[1,3,10,25,50],5,'Siege in Liga 10'],
+ ['collection','actions','Kartentaktiker',[6,12,24,48,96,144,216,288],4,'Verschiedene Aktionskarten'],
+ ['collection','clutter','Schreibtischchaos',[1,5,12,24,36,48],8,'Verschiedene Bürokram-Karten'],
+ ['collection','recycled','Kreislauf',[1,5,10,20,50],6,'Recycling-Aktionen'],
+ ['collection','masters','Legenden',[1,2,4,8,12,24,50],11,'Karten auf Stufe 10'],
+ ['collection','office','Schlüsselübergabe',[2,3,4,5,6,7,8,9,10],7,'Bürostufe'],
+ ['special','show','Stammgast',[1],10,'M365 Show auf LinkedIn']
+])ladder(category,key,name,n,art,tip);
 export function recordMilestones(s,b,side,won){
  const add=key=>s.stats[key]=(s.stats[key]||0)+1;
  if(won){
@@ -145,7 +163,7 @@ export function recordMilestones(s,b,side,won){
    const m=r.moves[side],f=b.teams[side].cards[m.slot];
    if(r.details[side].taktik&&f.origin)add('master-'+f.origin);
    if(f.gear===r.task&&f.topics.includes(r.task))add('gearplay');
-   if(f.skills.length===4)add('trained');
+   if(f.skills.length>=4)add('trained');
    if(r.winner!==side)continue;
    if(f.origin)add('won-'+f.origin);
    add(['rush','plan','quality'][m.tactic]);
@@ -159,9 +177,11 @@ export function recordMilestones(s,b,side,won){
 export function metrics(s,db){
  const all=Object.values(s.cards),ids=Object.keys(s.cards);
  const scores={...s.stats,duels:s.duels,wins:s.wins,best:s.best,human:s.human,packs:s.packs,
-  mvps:ids.filter(isMvp).length,team:ids.filter(id=>/^[ph]-/.test(id)).length,
-  items:Object.keys(s.items).length,maxgear:Object.values(s.items).filter(n=>n===3).length,
-  holo:all.filter(c=>level(c.xp)===5).length,talent:all.reduce((n,c)=>n+c.skills.length,0),
+  mvps:ids.filter(isMvp).length,team:ids.filter(id=>/^[phxa]-/.test(id)).length,
+  items:Object.keys(s.items).length,maxgear:Object.values(s.items).filter(n=>n>=3).length,
+  actions:Object.keys(s.actions||{}).length,clutter:Object.keys(s.junk||{}).length,
+  league:companyLevel(s),office:s.office?.hq||1,masters:all.filter(c=>level(c.xp)===10).length,show:s.cards[FOLLOW]?1:0,
+  holo:all.filter(c=>level(c.xp)>=5).length,talent:all.reduce((n,c)=>n+c.skills.length,0),
   missions:Object.keys(s.projects).length,pioneer:s.founded&&s.founded<'2027-02'?1:0,
   speakers:ids.filter(id=>SPEAKERS[id]).length,vintage:ids.some(id=>isMvp(id)&&!db.people[id])?1:0,network:s.cards[NETWORK]?1:0,con27:ids.some(id=>SPEAKERS[id])?1:0};
  scores.pairs=scores.trios=scores.challenges=0;

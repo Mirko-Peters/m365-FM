@@ -1,3 +1,7 @@
+import {actionCard,drawer,productsPanel,rack} from './arsenal.js';
+import {arena,breakdown} from './arena.js';
+import {shareButtons} from './share.js';
+import {ledger,career,QUALITY} from './enterprise.js';
 import {album as sessionAlbum} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang} from './lang.js';
@@ -30,17 +34,18 @@ const count=(a,b)=>`<span class="count">${fmt(a)} / ${fmt(b)}</span>`;
 const stat=(icon,n,label,cls='')=>`<span class="stat ${cls}">${I(icon,23)}<span><b>${fmt(n)}</b><small>${label}</small></span></span>`;
 export function packScreen({s,db,ui}){
   const p=s.pack,t=T[p.theme],incoming=s.inbox[0];
-  const order=[0,1,4,2,3];
+  const order=p.opened.map((_,i)=>i);
+  if(p.kind==='starter')order.unshift(order.pop());
   const h=p.kind==='starter'?'Dein erstes Team!':p.rare?'MVP gezogen!':'Neue Karten!';
   return `<section class="reveal page center">
-    <div class="pack-caption">${tag(p.theme)}<span><span>Booster</span> #${s.packs}</span></div>
+    <div class="pack-caption">${tag(p.theme)}<strong class="quality q-${p.tier||0}">${QUALITY[p.tier||0]}</strong><span><span>Booster</span> #${s.packs}</span></div>
     ${title(h)}
     <p class="subtitle">${p.kind==='starter'?'Die ersten drei Karten sind im Team. Dein MVP trägt bereits das Produkt.':p.rare?'Eine seltene Karte für deine Sammlung.':'Doppelte Karten bringen Erfahrung, Upgrades oder Credits.'}</p>
-    <div class="new-cards ${ui.reveal?'dealing':''}">${order.map((i,n)=>{
+    <div class="new-cards size-${order.length} ${ui.reveal?'dealing':''}">${order.map((i,n)=>{
       const drop=p.opened[i];
       const isRare=drop.type==='hero'&&isMvp(drop.id);
-      const html=drop.type==='hero'?card(db,s,drop.id):drop.type==='item'?itemCard(s,drop.id):trainingCard();
-      return `<div class="draw ${isRare?'rare-drop':''}" style="--delay:${i*135}ms"><span class="pack-unseal"></span>${html}<span class="gain">${I(isRare?'Star':'Check',16,isRare?'fill':'')}${esc(drop.note.startsWith('Upgrade · ')?tr('Upgrade')+' · '+tr('Stufe')+' '+drop.note.at(-1):drop.note)}</span></div>`;
+      const html=drop.type==='hero'?card(db,s,drop.id):drop.type==='item'?itemCard(s,drop.id):drop.type==='training'?trainingCard(drop.quantity):actionCard(drop.id);
+      return `<div class="draw ${isRare?'rare-drop':''}" style="--delay:${n*115}ms"><span class="pack-unseal"></span>${html}<span class="gain">${I(isRare?'Star':'Check',16,isRare?'fill':'')}${esc(drop.note.startsWith('Upgrade · ')?tr('Upgrade')+' · '+tr('Stufe')+' '+drop.note.split(' ').at(-1):drop.note)}</span></div>`;
     }).join('')}</div>
     <div class="pack-cta">
       ${incoming?btn('open',I('Gift',24)+'<span>Bonusbooster öffnen</span>'+I('ChevronRight'),'btn primary big'):btn('closePack','<span>Zur Firma</span>'+I('ArrowRight',23),'btn primary big')}
@@ -73,9 +78,10 @@ export function lobby({s,db}){
       <span class="sticker">${I('Swords',17)}<span>Duell</span> #${s.duels+1}</span>
       ${title('Wer holt den','Auftrag?')}
       <p>Drei Aufträge, fünf Energiepunkte. Du stellst das Team.</p>
-      <div class="join-row">${btn('cpu',I('Monitor',22)+'<span>Gegen Computer</span>','btn primary big')}${btn('pvp',I('UsersRound',22)+'<span>Gegen Spieler</span> <b>3×</b>','btn pink big')}</div>
+      <div class="join-row">${btn('pitch',I('Monitor',22)+'<span>Gegen Computer</span>','btn primary big')}${btn('pvp',I('UsersRound',22)+'<span>Gegen Spieler</span> <b>3×</b>','btn pink big')}</div>
      </div>
    </div>
+   ${career(s)}
    <div class="section-title">
      <h2>Dein Team</h2>
      <div>${btn('nav',I('GalleryVerticalEnd',18)+'<span>Team ändern</span>','small-link','cards')}</div>
@@ -111,15 +117,16 @@ export function collection(ctx){
  const heading=pageTitle('Sammlung',`<div class="narrow-stats">${stat('Star',characters.filter(isMvp).length,'MVPs','gold')}${stat('GraduationCap',s.training,'Training')}</div>`);
  const menu=segments('tab',[
   ['team','Karten','GalleryVerticalEnd',characters.length],['items','Produkte','Package',Object.keys(s.items).length],
+  ['rack','Deck','Layers',Object.keys(s.actions).length],['junk','Bürokram','Trash2',Object.keys(s.junk).length],
   ['directory','MVP-Verzeichnis','Globe',db.size],['specials','Specials','Gem',Object.keys(SPECIALS).length]
  ],tab);
  const wish=s.wish&&db.people[s.wish.id];
  const panel=tab==='directory'?`<div class="directory-note">${I('Star',21,'fill')}<span>${wish?`<b>Wunsch-MVP</b> · <strong class="user-text">${esc(wish.name)}</strong> · ${s.duels>=s.wish.after?'<span>Beim nächsten MVP-Treffer im Duellbooster</span>':'<span>Verbleibende Duelle</span> · '+(s.wish.after-s.duels)}`:'<b>Wunsch-MVP</b> · <span>Wähle ein Profil. Nach fünf Duellen gehört der nächste MVP-Treffer im Duellbooster dieser Person.</span>'}</span>${ib('about','Info','Daten & Quellen','round-mini','',17)}</div>`:'';
  let body='';
- if(tab==='items'){
-    const list=Object.keys(s.items);
-    body=list.length?`<div class="gallery">${list.map(id=>itemCard(s,id)).join('')}</div>`:zero('Noch keine Produkte',btn('nav','Zum Shop','btn','shop'));
- }else if(tab==='specials')body=specials(ctx);
+ if(tab==='items')body=productsPanel(s,ui,{pages,searchTools,zero},false);
+ else if(tab==='rack')body=rack(ctx,{pages,segments,searchTools,zero});
+ else if(tab==='junk')body=drawer(s,ui,{pages,zero});
+ else if(tab==='specials')body=specials(ctx);
  else if(tab==='directory'){
     const dir=ui.directory;
     body=searchTools(ui,'Name oder Land');
@@ -153,15 +160,11 @@ export function shop({s,ui}){
  const tabs=segments('shop',[['gear','Produkte','Package'],['packs','Booster','GalleryVerticalEnd']],ui.shop);
  return `<section class="page album shop">
    ${pageTitle('Shop',coin(s.credits,26))}${tabs}
-   <p class="subtitle">${equipment?'Rüste Produkte aus und verbessere sie bis Stufe 3.':'Wähle das Thema. Jeder Booster enthält fünf Karten.'} <span>Nur Spielcredits.</span></p>
-   <div class="gallery shop-grid">${TOPICS.map(t=>{
-     const grade=s.items[t.id]||0,price=equipment?PRODUCT_PRICE[grade]:TICKET;
-     const action=equipment?'item':'packInfo';
-     const visual=equipment?itemCard(s,t.id):btn(action,foil(t),'mini-foil',t.id,'aria-label="'+t.name+'"');
-     return `<div class="shop-offer">${visual}
-       ${btn(action,'<span>'+(equipment?grade===3?'Maximal':grade?'Upgrade':'Kaufen':'Öffnen')+'</span>'+(price?coin(price,17):I('Check',17)),'buy',t.id)}
-     </div>`;
-   }).join('')}</div>
+   <p class="subtitle"><span>${equipment?'Rüste Produkte aus und verbessere sie bis Stufe 10.':'Wähle das Thema. Jeder Booster enthält acht Karten.'}</span> <span>Nur Spielcredits.</span></p>
+   ${equipment?productsPanel(s,ui,{pages,searchTools,zero},true):`<div class="gallery shop-grid">${TOPICS.map(t=>
+     `<div class="shop-offer">${btn('packInfo',foil(t),'mini-foil',t.id,'aria-label="'+t.name+'"')}
+       ${btn('packInfo','<span>Öffnen</span>'+coin(TICKET,17),'buy',t.id)}
+     </div>`).join('')}</div>`}
  </section>`;
 }
 
@@ -224,7 +227,10 @@ export function waiting({s,data}){
    <div class="invite-code pane"><b class="room-code" dir="ltr">${esc(data.live.code)}</b>${ib('copy','Copy','Code kopieren','icon-btn',data.live.code)}</div>
    <p class="loading">Warte auf die zweite Firma …</p>
    <p class="muted-copy">Der Raum bleibt 30 Minuten offen.</p>
-   <div class="btn-row">${btn('copyLink',I('Link')+'<span>Einladungslink kopieren</span>','btn primary',data.live.code)}${btn('leave','Abbrechen','btn')}</div>
+   <p class="muted-copy">Für eine DM kopieren wir den Einladungstext. Füge ihn im LinkedIn-Chat ein und sende ihn selbst.</p>
+   <p><span>Liga</span> ${data.live.league} · <span>Einsatz</span> ${coin(data.live.stake||0)}</p>
+   ${shareButtons(null,data.live)}
+   <div class="btn-row">${btn('leave','Abbrechen','btn')}</div>
   </section>`;
 }
 export const sideOf=b=>b.mode==='local'&&b.handover?1:b.side;
@@ -243,69 +249,22 @@ function scorebar(b,side){
  </div>`;
 }
 export function field(ctx){
- const {s,db,ui}=ctx,b=s.battle;
- if(b.mode==='local'&&b.handover&&!ui.ready)return `<section class="page center waiting">${medal(3)}
-    ${title('Gerät weitergeben')}
-   <h3>${esc(b.teams[1].name)}</h3><p class="subtitle">Der erste Zug ist verdeckt. Die zweite Firma ist dran.</p>
-   ${btn('ready','Bereit!','btn primary big')}${btn('leave','Duell verlassen','btn plain')}</section>`;
- let i=sideOf(b);
+ const {s,ui}=ctx,b=s.battle;
  if(b.rounds.length===3||ui.lastRound!==null&&ui.lastRound<b.rounds.length)return roundSummary(ctx);
- const t=b.tasks[b.rounds.length], hand=b.teams[i].cards;
- const c=hand[ui.slot],energy=energyLeft(b,i),boost=ui.boost;
- const price=c?boostCost(c,boost):0;
- const locked=b.mode==='room'&&b.locked;
- const value=c?strength(c,t,boost)+signature(b,i,c):0;
- const control=locked?`<aside class="pane console wait-move">${I('CheckCheck',48)}<h3>Zug gespeichert</h3><p class="loading">Warte auf den Gegenzug …</p></aside>`:
-   `<aside class="pane console">
-    <div class="console-label"><b>Taktik</b>${ib('duelHelp','CircleHelp','Spielregeln','round-mini','',17)}</div>
-    <div class="tactics">${TACTICS.map((tactic,j)=>btn('tactic',I(tactic.icon,19)+'<span>'+tactic.name+'</span>','option '+(ui.tactic===j?'chosen':''),j,'style="--tone:'+tactic.color+'" aria-pressed="'+(ui.tactic===j)+'"')).join('')}</div>
-    <p class="counter-hint">${TACTICS[ui.tactic].tip} <strong>+3</strong></p>
-    <div class="energy-label"><b>Boost</b><span>${I('Zap',16,'fill')} <bdi dir="ltr">${energy} / 5</bdi> <span>Energie</span></span></div>
-    <div class="boost">${[0,1,2,3].map(n=>btn('boost','+'+n,'option '+(boost===n?'chosen':''),n,'aria-pressed="'+(boost===n)+'" '+(boostCost(c,n)>energy?'disabled':''))).join('')}</div>
-    <div class="preview"><span>${I('Zap',18,'fill')} <bdi dir="ltr">${c?'-'+price:'–'}</bdi></span><b><span>Stärke</span> ${value||'–'}</b></div>
-    ${btn('play',I('Swords',22)+'<span>'+(c?'Karte spielen':'Karte wählen')+'</span>','btn primary commit','',!c||price>energy?'disabled':'')}
-   </aside>`;
  const activeProject=projects.find(p=>p.id===ui.tracked&&!s.projects[p.id]);
- return `<section class="page battle">
-    <div class="round-top">${ib('leave','X','Duell verlassen','round-mini')}${scorebar(b,i)}${ib('duelHelp','CircleHelp','Spielregeln','round-mini')}</div>
-    <div class="banner contract boss-${(b.art+b.rounds.length)%3}">
-     <div class="banner-ink"></div>
-     <div class="brief"><div class="contract-info"><span class="sticker"><span>Auftrag</span> <bdi dir="ltr">${b.rounds.length+1} / 3</bdi></span>${tag(t,tr(T[t].name)+' +3')}</div>
-      ${title(T[t].job)}<p>${definition(t)}</p>
-     </div>
-    </div>
-    <div class="next-tasks"><span>${I('CalendarClock',16)} <span>Aufträge</span></span>
-      ${b.tasks.map((t,n)=>`<span class="${n===b.rounds.length?'is-next':n<b.rounds.length?'past':''}"><b>${n+1}</b>${T[t].name}</span>`).join('')}
-    </div>
-    <div class="battle-lower">
-      <div class="hand-side"><div class="hand-title"><h3>${i===1&&b.mode==='local'?'Gast Consulting':'Deine Karten'}</h3>
-        ${activeProject?`<span class="project-tracked">${I('Target',15)} ${esc(projectLabel(activeProject))}</span>`:btn('opponent',I('Eye',16)+'<span>Gegner ansehen</span>','small-link')}
-      </div>
-      <div class="squad-grid hand">${hand.map((f,n)=>{
-       const used=hasPlayed(b,i,n),selection=ui.slot===n&&!locked,power=strength(f,t,selection?boost:0)+signature(b,i,f);
-       return `<div class="hand-card ${used?'used':''} ${selection?'in-play':''}">
-          ${card(db,s,f.id,{f,action:'slot',value:n,power,hint:false,attrs:'aria-pressed="'+selection+'" '+(used||locked?'disabled':'')})}
-          <span class="hand-notice">${used?I('Check',17)+'<span>Gespielt</span>':f.topics.includes(t)?I('Star',14,'fill')+' <span>Fachbonus</span> <bdi dir="ltr">+3</bdi>':esc(T[f.origin]?.name||'Special')}</span>
-          ${selection?'<span class="selected-mark">'+I('Check',20)+'</span>':''}
-       </div>`;
-      }).join('')}</div>
-      </div>${control}
-    </div>
-    <p class="tip muted-copy">${I('Lightbulb',16)} <span>Jede Karte spielt einmal. Die Energie reicht für alle drei Aufträge zusammen.</span></p>
-   </section>`;
+ return arena(ctx,scorebar(b,b.side),activeProject?projectLabel(activeProject):null);
 }
 function roundSummary({s,db}){
  const b=s.battle,i=b.side||0,r=b.rounds.at(-1),n=b.rounds.length;
  const won=r.winner===i,tie=r.winner===-1;
  function entry(j){
   const m=r.moves[j], f=b.teams[j].cards[m.slot], mark=TACTICS[m.tactic],p=r.details[j];
-  const rows=[['Basis',p.basis],['Fachbonus',p.fach],['Produkt',p.produkt],['Talente',p.talent],['Holo',p.holo],['Special',p.special],['Boost',p.boost]];
   return `<div class="played-card ${j===r.winner?'round-winner':''}">
     <span class="user-text">${esc(firmLabel(b,j))}</span>
     ${card(db,s,f.id,{f,power:r.total[j],action:'inspect',value:j,hint:false})}
     <span class="move-type" style="color:${mark.color}">${I(mark.icon,18)}<span>${mark.name}</span>${p.taktik?' <small>+3</small>':''}</span>
     <b class="huge-score">${r.total[j]}</b>
-    <p class="score-details">${rows.filter(([,v])=>v).map(([k,v])=>'<span><span>'+k+'</span> '+v+'</span>').join('')}</p>
+    ${breakdown(r,j,f)}
     </div>`;
  }
  return `<section class="page center round-result">
@@ -316,8 +275,8 @@ function roundSummary({s,db}){
     </section>`;
 }
 function rewardBox(s,box){
- return `<div class="reward-box"><p>${box.options?'Wähle deinen Siegbooster.':'Dein zufälliger Booster ist bereit.'} <b>${odds(s,box.kind)} % <span>MVP-Chance</span></b></p>
-  ${box.options?`<div class="prize-options">${box.options.map(id=>btn('open',foil(T[id]),'mini-foil',id,'aria-label="'+T[id].name+'"')).join('')}</div>`:
+ return `<div class="reward-box"><strong class="quality q-${box.tier||0}">${QUALITY[box.tier||0]} · <span>${8+(box.tier||0)} <span>Karten</span></span></strong><p>${box.options?'Wähle deinen Siegbooster.':'Dein zufälliger Booster ist bereit.'} <b>${odds(s,box.kind,box.tier)} % <span>MVP-Chance</span></b></p>
+  ${box.options?`<div class="prize-options">${box.options.map(id=>btn('open',foil(T[id],8+(box.tier||0)),'mini-foil',id,'aria-label="'+T[id].name+'"')).join('')}</div>`:
    btn('open',I('PackageOpen',24)+'<span>Booster öffnen</span>','btn primary big')}
  </div>`;
 }
@@ -328,6 +287,7 @@ export function report({s,db}){
   ${title(p.outcome==='win'?'Sieg!':p.outcome==='draw'?'Unentschieden!':'Kopf hoch!')}
   <p class="subtitle"><span>Aufträge</span> ${p.wins.join(' – ')} · <span>Stärke</span> ${p.scores.join(' – ')}</p>
   <div class="loot-bar pane"><b>+${coin(p.loot.credits,24)}</b><b>${I('GraduationCap',23)} +${p.loot.xp} <span>EP pro Karte</span></b>${p.loot.factor===3?'<strong>3× PvP</strong>':''}</div>
+  ${ledger(p)}
   <div class="progress-list">${p.played.map(c=>`<span>${portrait(lookup(db,c.id),'mini-pic')} <span> ${c.up?'<em>↑ '+tr('Stufe')+' '+level(s.cards[c.id].xp)+'</em>':c.delta?'+'+c.delta+' '+tr('EP'):'Holo'}</span></span>`).join('')}</div>
   ${p.extra?`<div class="project-bonus">${I('Trophy',18)}<b>Großprojekte</b> +${coin(p.extra,17)}<small>${p.done.map(id=>esc(projectLabel(projects.find(x=>x.id===id)))).join(' · ')}</small></div>`:''}
   ${rewardBox(s,s.inbox[0])}

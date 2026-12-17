@@ -1,9 +1,13 @@
+import {choose as battleChoice} from './arena.js';
+import {office} from './enterprise.js';
+import {selected} from './firm.js';
+import {inviteText} from './share.js';
 import {ink} from './ink.js';
 import {signInPage} from './access.js';
-import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup} from './world.js';
+import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
 import {achievements,projects,metrics} from './goals.js';
-import {NETWORK,SPECIALS,SESSIONS} from './specials.js';
-import {attendees,fingerprint} from './attendance.js';
+import {NETWORK,FOLLOW,SPECIALS,SESSIONS} from './specials.js';
+import {attendees,fingerprint,followers,followerHash} from './attendance.js';
 import {language,lang,localize,tr,game,home} from './lang.js';
 import {topbar,footer,starter,btn,esc,stamp,ib} from './view.js';
 import {packScreen,lobby,collection,shop,goals,inboxScreen,field,report,waiting,medal,sideOf,projectLabel} from './screens.js';
@@ -16,7 +20,7 @@ const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
 const initial=new URLSearchParams(location.search).get('topic');
 const ui={
  topic:Math.max(0,topicIds.indexOf(initial)),nav:'game',tab:'team',only:'',filter:'',q:'',directory:null,dirPage:0,page:0,
- shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
+ group:'',stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
  sound:getPref('sound','1')==='1',reduced:getPref('motion')==='0',
  tracked:getPref('tracked'),ready:false,slot:null,tactic:0,boost:0,lastRound:null,reveal:false
 };
@@ -39,13 +43,14 @@ function apply(next){
  if(ui.tracked&&next.state.projects[ui.tracked]){ui.tracked='';pref('tracked','');}
 }
 function moveReset(){
- ui.ready=false;ui.slot=null;ui.boost=0;ui.tactic=0;ui.lastRound=null;
+ ui.ready=false;ui.item=null;ui.block=null;ui.slot=null;ui.boost=0;ui.tactic=0;ui.lastRound=null;
 }
 function showPage(){
  const state=S();
  if(state.battle)return field(ctx());
  if(state.room)return waiting(ctx());
  if(ui.nav==='cards')return collection(ctx());
+ if(ui.nav==='office'&&state.starter)return office(ctx());
  if(ui.nav==='shop')return shop(ctx());
  if(ui.nav==='goals')return goals(ctx());
  if(!state.starter)return starter(ui.topic);
@@ -94,8 +99,8 @@ function navigate(target){
  if((S().battle||S().room)&&target!=='game'){
    notify(tr('Beende zuerst dein Duell.'));return;
  }
- dismiss();ui.page=0;ui.goalPage=0;ui.goalCat='';ui.kind='';ui.q='';ui.day='';ui.filter='';ui.only='';ui.tab='team';
- if(target==='items'||target==='skills'||target==='specials'){ui.tab=target==='skills'?'team':target;ui.only=target==='skills'?'skills':'';target='cards';}
+ dismiss();ui.page=0;ui.goalPage=0;ui.goalCat='';ui.kind='';ui.q='';ui.day='';ui.filter='';ui.only='';ui.tab='team';ui.group='';ui.showMissing=false;
+ if(['items','skills','specials','rack','junk'].includes(target)){ui.tab=target==='skills'?'team':target;ui.only=target==='skills'?'skills':'';target='cards';}
  if(target==='goals'||target==='badges'){ui.goal=target==='badges'?'badges':'projects';target='goals';}
  ui.nav=target;
  draw({top:true});
@@ -123,6 +128,16 @@ async function request(action=null,query='',signal=null){
  }
  return json;
 }
+function revealPhase(b){
+ if(b.phase==='hero')return;
+ hear(b.phase==='item'?'shuffle':'up');
+ requestAnimationFrame(()=>{
+  const el=app.querySelector('.phase-line .current');
+  if(!el)return;
+  const r=el.getBoundingClientRect();
+  sparkle('small',{x:r.x+r.width/2,y:r.y+r.height/2});
+ });
+}
 function hit(b){
  if(!b||!b.rounds.length)return;
  const r=b.rounds.at(-1),i=b.side||0;
@@ -149,7 +164,7 @@ async function action(type,args={},after){
    }
    if(s.battle&&s.battle.rounds.length>before){
      dismiss();moveReset();ui.lastRound=before;hit(s.battle);
-   }else if(type==='play'){moveReset();}
+   }else if(type==='play'){moveReset();if(!s.battle.locked)revealPhase(s.battle);}
    if(type==='finish'){dismiss();ui.nav='game';hear(s.report.outcome==='win'?'win':'loss');if(s.report.outcome==='win')sparkle('win');}
    if(after)after();
    if(s.pack||s.report||s.battle||s.room||type==='close'||type==='leave')window.scrollTo(0,0);
@@ -178,21 +193,21 @@ async function watch(){
  try{
    const next=await request(null,'?watch='+r.code+'&version='+r.rev+'&scope='+data.scope,AbortSignal.timeout(12000));
    if(next.unchanged||serial!==requestSerial||busy||r.code!==data?.live?.code)return;
-   const before=S().battle?.rounds.length||0;
+   const phase=S().battle?.phase,before=S().battle?.rounds.length||0;
    apply(next);
    if(!data.live){dismiss();moveReset();notify(tr('Dieser Raum wurde geschlossen.'));}
    else if(S().battle&&S().battle.rounds.length>before){dismiss();moveReset();ui.lastRound=before;hit(S().battle);}
-   else if(!r.side&&!before&&S().battle?.rounds.length===0)hear('shuffle');
+   else if(S().battle&&S().battle.phase!==phase){dismiss();moveReset();window.scrollTo(0,0);if(!phase)hear('shuffle');else revealPhase(S().battle);}
    draw();
  }catch(e){if(!busy&&data?.live)notify(tr('Verbinde erneut …'));}
  finally{watching=false;}
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}|session=[0-9]{1,14}|linkedin)$/i.test(value)?value:'';
+const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}|session=[0-9]{1,14}|linkedin|show)$/i.test(value)?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
- const hash=proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
+ const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
  try{
    sessionStorage.setItem('rush-return',JSON.stringify({time:Date.now(),hash:safeFragment(hash),topic:topicIds[ui.topic]}));
  }catch{}
@@ -208,9 +223,10 @@ function resumeChoice(){
 }
 function invite(){
  if(data.loginRequired){draw();return;}
- if(location.hash==='#linkedin'&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
+ if(['#linkedin','#show'].includes(location.hash)&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
+   const special=location.hash==='#show'?FOLLOW:NETWORK;
    history.replaceState(null,'',location.pathname);
-   navigate('specials');open('proof',NETWORK);return;
+   navigate('specials');open(S().cards[special]?'detail':'proof',special);return;
  }
  const session=location.hash.match(/^#session=(\d+)$/);
  if(session&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
@@ -261,23 +277,24 @@ function choose(n){
  }
  hear('shuffle');
 }
-async function copy(value){
+async function copy(value,localOutput=null){
  try{await navigator.clipboard.writeText(value);}
  catch{
    const tmp=document.createElement('textarea');tmp.value=value;(modal.open?modal:document.body).append(tmp);tmp.select();
    const ok=document.execCommand('copy');tmp.remove();if(!ok){showError(new Error('Bitte kopiere den Code manuell.'));return;}
  }
+ if(localOutput){localOutput.textContent=tr('Kopiert!');return;}
  if(modal.open){
-  const el=modal.querySelector('[data-a="copy"]');
-  if(el)el.textContent='✓';
+  const el=modal.querySelector('[data-a="copy"]')||modal.querySelector('[data-a="copyURL"]');
+  if(el)el.textContent='✓ '+tr('Kopiert!');
  }else notify(tr('Kopiert!'));
 }
-const modalKeys=new Set(['help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
+const modalKeys=new Set(['catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
 function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
- if(modalKeys.has(a)){if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a='proof';open(a,v);return;}
+ if(modalKeys.has(a)){if(a==='pvp')ui.stake=0;if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a='proof';open(a,v);return;}
  switch(a){
   case 'nav':return navigate(v);
   case 'dismiss':return dismiss();
@@ -291,19 +308,46 @@ function handle(a,v,el){
   case 'starter':return action('starter',{topic:topicIds[ui.topic]});
   case 'open':return action('open',{topic:v});
   case 'closePack':return action('close',{},()=>{ui.nav='game';dismiss();});
-  case 'host':return action('host',{},()=>{dismiss();moveReset();});
-  case 'cpu':return action('battle',{mode:a},()=>{dismiss();moveReset();});
+  case 'host':return action('host',{league:selected(S()),stake:ui.stake},()=>{dismiss();moveReset();});
+  case 'cpu':return action('battle',{mode:a,league:selected(S())},()=>{dismiss();moveReset();});
   case 'leaveConfirm':return action('leave',{code:data.live?.code},()=>{dismiss();moveReset();});
-  case 'ready':ui.ready=true;draw();break;
+  case 'stake':ui.stake=Number(v);redrawDialog(true);break;
+  case 'accept':{
+    const {code,league,stake,token}=ui.offer;
+    return action('join',{code,league,stake,token,accept:true},()=>{dismiss();moveReset();});
+  }
+  case 'build':return action('build',{dept:v},()=>{hear('up');sparkle('small');});
+  case 'focus':return action('focus',{index:Number(v)},()=>hear('up'));
+  case 'division':return action('division',{league:Number(v)},()=>{ui.stake=0;dismiss(false);});
+  case 'deck':return action('deck',{id:v},()=>{hear('shuffle');dismiss();});
+  case 'swapAction':return action('deck',{id:active().id,replace:v},()=>{hear('shuffle');dismiss();});
+  case 'actionKind':ui.actionKind=v;ui.page=0;draw();break;
+  case 'showMissing':ui.showMissing=!ui.showMissing;ui.page=0;draw();break;
+  case 'clearCatalog':ui.q='';ui.group='';ui.filter='';filter();break;
+  case 'recycle':return action('recycle',{},()=>{hear('up');open(S().salvage==='training'?'trainingInfo':'effect',S().salvage);});
+  case 'pickAction':{const k=S().battle.phase;ui[k]=ui[k]===v?null:v||null;draw();break;}
   case 'slot':ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
   case 'tactic':case 'boost':ui[a]=Number(v);draw();break;
-  case 'play':return action('play',{code:data.live?.code,round:S().battle.rounds.length,move:{slot:ui.slot,tactic:ui.tactic,boost:ui.boost}});
+  case 'play':{const b=S().battle;return action('play',{code:data.live?.code,phase:b.phase,round:b.rounds.length,move:battleChoice(b,ui)});}
   case 'nextRound':moveReset();draw({top:true});break;
   case 'finish':return action('finish',{code:data.live?.code},moveReset);
-  case 'copyLink':return copy(location.origin+game(lang)+'#join='+v);
+  case 'ideaCopy':{
+   const idea=modal.querySelector('#rush-idea')?.value.trim(),output=modal.querySelector('.idea-output');
+   const proof=data.proofs.find(p=>p.special===NETWORK);
+   if(!idea||!proof||!output)return;
+   const code=proof.ticket.match(/.{4}/g).join('-');
+   return copy(tr('Hallo Mirko! Meine Idee für MVP Rush')+'\n'+idea+'\n\nMVP Rush · '+code,output);
+  }
+  case 'dm':{
+   const text=inviteText(v);
+   const done=copy(text);
+   window.open('https://www.linkedin.com/messaging/','_blank','noopener,noreferrer');
+   return done;
+  }
+  case 'copyURL':return copy(v);
   case 'copy':return copy(v);
-  case 'shop':ui.shop=v;draw();break;
-  case 'tab':ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
+  case 'shop':ui.shop=v;ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
+  case 'tab':ui.group='';ui.showMissing=false;ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
   case 'only':ui.only=v;ui.page=0;if(!v){ui.filter='';ui.q='';ui.day='';}draw();break;
   case 'albumPage':ui.page=Number(v);draw({top:true});break;
   case 'directory':case 'dirPage':ui.dirPage=Number(v||0);ui.directory=null;draw({top:true});return loadDirectory();
@@ -313,9 +357,9 @@ function handle(a,v,el){
   case 'goalPage':ui.goalPage=Number(v);draw({top:true});break;
   case 'track':ui.tracked=ui.tracked===v?'':v;pref('tracked',ui.tracked);draw();return notify(tr(ui.tracked?'Im Duell markiert':'Markierung entfernt'));
   case 'wish':return action('wish',{id:v||null},()=>{dismiss();notify(tr(v?'Wunsch gespeichert':'Wunsch entfernt'));});
-  case 'train':{
+  case 'trainMany':case 'train':{
    const lv=level(S().cards[v].xp);
-   return action('train',{id:v},()=>{hear('up');if(level(S().cards[v].xp)>lv){
+   return action('train',{id:v,n:a==='trainMany'?Math.min(S().training,fusion(S().cards[v]).training):1},()=>{hear('up');if(level(S().cards[v].xp)>lv){
       requestAnimationFrame(()=>{
        const bar=modal.querySelector('.xp-block');if(!bar)return;
        modal.querySelector('.dialog-body')?.classList.add('level-up');
@@ -324,6 +368,7 @@ function handle(a,v,el){
       });
    }});
   }
+  case 'branch':ui.branch=Number(v);redrawDialog(true);break;
   case 'skill':return action('skill',{id:active().id,skill:v},()=>hear('up'));
   case 'respec':return action('respec',{id:active().id});
   case 'swapConfirm':return action('swap',{id:active().id,index:Number(v)},()=>{dismiss();notify(tr('Team geändert'));});
@@ -335,11 +380,20 @@ function handle(a,v,el){
   case 'buyPack':return action('buyPack',{topic:v});
   case 'logout':return action('logout');
   case 'resetConfirm':return action('reset');
-  case 'matchAttendance':return action('matchAttendance',{special:v},()=>hear('up'));
+  case 'matchFollower':case 'matchAttendance':return action(a,{special:v},()=>hear('up'));
   case 'requestProof':return action('requestProof',{special:v});
   case 'redeemProof':return action('redeemProof',{special:v},()=>{dialogs=[{key:'detail',id:active()?.id||NETWORK}];hear('rare');requestAnimationFrame(()=>sparkle('win'));});
   case 'checkProof':return updateProof(v);
  }
+}
+async function confirmOffer(code){
+ if(busy)return;
+ busy=true;
+ try{
+   const {offer}=await request({type:'quote',code});
+   if(active()?.key==='join'){ui.offer=offer;open('accept');}
+ }catch(e){showError(e);}
+ finally{busy=false;}
 }
 async function updateProof(v){
  try{
@@ -349,9 +403,10 @@ async function updateProof(v){
 }
 
 async function importReport(form,d){
- if(busy||!data.admin||!d.confirm||!SESSIONS[d.special]||d.report.size>8_000_000)throw Error('Ungültige CSV-Datei.');
- const rows=attendees(await d.report.text(),SESSIONS[d.special].id);
- if(!rows.length)throw Error('Noch kein Teilnahmenachweis für diese Session gefunden.');
+ if(busy||!data.admin||!d.confirm||(!SESSIONS[d.special]&&d.special!==FOLLOW)||d.report.size>8_000_000)throw Error('Ungültige CSV-Datei.');
+ const follow=d.special===FOLLOW;
+ const rows=follow?followers(await d.report.text()):attendees(await d.report.text(),SESSIONS[d.special].id);
+ if(!rows.length)throw Error(follow?'Kein bestätigter Follower-Eintrag. Nutze deine Kennung.':'Noch kein Teilnahmenachweis für diese Session gefunden.');
  if(!form.isConnected||busy)return;
  busy=true;requestSerial++;
  const output=form.querySelector('output'),submit=form.querySelector('button[type=submit]');
@@ -359,8 +414,8 @@ async function importReport(form,d){
  try{
   for(let n=0;n<rows.length;n+=24){
    if(!form.isConnected)throw Error('Abgebrochen');
-   const hashes=await Promise.all(rows.slice(n,n+24).map(a=>fingerprint(d.special,a)));
-   const next=await request({type:'recordAttendance',special:d.special,hashes,confirm:true});
+   const hashes=await Promise.all(rows.slice(n,n+24).map(a=>follow?followerHash(a):fingerprint(d.special,a)));
+   const next=await request({type:follow?'recordFollowers':'recordAttendance',special:d.special,hashes,confirm:true});
    apply(next);
    output.textContent=Math.min(n+24,rows.length)+' / '+rows.length;
   }
@@ -368,22 +423,30 @@ async function importReport(form,d){
  }finally{busy=false;submit.disabled=false;}
 }
 async function reportPreview(form){
- const load=form.querySelector('#proof-csv'),key=form.elements.special.value,t=SESSIONS[key];
+ const load=form.querySelector('#proof-csv'),key=form.elements.special.value,t=SESSIONS[key],follow=key===FOLLOW;
  const file=load.files[0],entry=form.querySelector('#entry-code'),output=form.querySelector('output');
- form.elements.confirm.checked=false;
- form.querySelector('.proof-summary').textContent=t?t.title:'';
- form.querySelector('.import-report').hidden=!t;
- if(!t)load.value='';
- entry.disabled=!!(file&&t);entry.required=!entry.disabled;
+ const network=key===NETWORK;
+ for(const field of [form.elements.confirm,form.elements.ideaReceived]){
+   const visible=network===(field.name==='ideaReceived');
+   field.closest('label').hidden=!visible;
+   field.required=visible;field.disabled=!visible;field.checked=false;
+ }
+ form.querySelector('.proof-summary').textContent=follow?'Page, LinkedIn Sub, Following':t?t.title:'';
+ form.querySelector('.import-report').hidden=!t&&!follow;
+ form.querySelector('.csv-hint').hidden=follow;
+ form.querySelector('.follow-hint').hidden=!follow;
+ if(!t&&!follow)load.value='';
+ entry.disabled=!!(file&&(t||follow));entry.required=!entry.disabled;
  output.textContent='';
- if(file&&t){
+ if(file&&(t||follow)){
    if(file.size>8_000_000)throw Error('Anfrage zu groß.');
-   const matches=attendees(await file.text(),t.id);
-   output.textContent=tr('Live-Teilnahmen')+' · '+matches.length;
+   const matches=follow?followers(await file.text()):attendees(await file.text(),t.id);
+   output.textContent=tr(follow?'Bestätigte Follower':'Live-Teilnahmen')+' · '+matches.length;
  }
 }
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.id==='product-group'){ui.group=el.value;filter();}
  if(el.id==='mission-kind'){ui.kind=el.value;filter();}
  if(el.id==='con-day'){ui.day=el.value;filter();}
  if(el.id==='choose-session'&&active()?.key==='proof'){
@@ -400,8 +463,8 @@ document.addEventListener('submit',e=>{
  const d=Object.fromEntries(new FormData(form));
  switch(form.dataset.form){
  case 'rename':action('rename',{name:d.name},dismiss);break;
- case 'join':action('join',{code:d.code.trim().toUpperCase()},()=>{dismiss();moveReset();});break;
- case 'verify':if(d.report?.size){importReport(form,d).catch(showError);break;}action('grantProof',{special:d.special,ticket:d.ticket,confirm:d.confirm==='on'},()=>{dismiss();notify(tr('Bestätigt!'));});break;
+ case 'join':confirmOffer(d.code.trim().toUpperCase());break;
+ case 'verify':if(d.report?.size){importReport(form,d).catch(showError);break;}action('grantProof',{special:d.special,ticket:d.ticket,confirm:d.special===NETWORK?d.ideaReceived==='on':d.confirm==='on',ideaReceived:d.ideaReceived==='on'},()=>{dismiss();notify(tr('Bestätigt!'));});break;
  }
 });
 document.addEventListener('keydown',e=>{
@@ -410,8 +473,8 @@ document.addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(ui.topic+(e.key==='ArrowRight'?1:-1));}
     if(e.key==='Enter'&&e.target===document.body)handle('starter','');
  }
- if(S().battle&&document.querySelector('.hand')&&/^[1-4]$/.test(e.key)){
-    e.preventDefault();app.querySelectorAll('.hand .card-button')[+e.key-1]?.click();
+ if(S().battle&&document.querySelector('.hand,.action-hand')&&/^[1-6]$/.test(e.key)){
+    e.preventDefault();app.querySelectorAll('.hand .card-button,.action-hand .card-button')[+e.key-1]?.click();
  }
 });
 let swipe,skipClick=0;
@@ -438,7 +501,12 @@ modal.addEventListener('click',e=>{
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss();
 });
 modal.addEventListener('cancel',e=>{e.preventDefault();dismiss(false);});
-document.addEventListener('input',e=>{if(e.target.id==='find'){ui.q=e.target.value;filter();}});
+document.addEventListener('input',e=>{
+ if(e.target.id==='rush-idea'){
+    modal.querySelector('[data-a=ideaCopy]').disabled=!e.target.value.trim();
+    modal.querySelector('.idea-output').textContent='';
+ }
+ if(e.target.id==='find'){ui.q=e.target.value;filter();}});
 document.addEventListener('change',e=>{if(e.target.id==='topic-filter'){ui.filter=e.target.value;filter();}});
 document.addEventListener('error',e=>{
  if(e.target instanceof HTMLImageElement&&e.target.closest('.mvp-photo'))e.target.hidden=true;
@@ -462,7 +530,7 @@ async function start(){
    const [,next]=await Promise.all([language(),startRequest()]);
    if(next.loginRequired){data=next;draw();return;}
    apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
-   if(S().battle&&S().battle.rounds.length&&S().battle.rounds.length!==3&&!S().battle.locked){
+   if(S().battle?.phase==='hero'&&S().battle.rounds.length&&S().battle.rounds.length!==3&&!S().battle.locked){
     ui.lastRound=S().battle.rounds.length-1;draw();
    }
  }catch(e){

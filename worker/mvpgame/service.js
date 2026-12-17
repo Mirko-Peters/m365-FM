@@ -1,6 +1,9 @@
 // D1 ownership and optimistic version checks. All outcomes, rewards, draws
 // and private moves are decided here, never accepted from a browser.
-import {act,battle,check,dice,displayBattle,displayState,fresh,play,RuleError,settle,team} from './engine.js';
+import {act,check,displayBattle,displayState,fresh,upgradeState,RuleError} from './engine.js';
+import {awardDay} from './public/firm.js';
+import {changed,Conflict,saveQuery} from './storage.js';
+import {seat,activeRoom,createOrJoin,offer,roomAction,closeExpired} from './rooms.js';
 import {landing,localGamePage,pageRoute,robots,sitemap} from './landing.js';
 import {directory,GUID,listing,PHOTO,refresh} from './directory.js';
 import {SPECIALS} from './public/specials.js';
@@ -11,12 +14,9 @@ import {origin,providersForGame,memberSession,clearGameLogin} from './login.js';
 
 const seconds=()=>Math.floor(Date.now()/1000);
 const guestCookie='__Host-mvprush';
-const roomKey=()=>Array.from({length:6},()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(dice()*32)]).join('');
 const json=(value,headers,status=200)=>Response.json(value,{status,headers});
 const noIndex={'x-robots-tag':'noindex, nofollow, noarchive','x-content-type-options':'nosniff','referrer-policy':'no-referrer'};
 const noCache={...noIndex,'cache-control':'private, no-store'};
-class Conflict extends Error {}
-function changed(x){if(!x?.meta?.changes)throw new Conflict();}
 async function rate(env,key){
   if(!env.RL_GAME)return true;
   return (await env.RL_GAME.limit({key})).success;
@@ -40,97 +40,7 @@ async function account(env,request,headers){
   if(token)headers.append('set-cookie',cookie(guestCookie,'',0));
   const pid=record?.pid||'u:'+await sha256hex('mvprush/account/'+uid);
   const scope=(await sha256hex('ui/'+pid+'/'+uid)).slice(0,20);
-  return {pid,member,admin:isAdmin(env,member),scope,rev:record?.rev||0,state:record?JSON.parse(record.state):fresh()};
-}
-function saveQuery(d,u,extra='',values=[]){
-  const state=JSON.stringify(u.state);
-  if(!u.rev)return d.prepare('INSERT OR IGNORE INTO mvp_game_players(pid,user_id,rev,state,touched) VALUES(?,?,1,?,?)')
-    .bind(u.pid,u.member.id,state,seconds());
-  return d.prepare('UPDATE mvp_game_players SET state=?,rev=rev+1,touched=? WHERE pid=? AND rev=? AND user_id IS ? '+extra)
-    .bind(state,seconds(),u.pid,u.rev,u.member.id,...values);
-}
-async function loadRoom(d,code){
-  const r=await d.prepare('SELECT * FROM mvp_game_rooms WHERE code=? AND expires>?').bind(code,seconds()).first();
-  if(!r||r.host&&r.guest)return r;
-  const game=JSON.parse(r.data);
-  if(!game.rounds)return r.host?r:null; // The only joinable state.
-  // The other save was deleted. Never reopen that seat. A finished game
-  // is still payable to the remaining player, with an anonymous opponent.
-  if(game.rounds.length!==3||!r.host&&!r.guest)return null;
-  const removed=r.host?1:0;
-  game.teams[removed].name='Gast Consulting';
-  game.teams[removed].emblem=null;
-  return {...r,host:r.host||'closed',guest:r.guest||'closed',data:JSON.stringify(game)};
-}
-const seat=(r,pid)=>r.host===pid?0:r.guest===pid?1:-1;
-async function activeRoom(d,u){
-  if(!u.state.room)return null;
-  const r=await loadRoom(d,u.state.room);
-  if(!r||seat(r,u.pid)<0){
-    u.state.room=null;
-    changed(await saveQuery(d,u).run());u.rev++;
-    return null;
-  }
-  return r;
-}
-async function createOrJoin(d,u,a,db){
-  const s=u.state;
-  check(!s.pack&&!s.inbox.length&&!s.report&&!s.battle&&!s.room&&s.starter,'Öffne erst deine Booster.');
-  const own=team(s,db);
-  const join=a.type==='join';
-  const code=join?String(a.code||'').trim().toUpperCase():roomKey();
-  check(/^[A-HJ-NP-Z2-9]{6}$/.test(code),'Der Code hat sechs Zeichen.');
-  s.room=code;
-  if(join){
-    const r=await loadRoom(d,code);
-    check(r&&!r.guest&&r.host!==u.pid,'Raum nicht gefunden, bereits belegt oder abgelaufen.');
-    const game=battle('room',JSON.parse(r.data).host,own,dice,Math.floor(dice()*3));
-    const first=saveQuery(d,u,'AND EXISTS(SELECT 1 FROM mvp_game_rooms WHERE code=? AND rev=? AND guest IS NULL)',[code,r.rev]);
-    const second=d.prepare("UPDATE mvp_game_rooms SET guest=?,data=?,rev=rev+1,expires=? WHERE code=? AND rev=? AND guest IS NULL AND EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND rev=? AND json_extract(state,'$.room')=?)")
-      .bind(u.pid,JSON.stringify(game),seconds()+3600,code,r.rev,u.pid,u.rev+1,code);
-    const writes=await d.batch([first,second]);
-    changed(writes[0]);changed(writes[1]);
-  }else{
-    const writes=await d.batch([saveQuery(d,u),
-      d.prepare("INSERT INTO mvp_game_rooms(code,host,rev,data,expires) SELECT ?,?,1,?,? WHERE EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND rev=? AND json_extract(state,'$.room')=?)")
-       .bind(code,u.pid,JSON.stringify({host:own}),seconds()+1800,u.pid,u.rev+1,code)]);
-    changed(writes[0]);changed(writes[1]);
-  }
-  u.rev++;
-  return loadRoom(d,code);
-}
-async function roomAction(d,u,a,r,db){
-  const side=seat(r,u.pid);
-  check(side>=0&&a.code===r.code,'Dein Duell hat sich geändert.');
-  if(a.type==='leave'){
-    check(!r.guest||JSON.parse(r.data).rounds.length<3,'Bitte hole deine Belohnung ab.');
-    u.state.room=null;
-    const writes=await d.batch([saveQuery(d,u,'AND EXISTS(SELECT 1 FROM mvp_game_rooms WHERE code=? AND rev=?)',[r.code,r.rev]),
-     d.prepare("DELETE FROM mvp_game_rooms WHERE code=? AND rev=? AND EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND rev=? AND json_extract(state,'$.room') IS NULL)")
-     .bind(r.code,r.rev,u.pid,u.rev+1)]);
-    changed(writes[0]);u.rev++;
-    return null;
-  }
-  check(r.guest,'Die zweite Firma ist noch nicht da.');
-  if(a.type==='finish'){
-    settle(u.state,JSON.parse(r.data),side);awardBadges(u.state,db);
-    changed(await saveQuery(d,u).run());u.rev++;return null;
-  }
-  check(a.type==='play');
-  // Simultaneous plays: the second writer retries against the first move;
-  // an already played card or a repeated round can never be submitted twice.
-  for(let n=0;n<3;n++){
-    if(!r||seat(r,u.pid)!==side)throw new Conflict();
-    const game=JSON.parse(r.data);
-    check(a.round===game.rounds.length&&!game.pending[side],'Dein Zug wurde schon gespeichert.');
-    play(game,side,a.move);
-    const expiry=seconds()+(game.rounds.length===3?7*86400:3600);
-    const commit=await d.prepare('UPDATE mvp_game_rooms SET rev=rev+1,data=?,expires=? WHERE code=? AND rev=?')
-       .bind(JSON.stringify(game),expiry,r.code,r.rev).run();
-    r=await loadRoom(d,r.code);
-    if(commit.meta.changes)return r;
-  }
-  throw new Conflict();
+  return {pid,member,admin:isAdmin(env,member),scope,rev:record?.rev||0,state:record?upgradeState(JSON.parse(record.state)):fresh()};
 }
 function view(u,r,db,providers){
   awardBadges(u.state,db);
@@ -139,11 +49,13 @@ function view(u,r,db,providers){
   if(r){
     const side=seat(r,u.pid);
     live={code:r.code,rev:r.rev,side,expires:r.expires};
-    if(r.guest)s.battle=displayBattle(JSON.parse(r.data),side);
+    const room=JSON.parse(r.data);
+    if(r.guest)s.battle=displayBattle(room,side);
+    else{live.token=room.token;live.stake=room.stake||0;live.league=room.host.league||1;}
   }
   const ids=new Set([...Object.keys(s.cards),s.wish?.id]);
   for(const t of s.battle?.teams||[])for(const c of t.cards)ids.add(c.id);
-  return {state:s,admin:u.admin,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
+  return {state:s,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
     unavailable:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]).map(p=>p.id),
     noPhoto:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]?.photo).map(p=>p.id),
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
@@ -171,12 +83,20 @@ export async function playAPI(env,request,providers){
       check(action&&typeof action.type==='string','Leere Aktion.');
     }
     const d=env.DB;
-    const u=await account(env,request,headers);
+    let u=await account(env,request,headers);
     if(!u){
       const login={loginRequired:true,providers:providersForGame.filter(k=>providers.includes(k))};
       return action?send({...login,error:'Melde dich zuerst mit M365.FM an.'},401):send(login,200);
     }
     const query=new URL(request.url).searchParams;
+    if(!action&&!query.has('watch')&&awardDay(u.state)){
+      const write=await saveQuery(d,u).run();
+      if(write.meta.changes){u.rev++;u.dailyBonus=u.state.daily.credits;}
+      else{
+        u=await account(env,request,headers);
+        if(!u)throw new Conflict();
+      }
+    }
     let r=await activeRoom(d,u);
     if(!action&&r&&query.get('watch')===r.code&&Number(query.get('version'))===r.rev&&query.get('scope')===u.scope)
       return send({unchanged:true});
@@ -185,6 +105,10 @@ export async function playAPI(env,request,providers){
     u.proofs=await proofList(d,u.member?.id);
     if(action){
       if(u.rev!==action.rev||u.scope!==action.scope)return send({error:'Spielstand aktualisiert.',current:view(u,r,db,providers)},409);
+      if(action.type==='quote'){
+        check(!r&&!u.state.battle);
+        return send({offer:await offer(d,u,action)});
+      }
       if(action.type==='logout'){
         headers.append('set-cookie',cookie('m365s','',0));
         headers.append('set-cookie',clearGameLogin());
@@ -296,7 +220,7 @@ export async function gameSite(env,request,ctx){
     const db=await directory(env);
     return db?json(listing(db,url),noCache):json({error:'Verzeichnis lädt.'},noCache,503);
   }
-  if(!env.MVP_FILES||!/^\/(?:locales\/[a-z]{2}\.js|silhouette\.tflite|[a-z][a-z0-9._-]*\.(?:css|js|svg)|(?:art|fonts|licenses)\/[a-zA-Z0-9._-]+\.(?:webp|woff2|txt))?$/.test(path))return missing();
+  if(!env.MVP_FILES||!/^\/(?:locales\/[a-z]{2}\.js|silhouette\.tflite|[a-z][a-z0-9._-]*\.(?:css|js|svg)|(?:art|fonts|licenses)\/[a-zA-Z0-9._-]+\.(?:webp|png|woff2|txt))?$/.test(path))return missing();
   const art=path.startsWith('/art/');
   const asset=await env.MVP_FILES.fetch(request);
   const headers=new Headers(asset.headers);
@@ -310,8 +234,8 @@ export async function gameSite(env,request,ctx){
 // is no separate scheduler and a successful edition is only loaded once/month.
 export async function maintain(env){
   const time=seconds();
+  await closeExpired(env.DB,time);
   await env.DB.batch([
-    env.DB.prepare('DELETE FROM mvp_game_rooms WHERE expires<? OR (host IS NULL AND guest IS NULL)').bind(time),
     env.DB.prepare("DELETE FROM mvp_game_attendance WHERE expires<?").bind(time),
     env.DB.prepare('DELETE FROM mvp_game_players WHERE user_id IS NULL AND touched<?').bind(time-30*86400)
   ]);

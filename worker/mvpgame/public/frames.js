@@ -1,11 +1,13 @@
 // Vector foil stamping, kept separate from the still portrait. Every edition
 // has a shape of its own so that rarity remains legible without colour.
-import {SPEAKERS,NETWORK} from './specials.js';
+import {SPEAKERS,NETWORK,FOLLOW} from './specials.js';
 export function edition(p){
   if(SPEAKERS[p.id])return 'stage';
+  if(p.id===FOLLOW)return 'stage';
   if(p.id===NETWORK)return 'link';
   if(p.archived)return 'vintage';
   if(p.kind==='mvp')return 'champion';
+  if(p.sheet==='expert'||p.sheet==='analyst')return p.sheet;
   if(p.sheet==='crew')return 'tech';
   return 'sidekick';
 }
@@ -14,7 +16,7 @@ const gem='<path d="M0-15 13 0 0 15-13 0Z" fill="var(--jewel)" stroke="var(--dee
 const bolt='<path d="M5-15 -12 3H-3L-6 15 12-4H3Z" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2.5"/>';
 const cog='<circle r="10" fill="var(--rail)" stroke="var(--deep)" stroke-width="5"/><path d="M-5 5 5-5" stroke="var(--deep)" stroke-width="3"/>';
 const link='<g fill="none" stroke="var(--deep)" stroke-width="4" transform="rotate(32)"><rect x="-6" y="-15" width="12" height="19" rx="6"/><rect x="-6" y="-4" width="12" height="19" rx="6"/></g>';
-const symbol={champion:gem,vintage:'<path d="'+star+'" fill="var(--deep)"/>',stage:'<path d="'+star+'" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2"/>',link,tech:bolt,sidekick:gem,hardware:cog,academy:bolt};
+const symbol={champion:gem,vintage:'<path d="'+star+'" fill="var(--deep)"/>',stage:'<path d="'+star+'" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2"/>',link,tech:bolt,sidekick:gem,hardware:cog,academy:bolt,expert:gem,analyst:cog,enhance:bolt,deflect:gem,junk:cog};
 const frames={};
 export function bezel(code){
  if(frames[code])return frames[code];
@@ -46,7 +48,8 @@ export function bezel(code){
 }
 export function collectorId(p){
  if(p.person)return 'CON 27 · '+p.person;
+ if(p.id===FOLLOW)return 'FM · 365';
  if(p.id===NETWORK)return '1° · 001';
  if(p.kind==='mvp')return 'MR · '+p.id.slice(0,7).toUpperCase();
- return 'MR · '+String(p.art+(p.sheet==='crew'?1:13)).padStart(3,'0');
+ return 'MR · '+String(p.art+({crew:1,pets:13,expert:25,analyst:37}[p.sheet]||1)).padStart(3,'0');
 }
