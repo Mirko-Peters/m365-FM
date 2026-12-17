@@ -92,6 +92,7 @@ public final class RushLinksTest {
             "cards/",
             "cards/m365/",
             "play/#youtube",
+            "play/#practice",
             "play/#cup",
             "play/?topic=ai#items",
             "play/#offer=item-azure-17",

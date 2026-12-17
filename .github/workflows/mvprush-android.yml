@@ -33,7 +33,9 @@ jobs:
           image="system-images;android-34;google_apis;x86_64"
           test -c /dev/kvm
           if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
-          sdkmanager --install emulator "$image" </dev/null > "$RUNNER_TEMP/sdk.log"
+          echo 'Installing blank device image'
+          timeout -k 15s 360s sdkmanager --install emulator "$image" </dev/null > "$RUNNER_TEMP/sdk.log"
+          echo 'Device image ready'
           export ANDROID_USER_HOME="$HOME/.android"
           export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
           export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
@@ -51,22 +53,25 @@ jobs:
           "$emulator" -accel-check
           "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader -feature -Vulkan -cores 2 -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
-          trap 'adb emu kill || true' EXIT
+          trap 'timeout -k 2s 8s adb emu kill || true' EXIT
           ready=false
           for n in {1..120}; do
             if ! kill -0 "$pid"; then break; fi
-            if timeout 4 adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then ready=true; break; fi
+            if timeout -k 2s 4s adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then ready=true; break; fi
             sleep 2
           done
           if ! $ready; then
             grep -Eiv 'key|auth|token|Bearer|private' "$RUNNER_TEMP/emulator.log" | tail -26 || true
             exit 1
           fi
-          adb shell input keyevent 82
-          adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
-          adb install app/build/outputs/apk/preview/debug/app-preview-debug.apk
-          if ! python3 ../tests/AndroidScreen.py; then
-            adb logcat -d -s MvpRushScreen:I | grep -Eo 'Main frame status -?[0-9]+' | tail -10 || true
+          echo 'Android booted'
+          timeout 20s adb shell input keyevent 82
+          timeout 25s adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
+          echo 'Installing the preview'
+          timeout 75s adb install app/build/outputs/apk/preview/debug/app-preview-debug.apk
+          echo 'Checking public screens'
+          if ! timeout -k 5s 330s python3 -u ../tests/AndroidScreen.py; then
+            timeout 15s adb logcat -d -s MvpRushScreen:I | grep -Eo 'Main frame status -?[0-9]+' | tail -10 || true
             grep -Ei 'error|fail|unsupported|fatal|panic|segmentation' "$RUNNER_TEMP/emulator.log" | grep -Eiv 'key|auth|token|Bearer|private' | tail -12 || true
             exit 1
           fi

@@ -1,6 +1,8 @@
 # MVP Rush! für Android, iPhone und iPad
 
-**Beta 0.13.0 · Build 13**
+**Beta 0.14.0 · Build 14**
+
+Das [Probeduell mit Captain Replay](https://mvprush.m365.fm/de/play/#practice) verwendet ein Leihdeck. Nach der Anmeldung sind drei Aufträge mit neun Entscheidungen spielbar. Dabei wird nichts verbraucht oder verdient.
 
 [Spiel](https://mvprush.m365.fm/de/play/) · [Kartensuche](https://mvprush.m365.fm/de/cards/) · [Captain Replay](https://mvprush.m365.fm/de/card/special-youtube/) · [Server und Spielregeln](https://github.com/Mirko-Peters/m365-FM/tree/main/worker/mvpgame)
 
@@ -40,7 +42,7 @@ Für den ersten Test `MVPRushPreview.xcodeproj` öffnen, das Schema **MVPRushPre
 Eine bereits kompilierte Simulator-App lässt sich auf einem Apple-Silicon-Mac mit installiertem Xcode und einem gestarteten iPhone-Simulator öffnen.
 
 ```sh
-ditto -x -k MVP-Rush-0.13.0-iOS-Simulator.zip sim
+ditto -x -k MVP-Rush-0.14.0-iOS-Simulator.zip sim
 xcrun simctl install booted sim/MVPRushPreview.app
 xcrun simctl launch booted fm.m365.mvprush -AppleLanguages "(de)" -AppleLocale de_DE
 ```

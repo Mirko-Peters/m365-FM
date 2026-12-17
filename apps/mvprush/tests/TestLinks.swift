@@ -21,6 +21,8 @@ struct RushTests {
         for locale in locales {
             let root = origin + (locale == "en" ? "/" : "/" + locale + "/")
             let play = RushLinks.play(locale)
+            let training = RushLinks.play(locale, fragment: "practice")
+            precondition(training.fragment == "practice" && RushLinks.entry(training) == training)
             precondition(play.absoluteString == root + "play/")
             precondition(RushLinks.gameLanguage(play) == locale)
             for topic in topics {

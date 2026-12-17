@@ -20,7 +20,7 @@ enum RushLinks {
     private static let png = prefix + "(?:image/" + item + "|" + win + "image)\\.png"
     private static let guide = prefix + "cards/(?:" + topic + "/)?"
     private static let hash =
-        "(?:youtube|linkedin|show|treff|conbonus|alliance|cup|items|blocks|products|packs|session=[0-9]{1,14}|offer=[a-z0-9-]{1,48}|team=[A-HJ-NP-Z2-9]{10}|join=[A-HJ-NP-Z2-9]{6}(?:\\.[A-Za-z0-9_-]{16})?)"
+        "(?:practice|youtube|linkedin|show|treff|conbonus|alliance|cup|items|blocks|products|packs|session=[0-9]{1,14}|offer=[a-z0-9-]{1,48}|team=[A-HJ-NP-Z2-9]{10}|join=[A-HJ-NP-Z2-9]{6}(?:\\.[A-Za-z0-9_-]{16})?)"
     private static let verifier = "[A-Za-z0-9_-]{43}"
     private static let providers = "(?:linkedin|github|google)"
     static func matches(_ text: String, _ pattern: String) -> Bool {

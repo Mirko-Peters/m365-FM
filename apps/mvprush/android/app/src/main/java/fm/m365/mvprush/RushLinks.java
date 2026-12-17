@@ -28,7 +28,7 @@ final class RushLinks {
       Pattern.compile("(?:" + PUBLIC + "|" + GUIDE + "|" + PREFIX + "play/)");
   private static final Pattern HASH =
       Pattern.compile(
-          "(?:youtube|linkedin|show|treff|conbonus|alliance|cup|items|blocks|products|packs|session=[0-9]{1,14}|offer=[a-z0-9-]{1,48}|team=[A-HJ-NP-Z2-9]{10}|join=[A-HJ-NP-Z2-9]{6}(?:\\.[a-zA-Z0-9_-]{16})?)");
+          "(?:practice|youtube|linkedin|show|treff|conbonus|alliance|cup|items|blocks|products|packs|session=[0-9]{1,14}|offer=[a-z0-9-]{1,48}|team=[A-HJ-NP-Z2-9]{10}|join=[A-HJ-NP-Z2-9]{6}(?:\\.[a-zA-Z0-9_-]{16})?)");
   private static final String PNG = PREFIX + "(?:image/[a-z0-9-]{2,58}|" + WIN + "image)\\.png";
   private static final Pattern CALLBACK =
       Pattern.compile("fm\\.m365\\.mvprush://login/complete\\?code=([a-zA-Z0-9_-]{43})");
