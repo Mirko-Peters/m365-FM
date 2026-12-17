@@ -5,6 +5,7 @@ import {awardDay} from './public/firm.js';
 import {changed,Conflict,saveQuery} from './storage.js';
 import {seat,activeRoom,createOrJoin,offer,roomAction,closeExpired} from './rooms.js';
 import {subscriptionKey,preference,forgetDevice,present,turnReminder,dailyReminder,prunePush} from './notifications.js';
+import {shareWin} from './wins.js';
 import {gameManifest} from './manifest.js';
 import {socialRoute,social} from './social.js';
 import {landing,localGamePage,pageRoute,robots,sitemap} from './landing.js';
@@ -13,7 +14,7 @@ import {SPECIALS} from './public/specials.js';
 import {awardBadges} from './public/goals.js';
 import {proof,proofList,specialActions} from './rewards.js';
 import {isAdmin,cookie,sha256hex} from '../src/util.js';
-import {origin,providersForGame,memberSession,clearGameLogin} from './login.js';
+import {origin,providersForGame,memberSession,clearGameLogin,clearMobileLogin,mobileExchange} from './login.js';
 
 const seconds=()=>Math.floor(Date.now()/1000);
 const guestCookie='__Host-mvprush';
@@ -25,7 +26,7 @@ async function rate(env,key){
   return (await env.RL_GAME.limit({key})).success;
 }
 async function account(env,request,headers){
-  const session=await memberSession(env,request);
+  const session=await memberSession(env,request,headers);
   if(!session)return null;
   const d=env.DB,uid=session.uid;
   const member=await d.prepare('SELECT id,name,provider,sub,role FROM users WHERE id=? AND banned=0 AND merged_into IS NULL').bind(uid).first();
@@ -86,6 +87,10 @@ export async function playAPI(env,request,providers,ctx){
       check(action&&typeof action.type==='string','Leere Aktion.');
     }
     const d=env.DB;
+    if(action?.type==='appLogin'){
+      const ok=await mobileExchange(env,action,headers,providers);
+      return send({ok},ok?200:401);
+    }
     let u=await account(env,request,headers);
     if(!u){
       const login={loginRequired:true,providers:providersForGame.filter(k=>providers.includes(k))};
@@ -115,6 +120,7 @@ export async function playAPI(env,request,providers,ctx){
     u.proofs=await proofList(d,u.member?.id);
     if(action){
       if(u.rev!==action.rev||u.scope!==action.scope)return send({error:'Spielstand aktualisiert.',current:view(u,r,db,providers)},409);
+      if(action.type==='shareWin'||action.type==='revokeWin')return send(await shareWin(d,u,action,db));
       if(action.type==='quote'){
         check(!r&&!u.state.battle);
         return send({offer:await offer(d,u,action)});
@@ -123,6 +129,7 @@ export async function playAPI(env,request,providers,ctx){
         await forgetDevice(d,u.member.id,action.endpoint);
         headers.append('set-cookie',cookie('m365s','',0));
         headers.append('set-cookie',clearGameLogin());
+        headers.append('set-cookie',clearMobileLogin());
         return send({logout:true});
       }
       if(action.type==='reset'){
@@ -180,7 +187,7 @@ export async function playAPI(env,request,providers,ctx){
 }
 
 const strongHeaders={...noIndex,
-  'content-security-policy':"default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://img.m365.fm; connect-src 'self' https://api-dub.m365.fm; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+  'content-security-policy':"default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://img.m365.fm; connect-src 'self' https://api-dub.m365.fm; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
   'x-frame-options':'DENY','permissions-policy':'camera=(), microphone=(), geolocation=()'};
 const missing=()=>new Response('Nicht gefunden',{status:404,headers:noCache});
 async function portrait(id,env,request){
@@ -260,6 +267,7 @@ export async function maintain(env){
   await prunePush(env.DB,time);
   if(subscriptionKey(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
   await env.DB.batch([
+    env.DB.prepare("DELETE FROM mvp_game_app_codes WHERE expires<=?").bind(time),
     env.DB.prepare("DELETE FROM mvp_game_attendance WHERE expires<?").bind(time),
     env.DB.prepare('DELETE FROM mvp_game_players WHERE user_id IS NULL AND touched<?').bind(time-30*86400)
   ]);

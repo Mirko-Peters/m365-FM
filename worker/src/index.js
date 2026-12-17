@@ -1,7 +1,7 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
 import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } from "../mvpgame/notifications.js";
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
-import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin } from "../mvpgame/login.js";
+import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin } from "../mvpgame/login.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -119,7 +119,7 @@ const safeReturn = (env, u) => {
     // Keep an allowlisted game locale, never arbitrary callback URLs or parameters.
     if (gameOrigin(env) && (x.origin === gameOrigin(env) || x.origin === previousGameOrigin)) {
       const match = x.pathname.match(/^\/(?:(\w{2})\/)?play\/?$/);
-      return gameOrigin(env) + (match && isLang(match[1]) ? "/" + match[1] : "") + "/play/";
+      return gameReturn(x, gameOrigin(env) + (match && isLang(match[1]) ? "/" + match[1] : "") + "/play/");
     }
     return isOwnSite(env, x.origin) ? x.href : env.SITE + "/";
   } catch { return env.SITE + "/"; }
@@ -164,6 +164,20 @@ async function oauthStart(env, provider, ret, intent = "", scope = "") {
 }
 
 async function auth(env, request, url, path) {
+  // Stable, provider-neutral entry point for links from M365.FM and native
+  // clients. Callback addresses stay entirely within the community API.
+  if (path === "/auth/mvprush" && url.origin === env.API && gameOrigin(env)) {
+    if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
+    const lang = url.searchParams.get("lang"), p = url.searchParams.get("provider");
+    const challenge = url.searchParams.get("app_sha256");
+    const ret = gameOrigin(env) + (isLang(lang) ? "/" + lang : "") + "/play/";
+    const h = new Headers({ "cache-control": "private, no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex" });
+    if (p && (!providersForGame.includes(p) || !PROVIDERS[p].id(env) || !PROVIDERS[p].secret(env))) return new Response(null, { status: 403, headers: h });
+    if (challenge !== null && (!p || !/^[a-zA-Z0-9_-]{43}$/.test(challenge))) return new Response(null, { status: 400, headers: h });
+    const signedIn = !challenge && await gameSession(env, request, h);
+    h.set("location", !p || signedIn ? ret : env.API + "/auth/login/" + p + "?return=" + encodeURIComponent(ret + (challenge ? "?app_sha256=" + challenge : "")));
+    return new Response(null, { status: 302, headers: h });
+  }
   const m = /^\/auth\/(login|callback)\/(google|microsoft|linkedin|github)$/.exec(path);
   if (path === "/auth/dev" && env.DEV_LOGIN === "1") {
     const u = await upsertUser(env, "dev", url.searchParams.get("name") || "dev", url.searchParams.get("name") || "Dev User");
@@ -254,6 +268,8 @@ async function auth(env, request, url, path) {
   }
   const u = await upsertUser(env, m[2], info.sub, info.name || "User");
   if (u.banned) return html("<p>This account is blocked.</p>", 403);
+  const handoff = await mobileRedirect(env, ret, u.id, m[2]);
+  if (handoff) return handoff;
   const h = new Headers({ location: ret });
   if (m[2] === "linkedin") {
     const target = new URL(ret), claim = target.searchParams.get("claim");
@@ -273,8 +289,11 @@ async function auth(env, request, url, path) {
   }
   const session = await makeSession(env, u.id);
   h.append("set-cookie", cookie("m365s", session, 5184000));
-  if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env) && providersForGame.includes(m[2])) {
-    h.append("set-cookie", await gameLogin(env, m[2], session));
+  if (gameOrigin(env)) {
+    // The proof follows a successful M365.FM sign-in, even when the member
+    // opened the community first. No game save is created at this point.
+    h.append("set-cookie", providersForGame.includes(m[2]) ? await gameLogin(env, m[2], session) : clearGameLogin());
+    if (request.headers.get("cookie")?.includes("__Host-mvp-app=")) h.append("set-cookie", clearMobileLogin());
   }
   h.append("set-cookie", cookie("m365o", "", 0));
   return new Response(null, { status: 302, headers: h });
@@ -414,7 +433,14 @@ async function api(env, request, url, path, asUser, ctx) {
       return J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
     }
   }
-  if (path === "/api/logout" && method === "POST") return J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
+  if (path === "/api/logout" && method === "POST") {
+    const out = J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
+    if (gameOrigin(env)) {
+      out.headers.append("set-cookie", clearGameLogin());
+      out.headers.append("set-cookie", clearMobileLogin());
+    }
+    return out;
+  }
 
   if (path === "/api/comments" && method === "GET") {
     const vid = url.searchParams.get("vid"), lang = url.searchParams.get("lang");

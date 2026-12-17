@@ -405,3 +405,87 @@ test('The original host redirects to the same path on MVP Rush without changing 
  assert.equal((await request(previous+'/api/mvpgame',{method:'POST'})).status,405);
  assert.equal((await request(api+'/api/mvpgame',{headers:{origin:previous}})).status,403);
 });
+
+test('Only earned milestones get opaque links. Only their owner can revoke them. Reset and account deletion remove shares',async t=>{
+ const f=await setup(t),a=player(f),b=player(f),{request,env,DB}=f;
+ const {readFileSync}=await import('node:fs');
+ env.MVP_FILES={fetch(q){
+  return new Response(readFileSync(new URL('../mvpgame/public'+new URL(q.url).pathname,import.meta.url)));
+ }};
+ env.MVP_RENDER={png(){return new Uint8Array([137,80,78,71]);}};
+ await a.starter();await b.starter('apps');
+ const award=(kind,id)=>({type:'shareWin',kind,id});
+ const packs=award('badge','packs-1'),project=award('project','mix');
+ for(const x of [project,award('badge','packs-25'),award('badge','constructor'),award('project','__proto__'),award('badge',['packs-1']),award('other','packs-1')]){
+  await a.call({...x,earned:true,award:true},400);
+ }
+ assert.equal(DB.raw.prepare('SELECT COUNT(*) n FROM mvp_game_awards').get().n,0);
+ const {award:token}=await a.call(packs);
+ assert.match(token,/^[\w-]{32}$/);
+ assert.equal((await a.call(packs)).award,token);
+ assert.notEqual((await b.call(packs)).award,token);
+ const page=(v,tail='')=>request(site+'/de/win/'+v+'/'+tail);
+ const res=await page(token);
+ assert.equal(res.status,200);assert.match(res.headers.get('cache-control'),/no-store/);
+ const html=await res.text();
+ assert.match(html,/Packfieber/);assert.ok(html.includes('/win/'+token+'/image.png'));
+ assert.ok(!html.includes(a.data.member)&&!html.includes(a.data.state.company)&&!html.includes(a.data.scope));
+ assert.equal((await page(token,'og.png')).headers.get('content-type'),'image/png');
+ assert.equal((await page(token,'image.png')).headers.get('content-type'),'image/png');
+ const revoke={...packs,type:'revokeWin',token};
+ await b.call(revoke);
+ assert.equal((await page(token)).status,200);
+ await a.call(revoke);
+ for(const tail of ['','og.png','image.png'])assert.equal((await page(token,tail)).status,404);
+ const {award:replacement}=await a.call(packs);assert.notEqual(replacement,token);
+ const u=DB.raw.prepare('SELECT state FROM mvp_game_players WHERE user_id=10').get();
+ const state=JSON.parse(u.state);state.projects.mix=3;
+ DB.raw.prepare('UPDATE mvp_game_players SET state=? WHERE user_id=10').run(JSON.stringify(state));
+ const {award:done}=await a.call(project);assert.match(await (await page(done)).text(),/Bunt gemischt/);
+ await b.call(project,400);
+ await a.call({type:'reset'});
+ assert.equal((await page(replacement)).status,404);
+ assert.equal((await page(done)).status,404);
+ DB.raw.exec('DELETE FROM users WHERE id=11');
+ assert.equal(DB.raw.prepare('SELECT COUNT(*) n FROM mvp_game_awards').get().n,0);
+});
+
+test('A signed M365.FM session can migrate once from a single known provider, never from ambiguous or unsupported identity history',async t=>{
+ const {env,request,DB}=await setup(t);
+ const session=await makeSession(env,10),cookie='m365s='+session;
+ const read=(extra='')=>request(api+'/api/mvpgame',{headers:{cookie:cookie+extra,origin:site}});
+ DB.raw.exec("INSERT INTO user_identities(user_id,provider,sub,created) VALUES (10,'google','1',10)");
+ const r=await read();
+ assert.equal((await r.json()).member,'User A');
+ assert.match(r.headers.get('set-cookie'),/^__Host-mvp-login=google\..*HttpOnly; Secure/);
+ const provider=r.headers.get('set-cookie').split(';')[0];
+ assert.equal((await (await read('; __Host-mvp-login=bad')).json()).loginRequired,true);
+ DB.raw.exec("INSERT INTO user_identities(user_id,provider,sub,created) VALUES (10,'microsoft','extra',12)");
+ assert.equal((await (await read()).json()).loginRequired,true);
+ assert.equal((await (await read('; '+provider)).json()).member,'User A');
+ DB.raw.exec("DELETE FROM user_identities WHERE provider='microsoft'; INSERT INTO audit (user_id,action,created) VALUES(10,'identity-unlink',strftime('%s','now'))");
+ assert.equal((await (await read()).json()).loginRequired,true);
+ DB.raw.exec("DELETE FROM audit; UPDATE users SET provider='microsoft' WHERE id=10; UPDATE user_identities SET provider='microsoft'");
+ assert.equal((await (await read()).json()).loginRequired,true);
+});
+test('The M365.FM game entry preserves supported languages, ignores arbitrary targets and never hands an app a browser session',async t=>{
+ const {env,request}=await setup(t);
+ const entry=(q,opts)=>request(api+'/auth/mvprush?'+q,opts);
+ const s=await makeSession(env,10);
+ const headers={cookie:'m365s='+s+'; '+(await gameLogin(env,'linkedin',s)).split(';')[0]};
+ const open=await entry('provider=google&lang=de&return=https://elsewhere.invalid/',{headers});
+ assert.equal(open.headers.get('location'),site+'/de/play/');
+ assert.match(open.headers.get('cache-control'),/no-store/);
+ assert.equal((await entry('lang=zz&return=https://foreign.example')).headers.get('location'),site+'/play/');
+ assert.equal((await entry('provider=microsoft')).status,403);
+ assert.equal((await entry('provider=google&app_sha256=wrong')).status,400);
+ assert.equal((await entry('lang=de',{method:'POST'})).status,405);
+ for(const p of providersForGame){
+  const hash=randomToken(32);
+  const login=await entry('provider='+p+'&lang=fr&app_sha256='+hash,{headers});
+  const url=new URL(login.headers.get('location'));
+  assert.equal(url.origin+url.pathname,api+'/auth/login/'+p);
+  assert.equal(url.searchParams.get('return'),site+'/fr/play/?app_sha256='+hash);
+  assert.equal(login.headers.get('set-cookie'),null);
+ }
+});

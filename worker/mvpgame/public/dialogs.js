@@ -124,6 +124,13 @@ export function dialog(ctx,m){
  case 'languages':return shell('Sprache',`<div class="langs">${Object.entries(LANGS).map(([l,name])=>`<a translate="no" lang="${l}" class="language ${l===lang?'active':''}" href="${game(l)}${esc(location.search+location.hash)}">${name}${l===lang?I('Check',18):''}</a>`).join('')}</div>`);
  case 'themes':return shell('Alle Themen',`<div class="themes-grid">${TOPICS.map((t,i)=>btn('pickTheme',foil(t),'mini-foil '+(i===ui.topic?'selected':''),i,'aria-label="'+t.name+'"')).join('')}</div>`,'wide');
  case 'account':return account(ctx);
+ case 'qr':{
+   const room=id.includes('/challenge/');
+   return shell('QR-Code','<div class="scan-code"><p>'+(room?'Scanne den Code, um die Einladung zu öffnen.':'Scanne den Code für die öffentliche Kartenansicht.')+
+    '</p><div class="code-image" aria-hidden="true">'+m.qr+'</div><span dir="ltr">mvprush.m365.fm</span>'+
+    btn('copyURL',I('Copy',17)+'<span>'+(room?'Einladungslink kopieren':'Kartenlink kopieren')+'</span>','btn',id)+
+    btn('back',I('ChevronLeft',17)+'<span>Zurück</span>','small-link')+'</div>');
+ }
  case 'help':case 'duelHelp':return shell('Spielregeln',help(),'medium');
  case 'proof':return shell(SPECIALS[id].edition,evidence(ctx,m),'medium');
  case 'verify':return shell('Kennung prüfen',verify(),'medium');
@@ -159,6 +166,7 @@ export function dialog(ctx,m){
    const value=s.badges[id]?a.n:metrics(s,db)[a.stat]||0;
    return shell(a.name,`<div class="badge-detail ${s.badges[id]?'':'unearned'}">${insignia(a,'display')}<h3>${a.tip}</h3>
     <span dir="ltr">${value} / ${a.n}</span>${s.badges[id]?'<b class="equipped">'+I('Check')+'<span>Gesammelt</span></b>':''}
+    ${s.badges[id]?btn('shareBadge',I('Share2',18)+'<span>Erfolg teilen</span>','btn inky',id):''}
     ${s.badges[id]&&!s.pack&&!s.report&&!s.battle&&!s.room?btn('emblem',I('Award',20)+'<span>'+(s.emblem===id?'Abzeichen ablegen':'Als Firmenabzeichen zeigen')+'</span>','btn primary',s.emblem===id?'':id):''}</div>`);
  }
  case 'leagues':return shell('Liga wählen',leagues(s),'medium');
@@ -204,7 +212,7 @@ export function dialog(ctx,m){
    ${ext('https://mvp.microsoft.com/'+(lang==='de'?'de-DE':'en-US')+'/search?target=Profile&program=MVP','Microsoft MVP')}
    <p>Ist ein Profil nicht mehr gelistet, bleibt die gewonnene Edition im privaten Archiv. Das allein sagt nichts über den Grund des Wegfalls aus.</p>
    ${ext('https://www.m365.fm/impressum/','Korrektur oder Entfernung')}
-   <div class="legal-links">${['Bangers','Barlow-Condensed','Nunito-Sans','Lucide','MediaPipe','cairo','heebo','russo-one','noto-sans-jp','noto-sans-kr'].map(x=>ext('/licenses/'+x+'.txt',x)).join('')}</div></div>`);
+   <div class="legal-links">${['Bangers','Barlow-Condensed','Nunito-Sans','Lucide','uqr','MediaPipe','cairo','heebo','russo-one','noto-sans-jp','noto-sans-kr'].map(x=>ext('/licenses/'+x+'.txt',x)).join('')}</div></div>`);
  case 'motion':return shell('Bewegung',btn('reduce','Animationen umschalten','btn'));
  default:return '';
  }

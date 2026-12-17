@@ -518,13 +518,13 @@ test("KI-Token (MCP) duerfen Anmeldungen weder lesen noch aendern", async () => 
   assert.ok(uid > 0);
 });
 
-test("MVP Rush issues a game proof only on a game callback via LinkedIn, GitHub or Google", async (t) => {
+test("MVP Rush accepts M365.FM and direct game callbacks only via LinkedIn, GitHub or Google", async (t) => {
   const { db, raw } = await d1();
   t.after(() => raw.close());
   const game = "https://mvprush.m365.fm", env = { ...ENV, MVP_GAME_SITE: game, DB: db };
   const { memberSession } = await import("../mvpgame/login.js");
   for (const [target, code] of [[game + "/de/play/", "li-anna"], [game + "/play/", "gh-anna"],
-    [game + "/ar/play/", "go-anna"], [RET, "go-anna"], [RET, "ms-anna"]]) {
+    [game + "/ar/play/", "go-anna"], [RET, "go-anna"], [RET, "li-anna"], [RET, "gh-anna"], [RET, "ms-anna"]]) {
     const provider = providerOf(code);
     const begin = await W.fetch(new Request(API + "/auth/login/" + provider + "?return=" + encodeURIComponent(target)), env);
     assert.equal(begin.status, 302);
@@ -536,8 +536,9 @@ test("MVP Rush issues a game proof only on a game callback via LinkedIn, GitHub 
     const proof = cookieOf(callback, "__Host-mvp-login");
     const session = cookieOf(callback, "m365s");
     assert.ok(session);
-    if (target === RET) {
-      assert.equal(proof, null);
+    if (provider === "microsoft") {
+      assert.equal(proof, "");
+      assert.match(callback.headers.getSetCookie().find(c => c.startsWith("__Host-mvp-login=")), /Max-Age=0/);
     } else {
       assert.ok(proof.startsWith(provider + "."));
       const cookie = "m365s=" + session + "; __Host-mvp-login=" + proof;

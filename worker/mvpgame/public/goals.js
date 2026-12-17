@@ -1,4 +1,4 @@
-import {TOPICS,energyLeft,level} from './world.js';
+import {T,TOPICS,energyLeft,level} from './world.js';
 import {GEAR} from './products.js';
 import {companyLevel} from './firm.js';
 import {NETWORK,FOLLOW,SPEAKERS} from './specials.js';
@@ -196,4 +196,19 @@ export function awardBadges(s,db){
  const m=metrics(s,db),added=[];
  for(const a of achievements)if(!s.badges[a.id]&&m[a.stat]>=a.n){s.badges[a.id]=true;added.push(a.id);}
  return added;
+}
+
+export function titleFor(p,t){
+ if(p.name)return t(p.name);
+ if(challenges[p.kind])return t(challenges[p.kind][0])+' · '+t(T[p.topics[0]].name);
+ if(p.id==='azure-fabric')return t('Datenumzug');
+ return p.topics.map(k=>t(T[k].name)).join(' + ');
+}
+export function missionFor(p,t){
+ if(challenges[p.kind])return t(challenges[p.kind][1]);
+ if(p.kind==='grand365')return t('Gewinne alle drei Aufträge mit Karten aus drei Boostern und verbrauche genau fünf Energiepunkte.');
+ if(p.kind==='win')return t('Gewinne mit Karten aus {0} verschiedenen Boostern.').replace('{0}',p.n);
+ if(p.kind==='gear')return t('Spiele ausgerüstete Karten aus {0} Boostern.').replace('{0}',p.n);
+ if(p.kind==='mix')return t('Spiele Karten aus {0} verschiedenen Boostern.').replace('{0}',p.n);
+ return t('Setze Karten aus diesen Boostern im selben Duell ein.');
 }

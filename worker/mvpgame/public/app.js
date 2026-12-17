@@ -2,7 +2,9 @@ import {choose as battleChoice} from './arena.js';
 import {office,noticeText} from './enterprise.js';
 import {selected} from './firm.js';
 import {startReminders,toggleReminder,advertisePresence,pushEndpoint,forget} from './reminders.js';
+import {printClicks,closePost,awardPost} from './photo-post.js';
 import {inviteText} from './share.js';
+import {feedback,nativeNavigation} from './native.js';
 import {ink} from './ink.js';
 import {signInPage} from './access.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
@@ -30,7 +32,7 @@ let dialogs=[],busy=false,watching=false,loadId=0,timer,toastTimer,showcase=0,re
 const ctx=()=>({s:data.state||{cards:{}},db,ui,data});
 const active=()=>dialogs.at(-1);
 const S=()=>data.state;
-function hear(kind){sound(kind,ui.sound);}
+function hear(kind){sound(kind,ui.sound);feedback(kind,ui.reduced);}
 function notify(text,art){
  clearTimeout(toastTimer);
  status.innerHTML=(art===undefined?'':medal(art))+'<span>'+esc(text)+'</span>';
@@ -308,7 +310,7 @@ async function copy(value,localOutput=null){
  }else notify(tr('Kopiert!'));
 }
 const modalKeys=new Set(['catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
-function handle(a,v,el){
+async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
@@ -361,6 +363,30 @@ function handle(a,v,el){
    const done=copy(text);
    window.open('https://www.linkedin.com/messaging/','_blank','noopener,noreferrer');
    return done;
+  }
+  case 'shareBadge':case 'shareProject':{
+   const kind=a==='shareBadge'?'badge':'project',id=v;
+   if(!Object.hasOwn(kind==='badge'?S().badges:S().projects,id))return;
+   el.disabled=true;
+   try{
+     const {award}=await request({type:'shareWin',kind,id});
+     return awardPost(award,async()=>{
+       await request({type:'revokeWin',kind,id,token:award});
+       notify(tr('Link deaktiviert.'));
+     });
+   }finally{el.disabled=false;}
+  }
+  case 'deviceShare':{
+   try{await navigator.share({title:'MVP Rush!',url:v});}
+   catch(error){if(error.name!=='AbortError')return copy(v);}
+   return;
+  }
+  case 'qr':{
+   const prior=active(),room=data.live?.token;
+   const {renderSVG}=await import('./uqr.js');
+   if(prior!==active()||room!==data.live?.token)return;
+   dialogs.push({key:'qr',id:v,qr:renderSVG(v,{ecc:'M',border:4,pixelSize:1})});
+   redrawDialog();return;
   }
   case 'copyURL':return copy(v);
   case 'copy':return copy(v);
@@ -488,7 +514,7 @@ document.addEventListener('submit',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||modal.open||busy||!data||data.loginRequired||e.target.matches('input,select,textarea'))return;
+ if(e.altKey||e.ctrlKey||e.metaKey||modal.open||document.querySelector('dialog.image-post[open]')||busy||!data||data.loginRequired||e.target.matches('input,select,textarea'))return;
  if(document.body.classList.contains('intro')){
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(ui.topic+(e.key==='ArrowRight'?1:-1));}
     if(e.key==='Enter'&&e.target===document.body)handle('starter','');
@@ -526,7 +552,6 @@ document.addEventListener('input',e=>{
     active().draft=e.target.value;
     modal.querySelector('.idea-output').textContent='';
     modal.querySelector('[data-a=ideaCopy]').disabled=!e.target.value.trim();
-    modal.querySelector('.idea-output').textContent='';
  }
  if(e.target.id==='find'){ui.q=e.target.value;filter();}});
 document.addEventListener('change',e=>{if(e.target.id==='topic-filter'){ui.filter=e.target.value;filter();}});
@@ -564,4 +589,11 @@ async function start(){
    <p>${esc(tr('Die Liga ist gerade nicht erreichbar.'))}</p><a class="btn primary" href="${game(lang)}">${tr('Erneut versuchen')}</a></main>`;
  }
 }
+printClicks();
+nativeNavigation(()=>{
+ if(closePost())return true;
+ if(modal.open){dismiss(false);return true;}
+ if(data?.state&&ui.nav!=='game'){navigate('game');return true;}
+ return false;
+});
 start();

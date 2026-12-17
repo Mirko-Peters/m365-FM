@@ -10,7 +10,7 @@ import {
   TOPICS,T,topicIds,STAFF,fighter,level,lookup,available,rankName,strength,result,hasPlayed,boostCost,energyLeft,
   signature,TACTICS,odds,TICKET,PRODUCT_PRICE,definition,BOTS,prizes
 } from './world.js';
-import {achievements,projects,metrics,projectProgress,isMvp,inventory,challenges} from './goals.js';
+import {achievements,projects,metrics,projectProgress,isMvp,inventory,challenges,titleFor,missionFor} from './goals.js';
 import {SPECIALS} from './specials.js';
 const pageTitle=(h,extra='')=>`<div class="page-title">${title(h)}${extra}</div>`;
 const owned=(s,id)=>Object.values(s.cards).some(c=>c.gear===id);
@@ -168,20 +168,8 @@ export function shop({s,ui}){
  </section>`;
 }
 
-export function projectLabel(p){
- if(p.name)return tr(p.name);
- if(challenges[p.kind])return tr(challenges[p.kind][0])+' · '+tr(T[p.topics[0]].name);
- if(p.id==='azure-fabric')return tr('Datenumzug');
- return p.topics.map(t=>tr(T[t].name)).join(' + ');
-}
-export function projectText(p){
- if(challenges[p.kind])return tr(challenges[p.kind][1]);
- if(p.kind==='grand365')return tr('Gewinne alle drei Aufträge mit Karten aus drei Boostern und verbrauche genau fünf Energiepunkte.');
- if(p.kind==='win')return tr('Gewinne mit Karten aus {0} verschiedenen Boostern.',p.n);
- if(p.kind==='gear')return tr('Spiele ausgerüstete Karten aus {0} Boostern.',p.n);
- if(p.kind==='mix')return tr('Spiele Karten aus {0} verschiedenen Boostern.',p.n);
- return tr('Setze Karten aus diesen Boostern im selben Duell ein.');
-}
+export const projectLabel=p=>titleFor(p,tr);
+export const projectText=p=>missionFor(p,tr);
 export function goals({s,db,ui}){
  const album=ui.goal==='badges';
  const heading=pageTitle('Erfolge',album?count(Object.keys(s.badges).length,achievements.length):count(Object.keys(s.projects).length,projects.length));
@@ -213,7 +201,7 @@ export function goals({s,db,ui}){
      const chips=p.topics?p.topics.map(t=>`<span class="topic-wrap">${tag(t)}${inv.themes.has(t)?I('Check',14):''}</span>`).join(''):'';
      return `<article class="mission pane ${done?'done':''}"><div>${medal(p.art)}<h3>${esc(projectLabel(p))}</h3></div>
         <p>${projectText(p)}</p><div class="requirements">${chips||I('GalleryVerticalEnd',18)+' × '+p.n}</div>
-        <div class="mission-foot">${done?'<span class="equipped">'+I('Check',14)+' <span>Geschafft</span></span>':btn('track',I('Target',16)+'<span>'+(ui.tracked===p.id?'Markiert':'Verfolgen')+'</span>','small-link',p.id)} <strong>+${coin(30,18)}</strong></div>
+        <div class="mission-foot">${done?'<span class="equipped">'+I('Check',14)+' <span>Geschafft</span></span>':btn('track',I('Target',16)+'<span>'+(ui.tracked===p.id?'Markiert':'Verfolgen')+'</span>','small-link',p.id)} ${done?btn('shareProject',I('Share2',17)+'<span>Teilen</span>','small-link',p.id):''}<strong>+${coin(30,18)}</strong></div>
       </article>`;
    }).join('')}</div>`+pages('goalPage',ui.goalPage,Math.ceil(list.length/9));
    else html+=zero('Keine Treffer',btn('goalCat','Alle','btn',''));

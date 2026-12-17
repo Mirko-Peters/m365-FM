@@ -6,6 +6,7 @@ import {home,game,rtl,LANGS} from './public/lang.js';
 import {cardURL,inviteURL,linkedin} from './public/share.js';
 import {icon as I} from './public/icons.js';
 import {poster} from './poster.js';
+import {sharedWin} from './wins.js';
 const site='https://mvprush.m365.fm';
 const words=new Map();
 export async function translate(env,l){
@@ -22,12 +23,14 @@ export async function translate(env,l){
  return k=>Object.hasOwn(data,k)?data[k]:k;
 }
 export function socialRoute(path){
- const m=/^\/(?:([a-z]{2})\/)?(?:(card)\/([a-z0-9-]{2,58})\/?|(challenge)\/([A-HJ-NP-Z2-9]{6})\.([\w-]{16})\/?|(og)\/([a-z0-9-]{2,58})\.png)$/.exec(path);
+ const win=/^\/(?:([a-z]{2})\/)?win\/([\w-]{32})\/(?:(image|og)\.png)?$/.exec(path);
+ if(win&&(!win[1]||Object.hasOwn(LANGS,win[1])))return {l:win[1]||'en',token:win[2],type:win[3]||'win',award:true};
+ const m=/^\/(?:([a-z]{2})\/)?(?:(card)\/([a-z0-9-]{2,58})\/?|(challenge)\/([A-HJ-NP-Z2-9]{6})\.([\w-]{16})\/?|(og|image)\/([a-z0-9-]{2,58})\.png)$/.exec(path);
  if(!m||m[1]&&!Object.hasOwn(LANGS,m[1]))return null;
  return {l:m[1]||'en',type:m[2]||m[4]||m[7],id:m[3]||m[8],code:m[5],token:m[6]};
 }
-const imgURL=(id,l)=>site+home(l)+'og/'+id+'.png';
-function document(l,{title,description,url,img,main,schema,langs,crawl}){
+const imgURL=(id,l,tall=false)=>site+home(l)+(tall?'image':'og')+'/'+id+'.png?v=4';
+function document(l,{title,description,url,img,main,schema,langs,crawl,ogTitle=title,ogDescription=description}){
  const t=copy[l];
  return `<!doctype html>
 <html lang="${l}" dir="${rtl(l)?'rtl':'ltr'}">
@@ -42,12 +45,12 @@ function document(l,{title,description,url,img,main,schema,langs,crawl}){
 ${langs?Object.keys(LANGS).concat('x-default').map(k=>`<link rel="alternate" hreflang="${k}" href="${esc(langs(k==='x-default'?'en':k))}">`).join('\n'):''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MVP Rush! · M365.FM">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(ogTitle)}">
+<meta property="og:description" content="${esc(ogDescription)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(img)}">
 <meta property="og:image:secure_url" content="${esc(img)}">
-<meta property="og:image:type" content="${img.endsWith('.png')?'image/png':'image/webp'}">
+<meta property="og:image:type" content="${img.includes('.png')?'image/png':'image/webp'}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(title)}">
@@ -83,10 +86,30 @@ function cardPage(c,l,t){
    <div class="habit-box"><b>${I('Sparkles',19)} ${esc(c.perk)}</b>${esc(c.rule)}</div>
    <div class="public-cta">
     <a href="${game(l)+c.cta}" class="btn primary big">${I('Gamepad2',21)} ${esc(c.cta.startsWith('#')?t('Karte freischalten'):copy[l].play)} ${I('ArrowRight',21)}</a>
-    <a class="share-post" href="${esc(linkedin(url))}" rel="noopener noreferrer" target="_blank"><span class="in-logo">in</span>${esc(t('Auf LinkedIn posten'))} ${I('ExternalLink',14)}</a>
+    ${imageActions(t,imgURL(c.id,l,true),url)}
    </div><small>${esc(copy[l].guest)}</small>
  </article></div>`;
- return document(l,{title,url,img,description,main,schema,langs:k=>cardURL(c.id,k),crawl:!c.personal});
+ return document(l,{title,url,img,description,main,schema,ogTitle:name,ogDescription:'MVP Rush!',langs:k=>cardURL(c.id,k),crawl:!c.personal});
+}
+function imageActions(t,src,url){
+ return `<button class="share-post" type="button" data-print="${esc(src)}">
+   <span class="in-logo">in</span>${esc(t('Bild für LinkedIn'))} ${I('Share2',16)}</button>
+   <a class="small-link" href="${esc(linkedin(url+'?art=4'))}" rel="noopener noreferrer" target="_blank">${esc(t('Als Link teilen'))} ${I('ExternalLink',14)}</a>`;
+}
+function winPage(r,t,c,page){
+ const {l,token}=r,url=site+home(l)+'win/'+token+'/',img=url+'og.png',src=url+'image.png';
+ const title=c.name+' · MVP Rush!',description=(c.count?c.count+' · ':'')+c.info;
+ const main=`<div class="public-print win-print" style="--tint:${c.tint}">
+ <div class="exhibit"><img src="${src}" width="1080" height="1350" alt="${esc(c.name)}"></div>
+ <article><div class="print-label"><span class="sticker">${I('Check',16)} ${esc(t('Geschafft'))}</span>${esc(c.kind)} · ${c.serial}</div>
+ <h1 class="headline${c.name.length>23?' long':''}" dir="auto">${esc(c.name)}</h1>
+ <p>${esc(description)}</p><div class="public-cta">
+  <a href="${game(l)}" class="btn primary big">${I('Gamepad2',19)} ${esc(copy[l].play)} ${I('ArrowRight',19)}</a>
+  ${imageActions(t,src,url)}
+ </div><small>${esc(copy[l].guest)}</small></article></div>`;
+ const res=page(document(l,{title,url,img,description,main,ogTitle:c.name,ogDescription:'MVP Rush!'}),'text/html',l,false);
+ res.headers.set('cache-control','private,no-store');
+ return res;
 }
 async function challenge(env,r,t,page){
  const {l,code,token}=r,now=Math.floor(Date.now()/1000);
@@ -114,8 +137,9 @@ async function challenge(env,r,t,page){
 export async function social(env,req,ctx,r,page,missing,portrait){
  const t=await translate(env,r.l);
  if(r.type==='challenge')return challenge(env,r,t,page);
- const c=await printFor(env,r.id,t,r.type==='card');
+ const c=r.award?await sharedWin(env.DB,r.token,t):await printFor(env,r.id,t,r.type==='card');
  if(!c)return missing();
+ if(r.type==='win')return winPage(r,t,c,page);
  if(r.type==='card'){
    const url=cardURL(r.id,r.l);
    if(new URL(req.url).pathname!==new URL(url).pathname)return Response.redirect(url,301);
@@ -124,19 +148,23 @@ export async function social(env,req,ctx,r,page,missing,portrait){
    return res;
  }
  // Always re-check the edition before returning a cached public preview.
- const cache=globalThis.caches?.default,key=new Request(imgURL(r.id,r.l)+'?v=3');
+ const tall=r.type==='image',cache=r.award?null:globalThis.caches?.default;
+ const key=cache?new Request(imgURL(r.id,r.l,tall)):null;
  const prior=cache&&await cache.match(key);
  if(prior)return req.method==='HEAD'?new Response(null,{headers:prior.headers}):prior;
  try{
-  const bytes=await poster(env,c,r.l,t,()=>portrait(c.photo,env,req));
+  const bytes=await poster(env,c,r.l,t,()=>portrait(c.photo,env,req),tall);
   const headers={'content-type':'image/png','content-length':String(bytes.length),'content-language':r.l,
     'cache-control':'public,max-age='+(c.personal?'600':'86400')+',no-transform','x-content-type-options':'nosniff',
     'x-robots-tag':'noindex, noarchive','content-security-policy':"default-src 'none'; sandbox"};
+  if(tall)headers['content-disposition']='inline; filename="MVP-Rush-'+(r.award?'Award':r.id)+'.png"';
+  if(r.award)headers['cache-control']='private,no-store';
   const res=new Response(bytes,{headers});
   if(cache&&ctx)ctx.waitUntil(cache.put(key,res.clone()).catch(()=>{}));
   return req.method==='HEAD'?new Response(null,{headers}):res;
  }catch(error){
   console.error('MVP Rush social image',String(error?.message||'render').slice(0,110));
+  if(tall||r.award)return new Response(null,{status:503,headers:{'cache-control':'no-store'}});
   return Response.redirect(site+'/art/share.webp',302);
  }
 }
