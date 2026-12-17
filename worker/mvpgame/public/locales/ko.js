@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay 수집 완료",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "이 카드는 대결에서만 얻을 수 있어요. YouTube 채널 구독은 선택 사항이에요.",
   "Kombi geschafft! Schließe das Duell ab.": "콤보 성공! 대결을 마무리하세요.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "지금 다른 카드로 결정적 발표를 하세요!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "지금 다른 카드로 결정적 발표를 하세요!",
+  "Probeduell": "연습 대결",
+  "Leihdeck · Keine Kosten oder Belohnungen": "대여 덱 · 비용과 보상 없음",
+  "Ausgewählt": "선택됨",
+  "Tipp übernehmen": "추천 적용",
+  "Erneut üben": "다시 연습",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud가 다음 카드에 +2를 줘요. 결정적 발표는 다음 차례를 위해 아껴 두세요.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "다른 카드로 인계를 받고 결정적 발표를 사용하세요.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "알맞은 전술을 고르면 3점을 더 얻어요.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "마이크는 회의실에 남아 의뢰마다 +1을 줘요.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "결정적 발표 때 스토리텔링을 쓰면 2점을 더 얻어요.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "마지막 의뢰에서는 남은 에너지를 부스트에 쓰세요.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "다음 의뢰를 위해 에너지를 아껴 둘 수 있어요.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "잠깐 질문은 상대 발표 점수를 최대 4점 깎아요.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "전력 도둑은 상대 부스트를 최대 3점 깎아요.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "조합 성공! 일반 대결에서 같은 조합으로 카드를 얻을 수 있어요.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "먼저 지원 카드를 내고 다음에는 다른 카드로 결정적 발표를 하세요."
 };

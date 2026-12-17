@@ -1,6 +1,8 @@
 import {shopTarget} from './market.js';
 import {cup,createDraft,changePlan} from './cup.js';
 import {club} from './clubs.js';
+import {practiceTable,suggestion,playPractice} from './practice.js';
+import {practiceHeader,practiceScore} from './coach.js';
 import {choose as battleChoice} from './arena.js';
 import {office,noticeText} from './enterprise.js';
 import {selected} from './firm.js';
@@ -35,13 +37,15 @@ const ui={
 };
 let data=null,db={people:Object.create(null),size:0,date:null};
 let dialogs=[],busy=false,watching=false,loadId=0,timer,toastTimer,showcase=0,requestSerial=0;
-const ctx=()=>({s:data.state||{cards:{}},db,ui,data});
+let trial=null;
+const ctx=()=>({s:trial||data.state||{cards:{}},db,ui,data});
 const active=()=>dialogs.at(-1);
-const S=()=>data.state;
+const S=()=>trial||data.state;
 function hear(kind){sound(kind,ui.sound);feedback(kind,ui.reduced);}
 function notify(text,art){
  clearTimeout(toastTimer);
  status.innerHTML=(art===undefined?'':medal(art))+'<span>'+esc(text)+'</span>';
+ status.classList.toggle('practice-error',!!trial);
  status.classList.add('visible');
  toastTimer=setTimeout(()=>status.classList.remove('visible'),3800);
 }
@@ -58,7 +62,7 @@ function apply(next){
 function announceBalance(){
  const note=S().notice;
  const messages=[];
- if(data.dailyBonus)messages.push(tr('Tagesbonus')+' +'+data.dailyBonus+' C');
+ if(S().starter&&data.dailyBonus)messages.push(tr('Tagesbonus')+' +'+data.dailyBonus+' C');
  if(note?.key&&getPref('room-note')!==note.key&&noticeText[note.kind]){
    pref('room-note',note.key);
    messages.push(tr(noticeText[note.kind])+(note.amount?' · +'+note.amount+' C':''));
@@ -70,6 +74,7 @@ function moveReset(){
 }
 function showPage(){
  const state=S();
+ if(trial?.done)return practiceScore(ctx());
  if(state.battle)return field(ctx());
  if(state.room)return waiting(ctx());
  if(ui.nav==='cup'&&state.starter)return cup(ctx());
@@ -78,7 +83,7 @@ function showPage(){
  if(ui.nav==='office'&&state.starter)return office(ctx());
  if(ui.nav==='shop')return shop(ctx());
  if(ui.nav==='goals')return goals(ctx());
- if(!state.starter)return starter(ui.topic);
+ if(!state.starter)return starter(ui.topic,data.dailyBonus);
  if(state.pack)return packScreen(ctx());
  if(state.report)return report(ctx());
  if(state.inbox.length)return inboxScreen(ctx());
@@ -89,12 +94,14 @@ function draw({top=false}={}){
    document.body.className='sign-in';
    app.innerHTML=signInPage(data,initial)+footer();localize(app);ink(app);return;
  }
- const state=S(),intro=!state.starter&&ui.nav==='game';
+ const state=S(),intro=!trial&&!state.starter&&ui.nav==='game';
  document.body.classList.toggle('intro',intro);
  document.body.classList.toggle('reduced',ui.reduced);
  document.body.classList.toggle('in-battle',!!(state.room||state.battle));
  const page=showPage();
- app.innerHTML=topbar(data,ui.nav,ui.sound)+'<main id="game">'+page+'</main>'+footer();
+ document.body.classList.toggle('practice',!!trial);
+ const header=trial?practiceHeader(ui.sound):topbar(data,ui.nav,ui.sound);
+ app.innerHTML=header+'<main id="game">'+page+'</main>'+(trial?'':footer());
  localize(app);ink(app);
  if(top)window.scrollTo(0,0);
  if(!modal.open&&active())dialogs=[];
@@ -179,7 +186,7 @@ function hit(b){
  hear('strike');
 }
 async function action(type,args={},after){
- if(busy)return;
+ if(trial||busy)return;
  busy=true;requestSerial++;
  document.body.classList.add('busy');
  const old=S(),before=old.battle?.rounds.length||0;
@@ -239,7 +246,7 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>(shopTarget(value)||/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|youtube|treff|conbonus|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value))?value:'';
+const safeFragment=value=>(shopTarget(value)||/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|youtube|practice|treff|conbonus|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value))?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
  const hash=dialogs.some(d=>d.key==='studio'||d.id===YOUTUBE)?'#youtube':proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
@@ -257,7 +264,12 @@ function resumeChoice(){
  }catch{}
 }
 function invite(){
+ if(trial)return;
  if(data.loginRequired){draw();return;}
+ if(location.hash==='#practice'&&canPractice()){
+   history.replaceState(null,'',location.pathname+location.search);
+   return startPractice();
+ }
  const group=location.hash.match(/^#team=([A-HJ-NP-Z2-9]{10})$/i);
  if(location.hash==='#cup'&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
    history.replaceState(null,'',location.pathname);
@@ -356,11 +368,53 @@ async function copy(value,localOutput=null){
   if(el)el.textContent='✓ '+tr('Kopiert!');
  }else notify(tr('Kopiert!'));
 }
+function canPractice(){
+ const s=data.state;
+ return !!(data.member&&s&&!s.battle&&!s.room&&!s.pack&&!s.report&&!s.inbox.length&&!data.live&&!busy);
+}
+function startPractice(){
+ if(!canPractice())return;
+ dismiss();moveReset();ui.nav='game';
+ clearTimeout(toastTimer);status.classList.remove('visible');
+ trial=practiceTable(tr('Du'));
+ draw({top:true});
+}
+function endPractice(){
+ dismiss();moveReset();trial=null;ui.nav='game';draw({top:true});
+ if(location.hash)invite();
+}
+function trialMove(){
+ const b=trial.battle,before=b.rounds.length;
+ playPractice(b,battleChoice(b,ui));
+ moveReset();
+ if(b.rounds.length>before){ui.lastRound=before;hit(b);}
+ else revealPhase(b);
+ draw({top:true});
+}
+function takeTip(){
+ const b=trial.battle,{move}=suggestion(b);
+ if(b.phase==='hero'){ui.slot=move.slot;ui.tactic=move.tactic;ui.spotlight=!!move.pitch;}
+ if(b.phase==='item'){ui.item=move.item;ui.boost=move.boost;}
+ if(b.phase==='block')ui.block=move.block;
+ draw();
+ const button=app.querySelector('.commit');
+ button?.focus({preventScroll:true});
+ button?.scrollIntoView({block:'nearest'});
+}
+const practiceControls=new Set(['sound','help','duelHelp','opponent','inspect','inspectOwn','inspectOpp','effect','dismiss','back','slot','tactic','spotlight','pickAction','boost','nextRound']);
 const modalKeys=new Set(['leaveTeam','catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','studio','proof','relic','zoomEvent','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
 async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
+ if(a==='practice')return startPractice();
+ if(trial){
+   if(a==='practiceEnd'||a==='leave')return endPractice();
+   if(a==='practiceTip')return takeTip();
+   if(a==='play')return trialMove();
+   if(a==='finish'&&finished(trial.battle)){trial.done=true;draw({top:true});return;}
+   if(!practiceControls.has(a))return;
+ }
  if(modalKeys.has(a)){if(a==='pvp')ui.stake=0;if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a=v===YOUTUBE?'studio':'proof';open(a,v);return;}
  switch(a){
   case 'nav':
@@ -707,7 +761,7 @@ async function start(){
    if(next.loginRequired){data=next;draw();return;}
    apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
    startReminders(next,request,refreshAccount,watch);
-   announceBalance();
+   if(!trial)announceBalance();
    if(S().battle?.phase==='hero'&&S().battle.rounds.length&&!finished(S().battle)&&!S().battle.locked){
     ui.lastRound=S().battle.rounds.length-1;draw();
    }
@@ -721,6 +775,7 @@ printClicks();
 nativeNavigation(()=>{
  if(closePost())return true;
  if(modal.open){dismiss(false);return true;}
+ if(trial){endPractice();return true;}
  if(data?.state&&ui.nav!=='game'){navigate('game');return true;}
  return false;
 });

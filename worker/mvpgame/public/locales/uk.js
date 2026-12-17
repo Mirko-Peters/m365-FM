@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay у твоїй колекції",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Карту можна отримати лише в дуелі. Підписка на YouTube за бажанням.",
   "Kombi geschafft! Schließe das Duell ab.": "Комбінація вдалася! Заверши дуель.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Зараз проведи великий пітч іншою картою!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Зараз проведи великий пітч іншою картою!",
+  "Probeduell": "Пробна дуель",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Навчальна колода · Без витрат і нагород",
+  "Ausgewählt": "Вибрано",
+  "Tipp übernehmen": "Застосувати пораду",
+  "Erneut üben": "Повторити",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud дає наступній карті +2. Збережи великий пітч для неї.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Прийми передачу іншою картою та активуй великий пітч.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "Правильна тактика дає три додаткові очки.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "Мікрофон залишається в кімнаті й дає +1 у кожному завданні.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "«Розповідь» дає два додаткові очки під час великого пітчу.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "В останньому завданні витрать решту енергії на посилення.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Можна заощадити енергію для наступного завдання.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "«Можна питання?» знімає до чотирьох очок із пітчу суперника.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "Крадій струму знімає до трьох очок посилення.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "Комбінація вдалася! Повтори її у звичайній дуелі, щоб здобути карту.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Зіграй карту підтримки, а потім проведи великий пітч іншою картою."
 };

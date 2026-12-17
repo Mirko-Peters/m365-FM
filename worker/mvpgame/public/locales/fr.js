@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay rejoint ta collection",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Cette carte se gagne en duel. L’abonnement YouTube est facultatif.",
   "Kombi geschafft! Schließe das Duell ab.": "Combo réussi ! Termine le duel.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Lance le grand pitch maintenant avec une autre carte !"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Lance le grand pitch maintenant avec une autre carte !",
+  "Probeduell": "Duel d’entraînement",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Deck de prêt · Sans frais ni récompenses",
+  "Ausgewählt": "Sélectionné",
+  "Tipp übernehmen": "Suivre le conseil",
+  "Erneut üben": "Recommencer",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud donne +2 à la carte suivante. Garde ton grand pitch pour ce tour.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Prends le relais avec une autre carte et active le grand pitch.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "La bonne tactique rapporte trois points de plus.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "Le micro reste dans la salle et ajoute +1 à chaque mission.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "L’art du récit donne deux points de plus au grand pitch.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Utilise ton énergie restante pour un boost lors de la dernière mission.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Tu peux garder de l’énergie pour la mission suivante.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "Petite question retire jusqu’à quatre points au pitch adverse.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "Le voleur de courant retire jusqu’à trois points de boost.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "Combo réussi ! Reproduis-le dans un duel classique pour gagner la carte.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Joue une carte de soutien, puis fais le grand pitch avec une autre carte."
 };

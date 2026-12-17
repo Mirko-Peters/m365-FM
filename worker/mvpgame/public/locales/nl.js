@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay verzameld",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Je verdient deze kaart in een duel. Een YouTube-abonnement is vrijwillig.",
   "Kombi geschafft! Schließe das Duell ab.": "Combinatie gelukt! Maak het duel af.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Geef nu de grote pitch met een andere kaart!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Geef nu de grote pitch met een andere kaart!",
+  "Probeduell": "Oefenduel",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Leenkaartenset · Geen kosten of beloningen",
+  "Ausgewählt": "Geselecteerd",
+  "Tipp übernehmen": "Tip gebruiken",
+  "Erneut üben": "Opnieuw oefenen",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud geeft de volgende kaart +2. Bewaar je grote pitch voor die beurt.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Neem de overdracht aan met een andere kaart en activeer de grote pitch.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "De juiste tactiek levert drie extra punten op.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "De microfoon blijft in de ruimte en geeft +1 bij elke opdracht.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "Verhalen vertellen geeft twee extra punten bij de grote pitch.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Gebruik je resterende energie voor de boost bij de laatste opdracht.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Je kunt energie bewaren voor de volgende opdracht.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "Even een vraag haalt tot vier punten van de pitch van de tegenstander af.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "De stroomdief haalt tot drie boostpunten weg.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "De combinatie is gelukt! Herhaal dit in een gewoon duel om de kaart te verdienen.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Speel een helper en geef daarna de grote pitch met een andere kaart."
 };

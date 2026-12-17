@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay を獲得",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "このカードは対戦でのみ獲得できます。YouTube のチャンネル登録は任意です。",
   "Kombi geschafft! Schließe das Duell ab.": "コンボ成功！対戦を最後までプレイしよう。",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "今こそ別のカードで「勝負のプレゼン」をしよう！"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "今こそ別のカードで「勝負のプレゼン」をしよう！",
+  "Probeduell": "練習対戦",
+  "Leihdeck · Keine Kosten oder Belohnungen": "貸出デッキ · 費用・報酬なし",
+  "Ausgewählt": "選択済み",
+  "Tipp übernehmen": "ヒントを使う",
+  "Erneut üben": "もう一度練習",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud は次のカードに＋2。「勝負のプレゼン」は次のターンに取っておこう。",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "別のカードで引き継ぎを受けて「勝負のプレゼン」を使おう。",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "相性の良い戦術なら3ポイント追加。",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "マイクは会議室に残り、案件ごとに＋1。",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "「勝負のプレゼン」中はストーリーテリングでさらに＋2。",
+  "Nutze im Finale deine restliche Energie für den Boost.": "最後の案件では残りのエネルギーをブーストに使おう。",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "次の案件にエネルギーを残すこともできる。",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "「ちょっと質問」で相手のプレゼンを最大4ポイント減らせる。",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "「電力泥棒」で相手のブーストを最大3ポイント減らせる。",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "コンボ成功！通常の対戦でも決めてカードを手に入れよう。",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "サポートを出したら、次は別のカードで「勝負のプレゼン」を使おう。"
 };

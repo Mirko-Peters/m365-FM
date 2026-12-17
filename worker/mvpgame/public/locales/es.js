@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Has conseguido a Captain Replay",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "La carta se consigue en un duelo. Suscribirse en YouTube es opcional.",
   "Kombi geschafft! Schließe das Duell ab.": "¡Combo completado! Termina el duelo.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "¡Haz la gran presentación ahora con otra carta!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "¡Haz la gran presentación ahora con otra carta!",
+  "Probeduell": "Duelo de práctica",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Mazo prestado · Sin coste ni premios",
+  "Ausgewählt": "Seleccionado",
+  "Tipp übernehmen": "Aplicar consejo",
+  "Erneut üben": "Volver a practicar",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud otorga +2 a la siguiente carta. Reserva la gran presentación para ese turno.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Recoge el relevo con otra carta y activa la gran presentación.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "La táctica adecuada te da tres puntos extra.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "El micrófono se queda en la sala y suma +1 en cada encargo.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "La carta Narración suma dos puntos extra a tu gran presentación.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Usa la energía restante para dar impulso en el último encargo.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Puedes ahorrar energía para el próximo encargo.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "La carta Una pregunta resta hasta cuatro puntos a la presentación rival.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "El ladrón de energía resta hasta tres puntos de impulso.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "¡Has hecho la combinación! Repítela en un duelo normal para ganar la carta.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Juega una carta de apoyo y haz la gran presentación con otra carta."
 };

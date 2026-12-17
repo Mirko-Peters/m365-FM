@@ -88,6 +88,7 @@ export function lobby({s,db,data}){
       <div class="join-row">${btn('pitch',I('Monitor',22)+'<span>Gegen Computer</span>','btn primary big')}${btn('pvp',I('UsersRound',22)+'<span>Gegen Spieler</span> <b>3×</b>','btn pink big')}</div>
      </div>
    </div>
+   <div class="practice-lobby">${btn('practice',I('GraduationCap',20)+'<b>Probeduell</b><span>Leihdeck · Keine Kosten oder Belohnungen</span>'+I('ChevronRight',18,'flip'),'trial-enter')}</div>
    ${career(s)}
    <div class="section-title">
      <h2>Dein Team</h2>
@@ -239,13 +240,13 @@ function scorebar(b,side){
  return `<div class="scoreboard">
   <span class="name left-side">${symbol(b.teams[side],I('BriefcaseBusiness',19))}<span class="user-text">${esc(firmLabel(b,side))}</span></span>
   <span class="score" dir="ltr"><b>${summary.wins[side]}</b><span>VS</span><b>${summary.wins[1-side]}</b></span>
-  <span class="name right-side"><span class="user-text">${esc(firmLabel(b,1-side))}</span>${symbol(b.teams[1-side],I(b.mode==='cpu'?'Bot':'UsersRound',20))}</span>
+  <span class="name right-side"><span class="user-text">${esc(firmLabel(b,1-side))}</span>${symbol(b.teams[1-side],I(b.mode==='cpu'||b.mode==='practice'?'Bot':'UsersRound',20))}</span>
  </div>`;
 }
 export function field(ctx){
  const {s,ui}=ctx,b=s.battle;
  if(finished(b)||ui.lastRound!==null&&ui.lastRound<b.rounds.length)return roundSummary(ctx);
- const activeProject=projects.find(p=>p.id===ui.tracked&&!s.projects[p.id]);
+ const activeProject=!s.practice&&projects.find(p=>p.id===ui.tracked&&!s.projects[p.id]);
  return arena(ctx,scorebar(b,b.side),activeProject?projectLabel(activeProject):null);
 }
 function progress(b,i){
@@ -258,7 +259,7 @@ function progress(b,i){
    <span class="contract-meter" dir="ltr" aria-hidden="true">${dots}</span></div>`;
 }
 function studioCue(s,b,i,r){
- if(!b.meeting||s.cards[YOUTUBE])return '';
+ if(s.practice||!b.meeting||s.cards[YOUTUBE])return '';
  const ready=studioTake(b,i);
  const cards=b.teams[i].cards;
  const pass=r.effects?.[i]?.sent&&roleOf(cards[r.moves[i].slot].id)==='support'&&

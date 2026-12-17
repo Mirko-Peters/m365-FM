@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay na sua coleção",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Ganhe a carta em um duelo. A inscrição no canal do YouTube é opcional.",
   "Kombi geschafft! Schließe das Duell ab.": "Combo concluído! Termine o duelo.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Faça o grande pitch agora com outra carta!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Faça o grande pitch agora com outra carta!",
+  "Probeduell": "Duelo de treino",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Baralho emprestado · Sem custos ou prêmios",
+  "Ausgewählt": "Selecionado",
+  "Tipp übernehmen": "Aplicar dica",
+  "Erneut üben": "Treinar de novo",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud dá +2 à próxima carta. Guarde o grande pitch para essa rodada.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Receba a passagem com outra carta e ative o grande pitch.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "A tática certa vale três pontos extras.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "O microfone fica na sala e dá +1 em cada tarefa.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "Arte de contar dá dois pontos extras no grande pitch.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Na última tarefa, use a energia restante para dar impulso.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Você pode guardar energia para a próxima tarefa.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "A carta Uma pergunta tira até quatro pontos do pitch adversário.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "O ladrão de energia retira até três pontos de impulso.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "Você fez a combinação! Repita em um duelo normal para ganhar a carta.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Jogue uma carta de apoio e faça o grande pitch com outra carta."
 };

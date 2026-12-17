@@ -114,7 +114,9 @@ export const copy = {
     "guideRelease": "Kartenlexikon",
     "guideReleaseText": "Durchsuche Spezialisten, Produkte und Aktionskarten aus zwölf Themengebieten. Für jedes Thema gibt es einen Spielzug zum Ausprobieren.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Hol dir die Sonderkarte der M365 Show. Verbinde die Übergabe einer Support-Karte im nächsten Auftrag mit dem großen Pitch einer anderen Karte. Beende das Duell und hol dir dazu das Abzeichen „Klappe, die Erste!“"
+    "studioReleaseText": "Hol dir die Sonderkarte der M365 Show. Verbinde die Übergabe einer Support-Karte im nächsten Auftrag mit dem großen Pitch einer anderen Karte. Beende das Duell und hol dir dazu das Abzeichen „Klappe, die Erste!“",
+    "practiceRelease": "Probeduell mit Captain Replay",
+    "practiceReleaseText": "Teste ein Leihdeck in drei Aufträgen. Captain Replay erklärt alle neun Entscheidungen. Du kannst jeden Tipp ändern, bevor du den Zug spielst. Deine Sammlung, Credits und Statistik bleiben unverändert."
   },
   "en": {
     "title": "MVP Rush! The Microsoft MVP card game by M365.FM",
@@ -230,7 +232,9 @@ export const copy = {
     "guideRelease": "Card guide",
     "guideReleaseText": "Explore specialists, products and action cards across twelve topics. Try a different play for each topic.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Earn the M365 Show special card. Play Support, then take the handoff with another card and make the big pitch on the very next contract. Finish the duel to earn the “Take one!” badge too."
+    "studioReleaseText": "Earn the M365 Show special card. Play Support, then take the handoff with another card and make the big pitch on the very next contract. Finish the duel to earn the “Take one!” badge too.",
+    "practiceRelease": "Practice with Captain Replay",
+    "practiceReleaseText": "Try a loaner deck on three contracts. Captain Replay walks you through nine decisions. You can change each suggestion before playing. Your collection, credits and stats stay the same."
   },
   "es": {
     "title": "MVP Rush! Juego de cartas de Microsoft MVP de M365.FM",
@@ -346,7 +350,9 @@ export const copy = {
     "guideRelease": "Guía de cartas",
     "guideReleaseText": "Explora especialistas, productos y cartas de acción de doce temas. Prueba una jugada diferente con cada tema.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Consigue la carta especial de M365 Show. Juega una carta de Apoyo y, en el siguiente encargo, recibe el relevo con otra carta y haz la gran presentación. Termina el duelo para ganar también la insignia «¡Toma uno!»."
+    "studioReleaseText": "Consigue la carta especial de M365 Show. Juega una carta de Apoyo y, en el siguiente encargo, recibe el relevo con otra carta y haz la gran presentación. Termina el duelo para ganar también la insignia «¡Toma uno!».",
+    "practiceRelease": "Practica con Captain Replay",
+    "practiceReleaseText": "Prueba un mazo prestado en tres encargos. Captain Replay te guía en las nueve decisiones. Puedes cambiar cada sugerencia antes de jugar. Tu colección, créditos y estadísticas se mantienen intactos."
   },
   "fr": {
     "title": "MVP Rush ! Le jeu de cartes Microsoft MVP de M365.FM",
@@ -462,7 +468,9 @@ export const copy = {
     "guideRelease": "Guide des cartes",
     "guideReleaseText": "Explore les spécialistes, produits et cartes d’action de douze thèmes. Essaie une stratégie différente pour chaque thème.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Gagne la carte spéciale du M365 Show. Joue une carte de Soutien puis, à la mission suivante, prends le relais avec une autre carte et lance le grand pitch. Termine le duel pour recevoir aussi le badge « Première prise ! »."
+    "studioReleaseText": "Gagne la carte spéciale du M365 Show. Joue une carte de Soutien puis, à la mission suivante, prends le relais avec une autre carte et lance le grand pitch. Termine le duel pour recevoir aussi le badge « Première prise ! ».",
+    "practiceRelease": "Entraînement avec Captain Replay",
+    "practiceReleaseText": "Essaie un deck de prêt sur trois missions. Captain Replay te guide à travers neuf décisions. Tu peux modifier chaque suggestion avant de jouer. Ta collection, tes crédits et tes statistiques restent intacts."
   },
   "it": {
     "title": "MVP Rush! Il gioco di carte Microsoft MVP di M365.FM",
@@ -578,7 +586,9 @@ export const copy = {
     "guideRelease": "Guida alle carte",
     "guideReleaseText": "Scopri specialisti, prodotti e carte azione in dodici aree. Prova una giocata diversa per ogni tema.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Ottieni la carta speciale di M365 Show. Gioca una carta Supporto e nell’incarico successivo ricevi il passaggio con un’altra carta e fai la grande presentazione. Termina il duello per ricevere anche il distintivo «Ciak, si gira!»."
+    "studioReleaseText": "Ottieni la carta speciale di M365 Show. Gioca una carta Supporto e nell’incarico successivo ricevi il passaggio con un’altra carta e fai la grande presentazione. Termina il duello per ricevere anche il distintivo «Ciak, si gira!».",
+    "practiceRelease": "Allenati con Captain Replay",
+    "practiceReleaseText": "Prova un mazzo in prestito in tre incarichi. Captain Replay ti guida nelle nove decisioni. Puoi modificare ogni suggerimento prima di giocare. Collezione, crediti e statistiche rimangono invariati."
   },
   "pt": {
     "title": "MVP Rush! O jogo de cartas Microsoft MVP da M365.FM",
@@ -694,7 +704,9 @@ export const copy = {
     "guideRelease": "Guia de cartas",
     "guideReleaseText": "Explore especialistas, produtos e cartas de ação em doze temas. Experimente uma jogada diferente em cada um.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Ganhe a carta especial do M365 Show. Jogue uma carta de Apoio e, na tarefa seguinte, receba a passagem com outra carta e faça o grande pitch. Termine o duelo para ganhar também o distintivo “Tomada um!”."
+    "studioReleaseText": "Ganhe a carta especial do M365 Show. Jogue uma carta de Apoio e, na tarefa seguinte, receba a passagem com outra carta e faça o grande pitch. Termine o duelo para ganhar também o distintivo “Tomada um!”.",
+    "practiceRelease": "Treine com Captain Replay",
+    "practiceReleaseText": "Teste um baralho emprestado em três tarefas. Captain Replay explica as nove decisões. Você pode mudar cada sugestão antes de jogar. Sua coleção, seus créditos e suas estatísticas ficam iguais."
   },
   "nl": {
     "title": "MVP Rush! Het Microsoft MVP-kaartspel van M365.FM",
@@ -810,7 +822,9 @@ export const copy = {
     "guideRelease": "Kaartengids",
     "guideReleaseText": "Bekijk specialisten, producten en actiekaarten voor twaalf thema’s. Probeer bij elk thema een eigen speelzet.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Verdien de speciale kaart van de M365 Show. Speel een Helper, neem bij de volgende opdracht de overdracht met een andere kaart aan en geef de grote pitch. Maak het duel af voor de badge ‘Eerste opname!’."
+    "studioReleaseText": "Verdien de speciale kaart van de M365 Show. Speel een Helper, neem bij de volgende opdracht de overdracht met een andere kaart aan en geef de grote pitch. Maak het duel af voor de badge ‘Eerste opname!’.",
+    "practiceRelease": "Oefen met Captain Replay",
+    "practiceReleaseText": "Probeer drie opdrachten met een geleend deck. Captain Replay helpt bij alle negen keuzes. Je kunt elke tip aanpassen voor je speelt. Je verzameling, credits en statistieken blijven gelijk."
   },
   "pl": {
     "title": "MVP Rush! Gra karciana Microsoft MVP od M365.FM",
@@ -926,7 +940,9 @@ export const copy = {
     "guideRelease": "Przewodnik po kartach",
     "guideReleaseText": "Poznaj specjalistów, produkty i karty akcji z dwunastu dziedzin. Wypróbuj inne zagranie w każdej z nich.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Zdobądź kartę specjalną M365 Show. Zagraj kartę Wsparcia, a w następnym zleceniu przejmij jej premię inną kartą i wykonaj wielką prezentację. Dokończ pojedynek, aby zdobyć też odznakę „Pierwszy klaps!”."
+    "studioReleaseText": "Zdobądź kartę specjalną M365 Show. Zagraj kartę Wsparcia, a w następnym zleceniu przejmij jej premię inną kartą i wykonaj wielką prezentację. Dokończ pojedynek, aby zdobyć też odznakę „Pierwszy klaps!”.",
+    "practiceRelease": "Trening z Captain Replay",
+    "practiceReleaseText": "Wypróbuj pożyczoną talię w trzech zleceniach. Captain Replay omówi wszystkie dziewięć decyzji. Możesz zmienić każdą sugestię przed zagraniem. Kolekcja, kredyty i statystyki pozostają bez zmian."
   },
   "id": {
     "title": "MVP Rush! Gim kartu Microsoft MVP dari M365.FM",
@@ -1042,7 +1058,9 @@ export const copy = {
     "guideRelease": "Panduan kartu",
     "guideReleaseText": "Jelajahi spesialis, produk, dan kartu aksi dari dua belas topik. Coba strategi berbeda di setiap topik.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Raih kartu spesial M365 Show. Mainkan kartu Pendukung lalu terima operan dengan kartu lain dan lakukan presentasi besar pada tugas berikutnya. Selesaikan duel untuk meraih lencana “Pengambilan pertama!”."
+    "studioReleaseText": "Raih kartu spesial M365 Show. Mainkan kartu Pendukung lalu terima operan dengan kartu lain dan lakukan presentasi besar pada tugas berikutnya. Selesaikan duel untuk meraih lencana “Pengambilan pertama!”.",
+    "practiceRelease": "Latihan bersama Captain Replay",
+    "practiceReleaseText": "Coba dek pinjaman dalam tiga tugas. Captain Replay menjelaskan sembilan keputusan. Kamu bisa mengubah setiap saran sebelum bermain. Koleksi, kredit, dan statistikmu tetap sama."
   },
   "ru": {
     "title": "MVP Rush! Карточная игра о Microsoft MVP от M365.FM",
@@ -1158,7 +1176,9 @@ export const copy = {
     "guideRelease": "Справочник карт",
     "guideReleaseText": "Изучи специалистов, продукты и карты действий по двенадцати темам. Попробуй свой ход для каждой темы.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Получи особую карту M365 Show. Сыграй карту поддержки, а в следующем задании прими передачу другой картой и проведи большой питч. Заверши дуэль, чтобы получить ещё и значок «Дубль первый!»."
+    "studioReleaseText": "Получи особую карту M365 Show. Сыграй карту поддержки, а в следующем задании прими передачу другой картой и проведи большой питч. Заверши дуэль, чтобы получить ещё и значок «Дубль первый!».",
+    "practiceRelease": "Тренировка с Captain Replay",
+    "practiceReleaseText": "Попробуй учебную колоду в трёх заданиях. Captain Replay объяснит все девять решений. Перед ходом можно изменить любой предложенный вариант. Коллекция, кредиты и статистика останутся прежними."
   },
   "uk": {
     "title": "MVP Rush! Карткова гра про Microsoft MVP від M365.FM",
@@ -1274,7 +1294,9 @@ export const copy = {
     "guideRelease": "Довідник карток",
     "guideReleaseText": "Досліджуй фахівців, продукти й картки дій за дванадцятьма темами. Спробуй окремий хід у кожній темі.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "Отримай особливу карту M365 Show. Зіграй карту підтримки, а в наступному завданні прийми передачу іншою картою та проведи великий пітч. Заверши дуель, щоб також отримати значок «Дубль перший!»."
+    "studioReleaseText": "Отримай особливу карту M365 Show. Зіграй карту підтримки, а в наступному завданні прийми передачу іншою картою та проведи великий пітч. Заверши дуель, щоб також отримати значок «Дубль перший!».",
+    "practiceRelease": "Тренування з Captain Replay",
+    "practiceReleaseText": "Випробуй навчальну колоду в трьох завданнях. Captain Replay пояснить усі дев’ять рішень. Кожну пропозицію можна змінити перед ходом. Колекція, кредити й статистика залишаться без змін."
   },
   "ar": {
     "title": "MVP Rush! لعبة بطاقات Microsoft MVP من M365.FM",
@@ -1390,7 +1412,9 @@ export const copy = {
     "guideRelease": "دليل البطاقات",
     "guideReleaseText": "استكشف المتخصصين والمنتجات وبطاقات الإجراءات في اثني عشر مجالًا. جرّب خطة مختلفة لكل مجال.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "احصل على بطاقة M365 Show الخاصة. العب بطاقة دعم، ثم استلم التمريرة ببطاقة أخرى وقدّم العرض الكبير في المهمة التالية. أكمل المبارزة لتحصل أيضًا على شارة «اللقطة الأولى!»."
+    "studioReleaseText": "احصل على بطاقة M365 Show الخاصة. العب بطاقة دعم، ثم استلم التمريرة ببطاقة أخرى وقدّم العرض الكبير في المهمة التالية. أكمل المبارزة لتحصل أيضًا على شارة «اللقطة الأولى!».",
+    "practiceRelease": "تدرّب مع Captain Replay",
+    "practiceReleaseText": "جرّب مجموعة مستعارة في ثلاث مهام. يشرح لك Captain Replay القرارات التسعة. يمكنك تعديل كل اقتراح قبل اللعب. تبقى مجموعتك وأرصدتك وإحصاءاتك كما هي."
   },
   "he": {
     "title": "MVP Rush! משחק הקלפים של Microsoft MVP מבית M365.FM",
@@ -1506,7 +1530,9 @@ export const copy = {
     "guideRelease": "מדריך הקלפים",
     "guideReleaseText": "גלו מומחים, מוצרים וקלפי פעולה בשנים עשר תחומים. נסו מהלך אחר בכל תחום.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "כדי לזכות בקלף המיוחד של M365 Show, יש לשחק בקלף תמיכה. במשימה הבאה יש לקבל את המסירה עם קלף אחר ולהציג את המצגת הגדולה. בסיום הדו־קרב יתווסף גם התג ״טייק ראשון!״."
+    "studioReleaseText": "כדי לזכות בקלף המיוחד של M365 Show, יש לשחק בקלף תמיכה. במשימה הבאה יש לקבל את המסירה עם קלף אחר ולהציג את המצגת הגדולה. בסיום הדו־קרב יתווסף גם התג ״טייק ראשון!״.",
+    "practiceRelease": "אימון עם Captain Replay",
+    "practiceReleaseText": "מנסים חפיסה בהשאלה בשלוש משימות. Captain Replay מסביר את כל תשע ההחלטות. אפשר לשנות כל הצעה לפני המהלך. האוסף, הקרדיטים והנתונים הסטטיסטיים נשארים ללא שינוי."
   },
   "ja": {
     "title": "MVP Rush! M365.FM の Microsoft MVP カードゲーム",
@@ -1622,7 +1648,9 @@ export const copy = {
     "guideRelease": "カード図鑑",
     "guideReleaseText": "12のテーマからスペシャリスト、製品、アクションカードを探せます。テーマごとに異なる戦略を試しましょう。",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "M365 Show の限定カードを手に入れよう。サポートカードを使った次の案件で、別のカードに引き継いで「勝負のプレゼン」をしよう。対戦を最後までプレイすると「テイクワン！」バッジも獲得できるよ。"
+    "studioReleaseText": "M365 Show の限定カードを手に入れよう。サポートカードを使った次の案件で、別のカードに引き継いで「勝負のプレゼン」をしよう。対戦を最後までプレイすると「テイクワン！」バッジも獲得できるよ。",
+    "practiceRelease": "Captain Replay と練習対戦",
+    "practiceReleaseText": "貸出デッキで3件の案件に挑戦。Captain Replay が9回の選択を解説します。提案はプレイ前に変更できます。コレクション、クレジット、戦績は変わりません。"
   },
   "ko": {
     "title": "MVP Rush! M365.FM의 Microsoft MVP 카드 게임",
@@ -1738,6 +1766,8 @@ export const copy = {
     "guideRelease": "카드 도감",
     "guideReleaseText": "열두 주제의 전문가, 제품, 액션 카드를 찾아보세요. 주제마다 다른 전략을 시도할 수 있어요.",
     "studioRelease": "Captain Replay · M365 Show",
-    "studioReleaseText": "M365 Show 특별 카드를 획득하세요. 지원 카드를 낸 뒤 다음 의뢰에서 다른 카드로 인계를 받고 결정적 발표를 하세요. 대결을 끝까지 진행하면 ‘첫 번째 테이크!’ 배지도 받아요."
+    "studioReleaseText": "M365 Show 특별 카드를 획득하세요. 지원 카드를 낸 뒤 다음 의뢰에서 다른 카드로 인계를 받고 결정적 발표를 하세요. 대결을 끝까지 진행하면 ‘첫 번째 테이크!’ 배지도 받아요.",
+    "practiceRelease": "Captain Replay와 연습 대결",
+    "practiceReleaseText": "대여 덱으로 의뢰 세 건을 진행해 보세요. Captain Replay가 아홉 번의 선택을 안내해요. 카드를 내기 전까지 추천을 바꿀 수 있어요. 컬렉션과 크레딧, 전적은 그대로 유지돼요."
   }
 };

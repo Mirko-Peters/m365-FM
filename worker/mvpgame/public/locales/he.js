@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay באוסף שלך",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "אפשר להשיג את הקלף רק בדו־קרב. ההרשמה לערוץ YouTube היא לבחירתך.",
   "Kombi geschafft! Schließe das Duell ab.": "השילוב הצליח! נותר לסיים את הדו־קרב.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "עכשיו הזמן למצגת הגדולה עם קלף אחר!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "עכשיו הזמן למצגת הגדולה עם קלף אחר!",
+  "Probeduell": "דו־קרב אימון",
+  "Leihdeck · Keine Kosten oder Belohnungen": "חפיסה בהשאלה · ללא עלות או פרסים",
+  "Ausgewählt": "נבחר",
+  "Tipp übernehmen": "יישום הטיפ",
+  "Erneut üben": "אימון נוסף",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "‏Captain Cloud נותן ‎+2 לקלף הבא. כדאי לשמור עבורו את המצגת הגדולה.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "מקבלים את המסירה עם קלף אחר ומפעילים את המצגת הגדולה.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "טקטיקה מתאימה מעניקה שלוש נקודות נוספות.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "המיקרופון נשאר בחדר ומעניק נקודה בכל משימה.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "קלף סיפור סיפורים מעניק עוד שתי נקודות במצגת הגדולה.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "במשימה האחרונה כדאי להשתמש באנרגיה שנותרה לחיזוק.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "אפשר לשמור אנרגיה למשימה הבאה.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "שאלת ביניים מורידה עד ארבע נקודות מהמצגת של היריב.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "גנב חשמל מוריד עד שלוש נקודות חיזוק.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "השילוב הצליח! אפשר לזכות בקלף עם אותו שילוב בדו־קרב רגיל.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "תחילה משחקים בקלף תמיכה ואז מציגים את המצגת הגדולה עם קלף אחר."
 };

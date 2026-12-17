@@ -189,6 +189,7 @@ export function team(s,db){
    kit:structuredClone(s.kit),league:selected(s),focus:strategy(s.office,selected(s))};
 }
 export function settle(s,b,side){
+  check(b?.mode!=='practice');
   check(finished(b),'Das Duell läuft noch.');
   const tally=result(b);
   const outcome=tally.winner===-1?'draw':tally.winner===side?'win':'loss';

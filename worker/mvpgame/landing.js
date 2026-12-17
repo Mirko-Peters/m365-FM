@@ -127,6 +127,7 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
  <h2>${esc(t.rules)}</h2><div class="comic-panels">
  ${[1,2,3].map((n)=>`<article><div class="scene scene-${n}"><span>0${n}</span></div><h3>${esc(t['r'+n])}</h3><p>${esc(t['r'+n+'Body'])}</p></article>`).join('')}
  </div>
+ <a class="small-link guide-entry" href="${game(l)}#practice">${I('GraduationCap',19)}${esc(t.practiceRelease)} ${I('ArrowRight',17,'flip')}</a>
 </section>
 <section class="block rare-section">
  <h2>${esc(t.exclusives)}</h2>
@@ -153,6 +154,7 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 // One entry per shipped player-facing release, newest first. The localized
 // changelog, direct links and metadata share these stable slugs.
 export const releases=[
+ ['practice','2026-12-17','0.14','GraduationCap','practiceRelease','play/#practice'],
  ['youtube','2026-12-17','0.13','Play','studioRelease','card/special-youtube/'],
  ['guide','2026-12-17','0.12','GalleryVerticalEnd','guideRelease','cards/'],
  ['meeting','2026-12-17','0.11','Target','meetingRelease','play/#items'],

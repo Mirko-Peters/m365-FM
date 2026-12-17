@@ -42,7 +42,7 @@ export function swapAction(s,id){
 }
 export function effectDetail(s,id){
  const p=ACTIONS[id]||JUNK[id],junk=p.kind==='junk',owned=junk?s.junk[id]:s.actions[id];
- return `<div class="detail-view item-detail"><div class="detail-left">${actionCard(id,{action:'dismiss'})}${shareButtons(id)}</div><div>
+ return `<div class="detail-view item-detail"><div class="detail-left">${actionCard(id,{action:'dismiss'})}${s.practice?'':shareButtons(id)}</div><div>
    ${junk?`<span class="sticker">${I('Frown',16)} Error 404</span>
     <h3>Bürokram</h3><p>Hat exakt null Einfluss auf dein Duell. Sieht dafür im Regal gut aus.</p>
     <p><span>Exemplare</span> × ${owned||0}</p><p>Drei doppelte Karten ergeben eine neue Aktionskarte. Das erste Exemplar bleibt im Regal.</p>`:
@@ -52,7 +52,7 @@ export function effectDetail(s,id){
      <p>${useRule(p)}</p>
      ${p.family==='hardware'?'<p>Du zahlst nur beim Aufstellen. Der Fachbonus gilt einmalig.</p>':p.family==='soft'?'<p>Wirkt nur für diesen Auftrag.</p>':''}
      <div class="restock-buttons">${owned&&editable(s)?deckButton(s,p):''}${purchase(s,p)}</div>`}
-    ${!owned?'<p>Noch nicht gesammelt</p>':''}
+    ${!owned&&!s.practice?'<p>Noch nicht gesammelt</p>':''}
    </div></div>`;
 }
 function familyMenu(ui,kind){

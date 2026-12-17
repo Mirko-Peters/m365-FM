@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay w twojej kolekcji",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Kartę zdobywasz w pojedynku. Subskrypcja na YouTube jest dobrowolna.",
   "Kombi geschafft! Schließe das Duell ab.": "Kombinacja udana! Dokończ pojedynek.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Teraz wykonaj wielką prezentację inną kartą!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Teraz wykonaj wielką prezentację inną kartą!",
+  "Probeduell": "Pojedynek próbny",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Pożyczona talia · Bez kosztów i nagród",
+  "Ausgewählt": "Wybrano",
+  "Tipp übernehmen": "Użyj wskazówki",
+  "Erneut üben": "Ćwicz ponownie",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud zapewnia następnej karcie +2. Zachowaj wielką prezentację na tę turę.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Odbierz przekazanie inną kartą i uruchom wielką prezentację.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "Dobra taktyka daje trzy dodatkowe punkty.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "Mikrofon zostaje w sali i daje +1 przy każdym zleceniu.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "Sztuka opowieści daje dwa dodatkowe punkty przy wielkiej prezentacji.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "W ostatnim zleceniu wykorzystaj pozostałą energię na premię.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Możesz zachować energię na kolejne zlecenie.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "Krótkie pytanie odejmuje do czterech punktów od prezentacji rywala.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "Złodziej prądu zabiera do trzech punktów premii.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "Kombinacja się udała! Powtórz ją w zwykłym pojedynku, aby zdobyć kartę.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Zagraj kartę wsparcia, a potem użyj innej karty do wielkiej prezentacji."
 };

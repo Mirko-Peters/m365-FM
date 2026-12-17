@@ -1,3 +1,4 @@
+import {coach} from './coach.js';
 import {ROLES,roleOf,room,meetingEffect,canPitch,pitchCount,pitchPower,hardwarePower,canHoldEncore} from './meeting.js';
 import {icon as I} from './icons.js';
 import {tr} from './lang.js';
@@ -78,7 +79,7 @@ function crewHand({s,db,ui},b,i,t,activeProject){
     ${c?`<div class="habit-box"><b>${I('Sparkles',16)} ${label(ability[0])}</b><span>${ability[1]}</span>
     ${signatureHint(c.id,tr)?'<small>'+esc(signatureHint(c.id,tr))+'</small>':''}
     ${tool?`<small>${esc(tool.name)} · +${tool.license} <span>${GEAR_EFFECTS[tool.effect]}</span></small>`:''}</div>
-    <div class="preview"><span><span>Honorar</span> ${salary(c,b.league,s.office)} C</span>${btn('inspectOwn',I('Eye',16)+'<span>Details</span>','small-link',ui.slot)}</div>`:
+    <div class="preview"><span><span>Honorar</span> ${s.practice?0:salary(c,b.league,s.office)} C</span>${btn('inspectOwn',I('Eye',16)+'<span>Details</span>','small-link',ui.slot)}</div>`:
      '<div class="habit-box">'+I('MousePointerClick',20)+'<span>Wähle eine Karte und eine Taktik. Beides wird gleichzeitig aufgedeckt.</span></div>'}
     ${commit(c?'Karte spielen':'Karte wählen',!c)}
   </aside>
@@ -137,7 +138,7 @@ export function arena(ctx,scoreboard,project){
  const b=ctx.s.battle,i=b.side,t=b.tasks[b.rounds.length];
  const hero=b.phase==='hero',start=legStart(b);
  return `<section class="page battle phase-${b.phase}">
-    <div class="round-top">${ib('leave','X','Duell verlassen','round-mini')}${scoreboard}${ib('duelHelp','CircleHelp','Spielregeln','round-mini')}</div>
+    <div class="round-top">${ctx.s.practice?'<span class="trial-space" aria-hidden="true"></span>':ib('leave','X','Duell verlassen','round-mini')}${scoreboard}${ib('duelHelp','CircleHelp','Spielregeln','round-mini')}</div>
     <div class="banner contract boss-${(b.art+b.rounds.length)%3}">
      <div class="banner-ink"></div>
      <div class="brief"><div class="contract-info"><span class="sticker"><span>Auftrag</span> <bdi dir="ltr">${b.rounds.length+1} / ${b.tasks.length}</bdi></span>${tag(t,tr(T[t].name)+' +3')}</div>
@@ -147,7 +148,7 @@ export function arena(ctx,scoreboard,project){
     <div class="next-tasks"><span>${I('CalendarClock',16)} <span>Aufträge</span></span>
       ${b.tasks.slice(start,start+3).map((t,n)=>`<span class="${start+n===b.rounds.length?'is-next':start+n<b.rounds.length?'past':''}"><b>${start+n+1}</b>${T[t].name}</span>`).join('')}
     </div>
-    ${phaseLine(b,i)}${roomStrip(b,i)}
+    ${phaseLine(b,i)}${roomStrip(b,i)}${ctx.s.practice?coach(b,ctx.ui):''}
     ${b.locked?`<aside class="pane console wait-move">${I('CheckCheck',48)}<h3>Zug gespeichert</h3><p class="loading">Warte auf den Gegenzug …</p></aside>`:hero?crewHand(ctx,b,i,t,project):actions(ctx,b,i)}
     <p class="tip muted-copy">${I('Lightbulb',16)} <span>${b.tasks.length>3?'Nach je drei Aufträgen sind Team, Energie und dauerhafte Karten wieder einsatzbereit.':hero?'Du teilst deine Energie auf drei Aufträge auf.':'Jede Aktionskarte kannst du einmal pro Duell einsetzen.'}</span></p>
    </section>`;

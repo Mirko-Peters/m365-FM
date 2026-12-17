@@ -18,7 +18,8 @@ export function signInPage(data,selected){
  const allowed=Object.keys(providers).filter(k=>data.providers.includes(k));
  const gift=Object.values(COLLECTIBLES).find(x=>x.hash===location.hash);
  const offer=shopTarget(location.hash);
- const preview=offer?.id?(offer.tab==='gear'?itemCard({items:{}},offer.id,'',true):actionCard(offer.id,{sample:true})):'';
+ const trial=location.hash==='#practice';
+ const preview=trial?card({},{cards:{}},'p-azure',{sample:true}):offer?.id?(offer.tab==='gear'?itemCard({items:{}},offer.id,'',true):actionCard(offer.id,{sample:true})):'';
  const hero=preview?'<div class="entry-edition">'+preview+'</div>':gift?'<div class="entry-edition">'+relicCard(gift.id,tr,null)+'</div>':key?`<div class="entry-edition">${card({},{cards:{}},key,{sample:true,label:key===YOUTUBE?'YouTube':key===NETWORK||key===FOLLOW?'LinkedIn':'M365Con'})}</div>`:
   Object.hasOwn(T,selected)?`<div class="entry-foil" dir="ltr">${foil(T[selected])}</div>`:
   '<img src="/art/splash.webp" width="1254" height="1254" alt="" fetchpriority="high">';
@@ -31,6 +32,7 @@ export function signInPage(data,selected){
    <section class="entry-box">
     <span class="sticker">${I('Gamepad2',18)} M365.FM</span>
     <h1 class="headline">Anmelden</h1>
+    ${trial?'<div class="studio-tease"><b>Probeduell</b><p>Leihdeck · Keine Kosten oder Belohnungen</p></div>':''}
     ${key===YOUTUBE?`<div class="studio-tease"><b dir="ltr">Captain Replay · M365 Show</b><p>${showQuest}</p></div>`:''}
     <p>Zum Spielen ist eine Anmeldung erforderlich. Deine Sammlung bleibt mit deinem M365.FM-Konto verbunden.</p>
     <div class="entry-links">${allowed.map(k=>{

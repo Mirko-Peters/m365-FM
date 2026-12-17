@@ -32,6 +32,7 @@ export function studio({s,db},kind){
      ${dialog?`<small>Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.</small>`:''}
      <div class="shoot-cta">
        ${dialog?btn('nav',I('Swords',20)+'<span>Zum Duell</span>','btn primary','game'):btn(owned?'detail':'studio','<span>'+(prize?'Details':owned?'Gesammelt':'So geht’s')+'</span>'+I('ArrowRight',17,'flip'),'btn '+(owned?'':'primary'),YOUTUBE)}
+       ${dialog&&!s.room&&!s.battle&&!s.pack&&!s.report&&!s.inbox.length?btn('practice',I('GraduationCap',18)+'<span>Probeduell</span>','btn'):''}
        ${prize?'':channel()}
      </div>
    </div>

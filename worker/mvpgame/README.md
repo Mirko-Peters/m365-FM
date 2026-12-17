@@ -6,6 +6,8 @@ Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firm
 
 ## Die ersten fünf Minuten
 
+Im [Probeduell mit Captain Replay](https://mvprush.m365.fm/de/play/#practice) kannst du nach der Anmeldung bereits vor der Boosterwahl mit einem Leihdeck spielen. Für jeden der drei Aufträge schlägt der Coach eine Karte und eine Taktik, eine Verstärkung und einen Block vor. Du kannst jede Auswahl ändern. Beide Seiten nutzen dieselbe Zugprüfung und Punkteberechnung wie im regulären Spiel. Robo Consulting hat im Probeduell einen festen Plan. Alle Züge bleiben im Arbeitsspeicher der Seite. Das Üben kostet keine Credits oder Karten und gibt keine Prämien. Die Sammelkarte gibt es im regulären Duell.
+
 1. Melde dich über LinkedIn, GitHub oder Google an. Wähle einen von zwölf Themenboostern. Von den acht Karten ist ein Microsoft MVP garantiert. Zwei Spezialisten, ein Produkt, ein Training und drei Aktionen ergänzen das Team. Der zweite Booster ist kostenlos und hat ein anderes, zufälliges Thema.
 2. Stell vier Karten auf und bestücke die beiden Ablagen mit Items und Blocks. Wähle 3, 5, 7, 9, 12, 15 oder 18 Aufträge. In jedem Abschnitt mit bis zu drei Aufträgen kannst du jede Teamkarte einmal einsetzen. Einzelne Fähigkeiten wie „Bin wieder da!“ erlauben einen zweiten Einsatz. Zu Beginn jedes Abschnitts bekommst du wieder fünf Energiepunkte.
 3. In jedem Auftrag wählst du zuerst eine Teamkarte und eine Taktik. Tempo schlägt Planung, Planung schlägt Qualität und Qualität schlägt Tempo. Ein erfolgreicher Konter gibt drei Punkte, das passende Fachgebiet ebenfalls. Danach spielst du ein Item oder passt und setzt bis zu drei Boostpunkte. Zum Schluss kannst du blocken oder passen. Einwegausrüstung wird bei der Bestätigung verbraucht.

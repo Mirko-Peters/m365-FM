@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Hai ottenuto Captain Replay",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "La carta si ottiene in duello. L’iscrizione al canale YouTube è facoltativa.",
   "Kombi geschafft! Schließe das Duell ab.": "Combo riuscita! Termina il duello.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Fai subito la grande presentazione con un’altra carta!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Fai subito la grande presentazione con un’altra carta!",
+  "Probeduell": "Duello di prova",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Mazzo in prestito · Nessun costo o premio",
+  "Ausgewählt": "Selezionato",
+  "Tipp übernehmen": "Usa il consiglio",
+  "Erneut üben": "Riprova",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud dà +2 alla carta successiva. Tieni la grande presentazione per quel turno.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Ricevi il passaggio con un’altra carta e attiva la grande presentazione.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "La tattica giusta ti dà tre punti extra.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "Il microfono rimane nella sala e dà +1 a ogni incarico.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "Narrazione aggiunge due punti extra alla grande presentazione.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Usa l’energia rimasta per la spinta nell’ultimo incarico.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Puoi risparmiare energia per l’incarico successivo.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "Domanda al volo toglie fino a quattro punti alla presentazione avversaria.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "Il ladro di energia sottrae fino a tre punti di spinta.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "Combinazione riuscita! Ripetila in un duello normale per ottenere la carta.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Gioca una carta di supporto, poi fai la grande presentazione con un’altra carta."
 };

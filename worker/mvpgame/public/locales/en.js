@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Collected Captain Replay",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Earn this card in a duel. Subscribing on YouTube is optional.",
   "Kombi geschafft! Schließe das Duell ab.": "Combo complete! Finish the duel.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Use another card for the big pitch now!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Use another card for the big pitch now!",
+  "Probeduell": "Practice duel",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Loaner deck · No cost or rewards",
+  "Ausgewählt": "Selected",
+  "Tipp übernehmen": "Use tip",
+  "Erneut üben": "Practice again",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud gives the next card +2. Save your big pitch for that turn.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Take the handoff with another card and activate your big pitch.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "The right tactic earns three extra points.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "The mic stays in the room and adds +1 to each contract.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "Storytelling adds two extra points to your big pitch.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Use your remaining energy for a boost in the final contract.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "You can save energy for the next contract.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "Quick question cuts up to four points from the opposing pitch.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "Power thief removes up to three boost points.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "You got the combo! Use it in a regular duel to earn the card.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Play a support card, then make the big pitch with a different card."
 };

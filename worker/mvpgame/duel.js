@@ -1,9 +1,11 @@
 import {topicIds,STAFF,BOTS,strength,energyLeft,hasPlayed,basePower} from './public/world.js';
-import {ACTIONS,PHASES,actionSpent,poolIds,expense,resolveRound} from './public/tactics.js';
+import {ACTIONS,actionSpent,poolIds,expense,resolveRound} from './public/tactics.js';
 import {canPitch,roleOf,meetingEffect} from './public/meeting.js';
-import {finished,validLength,legStart} from './public/format.js';
+import {validLength,legStart} from './public/format.js';
 import {capFighter} from './public/firm.js';
-import {check,dice,int,pick,shuffled} from './rules.js';
+import {check,dice,pick,shuffled} from './rules.js';
+import {validateMove,revealTurn} from './public/turn.js';
+export {validateMove};
 
 function fit(team,league){
  const focus=team.focus?{branch:team.focus.branch,n:Math.min(team.focus.n,Math.ceil(league/4))}:null;
@@ -82,25 +84,6 @@ export function prepareBattle(b){
  }
  return b;
 }
-export function validateMove(b,i,m){
- check(b&&b.teams.length===2&&!finished(b)&&!b.pending[i],'Du hast bereits gespielt.');
- check(m&&typeof m==='object'&&!Array.isArray(m));
- if(b.phase==='hero'){
-   check(int(m.slot,3)&&int(m.tactic,2));
-   check(!hasPlayed(b,i,m.slot),'Diese Karte war schon im Einsatz.');
-   check(m.pitch===undefined||typeof m.pitch==='boolean');
-   if(m.pitch)check(canPitch(b,i,b.teams[i].cards[m.slot]));
-   return {slot:m.slot,tactic:m.tactic,...(m.pitch?{pitch:true}:{})};
- }
- const phase=b.phase,id=m[phase],team=b.teams[i];
- check(id===null||typeof id==='string'&&ACTIONS[id]?.kind===phase&&team.kit[phase].includes(id)&&!actionSpent(b,i,id));
- const f=team.cards[b.picks[i].slot],move={[phase]:id};
- if(phase==='item'){
-   check(int(m.boost,3));move.boost=m.boost;
- }
- check(expense(f,{...b.picks[i],...move})<=energyLeft(b,i),'Nicht genug Energie.');
- return move;
-}
 function cpuMove(b,rng){
  // Only resolved information. The human move has not entered b.pending.
  const n=b.rounds.length,task=b.tasks[n],energy=energyLeft(b,1),hand=b.teams[1],lv=b.league;
@@ -148,14 +131,7 @@ export function play(b,i,move,rng=dice){
  const outgoing=validateMove(b,i,move);
  if(b.mode==='cpu')b.pending[1]=validateMove(b,1,cpuMove(b,rng));
  b.pending[i]=outgoing;
- if(!b.pending.every(Boolean))return;
- b.picks=b.picks.map((m,j)=>({...m,...b.pending[j]}));
- b.pending=[null,null];
- if(b.phase==='block'){
-  b.rounds.push(resolveRound(b,b.picks));
-  b.picks=[{},{}];
- }
- b.phase=PHASES[(PHASES.indexOf(b.phase)+1)%3];
+ revealTurn(b);
 }
 export function displayBattle(b,side=0){
  if(!b)return null;

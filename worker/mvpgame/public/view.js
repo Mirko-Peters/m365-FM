@@ -69,7 +69,7 @@ export function boosterFan(idx){
     ${ib('next','ChevronRight','Nächster Booster','round-arrow next','',32)}
   </div>`;
 }
-export function starter(idx){
+export function starter(idx,bonus=0){
   return `<section class="start">
     <div class="start-title">
       <h1 class="headline"><span>Wähle deinen</span> <em>Booster!</em></h1>
@@ -84,6 +84,8 @@ export function starter(idx){
     <div class="start-actions">
       ${btn('starter',I('PackageOpen',28)+'<span>Booster öffnen</span>'+I('ChevronRight',25),'btn primary huge','',`aria-label="${esc(tr('{0}-Booster öffnen',tr(TOPICS[idx].name)))}"`)}
       <p class="guarantee"><span>${I('Star',17,'fill')}1 MVP garantiert</span><i></i><span>${I('Gift',18)}1 Zufallsbooster gratis</span></p>
+      <div class="starter-options">${bonus?`<span class="start-bonus">${I('Gift',16)} <span>Tagesbonus</span> <bdi dir="ltr">+${bonus} C</bdi></span>`:''}
+      ${btn('practice',I('GraduationCap',18)+'<span>Probeduell</span>'+I('ChevronRight',16,'flip'),'small-link starter-trial')}</div>
     </div></section>`;
 }
 export function topbar(data,page,sound){

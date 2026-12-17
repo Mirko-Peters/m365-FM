@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "Captain Replay masuk koleksimu",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "Kartu ini hanya bisa didapat lewat duel. Berlangganan kanal YouTube bersifat opsional.",
   "Kombi geschafft! Schließe das Duell ab.": "Kombo berhasil! Selesaikan duel.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Sekarang lakukan presentasi besar dengan kartu lain!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "Sekarang lakukan presentasi besar dengan kartu lain!",
+  "Probeduell": "Duel latihan",
+  "Leihdeck · Keine Kosten oder Belohnungen": "Dek pinjaman · Tanpa biaya atau hadiah",
+  "Ausgewählt": "Dipilih",
+  "Tipp übernehmen": "Pakai saran",
+  "Erneut üben": "Latihan lagi",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "Captain Cloud memberi +2 pada kartu berikutnya. Simpan presentasi besar untuk giliran itu.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "Terima operan dengan kartu lain lalu aktifkan presentasi besar.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "Taktik yang tepat memberi tiga poin tambahan.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "Mikrofon tetap di ruangan dan memberi +1 untuk setiap tugas.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "Bercerita memberi dua poin tambahan saat presentasi besar.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "Gunakan sisa energi untuk dorongan di tugas terakhir.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "Kamu bisa menyimpan energi untuk tugas berikutnya.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "Pertanyaan singkat mengurangi hingga empat poin dari presentasi lawan.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "Pencuri daya mengurangi hingga tiga poin dorongan.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "Kombinasimu berhasil! Ulangi dalam duel biasa untuk mendapatkan kartu ini.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "Mainkan kartu pendukung lalu lakukan presentasi besar dengan kartu lain."
 };

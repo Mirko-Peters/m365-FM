@@ -1176,5 +1176,21 @@ export default {
   "Captain Replay gesammelt": "حصلت على Captain Replay",
   "Die Karte gibt es nur im Duell. Ein YouTube-Abo ist freiwillig.": "تحصل على البطاقة في المبارزة فقط. الاشتراك في قناة YouTube اختياري.",
   "Kombi geschafft! Schließe das Duell ab.": "نجحت الحركة! أكمل المبارزة.",
-  "Jetzt mit einer anderen Karte den großen Pitch halten!": "قدّم العرض الكبير الآن ببطاقة أخرى!"
+  "Jetzt mit einer anderen Karte den großen Pitch halten!": "قدّم العرض الكبير الآن ببطاقة أخرى!",
+  "Probeduell": "مبارزة تدريبية",
+  "Leihdeck · Keine Kosten oder Belohnungen": "مجموعة مستعارة · بلا تكلفة أو مكافآت",
+  "Ausgewählt": "تم الاختيار",
+  "Tipp übernehmen": "طبّق النصيحة",
+  "Erneut üben": "تدرّب مجددًا",
+  "Captain Cloud gibt der nächsten Karte +2. Heb den großen Pitch dafür auf.": "يمنح Captain Cloud البطاقة التالية ‎+2. احتفظ بالعرض الكبير لذلك الدور.",
+  "Nimm die Übergabe mit einer anderen Karte an und aktiviere den großen Pitch.": "استلم التمريرة ببطاقة أخرى وفعّل العرض الكبير.",
+  "Die passende Taktik bringt dir drei Extrapunkte.": "يمنحك التكتيك المناسب ثلاث نقاط إضافية.",
+  "Das Mikrofon bleibt im Raum und gibt dir in jedem Auftrag +1.": "يبقى الميكروفون في الغرفة ويمنحك نقطة في كل مهمة.",
+  "Storytelling bringt beim großen Pitch zwei zusätzliche Punkte.": "يضيف سرد القصص نقطتين إلى العرض الكبير.",
+  "Nutze im Finale deine restliche Energie für den Boost.": "استخدم ما تبقّى من طاقتك للتعزيز في المهمة الأخيرة.",
+  "Du kannst Energie für den nächsten Auftrag sparen.": "يمكنك توفير الطاقة للمهمة التالية.",
+  "Die Zwischenfrage nimmt dem gegnerischen Pitch bis zu vier Punkte.": "يخصم سؤال سريع ما يصل إلى أربع نقاط من عرض الخصم.",
+  "Der Stromdieb zieht bis zu drei Boostpunkte ab.": "يخصم سارق الطاقة ما يصل إلى ثلاث نقاط تعزيز.",
+  "Die Kombi sitzt! Im regulären Duell kannst du damit die Karte verdienen.": "نجحت التوليفة! كرّرها في مبارزة عادية لتحصل على البطاقة.",
+  "Spiele zuerst Support und dann den großen Pitch mit einer anderen Karte.": "العب بطاقة دعم أولًا ثم قدّم العرض الكبير ببطاقة أخرى."
 };

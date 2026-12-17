@@ -1,8 +1,4 @@
-export class RuleError extends Error {}
-export function check(value,message='Dieser Zug ist nicht möglich.'){
-  if(!value)throw new RuleError(message);
-}
-export const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+export {check,RuleError,int} from './public/check.js';
 export function dice(){
   return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
 }
