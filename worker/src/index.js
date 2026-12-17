@@ -80,6 +80,8 @@ import { handleContributions, refreshContributions } from "./contributions.js";
 import { findUserByIdentity, createUserWithIdentity, linkIdentity, mergeProof, handleIdentities, MERGE_WINDOW, freshSession, reloginFor } from "./identities.js";
 import { handleSpreakerExchange, spreakerStart } from "./spreaker_connect.js";
 
+import { factoryLegends, isFactoryReturn } from "./factory_legends.js";
+
 const PROVIDERS = {
   google: {
     auth: "https://accounts.google.com/o/oauth2/v2/auth", token: "https://oauth2.googleapis.com/token",
@@ -116,6 +118,8 @@ function shortName(full) {
 const safeReturn = (env, u) => {
   try {
     const x = new URL(u);
+    // One exact, local consent page with a signed, short-lived request cookie.
+    if (isFactoryReturn(env, x)) return x.href;
     // Keep an allowlisted game locale, never arbitrary callback URLs or parameters.
     if (gameOrigin(env) && (x.origin === gameOrigin(env) || x.origin === previousGameOrigin)) {
       const match = x.pathname.match(/^\/(?:(\w{2})\/)?play\/?$/);
@@ -164,6 +168,10 @@ async function oauthStart(env, provider, ret, intent = "", scope = "") {
 }
 
 async function auth(env, request, url, path) {
+  if (path === "/auth/factory-legends" || path.startsWith("/auth/factory-legends/")) {
+    const enabled = Object.keys(PROVIDERS).filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+    return factoryLegends(env, request, enabled);
+  }
   // Stable, provider-neutral entry point for links from M365.FM and native
   // clients. Callback addresses stay entirely within the community API.
   if (path === "/auth/mvprush" && url.origin === env.API && gameOrigin(env)) {
