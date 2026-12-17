@@ -49,7 +49,12 @@ async function fixture(t){
    const providerURL=new URL(oauth.headers.get('location'));
    assert.equal(providerURL.searchParams.get('redirect_uri'),api+'/auth/callback/'+provider);
    assert.ok(!providerURL.href.includes(back.searchParams.get('web_sha256')));
-   const state=providerURL.searchParams.get('state'),oauthCookie=cookie(oauth,'m365o');
+   const state=providerURL.searchParams.get('state');
+   assert.match(state,new RegExp('^mr1_'+lang+'_'+provider+'_[\\w-]{22}$'));
+   const name='__Host-mvp-o-'+state.slice(-22),oauthCookie=cookie(oauth,name);
+   assert.ok(oauthCookie);
+   assert.match(oauth.headers.get('set-cookie'),/; Max-Age=600; Path=\/; HttpOnly; Secure; SameSite=Lax$/);
+   assert.equal(cookie(oauth,'m365o'),undefined);
    const headers={cookie:[oauthCookie,extra].filter(Boolean).join('; '),accept:navigate?'text/html,application/xhtml+xml':'*/*'};
    const cb=api+'/auth/callback/'+provider+'?code=test&state=';
    const before=calls.length;
@@ -57,6 +62,8 @@ async function fixture(t){
    assert.equal((await request(cb+state)).status,400);
    assert.equal(calls.length,before);
    const done=await request(cb+state,{headers});
+   assert.equal(cookie(done,name),name+'=');
+   assert.equal(cookie(done,'m365o'),undefined);
    assert.match(done.headers.get('cache-control'),/no-store/);
    const identity=cookie(done,'m365s')+'; '+cookie(done,'__Host-mvp-login');
    if(navigate)return {flow,identity,done};
@@ -99,6 +106,136 @@ async function transferFields(response,target){
 const finish=site+'/signin/finish',resume=api+'/auth/mvprush/continue';
 const submit=(request,dest,fields,jar='',extra={})=>request(dest,{
  method:'POST',headers:{cookie:jar,origin:dest===finish?api:site,'content-type':'application/x-www-form-urlencoded',...extra},body:new URLSearchParams(fields)
+});
+async function attempt(request,{lang='de',provider='linkedin',flow='',jar=''}={}){
+ const start=await request(site+'/signin/'+provider+'?lang='+lang,{headers:{cookie:flow}});
+ const oauth=await request(start.headers.get('location'),{headers:{cookie:jar}});
+ const target=new URL(oauth.headers.get('location'));
+ const state=target.searchParams.get('state'),name='__Host-mvp-o-'+state.slice(-22);
+ return {state,name,flow:cookie(start,'__Host-mvp-flow'),jar:cookie(oauth,name),oauth,
+   callback:target.searchParams.get('redirect_uri')+'?state='+state};
+}
+test('Two browser starts can finish independently without replacing an unrelated M365.FM sign-in',async t=>{
+ const {request,read,calls}=await fixture(t);
+ const other=await request(api+'/auth/login/linkedin?return='+encodeURIComponent(community+'/'));
+ const ordinary=cookie(other,'m365o');assert.ok(ordinary);
+ const a=await attempt(request,{jar:ordinary});
+ const b=await attempt(request,{flow:a.flow,jar:ordinary+'; '+a.jar});
+ assert.equal(a.flow,b.flow);assert.notEqual(a.name,b.name);
+ const jar=[ordinary,b.jar,a.jar].join('; ');
+ const approve=(url,cookie)=>request(url+'&code=mock',{headers:{cookie,accept:'text/html'}});
+ for(const [url,wrong] of [[a.callback,b.jar],[b.callback,a.jar],[a.callback.replace('/linkedin?','/github?'),jar],
+   [a.callback,a.jar+'bad'],[a.callback,a.name+'='+b.jar.slice(b.name.length+1)]]){
+   const failed=await approve(url,wrong);
+   assert.equal(failed.status,400);assert.equal(failed.headers.get('set-cookie'),null);
+ }
+ assert.equal(calls.length,0);
+ const first=await approve(a.callback,jar);
+ assert.equal(cookie(first,a.name),a.name+'=');
+ for(const key of ['m365o',b.name])assert.equal(cookie(first,key),undefined);
+ const fields=await transferFields(first,finish);
+ const web=cookie(await submit(request,finish,fields,b.flow),'__Host-mvp-web');
+ assert.equal((await (await read(web)).json()).member,'Kai M.');
+ const remaining=[ordinary,cookie(first,'m365s'),b.jar].join('; ');
+ assert.equal((await approve(a.callback,remaining)).status,400);
+ const second=await approve(b.callback,remaining);
+ assert.equal(cookie(second,b.name),b.name+'=');
+ assert.equal(cookie(second,'m365o'),undefined);
+ const recover=await submit(request,finish,await transferFields(second,finish),web);
+ const retry=await submit(request,resume,await transferFields(recover,resume),cookie(second,'m365s'));
+ const completed=await submit(request,finish,await transferFields(retry,finish),cookie(recover,'__Host-mvp-flow'));
+ assert.equal((await (await read(cookie(completed,'__Host-mvp-web'))).json()).member,'Kai M.');
+ assert.equal((await (await read(web)).json()).loginRequired,true);
+ const state=new URL(other.headers.get('location')).searchParams.get('state');
+ const normal=await approve(api+'/auth/callback/linkedin?state='+state,ordinary);
+ assert.equal(normal.headers.get('location'),community+'/');
+ assert.equal(cookie(normal,'m365o'),'m365o=');
+ assert.equal(calls.length,6);
+});
+test('Abandoned attempts are bounded and only the oldest game cookies are removed',async t=>{
+ const {request}=await fixture(t);
+ const prior=Array.from({length:5},()=>'__Host-mvp-o-'+randomToken(16));
+ const jar=[...prior,'m365o','__Host-mvp-o-other','__Host-mvp-login'].map(k=>k+'=value').join('; ');
+ const {oauth,name}=await attempt(request,{jar});
+ assert.deepEqual(oauth.headers.getSetCookie().map(s=>s.split('=')[0]),[name,...prior.slice(0,2)]);
+ for(const old of prior.slice(0,2))assert.equal(cookie(oauth,old),old+'=');
+});
+test('Simultaneous starts without a shared cookie require the exact verified SSO session to recover a different proof',async t=>{
+ const {login,request,read,env}=await fixture(t);
+ const [{flow,identity,done},other]=await Promise.all([login('linkedin','de','',true),attempt(request)]);
+ assert.notEqual(other.flow,flow);
+ const fields=await transferFields(done,finish);
+ const recover=await submit(request,finish,fields,other.flow);
+ assert.equal(recover.headers.get('set-cookie'),null);
+ const proof=await transferFields(recover,resume);
+ const uid=await readSession(env,new Request(api,{headers:{cookie:identity}}));
+ // M365.FM sessions issued for the same account in one second have the
+ // same expiry. Model a valid earlier session for that account.
+ const wrong='m365s='+await makeSession(env,uid,59);
+ assert.notEqual(wrong,identity.split(';')[0]);
+ for(const jar of ['',wrong,other.jar]){
+   const denied=await submit(request,resume,proof,jar);
+   assert.equal(denied.status,303);assert.equal(denied.headers.get('set-cookie'),null);
+   assert.ok(denied.headers.get('location').endsWith('#rush-login=unavailable'));
+ }
+ const verified=await transferFields(await submit(request,resume,proof,identity),finish);
+ assert.notEqual(verified.code,fields.code);
+ const stale=await submit(request,finish,fields,flow);
+ assert.equal(stale.status,303);assert.equal(stale.headers.get('set-cookie'),null);
+ const again=await submit(request,finish,verified,flow);
+ assert.equal(again.status,303);assert.equal(again.headers.get('set-cookie'),null);
+ const good=await submit(request,finish,verified,other.flow);
+ assert.equal((await (await read(cookie(good,'__Host-mvp-web'))).json()).member,'Kai M.');
+});
+test('A provider outage does not retry the token request or mint a game session',async t=>{
+ const {request,DB}=await fixture(t);
+ for(const step of ['token','profile']){
+   const a=await attempt(request);
+   const calls=[];
+   t.mock.method(globalThis,'fetch',async(url,init)=>{
+     calls.push(init.method==='POST'?'token':'profile');
+     if(calls.at(-1)===step)throw new Error('test network outage');
+     return Response.json({access_token:'test-only'});
+   });
+   const r=await request(a.callback+'&code=test',{headers:{cookie:a.jar,accept:'text/html'}});
+   assert.equal(r.status,400);
+   assert.match(await r.text(),/MR-03/);
+   assert.deepEqual(calls,step==='token'?['token']:['token','profile']);
+   assert.deepEqual(r.headers.getSetCookie().map(s=>s.split(';')[0]),[a.name+'=']);
+ }
+ assert.equal(DB.raw.prepare('SELECT COUNT(*) n FROM mvp_game_web_sessions').get().n,0);
+});
+test('A lost browser context and a cancelled login offer a clean restart in every game language, without granting a session',async t=>{
+ const {request,calls}=await fixture(t);
+ for(const lang in LANGS){
+   const provider=lang==='fr'?'google':lang==='ja'?'github':'linkedin';
+   const a=await attempt(request,{lang,provider});
+   for(const [details,jar,tag] of [['code=unverified','', 'MR-01'],['error=access_denied',a.jar,'MR-02'],['error=server_error',a.jar,'MR-03']]){
+     const r=await request(a.callback+'&'+details+'&error_description=private_value&return=https://elsewhere.test/',{headers:{cookie:jar,accept:'text/html'}});
+     assert.equal(r.status,400);assert.equal(r.headers.get('location'),null);
+     assert.equal(r.headers.get('referrer-policy'),'no-referrer');
+     assert.match(r.headers.get('cache-control'),/no-store/);
+     assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+     assert.deepEqual(r.headers.getSetCookie().map(s=>s.split(';')[0]),jar?[a.name+'=']:[]);
+     const html=await r.text();
+     assert.ok(html.includes('<html lang="'+lang+'" dir="'+(['ar','he'].includes(lang)?'rtl':'ltr')+'">'));
+     assert.ok(html.includes(tag)&&!html.includes(a.state));
+     assert.doesNotMatch(html,/elsewhere|private_value|unverified|undefined|<script|__Host-|[?&]code=/);
+     assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[site+'/signin/'+provider+'?lang='+lang,site+game(lang)]);
+   }
+ }
+ assert.equal(calls.length,0);
+});
+test('A blocked HTML form gets a safe game link without accepting the transfer or disclosing the receipt',async t=>{
+ const {login,request}=await fixture(t);
+ const {flow,done}=await login('linkedin','de','',true);
+ const fields=await transferFields(done,finish);
+ const r=await submit(request,finish,fields,flow,{accept:'text/html',origin:'null','accept-language':'de-DE,de;q=0.9'});
+ assert.equal(r.status,403);assert.equal(r.headers.get('set-cookie'),null);
+ const page=await r.text();
+ assert.match(page,/MR-04/);assert.ok(page.includes('href="'+site+'/de/play/"'));
+ assert.ok(!page.includes(fields.code));
+ assert.ok(cookie(await submit(request,finish,fields,flow),'__Host-mvp-web'));
 });
 test('Mobile browsers complete the handoff before /play/ loads, without depending on the address fragment',async t=>{
  const {login,request,read}=await fixture(t);

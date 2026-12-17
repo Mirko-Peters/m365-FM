@@ -4,6 +4,7 @@
 // a receipt, with a second secret that never leaves its HttpOnly cookie.
 import {b64u,cookie,randomToken,readSessionInfo,SESSION_DAYS,sha256hex,sign,verify} from '../src/util.js';
 import {clearGameLogin,clearMobileLogin,origin,providersForGame} from './login.js';
+import {blockedTransfer} from './web-oauth.js';
 import {game,LANGS,rtl} from './public/lang.js';
 import {copy} from './landing-copy.js';
 import {esc} from './public/view.js';
@@ -24,7 +25,9 @@ export async function beginWebLogin(env,request,providers){
  const u=new URL(request.url),provider=u.pathname.slice('/signin/'.length),lang=u.searchParams.get('lang');
  if(u.origin!==origin(env)||request.method!=='GET'||!providersForGame.includes(provider)||!providers.includes(provider)||
     !Object.hasOwn(LANGS,lang)||u.search!=='?lang='+lang)return new Response(null,{status:404,headers:noCache});
- const secret=randomToken(32),path=game(lang);
+ // Bind concurrent attempts to the same browser. Each still gets its own
+ // signed OAuth state, and each approved receipt can be consumed only once.
+ const secret=take(request,flowName)||randomToken(32),path=game(lang);
  const ret=u.origin+path+'?web_sha256='+await challenge(secret,provider,path);
  return new Response(null,{status:303,headers:{...noCache,location:env.API+'/auth/login/'+provider+'?return='+encodeURIComponent(ret),
    'set-cookie':cookie(flowName,secret,600)}});
@@ -75,12 +78,13 @@ export function browserApproval(env,request,headers){
  return transfer(env,{lang,provider:grant[1],code:grant[2]},headers);
 }
 
-// A change of browser before OAuth can leave the destination without the
-// start cookie. Only the API host, after proving the matching signed session,
-// may rotate that pending receipt to a fresh challenge. At most one retry.
+// Switching browsers before OAuth can lose the start cookie. Two requests
+// started before either response arrived can also leave the other cookie.
+// Only the API host, after proving the matching signed session, may rotate
+// a pending receipt to the current challenge. At most one retry.
 export async function finishWebNavigation(env,request,providers){
  const u=new URL(request.url),api=u.origin===env.API;
- const fail=()=>new Response(null,{status:403,headers:noCache});
+ const fail=()=>blockedTransfer(env,request)||new Response(null,{status:403,headers:noCache});
  if(!origin(env)||request.method!=='POST'||u.search||
     u.href!==(api?env.API+'/auth/mvprush/continue':origin(env)+'/signin/finish')||
     request.headers.get('origin')!==(api?origin(env):env.API)||
@@ -108,9 +112,15 @@ export async function finishWebNavigation(env,request,providers){
    back.set('location',origin(env)+game(lang));
    return end();
  }
- if(body.has('retry')||take(request,flowName))return end();
- const secret=randomToken(32),binding=await challenge(secret,provider,game(lang));
- return transfer(env,{lang,provider,code,binding},new Headers({'set-cookie':cookie(flowName,secret,90)}));
+ if(body.has('retry'))return end();
+ const pending=await env.DB.prepare('SELECT 1 FROM mvp_game_web_sessions WHERE digest=? AND challenge IS NOT NULL AND provider=? AND expires>?')
+   .bind(await receiptHash(code),provider,now()).first();
+ if(!pending)return end();
+ const current=take(request,flowName),secret=current||randomToken(32);
+ const binding=await challenge(secret,provider,game(lang));
+ const headers=new Headers();
+ if(!current)headers.append('set-cookie',cookie(flowName,secret,90));
+ return transfer(env,{lang,provider,code,binding},headers);
 }
 
 export async function exchangeWebLogin(env,request,{code,lang,provider},headers,providers){

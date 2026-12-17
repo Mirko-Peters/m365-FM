@@ -3,6 +3,7 @@ import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } fr
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
 import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin, recoverGuest } from "../mvpgame/login.js";
 import { beginWebLogin, webApproval, browserApproval, finishWebNavigation, revokeWebLogin, endCommunityLogin } from "../mvpgame/web-login.js";
+import { webAttempt, readWebAttempt, pruneAttempts, signInHelp } from "../mvpgame/web-oauth.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -162,10 +163,12 @@ async function upsertUser(env, provider, sub, name) {
 // Absicht L... = Verknuepfen (#279), C... = nur die bestaetigte E-Mail fuer das Lernpfad-Zertifikat holen (learnquiz.js, eigene Scopes CERTMAIL_SCOPE).
 // Die Redirect-URI bleibt fuer alle Faelle /auth/callback/<anbieter> (keine neuen URIs bei den Anbietern noetig).
 async function oauthStart(env, provider, ret, intent = "", scope = "") {
-  const P = PROVIDERS[provider], state = randomToken(16);
+  const P = PROVIDERS[provider], nonce = randomToken(16);
+  const rush = !intent && webAttempt(env, ret, provider, nonce);
+  const state = rush ? rush.state : nonce;
   const val = `${state}|${b64u.enc(new TextEncoder().encode(ret))}${intent ? "|" + intent : ""}`;
   const q = new URLSearchParams({ client_id: P.id(env), redirect_uri: `${env.API}/auth/callback/${provider}`, response_type: "code", scope: scope || P.scope, state, ...(provider === "linkedin" || P.noPrompt ? {} : { prompt: "select_account" }) });
-  return { location: `${P.auth}?${q}`, setCookie: cookie("m365o", `${val}.${await sign(env.SESSION_SECRET, val)}`, 600) };
+  return { location: `${P.auth}?${q}`, rush, setCookie: cookie(rush ? rush.name : "m365o", `${val}.${await sign(env.SESSION_SECRET, val)}`, 600) };
 }
 
 async function auth(env, request, url, path) {
@@ -241,26 +244,35 @@ async function auth(env, request, url, path) {
       return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie, "cache-control": "no-store" } });
     }
     const o = await oauthStart(env, m[2], ret);
-    return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie, "cache-control": "private, no-store", "referrer-policy": "no-referrer" } });
+    const headers = new Headers({ location: o.location, "set-cookie": o.setCookie, "cache-control": "private, no-store", "referrer-policy": "no-referrer" });
+    if (o.rush) pruneAttempts(request, headers);
+    return new Response(null, { status: 302, headers });
   }
   // callback
-  const c = /(?:^|;\s*)m365o=([^;]+)/.exec(request.headers.get("cookie") || "");
   const code = url.searchParams.get("code"), st = url.searchParams.get("state");
-  if (!c || !st) return html("<p>Login failed (missing data). Please try again.</p>", 400);
+  const rush = readWebAttempt(env, st, m[2]);
+  const cookieName = rush ? rush.name : "m365o";
+  const c = new RegExp("(?:^|;\\s*)" + cookieName + "=([^;]+)").exec(request.headers.get("cookie") || "");
+  if (!c || !st) return rush ? signInHelp(env, rush, "MR-01") : html("<p>Login failed (missing data). Please try again.</p>", 400);
   const dot = c[1].lastIndexOf("."), val = c[1].slice(0, dot);
-  if (!(await verify(env.SESSION_SECRET, val, c[1].slice(dot + 1))) || val.split("|")[0] !== st) return html("<p>Login failed (invalid state).</p>", 400);
+  if (!(await verify(env.SESSION_SECRET, val, c[1].slice(dot + 1))) || val.split("|")[0] !== st) return rush ? signInHelp(env, rush, "MR-01") : html("<p>Login failed (invalid state).</p>", 400);
   const ret = safeReturn(env, new TextDecoder().decode(b64u.dec(val.split("|")[1])));
   const intent = val.split("|")[2] || "", certmail = intent[0] === "C";
   // Zusatzschritt: jeder Fehler fuehrt zur Testseite zurueck (nie zu einer Anmeldung); abgebrochen beim Anbieter -> certmail=cancel
-  const bad = (msg) => (certmail ? back(ret, "certmail", code ? "error" : "cancel") : html(`<p>${msg}</p>`, 400));
-  if (!code) return bad("Login failed (missing data). Please try again.");
-  const tr = await fetch(P.token, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", ...(P.tokenHeaders || {}) },
+  const bad = (msg) => {
+    if (rush) return signInHelp(env, rush, !code && /^(user_cancelled_login|user_cancelled_authorize|access_denied)$/.test(url.searchParams.get("error")) ? "MR-02" : "MR-03");
+    return certmail ? back(ret, "certmail", code ? "error" : "cancel") : html(`<p>${msg}</p>`, 400);
+  };
+  if (!code || (rush && url.searchParams.has("error"))) return bad("Login failed (missing data). Please try again.");
+  // A transient outage is recoverable from the game. Never resend a code.
+  const providerFetch = (url, init) => rush ? fetch(url, init).catch(() => null) : fetch(url, init);
+  const tr = await providerFetch(P.token, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", ...(P.tokenHeaders || {}) },
     body: new URLSearchParams({ code, client_id: P.id(env), client_secret: P.secret(env), redirect_uri: redirect, grant_type: "authorization_code" }) });
-  if (!tr.ok) return bad("Login failed (token).");
+  if (!tr?.ok) return bad("Login failed (token).");
   const tok = await tr.json().catch(() => ({}));
   if (!tok || !tok.access_token) return bad("Login failed (token).");   // GitHub meldet Fehler mit Status 200 und {error}
-  const ir = await fetch(P.info, { headers: { authorization: `Bearer ${tok.access_token}`, ...(P.infoHeaders || {}) } });
-  if (!ir.ok) return bad("Login failed (profile).");
+  const ir = await providerFetch(P.info, { headers: { authorization: `Bearer ${tok.access_token}`, ...(P.infoHeaders || {}) } });
+  if (!ir?.ok) return bad("Login failed (profile).");
   const raw = await ir.json().catch(() => null);
   const info = P.profile ? P.profile(raw) : { sub: raw && raw.sub ? String(raw.sub) : "", name: raw && (raw.name || raw.given_name) };
   if (!info.sub) return bad("Login failed.");
@@ -315,7 +327,7 @@ async function auth(env, request, url, path) {
     h.append("set-cookie", providersForGame.includes(m[2]) ? await gameLogin(env, m[2], session) : clearGameLogin());
     if (request.headers.get("cookie")?.includes("__Host-mvp-app=")) h.append("set-cookie", clearMobileLogin());
   }
-  h.append("set-cookie", cookie("m365o", "", 0));
+  h.append("set-cookie", cookie(cookieName, "", 0));
   if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env)) {
     const form = browserApproval(env, request, h);
     if (form) return form;

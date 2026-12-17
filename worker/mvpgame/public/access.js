@@ -38,7 +38,9 @@ export function signInPage(data,selected){
     <h1 class="headline">Anmelden</h1>
     ${trial?'<div class="studio-tease"><b>Probeduell</b><p>Leihdeck · Keine Kosten oder Belohnungen</p></div>':''}
     ${key===YOUTUBE?`<div class="studio-tease"><b dir="ltr">Captain Replay · M365 Show</b><p>${showQuest}</p></div>`:''}
-    ${help?`<aside class="login-help" role="status"><p>${help}</p>${btn('copyGame',I('Copy',16)+'<span>Link kopieren</span>','small-link')}</aside>`:
+    ${help?`<aside class="login-help" role="status"><p><span>${help}</span>${data.loginProblem?' <small dir="ltr">MR-05</small>':''}</p>
+      <div>${data.loginProblem?btn('checkLogin',I('RefreshCw',16)+'<span>Erneut prüfen</span>','small-link'):''}
+      ${btn('copyGame',I('Copy',16)+'<span>Link kopieren</span>','small-link')}</div></aside>`:
      '<p>Zum Spielen ist eine Anmeldung erforderlich. Deine Sammlung bleibt mit deinem M365.FM-Konto verbunden.</p>'}
     <div class="entry-links">${allowed.map(k=>{
       const [name,image]=providers[k];

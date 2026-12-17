@@ -40,30 +40,57 @@ async function redeem(grant){
  return response.ok&&(await response.json()).ok;
 }
 
-// Try the new session on its own host first, without creating an anonymous
-// save. A regular SSO read is a fallback only, never a retry of a game move.
-export async function connect(read){
+// A signal from another tab never carries credentials and never establishes
+// identity. Each tab still has to read its own session from the server.
+const channelName='mvprush:session';
+export function announceSignIn(){
+ if(!browser())return;
+ try{
+   const ch=new BroadcastChannel(channelName);
+   ch.postMessage('ready');
+   ch.close();
+ }catch{} // Focus and visibility events also work in older WebViews.
+}
+export function listenForSignIn(check){
+ if(!browser())return;
+ try{
+   const ch=new BroadcastChannel(channelName);
+   ch.onmessage=e=>{if(e.data==='ready')check(true);};
+   return ()=>ch.close();
+ }catch{}
+}
+
+// A regular SSO read is optional after the game returned its own login
+// choices. A blocked cross-origin fetch must not disable those choices.
+async function communityAccount(read,timeout){
+ try{
+   const next=await read(regular(),timeout);
+   if(next?.member&&next.state)return {endpoint:regular(),next};
+ }catch(error){
+   if(error.initializing)throw error;
+ }
+ return null;
+}
+
+// Retry only a read, never the one-time exchange or a game action. Some
+// embedded browsers expose cookies to fetch later than to navigation.
+export async function connect(read,{notified=false}={}){
  const grant=receipt();
  if(!browser())return {endpoint:regular(),next:await read(regular())};
- const returning=grant!==null||recentLogin();
+ const returning=grant!==null||recentLogin()||notified;
  if(grant)await redeem(grant).catch(()=>false);
  const here=await read(local);
  if(!here.loginRequired)return {endpoint:local,next:here};
- try{
-   const next=await read(regular(),6000);
-   if(!next.loginRequired)return {endpoint:regular(),next};
- }catch(error){
-   if(!(error instanceof TypeError)&&error.name!=='TimeoutError')throw error;
- }
- // Some embedded browsers commit the callback cookies after first paint.
+ const communitySession=await communityAccount(read,returning?2500:5000);
+ if(communitySession)return communitySession;
  if(returning){
-   await new Promise(resolve=>setTimeout(resolve,300));
-   const again=await read(local);
-   if(!again.loginRequired)return {endpoint:local,next:again};
-   if(!grant){
-     const next=await read(regular(),4000).catch(()=>null);
-     if(next?.member)return {endpoint:regular(),next};
+   for(const ms of [220,650,1350]){
+     await new Promise(resolve=>setTimeout(resolve,ms));
+     const again=await read(local,4500);
+     if(!again.loginRequired)return {endpoint:local,next:again};
    }
+   const last=await communityAccount(read,2500);
+   if(last)return last;
  }
  return {endpoint:local,next:{...here,loginProblem:returning}};
 }

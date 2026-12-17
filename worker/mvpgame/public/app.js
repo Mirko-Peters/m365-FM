@@ -14,7 +14,7 @@ import {inviteText} from './share.js';
 import {feedback,nativeNavigation} from './native.js';
 import {ink} from './ink.js';
 import {signInPage} from './access.js';
-import {connect,endpointOptions,signoutLink,recentLogin} from './session.js';
+import {connect,endpointOptions,signoutLink,recentLogin,announceSignIn,listenForSignIn} from './session.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
 import {LEVELS,isMvp,ROLES,roleOf} from './meeting.js';
 import {achievements,projects,metrics} from './goals.js';
@@ -408,7 +408,18 @@ const modalKeys=new Set(['leaveTeam','catalogInfo','pitch','leagues','inspectOwn
 async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
- if(data.loginRequired&&a==='copyGame')return copy('https://mvprush.m365.fm'+game(lang));
+ if(data.loginRequired&&a==='checkLogin'){
+   const label=el.querySelector('span');
+   el.disabled=true;label.textContent=tr('Verbinde erneut …');
+   try{await checkSignIn(true);}
+   finally{el.disabled=false;label.textContent=tr('Erneut prüfen');}
+   return;
+ }
+ if(data.loginRequired&&a==='copyGame'){
+   const topic=topicIds.includes(initial)?'?topic='+encodeURIComponent(initial):'';
+   const hash=/^#(?:linkedin|show|youtube|practice|treff|conbonus|cup|alliance)$/.test(location.hash)?location.hash:'';
+   return copy('https://mvprush.m365.fm'+game(lang)+topic+hash);
+ }
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
  if(a==='practice')return startPractice();
  if(trial){
@@ -743,17 +754,35 @@ document.addEventListener('change',e=>{if(e.target.id==='topic-filter'){ui.filte
 document.addEventListener('error',e=>{
  if(e.target instanceof HTMLImageElement&&e.target.closest('.mvp-photo'))e.target.hidden=true;
 },true);
-// An in-app browser may finish in a second tab. On return, recheck once
-// without replaying a move, opening OAuth again or trusting local hints.
-document.addEventListener('visibilitychange',async()=>{
- if(document.hidden)return;
- if(!data?.loginRequired||!recentLogin()||watching)return watch();
- watching=true;
+// Returning to a mobile webview can fire only focus (no visibilitychange).
+// Coalesce duplicate events. If completion happens during a read, recheck
+// once afterwards. A broadcast is only a hint, never a source of player data.
+let rechecking=false,checkAgain=false,lastCheck=-Infinity,stopListening,gameStarted=false;
+async function checkSignIn(notified=false){
+ if(!data?.loginRequired)return;
+ if(notified)checkAgain=true;
+ if(document.hidden||rechecking||(!checkAgain&&performance.now()-lastCheck<900))return;
+ rechecking=true;
  try{
-   const {next}=await connect(startRequest);
-   if(next.member&&data.loginRequired)location.reload();
-   else if(data.loginRequired&&!data.loginProblem){data.loginProblem=true;draw();}
- }catch{}finally{watching=false;}
+   do{
+     const confirmed=checkAgain;checkAgain=false;
+     const result=await connect(startRequest,{notified:confirmed}).catch(()=>null);
+     if(!result)continue;
+     if(!data.loginRequired)return;
+     if(result.next.member){
+       // An expired game has its own timers and account-specific state.
+       if(gameStarted){location.reload();return;}
+       if(modal.open)dismiss();
+       startGame(result);
+       return;
+     }
+     if(recentLogin()&&!data.loginProblem){data.loginProblem=true;draw();}
+   }while(checkAgain&&!document.hidden);
+ }finally{lastCheck=performance.now();rechecking=false;}
+}
+window.addEventListener('focus',()=>checkSignIn());
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){if(data?.loginRequired)checkSignIn();else watch();}
 });
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#rush-login='))location.reload();else if(data)invite();});
@@ -769,17 +798,29 @@ async function startRequest(endpoint,timeout){
  }
 }
 function refreshAccount(){if(active()?.key==='account'&&modal.open)redrawDialog(true);}
+function startGame({endpoint,next}){
+ gameStarted=true;
+ stopListening?.();stopListening=null;
+ document.body.classList.remove('sign-in');
+ api=endpoint;
+ apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
+ startReminders(next,request,refreshAccount,watch);
+ if(!trial)announceBalance();
+ if(S().battle?.phase==='hero'&&S().battle.rounds.length&&!finished(S().battle)&&!S().battle.locked){
+   ui.lastRound=S().battle.rounds.length-1;draw();
+ }
+ announceSignIn();
+}
 async function start(){
  try{
-   const [,{endpoint,next}]=await Promise.all([language(),connect(startRequest)]);
-   api=endpoint;
-   if(next.loginRequired){data=next;draw();return;}
-   apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
-   startReminders(next,request,refreshAccount,watch);
-   if(!trial)announceBalance();
-   if(S().battle?.phase==='hero'&&S().battle.rounds.length&&!finished(S().battle)&&!S().battle.locked){
-    ui.lastRound=S().battle.rounds.length-1;draw();
+   stopListening=listenForSignIn(()=>{if(!data)checkAgain=true;else checkSignIn(true);});
+   const [,result]=await Promise.all([language(),connect(startRequest)]);
+   if(result.next.loginRequired){
+     api=result.endpoint;data=result.next;draw();
+     if(checkAgain)checkSignIn(true);
+     return;
    }
+   startGame(result);
  }catch(e){
    console.error(e);
    app.innerHTML=`<main class="boot"><img src="/bolt.svg" alt="" width="68" height="68"><h1>MVP Rush!</h1>
