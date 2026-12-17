@@ -84,7 +84,10 @@ import { handleSpreakerExchange, spreakerStart } from "./spreaker_connect.js";
 
 import { factoryLegends, isFactoryReturn } from "./factory_legends.js";
 
+import { appleEnabled, appleFlowMatches, appleLogin, appleNonce, rememberApple, removeAppleForUser } from "./apple_login.js";
+
 const PROVIDERS = {
+  apple: { auth: "https://appleid.apple.com/auth/authorize", id: e => e.APPLE_CLIENT_ID, secret: appleEnabled },
   google: {
     auth: "https://accounts.google.com/o/oauth2/v2/auth", token: "https://oauth2.googleapis.com/token",
     info: "https://openidconnect.googleapis.com/v1/userinfo", scope: "openid profile", id: (e) => e.GOOGLE_CLIENT_ID, secret: (e) => e.GOOGLE_CLIENT_SECRET,
@@ -166,8 +169,12 @@ async function oauthStart(env, provider, ret, intent = "", scope = "") {
   const P = PROVIDERS[provider], nonce = randomToken(16);
   const rush = !intent && webAttempt(env, ret, provider, nonce);
   const state = rush ? rush.state : nonce;
-  const val = `${state}|${b64u.enc(new TextEncoder().encode(ret))}${intent ? "|" + intent : ""}`;
-  const q = new URLSearchParams({ client_id: P.id(env), redirect_uri: `${env.API}/auth/callback/${provider}`, response_type: "code", scope: scope || P.scope, state, ...(provider === "linkedin" || P.noPrompt ? {} : { prompt: "select_account" }) });
+  const apple = provider === "apple";
+  const tail = apple ? "|" + intent + "|apple." + now() : (intent ? "|" + intent : "");
+  const val = `${state}|${b64u.enc(new TextEncoder().encode(ret))}${tail}`;
+  const q = new URLSearchParams({ client_id: P.id(env), redirect_uri: `${env.API}/auth/callback/${provider}`, response_type: "code", state,
+    ...(apple ? { response_mode: "query", nonce: await appleNonce(env,state) } :
+      { scope: scope || P.scope, ...(provider === "linkedin" || P.noPrompt ? {} : { prompt: "select_account" }) }) });
   return { location: `${P.auth}?${q}`, rush, setCookie: cookie(rush ? rush.name : "m365o", `${val}.${await sign(env.SESSION_SECRET, val)}`, 600) };
 }
 
@@ -195,7 +202,7 @@ async function auth(env, request, url, path) {
       : gameOrigin(env) + "/signin/" + p + "?lang=" + (isLang(lang) ? lang : "en"));
     return new Response(null, { status: 302, headers: h });
   }
-  const m = /^\/auth\/(login|callback)\/(google|microsoft|linkedin|github)$/.exec(path);
+  const m = /^\/auth\/(login|callback)\/(google|microsoft|linkedin|github|apple)$/.exec(path);
   if (path === "/auth/dev" && env.DEV_LOGIN === "1") {
     const u = await upsertUser(env, "dev", url.searchParams.get("name") || "dev", url.searchParams.get("name") || "Dev User");
     return new Response(null, { status: 302, headers: { location: safeReturn(env, url.searchParams.get("return") || env.SITE), "set-cookie": cookie("m365s", await makeSession(env, u.id), 5184000) } });
@@ -229,15 +236,17 @@ async function auth(env, request, url, path) {
     return back(r.ok ? "ok" : r.error);
   }
   if (!m) return null;
+  if (m[2] === "apple" && (request.method !== "GET" || url.origin !== env.API)) return html("<p>Invalid request.</p>", 400);
   const P = PROVIDERS[m[2]];
   if (!P.id(env) || !P.secret(env)) return html("<p>Login not configured.</p>", 503);
   const redirect = `${env.API}/auth/callback/${m[2]}`;
   // Zurueck zur Seite mit ?<k>=<status>, ohne Anmeldung (Zusatzschritt E-Mail fuers Zertifikat)
-  const back = (ret, k, v) => { const t = new URL(ret); t.searchParams.set(k, v); return new Response(null, { status: 302, headers: { location: t.href, "set-cookie": cookie("m365o", "", 0), "cache-control": "no-store" } }); };
+  const back = (ret, k, v) => { const t = new URL(ret); if (!isFactoryReturn(env,t)) t.searchParams.set(k, v); return new Response(null, { status: 302, headers: { location: t.href, "set-cookie": cookie("m365o", "", 0), "cache-control": "no-store", "referrer-policy":"no-referrer" } }); };
   if (m[1] === "login") {
     const ret = safeReturn(env, url.searchParams.get("return") || env.SITE);
     if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env) && !providersForGame.includes(m[2])) return html("<p>This sign-in provider is unavailable for MVP Rush.</p>", 403);
     if (url.searchParams.get("purpose") === "certmail") {   // nur E-Mail holen, die normale Anmeldung (Scopes, Ablauf) bleibt unberuehrt
+      if (m[2] === "apple") return back(ret, "certmail", "provider");
       const ci = await certMailIntent(env, request, m[2], url.searchParams.get("path"));
       if (ci.error) return back(ret, "certmail", ci.error);
       const o = await oauthStart(env, m[2], ret, ci.intent, CERTMAIL_SCOPE[m[2]]);
@@ -258,42 +267,60 @@ async function auth(env, request, url, path) {
   if (!(await verify(env.SESSION_SECRET, val, c[1].slice(dot + 1))) || val.split("|")[0] !== st) return rush ? signInHelp(env, rush, "MR-01") : html("<p>Login failed (invalid state).</p>", 400);
   const ret = safeReturn(env, new TextDecoder().decode(b64u.dec(val.split("|")[1])));
   const intent = val.split("|")[2] || "", certmail = intent[0] === "C";
+  if (!appleFlowMatches(m[2], val.split("|")[3], intent)) return html("<p>Sign-in expired. Please start again.</p>",400);
+  if (m[2] === "apple" && (url.searchParams.has("error") || url.searchParams.getAll("code").length !== 1 ||
+    url.searchParams.getAll("state").length !== 1)) return back(ret,"signin","cancel");
   // Zusatzschritt: jeder Fehler fuehrt zur Testseite zurueck (nie zu einer Anmeldung); abgebrochen beim Anbieter -> certmail=cancel
   const bad = (msg) => {
     if (rush) return signInHelp(env, rush, !code && /^(user_cancelled_login|user_cancelled_authorize|access_denied)$/.test(url.searchParams.get("error")) ? "MR-02" : "MR-03");
     return certmail ? back(ret, "certmail", code ? "error" : "cancel") : html(`<p>${msg}</p>`, 400);
   };
   if (!code || (rush && url.searchParams.has("error"))) return bad("Login failed (missing data). Please try again.");
-  // A transient outage is recoverable from the game. Never resend a code.
-  const providerFetch = (url, init) => rush ? fetch(url, init).catch(() => null) : fetch(url, init);
-  const tr = await providerFetch(P.token, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", ...(P.tokenHeaders || {}) },
-    body: new URLSearchParams({ code, client_id: P.id(env), client_secret: P.secret(env), redirect_uri: redirect, grant_type: "authorization_code" }) });
-  if (!tr?.ok) return bad("Login failed (token).");
-  const tok = await tr.json().catch(() => ({}));
-  if (!tok || !tok.access_token) return bad("Login failed (token).");   // GitHub meldet Fehler mit Status 200 und {error}
-  const ir = await providerFetch(P.info, { headers: { authorization: `Bearer ${tok.access_token}`, ...(P.infoHeaders || {}) } });
-  if (!ir?.ok) return bad("Login failed (profile).");
-  const raw = await ir.json().catch(() => null);
-  const info = P.profile ? P.profile(raw) : { sub: raw && raw.sub ? String(raw.sub) : "", name: raw && (raw.name || raw.given_name) };
+  // Check the signed link intention before exchanging a code, including
+  // the browser session that initiated it. Keep the second check at commit.
+  async function linkingSession() {
+    const sess = await readSessionInfo(env, request), [uid, at, hash] = intent.slice(1).split(".");
+    return intent[0] === "L" && sess && sess.uid === +uid && now() - +at <= MERGE_WINDOW &&
+      (await sha256hex(sess.raw)).slice(0, 32) === hash ? sess : null;
+  }
+  let info, tok, raw;
+  if (m[2] === "apple") {
+    if (intent && !await linkingSession()) return html("<p>Linking expired. Sign in and try again.</p>", 400);
+    try { info = await appleLogin(env, code, st, redirect); }
+    catch { return back(ret,"signin","failed"); }
+  } else {
+    // A transient outage is recoverable from the game. Never resend a code.
+    const providerFetch = (url, init) => rush ? fetch(url, init).catch(() => null) : fetch(url, init);
+    const tr = await providerFetch(P.token, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", ...(P.tokenHeaders || {}) },
+      body: new URLSearchParams({ code, client_id: P.id(env), client_secret: P.secret(env), redirect_uri: redirect, grant_type: "authorization_code" }) });
+    if (!tr?.ok) return bad("Login failed (token).");
+    tok = await tr.json().catch(() => ({}));
+    if (!tok || !tok.access_token) return bad("Login failed (token).");   // GitHub meldet Fehler mit Status 200 und {error}
+    const ir = await providerFetch(P.info, { headers: { authorization: `Bearer ${tok.access_token}`, ...(P.infoHeaders || {}) } });
+    if (!ir?.ok) return bad("Login failed (profile).");
+    raw = await ir.json().catch(() => null);
+    info = P.profile ? P.profile(raw) : { sub: raw && raw.sub ? String(raw.sub) : "", name: raw && (raw.name || raw.given_name) };
+  }
   if (!info.sub) return bad("Login failed.");
   if (certmail) {   // nur die bestaetigte E-Mail fuers Zertifikat; kein Login-Wechsel, kein Verknuepfen, keine Kontoerstellung (learnquiz.js certMailCallback)
     const r = await certMailCallback(env, request, { provider: m[2], sub: info.sub, raw, tok, intent, clientId: P.id(env), infoHeaders: P.infoHeaders });
     return back(ret, "certmail", r);
   }
   if (intent) {   // #279: weitere Anmeldung an das angemeldete Konto haengen; state ist an genau diese Sitzung gebunden (Hash), max. 10 Minuten
-    const sess = await readSessionInfo(env, request), [lu, lt, lh] = intent.slice(1).split(".");
-    const ok = intent[0] === "L" && sess && sess.uid === +lu && now() - +lt <= MERGE_WINDOW && (await sha256hex(sess.raw)).slice(0, 32) === lh;
-    const cur = ok ? await me(env, sess.uid) : null;
+    const sess = await linkingSession();
+    const cur = sess ? await me(env, sess.uid) : null;
     if (!cur) return html("<p>Linking failed (session expired). Please sign in and try again.</p>", 400);
     const r = await linkIdentity(env, cur, m[2], info.sub);
+    if (info.grant && ["ok","already","merge"].includes(r.status)) await rememberApple(env, info.grant);
     const target = new URL(ret); target.searchParams.set("link", r.status);
-    const lh2 = new Headers({ location: target.href });
+    const lh2 = new Headers({ location: target.href, "cache-control":"no-store", "referrer-policy":"no-referrer" });
     lh2.append("set-cookie", cookie("m365o", "", 0));
     if (r.status === "merge") lh2.append("set-cookie", cookie("m365m", await mergeProof(env, cur.id, r.source), MERGE_WINDOW));
     return new Response(null, { status: 302, headers: lh2 });
   }
-  const u = await upsertUser(env, m[2], info.sub, info.name || "User");
+  const u = await upsertUser(env, m[2], info.sub, info.name || (m[2] === "apple" ? "" : "User"));
   if (u.banned) return html("<p>This account is blocked.</p>", 403);
+  if (info.grant) await rememberApple(env, info.grant);
   const handoff = await mobileRedirect(env, ret, u.id, m[2]);
   if (handoff) return handoff;
   const h = new Headers({ location: ret, "cache-control": "private, no-store", "referrer-policy": "no-referrer" });
@@ -337,6 +364,7 @@ async function auth(env, request, url, path) {
 
 async function deleteAccount(env, id) {
   const db = env.DB;
+  const appleRevoked = await removeAppleForUser(env, id);
   await db.batch([
     db.prepare("DELETE FROM entity_claim_review WHERE eid IN (SELECT eid FROM entity_claims WHERE user_id=?)").bind(id),
     db.prepare("DELETE FROM entity_claim_mail WHERE claim_user=?").bind(id),
@@ -366,6 +394,7 @@ async function deleteAccount(env, id) {
   await deleteUserLinkedin(db, id);   // LinkedIn-Zugang dieses Admins (verschluesselte Tokens) und "veroeffentlicht von"
   await deleteUserInvites(env, id);   // Einlader: beide Seiten (eingeladen und Einlader samt eigenem Kuerzel in ref)
   await invalidateProfileExport(db);   // K45: nicht erst nach dem naechsten Cron (deleteUserData markiert zudem die Suchtreffer)
+  return appleRevoked;
 }
 
 const me = memberOf;   // util.js: dieselbe Rollen-Ermittlung auch fuer Cron-Laeufe (Kurzposts)
@@ -464,9 +493,10 @@ async function api(env, request, url, path, asUser, ctx) {
     if (method === "DELETE") {   // Konto + alle eigenen Daten loeschen (DSGVO), auch frueher zusammengefuehrte (stillgelegte) Konten
       // rekursiv: auch Ketten R -> S -> T aus der Zeit vor dem Abflachen in mergeStatements
       const merged = (await db.prepare("WITH RECURSIVE m(id) AS (SELECT id FROM users WHERE merged_into=? UNION SELECT u.id FROM users u JOIN m ON u.merged_into=m.id) SELECT id FROM m").bind(user.id).all().catch(() => ({ results: [] }))).results || [];
-      for (const x of merged) await deleteAccount(env, x.id);
-      await deleteAccount(env, user.id);
-      return J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
+      let revoked = true;
+      for (const x of merged) if (!await deleteAccount(env, x.id)) revoked = false;
+      if (!await deleteAccount(env, user.id)) revoked = false;
+      return J({ ok: true, ...(!revoked ? { apple_manual_revoke: true } : {}) }, 200, { "set-cookie": cookie("m365s", "", 0) });
     }
   }
   if (path === "/api/logout" && method === "POST") {

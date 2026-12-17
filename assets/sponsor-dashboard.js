@@ -262,7 +262,7 @@
       (data.providers || []).forEach(function (provider) {
         var link = new URL("/auth/login/" + provider, C.api);
         link.searchParams.set("return", location.href);
-        actions.appendChild(node("a", { class: "btn", href: link.href, text: text("signin") + " · " + provider }));
+        actions.appendChild(node("a", { class: "btn", href: link.href, text: text("signin") + " · " + (provider === "apple" ? "Apple" : provider) }));
       });
       if (!actions.childNodes.length) {
         actions.appendChild(node("a", { class: "btn", href: C.base + "/" + (C.lang === "en" ? "" : C.lang + "/") + "community/", text: text("signin") }));

@@ -10,7 +10,7 @@
   var D;
   try { D = JSON.parse(dataEl.textContent); } catch (e) { return; }
   var T = C.t || {}, Q = {}, G = {}, ST = null, first = true;
-  var NAMES = { linkedin: "LinkedIn", microsoft: "Microsoft", google: "Google", github: "GitHub" };
+  var NAMES = { linkedin: "LinkedIn", microsoft: "Microsoft", google: "Google", github: "GitHub", apple: "Apple" };
   var RES_KEY = "lqres:" + C.path, NAME_KEY = "lqname:" + C.path;   // Ergebnis und Name ueberstehen den Zusatzschritt (sessionStorage)
   var CM = (function () {   // Rueckkehr aus dem Zusatzschritt: Status lesen und aus der Adresse entfernen
     var u = new URL(location.href), v = u.searchParams.get("certmail");
@@ -86,7 +86,7 @@
     api("/api/providers").then(function (r) {
       var pv = (r.j && r.j.providers) || ["linkedin", "microsoft", "google"];
       if (!Array.isArray(pv)) pv = Object.keys(pv);
-      ["linkedin", "microsoft", "google", "github"].forEach(function (p) {
+      ["linkedin", "microsoft", "google", "github", "apple"].forEach(function (p) {
         if (pv.indexOf(p) < 0) return;
         btns.appendChild(h("a", { class: "btn" + (btns.children.length ? "" : " main"), rel: "nofollow", href: C.api + "/auth/login/" + p + "?return=" + ret, text: t("q_signin") + " " + names[p] }));
       });
@@ -243,7 +243,7 @@
     var parts = t("q_consent").split("{link}"), err = h("p", { class: "lq-err", role: "alert" });
     var label = h("label", { class: "lq-chk", for: "lq-ok" }, [ok, h("span", {}, [parts[0], h("a", { href: C.privacy, target: "_blank", rel: "noopener", text: t("q_privacy") }), parts[1] || ""])]);
     var btn = h("button", { type: "submit", class: "btn main", text: t("q_cert_btn") });
-    var has = !!(ST && ST.email_masked), pv = (ST && Array.isArray(ST.providers) ? ST.providers : []).filter(function (p) { return NAMES[p]; });
+    var has = !!(ST && ST.email_masked), pv = (ST && Array.isArray(ST.providers) ? ST.providers : []).filter(function (p) { return p !== "apple" && NAMES[p]; });
     // Empfaenger: maskierte Adresse der Anmeldung mit Quelle, sonst Knoepfe fuer den Zusatzschritt
     var mail = h("div", { class: "lq-mail", id: "lq-mail" });
     if (has) mail.appendChild(h("p", { class: "lq-to", text: t("q_mail_to", { email: ST.email_masked, src: NAMES[ST.email_src] || t("q_mail_src_account") }) }));

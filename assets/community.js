@@ -80,7 +80,18 @@
   }
   /* keep: statischer Kasten der Community-Seite - Knoepfe nicht entfernen (der Kasten wuerde schrumpfen und alles darunter verschieben),
      sondern nur abschalten, damit sie nicht auf die Seite "Login not configured" (503) fuehren */
-  function pruneLogin(box, keep){var P=window.__m365p=window.__m365p||fetch(API+"/api/providers").then(function(r){return r.json()}).catch(function(){return null});P.then(function(j){if(!j||!j.providers)return;[].slice.call(box.querySelectorAll("a[href*=\"/auth/login/\"]")).forEach(function(a){var m=/login\/(\w+)/.exec(a.href);if(m&&j.providers.indexOf(m[1])<0){if(keep){a.removeAttribute("href");a.setAttribute("aria-disabled","true");}else a.remove()}})})}
+  function appleAccess(box) {
+    var row = box.querySelector(".btns");
+    if (!row || row.querySelector('a[href*="/auth/login/apple"]')) return;
+    var action = T.signin_apple || "Continue with Apple";
+    row.classList.add("c-provider-grid");
+    row.appendChild(h("a", { class:"btn", href:API + "/auth/login/apple?return=" + loginRet(), rel:"nofollow", text:action }));
+  }
+  function appleRevokeHint(r) {
+    if (!(r && r.j && r.j.apple_manual_revoke)) return;
+    window.alert(T.apple_revoke_manual || "Check the M365.FM authorization at account.apple.com.");
+  }
+  function pruneLogin(box, keep){var P=window.__m365p=window.__m365p||fetch(API+"/api/providers").then(function(r){return r.json()}).catch(function(){return null});P.then(function(j){if(!j||!j.providers)return;if(j.providers.indexOf("apple")>=0)appleAccess(box);[].slice.call(box.querySelectorAll("a[href*=\"/auth/login/\"]")).forEach(function(a){var m=/login\/(\w+)/.exec(a.href);if(m&&j.providers.indexOf(m[1])<0){if(keep){a.removeAttribute("href");a.setAttribute("aria-disabled","true");}else a.remove()}})})}
   function loginRet() { return encodeURIComponent(location.href.split("#")[0]); }
   function loginBox() {
     var ret = loginRet();
@@ -246,7 +257,7 @@
     return box;
   }
   /* ---------- Anmeldungen (#279): weitere Anbieter verknuepfen, entfernen, doppelte Konten zusammenfuehren ---------- */
-  var PNAME = { google: "Google", microsoft: "Microsoft", linkedin: "LinkedIn", github: "GitHub" };
+  var PNAME = { google: "Google", microsoft: "Microsoft", linkedin: "LinkedIn", github: "GitHub", apple: "Apple" };
   function signinsCard() {
     var box = h("section", { class: "ccard cids", id: "c-signins" }), list = h("ul", { class: "cids-list" }), add = h("div", { class: "btns" }),
       msg = h("p", { class: "cmsg", role: "status", "aria-live": "polite" }), mg = h("div"), U = new URL(location.href), st = U.searchParams.get("link");
@@ -268,7 +279,7 @@
         ids.forEach(function (i) {
           var rm = h("button", { type: "button", class: "btn", text: tt("ids_remove"), "aria-label": tt("ids_remove") + " – " + pn(i.provider), onclick: function () {
             if (!confirm(tt("ids_remove_q").replace("{p}", pn(i.provider)))) return;
-            api("/api/me/identities/" + i.id, { method: "DELETE" }).then(function (r) { if (needFresh(r)) return; msg.textContent = r.s === 200 ? "✓ " + tt("saved") : r.s === 429 ? tt("ids_rate") : r.j && r.j.error === "last" ? tt("ids_last") : tt("error"); load(); });
+            api("/api/me/identities/" + i.id, { method: "DELETE" }).then(function (r) { if (needFresh(r)) return; appleRevokeHint(r); msg.textContent = r.s === 200 ? "✓ " + tt("saved") : r.s === 429 ? tt("ids_rate") : r.j && r.j.error === "last" ? tt("ids_last") : tt("error"); load(); });
           } });
           if (ids.length < 2) rm.disabled = true;
           list.appendChild(h("li", {}, [h("b", { text: pn(i.provider) }), h("span", { class: "cmut", text: tt("ids_since").replace("{d}", date(i.created)) }), rm]));
@@ -382,7 +393,7 @@
           h("label", { text: tt("nm_label") }), mode, nlab, name, h("p", { class: "cmut", text: tt("nm_hint") }),
           h("div", { class: "btns" }, [h("button", { type: "button", class: "btn main", text: tt("save"), onclick: function () { api("/api/me", { method: "POST", body: { name: name.value, name_mode: mode.value, lang: LANG } }).then(function (r) { ok.textContent = r.s === 200 ? "✓ " + tt("saved") : tt("error"); }); } }),
             h("button", { type: "button", class: "btn", text: tt("signout"), onclick: function () { authHint(false); api("/api/logout", { method: "POST" }).then(function () { location.reload(); }); } }), ok]),
-          h("details", { class: "cdel" }, [h("summary", { text: tt("delete_account") }), h("p", { class: "cmut", text: tt("delete_account_d") }), h("p", { class: "cmut" }, [h("a", { href: (document.documentElement.lang || "en").slice(0, 2) === "de" ? "/nutzungsbedingungen/" : "/terms/", text: ((document.documentElement.lang || "en").slice(0, 2) === "de" ? "Community-Bedingungen" : "Community terms") + (C.terms ? "" : ((document.documentElement.lang || "en").slice(0, 2) === "de" ? " (Entwurf)" : " (draft)")) })]), h("button", { type: "button", class: "btn", text: tt("delete_account_btn"), onclick: function () { if (confirm(tt("delete_account_d"))) api("/api/me", { method: "DELETE" }).then(function () { authHint(false); location.reload(); }); } })])]));
+          h("details", { class: "cdel" }, [h("summary", { text: tt("delete_account") }), h("p", { class: "cmut", text: tt("delete_account_d") }), h("p", { class: "cmut" }, [h("a", { href: (document.documentElement.lang || "en").slice(0, 2) === "de" ? "/nutzungsbedingungen/" : "/terms/", text: ((document.documentElement.lang || "en").slice(0, 2) === "de" ? "Community-Bedingungen" : "Community terms") + (C.terms ? "" : ((document.documentElement.lang || "en").slice(0, 2) === "de" ? " (Entwurf)" : " (draft)")) })]), h("button", { type: "button", class: "btn", text: tt("delete_account_btn"), onclick: function () { if (confirm(tt("delete_account_d"))) api("/api/me", { method: "DELETE" }).then(function (r) { if (r.s !== 200) { window.alert(tt("error")); return; } appleRevokeHint(r); authHint(false); location.reload(); }); } })])]));
         root.appendChild(signinsCard());
         root.appendChild(inviteCard());
       }

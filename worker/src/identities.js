@@ -3,6 +3,7 @@
 // kein Abgleich ueber E-Mail; Zusammenfuehren nur mit frischem Nachweis beider Konten in derselben Sitzung (< 10 Min);
 // gesperrte Konten werden nicht zusammengefuehrt; Rollen (admin, editor) des Quellkontos werden nie uebertragen.
 import { cookie, sign, verify, rateLimit, audit, readSessionInfo } from "./util.js";
+import { removeApple } from "./apple_login.js";
 import { evalBadges } from "./badges.js";
 import { BIZ_MAX } from "./claimverify.js";
 import { ATTEMPT_TTL } from "./learnquiz.js";
@@ -312,8 +313,9 @@ export async function handleIdentities(env, request, url, path, user, J, viaToke
       ops.push(db.prepare("UPDATE users SET provider=?,sub=? WHERE id=?").bind(next.provider, next.sub, user.id));
     }
     await db.batch(ops);
+    const manual = row.provider === "apple" && !await removeApple(env,row.sub);
     await audit(db, user.id, "identity-unlink", row.provider);
-    return J({ ok: true });
+    return J({ ok: true, ...(manual ? { apple_manual_revoke: true } : {}) });
   }
   if (path === "/api/me/merge") {
     const sess = await readSessionInfo(env, request), proof = await readMergeProof(env, request, user.id);

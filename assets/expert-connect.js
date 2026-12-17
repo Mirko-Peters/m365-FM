@@ -92,7 +92,7 @@
     api("/api/providers").then(function (r) {
       (r.j.providers || []).forEach(function (p) {
         var u = new URL("/auth/login/" + p, C.api); u.searchParams.set("return", location.href);
-        row.appendChild(el("a", { class: "btn", href: u.href, text: T.signin + " · " + p }));
+        row.appendChild(el("a", { class: "btn", href: u.href, text: T.signin + " · " + (p === "apple" ? "Apple" : p) }));
       });
       if (!row.childNodes.length) row.appendChild(el("a", { class: "btn main", href: C.base + (C.lang === "en" ? "" : "/" + C.lang) + "/community/", text: T.signin }));
     });
