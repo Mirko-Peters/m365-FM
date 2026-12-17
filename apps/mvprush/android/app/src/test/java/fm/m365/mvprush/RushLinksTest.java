@@ -130,6 +130,21 @@ public final class RushLinksTest {
   }
 
   @Test
+  public void retryOnlyPublicNavigationAfterTransientFailure() {
+    String play = RushLinks.SITE + "/de/play/#youtube";
+    for (int status : new int[] {-2, -6, -7, -8, 502, 503, 504}) {
+      assertTrue(RushLinks.retryable(play, "GET", status));
+      assertTrue(RushLinks.retryable(RushLinks.SITE + "/cards/azure/", "GET", status));
+      assertFalse(RushLinks.retryable(play, "POST", status));
+      assertFalse(RushLinks.retryable(RushLinks.SITE + "/visit/treff", "GET", status));
+      assertFalse(RushLinks.retryable(RushLinks.SITE + "/play/?unknown=1", "GET", status));
+      assertFalse(RushLinks.retryable(RushLinks.API + "/auth/login/google", "GET", status));
+    }
+    for (int status : new int[] {-11, -12, 400, 401, 403, 404, 429})
+      assertFalse(RushLinks.retryable(play, "GET", status));
+  }
+
+  @Test
   public void sendOnlyTheScopedCookie() {
     String cookie =
         "__Host-mvp-app=49.2630000012.linkedin." + "A".repeat(16) + "." + "b".repeat(43);

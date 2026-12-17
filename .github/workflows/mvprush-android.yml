@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
-          image="system-images;android-35;google_apis;x86_64"
+          image="system-images;android-34;google_apis;x86_64"
           test -c /dev/kvm
           if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
           sdkmanager --install emulator "$image" </dev/null > "$RUNNER_TEMP/sdk.log"
@@ -41,7 +41,7 @@ jobs:
           echo no | avdmanager create avd --force -n rush --package "$image" --device pixel_6 --path "$ANDROID_AVD_HOME/rush.avd"
           test -f "$ANDROID_AVD_HOME/rush.avd/config.ini"
           if ! test -s "$ANDROID_AVD_HOME/rush.ini"; then
-            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/rush.avd" > "$ANDROID_AVD_HOME/rush.ini"
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$ANDROID_AVD_HOME/rush.avd" > "$ANDROID_AVD_HOME/rush.ini"
           fi
           avdmanager list avd | head -15
           adb start-server
@@ -49,7 +49,7 @@ jobs:
           emulator="$ANDROID_HOME/emulator/emulator"
           "$emulator" -list-avds
           "$emulator" -accel-check
-          "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          "$emulator" -port 5554 -avd rush -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader -feature -Vulkan -cores 2 -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           trap 'adb emu kill || true' EXIT
           ready=false
@@ -62,12 +62,14 @@ jobs:
             grep -Eiv 'key|auth|token|Bearer|private' "$RUNNER_TEMP/emulator.log" | tail -26 || true
             exit 1
           fi
-          adb shell wm size 720x1600
-          adb shell wm density 300
           adb shell input keyevent 82
           adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
           adb install app/build/outputs/apk/preview/debug/app-preview-debug.apk
-          python3 ../tests/AndroidScreen.py
+          if ! python3 ../tests/AndroidScreen.py; then
+            adb logcat -d -s MvpRushScreen:I | grep -Eo 'Main frame status -?[0-9]+' | tail -10 || true
+            grep -Ei 'error|fail|unsupported|fatal|panic|segmentation' "$RUNNER_TEMP/emulator.log" | grep -Eiv 'key|auth|token|Bearer|private' | tail -12 || true
+            exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

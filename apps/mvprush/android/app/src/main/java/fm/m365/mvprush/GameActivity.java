@@ -6,9 +6,12 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.webkit.CookieManager;
@@ -46,6 +49,8 @@ public final class GameActivity extends ComponentActivity {
   private ProgressBar spinner;
   private PushCenter push;
   private boolean failed, sharing;
+  private boolean retried;
+  private int generation;
   private String pending, contact, current, lastLanguage;
   private long started;
   final ExecutorService queue = Executors.newSingleThreadExecutor();
@@ -124,7 +129,9 @@ public final class GameActivity extends ComponentActivity {
               w.stopLoading();
               return;
             }
+            if (!url.equals(current)) retried = false;
             current = url;
+            generation++;
             failed = false;
             lastLanguage = RushLinks.gameLanguage(url, lastLanguage);
             getPreferences(MODE_PRIVATE).edit().putString("locale", lastLanguage).apply();
@@ -132,18 +139,19 @@ public final class GameActivity extends ComponentActivity {
 
           @Override
           public void onReceivedError(WebView w, WebResourceRequest r, WebResourceError e) {
-            if (r.isForMainFrame()) offline();
+            if (r.isForMainFrame()) failure(r, e.getErrorCode());
           }
 
           @Override
           public void onReceivedHttpError(
               WebView w, WebResourceRequest r, WebResourceResponse response) {
-            if (r.isForMainFrame()) offline();
+            if (r.isForMainFrame()) failure(r, response.getStatusCode());
           }
 
           @Override
           public void onPageFinished(WebView w, String url) {
             if (!RushLinks.inside(url) || failed) return;
+            retried = false;
             cover.setVisibility(View.GONE);
             if (RushApi.session() == null) push.sessionCleared();
             else push.resume();
@@ -172,20 +180,38 @@ public final class GameActivity extends ComponentActivity {
     cover.setPadding(dp(20), dp(10), dp(20), dp(10));
     ImageView mark = new ImageView(this);
     mark.setImageResource(R.drawable.rush_mark);
+    GradientDrawable plate = new GradientDrawable();
+    plate.setCornerRadius(dp(26));
+    plate.setColor(NAVY);
+    mark.setBackground(plate);
+    mark.setClipToOutline(true);
     mark.setContentDescription(getString(R.string.app_name));
     cover.addView(mark, dp(126), dp(126));
     spinner = new ProgressBar(this);
-    cover.addView(spinner, dp(34), dp(34));
+    LinearLayout.LayoutParams progress = new LinearLayout.LayoutParams(dp(34), dp(34));
+    progress.topMargin = dp(18);
+    cover.addView(spinner, progress);
     error = new TextView(this);
     error.setTextColor(Color.WHITE);
     error.setGravity(Gravity.CENTER);
-    error.setTextSize(17);
+    error.setTextSize(18);
+    error.setTypeface(Typeface.DEFAULT_BOLD);
+    error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+    error.setMaxWidth(dp(318));
     error.setText(R.string.offline);
-    error.setPadding(0, dp(10), 0, dp(20));
+    error.setPadding(0, dp(18), 0, dp(22));
     cover.addView(error);
     retry = new Button(this);
     retry.setText(R.string.retry);
-    retry.setBackgroundColor(SUN);
+    retry.setAllCaps(false);
+    retry.setTextSize(17);
+    retry.setTypeface(Typeface.DEFAULT_BOLD);
+    GradientDrawable button = new GradientDrawable();
+    button.setColor(SUN);
+    button.setCornerRadius(dp(26));
+    retry.setBackground(
+        new android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(0x446876bc), button, null));
     retry.setTextColor(NAVY);
     retry.setOnClickListener(v -> load(current));
     cover.addView(retry, dp(224), dp(52));
@@ -200,6 +226,29 @@ public final class GameActivity extends ComponentActivity {
     cover.setVisibility(View.VISIBLE);
   }
 
+  private void failure(WebResourceRequest request, int code) {
+    if (failed
+        || current == null
+        || !request.getUrl().toString().equals(current.split("#", 2)[0])
+            && !request.getUrl().toString().equals(current)) return;
+    if (BuildConfig.DEBUG) Log.i("MvpRushScreen", "Main frame status " + code);
+    // Retry an idempotent public page once after the network comes up.
+    // Never replay OAuth, a form submission, or a reward redirect.
+    if (!retried && RushLinks.retryable(current, request.getMethod(), code)) {
+      failed = true;
+      retried = true;
+      waiting();
+      final int attempt = generation;
+      web.postDelayed(
+          () -> {
+            if (alive() && generation == attempt && failed) web.loadUrl(current);
+          },
+          1750);
+      return;
+    }
+    offline();
+  }
+
   private void offline() {
     failed = true;
     spinner.setVisibility(View.GONE);
@@ -209,6 +258,8 @@ public final class GameActivity extends ComponentActivity {
   }
 
   private void load(String url) {
+    generation++;
+    retried = false;
     current = RushLinks.inside(url) ? url : RushLinks.play(lastLanguage);
     waiting();
     web.loadUrl(current);

@@ -104,6 +104,19 @@ final class RushLinks {
     return link;
   }
 
+  static boolean retryable(String raw, String method, int status) {
+    if (!"GET".equals(method) || raw == null || !raw.equals(website(raw))) return false;
+    // WebViewClient reports host lookup, connect, network I/O and timeout
+    // failures as -2, -6, -7, -8. Certificate errors must fail immediately.
+    return status == -2
+        || status == -6
+        || status == -7
+        || status == -8
+        || status == 502
+        || status == 503
+        || status == 504;
+  }
+
   static String provider(String raw) {
     Matcher m = LOGIN.matcher(raw == null ? "" : raw);
     return m.matches() && web(raw) ? m.group(1) : null;
