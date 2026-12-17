@@ -10,7 +10,7 @@ async function sample() {
   const { DatabaseSync } = await import("node:sqlite");
   const raw = new DatabaseSync(":memory:");
   raw.exec("PRAGMA foreign_keys=ON; CREATE TABLE users(id INTEGER PRIMARY KEY,name TEXT,banned INTEGER DEFAULT 0); INSERT INTO users(id,name) VALUES(1,'Mein <Profil>'),(2,'Andere Person');");
-  raw.exec(readFileSync(new URL("../migrations/20261217_factory_legends.sql", import.meta.url), "utf8"));
+  raw.exec(readFileSync(new URL("../migrations/0063_factory_legends.sql", import.meta.url), "utf8"));
   const env = {
     API: issuer, SESSION_SECRET: randomToken(),
     DB: { prepare: sql => ({ bind: (...args) => ({ first: async () => raw.prepare(sql).get(...args) }) }) }

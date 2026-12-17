@@ -39,6 +39,7 @@ export function stagingEnv(env) {
 
 // Gesperrte Hosts: Dienste, die senden, schreiben, Geld oder Kontingent kosten. Eintrag "*.x.y" = x.y und alle Subdomains.
 export const BLOCKED_HOSTS = [
+  "factorylegends.com", "factorylegends.app",                            // Anmelderücksprung nur in der produktiven Community
   "api.resend.com",                                                       // Mail
   "api.anthropic.com", "gateway.ai.cloudflare.com",                       // KI
   "api.spreaker.com",                                                     // Spreaker
