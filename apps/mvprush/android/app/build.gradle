@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+def hasPush = file('google-services.json').isFile()
+if (hasPush) apply plugin: 'com.google.gms.google-services'
+
+android {
+    namespace 'fm.m365.mvprush'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'fm.m365.mvprush'
+        minSdk 26
+        targetSdk 36
+        versionCode 13
+        versionName '0.13.0'
+        buildConfigField 'boolean', 'HAS_FCM', hasPush ? 'true' : 'false'
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions += 'transport'
+    productFlavors {
+        if (hasPush) {
+            push { dimension 'transport' }
+        } else {
+            preview { dimension 'transport' }
+        }
+    }
+    testOptions { unitTests.returnDefaultValues = false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.browser:browser:1.9.0'
+    implementation 'androidx.activity:activity:1.11.0'
+    testImplementation 'junit:junit:4.13.2'
+    if (hasPush) {
+        implementation platform('com.google.firebase:firebase-bom:35.3.0')
+        implementation 'com.google.firebase:firebase-messaging'
+        implementation 'com.google.firebase:firebase-installations'
+    }
+}
