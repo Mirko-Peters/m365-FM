@@ -1,3 +1,4 @@
+import {afterPurchase} from './arsenal.js';
 import {TOPICS,T,SHOP_PACKS,odds} from './world.js';
 import {tr} from './lang.js';
 import {icon as I} from './icons.js';
@@ -47,7 +48,7 @@ export function packShop(s,tier=0){
 }
 export function packDetails(s,id,tier=0){
  const t=T[id],o=SHOP_PACKS[tier],total=o.price;
- const can=!s.inbox.length&&!s.pack&&!s.battle&&!s.room&&!s.report&&s.credits>=total;
+ const can=s.starter&&!s.inbox.length&&!s.pack&&!s.battle&&!s.room&&!s.report&&s.credits>=total;
  return `<div class="purchase">
    <div class="detail-foil">${wrap(t,tier)}</div>
    <div class="purchase-info"><div class="purchase-kind">${quality(tier)} · ${o.count} <span>Karten</span></div>
@@ -58,7 +59,7 @@ export function packDetails(s,id,tier=0){
    ${conditions(s,o)}
    <div class="purchase-action">
     ${!s.starter?btn('nav','Starter wählen','btn primary','game'):btn('buyPack','<span>Kaufen</span> · '+coin(total),'btn primary',id,can?'':'disabled')}
-    ${s.starter&&s.credits<total?'<small>Dir fehlen noch Credits. Spiele ein Duell.</small>':s.inbox.length||s.pack?btn('nav','Zum Booster','small-link','game'):'<span>'+coin(s.credits,18)+'</span>'}
+    ${s.inbox.length||s.pack?btn('nav','Zum Booster','small-link','game'):afterPurchase(s,total)}
    </div>
   </div>`;
 }

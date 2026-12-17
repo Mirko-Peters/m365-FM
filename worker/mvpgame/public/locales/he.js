@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "פרס הגביע טרם זמין או כבר נאסף.",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "בחרו שלושה קלפים שונים משלכם והשתמשו בכל פעולה קבועה לכל היותר פעם אחת.",
   "Du scheidest aus dem laufenden Monatspokal aus.": "תצאו מגביע החודש הנוכחי.",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "בגביע החודשי היריב רואה את שם החברה ואת המהלכים שלכם לאחר פרסום התוצאה. נתוני הטורניר נשמרים עד סוף החודש הבא."
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "בגביע החודשי היריב רואה את שם החברה ואת המהלכים שלכם לאחר פרסום התוצאה. נתוני הטורניר נשמרים עד סוף החודש הבא.",
+  "Jetzt bezahlbar": "בתקציב שלך",
+  "Nach dem Kauf": "לאחר הרכישה",
+  "Dir fehlen": "חסרים לך"
 };

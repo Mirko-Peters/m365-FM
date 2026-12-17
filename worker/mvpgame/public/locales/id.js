@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "Hadiah belum tersedia atau sudah diambil.",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "Pilih tiga kartu berbeda milikmu dan pakai tiap aksi permanen maksimal sekali.",
   "Du scheidest aus dem laufenden Monatspokal aus.": "Kamu akan keluar dari piala bulan ini.",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Lawan piala bulanan melihat nama perusahaan dan langkahmu setelah hasil keluar. Data turnamen disimpan hingga akhir bulan berikutnya."
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Lawan piala bulanan melihat nama perusahaan dan langkahmu setelah hasil keluar. Data turnamen disimpan hingga akhir bulan berikutnya.",
+  "Jetzt bezahlbar": "Sesuai anggaran",
+  "Nach dem Kauf": "Setelah pembelian",
+  "Dir fehlen": "Masih kurang"
 };

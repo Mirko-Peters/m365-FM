@@ -117,3 +117,39 @@ test('All game manifests use one installed app ID. Push clicks only go to the lo
  handlers.notificationclick({notification:{close(){},data:{path:'//untrusted.invalid/'}},waitUntil});
  await task;assert.equal(opened,'https://mvprush.m365.fm/play/');
 });
+
+test('First play does not register a worker. Explicit consent enables push and a later visit reuses its registration.',async t=>{
+ const calls=[];
+ let granted=false,existing=false;
+ const sub={endpoint,toJSON:()=>({endpoint}),unsubscribe:async()=>{existing=false;}};
+ const reg={active:{},pushManager:{
+   subscribe:async()=>{existing=true;calls.push('subscribe');return sub;},
+   getSubscription:async()=>existing?sub:null
+ }};
+ const mock={
+   navigator:{userAgent:'browser',serviceWorker:{
+     addEventListener(){},getRegistration:async()=>{calls.push('lookup');return reg;},
+     register:async path=>{calls.push(path);return reg;},ready:Promise.resolve(reg)
+   }},
+   window:{PushManager:{}},isSecureContext:true,
+   Notification:{get permission(){return granted?'granted':'default';},
+     async requestPermission(){calls.push('prompt');granted=true;return 'granted';}}
+ };
+ for(const [name,value] of Object.entries(mock)){
+  const prior=Object.getOwnPropertyDescriptor(globalThis,name);
+  Object.defineProperty(globalThis,name,{value,configurable:true});
+  t.after(()=>{if(prior)Object.defineProperty(globalThis,name,prior);else delete globalThis[name];});
+ }
+ const first=await import('../mvpgame/public/reminders.js?first');
+ const state={pushKey:'AQ'};
+ const request=async a=>{calls.push(a.type);return {notifications:{turns:true,daily:false}};};
+ first.startReminders(state,request,()=>{},()=>{});
+ assert.deepEqual(calls,[]);
+ await first.toggleReminder('turns',request,()=>{},e=>{throw e;});
+ assert.deepEqual(calls,['prompt','/sw.js','subscribe','pushSave']);
+ const next=await import('../mvpgame/public/reminders.js?returning');
+ await new Promise(resolve=>next.startReminders(state,request,resolve,()=>{}));
+ assert.deepEqual(calls.slice(4),['lookup','pushStatus']);
+ assert.equal(next.pushEndpoint(),endpoint);
+ await next.forget();assert.equal(existing,false);
+});

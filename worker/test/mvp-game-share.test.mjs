@@ -6,6 +6,7 @@ import {catalog,STAFF} from '../mvpgame/public/world.js';
 import {GEAR} from '../mvpgame/public/products.js';
 import {SPECIALS,NETWORK,MIRKO} from '../mvpgame/public/specials.js';
 import {COLLECTIBLES} from '../mvpgame/public/collectibles.js';
+import {affordable,ask,bounds,shopTarget} from '../mvpgame/public/market.js';
 import {ACTIONS} from '../mvpgame/public/tactics.js';
 import {JUNK} from '../mvpgame/public/junk.js';
 import {LANGS,home} from '../mvpgame/public/lang.js';
@@ -41,6 +42,13 @@ test('Every card, tool, action, training and event has a unique post URL and a v
  for(const id of types){
    const card=printInfo(db,id,k=>k,false);
    assert.ok(card&&card.id===id&&card.name&&card.kind&&card.serial&&card.rule&&card.info,id);
+   const destination=shopTarget(new URL(card.cta,site).hash);
+   if(ACTIONS[id]||GEAR[id]){
+     assert.ok(card.sale);
+     assert.equal(destination.id,id);
+     assert.equal(destination.tab,ACTIONS[id]?.kind||'gear');
+     assert.equal(destination.modal,ACTIONS[id]?'effect':'item');
+   }else assert.equal(destination,null,id);
    const url=cardURL(id,'de');
    assert.equal(socialRoute(new URL(url).pathname).id,id);
    assert.equal(new URL(linkedin(url)).searchParams.get('url'),url);
@@ -110,4 +118,36 @@ test('Public challenges expose the cost without revealing the host or joining a 
  DB.raw.exec('UPDATE mvp_game_rooms SET guest=NULL,expires=1');
  assert.equal((await load(url.pathname)).status,410);
  assert.equal((await load('/challenge/'+key.code+'/')).status,404);
+});
+
+test('Purchasable actions and products use real wallet balance, remaining copies and next upgrade costs',()=>{
+ const s={items:{},actions:{},credits:26};
+ const single='item-azure-12',durable='block-azure-12';
+ assert.deepEqual(bounds('item'),[[18,42],[135,205]]);
+ assert.deepEqual(bounds('block','azure'),[[28,48],[140,295]]);
+ assert.equal(ask(s,single),26);assert.ok(affordable(s,single));
+ s.actions[single]=3;assert.ok(affordable(s,single));
+ assert.equal(ask(s,durable),295);assert.ok(!affordable(s,durable));
+ s.credits=295;assert.ok(affordable(s,durable));
+ s.actions[durable]=1;
+ assert.equal(ask(s,durable),0);assert.ok(!affordable(s,durable));
+ s.credits=180;assert.ok(affordable(s,'data'));s.items.data=1;
+ assert.equal(ask(s,'data'),290);assert.ok(!affordable(s,'data'));
+ s.items.data=10;s.credits=10000;assert.ok(!affordable(s,'data'));
+ for(const [fragment,tab] of [['#items','item'],['#products','gear'],['#blocks','block'],['#packs','packs']]){
+   assert.deepEqual(shopTarget(fragment),{tab});
+ }
+ for(const fragment of ['#offer=__proto__','#offer=constructor','#offer=event-treff','#offer=item-azure-12&buy=1','#offer=bad','#offer=//test'])assert.equal(shopTarget(fragment),null);
+});
+test('Shared merchandise opens the exact offer in each language. No click on a public card makes a purchase.',async t=>{
+ const {load}=fixture(t);
+ for(const l of Object.keys(LANGS))for(const id of ['item-azure-12','block-azure-12','data']){
+   const r=await load(home(l)+'card/'+id+'/');
+   assert.equal(r.status,200);
+   const html=await r.text();
+   const product=ACTIONS[id]||GEAR[id];
+   const path=home(l)+'play/?topic='+product.topic+'#offer='+id;
+   assert.ok(html.includes('href="'+path+'"'));
+   assert.ok(!html.includes('buyAction')&&!html.includes('buyProduct'));
+ }
 });

@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "報酬はまだ受け取れないか、受取済みです。",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "所持する異なる3枚を選び、各恒久アクションは1回までにしてください。",
   "Du scheidest aus dem laufenden Monatspokal aus.": "今月のカップを棄権します。",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "月間カップの結果発表後、対戦相手には会社名と手順が表示されます。大会データは翌月末まで保存されます。"
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "月間カップの結果発表後、対戦相手には会社名と手順が表示されます。大会データは翌月末まで保存されます。",
+  "Jetzt bezahlbar": "予算内のみ",
+  "Nach dem Kauf": "購入後の残高",
+  "Dir fehlen": "不足分"
 };

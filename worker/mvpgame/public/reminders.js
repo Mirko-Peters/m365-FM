@@ -7,17 +7,24 @@ const full=()=>matchMedia('(display-mode: standalone)').matches||navigator.stand
 const apple=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const status=()=>({turns:false,daily:false});
 let registration,sub,key,pc;
+// A first visit does not need a service worker. Wait for the player to
+// request reminders. Existing subscriptions can resume without a prompt.
+function register(){
+ return registration??=navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})
+   .then(()=>navigator.serviceWorker.ready).catch(()=>{registration=null;return null;});
+}
 export function startReminders(state,request,refresh,wake){
  if(!('serviceWorker' in navigator))return;
  if(/MvpRushNative\//i.test(navigator.userAgent))return;
- registration=navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})
-   .then(()=>navigator.serviceWorker.ready).catch(()=>null);
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='refresh-duel')wake();});
  key=state.pushKey;
  if(!key||!ready())return;
- pc={...status(),loading:true};
- registration.then(async reg=>{
-   if(!reg){pc=null;return;}
+ pc=status();
+ if(Notification.permission!=='granted')return;
+ pc.loading=true;
+ navigator.serviceWorker.getRegistration('/').then(async reg=>{
+   if(!reg?.active){pc=status();return;}
+   registration=Promise.resolve(reg);
    sub=await reg.pushManager.getSubscription();
    if(sub){
     const result=await request({type:'pushStatus',subscription:sub.toJSON()});
@@ -43,7 +50,7 @@ export async function toggleReminder(what,request,refresh,fail){
    if(next.daily||next.turns){
      // The permission prompt must be inside this button's user activation.
      if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw Error('Benachrichtigungen sind im Browser gesperrt.');
-     const reg=await registration;
+     const reg=await register();
      if(!reg)throw Error('Push ist gerade nicht verfügbar.');
      if(!sub){
        const raw=atob(key.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(key.length/4)*4,'='));

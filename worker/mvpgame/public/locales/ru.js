@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "Приз ещё недоступен или уже получен.",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "Выберите три разные карты из своей коллекции и используйте каждое постоянное действие не более раза.",
   "Du scheidest aus dem laufenden Monatspokal aus.": "Вы покинете кубок этого месяца.",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "После подведения итогов соперник видит название компании и ваши ходы. Данные турнира хранятся до конца следующего месяца."
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "После подведения итогов соперник видит название компании и ваши ходы. Данные турнира хранятся до конца следующего месяца.",
+  "Jetzt bezahlbar": "По бюджету",
+  "Nach dem Kauf": "После покупки",
+  "Dir fehlen": "Не хватает"
 };

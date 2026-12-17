@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "De bekerprijs is nog niet beschikbaar of al opgehaald.",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "Kies drie verschillende eigen kaarten en gebruik elke permanente actie hoogstens één keer.",
   "Du scheidest aus dem laufenden Monatspokal aus.": "Je verlaat de beker van deze maand.",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Bij de maandbeker ziet je tegenstander na de uitslag je bedrijfsnaam en zetten. We bewaren toernooigegevens tot het einde van de volgende maand."
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Bij de maandbeker ziet je tegenstander na de uitslag je bedrijfsnaam en zetten. We bewaren toernooigegevens tot het einde van de volgende maand.",
+  "Jetzt bezahlbar": "Binnen budget",
+  "Nach dem Kauf": "Na aankoop",
+  "Dir fehlen": "Je mist nog"
 };

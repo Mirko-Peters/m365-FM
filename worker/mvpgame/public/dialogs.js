@@ -9,7 +9,7 @@ import {quirk} from './quirks.js';
 import {shareButtons} from './share.js';
 import {ACTIONS,signatureHint} from './tactics.js';
 import {JUNK} from './junk.js';
-import {effectDetail,swapAction} from './arsenal.js';
+import {afterPurchase,effectDetail,swapAction} from './arsenal.js';
 import {evidence,verify} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang,LANGS,game,home} from './lang.js';
@@ -82,7 +82,7 @@ function detail({s,db,ui},id){
 function product({s,db},id){
  const t=GEAR[id],grade=s.items[id]||0,price=productPrice(id,grade);
  const owner=Object.keys(s.cards).find(k=>s.cards[k].gear===id);
- const editable=s.starter&&!s.battle&&!s.pack&&!s.room&&!s.report;
+ const editable=s.starter&&!s.battle&&!s.pack&&!s.room&&!s.report&&!s.inbox.length;
  return shell(esc(t.product),`<div class="detail-view item-detail">
    <div class="detail-left">${itemCard(s,id,'',true)}${shareButtons(id)}</div>
    <div><h3><span>Stufe</span> <bdi dir="ltr">${grade} / 10</bdi></h3>
@@ -95,7 +95,7 @@ function product({s,db},id){
    ${editable?`<div class="stack-actions">
       ${grade?btn('equipTo',I('Package',18)+'<span>Ausrüsten</span>','btn',id):''}
       ${price?btn('buyProduct','<span>'+(grade?'Upgrade':'Kaufen')+'</span> · '+coin(price),'btn primary',id,price>s.credits?'disabled':''):''}</div>
-      ${price>s.credits?'<small>Dir fehlen noch Credits. Spiele ein Duell.</small>':''}`:!s.starter?btn('nav','Starter wählen','btn primary','game'):''}
+      ${afterPurchase(s,price)}`:!s.starter?btn('nav','Starter wählen','btn primary','game'):''}
    </div></div>`,'medium');
 }
 function help(){

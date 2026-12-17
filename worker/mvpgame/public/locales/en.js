@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "Your cup prize is not available yet or has already been claimed.",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "Choose three different cards you own. Use each permanent action at most once.",
   "Du scheidest aus dem laufenden Monatspokal aus.": "You will leave this month’s cup.",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "In the Monthly Cup your opponent sees your firm’s name and moves after scoring. We keep tournament data through the end of the following month."
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "In the Monthly Cup your opponent sees your firm’s name and moves after scoring. We keep tournament data through the end of the following month.",
+  "Jetzt bezahlbar": "Within budget",
+  "Nach dem Kauf": "After purchase",
+  "Dir fehlen": "Still needed"
 };

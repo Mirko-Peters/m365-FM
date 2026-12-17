@@ -85,7 +85,7 @@ function cardPage(c,l,t){
    <p>${esc(c.info)}</p>
    <div class="habit-box"><b>${I('Sparkles',19)} ${esc(c.perk)}</b>${esc(c.rule)}</div>
    <div class="public-cta">
-    <a href="${game(l)+c.cta}" class="btn primary big">${I('Gamepad2',21)} ${esc(c.cta.startsWith('#')?t('Karte freischalten'):copy[l].play)} ${I('ArrowRight',21)}</a>
+    <a href="${game(l)+c.cta}" class="btn primary big">${I('Gamepad2',21)} ${esc(c.sale?t('Zum Shop'):c.cta.startsWith('#')?t('Karte freischalten'):copy[l].play)} ${I('ArrowRight',21)}</a>
     ${imageActions(t,imgURL(c.id,l,true),url)}
    </div><small>${esc(copy[l].guest)}</small>
  </article></div>`;

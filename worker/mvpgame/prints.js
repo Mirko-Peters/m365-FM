@@ -1,5 +1,6 @@
 // No save data, user names, access proofs or challenge metadata are read
 // when describing a card. Public links always show the same base edition.
+import {shopURL} from './public/market.js';
 import {COLLECTIBLES} from './public/collectibles.js';
 import {relicCard} from './public/relics.js';
 import {HEROES} from './public/heroes.js';
@@ -34,7 +35,7 @@ export function printInfo(db,id,t,face=true){
    const theme=T[item.topic];
    return {id,topic:theme.id,tint:theme.accent,name:item.name,kind:t('Produkt'),category:t(CATEGORIES[item.category]),serial:item.short,
     info:t('+1 Stärke je Stufe. Je ein weiterer Punkt, wenn das Thema zur Karte oder zum Auftrag passt.'),
-    perk:t('Lizenz')+' +'+item.license,rule:t(GEAR_EFFECTS[item.effect]),art:gearArt(item,theme.art),frame:'hardware',points:'+1',cta:'?topic='+theme.id,
+    perk:t('Lizenz')+' +'+item.license,rule:t(GEAR_EFFECTS[item.effect]),art:gearArt(item,theme.art),frame:'hardware',points:'+1',cta:shopURL(item),sale:true,
     face:face?staticAttrs(itemCard(blank,id,'',true),t):''};
  }
  if(act){
@@ -43,7 +44,7 @@ export function printInfo(db,id,t,face=true){
    return {id,name,topic:act.topic,tint:theme?.accent||'#ffbf76',kind,category:junk?t('Kein Effekt'):t(k==='item'?'Verstärken':'Blocken'),
      serial:prefix[k]+' · '+String(act.number).padStart(3,'0'),info:t(junk?'Hat exakt null Einfluss auf dein Duell. Sieht dafür im Regal gut aus.':act.text),
      perk:junk?t('Recyceln'):t(useLabel(act))+' · '+act.price+' C',rule:t(junk?'Drei doppelte Karten ergeben eine neue Aktionskarte. Das erste Exemplar bleibt im Regal.':useRule(act)),
-     art:actionArt(act),points:junk?'0':String(act.cost),frame:act.sheet,cta:theme?'?topic='+theme.id:'',
+     art:actionArt(act),points:junk?'0':String(act.cost),frame:act.sheet,cta:junk?'':shopURL(act),sale:!junk,
      face:face?staticAttrs(actionCard(id,{sample:true,name}),t):''};
  }
  if(id==='training'){

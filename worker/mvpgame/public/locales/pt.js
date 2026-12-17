@@ -1087,5 +1087,8 @@ export default {
   "Die Pokalprämie ist noch nicht verfügbar oder schon abgeholt.": "O prêmio ainda não está disponível ou já foi resgatado.",
   "Plane drei verschiedene eigene Karten und verwende jede dauerhafte Aktion höchstens einmal.": "Escolha três cartas suas diferentes e use cada ação permanente no máximo uma vez.",
   "Du scheidest aus dem laufenden Monatspokal aus.": "Você sairá da copa deste mês.",
-  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Na copa mensal, o oponente vê o nome da sua empresa e suas jogadas após a apuração. Guardamos os dados até o fim do mês seguinte."
+  "Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.": "Na copa mensal, o oponente vê o nome da sua empresa e suas jogadas após a apuração. Guardamos os dados até o fim do mês seguinte.",
+  "Jetzt bezahlbar": "Cabe no orçamento",
+  "Nach dem Kauf": "Após a compra",
+  "Dir fehlen": "Faltam"
 };

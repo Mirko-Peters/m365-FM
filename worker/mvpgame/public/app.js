@@ -1,3 +1,4 @@
+import {shopTarget} from './market.js';
 import {cup,createDraft,changePlan} from './cup.js';
 import {club} from './clubs.js';
 import {choose as battleChoice} from './arena.js';
@@ -27,7 +28,7 @@ const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
 const initial=new URLSearchParams(location.search).get('topic');
 const ui={
  topic:Math.max(0,topicIds.indexOf(initial)),nav:'game',tab:'team',only:'',filter:'',q:'',directory:null,dirPage:0,page:0,
- group:'',tier:0,stockType:'',sort:'catalog',length:3,stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
+ group:'',tier:0,stockType:'',affordable:false,sort:'catalog',length:3,stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
  sound:getPref('sound','1')==='1',reduced:getPref('motion')==='0',
  tracked:getPref('tracked'),ready:false,slot:null,tactic:0,boost:0,lastRound:null,reveal:false
 };
@@ -237,7 +238,7 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|packs|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value)?value:'';
+const safeFragment=value=>(shopTarget(value)||/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value))?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
  const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
@@ -266,9 +267,15 @@ function invite(){
    history.replaceState(null,'',location.pathname);
    navigate('alliance');return;
  }
- if(location.hash==='#packs'&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
+ const offer=shopTarget(location.hash);
+ if(offer&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
    history.replaceState(null,'',location.pathname);
-   ui.shop='packs';navigate('shop');return;
+   ui.shop=offer.tab;ui.affordable=false;ui.stockType='';ui.sort='catalog';
+   navigate('shop');
+   if(offer.id){
+     ui.filter=offer.topic;draw();open(offer.modal,offer.id);
+   }
+   return;
  }
  const souvenir=Object.values(COLLECTIBLES).find(x=>x.hash===location.hash);
  if(souvenir&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
@@ -397,9 +404,10 @@ async function handle(a,v,el){
   case 'swapAction':return action('deck',{id:active().id,replace:v},()=>{hear('shuffle');dismiss();});
   case 'actionKind':ui.actionKind=v;ui.page=0;draw();break;
   case 'showMissing':ui.showMissing=!ui.showMissing;ui.page=0;draw();break;
+  case 'affordable':ui.affordable=!ui.affordable;ui.page=0;draw();break;
   case 'stockType':ui.stockType=v;ui.page=0;draw();break;
   case 'buyAction':return action('buyAction',{id:v},()=>{hear('up');requestAnimationFrame(()=>sparkle('small'));});
-  case 'clearCatalog':ui.stockType='';ui.q='';ui.group='';ui.filter='';filter();break;
+  case 'clearCatalog':ui.affordable=false;ui.stockType='';ui.q='';ui.group='';ui.filter='';filter();break;
   case 'recycle':return action('recycle',{},()=>{hear('up');open(S().salvage==='training'?'trainingInfo':'effect',S().salvage);});
   case 'pickAction':{const k=S().battle.phase;ui[k]=ui[k]===v?null:v||null;draw();break;}
   case 'slot':ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
@@ -446,7 +454,7 @@ async function handle(a,v,el){
   }
   case 'copyURL':return copy(v);
   case 'copy':return copy(v);
-  case 'shop':ui.shop=v;ui.stockType='';ui.sort='catalog';ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
+  case 'shop':ui.shop=v;ui.affordable=false;ui.stockType='';ui.sort='catalog';ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
   case 'tab':ui.group='';ui.showMissing=false;ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
   case 'only':ui.only=v;ui.page=0;if(!v){ui.filter='';ui.q='';ui.day='';}draw();break;
   case 'albumPage':ui.page=Number(v);draw({top:true});break;

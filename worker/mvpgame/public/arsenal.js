@@ -1,3 +1,4 @@
+import {ask,affordable,bounds} from './market.js';
 import {icon as I} from './icons.js';
 import {tr} from './lang.js';
 import {T,productPrice} from './world.js';
@@ -87,23 +88,46 @@ export function drawer(s,ui,{pages,zero}){
   <div class="minor-row"><span>Kein Effekt</span>${btn('showMissing',I(ui.showMissing?'EyeOff':'Eye',16)+'<span>'+(ui.showMissing?'Nur gesammelt':'Alle Karten')+'</span>','small-link')}</div>
   ${ids.length?`<div class="gallery">${ids.slice(ui.page*12,ui.page*12+12).map(id=>`<div class="owned-card ${!s.junk[id]?'not-yet':''}">${actionCard(id)}<small>${s.junk[id]?'× '+s.junk[id]:I('Lock',17)}</small></div>`).join('')}</div>`+pages('albumPage',ui.page,Math.ceil(ids.length/12)):zero('Noch nicht gesammelt')}`;
 }
+export function afterPurchase(s,cost){
+ if(!cost||!editable(s))return '';
+ const left=s.credits-cost;
+ return `<div class="after-purchase ${left<0?'short':''}"><span>${I('Wallet',17)} <span>${left<0?'Dir fehlen':'Nach dem Kauf'}</span></span> ${coin(Math.abs(left),17)}</div>`;
+}
+function buyingGuide(s,ui){
+ const item=ui.shop!=='gear';
+ const labels=item?['Einmalig','Dauerhaft']:['+1','+2','+3'];
+ const prices=item?bounds(ui.shop,ui.filter):[1,2,3].map(n=>{
+    const p=GEAR_LIST.find(g=>g.license===n);
+    return [productPrice(p.id)];
+ });
+ return `<div class="price-guide">
+  <div class="price-labels">
+   ${item?'':'<span><span>Lizenz</span> · <span>Stufe</span> 1</span>'}
+   ${prices.map((range,i)=>`<span class="price-chip"><b>${labels[i]}</b>
+      ${item?'<bdi dir="ltr">'+range.map(fmt).join('–')+' C</bdi>':coin(range[0],15)}</span>`).join('')}
+  </div>
+  ${s.starter?btn('affordable',I(ui.affordable?'Check':'Wallet',17)+' <span>Jetzt bezahlbar</span>','budget-filter','','aria-pressed="'+!!ui.affordable+'"'):''}
+ </div>`;
+}
 const sortMenu=sort=>`<select id="order-supplies" aria-label="Sortierung">
   ${[['catalog','Nach Thema'],['price','Preis aufsteigend'],['premium','Preis absteigend']].map(([key,t])=>`<option value="${key}" ${key===sort?'selected':''}>${t}</option>`).join('')}
  </select>`;
 export function productsPanel(s,ui,{pages,searchTools,zero},shop){
  const query=ui.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
  const list=GEAR_LIST.filter(p=>{
+   if(shop&&ui.affordable&&!affordable(s,p.id))return false;
    if(!shop&&!s.items[p.id]||ui.filter&&ui.filter!==p.topic||ui.group&&ui.group!==p.category)return false;
    return query.every(word=>(p.name+' '+T[p.topic].name+' '+tr(CATEGORIES[p.category])+' '+p.short).toLowerCase().includes(word));
  });
  if(!shop&&!Object.keys(s.items).length)return zero('Noch keine Produkte',btn('nav','Zum Shop','btn','shop'));
- const cost=p=>productPrice(p.id,s.items[p.id]||0);
+ const cost=p=>ask(s,p.id);
+ if(shop)ui.page=Math.min(ui.page,Math.max(0,Math.ceil(list.length/12)-1));
  if(shop&&['price','premium'].includes(ui.sort))list.sort((a,b)=>{
    const x=cost(a),y=cost(b);
    return !x||!y?Number(!x)-Number(!y):ui.sort==='price'?x-y:y-x;
  });
  const groups=Object.entries(CATEGORIES).map(([key,name])=>`<option value="${key}" ${ui.group===key?'selected':''}>${tr(name)} · ${fmt(shop?productGroup[key]:Object.keys(s.items).filter(id=>GEAR[id]?.category===key).length)}</option>`).join('');
- return `<div class="toolbar"><select id="product-group" aria-label="Kategorie"><option value="">Alle Kategorien</option>${groups}</select>
+ return `${shop?buyingGuide(s,ui):''}<div class="toolbar"><select id="product-group" aria-label="Kategorie"><option value="">Alle Kategorien</option>${groups}</select>
  ${searchTools(ui,'Produkt suchen')}</div>
  <div class="minor-row"><strong>${fmt(list.length)} <span>Produkte</span></strong>
  ${shop?sortMenu(ui.sort):''}
@@ -128,11 +152,11 @@ function purchase(s,p){
  const enough=p.price<=s.credits;
  return `<div class="buy-one">
   ${btn('buyAction','<span>'+(s.actions[p.id]?'Nachkaufen':'Kaufen')+'</span> '+coin(p.price,18),'btn primary',p.id,enough?'':'disabled')}
-  ${!enough?'<small>Dir fehlen noch Credits. Spiele ein Duell.</small>':''}</div>`;
+  ${afterPurchase(s,p.price)}</div>`;
 }
 export function actionShop(s,ui,{pages,segments,searchTools,zero}){
  const kind=ui.shop,query=ui.q.toLowerCase().trim();
- const matches=Object.values(ACTIONS).filter(p=>p.kind===kind&&(!ui.filter||ui.filter===p.topic)
+ const matches=Object.values(ACTIONS).filter(p=>p.kind===kind&&(!ui.affordable||affordable(s,p.id))&&(!ui.filter||ui.filter===p.topic)
    &&(!ui.stockType||(ui.stockType==='single')===p.single)
    &&(!query||[tr(p.name),tr(T[p.topic].name),tr(p.text),tr(useLabel(p))].join(' ').toLowerCase().includes(query)));
  // Give each theme one complete row of choices before the next one. Default
@@ -142,7 +166,8 @@ export function actionShop(s,ui,{pages,segments,searchTools,zero}){
  const rank=p=>p.art===12?-3:p.art===2?-2:p.art===0?-1:p.price;
  matches.sort((a,b)=>sort==='price'?a.price-b.price:sort==='premium'?b.price-a.price:
      theme(a)-theme(b)||rank(a)-rank(b));
- return `<div class="toolbar supplier-tools">
+ ui.page=Math.min(ui.page,Math.max(0,Math.ceil(matches.length/12)-1));
+ return `${buyingGuide(s,ui)}<div class="toolbar supplier-tools">
    ${segments('stockType',[['','Alle'],['single','Einmalig','Zap'],['keep','Dauerhaft','RotateCcw']],ui.stockType)}
    ${searchTools(ui,'Karte suchen')}
    </div>
