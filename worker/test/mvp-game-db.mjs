@@ -21,6 +21,8 @@ export function gameDb(path=':memory:',full=false) {
   raw.exec(app);raw.exec(app);
   const awards=readFileSync(new URL('../migrations/0062_mvp_game_award.sql',import.meta.url),'utf8');
   raw.exec(awards);raw.exec(awards);
+  const events=readFileSync(new URL('../migrations/0064_mvp_rush_events.sql',import.meta.url),'utf8');
+  raw.exec(events);raw.exec(events);
   return {raw,prepare(sql){
     const stmt=raw.prepare(sql);
     let args=[];

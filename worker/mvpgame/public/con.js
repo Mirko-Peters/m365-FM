@@ -1,3 +1,5 @@
+import {keepsakes} from './relics.js';
+import {CON} from './collectibles.js';
 import {icon as I} from './icons.js';
 import {lang,tr} from './lang.js';
 import {NETWORK,FOLLOW,SPECIALS,SPEAKERS,SESSIONS,PROGRAM,proofCards,eventTime} from './specials.js';
@@ -22,7 +24,7 @@ export function album({s,db,ui,data},pages,zero){
  });
  const collection=wish.filter(p=>s.cards[p.id]).length;
  const dir=ui.page*12;
- return `<div class="specials-head">
+ return `${keepsakes(s,data)}<div class="specials-head">
    <h2>M365Con 2027</h2> <span class="count">${collection} / ${wish.length}</span>
    ${data.admin?btn('verify',I('BadgeCheck')+'<span>Kennung prüfen</span>','btn'):''}
    <a class="small-link external" rel="noopener noreferrer" target="_blank" href="https://m365con.net/">M365Con.net ${I('ExternalLink',16)}</a>
@@ -93,11 +95,12 @@ function ideaBox(spec){
 export function verify(){
  return `<form data-form="verify" class="form">
    <label for="paper">Sonderkarte</label>
-   <select id="paper" name="special"><option value="${NETWORK}">LinkedIn · 1°</option><option value="${FOLLOW}">M365 Show · LinkedIn</option>
+   <select id="paper" name="special"><option value="${NETWORK}">LinkedIn · 1°</option><option value="${FOLLOW}">M365 Show · LinkedIn</option><option value="${CON}">M365Con 2027 · ${tr('Goldenes Ticket')}</option>
     ${PROGRAM.map(x=>`<option value="${x.key}">#${x.id} · ${eventTime(x,lang)} · ${esc(sessionTitle(x))}</option>`).join('')}</select>
    <p class="proof-summary user-text"></p>
    <label for="entry-code">Kennung</label><input id="entry-code" name="ticket" required minlength="16" maxlength="24" autocomplete="off">
-   <details class="import-report" hidden><summary>Live-Bericht importieren</summary>
+   <details class="import-report" hidden><summary>CSV importieren</summary>
+    <p class="registration-hint" hidden>Event ID, Email, Registration Status. Nur bestätigte Anmeldungen für 229506. Die Datei bleibt im Browser.</p>
     <p class="follow-hint" hidden>Page, LinkedIn Sub, Following. Nur bestätigte Einträge für m365-show mit der Kennung derselben LinkedIn-App. Gültig für sieben Tage.</p>
     <p class="csv-hint">CSV mit Talk ID, Email und Attended Live oder Live Minutes. Es zählen nur positive Live-Nachweise dieser Session. Die Datei bleibt im Browser.</p>
     <input type="file" name="report" id="proof-csv" accept=".csv,text/csv">

@@ -1,4 +1,6 @@
-import {actionCard,drawer,productsPanel,rack} from './arsenal.js';
+import {packShop} from './shop-packs.js';
+import {COLLECTIBLES} from './collectibles.js';
+import {actionShop,actionCard,drawer,productsPanel,rack} from './arsenal.js';
 import {arena,breakdown} from './arena.js';
 import {shareButtons} from './share.js';
 import {ledger,career,QUALITY} from './enterprise.js';
@@ -8,7 +10,7 @@ import {tr,lang} from './lang.js';
 import {btn,ib,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo} from './view.js';
 import {
   TOPICS,T,topicIds,STAFF,fighter,level,lookup,available,rankName,strength,result,hasPlayed,boostCost,energyLeft,
-  signature,TACTICS,odds,TICKET,PRODUCT_PRICE,definition,BOTS,prizes
+  signature,TACTICS,odds,SHOP_PACKS,definition,BOTS,prizes
 } from './world.js';
 import {achievements,projects,metrics,projectProgress,isMvp,inventory,challenges,titleFor,missionFor} from './goals.js';
 import {SPECIALS} from './specials.js';
@@ -36,9 +38,10 @@ export function packScreen({s,db,ui}){
   const p=s.pack,t=T[p.theme],incoming=s.inbox[0];
   const order=p.opened.map((_,i)=>i);
   if(p.kind==='starter')order.unshift(order.pop());
+  if(p.kind==='shop'&&p.rare)order.sort((a,b)=>Number(isMvp(p.opened[b].id))-Number(isMvp(p.opened[a].id)));
   const h=p.kind==='starter'?'Dein erstes Team!':p.rare?'MVP gezogen!':'Neue Karten!';
   return `<section class="reveal page center">
-    <div class="pack-caption">${tag(p.theme)}<strong class="quality q-${p.tier||0}">${QUALITY[p.tier||0]}</strong><span><span>Booster</span> #${s.packs}</span></div>
+    <div class="pack-caption">${tag(p.theme)}<strong class="quality q-${p.tier||0}">${p.kind==='shop'?SHOP_PACKS[p.tier||0].label:QUALITY[p.tier||0]}</strong><span><span>Booster</span> #${s.packs}</span></div>
     ${title(h)}
     <p class="subtitle">${p.kind==='starter'?'Die ersten drei Karten sind im Team. Dein MVP trägt bereits das Produkt.':p.rare?'Eine seltene Karte für deine Sammlung.':'Doppelte Karten bringen Erfahrung, Upgrades oder Credits.'}</p>
     <div class="new-cards size-${order.length} ${ui.reveal?'dealing':''}">${order.map((i,n)=>{
@@ -94,6 +97,7 @@ export function lobby({s,db}){
        ${btn('nav',I('Package',22)+'<span>Produkte</span><strong>'+Object.keys(s.items).length+'</strong>','desk-row','items')}
        ${btn('nav',I('Network',22)+'<span>Talentpunkte</span><strong>'+Object.values(s.cards).reduce((a,c)=>a+available(c),0)+'</strong>','desk-row','skills')}
        ${btn('nav',I('Award',22)+'<span>Abzeichen</span><strong>'+Object.keys(s.badges).length+'</strong>','desk-row','badges')}
+       ${btn('nav',I('Sparkles',22)+'<span>Eventkarten</span><strong>'+Object.keys(s.keeps||{}).length+' / '+Object.keys(COLLECTIBLES).length+'</strong>','desk-row','specials')}
        ${nextProject?btn('nav','<span><b>Großprojekte</b><small>'+Object.keys(s.projects).length+' / '+projects.length+'</small></span>'+I('ArrowRight',20),'project-link','goals'):''}
      </aside>
    </div>
@@ -118,7 +122,7 @@ export function collection(ctx){
  const menu=segments('tab',[
   ['team','Karten','GalleryVerticalEnd',characters.length],['items','Produkte','Package',Object.keys(s.items).length],
   ['rack','Deck','Layers',Object.keys(s.actions).length],['junk','Bürokram','Trash2',Object.keys(s.junk).length],
-  ['directory','MVP-Verzeichnis','Globe',db.size],['specials','Specials','Gem',Object.keys(SPECIALS).length]
+  ['directory','MVP-Verzeichnis','Globe',db.size],['specials','Specials','Gem',Object.keys(SPECIALS).length+Object.keys(COLLECTIBLES).length]
  ],tab);
  const wish=s.wish&&db.people[s.wish.id];
  const panel=tab==='directory'?`<div class="directory-note">${I('Star',21,'fill')}<span>${wish?`<b>Wunsch-MVP</b> · <strong class="user-text">${esc(wish.name)}</strong> · ${s.duels>=s.wish.after?'<span>Beim nächsten MVP-Treffer im Duellbooster</span>':'<span>Verbleibende Duelle</span> · '+(s.wish.after-s.duels)}`:'<b>Wunsch-MVP</b> · <span>Wähle ein Profil. Nach fünf Duellen gehört der nächste MVP-Treffer im Duellbooster dieser Person.</span>'}</span>${ib('about','Info','Daten & Quellen','round-mini','',17)}</div>`:'';
@@ -156,15 +160,12 @@ export function collection(ctx){
 }
 export const specials=ctx=>sessionAlbum(ctx,pages,zero);
 export function shop({s,ui}){
- const equipment=ui.shop==='gear';
- const tabs=segments('shop',[['gear','Produkte','Package'],['packs','Booster','GalleryVerticalEnd']],ui.shop);
+ const equipment=ui.shop==='gear',packs=ui.shop==='packs';
+ const tabs=segments('shop',[['gear','Produkte','Package'],['packs','Booster','GalleryVerticalEnd'],['item','Items','Zap'],['block','Blocks','ShieldCheck']],ui.shop);
  return `<section class="page album shop">
    ${pageTitle('Shop',coin(s.credits,26))}${tabs}
-   <p class="subtitle"><span>${equipment?'Rüste Produkte aus und verbessere sie bis Stufe 10.':'Wähle das Thema. Jeder Booster enthält acht Karten.'}</span> <span>Nur Spielcredits.</span></p>
-   ${equipment?productsPanel(s,ui,{pages,searchTools,zero},true):`<div class="gallery shop-grid">${TOPICS.map(t=>
-     `<div class="shop-offer">${btn('packInfo',foil(t),'mini-foil',t.id,'aria-label="'+t.name+'"')}
-       ${btn('packInfo','<span>Öffnen</span>'+coin(TICKET,17),'buy',t.id)}
-     </div>`).join('')}</div>`}
+   <p class="subtitle"><span>${equipment?'Rüste Produkte aus und verbessere sie bis Stufe 10.':packs?'Wähle zuerst die Boosterstufe und dann dein Thema.':'Einmalige Karten verbrauchst du beim Spielen. Dauerhafte Karten sind im nächsten Duell wieder verfügbar.'}</span> <span>Nur Spielcredits.</span></p>
+   ${equipment?productsPanel(s,ui,{pages,searchTools,zero},true):packs?packShop(s,ui.tier):actionShop(s,ui,{pages,segments,searchTools,zero})}
  </section>`;
 }
 

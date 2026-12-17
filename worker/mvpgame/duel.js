@@ -9,7 +9,7 @@ function fit(team,league){
  const size=3+[2,4,7].filter(l=>l<=league).length;
  const kit={};
  for(const kind of ['item','block'])kit[kind]=(team.kit?.[kind]||[]).slice(0,size);
- return {name:team.name,emblem:team.emblem,cards:team.cards.map(c=>capFighter(c,league)),kit,focus};
+ return {name:team.name,emblem:team.emblem,pin:!!team.pin,ticket:!!team.ticket,cards:team.cards.map(c=>capFighter(c,league)),kit,focus};
 }
 function rival(a,rng,n,league){
  const all=shuffled(Object.keys(STAFF),rng),avg=a.cards.reduce((v,c)=>v+strength(c,null),0)/4;
@@ -22,15 +22,15 @@ function rival(a,rng,n,league){
    const topics=STAFF[id].topics,topic=topics[0];
    const lv=Math.max(1,Math.min(league,Math.round(a.cards.reduce((v,f)=>v+f.lv,0)/4)+(i===3?-1:0)+(league>=5?1:0)));
    const skills=orders[(n+i)%orders.length].slice(0,lv-1);
-   const equipped=league===1?i<(n===0?1:2):league<=3?i<Math.max(2,a.cards.filter(f=>f.product).length):i<3||avg>=10;
+   const equipped=league===1?i<(n<3?0:1):league<=3?i<Math.max(1,a.cards.filter(f=>f.product).length-1):i<3||avg>=10;
    const mean=a.cards.reduce((sum,f)=>sum+f.grade,0)/4;
    const grade=equipped?Math.min(league,Math.max(1,Math.round(mean)+(i===0&&league>=4||i===1&&league>=8?1:0))):0;
    return {id,topic,topics,origin:topic,lv,skills,product:grade?topic:null,gear:grade?topic:null,grade,base:basePower(id)};
  });
  const kit={};
  for(const kind of ['item','block']){
-   const ids=shuffled(Array.from({length:12},(_,i)=>i),rng);
-   kit[kind]=ids.slice(0,3+[2,4,7].filter(l=>l<=league).length).map((x,i)=>kind+'-'+cards[i%4].topic+'-'+x);
+   const ids=shuffled(Array.from({length:13},(_,i)=>i),rng);
+   kit[kind]=ids.slice(0,league===1&&n<3?2:league<=3?3:3+[2,4,7].filter(l=>l<=league).length).map((x,i)=>kind+'-'+cards[i%4].topic+'-'+x);
  }
  let focus=null;
  if(league>=4||league>=2&&a.focus){
@@ -48,10 +48,14 @@ export function battle(mode,a,b,rng=dice,n=0,stake=0){
  const themes=t=>[...new Set(t.cards.flatMap(c=>c.topics))];
  const own=themes(a),other=themes(b);
  const one=pick(own,rng),two=pick(other.filter(t=>t!==one),rng)||pick(topicIds.filter(t=>t!==one),rng);
- const rest=[...new Set([...own,...other])].filter(t=>t!==one&&t!==two);
- const third=pick(rest.length?rest:topicIds.filter(t=>t!==one&&t!==two),rng);
+ // A balanced third brief. Pooling all unused themes gave a four-theme
+ // CPU a systematic advantage over a new two-booster company.
+ const remaining=list=>list.filter(t=>t!==one&&t!==two);
+ const extra=remaining(rng()<.5?own:other);
+ const neutral=topicIds.filter(t=>!own.includes(t)&&!other.includes(t));
+ const third=pick(extra.length?extra:neutral.length?neutral:remaining(topicIds),rng);
  const tasks=mode==='cpu'?[one,two,third]:shuffled([one,two,third],rng);
- return {mode,league,stake,teams:[a,b],tasks,art:n%3,rounds:[],phase:'hero',picks:[{},{}],pending:[null,null]};
+ return {mode,league,stake,consumables:true,teams:[a,b],tasks,art:n%3,rounds:[],phase:'hero',picks:[{},{}],pending:[null,null]};
 }
 // A player may still have an unfinished pre-expansion match. Keep resolved
 // scores and hidden opening choices. Old hands have no tactics to spend.
@@ -127,7 +131,7 @@ export function play(b,i,move,rng=dice){
 }
 export function displayBattle(b,side=0){
  if(!b)return null;
- const {pending,teams,...rest}=prepareBattle(b);
+ const {pending,teams,debit,...rest}=prepareBattle(b);
  return {...rest,teams:teams.map((t,j)=>{
   if(j===side)return t;
   const {kit,...visible}=t;

@@ -1,7 +1,7 @@
 import {icon as I} from './icons.js';
 import {tr} from './lang.js';
 import {T,TACTICS,signature,energyLeft,strength,hasPlayed,definition,lookup} from './world.js';
-import {PHASES,LABELS,ACTIONS,actionSpent,expense,resolveRound,sameTopic} from './tactics.js';
+import {PHASES,LABELS,ACTIONS,useLabel,signatureHint,actionSpent,expense,resolveRound,sameTopic} from './tactics.js';
 import {quirk,revive} from './quirks.js';
 import {GEAR,GEAR_EFFECTS} from './products.js';
 import {btn,ib,esc,portrait,card,tag,title} from './view.js';
@@ -40,7 +40,8 @@ function crewHand({s,db,ui},b,i,t,activeProject){
     <div class="tactics">${TACTICS.map((tactic,j)=>btn('tactic',I(tactic.icon,19)+'<span>'+tactic.name+'</span>','option '+(ui.tactic===j?'chosen':''),j,'style="--tone:'+tactic.color+'" aria-pressed="'+(ui.tactic===j)+'"')).join('')}</div>
     <p class="counter-hint"><span>${TACTICS[ui.tactic].tip}</span> <strong>+3</strong></p>
     ${c?`<div class="habit-box"><b>${I('Sparkles',16)} ${label(ability[0])}</b><span>${ability[1]}</span>
-    ${tool?`<small>${esc(tool.name)} · +1 <span>${GEAR_EFFECTS[tool.effect]}</span></small>`:''}</div>
+    ${signatureHint(c.id,tr)?'<small>'+esc(signatureHint(c.id,tr))+'</small>':''}
+    ${tool?`<small>${esc(tool.name)} · +${tool.license} <span>${GEAR_EFFECTS[tool.effect]}</span></small>`:''}</div>
     <div class="preview"><span><span>Honorar</span> ${salary(c,b.league,s.office)} C</span>${btn('inspectOwn',I('Eye',16)+'<span>Details</span>','small-link',ui.slot)}</div>`:
      '<div class="habit-box">'+I('MousePointerClick',20)+'<span>Wähle eine Karte und eine Taktik. Beides wird gleichzeitig aufgedeckt.</span></div>'}
     ${commit(c?'Karte spielen':'Karte wählen',!c)}
@@ -83,7 +84,7 @@ function actions(ctx,b,i){
   <aside class="pane console">
    <div class="console-label"><b>${LABELS[k]}</b>${ib('duelHelp','CircleHelp','Spielregeln','round-mini','',17)}</div>
    <div class="habit-box">${chosen?
-    `<b>${label(chosen.name)} ${I('Zap',15,'fill')} ${chosen.cost}</b><span>${chosen.text}</span>${e.combo&&enhance?'<strong class="combo-spark">✦ <span>Kombo!</span></strong>':''}`:
+    `<b>${label(chosen.name)} ${I('Zap',15,'fill')} ${chosen.cost}</b><span>${chosen.text}</span><strong class="use-tag ${chosen.single?'one':'keep'}">${useLabel(chosen)}</strong>${e.combo&&enhance?'<strong class="combo-spark">✦ <span>Kombo!</span></strong>':''}`:
     `<b>${enhance?'Ohne Item':'Passen'}</b><span>${enhance?'Spiele ein Item oder spare es auf. Boost funktioniert auch allein.':'Ohne Block lädst du 1 Energie für den nächsten Auftrag.'}</span>`}</div>
    ${enhance?`<div class="energy-label"><b>Boost</b>${nrg(remaining)}</div>
     <div class="boost">${[0,1,2,3].map(n2=>btn('boost','+'+n2,'option '+(move.boost===n2?'chosen':''),n2,'aria-pressed="'+(move.boost===n2)+'" '+(expense(f,{...move,boost:n2})>n?'disabled':''))).join('')}</div>`:nrg(remaining)}
@@ -114,11 +115,11 @@ export function arena(ctx,scoreboard,project){
 }
 export function breakdown(r,j,f){
  const m=r.moves[j],p=r.details[j],e=r.effects?.[j];
- const rows=[['Basis',p.basis],['Fachbonus',p.fach],['Produkt',p.produkt],['Talente',p.talent],['Holo',p.holo],['Special',p.special],['Boost',p.boost],
- [quirk(f.id)[0],p.quirk],['Kaffee für alle',p.aura],['Büro',p.office],['Lizenz',p.license],[ACTIONS[m.item]?.name,p.item],
+ const rows=[['Basis',p.basis],['Fachbonus',p.fach],['Produkt',p.produkt],['Talente',p.talent],['Holo',p.holo],['Special',p.special],['Teamwork',p.teamwork],['Schlussapplaus',p.applause],['Boost',p.boost],
+ ['Lieblingskombo',p.favorite],[quirk(f.id)[0],p.quirk],['Kaffee für alle',p.aura],['Büro',p.office],['Lizenz',p.license],[ACTIONS[m.item]?.name,p.item],
  [ACTIONS[m.block]?.name,p.block],['Abzug',p.loss]];
  const labels=[m.item,m.block].filter(Boolean).map(id=>label(ACTIONS[id].name));
  return `<div class="resolution-label">${labels.join(' · ')}
- ${e?.combo?'<b>✦ <span>Kombo!</span></b>':''} ${e?.countered?'<b>Gekontert!</b>':''} ${e?.blocked?'<b>'+I('ShieldCheck',15)+' '+e.blocked+'</b>':''}
+ ${e?.bonusXP?'<b>Red Bull · +1 <span>Energie</span> · +2 <span>EP</span></b>':''} ${e?.combo?'<b>✦ <span>Kombo!</span></b>':''} ${e?.countered?'<b>Gekontert!</b>':''} ${e?.blocked?'<b>'+I('ShieldCheck',15)+' '+e.blocked+'</b>':''}
  </div><p class="score-details">${rows.filter(([,v])=>v).map(([k,v])=>'<span><span>'+label(k)+'</span> '+v+'</span>').join('')}</p>`;
 }

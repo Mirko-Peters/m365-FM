@@ -67,3 +67,22 @@ export async function followerHash(sub){
  const digest=await crypto.subtle.digest('SHA-256',bytes);
  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
 }
+
+// HeySummit v2 exposes the status as a display string, with 4 meaning
+// registered in its filter. Exclude partial signups and cancelled entries.
+export const registered=value=>['4','registered','registriert'].includes(String(value).trim().toLowerCase());
+export function registrations(text,event){
+ const [header,...rows]=readRows(text);
+ const cols=(header||[]).map(normalize);
+ const email=cols.findIndex(x=>['email','e mail','attendee email','email address'].includes(x));
+ const id=cols.indexOf('event id'),status=cols.indexOf('registration status');
+ if([email,id,status].some(x=>x<0)||new Set(cols).size!==cols.length)throw Error('Erforderliche Spalten fehlen.');
+ const addresses=new Map();
+ for(const r of rows){
+   if(r.length!==cols.length||r[id]!==String(event))continue;
+   const addr=r[email].trim().toLowerCase();
+   if(/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(addr)&&addr.length<=254)
+     addresses.set(addr,registered(r[status])&&addresses.get(addr)!==false);
+ }
+ return [...addresses.keys()].filter(a=>addresses.get(a));
+}

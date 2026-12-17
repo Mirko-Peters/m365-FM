@@ -29,7 +29,7 @@ export function socialRoute(path){
  if(!m||m[1]&&!Object.hasOwn(LANGS,m[1]))return null;
  return {l:m[1]||'en',type:m[2]||m[4]||m[7],id:m[3]||m[8],code:m[5],token:m[6]};
 }
-const imgURL=(id,l,tall=false)=>site+home(l)+(tall?'image':'og')+'/'+id+'.png?v=4';
+const imgURL=(id,l,tall=false)=>site+home(l)+(tall?'image':'og')+'/'+id+'.png?v=5';
 function document(l,{title,description,url,img,main,schema,langs,crawl,ogTitle=title,ogDescription=description}){
  const t=copy[l];
  return `<!doctype html>

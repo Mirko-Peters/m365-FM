@@ -1,6 +1,7 @@
 // D1 ownership and optimistic version checks. All outcomes, rewards, draws
 // and private moves are decided here, never accepted from a browser.
 import {act,check,displayBattle,displayState,fresh,upgradeState,RuleError} from './engine.js';
+import {eventActions,eventAction,eventInfo,visit,cleanupEvents} from './events.js';
 import {awardDay} from './public/firm.js';
 import {changed,Conflict,saveQuery} from './storage.js';
 import {seat,activeRoom,createOrJoin,offer,roomAction,closeExpired} from './rooms.js';
@@ -61,7 +62,7 @@ function view(u,r,db,providers){
   }
   const ids=new Set([...Object.keys(s.cards),s.wish?.id]);
   for(const t of s.battle?.teams||[])for(const c of t.cards)ids.add(c.id);
-  return {state:s,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
+  return {state:s,events:u.events,visit:u.visit,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
     unavailable:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]).map(p=>p.id),
     noPhoto:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]?.photo).map(p=>p.id),
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
@@ -120,6 +121,7 @@ export async function playAPI(env,request,providers,ctx){
     const db=await directory(env,['starter','open','buyPack','redeemProof','wish'].includes(action?.type));
     if(!db)return send({error:'Das MVP-Verzeichnis lädt noch. Bitte kurz warten.'},503);
     u.proofs=await proofList(d,u.member?.id);
+    if(!action&&!query.has('watch'))u.events=await eventInfo(d,u.member.id);
     if(action){
       if(u.rev!==action.rev||u.scope!==action.scope)return send({error:'Spielstand aktualisiert.',current:view(u,r,db,providers)},409);
       if(action.type==='shareWin'||action.type==='revokeWin')return send(await shareWin(d,u,action,db));
@@ -141,6 +143,7 @@ export async function playAPI(env,request,providers,ctx){
         const uid=u.member.id;
         const batch=[];
         if(uid){
+          batch.push(d.prepare('DELETE FROM mvp_game_collectibles WHERE user_id=? AND collected IS NULL AND COALESCE((SELECT rev FROM mvp_game_players WHERE user_id=?),0)=?').bind(uid,uid,u.rev));
           for(const [table,column] of [['mvp_game_proofs','user_id'],['mvp_game_attendance','claimed_by'],['mvp_game_push','user_id']]){
             batch.push(d.prepare(`DELETE FROM ${table} WHERE ${column}=? AND COALESCE((SELECT rev FROM mvp_game_players WHERE user_id=?),0)=?`).bind(uid,uid,u.rev));
           }
@@ -160,7 +163,11 @@ export async function playAPI(env,request,providers,ctx){
         }
         return send({reset:true});
       }
-      if(specialActions.includes(action.type)){
+      if(eventActions.includes(action.type)){
+        u.visit=await eventAction(env,u,action);
+        if(action.type!=='recordRegistrations')u.events=await eventInfo(d,u.member.id);
+      }
+      else if(specialActions.includes(action.type)){
         if(await proof(env,u,action,db)){
           changed(await saveQuery(d,u).run());u.rev++;
         }
@@ -217,6 +224,10 @@ export async function gameSite(env,request,ctx){
   if(!['GET','HEAD'].includes(request.method))return missing();
   const url=new URL(request.url);
   const path=url.pathname;
+  if(path.startsWith('/visit/')){
+    if(!await rate(env,'visit/'+(request.headers.get('cf-connecting-ip')||'local')))return missing();
+    return visit(env,request);
+  }
   const route=pageRoute(path);
   const page=(body,type,language,publicPage=true)=>{
     const headers=new Headers(strongHeaders);
@@ -282,6 +293,7 @@ export async function maintain(env){
   await prunePush(env.DB,time);
   if(subscriptionKey(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
   await env.DB.batch([
+    ...cleanupEvents(env.DB,time),
     env.DB.prepare("DELETE FROM mvp_game_app_codes WHERE expires<=?").bind(time),
     env.DB.prepare("DELETE FROM mvp_game_attendance WHERE expires<?").bind(time),
     env.DB.prepare('DELETE FROM mvp_game_players WHERE user_id IS NULL AND touched<?').bind(time-30*86400)

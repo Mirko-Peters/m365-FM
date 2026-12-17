@@ -1,8 +1,9 @@
-import {T,topicIds,STAFF,SKILLS,level,available,fighter,result,odds,TICKET,PRODUCT_PRICE,MAX_XP,squadSize,fusion} from './public/world.js';
+import {T,topicIds,STAFF,SKILLS,level,available,fighter,result,odds,SHOP_PACKS,productPrice,MAX_XP,squadSize,fusion} from './public/world.js';
 import {completeProjects,awardBadges,recordMilestones,achievements} from './public/goals.js';
 import {book,companyLevel,leagueCost,money,newOffice,quote,rating,salary,seats,selected,strategy,upgrades} from './public/firm.js';
 import {GEAR,GEAR_LIMIT,productPools} from './public/products.js';
-import {ACTIONS} from './public/tactics.js';
+import {TREFF,CON} from './public/collectibles.js';
+import {ACTIONS,poolIds,stock} from './public/tactics.js';
 import {JUNK_RATE,duplicateJunk} from './public/junk.js';
 import {RuleError,check,dice,int,pick,shuffled} from './rules.js';
 import {battle,play,displayBattle,prepareBattle} from './duel.js';
@@ -72,11 +73,28 @@ function recruit(s,id,topic,theme,person){
   return {type:'hero',id,note:'Neu'};
 }
 function giveAction(s,id){
-  const {kind}=ACTIONS[id];
+  const {kind,single}=ACTIONS[id];
+  if(s.actions[id]&&single){
+    s.actions[id]=stock(s,id)+1;
+    return {type:'action',id,note:'×'+s.actions[id]};
+  }
   if(s.actions[id]){book(s,'duplicate',12);return {type:'action',id,note:'+12 Credits'};}
-  s.actions[id]=true;
+  s.actions[id]=1;
   if(s.kit[kind].length<seats(s.office))s.kit[kind].push(id);
   return {type:'action',id,note:'Neu'};
+}
+// Commit only an accepted item or block. The equipped snapshot in the
+// match remains available for the opponent's reveal and score breakdown.
+export function consumeAction(s,action){
+  const id=action.move[action.phase],p=ACTIONS[id];
+  if(!p?.single||p.kind!==action.phase)return false;
+  const n=stock(s,id);
+  check(n>0&&s.kit[p.kind].includes(id),'Diese Karte gehört dir noch nicht.');
+  if(n===1){
+    delete s.actions[id];
+    s.kit[p.kind]=s.kit[p.kind].filter(k=>k!==id);
+  }else s.actions[id]=n-1;
+  return true;
 }
 function giveJunk(s,rng){
   const n=rng(),variant=n<.5?0:n<.78?1:n<.94?2:3;
@@ -85,7 +103,22 @@ function giveJunk(s,rng){
   return {type:'junk',id,note:s.junk[id]===1?'Neu':'×'+s.junk[id]};
 }
 function drawPack(s,db,kind,theme,rng,tier=0,league=1){
-  const isStart=kind==='starter',free=kind==='bonus';
+  const isStart=kind==='starter',free=kind==='bonus',offer=kind==='shop'?SHOP_PACKS[tier]:null;
+  if(offer?.only){
+    const product=offer.only==='product';
+    const options=product?productPools(theme).all.map(p=>p.id):
+     poolIds(offer.only,theme);
+    check(options.length>=offer.count);
+    // Budget refills contain distinct consumables. In one out of eight
+    // refills, the fourth slot upgrades to a random permanent instead.
+    const pool=product?options:options.filter(id=>ACTIONS[id].single);
+    const picks=shuffled(pool,rng).slice(0,offer.count);
+    if(!product&&rng()<.125)picks[offer.count-1]=pick(options.filter(id=>!ACTIONS[id].single),rng);
+    const opened=picks.map(id=>product?giveItem(s,id):giveAction(s,id));
+    s.packs++;
+    s.pack={kind,tier,theme,opened,rare:false,chance:0};
+    return;
+  }
   const chance=odds(s,kind,tier);
   const rare=chance===100||rng()*100<chance;
   const wish=s.wish&&db.people[s.wish.id];
@@ -108,22 +141,29 @@ function drawPack(s,db,kind,theme,rng,tier=0,league=1){
   const opened=[recruit(s,first,theme,theme),recruit(s,second,theme,theme),giveItem(s,product),
      {type:'training',id:'training',note:'+'+training+' Training',quantity:training}];
   const slot=(role,n)=>role+'-'+theme+'-'+n;
-  const pool=(role)=>shuffled(Array.from({length:12},(_,i)=>slot(role,i)),rng);
+  const pool=(role)=>shuffled(poolIds(role,theme),rng);
   const candidates=isStart?[slot('item',2),slot('item',0),slot('block',0)]:
       free?[slot('item',7),slot('block',4),slot('block',8)]:
       [pool('item')[0],pool('block')[0]];
   const extras=shuffled([...pool('item'),...pool('block')],rng).filter(id=>!candidates.includes(id));
   // Merit slots favour discoveries over repeats in the selected theme.
   if(!free&&!isStart)candidates.push(extras.shift());
-  for(let n=0;n<tier;n++){
+  const extraCount=offer?offer.count-8-Number(!!offer.second):tier;
+  for(let n=0;n<extraCount;n++){
     const index=extras.findIndex(id=>!s.actions[id]);
     candidates.push(extras.splice(Math.max(0,index),1)[0]);
   }
   for(const id of candidates)opened.push(giveAction(s,id));
+  if(offer?.second){
+    const rest=db.pools[theme].filter(id=>id!==mvp),fresh=rest.filter(id=>!s.cards[id]);
+    const another=rest.length&&rng()*100<offer.second?pick(fresh.length?fresh:rest,rng):null;
+    if(another&&another===s.wish?.id){s.stats.wish=1;s.wish=null;}
+    opened.push(another?recruit(s,another,theme,theme,db.people[another]):giveItem(s,pick(all.filter(p=>p.id!==product),rng).id));
+  }
   opened.push(mvp?recruit(s,mvp,target&&!target.topics.includes(theme)?target.topics[0]:theme,theme,db.people[mvp]):giveJunk(s,rng));
   s.training+=training;
   s.packs++;
-  s.pity=rare?0:s.pity+1;
+  if(!offer?.second)s.pity=rare?0:s.pity+1;
   if(isStart){
     s.founded=new Date().toISOString().slice(0,7);s.starter=theme;
     s.squad=[mvp,first,second];
@@ -140,6 +180,7 @@ function drawPack(s,db,kind,theme,rng,tier=0,league=1){
 export function team(s,db){
   check(s.squad.length===squadSize&&new Set(s.squad).size===squadSize,'Dein Team braucht vier verschiedene Karten.');
   return {name:s.company,emblem:s.emblem||null,cards:s.squad.map(id=>fighter(db,s,id)),
+   pin:!!s.keeps?.[TREFF],ticket:!!s.keeps?.[CON],
    kit:structuredClone(s.kit),league:selected(s),focus:strategy(s.office,selected(s))};
 }
 export function settle(s,b,side){
@@ -160,7 +201,7 @@ export function settle(s,b,side){
   const played=b.rounds.map(r=>{
     const id=b.teams[side].cards[r.moves[side].slot].id;
     const c=s.cards[id],before=c.xp;
-    const up=train(c,loot.xp);
+    const up=train(c,loot.xp+(r.effects?.[side]?.bonusXP||0));
     const fee=b.legacy?0:salary(role.cards[r.moves[side].slot],league,s.office);
     fees+=fee;
     return {id,up,delta:c.xp-before,fee};
@@ -172,7 +213,7 @@ export function settle(s,b,side){
   book(s,outcome==='win'?'pot':'refund',pot);
   check(s.credits>=0);
   s.reserve=null;
-  if(afterLevel>beforeLevel&&s.division===beforeLevel)s.division=afterLevel;
+  // Promotions unlock an option. Moving up also raises costs and requires a new opt-in.
   const add=(key,v=1)=>s.stats[key]=(s.stats[key]||0)+v;
   if(stars.tier===2)add('gold');
   if(stars.tier===1)add('silver');
@@ -222,6 +263,7 @@ function applyAction(s,a,db,rng){
     }
     check(a.type==='play'&&a.phase===b.phase&&a.round===b.rounds.length,'Der Auftrag hat sich geändert.');
     play(b,0,a.move,rng);
+    if(b.consumables)consumeAction(s,a);
     return;
   }
   if(a.type==='rename'){
@@ -275,6 +317,13 @@ function applyAction(s,a,db,rng){
     check(a.index===null||int(a.index,5)&&s.office.research[a.index]>0);
     s.office.focus=a.index;return;
   }
+  if(a.type==='buyAction'){
+    const p=typeof a.id==='string'&&ACTIONS[a.id];
+    check(p&&!s.inbox.length&&(p.single||!s.actions[p.id]));
+    spend(s,p.price,p.kind);
+    giveAction(s,p.id);
+    return;
+  }
   if(a.type==='deck'){
     const t=typeof a.id==='string'&&ACTIONS[a.id];
     check(t&&s.actions[a.id]);
@@ -310,13 +359,15 @@ function applyAction(s,a,db,rng){
   }
   if(a.type==='buyPack'){
     check(isTopic(a.topic)&&!s.inbox.length);
-    spend(s,TICKET,'pack');drawPack(s,db,'shop',a.topic,rng);return;
+    const tier=a.tier===undefined?0:a.tier;
+    check(int(tier,SHOP_PACKS.length-1));
+    spend(s,SHOP_PACKS[tier].price,'pack');drawPack(s,db,'shop',a.topic,rng,tier);return;
   }
   if(a.type==='buyProduct'){
     check(typeof a.topic==='string'&&GEAR[a.topic]);
     const lv=s.items[a.topic]||0;
     check(lv<GEAR_LIMIT,'Das Produkt hat die höchste Stufe.');
-    spend(s,PRODUCT_PRICE[lv],'product');giveItem(s,a.topic);return;
+    spend(s,productPrice(a.topic,lv),'product');giveItem(s,a.topic);return;
   }
   if(a.type==='battle'){
     check(!s.inbox.length&&a.mode==='cpu');

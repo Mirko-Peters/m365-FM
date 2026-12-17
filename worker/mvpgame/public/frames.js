@@ -16,18 +16,20 @@ const gem='<path d="M0-15 13 0 0 15-13 0Z" fill="var(--jewel)" stroke="var(--dee
 const bolt='<path d="M5-15 -12 3H-3L-6 15 12-4H3Z" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2.5"/>';
 const cog='<circle r="10" fill="var(--rail)" stroke="var(--deep)" stroke-width="5"/><path d="M-5 5 5-5" stroke="var(--deep)" stroke-width="3"/>';
 const link='<g fill="none" stroke="var(--deep)" stroke-width="4" transform="rotate(32)"><rect x="-6" y="-15" width="12" height="19" rx="6"/><rect x="-6" y="-4" width="12" height="19" rx="6"/></g>';
-const symbol={champion:gem,vintage:'<path d="'+star+'" fill="var(--deep)"/>',stage:'<path d="'+star+'" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2"/>',link,tech:bolt,sidekick:gem,hardware:cog,academy:bolt,expert:gem,analyst:cog,enhance:bolt,deflect:gem,junk:cog};
+const symbol={pin:link,ticket:'<path d="'+star+'" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2"/>',champion:gem,vintage:'<path d="'+star+'" fill="var(--deep)"/>',stage:'<path d="'+star+'" fill="var(--jewel)" stroke="var(--deep)" stroke-width="2"/>',link,tech:bolt,sidekick:gem,hardware:cog,academy:bolt,expert:gem,analyst:cog,enhance:bolt,deflect:gem,junk:cog};
 const frames={};
 export function bezel(code){
  if(frames[code])return frames[code];
- const elite=['champion','vintage','stage','link'].includes(code);
+ const elite=['champion','vintage','stage','link','pin','ticket'].includes(code);
  const s=symbol[code],chain=code==='link';
  const pin=elite?'M4 93V40Q4 4 40 4H97L73 15H50L15 51V73ZM7 127V100L20 75V97Z':'M4 103V40Q4 4 40 4H108L78 15H50L15 50V78Z';
  const corner=`<path d="${pin}" stroke="var(--deep)" stroke-width="2.5" fill="var(--light)"/>
   <path d="M8 57V34Q8 8 34 8H56L42 19 20 41Z" fill="var(--rail)"/>
   <g transform="translate(24 24)">${s}</g>`;
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const edge=chain?repeat(10,i=>`<g transform="translate(14 ${105+i*72})"><rect y="-27" x="-7" width="14" height="54" rx="7" stroke="var(--light)" stroke-width="4" fill="var(--deep)"/><path d="M0 23V49" stroke="var(--light)" stroke-width="6" stroke-linecap="round"/></g>`):
+ const edge=code==='pin'?repeat(10,i=>`<g transform="translate(13 ${133+i*68})"><path d="M0-23 7-11 0 0-7-11Z" fill="var(--light)"/><circle cy="16" r="5" fill="var(--deep)"/></g>`):
+   code==='ticket'?repeat(14,i=>`<g transform="translate(13 ${130+i*48})"><path d="M-4-12H4V6H-4Z" fill="var(--light)"/><circle cy="21" r="4.5" fill="var(--deep)"/></g>`):
+   chain?repeat(10,i=>`<g transform="translate(14 ${105+i*72})"><rect y="-27" x="-7" width="14" height="54" rx="7" stroke="var(--light)" stroke-width="4" fill="var(--deep)"/><path d="M0 23V49" stroke="var(--light)" stroke-width="6" stroke-linecap="round"/></g>`):
   code==='stage'?repeat(18,i=>`<circle cx="13" cy="${114+i*38}" r="6.5" stroke="var(--deep)" stroke-width="2" fill="var(--light)"/>`):
   code==='champion'||code==='vintage'?repeat(6,i=>`<g transform="translate(13 ${129+i*116})"><path d="M0 1-7 21 0 28 7 21ZM0 56-7 41 0 33 7 41Z" fill="var(--light)"/><path d="M0 60V104" stroke="var(--deep)" stroke-width="4"/></g>`):
   code==='tech'?'<path d="M6 140V289L16 306V369M17 500V560L7 580V725" stroke="var(--deep)" stroke-width="4" fill="none"/><circle cx="16" cy="371" r="6" fill="var(--light)"/><circle cx="17" cy="498" r="6" fill="var(--light)"/>':

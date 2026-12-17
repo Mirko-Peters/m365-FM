@@ -10,7 +10,8 @@ import {signInPage} from './access.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
 import {achievements,projects,metrics} from './goals.js';
 import {NETWORK,FOLLOW,SPECIALS,SESSIONS} from './specials.js';
-import {attendees,fingerprint,followers,followerHash} from './attendance.js';
+import {COLLECTIBLES,TREFF,CON,CON_ID} from './collectibles.js';
+import {attendees,fingerprint,followers,followerHash,registrations} from './attendance.js';
 import {language,lang,localize,tr,game,home} from './lang.js';
 import {topbar,footer,starter,btn,esc,stamp,ib} from './view.js';
 import {packScreen,lobby,collection,shop,goals,inboxScreen,field,report,waiting,medal,sideOf,projectLabel} from './screens.js';
@@ -23,7 +24,7 @@ const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
 const initial=new URLSearchParams(location.search).get('topic');
 const ui={
  topic:Math.max(0,topicIds.indexOf(initial)),nav:'game',tab:'team',only:'',filter:'',q:'',directory:null,dirPage:0,page:0,
- group:'',stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
+ group:'',tier:0,stockType:'',sort:'catalog',stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
  sound:getPref('sound','1')==='1',reduced:getPref('motion')==='0',
  tracked:getPref('tracked'),ready:false,slot:null,tactic:0,boost:0,lastRound:null,reveal:false
 };
@@ -40,6 +41,8 @@ function notify(text,art){
  toastTimer=setTimeout(()=>status.classList.remove('visible'),3800);
 }
 function apply(next){
+ if(next.events)next.events.received=Date.now();
+ if(!next.events&&next.scope===data?.scope)next.events=data.events;
  if(db.date&&db.date!==next.updatedAt){db.people=Object.create(null);ui.directory=null;}
  data=next;db.noPhoto=new Set(next.noPhoto||[]);db.unavailable=new Set(next.unavailable||[]);db.date=next.updatedAt;db.size=next.total;db.archive=next.state.cards;
  for(const p of next.people)db.people[p.id]=p;
@@ -223,7 +226,7 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show)$/i.test(value)?value:'';
+const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|packs)$/i.test(value)?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
  const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
@@ -242,6 +245,17 @@ function resumeChoice(){
 }
 function invite(){
  if(data.loginRequired){draw();return;}
+ if(location.hash==='#packs'&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
+   history.replaceState(null,'',location.pathname);
+   ui.shop='packs';navigate('shop');return;
+ }
+ const souvenir=Object.values(COLLECTIBLES).find(x=>x.hash===location.hash);
+ if(souvenir&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
+   history.replaceState(null,'',location.pathname);
+   navigate('specials');open('relic',souvenir.id);
+   if(souvenir.id===TREFF&&data.events?.[TREFF]==='ready')return collectVisit();
+   return;
+ }
  if(['#linkedin','#show'].includes(location.hash)&&!S().room&&!S().battle&&!S().pack&&!S().inbox.length){
    const special=location.hash==='#show'?FOLLOW:NETWORK;
    history.replaceState(null,'',location.pathname);
@@ -309,7 +323,7 @@ async function copy(value,localOutput=null){
   if(el)el.textContent='✓ '+tr('Kopiert!');
  }else notify(tr('Kopiert!'));
 }
-const modalKeys=new Set(['catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
+const modalKeys=new Set(['catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','relic','zoomEvent','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
 async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
@@ -343,7 +357,9 @@ async function handle(a,v,el){
   case 'swapAction':return action('deck',{id:active().id,replace:v},()=>{hear('shuffle');dismiss();});
   case 'actionKind':ui.actionKind=v;ui.page=0;draw();break;
   case 'showMissing':ui.showMissing=!ui.showMissing;ui.page=0;draw();break;
-  case 'clearCatalog':ui.q='';ui.group='';ui.filter='';filter();break;
+  case 'stockType':ui.stockType=v;ui.page=0;draw();break;
+  case 'buyAction':return action('buyAction',{id:v},()=>{hear('up');requestAnimationFrame(()=>sparkle('small'));});
+  case 'clearCatalog':ui.stockType='';ui.q='';ui.group='';ui.filter='';filter();break;
   case 'recycle':return action('recycle',{},()=>{hear('up');open(S().salvage==='training'?'trainingInfo':'effect',S().salvage);});
   case 'pickAction':{const k=S().battle.phase;ui[k]=ui[k]===v?null:v||null;draw();break;}
   case 'slot':ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
@@ -390,7 +406,7 @@ async function handle(a,v,el){
   }
   case 'copyURL':return copy(v);
   case 'copy':return copy(v);
-  case 'shop':ui.shop=v;ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
+  case 'shop':ui.shop=v;ui.stockType='';ui.sort='catalog';ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
   case 'tab':ui.group='';ui.showMissing=false;ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
   case 'only':ui.only=v;ui.page=0;if(!v){ui.filter='';ui.q='';ui.day='';}draw();break;
   case 'albumPage':ui.page=Number(v);draw({top:true});break;
@@ -421,10 +437,18 @@ async function handle(a,v,el){
     return action('equip',{id,topic:a==='equip'?v||null:active().id},()=>{dialogs=[{key:'detail',id}];hear('up');});
   }
   case 'buyProduct':return action('buyProduct',{topic:v},()=>hear('up'));
-  case 'buyPack':return action('buyPack',{topic:v});
+  case 'packTier':{
+    ui.tier=Number(v);draw();
+    (modal.open?modal:app).querySelector('.pack-choice.chosen')?.focus({preventScroll:true});
+    break;
+  }
+  case 'buyPack':return action('buyPack',{topic:v,tier:ui.tier});
   case 'remind':return toggleReminder(v,request,refreshAccount,showError);
   case 'logout':return action('logout',{endpoint:pushEndpoint()});
   case 'resetConfirm':return action('reset');
+  case 'startVisit':return goToTreff();
+  case 'checkRegistration':return action('checkRegistration',{confirm:true},()=>hear('up'));
+  case 'collectEvent':return action('collectEvent',{prize:v},showCollectible);
   case 'matchFollower':case 'matchAttendance':return action(a,{special:v},()=>hear('up'));
   case 'requestProof':return action('requestProof',{special:v});
   case 'redeemProof':return action('redeemProof',{special:v},()=>{dialogs=[{key:'detail',id:active()?.id||NETWORK}];hear('rare');requestAnimationFrame(()=>sparkle('win'));});
@@ -441,6 +465,40 @@ async function confirmOffer(code){
  }catch(e){showError(e);}
  finally{busy=false;}
 }
+function showCollectible(){
+ hear('rare');
+ requestAnimationFrame(()=>sparkle('win'));
+}
+let pendingVisit=false;
+async function goToTreff(){
+ const tab=window.open('about:blank','_blank');
+ if(tab)tab.opener=null;
+ let left=false;
+ await action('startVisit',{},()=>{
+   if(data.state.keeps?.[TREFF])return showCollectible();
+   if(!/^\/visit\/[A-Za-z0-9_-]{32}$/.test(data.visit))return;
+   left=true;
+   if(tab&&!tab.closed){
+     pendingVisit=true;
+     tab.location.replace(data.visit);
+   }else{
+     history.replaceState(null,'',location.pathname+'#treff');
+     location.assign(data.visit);
+   }
+ });
+ if(!left&&tab)tab.close();
+}
+async function collectVisit(){
+ pendingVisit=false;
+ if(busy||active()?.id!==TREFF||data.state?.keeps?.[TREFF])return;
+ await action('collectEvent',{prize:TREFF},showCollectible);
+}
+function backFromTreff(){
+ if(pendingVisit&&!document.hidden&&!busy)void collectVisit();
+}
+window.addEventListener('focus',backFromTreff);
+document.addEventListener('visibilitychange',backFromTreff);
+
 async function updateProof(v){
  try{
    const next=await request();apply(next);draw();
@@ -449,10 +507,10 @@ async function updateProof(v){
 }
 
 async function importReport(form,d){
- if(busy||!data.admin||!d.confirm||(!SESSIONS[d.special]&&d.special!==FOLLOW)||d.report.size>8_000_000)throw Error('Ungültige CSV-Datei.');
- const follow=d.special===FOLLOW;
- const rows=follow?followers(await d.report.text()):attendees(await d.report.text(),SESSIONS[d.special].id);
- if(!rows.length)throw Error(follow?'Kein bestätigter Follower-Eintrag. Nutze deine Kennung.':'Noch kein Teilnahmenachweis für diese Session gefunden.');
+ if(busy||!data.admin||!d.confirm||(!SESSIONS[d.special]&&![FOLLOW,CON].includes(d.special))||d.report.size>8_000_000)throw Error('Ungültige CSV-Datei.');
+ const follow=d.special===FOLLOW,registration=d.special===CON;
+ const rows=registration?registrations(await d.report.text(),CON_ID):follow?followers(await d.report.text()):attendees(await d.report.text(),SESSIONS[d.special].id);
+ if(!rows.length)throw Error(registration?'Keine abgeschlossene Anmeldung für diese E-Mail gefunden.':follow?'Kein bestätigter Follower-Eintrag. Nutze deine Kennung.':'Noch kein Teilnahmenachweis für diese Session gefunden.');
  if(!form.isConnected||busy)return;
  busy=true;requestSerial++;
  const output=form.querySelector('output'),submit=form.querySelector('button[type=submit]');
@@ -461,7 +519,7 @@ async function importReport(form,d){
   for(let n=0;n<rows.length;n+=24){
    if(!form.isConnected)throw Error('Abgebrochen');
    const hashes=await Promise.all(rows.slice(n,n+24).map(a=>follow?followerHash(a):fingerprint(d.special,a)));
-   const next=await request({type:follow?'recordFollowers':'recordAttendance',special:d.special,hashes,confirm:true});
+   const next=await request({type:registration?'recordRegistrations':follow?'recordFollowers':'recordAttendance',special:d.special,hashes,confirm:true});
    apply(next);
    output.textContent=Math.min(n+24,rows.length)+' / '+rows.length;
   }
@@ -471,27 +529,32 @@ async function importReport(form,d){
 async function reportPreview(form){
  const load=form.querySelector('#proof-csv'),key=form.elements.special.value,t=SESSIONS[key],follow=key===FOLLOW;
  const file=load.files[0],entry=form.querySelector('#entry-code'),output=form.querySelector('output');
- const network=key===NETWORK;
+ const network=key===NETWORK,registration=key===CON;
  for(const field of [form.elements.confirm,form.elements.ideaReceived]){
    const visible=network===(field.name==='ideaReceived');
    field.closest('label').hidden=!visible;
    field.required=visible;field.disabled=!visible;field.checked=false;
  }
- form.querySelector('.proof-summary').textContent=follow?'Page, LinkedIn Sub, Following':t?t.title:'';
- form.querySelector('.import-report').hidden=!t&&!follow;
- form.querySelector('.csv-hint').hidden=follow;
+ form.querySelector('.proof-summary').textContent=registration?'M365Con 2027 · '+CON_ID:follow?'Page, LinkedIn Sub, Following':t?t.title:'';
+ form.querySelector('.import-report').hidden=!t&&!follow&&!registration;
+ form.querySelector('.import-report').open=registration;
+ form.querySelector('.registration-hint').hidden=!registration;
+ form.querySelector('[for="entry-code"]').hidden=registration;
+ load.required=registration;entry.hidden=registration;
+ form.querySelector('.csv-hint').hidden=follow||registration;
  form.querySelector('.follow-hint').hidden=!follow;
- if(!t&&!follow)load.value='';
- entry.disabled=!!(file&&(t||follow));entry.required=!entry.disabled;
+ if(!t&&!follow&&!registration)load.value='';
+ entry.disabled=registration||!!(file&&(t||follow));entry.required=!entry.disabled;
  output.textContent='';
- if(file&&(t||follow)){
+ if(file&&(t||follow||registration)){
    if(file.size>8_000_000)throw Error('Anfrage zu groß.');
-   const matches=follow?followers(await file.text()):attendees(await file.text(),t.id);
-   output.textContent=tr(follow?'Bestätigte Follower':'Live-Teilnahmen')+' · '+matches.length;
+   const matches=registration?registrations(await file.text(),CON_ID):follow?followers(await file.text()):attendees(await file.text(),t.id);
+   output.textContent=tr(registration?'Anmeldung bestätigt':follow?'Bestätigte Follower':'Live-Teilnahmen')+' · '+matches.length;
  }
 }
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.id==='order-supplies'){ui.sort=el.value;ui.page=0;draw();}
  if(el.id==='product-group'){ui.group=el.value;filter();}
  if(el.id==='mission-kind'){ui.kind=el.value;filter();}
  if(el.id==='con-day'){ui.day=el.value;filter();}

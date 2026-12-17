@@ -118,7 +118,7 @@ export function card(db,s,id,opts={}){
   const t=T[info.topics[0]],lv=f?.lv||1, rare=info.kind!=='crew', gear=GEAR[f?.product||f?.gear];
   const power=opts.power??(f?strength(f,null):6);
   const nm=opts.name??([NETWORK,FOLLOW].includes(info.id)?tr(info.name):info.name),word=Math.max(...nm.split(' ').map(w=>w.length));
-  const size=Math.max(5.3,Math.min(11.5,131/word,281/nm.length));
+  const size=Math.max(5.3,Math.min(11.5,131/word,( /[\u0400-\u04ff]/u.test(nm)?195:281)/nm.length));
   const label=opts.label??typeName(info),frame=edition(info);
   const content=`<span class="card edition-${frame} ${rare?'rare':''} ${lv>=5?'holo':''} ${lv===10?'legend':''} ${c?'':'unowned'}" style="${styleT(t)}">
      ${opts.plainFrame?'':bezel(frame)}<span class="card-frame">

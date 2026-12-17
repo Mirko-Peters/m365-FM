@@ -33,7 +33,7 @@ export const copy = {
     "q1": "Woher kommen die MVP-Karten?",
     "a1": "Namen, Regionen, Fachgebiete und verfügbare Profilbilder stammen aus dem öffentlichen Microsoft-MVP-Verzeichnis. Die Liste wird monatlich aktualisiert. Die Spielwerte sind erfunden.",
     "q2": "Steckt in jedem Booster ein MVP?",
-    "a2": "Im Starter ist einer sicher. Je nach Spielleistung liegt die Chance gegen den Computer bei 10, 15 oder 20 %, gegen Menschen bei 20, 30 oder 40 %. Nach vier Boostern ohne MVP ist der nächste garantiert.",
+    "a2": "Im Starter ist einer sicher. Im Duellbooster liegt die Chance gegen den Computer bei 10, 15 oder 20 %, gegen Menschen bei 20, 30 oder 40 %. Im Shop gibt es Pakete mit 0 bis 100 %. Nach vier gemischten Boostern ohne MVP folgt ein garantierter Treffer. Spezialpakete und Legende ändern diesen Zähler nicht.",
     "q3": "Was passiert mit früheren MVPs?",
     "a3": "Sobald ein Profil im neuen Verzeichnis fehlt, kann niemand die Karte mehr ziehen. Wer die Edition schon hat, kann sie im Archiv behalten, trainieren und spielen.",
     "q4": "Wie spiele ich gegen Freunde?",
@@ -76,7 +76,11 @@ export const copy = {
     "mirkoDeck": "Wie bekomme ich die drei Mirko-Karten?",
     "mirkoBase": "Mit etwas Glück ziehst du die MVP-Karte aus einem Microsoft-365- oder Copilot-Booster.",
     "mirkoStage": "Besuche eine von Mirkos Sessions live. Nach der Teilnahmebestätigung kannst du die Speaker-Karte im Spiel abholen.",
-    "pressKit": "Pressekit"
+    "pressKit": "Pressekit",
+    "shopRelease": "Sieben Booster und Einzelkauf",
+    "shopReleaseText": "Wähle ein Thema und ein Paket. Vier Items kosten 60 Credits. Für 1.200 Credits gibt es 16 Karten mit einem sicheren MVP und 50 % Chance auf einen zweiten. Im Einzelkauf siehst du Preis und Nutzungsdauer.",
+    "eventRelease": "Eventkarten mit Bonus",
+    "eventReleaseText": "Über das Spiel zu MVP-Treff und zurück bringt dir den Community-Pin und einmalig 100 Credits. Für die M365Con 2027 gibt es während der Konferenz nach bestätigter Anmeldung das Goldene Ticket und 300 Credits."
   },
   "en": {
     "title": "MVP Rush! The Microsoft MVP card game by M365.FM",
@@ -111,7 +115,7 @@ export const copy = {
     "q1": "Where do the MVP cards come from?",
     "a1": "Names, regions, specialties and available photos come from the public Microsoft MVP directory. The roster is refreshed monthly. All game stats are fictional.",
     "q2": "Does every booster have an MVP?",
-    "a2": "Your starter guarantees one. Depending on performance, the odds are 10, 15 or 20% against a bot and 20, 30 or 40% against a person. After four packs without an MVP, the next one is guaranteed.",
+    "a2": "Your starter guarantees one. Duel packs give a 10, 15 or 20% chance against the computer and 20, 30 or 40% against people. Shop odds range from 0 to 100%. After four mixed packs without an MVP, the next is guaranteed. Specialty packs and Legend leave that counter unchanged.",
     "q3": "What happens to past MVPs?",
     "a3": "When a profile is absent from the updated directory, the card leaves the draw pool. If you already have that edition, you can keep it in your archive, train it and play it.",
     "q4": "How do I play with friends?",
@@ -154,7 +158,11 @@ export const copy = {
     "mirkoDeck": "How can I get all three Mirko cards?",
     "mirkoBase": "You can pull the MVP card from a Microsoft 365 or Copilot booster with a little luck.",
     "mirkoStage": "Attend one of Mirko’s sessions live. Once attendance is verified, claim the speaker card in the game.",
-    "pressKit": "Press kit"
+    "pressKit": "Press kit",
+    "shopRelease": "Seven boosters and single cards",
+    "shopReleaseText": "Pick a theme and a pack. Four items cost 60 credits. For 1,200 credits you get 16 cards, one guaranteed MVP and a 50% chance of a second. Single cards show their price and how long they last.",
+    "eventRelease": "Event cards with perks",
+    "eventReleaseText": "Visit MVP-Treff from the game and return for a Community Pin and 100 credits once. Confirm your M365Con 2027 registration during the conference to claim the Golden Ticket and 300 credits."
   },
   "es": {
     "title": "MVP Rush! Juego de cartas de Microsoft MVP de M365.FM",
@@ -189,7 +197,7 @@ export const copy = {
     "q1": "¿De dónde salen las cartas MVP?",
     "a1": "Los nombres, regiones, especialidades y fotos disponibles provienen del directorio público de Microsoft MVP. La lista se actualiza cada mes. Los valores del juego son ficticios.",
     "q2": "¿Todos los sobres contienen un MVP?",
-    "a2": "Hay uno garantizado al empezar. Según tu rendimiento, la probabilidad es del 10, 15 o 20 % contra la máquina y del 20, 30 o 40 % contra personas. Tras cuatro sobres sin MVP, el siguiente está garantizado.",
+    "a2": "El inicial garantiza uno. En duelos tienes un 10, 15 o 20 % contra el ordenador y un 20, 30 o 40 % contra personas. En la tienda hay sobres del 0 al 100 %. Tras cuatro sobres mixtos sin MVP, el siguiente lo garantiza. Los especiales y Leyenda no cambian el contador.",
     "q3": "¿Qué pasa con los antiguos MVP?",
     "a3": "Cuando un perfil deja de aparecer en el directorio actualizado, su carta deja de salir en los sobres. Si ya tienes esa edición, puedes conservarla en el archivo, entrenarla y jugar con ella.",
     "q4": "¿Cómo juego con amigos?",
@@ -232,7 +240,11 @@ export const copy = {
     "mirkoDeck": "¿Cómo consigo las tres cartas de Mirko?",
     "mirkoBase": "Con un poco de suerte, la carta MVP aparece en un sobre de Microsoft 365 o Copilot.",
     "mirkoStage": "Asiste en directo a una sesión de Mirko. Tras verificar tu asistencia, podrás reclamar la carta de ponente en el juego.",
-    "pressKit": "Kit de prensa"
+    "pressKit": "Kit de prensa",
+    "shopRelease": "Siete sobres y cartas sueltas",
+    "shopReleaseText": "Elige un tema y un sobre. Cuatro objetos cuestan 60 créditos. Por 1200 consigues 16 cartas, un MVP garantizado y un 50 % de probabilidad de otro. Las cartas sueltas muestran precio y duración.",
+    "eventRelease": "Cartas de evento con ventajas",
+    "eventReleaseText": "Visita MVP-Treff desde el juego y vuelve para recibir el pin de la comunidad y 100 créditos una vez. Verifica tu inscripción en M365Con 2027 durante la conferencia para recibir la entrada dorada y 300 créditos."
   },
   "fr": {
     "title": "MVP Rush ! Le jeu de cartes Microsoft MVP de M365.FM",
@@ -267,7 +279,7 @@ export const copy = {
     "q1": "D’où viennent les cartes MVP ?",
     "a1": "Noms, régions, spécialités et photos disponibles viennent de l’annuaire public Microsoft MVP, actualisé tous les mois. Les valeurs du jeu sont fictives.",
     "q2": "Y a-t-il un MVP dans chaque booster ?",
-    "a2": "Le premier booster en garantit un. Selon ta performance, les chances sont de 10, 15 ou 20 % face à l’ordinateur et de 20, 30 ou 40 % face à une personne. Après quatre boosters sans MVP, le suivant est garanti.",
+    "a2": "Le premier booster en garantit un. En duel, tu as 10, 15 ou 20 % de chances contre l’ordinateur et 20, 30 ou 40 % contre des joueurs. En boutique, de 0 à 100 %. Après quatre boosters mixtes sans MVP, le suivant en garantit un. Les paquets spéciaux et Légende ne modifient pas le compteur.",
     "q3": "Que deviennent les anciens MVP ?",
     "a3": "Quand un profil disparaît de l’annuaire actualisé, sa carte sort du tirage. Si tu as déjà cette édition, tu peux la garder dans tes archives, l’entraîner et la jouer.",
     "q4": "Comment jouer entre amis ?",
@@ -310,7 +322,11 @@ export const copy = {
     "mirkoDeck": "Comment obtenir les trois cartes de Mirko ?",
     "mirkoBase": "Avec un peu de chance, la carte MVP se trouve dans un booster Microsoft 365 ou Copilot.",
     "mirkoStage": "Assiste en direct à une session de Mirko. Une fois ta présence confirmée, récupère sa carte de conférencier dans le jeu.",
-    "pressKit": "Kit presse"
+    "pressKit": "Kit presse",
+    "shopRelease": "Sept boosters et cartes à l’unité",
+    "shopReleaseText": "Choisis un thème et un paquet. Quatre objets coûtent 60 crédits. Pour 1 200 crédits, tu as 16 cartes, un MVP garanti et 50 % de chances d’en avoir un deuxième. Les cartes à l’unité indiquent leur prix et leur durée.",
+    "eventRelease": "Cartes d’événement avec bonus",
+    "eventReleaseText": "Visite MVP-Treff depuis le jeu et reviens pour obtenir le pin’s et 100 crédits une fois. Confirme ton inscription à la M365Con 2027 pendant la conférence pour recevoir le ticket d’or et 300 crédits."
   },
   "it": {
     "title": "MVP Rush! Il gioco di carte Microsoft MVP di M365.FM",
@@ -345,7 +361,7 @@ export const copy = {
     "q1": "Da dove vengono le carte MVP?",
     "a1": "Nomi, regioni, specialità e foto disponibili provengono dall’elenco pubblico Microsoft MVP. La lista viene aggiornata ogni mese. I valori di gioco sono inventati.",
     "q2": "Ogni busta contiene un MVP?",
-    "a2": "Il primo MVP è garantito. In base a come giochi, la probabilità è del 10, 15 o 20% contro il computer e del 20, 30 o 40% contro una persona. Dopo quattro buste senza MVP, la prossima ne conterrà uno.",
+    "a2": "La busta iniziale ne garantisce uno. Nei duelli la probabilità è del 10, 15 o 20% contro il computer e del 20, 30 o 40% contro persone. Nel negozio varia dallo 0 al 100%. Dopo quattro buste miste senza MVP, la successiva ne garantisce uno. Le buste speciali e Leggenda non cambiano il contatore.",
     "q3": "Che succede agli ex MVP?",
     "a3": "Quando un profilo scompare dall’elenco aggiornato, la carta esce dalle buste. Se possiedi già quell’edizione, puoi tenerla nell’archivio, allenarla e giocarla.",
     "q4": "Come gioco con gli amici?",
@@ -388,7 +404,11 @@ export const copy = {
     "mirkoDeck": "Come posso ottenere tutte e tre le carte di Mirko?",
     "mirkoBase": "Con un po’ di fortuna trovi la carta MVP in una bustina Microsoft 365 o Copilot.",
     "mirkoStage": "Segui dal vivo una sessione di Mirko. Confermata la presenza, riscatta la carta del relatore nel gioco.",
-    "pressKit": "Kit stampa"
+    "pressKit": "Kit stampa",
+    "shopRelease": "Sette buste e carte singole",
+    "shopReleaseText": "Scegli tema e busta. Quattro oggetti costano 60 crediti. Con 1.200 crediti ottieni 16 carte, un MVP garantito e il 50% di probabilità di trovarne un secondo. Le singole carte mostrano prezzo e durata.",
+    "eventRelease": "Carte evento con bonus",
+    "eventReleaseText": "Visita MVP-Treff dal gioco e torna per ricevere una volta la spilla della community e 100 crediti. Verifica l’iscrizione a M365Con 2027 durante la conferenza per ottenere il biglietto d’oro e 300 crediti."
   },
   "pt": {
     "title": "MVP Rush! O jogo de cartas Microsoft MVP da M365.FM",
@@ -423,7 +443,7 @@ export const copy = {
     "q1": "De onde vêm as cartas MVP?",
     "a1": "Os nomes, regiões, especialidades e fotografias disponíveis vêm do diretório público Microsoft MVP. A lista é atualizada todos os meses. Os valores do jogo são fictícios.",
     "q2": "Há um MVP em cada pacote?",
-    "a2": "O primeiro MVP é garantido. Conforme o teu desempenho, a hipótese é de 10, 15 ou 20% contra o computador e de 20, 30 ou 40% contra pessoas. Após quatro pacotes sem MVP, o próximo é garantido.",
+    "a2": "O inicial garante um. Em duelos a chance é de 10, 15 ou 20% contra o computador e 20, 30 ou 40% contra pessoas. Na loja varia de 0 a 100%. Após quatro pacotes mistos sem MVP, o próximo garante um. Os especiais e Lenda não alteram o contador.",
     "q3": "O que acontece aos antigos MVPs?",
     "a3": "Quando um perfil deixa de constar do diretório atualizado, a carta deixa de sair nos pacotes. Se já tens essa edição, podes guardá-la no arquivo, treiná-la e jogá-la.",
     "q4": "Como jogo com amigos?",
@@ -466,7 +486,11 @@ export const copy = {
     "mirkoDeck": "Como consigo as três cartas do Mirko?",
     "mirkoBase": "Com alguma sorte, encontras a carta MVP num booster de Microsoft 365 ou Copilot.",
     "mirkoStage": "Assiste em direto a uma sessão do Mirko. Quando a presença for confirmada, recebe a carta de orador no jogo.",
-    "pressKit": "Kit de imprensa"
+    "pressKit": "Kit de imprensa",
+    "shopRelease": "Sete pacotes e cartas avulsas",
+    "shopReleaseText": "Escolha tema e pacote. Quatro itens custam 60 créditos. Por 1.200 créditos você recebe 16 cartas, um MVP garantido e 50% de chance de um segundo. Cartas avulsas mostram preço e duração.",
+    "eventRelease": "Cartas de evento com bônus",
+    "eventReleaseText": "Visite o MVP-Treff pelo jogo e volte para receber o broche e 100 créditos uma vez. Confirme sua inscrição na M365Con 2027 durante a conferência e receba o ingresso dourado e 300 créditos."
   },
   "nl": {
     "title": "MVP Rush! Het Microsoft MVP-kaartspel van M365.FM",
@@ -501,7 +525,7 @@ export const copy = {
     "q1": "Waar komen de MVP-kaarten vandaan?",
     "a1": "Namen, regio’s, vakgebieden en beschikbare foto’s komen uit de openbare Microsoft MVP-gids. De lijst wordt maandelijks bijgewerkt. Alle spelwaarden zijn verzonnen.",
     "q2": "Zit er in elke booster een MVP?",
-    "a2": "Je starter bevat altijd één MVP. Afhankelijk van je spel is de kans tegen de computer 10, 15 of 20% en tegen een mens 20, 30 of 40%. Na vier boosters zonder MVP krijg je er zeker een.",
+    "a2": "Je starter bevat er zeker een. In duels heb je 10, 15 of 20% kans tegen de computer en 20, 30 of 40% tegen mensen. In de winkel varieert dat van 0 tot 100%. Na vier gemengde boosters zonder MVP bevat de volgende er zeker een. Speciale boosters en Legende veranderen de teller niet.",
     "q3": "Wat gebeurt er met voormalige MVP’s?",
     "a3": "Als een profiel uit de bijgewerkte gids verdwijnt, wordt de kaart niet meer uitgedeeld. Heb je die editie al, dan kun je deze in je archief bewaren, trainen en spelen.",
     "q4": "Hoe speel ik met vrienden?",
@@ -544,7 +568,11 @@ export const copy = {
     "mirkoDeck": "Hoe kom ik aan alle drie de Mirko-kaarten?",
     "mirkoBase": "Met wat geluk vind je de MVP-kaart in een Microsoft 365- of Copilot-booster.",
     "mirkoStage": "Woon een sessie van Mirko live bij. Na bevestiging van je deelname haal je de sprekerskaart op in het spel.",
-    "pressKit": "Persmap"
+    "pressKit": "Persmap",
+    "shopRelease": "Zeven boosters en losse kaarten",
+    "shopReleaseText": "Kies je thema en pakket. Vier items kosten 60 credits. Voor 1.200 credits krijg je 16 kaarten, één gegarandeerde MVP en 50% kans op een tweede. Bij losse kaarten zie je de prijs en gebruiksduur.",
+    "eventRelease": "Evenementkaarten met bonus",
+    "eventReleaseText": "Bezoek MVP-Treff via het spel en kom terug voor de communityspeld en eenmalig 100 credits. Controleer je inschrijving tijdens M365Con 2027 voor het gouden ticket en 300 credits."
   },
   "pl": {
     "title": "MVP Rush! Gra karciana Microsoft MVP od M365.FM",
@@ -579,7 +607,7 @@ export const copy = {
     "q1": "Skąd pochodzą karty MVP?",
     "a1": "Imiona i nazwiska, regiony, specjalizacje oraz dostępne zdjęcia pochodzą z publicznego katalogu Microsoft MVP. Lista jest aktualizowana co miesiąc. Statystyki w grze są fikcyjne.",
     "q2": "Czy każdy pakiet zawiera MVP?",
-    "a2": "Pierwszy pakiet gwarantuje MVP. Zależnie od wyniku szansa wynosi 10, 15 lub 20% przeciw komputerowi i 20, 30 lub 40% przeciw graczowi. Po czterech pakietach bez MVP kolejny zawiera go na pewno.",
+    "a2": "Pakiet startowy gwarantuje jednego MVP. W pojedynkach masz 10, 15 lub 20% szans przeciw komputerowi i 20, 30 lub 40% przeciw graczom. W sklepie szanse wynoszą od 0 do 100%. Po czterech mieszanych pakietach bez MVP następny gwarantuje jednego. Pakiety specjalne i Legenda nie zmieniają licznika.",
     "q3": "Co dzieje się z byłymi MVP?",
     "a3": "Gdy profil znika z aktualnego katalogu, karty nie można już wylosować. Jeśli masz już tę edycję, możesz ją zachować w archiwum, trenować i zagrywać.",
     "q4": "Jak grać ze znajomymi?",
@@ -622,7 +650,11 @@ export const copy = {
     "mirkoDeck": "Jak zdobyć wszystkie trzy karty Mirko?",
     "mirkoBase": "Przy odrobinie szczęścia trafisz na kartę MVP w pakiecie Microsoft 365 lub Copilot.",
     "mirkoStage": "Weź udział na żywo w sesji Mirko. Po potwierdzeniu obecności odbierz kartę prelegenta w grze.",
-    "pressKit": "Materiały prasowe"
+    "pressKit": "Materiały prasowe",
+    "shopRelease": "Siedem pakietów i pojedyncze karty",
+    "shopReleaseText": "Wybierz temat i pakiet. Cztery przedmioty kosztują 60 kredytów. Za 1200 otrzymasz 16 kart, gwarantowanego MVP i 50% szans na drugiego. Pojedyncze karty pokazują cenę i trwałość.",
+    "eventRelease": "Karty wydarzeń z premią",
+    "eventReleaseText": "Wejdź na MVP-Treff z gry i wróć po przypinkę oraz jednorazowe 100 kredytów. Potwierdź rejestrację podczas M365Con 2027, aby dostać złoty bilet i 300 kredytów."
   },
   "id": {
     "title": "MVP Rush! Gim kartu Microsoft MVP dari M365.FM",
@@ -657,7 +689,7 @@ export const copy = {
     "q1": "Dari mana asal kartu MVP?",
     "a1": "Nama, wilayah, keahlian, dan foto yang tersedia berasal dari direktori publik Microsoft MVP. Daftar diperbarui setiap bulan. Semua statistik permainan bersifat fiktif.",
     "q2": "Apakah setiap booster berisi MVP?",
-    "a2": "Paket awal menjamin satu MVP. Tergantung performa, peluang melawan komputer adalah 10, 15, atau 20% dan melawan pemain lain 20, 30, atau 40%. Setelah empat paket tanpa MVP, paket berikutnya menjamin satu.",
+    "a2": "Paket awal menjamin satu. Peluang di booster duel adalah 10, 15 atau 20% melawan komputer dan 20, 30 atau 40% melawan pemain. Peluang di toko antara 0 dan 100%. Setelah empat booster campuran tanpa MVP, booster berikutnya pasti berisi MVP. Paket khusus dan Legenda tidak mengubah hitungan.",
     "q3": "Apa yang terjadi pada mantan MVP?",
     "a3": "Saat profil tak lagi ada di direktori terbaru, kartunya keluar dari daftar undian. Jika edisi itu sudah kamu miliki, kamu tetap bisa menyimpannya di arsip, melatihnya, dan memainkannya.",
     "q4": "Bagaimana cara bermain dengan teman?",
@@ -700,7 +732,11 @@ export const copy = {
     "mirkoDeck": "Bagaimana cara mendapatkan ketiga kartu Mirko?",
     "mirkoBase": "Jika beruntung, kamu bisa mendapat kartu MVP dari booster Microsoft 365 atau Copilot.",
     "mirkoStage": "Hadiri salah satu sesi Mirko secara langsung. Setelah kehadiranmu dikonfirmasi, ambil kartu pembicara di gim.",
-    "pressKit": "Kit pers"
+    "pressKit": "Kit pers",
+    "shopRelease": "Tujuh booster dan kartu satuan",
+    "shopReleaseText": "Pilih tema dan paket. Empat item seharga 60 kredit. Dengan 1.200 kredit kamu mendapat 16 kartu, satu MVP pasti dan peluang 50% untuk MVP kedua. Kartu satuan menampilkan harga dan masa pakai.",
+    "eventRelease": "Kartu acara dengan bonus",
+    "eventReleaseText": "Kunjungi MVP-Treff dari game lalu kembali untuk mendapat pin komunitas dan 100 kredit satu kali. Konfirmasi pendaftaran M365Con 2027 saat konferensi untuk mendapat tiket emas dan 300 kredit."
   },
   "ru": {
     "title": "MVP Rush! Карточная игра о Microsoft MVP от M365.FM",
@@ -735,7 +771,7 @@ export const copy = {
     "q1": "Откуда данные на картах MVP?",
     "a1": "Имена, регионы, специализации и доступные фотографии взяты из открытого каталога Microsoft MVP. Список обновляется ежемесячно. Все игровые показатели вымышлены.",
     "q2": "В каждом бустере есть MVP?",
-    "a2": "В стартовом наборе MVP гарантирован. По итогам игры шанс против компьютера составляет 10, 15 или 20 %, против человека — 20, 30 или 40 %. После четырёх наборов без MVP в следующем он будет обязательно.",
+    "a2": "В стартовом наборе один MVP гарантирован. В дуэлях шанс составляет 10, 15 или 20% против компьютера и 20, 30 или 40% против людей. В магазине от 0 до 100%. После четырёх смешанных бустеров без MVP в следующем он гарантирован. Специальные наборы и Легенда не меняют счётчик.",
     "q3": "Что происходит с бывшими MVP?",
     "a3": "Если профиль исчезает из обновлённого каталога, карта больше не выпадает. Если у вас уже есть этот выпуск, вы можете сохранить его в архиве, тренировать и использовать в игре.",
     "q4": "Как играть с друзьями?",
@@ -778,7 +814,11 @@ export const copy = {
     "mirkoDeck": "Как собрать все три карты Мирко?",
     "mirkoBase": "Карту MVP можно найти в бустере Microsoft 365 или Copilot, если повезёт.",
     "mirkoStage": "Посети одну из сессий Мирко в прямом эфире. После подтверждения участия забери карту спикера в игре.",
-    "pressKit": "Пресс-кит"
+    "pressKit": "Пресс-кит",
+    "shopRelease": "Семь бустеров и отдельные карты",
+    "shopReleaseText": "Выбери тему и набор. Четыре предмета стоят 60 кредитов. За 1200 кредитов получишь 16 карт, гарантированного MVP и 50% шанса на второго. У отдельных карт указаны цена и срок действия.",
+    "eventRelease": "Карты событий с бонусами",
+    "eventReleaseText": "Зайди на MVP-Treff из игры и вернись за значком сообщества и разовыми 100 кредитами. Подтверди регистрацию во время M365Con 2027 и получи золотой билет и 300 кредитов."
   },
   "uk": {
     "title": "MVP Rush! Карткова гра про Microsoft MVP від M365.FM",
@@ -813,7 +853,7 @@ export const copy = {
     "q1": "Звідки дані для карток MVP?",
     "a1": "Імена, регіони, спеціалізації та доступні фотографії взято з відкритого каталогу Microsoft MVP. Список оновлюється щомісяця. Усі ігрові показники вигадані.",
     "q2": "У кожному бустері є MVP?",
-    "a2": "У стартовому наборі MVP гарантовано. Залежно від результату шанс проти комп’ютера становить 10, 15 або 20 %, проти людини — 20, 30 або 40 %. Після чотирьох наборів без MVP у наступному він буде обов’язково.",
+    "a2": "У стартовому наборі один MVP гарантований. У дуелях шанс становить 10, 15 чи 20% проти комп’ютера та 20, 30 чи 40% проти людей. У магазині від 0 до 100%. Після чотирьох змішаних бустерів без MVP наступний його гарантує. Спеціальні набори та Легенда не змінюють лічильник.",
     "q3": "Що стається з колишніми MVP?",
     "a3": "Коли профіль зникає з оновленого каталогу, картка більше не випадає. Якщо це видання вже є в колекції, картку можна зберігати в архіві, тренувати й використовувати у грі.",
     "q4": "Як грати з друзями?",
@@ -856,7 +896,11 @@ export const copy = {
     "mirkoDeck": "Як зібрати всі три карти Мірко?",
     "mirkoBase": "Якщо пощастить, карта MVP трапиться в бустері Microsoft 365 або Copilot.",
     "mirkoStage": "Відвідай виступ Мірко наживо. Після підтвердження участі забери карту спікера в грі.",
-    "pressKit": "Матеріали для преси"
+    "pressKit": "Матеріали для преси",
+    "shopRelease": "Сім бустерів і окремі карти",
+    "shopReleaseText": "Обери тему й набір. Чотири предмети коштують 60 кредитів. За 1200 кредитів отримаєш 16 карт, гарантованого MVP та 50% шансу на другого. Окремі карти показують ціну та тривалість дії.",
+    "eventRelease": "Карти подій з бонусом",
+    "eventReleaseText": "Зайди на MVP-Treff з гри й повернися за значком спільноти та одноразовими 100 кредитами. Підтвердь реєстрацію під час M365Con 2027 та отримай золотий квиток і 300 кредитів."
   },
   "ar": {
     "title": "MVP Rush! لعبة بطاقات Microsoft MVP من M365.FM",
@@ -891,7 +935,7 @@ export const copy = {
     "q1": "ما مصدر بطاقات MVP؟",
     "a1": "الأسماء والمناطق والتخصصات والصور المتاحة مأخوذة من دليل Microsoft MVP العام. نحدّث القائمة شهريًا. جميع قيم اللعب خيالية.",
     "q2": "هل تحتوي كل حزمة على MVP؟",
-    "a2": "بطاقة MVP مضمونة في حزمة البداية. حسب أدائك تبلغ الفرصة 10 أو 15 أو 20٪ ضد الكمبيوتر و20 أو 30 أو 40٪ ضد لاعب آخر. بعد أربع حزم بلا MVP تضمن واحدة في الحزمة التالية.",
+    "a2": "حزمة البداية تضمن بطاقة MVP. فرصتك في المبارزات 10 أو 15 أو 20٪ ضد الكمبيوتر و20 أو 30 أو 40٪ ضد اللاعبين. في المتجر تتراوح بين 0 و100٪. بعد أربع حزم مختلطة بلا MVP تضمن الحزمة التالية بطاقة. لا تغير الحزم المتخصصة والأسطورة العداد.",
     "q3": "ماذا يحدث لأعضاء MVP السابقين؟",
     "a3": "عندما يختفي ملف من الدليل المحدّث، تتوقف بطاقته عن الظهور في الحزم. إذا كنت تملك هذا الإصدار، يمكنك الاحتفاظ به في أرشيفك وتدريبه واللعب به.",
     "q4": "كيف ألعب مع الأصدقاء؟",
@@ -934,7 +978,11 @@ export const copy = {
     "mirkoDeck": "كيف أحصل على بطاقات ميركو الثلاث؟",
     "mirkoBase": "قد تجد بطاقة MVP في حزمة Microsoft 365 أو Copilot إذا حالفك الحظ.",
     "mirkoStage": "احضر إحدى جلسات ميركو مباشرة. بعد تأكيد الحضور يمكنك استلام بطاقة المتحدث في اللعبة.",
-    "pressKit": "الملف الصحفي"
+    "pressKit": "الملف الصحفي",
+    "shopRelease": "سبع حزم وبطاقات منفردة",
+    "shopReleaseText": "اختر الموضوع والحزمة. أربعة عناصر مقابل 60 رصيدًا. مقابل 1200 تحصل على 16 بطاقة مع MVP مضمون وفرصة 50٪ للحصول على ثانٍ. تعرض البطاقات المنفردة السعر ومدة الاستخدام.",
+    "eventRelease": "بطاقات فعاليات مع مكافآت",
+    "eventReleaseText": "زر MVP-Treff من اللعبة ثم عد لتحصل على دبوس المجتمع و100 رصيد مرة واحدة. أكد تسجيلك خلال M365Con 2027 لتستلم التذكرة الذهبية و300 رصيد."
   },
   "he": {
     "title": "MVP Rush! משחק הקלפים של Microsoft MVP מבית M365.FM",
@@ -969,7 +1017,7 @@ export const copy = {
     "q1": "מה מקור קלפי ה־MVP?",
     "a1": "השמות, האזורים, תחומי ההתמחות והתמונות הזמינות מגיעים מהמאגר הציבורי של Microsoft MVP. הרשימה מתעדכנת מדי חודש. נתוני המשחק בדיוניים.",
     "q2": "האם בכל חבילה יש MVP?",
-    "a2": "בחבילת הפתיחה מובטח MVP. לפי הביצועים הסיכוי מול המחשב הוא 10, 15 או 20 אחוז ומול שחקן אחר 20, 30 או 40 אחוז. אחרי ארבע חבילות בלי MVP הוא מובטח בבאה.",
+    "a2": "בחבילת הפתיחה מובטח MVP אחד. בדו־קרב הסיכוי הוא 10, 15 או 20% מול המחשב ו־20, 30 או 40% מול שחקנים. בחנות הוא נע בין 0 ל־100%. אחרי ארבע חבילות מעורבות ללא MVP הקלף מובטח בבאה. חבילות מיוחדות ואגדה אינן משנות את המונה.",
     "q3": "מה קורה למי שהיו בעבר MVP?",
     "a3": "כשפרופיל נעלם מהמאגר המעודכן, הקלף שלו מפסיק להופיע בחבילות. אם המהדורה כבר ברשותכם, תוכלו לשמור אותה בארכיון, לאמן אותה ולשחק בה.",
     "q4": "איך משחקים עם חברים?",
@@ -1012,7 +1060,11 @@ export const copy = {
     "mirkoDeck": "איך מקבלים את כל שלושת הקלפים של מירקו?",
     "mirkoBase": "עם קצת מזל קלף ה־MVP יופיע בחפיסת Microsoft 365 או Copilot.",
     "mirkoStage": "משתתפים בשידור חי באחד המפגשים של מירקו. אחרי אישור הנוכחות אפשר לקבל את קלף המרצה במשחק.",
-    "pressKit": "ערכת עיתונות"
+    "pressKit": "ערכת עיתונות",
+    "shopRelease": "שבע חבילות וקלפים בודדים",
+    "shopReleaseText": "בחרו נושא וחבילה. ארבעה פריטים עולים 60 קרדיטים. ב־1,200 קרדיטים תקבלו 16 קלפים עם MVP מובטח וסיכוי של 50% לעוד אחד. קלפים בודדים מציגים מחיר ומשך שימוש.",
+    "eventRelease": "קלפי אירועים עם בונוס",
+    "eventReleaseText": "בקרו ב־MVP-Treff מהמשחק וחזרו לקבל פעם אחת סיכת קהילה ו־100 קרדיטים. אשרו הרשמה במהלך M365Con 2027 כדי לקבל כרטיס זהב ו־300 קרדיטים."
   },
   "ja": {
     "title": "MVP Rush! M365.FM の Microsoft MVP カードゲーム",
@@ -1047,7 +1099,7 @@ export const copy = {
     "q1": "MVP カードの情報源は？",
     "a1": "名前、地域、専門分野、公開写真は Microsoft MVP の公開ディレクトリに基づきます。リストは毎月更新され、ゲーム内の能力値は架空のものです。",
     "q2": "すべてのパックに MVP が入っている？",
-    "a2": "最初のパックには必ず1枚入ります。成績に応じて対 CPU は10・15・20%、対人戦は20・30・40%です。4パック連続で出なければ次のパックで確定です。",
+    "a2": "スターターは1枚確定。デュエル報酬の確率は対CPUで10、15、20%、対人で20、30、40%です。ショップでは0〜100%。混合パックで4回連続出なければ次は確定です。専用パックとレジェンドはカウントに影響しません。",
     "q3": "過去の MVP はどうなる？",
     "a3": "更新後のディレクトリに掲載されなくなった人のカードは抽選対象から外れます。すでに持っている版はアーカイブに残して、引き続き育成や対戦に使えます。",
     "q4": "友達と対戦するには？",
@@ -1090,7 +1142,11 @@ export const copy = {
     "mirkoDeck": "Mirko のカードを 3 枚とも入手するには？",
     "mirkoBase": "Microsoft 365 または Copilot のブースターで MVP カードが出ることがあります。",
     "mirkoStage": "Mirko のセッションをライブで視聴し、参加確認後にゲーム内で登壇者カードを受け取れます。",
-    "pressKit": "プレスキット"
+    "pressKit": "プレスキット",
+    "shopRelease": "7種のブースターと単品購入",
+    "shopReleaseText": "テーマとパックを選ぼう。アイテム4枚は60クレジット。1,200クレジットなら16枚入りでMVPが1枚確定し、50%の確率でもう1枚。単品には価格と使用期間を表示します。",
+    "eventRelease": "特典付きイベントカード",
+    "eventReleaseText": "ゲームからMVP-Treffにアクセスして戻ると一度だけコミュニティピンと100クレジットを獲得。M365Con 2027の会期中に登録を確認するとゴールドチケットと300クレジットを獲得。"
   },
   "ko": {
     "title": "MVP Rush! M365.FM의 Microsoft MVP 카드 게임",
@@ -1125,7 +1181,7 @@ export const copy = {
     "q1": "MVP 카드 정보는 어디에서 오나요?",
     "a1": "이름, 지역, 전문 분야와 공개된 사진은 Microsoft MVP 공개 디렉터리에서 가져옵니다. 목록은 매월 갱신하며 게임 능력치는 가상으로 설정했습니다.",
     "q2": "모든 부스터에 MVP가 있나요?",
-    "a2": "첫 팩에는 MVP가 반드시 나와요. 성적에 따라 컴퓨터전은 10, 15, 20%, 대인전은 20, 30, 40%예요. 네 팩 연속으로 MVP가 없으면 다음 팩에서 확정이에요.",
+    "a2": "스타터에는 한 장이 보장돼요. 결투 보상 확률은 컴퓨터 상대로 10, 15, 20%, 사람 상대로 20, 30, 40%예요. 상점은 0~100%예요. 혼합 팩 4개에서 MVP가 나오지 않으면 다음 팩은 확정이에요. 전용 팩과 전설은 횟수를 바꾸지 않아요.",
     "q3": "이전 MVP 카드는 어떻게 되나요?",
     "a3": "새 디렉터리에서 프로필이 사라지면 해당 카드는 더 이상 뽑을 수 없습니다. 이미 보유한 버전은 보관함에 남겨 두고 계속 훈련하거나 대결에 쓸 수 있습니다.",
     "q4": "친구와 어떻게 플레이하나요?",
@@ -1168,6 +1224,10 @@ export const copy = {
     "mirkoDeck": "Mirko 카드 세 장을 모두 모으려면 어떻게 하나요?",
     "mirkoBase": "Microsoft 365 또는 Copilot 부스터에서 확률에 따라 MVP 카드가 나옵니다.",
     "mirkoStage": "Mirko의 세션에 실시간으로 참여한 뒤 출석이 확인되면 게임에서 발표자 카드를 받으세요.",
-    "pressKit": "보도 자료"
+    "pressKit": "보도 자료",
+    "shopRelease": "부스터 7종과 낱장 구매",
+    "shopReleaseText": "테마와 팩을 선택하세요. 아이템 4장은 60크레딧이에요. 1,200크레딧짜리 16장 팩은 MVP 한 장을 보장하며 50% 확률로 한 장 더 나와요. 낱장에는 가격과 사용 기간이 표시돼요.",
+    "eventRelease": "보너스가 있는 이벤트 카드",
+    "eventReleaseText": "게임에서 MVP-Treff에 방문하고 돌아오면 한 번만 커뮤니티 핀과 100크레딧을 받아요. M365Con 2027 기간에 등록을 확인하면 황금 티켓과 300크레딧을 받아요."
   }
 };

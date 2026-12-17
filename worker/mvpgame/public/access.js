@@ -1,3 +1,5 @@
+import {COLLECTIBLES} from './collectibles.js';
+import {relicCard} from './relics.js';
 import {icon as I} from './icons.js';
 import {tr,lang,home,game} from './lang.js';
 import {btn,ib,logo,card,esc,foil} from './view.js';
@@ -12,7 +14,8 @@ export function signInPage(data,selected){
  const session=SESSIONS[location.hash.slice(1).replace('session=','session-')];
  const key=location.hash==='#linkedin'?NETWORK:location.hash==='#show'?FOLLOW:session?.cards[0];
  const allowed=Object.keys(providers).filter(k=>data.providers.includes(k));
- const hero=key?`<div class="entry-edition">${card({},{cards:{}},key,{sample:true,label:key===NETWORK||key===FOLLOW?'LinkedIn':'M365Con'})}</div>`:
+ const gift=Object.values(COLLECTIBLES).find(x=>x.hash===location.hash);
+ const hero=gift?'<div class="entry-edition">'+relicCard(gift.id,tr,null)+'</div>':key?`<div class="entry-edition">${card({},{cards:{}},key,{sample:true,label:key===NETWORK||key===FOLLOW?'LinkedIn':'M365Con'})}</div>`:
   Object.hasOwn(T,selected)?`<div class="entry-foil" dir="ltr">${foil(T[selected])}</div>`:
   '<img src="/art/splash.webp" width="1254" height="1254" alt="" fetchpriority="high">';
  return `<header class="topbar"><div class="top-inner">

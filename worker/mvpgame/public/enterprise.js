@@ -11,7 +11,7 @@ export function career(s){
  const o=s.office,d=s.daily;
  return `<div class="career">
  ${btn('nav',`<span class="office-pic office-${floors(o.hq)}"></span><span><b>Büro</b> <small><span>Stufe</span> ${o.hq}</small></span>`,'quick-office','office')}
- ${btn('leagues',I('Trophy',24)+`<span><b><span>Liga</span> ${selected(s)}</b> <small>${fmt(s.rep)} <span>Ruf</span></small></span>`,'quick-office')}
+ ${btn('leagues',I('Trophy',24)+`<span><b><span>Liga</span> ${selected(s)}</b> <small>${companyLevel(s)>selected(s)?'<span class="league-unlocked">'+I('ChevronUp',14)+' <span>Liga</span> '+companyLevel(s)+'</span>':fmt(s.rep)+' <span>Ruf</span>'}</small></span>`,'quick-office')}
  ${btn('nav',I('SquareStack',25)+`<span><b>Deck</b> <small>${s.kit.item.length} <span>Items</span> · ${s.kit.block.length} <span>Blocks</span></small></span>`,'quick-office','rack')}
  ${btn('nav',I('CalendarClock',24)+`<span><b>Tagesbonus</b> <small>+${coin(d?.credits||0,15)} · <span>Tag</span> ${d?.streak||1}</small></span>`,'quick-office','office')}
  </div>`;
@@ -117,7 +117,7 @@ export function ledger(p){
  </div>`;
 }
 
-const reasons={daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
+const reasons={item:'Item',block:'Block','event-treff':'MVP-Treff','event-con27':'M365Con 2027',daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
  shop:'Shop',office:'Büro',prep:'Vorbereitung',stake:'Einsatz',pot:'Topf',wage:'Honorare',refund:'Rückerstattung'};
 export const noticeText={cancel:'Raum geschlossen',forfeit:'Duell kampflos gewonnen',left:'Duell abgebrochen',expired:'Duell abgelaufen'};
 function cashbook(s){

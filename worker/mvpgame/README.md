@@ -19,13 +19,38 @@ Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firm
 | Computer | 90 Credits, 10 EP | 60 Credits, 8 EP | 35 Credits, 5 EP | 10 / 15 / 20 % |
 | Mensch | 270 Credits, 30 EP | 180 Credits, 24 EP | 105 Credits, 15 EP | 20 / 30 / 40 % |
 
-Die EP zählen je gespielter Karte. Jeder gewonnene Auftrag bringt zwei Leistungspunkte. Jeder Konter, jede Item-Kombo und jeder erfolgreiche Block bringen einen weiteren. Ab vier Punkten gibt es Silber mit neun Karten, ab acht Punkten Gold mit zehn Karten. Reguläre Kaufbooster und der zweite Startbooster haben 10 % MVP-Chance. Nach vier Boostern ohne MVP enthält der nächste garantiert einen. Unter **Sammlung → MVP-Verzeichnis** kannst du einen Wunsch hinterlegen. Nach fünf weiteren Duellen gehört der nächste MVP-Treffer im Duellbooster diesem Profil, sofern es weiter im Verzeichnis steht.
+Die EP zählen je gespielter Karte. Jeder gewonnene Auftrag bringt zwei Leistungspunkte. Jeder Konter, jede Item-Kombo und jeder erfolgreiche Block bringen einen weiteren. Ab vier Punkten gibt es Silber mit neun Karten, ab acht Punkten Gold mit zehn Karten. Der zweite Startbooster hat 10 % MVP-Chance. Nach vier gemischten Boostern ohne MVP ist der nächste Treffer garantiert. Legende und die sortenreinen Pakete ändern diesen Zähler nicht. Unter **Sammlung → MVP-Verzeichnis** kannst du einen Wunsch hinterlegen. Nach fünf weiteren Duellen gehört der nächste MVP-Treffer im Duellbooster diesem Profil, sofern es weiter im Verzeichnis steht.
 
-Die Firma startet mit 120 Credits. Der tägliche Bonus steigt über sieben aufeinanderfolgende UTC-Tage von 30 auf 100 Credits. Unter **Büro** findest du die letzten 18 Buchungen, baust die Zentrale, die Akademie, die Finanzabteilung und sechs Forschungsschwerpunkte aus. Ein Schwerpunkt gilt jeweils für das ganze Team. Der Firmenruf eröffnet zehn Ligen. Jede Liga begrenzt die Karten- und Produktstufen und erhöht den Vorbereitungsaufwand. Für eingesetzte Karten fallen Honorare an. Liga 1 hat keine Vorbereitungskosten. Optionale Einsätze in höheren Ligen sind begrenzt. Sämtliche Beträge sind reine Spielcredits ohne Ein- oder Auszahlung.
+Die Firma startet mit 120 Credits. Der tägliche Bonus steigt über sieben aufeinanderfolgende UTC-Tage von 30 auf 100 Credits. Unter **Büro** findest du die letzten 18 Buchungen, baust die Zentrale, die Akademie, die Finanzabteilung und sechs Forschungsschwerpunkte aus. Ein Schwerpunkt gilt jeweils für das ganze Team. Der Firmenruf eröffnet zehn Ligen. Den Wechsel bestätigst du selbst. Jede Liga begrenzt die Karten- und Produktstufen und erhöht den Vorbereitungsaufwand. Für eingesetzte Karten fallen Honorare an. Liga 1 hat keine Vorbereitungskosten. Optionale Einsätze in höheren Ligen sind begrenzt. Sämtliche Beträge sind reine Spielcredits ohne Ein- oder Auszahlung.
 
 Im Katalog stehen 4.488 ausbaubare Produkte, Dienste, Befehle, Module und SDKs. Die Edition ist ein dokumentierter Auszug aus den Microsoft-Katalogen. `tools/catalogue.mjs` erzeugt reproduzierbare IDs. Manche Produktnamen stammen aus älteren Katalogen. Der Katalog enthält weder Zugangsdaten noch Freischaltungen für echte Lizenzen.
 
 Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ zählt die Herkunft aus je einem Azure- und einem Fabric-Booster. Für „Projekt 365“ müssen drei Karten aus drei Boostern alle drei Aufträge gewinnen und dabei die gesamte Energie einsetzen. Unter **Erfolge** lassen sich Projekte markieren und verdiente Abzeichen als Firmenwappen anheften. Duelle haben kein Saisonende. „Erste Stunde“ erhalten Firmen, die bis einschließlich Januar 2027 gegründet wurden.
+
+### [Shop](https://mvprush.m365.fm/de/play/#packs)
+
+| Booster | Credits | Karten | MVP-Chance |
+| --- | ---: | ---: | --- |
+| Nur Items | 60 | 4 | 0 % |
+| Nur Blocks | 60 | 4 | 0 % |
+| Nur Produkte | 240 | 3 | 0 % |
+| Standard | 180 | 8 | 10 % |
+| Silber | 320 | 10 | 20 % |
+| Gold | 580 | 12 | 35 % |
+| Legende | 1.200 | 16 | 1 garantiert, 50 % auf einen weiteren |
+
+Jede Stufe gibt es in allen zwölf Themen. Reine Item- und Blockpakete enthalten vier verschiedene Karten. Bei jedem achten Paket im statistischen Mittel wird die vierte Einwegkarte durch eine dauerhafte ersetzt. In Legende erhältst du ein zusätzliches Produkt, wenn der zweite MVP ausbleibt. Spezialisten, aktive MVPs und Eventkarten sind getrennte Kategorien.
+
+Im Einzelkauf kosten Einwegkarten 18 bis 48 Credits. Jede bestätigte Aktion verbraucht genau ein Exemplar, auch wenn du das Duell später abbrichst. Dauerhafte Karten kosten 135 bis 295 Credits und kommen im nächsten Duell zurück. Beide Arten sind einmal pro Duell spielbar. Der Preis der 4.488 ausrüstbaren Produkte hängt von Stufe und Lizenzbonus ab. Auf Stufe 1 kosten sie für +1, +2 oder +3 jeweils 100, 140 oder 180 Credits. In den Details steht, wann die Lizenz wirkt.
+
+## Eventkarten
+
+Diese Sammlerstücke belegen keinen Deckplatz. Die Boni werden beim Start ins Duell übernommen. Der Shop enthält keine Eventkarten. Einmal eingelöste Aktionen bleiben auch bei einem Spielreset eingelöst.
+
+* [MVP-Treff](https://mvprush.m365.fm/de/play/#treff) über das Spiel besuchen und danach zurückkehren. Der Community-Pin gibt beim ersten Wechsel des Boosterthemas im Duell +1 Stärke. Es gibt einmalig 100 Credits. Der Worker prüft den Aufruf des einmaligen Links und leitet ohne Kontodaten weiter. Er erfasst keine Verweildauer auf der Zielseite.
+* [M365Con 2027](https://mvprush.m365.fm/de/play/#conbonus) vom 11. bis einschließlich 22. Januar 2027 nach Berliner Ortszeit. Die bestätigte Anmeldung bringt einmalig 300 Credits und das Goldene Ticket mit +1 im letzten Auftrag jedes Duells. Die Anmeldung lässt sich vorab prüfen. Zur Auszahlung wird sie während der Konferenz erneut geprüft.
+
+Die Anmeldung wird auf ausdrücklichen Wunsch über die [bestätigte M365.FM-Adresse](https://www.m365.fm/de/community/#c-mail) und die HeySummit-API für Event 229506 geprüft. Die Berechtigung zum Lesen der Anmeldungen muss für `HEYSUMMIT_API_KEY` bestehen. Host-Alternative unter **Sammlung → Specials → Kennung prüfen → Goldenes Ticket** ist eine CSV mit `Event ID,Email,Registration Status`. Nur die bestätigten Einträge für dieses Event zählen. Der Browser verarbeitet die Datei, der Server speichert HMAC-Werte für bis zu sieben Tage, höchstens bis zum Ende der Aktion. Die Anmeldung allein belegt keinen Sessionbesuch.
 
 ## Sonderkarten freigeben
 
@@ -92,7 +117,7 @@ Unter **Konto** lassen sich Zugmeldungen und der Tagesbonus getrennt aktivieren.
 
 ## Veröffentlichung und Tests
 
-Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
+Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql` und `0064_mvp_rush_events.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
 
 Ab `worker/` mit Node 24 und installierten Abhängigkeiten ausführen
 

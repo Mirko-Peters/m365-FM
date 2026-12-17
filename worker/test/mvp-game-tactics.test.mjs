@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {act,battle,team,play,displayBattle,fresh,upgradeState,RuleError} from '../mvpgame/engine.js';
-import {catalog,topicIds,level,MAX_XP,XP_MARKS,SKILLS,available,fighter,points,hasPlayed,energyLeft,odds,PRODUCT_PRICE} from '../mvpgame/public/world.js';
+import {catalog,topicIds,level,MAX_XP,XP_MARKS,SKILLS,available,fighter,points,hasPlayed,energyLeft,odds,PRODUCT_PRICE,productPrice} from '../mvpgame/public/world.js';
 import {quirkId,QUIRKS,revive} from '../mvpgame/public/quirks.js';
 import {ACTIONS,resolveRound,expense,actionSpent} from '../mvpgame/public/tactics.js';
 import {GEAR,GEAR_LIST,GEAR_EFFECTS,CATEGORIES,documentation,gearArt,productPools} from '../mvpgame/public/products.js';
@@ -29,10 +29,13 @@ test('Catalogue entries are addressable, with working equipment, level 10 caps a
   assert.ok(GEAR_LIST.some(p=>p.name===name),name);
  }
  const s=start(),id=s.squad[0];
- const cost=PRODUCT_PRICE.reduce((a,b)=>a+b,0);
+ assert.deepEqual([...new Set(GEAR_LIST.map(p=>productPrice(p.id)))].sort((a,b)=>a-b),[100,140,180]);
  for(const p of GEAR_LIST){
   assert.ok(CATEGORIES[p.category]);assert.ok(GEAR_EFFECTS[p.effect]);assert.ok(topicIds.includes(p.topic));
   assert.match(documentation(p),/^https:\/\//);assert.ok(gearArt(p,2)[1]<12);
+  assert.equal(productPrice(p.id),60+40*p.license);
+  assert.equal(productPrice(p.id,10),0);
+  const cost=PRODUCT_PRICE.reduce((sum,v,n)=>sum+productPrice(p.id,n),0);
   s.credits=cost;s.items={};
   for(let grade=1;grade<=10;grade++){
     act(s,{type:'buyProduct',topic:p.id},db,rand);assert.equal(s.items[p.id],grade);
@@ -148,7 +151,7 @@ test('Reward tiers and the seven-day UTC cycle never pay twice for the same even
 });
 test('Duplicate clutter converts to an undiscovered playable action without consuming originals',()=>{
  const s=start(),ids=Object.keys(JUNK);
- assert.equal(ids.length,48);assert.equal(Object.keys(ACTIONS).length,288);
+ assert.equal(ids.length,48);assert.equal(Object.keys(ACTIONS).length,312);
  s.junk={[ids[0]]:3,[ids[1]]:2};
  assert.equal(duplicateJunk(s),3);act(s,{type:'recycle'},db,rand);
  assert.equal(duplicateJunk(s),0);assert.equal(s.junk[ids[0]],1);assert.equal(s.junk[ids[1]],1);
@@ -160,7 +163,7 @@ function idWithTrait(n){
 }
 test('Quirks include a one-use revival, a team aura and a Power BI penalty',()=>{
  const s=start(),b=battle('room',team(s,db),team(s,db),rand);
- assert.equal(QUIRKS.length,24);
+ assert.equal(QUIRKS.length,25);
  const cards=b.teams[0].cards;
  cards[0].id=idWithTrait(2);cards[1].id=idWithTrait(0);cards[2].id=idWithTrait(1);
  const move=slot=>({slot,tactic:1,boost:0,item:null,block:null});
@@ -209,4 +212,91 @@ test('The cashbook reconciles fees, refunds, stakes, duplicates, office and shop
  assert.equal(s.cashbook.length,18);
  assert.equal(s.cashbook[0].balance,s.credits);
  for(let i=1;i<s.cashbook.length;i++)assert.equal(s.cashbook[i-1].balance,s.cashbook[i].balance+s.cashbook[i-1].amount);
+});
+
+import {MIRKO,HOST,NETWORK} from '../mvpgame/public/specials.js';
+import {favorite,quirk} from '../mvpgame/public/quirks.js';
+test('Action shop prices and quantities are authoritative. Consumables are committed once, durable cards stay',()=>{
+ const s=start();s.credits=5000;
+ const coffee='item-azure-2',laptop='item-azure-0',lasting='block-azure-12';
+ for(const x of Object.values(ACTIONS)){
+  assert.ok(Number.isInteger(x.price)&&x.price>=18);
+  assert.ok(x.single?x.price<=50:x.price>=100);
+ }
+ assert.equal(new Set(Object.values(ACTIONS).map(p=>p.kind+p.number)).size,312);
+ const run=(type,args={})=>act(s,{type,...args},db,rand);
+ assert.throws(()=>run('buyAction',{id:laptop}),RuleError);
+ assert.throws(()=>run('buyAction',{id:'__proto__'}),RuleError);
+ assert.throws(()=>run('buyAction',{id:'junk-1'}),RuleError);
+ run('buyAction',{id:coffee,price:0,quantity:100});
+ assert.equal(s.credits,4982);assert.equal(s.actions[coffee],2);
+ run('buyAction',{id:lasting,price:2});
+ assert.equal(s.credits,4687);assert.equal(s.actions[lasting],1);
+ const match=id=>{
+   run('battle',{mode:'cpu',league:1});
+   run('play',{round:0,phase:'hero',move:{slot:0,tactic:0}});
+   assert.throws(()=>run('play',{round:0,phase:'item',move:{item:id,boost:4}}));
+   run('play',{round:0,phase:'item',move:{item:id,boost:0}});
+   assert.throws(()=>run('play',{round:0,phase:'item',move:{item:id,boost:0}}));
+   run('leave');
+ };
+ match(coffee);
+ assert.equal(s.actions[coffee],1);assert.ok(s.kit.item.includes(coffee));
+ match(coffee);
+ assert.ok(!s.actions[coffee]);assert.ok(!s.kit.item.includes(coffee));
+ match(laptop);
+ assert.equal(s.actions[laptop],1);assert.ok(s.kit.item.includes(laptop));
+ run('buyAction',{id:coffee});
+ assert.equal(s.actions[coffee],1);assert.ok(s.kit.item.includes(coffee));
+ s.credits=17;assert.throws(()=>run('buyAction',{id:coffee}),RuleError);
+});
+test('Red Bull gives all Mirko editions the printed energy refund, experience only on finish. The case resists copies and cuts',()=>{
+ for(const id of [MIRKO,NETWORK,HOST]){
+  const s=start(),prior=s.squad[0];s.cards[id]={...s.cards[prior],xp:0};s.squad[0]=id;
+  const can='item-azure-12';s.actions[can]=1;s.kit.item[0]=can;
+  const run=(type,a={})=>act(s,{type,...a},db,rand);
+  assert.equal(quirk(id)[0],'Red Bull vor dem Call');assert.equal(favorite(id),null);
+  run('battle',{mode:'cpu',league:1});
+  for(let round=0;round<3;round++){
+   for(const phase of ['hero','item','block'])run('play',{phase,round,move:{slot:round,tactic:1,boost:0,item:round===0?can:null,block:null}});
+  }
+  assert.equal(s.battle.rounds[0].effects[0].bonusXP,2);
+  assert.equal(s.battle.rounds[0].effects[0].refund,2);
+  assert.equal(s.cards[id].xp,0);
+  run('finish');
+  assert.equal(s.cards[id].xp,s.report.loot.xp+2);
+ }
+ const s=start(),b=battle('room',team(s,db),team(s,db),rand);
+ const move={slot:0,tactic:1,boost:0,item:'item-azure-8',block:'block-azure-12'};
+ for(const art of [0,2]){
+   const r=resolveRound(b,[move,{...move,item:null,block:'block-bi-'+art}]);
+   assert.ok(r.details[0].block>=2);assert.ok(r.effects[0].prevented>0);
+   assert.equal(r.details[0].loss,0);
+   assert.equal(r.details[1].block,0);
+ }
+ const key=favorite(b.teams[0].cards[0].id);
+ const actMove={...move,item:'item-azure-'+key.item,tactic:key.tactic};
+ assert.equal(resolveRound(b,[actMove,move]).details[0].favorite,1);
+ assert.ok(!resolveRound(b,[{...actMove,tactic:(key.tactic+1)%3},move]).details[0].favorite);
+});
+
+test('Price depends on the conditional license. A forged discount cannot buy a stronger product',()=>{
+ const s=start(),a=team(s,db),b=battle('local',a,null,rand);
+ const move={slot:0,tactic:0,item:null,block:null,boost:0};
+ for(const [id,price,bonus] of [['apps',100,1],['m365',140,2],['data',180,3]]){
+   assert.equal(productPrice(id),price);
+   const f=b.teams[0].cards[0];
+   f.gear=GEAR[id].topic;f.product=id;f.grade=1;
+   const r=resolveRound(b,[move,{...move,tactic:1}]);
+   assert.equal(r.details[0].license,bonus);
+   const after=resolveRound(b,[{...move,tactic:2},{...move,tactic:1}]);
+   if(id!=='m365')assert.equal(after.details[0].license,0);
+ }
+ delete s.items.data;
+ s.credits=179;
+ const purchase={type:'buyProduct',topic:'data',price:0,grade:0};
+ assert.throws(()=>act(s,purchase,db),RuleError);
+ assert.equal(s.credits,179);
+ s.credits=180;act(s,purchase,db);
+ assert.equal(s.items.data,1);assert.equal(s.credits,0);
 });

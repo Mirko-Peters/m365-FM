@@ -26,7 +26,7 @@ export async function imagePost(src,revoke){
  const url=new URL(src);
  if(url.origin!==site||!/^\/(?:[a-z]{2}\/)?(?:image\/[a-z0-9-]{2,58}|win\/[\w-]{32}\/image)\.png$/.test(url.pathname))return;
  const award=url.pathname.includes('/win/');
- const path=url.pathname,asset=path+(award?'':'?v=4');
+ const path=url.pathname,asset=path+(award?'':'?v=5');
  const link=site+(award?path.replace(/image\.png$/,''):path.replace('/image/','/card/').replace(/\.png$/,'/'));
  const filename='MVP-Rush-'+(award?'Award':path.split('/').at(-1).slice(0,-4))+'.png';
  closePost();
