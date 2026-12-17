@@ -48,7 +48,8 @@ def request(url, method='GET', headers=None, data=None):
     if not url.startswith(BASE) and url not in (*U.TOKEN_URIS, *SITEMAPS):
         raise ValueError('unsupported destination')
     http = urllib.request.build_opener(NoRedirect())
-    req = urllib.request.Request(url, method=method, headers=headers or {}, data=data)
+    user_agent = 'M365FM-SitemapCheck/1.0 (+https://mvprush.m365.fm/)' if url in SITEMAPS else 'M365FM-SearchConsole/1.0'
+    req = urllib.request.Request(url, method=method, headers={'User-Agent': user_agent, **(headers or {})}, data=data)
     for n in range(3):
         try:
             with http.open(req, timeout=30) as res:
@@ -61,6 +62,8 @@ def request(url, method='GET', headers=None, data=None):
         except (urllib.error.URLError, TimeoutError):
             status = 0
         if n == 2 or status not in (0, 429, 500, 502, 503, 504):
+            stage = 'public XML' if url in SITEMAPS else 'Google login' if url in U.TOKEN_URIS else 'Search Console API'
+            print('GSC: request failed at', stage, status)
             raise Failure(status)
         time.sleep(2 ** n)
 
@@ -136,8 +139,9 @@ def inspect(api, target):
 
 
 def run(api, apply=False, public=request, editor=None):
-    validate(public)
     rights = sites(api)
+    if apply:
+        validate(public)
     writer = None
 
     def put(url):
