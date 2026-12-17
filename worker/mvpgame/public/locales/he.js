@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "בחרו את המצגת הגדולה פעם בדו־קרב בשלב הייעוץ. שתי החברות חושפות את הבחירה יחד.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "המסירה חלה על קלף אחר במשימה הבאה בלבד, גם אחרי רענון הקלפים ביד.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "מיומנויות רכות נמשכות משימה אחת. החומרה נשארת בחדר ומכשיר חדש מחליף את הקודם.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "קלפי MVP מקבלים יכולות ברמות 3, 5, 8 ו־10. הליגה מגבילה את הרמה הפעילה."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "קלפי MVP מקבלים יכולות ברמות 3, 5, 8 ו־10. הליגה מגבילה את הרמה הפעילה.",
+  "Push in der App verwalten": "ניהול התראות באפליקציה",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "באישורך, שירות Firebase Cloud Messaging שולח את ההתראות שבחרת. מזהה ההתקנה נשמר מוצפן עד לכיבוי ההתראות, יציאה מהחשבון או סיום ההפעלה באפליקציה."
 };

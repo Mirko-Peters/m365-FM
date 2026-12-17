@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "Pilih presentasi besar sekali per duel saat konsultasi. Kedua perusahaan membuka pilihan bersamaan.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "Operan hanya berlaku untuk kartu lain pada tugas berikutnya, bahkan setelah kartu di tangan diperbarui.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Keahlian sosial berlaku satu tugas. Perangkat keras tetap di ruangan. Perangkat baru menggantikan yang lama.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP mendapat kemampuan di level 3, 5, 8 dan 10. Liga membatasi level aktif."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP mendapat kemampuan di level 3, 5, 8 dan 10. Liga membatasi level aktif.",
+  "Push in der App verwalten": "Kelola notifikasi di aplikasi",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Dengan izinmu, Firebase Cloud Messaging mengirimkan notifikasi yang kamu pilih. Kami menyimpan ID instalasi dalam bentuk terenkripsi sampai kamu menonaktifkan notifikasi, logout, atau sesi aplikasi berakhir."
 };

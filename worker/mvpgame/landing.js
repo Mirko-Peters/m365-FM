@@ -21,10 +21,11 @@ Disallow: /portrait/
 Disallow: /hero/
 Disallow: /directory
 Sitemap: ${host}/sitemap.xml
+Sitemap: ${host}/sitemap-cards.xml
 `;
 export const sitemap=()=>`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['','updates/','about/mirko-peters/'].flatMap(section=>locales.map(l=>`<url><loc>${url(l)}${section}</loc>${altLinks('xhtml:link',section)}</url>`)).join('\n')}
+${['','updates/','about/mirko-peters/','cards/',...TOPICS.map(a=>'cards/'+a.id+'/')].flatMap(section=>locales.map(l=>`<url><loc>${url(l)}${section}</loc>${altLinks('xhtml:link',section)}</url>`)).join('\n')}
 </urlset>`;
 export function pageRoute(path){
  const m=path.match(/^\/(?:(\w{2})(?:\/|$))?(play|updates|about\/mirko-peters)?\/?$/);
@@ -42,16 +43,16 @@ export function localGamePage(html,l){
 }
 function schema(l,t,qa){
  return JSON.stringify({'@context':'https://schema.org','@graph':[
-   {'@type':'VideoGame','@id':url(l)+'#game',name:'MVP Rush!',description:t.meta,
+   {'@type':['VideoGame','WebApplication'],'@id':url(l)+'#game',name:'MVP Rush!',description:t.meta,
      genre:t.tag,url:url(l),image:host+'/art/share.webp',
      author:{'@type':'Organization','@id':site+'/#org',name:'M365.FM',url:site+'/'},
      creator:{'@type':'Person','@id':site+'/entity/mirko-peters/#entity',name:'Mirko Peters',url:url(l)+'about/mirko-peters/'},
-     applicationCategory:'GameApplication',operatingSystem:'Web',gamePlatform:'Web browser',
+     applicationCategory:'GameApplication',operatingSystem:'Web',gamePlatform:'Web browser',browserRequirements:'JavaScript',softwareVersion:releases[0][2],
      inLanguage:locales,isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'EUR',url:host+game(l)},
      playMode:['https://schema.org/SinglePlayer','https://schema.org/MultiPlayer'],
      numberOfPlayers:{'@type':'QuantitativeValue',minValue:1,maxValue:2}},
    {'@type':'WebPage','@id':url(l),name:t.title,inLanguage:l,description:t.meta,
-     url:url(l),mainEntity:{'@id':url(l)+'#game'},hasPart:{'@id':url(l)+'#faq'}},
+     url:url(l),mainEntity:{'@id':url(l)+'#game'},hasPart:[{'@id':url(l)+'#faq'},{'@id':url(l)+'cards/'}]},
    {'@type':'FAQPage','@id':url(l)+'#faq',inLanguage:l,mainEntity:qa.map(([q,a])=>({
      '@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
  ]}).replace(/</g,'\\u003c');
@@ -91,7 +92,7 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 <body class="welcome">
 <header class="topbar"><div class="top-inner">
  <a href="${home(l)}" aria-label="MVP Rush!" class="brand">${logo()}</a>
- <nav>${['packs','rules','faq'].map(k=>`<a href="#${k}">${esc(t[k])}</a>`).join('')}</nav>
+ <nav><a href="${home(l)}cards/">${esc(t.guide)}</a>${['packs','rules','faq'].map(k=>`<a href="#${k}">${esc(t[k])}</a>`).join('')}</nav>
  <div class="utilities">${languages(l)}${link('tiny')}</div>
 </div></header>
 <main>
@@ -114,6 +115,7 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
  <div class="block-heading"><div><h2>${esc(t.pick)}</h2><p>${esc(t.pickSub)}</p></div>
  <div class="scroll-buttons"><button data-dir="-1" type="button" aria-label="${esc(t.prev)}">${I('ChevronLeft',25,'flip')}</button><button type="button" data-dir="1" aria-label="${esc(t.next)}">${I('ChevronRight',25,'flip')}</button></div></div>
  <div class="pack-rack">${TOPICS.map(a=>`<a class="mini-foil" href="${game(l)}?topic=${a.id}" aria-label="${esc(l!=='de'&&a.id==='ai'?'AI & Foundry':a.name)}" dir="ltr">${localPack(a)}</a>`).join('')}</div>
+ <a class="small-link guide-entry" href="${home(l)}cards/">${I('GalleryVerticalEnd',18)}${esc(t.guide)} ${I('ArrowRight',17,'flip')}</a>
 </section>
 <section class="block" id="rules">
  <h2>${esc(t.rules)}</h2><div class="comic-panels">
@@ -131,13 +133,14 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 <div class="final-call"><h2>${esc(t.last)}</h2>${link('big')}</div>
 </main>
 <footer><span><a href="${site}/">M365.FM</a>${esc(t.fan)}</span>
-<span><a class="host-link" href="${home(l)}about/mirko-peters/">${esc(t.aboutMirko)}</a><a class="release-link" href="${home(l)}updates/">${esc(t.updates)}</a><a href="${site}/impressum/">${esc(t.legal)}</a><a href="${site}/datenschutz/">${esc(t.privacy)}</a></span></footer>
+<span><a href="${home(l)}cards/">${esc(t.guide)}</a><a class="host-link" href="${home(l)}about/mirko-peters/">${esc(t.aboutMirko)}</a><a class="release-link" href="${home(l)}updates/">${esc(t.updates)}</a><a href="${site}/impressum/">${esc(t.legal)}</a><a href="${site}/datenschutz/">${esc(t.privacy)}</a></span></footer>
 </body></html>`;
 }
 
 // One entry per shipped player-facing release, newest first. The localized
 // changelog, direct links and metadata share these stable slugs.
 export const releases=[
+ ['guide','2026-12-17','0.12','GalleryVerticalEnd','guideRelease','cards/'],
  ['meeting','2026-12-17','0.11','Target','meetingRelease','play/#items'],
  ['budget','2026-12-17','0.10','Wallet','budgetRelease','play/#items'],
  ['cup','2026-12-17','0.9','Trophy','cupRelease','play/#cup'],
@@ -181,6 +184,6 @@ export function updates(l){
    <a class="small-link" href="${home(l)+link}">${esc(link==='#rules'?t.rules:link==='#packs'?t.packs:link.startsWith('card/')?t.see:link.startsWith('play/')?t.play:'MVP Rush!')} ${I('ArrowRight',16,'flip')}</a>
   </div></article>`).join('')}</div>
 </main>
-<footer><span><a href="${site}/">M365.FM</a>${esc(t.fan)}</span><span><a class="host-link" href="${home(l)}about/mirko-peters/">${esc(t.aboutMirko)}</a><a href="${site}/impressum/">${esc(t.legal)}</a><a href="${site}/datenschutz/">${esc(t.privacy)}</a></span></footer>
+<footer><span><a href="${site}/">M365.FM</a>${esc(t.fan)}</span><span><a href="${home(l)}cards/">${esc(t.guide)}</a><a class="host-link" href="${home(l)}about/mirko-peters/">${esc(t.aboutMirko)}</a><a href="${site}/impressum/">${esc(t.legal)}</a><a href="${site}/datenschutz/">${esc(t.privacy)}</a></span></footer>
 </body></html>`;
 }

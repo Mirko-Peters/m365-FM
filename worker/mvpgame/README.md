@@ -158,6 +158,30 @@ Die Spielseite, private Einladungen und personenbezogene Karten sind von der Ind
 
 Unter **Konto** lassen sich Zugmeldungen und der Tagesbonus getrennt aktivieren. Beide sind standardmäßig aus. Die Übertragung nutzt die M365.FM-Web-Push-Schlüssel, bei Chrome über den Firebase-Dienst des Browsers. Auf dem iPhone ist für Web Push eine installierte Web-App erforderlich. Der Worker speichert nur die für das Gerät benötigten Daten und entfernt inaktive Abos nach 90 Tagen. Im Benachrichtigungstext stehen weder Namen noch Spielzüge oder Guthaben.
 
+### Kartenlexikon und Suchmaschinen
+
+Unter [Kartenlexikon](https://mvprush.m365.fm/de/cards/) gibt es eine Übersicht und zwölf Themen mit jeweils einem konkreten Spielzug. Die Suche läuft lokal und listet keine Spieler, MVP-Profile oder persönlichen Eventnachweise. Das Lexikon und die vorgeschlagenen Karten sind auch ohne JavaScript über Links erreichbar. Die Spielaktionen verlangen weiterhin eine Anmeldung.
+
+Die Hauptsitemap `/sitemap.xml` enthält die Einstiegsseiten, Updates, Autorenseiten und Themenführer der 15 Sprachen. In `/sitemap-cards.xml` stehen die ausgewählten Spezialisten, je ein Produkt pro Thema, ein Beispiel pro Aktionswirkung, die zwei öffentlichen Sammlerstücke und das Training. Die übrigen Druckvarianten bleiben direkt aufrufbar. Die HTML-Seiten enthalten wechselseitige Sprachverweise, kanonische URLs und strukturierte Daten. Beide Sitemaps stehen in `robots.txt`. Das ist ein Hinweis für Suchmaschinen und keine Zusage einer Aufnahme in den Index.
+
+### App Links und Universal Links
+
+Die Apps öffnen dieselben öffentlichen HTTPS-Adressen wie der Browser. Erst nach Einrichtung der Entwicklerkonten können beide Betriebssysteme den Eigentümer verifizieren. Der Worker liefert erst mit gültiger Konfiguration die jeweiligen JSON-Dateien aus. Ohne Kennungen antwortet er mit 404.
+
+* `MVP_ANDROID_CERT_SHA256` enthält den Doppelpunkt-getrennten SHA-256-Fingerabdruck des Play-App-Signaturzertifikats. Bei Schlüsselrotation lassen sich mehrere Fingerabdrücke mit Komma trennen. Debug- und Upload-Zertifikate gehören hier nicht hinein. Prüfe `/.well-known/assetlinks.json`.
+* `MVP_APPLE_APP_ID_PREFIX` ist der zehnstellige App-ID-Präfix aus dem Apple-Entwicklerprofil für `fm.m365.mvprush`. Prüfe `/.well-known/apple-app-site-association`. Aktiviere im gleichen Apple-Team die Domäne `applinks:mvprush.m365.fm`.
+* Die Testschlüssel aus den automatischen Tests dürfen nie als produktive Werte verwendet werden. Bei fehlender App bleibt die Website das Ziel. Die Anmeldung und der Codeaustausch behalten ihre festen Ziele.
+
+### Firebase für die Apps
+
+Die Apps übernehmen den Spielstand nach dem Anmelden im Systembrowser. Android und iOS bieten im Konto getrennte Schalter für Duellzüge und Tagesbonus an. Die Apps verwenden Firebase Cloud Messaging (FCM). Beide Schalter sind anfangs ausgeschaltet. Die Web-Version verwendet weiterhin Web Push mit VAPID.
+
+Für produktive App-Nachrichten braucht der Worker das Secret `MVP_FCM_SERVICE_ACCOUNT`. Hinterlege das JSON eines eigenen Dienstkontos aus dem Firebase-Projekt ausschließlich im Secret-Speicher des Workers. Erteile nur die zum Versand nötige Berechtigung `cloudmessaging.messages.create` und aktiviere die Firebase Cloud Messaging API. Für iOS muss zusätzlich der APNs-Schlüssel des richtigen Apple-Teams in der Firebase Console hinterlegt sein. Ohne Secret bleibt der App-Versand aus. Die App-Konfigurationen enthalten keinen privaten Schlüssel.
+
+Nur die signierte App-Sitzung darf mit `appPushStatus`, `appPushSave` und `appPushRefresh` ihre eigene Anmeldung verwalten. Firebase-Installationskennungen (FID) liegen in D1 AES-GCM-verschlüsselt, gebunden an den Benutzer und die Sitzung. Die gemeinsame Geräteliste hat höchstens sechs Einträge pro Spieler. Ein Wechsel der Kennung aktiviert keine abbestellten Meldungen. Bei der Abmeldung wird nur die zugehörige Registrierung gelöscht. Der Versand endet spätestens mit Ablauf der Sitzung. Die nächste reguläre Wartung entfernt abgelaufene Einträge.
+
+Der Worker verwendet die bestehenden Termine und die vorhandene D1-Tabelle. Es gibt keinen zusätzlichen Zeitplan. Sperrbildschirmtexte enthalten weder Namen noch Spielstände, Züge, Karten oder Einladungslinks. `node --test test/mvp-game-firebase.test.mjs` prüft die Anmeldung, die verschlüsselte Speicherung, die Signatur und den Versand mit lokaler Testkonfiguration ohne Nachricht an ein reales Gerät.
+
 ## Veröffentlichung und Tests
 
 Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql`, `0064_mvp_rush_events.sql`, `0065_mvp_rush_alliance.sql` und `0066_mvp_rush_tournament.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.

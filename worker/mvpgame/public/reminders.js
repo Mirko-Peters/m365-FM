@@ -7,6 +7,7 @@ const full=()=>matchMedia('(display-mode: standalone)').matches||navigator.stand
 const apple=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const status=()=>({turns:false,daily:false});
 let registration,sub,key,pc;
+let appAlerts=false;
 // A first visit does not need a service worker. Wait for the player to
 // request reminders. Existing subscriptions can resume without a prompt.
 function register(){
@@ -14,6 +15,7 @@ function register(){
    .then(()=>navigator.serviceWorker.ready).catch(()=>{registration=null;return null;});
 }
 export function startReminders(state,request,refresh,wake){
+ appAlerts=!!state.nativeAlerts&&/\bMvpRushNative\/\d+/i.test(navigator.userAgent)&&/\bMvpRushFCM\/1\b/i.test(navigator.userAgent);
  if(!('serviceWorker' in navigator))return;
  if(/MvpRushNative\//i.test(navigator.userAgent))return;
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='refresh-duel')wake();});
@@ -34,7 +36,7 @@ export function startReminders(state,request,refresh,wake){
  }).catch(()=>{pc=status();}).finally(refresh);
 }
 export const pushEndpoint=()=>sub?.endpoint;
-export const advertisePresence=()=>!!pc?.turns;
+export const advertisePresence=()=>appAlerts||!!pc?.turns;
 export async function forget(){
  const old=sub;
  sub=null;pc=status();
@@ -70,6 +72,9 @@ export async function toggleReminder(what,request,refresh,fail){
  refresh();
 }
 export function reminders(){
+ if(appAlerts)return `<div class="reminders"><h3>Benachrichtigungen</h3>
+   <a class="switch-alert" href="fm.m365.mvprush://push/manage">${I('Settings',20)}<span>Push in der App verwalten</span></a>
+   <p class="fine">Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.</p></div>`;
  const install=apple()&&!full();
  const native=/MvpRushNative\//i.test(navigator.userAgent);
  const hint=native||install?'Für Push öffne MVP Rush im Browser. Auf iPhone und iPad füge das Spiel zuerst zum Home-Bildschirm hinzu.':

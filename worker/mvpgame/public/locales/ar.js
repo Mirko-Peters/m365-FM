@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "اختر العرض الكبير مرة واحدة في كل مبارزة أثناء الاستشارة. تكشف الشركتان عن اختيارهما معًا.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "تسري التمريرة على بطاقة أخرى في المهمة التالية فقط، حتى بعد تجديد بطاقات اليد.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "تدوم المهارات الشخصية لمهمة واحدة. يبقى الجهاز في القاعة ويحل أي جهاز جديد محله.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "تكتسب بطاقات MVP قدرات في المستويات 3 و5 و8 و10. يحدد الدوري أقصى مستوى نشط."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "تكتسب بطاقات MVP قدرات في المستويات 3 و5 و8 و10. يحدد الدوري أقصى مستوى نشط.",
+  "Push in der App verwalten": "إدارة الإشعارات في التطبيق",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "بموافقتك، ترسل خدمة Firebase Cloud Messaging الإشعارات التي تختارها. نحفظ معرّف التثبيت مشفّرًا حتى تُوقف الإشعارات أو تسجّل الخروج أو تنتهي جلسة التطبيق."
 };

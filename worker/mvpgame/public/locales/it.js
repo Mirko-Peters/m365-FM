@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "Scegli una volta a duello la grande presentazione in fase di consulenza. Le aziende svelano insieme le scelte.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "Il passaggio vale solo per una carta diversa nell’incarico successivo, anche dopo il cambio di mano.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Le abilità sociali durano un incarico. L’hardware resta in sala. Ogni nuovo dispositivo sostituisce il precedente.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "Gli MVP ottengono abilità ai livelli 3, 5, 8 e 10. La lega limita il livello attivo."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "Gli MVP ottengono abilità ai livelli 3, 5, 8 e 10. La lega limita il livello attivo.",
+  "Push in der App verwalten": "Gestisci le notifiche nell’app",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Con il tuo consenso, Firebase Cloud Messaging invia gli avvisi scelti. L’identificatore di installazione viene conservato in forma cifrata finché non disattivi gli avvisi, esci o termina la sessione dell’app."
 };

@@ -1,4 +1,5 @@
 import {sendPush} from '../src/push.js';
+import {nativeEnabled,nativeEndpoint,firebaseSender} from './firebase.js';
 import {b64u} from '../src/util.js';
 import {check} from './engine.js';
 import {game,LANGS} from './public/lang.js';
@@ -72,22 +73,24 @@ export async function present(d,uid){
  const at=seconds();
  await d.prepare('UPDATE mvp_game_push SET seen=? WHERE user_id=? AND turns=1 AND seen<?').bind(at,uid,at-6).run();
 }
-async function dispatch(env,sub,kind,send=sendPush){
+async function dispatch(env,sub,kind,send,native){
  const {lang,endpoint}=sub;
- if(!validEndpoint(endpoint)||!Object.hasOwn(notices,lang))return false;
+ const phone=nativeEndpoint(endpoint);
+ if((!phone&&!validEndpoint(endpoint))||!Object.hasOwn(notices,lang))return false;
  try{
   const payload={body:notices[lang][kind],lang,path:game(lang),tag:kind?'rush-duel':'rush-daily'};
   const opts={redirect:'manual',ttl:kind===1?900:21600,urgency:kind?'high':'normal',signal:AbortSignal.timeout(8500)};
   // No DB handle for the general-purpose sender. A revoked game
   // subscription can only remove its own row, never a community topic.
-  const answer=await send({VAPID_PRIVATE_JWK:env.VAPID_PRIVATE_JWK,VAPID_SUBJECT:env.VAPID_SUBJECT,VAPID_PUBLIC:env.VAPID_PUBLIC},sub,payload,opts);
+  const answer=phone?await native(sub,payload,opts):await send({VAPID_PRIVATE_JWK:env.VAPID_PRIVATE_JWK,VAPID_SUBJECT:env.VAPID_SUBJECT,VAPID_PUBLIC:env.VAPID_PUBLIC},sub,payload,opts);
   if(answer.gone)await env.DB.prepare('DELETE FROM mvp_game_push WHERE endpoint=? AND user_id=? AND auth=?')
        .bind(endpoint,sub.user_id,sub.auth).run();
   return !!answer.ok;
  }catch{return false;}
 }
-export async function turnReminder(env,r,pid,send=sendPush){
- if(!subscriptionKey(env)||!r?.guest||!r.host||r.expires<=seconds())return;
+export async function turnReminder(env,r,pid,send=sendPush,native=firebaseSender(env)){
+ const web=!!subscriptionKey(env),phone=nativeEnabled(env);
+ if((!web&&!phone)||!r?.guest||!r.host||r.expires<=seconds())return;
  const side=seat(r,pid);
  if(side<0)return;
  const p=JSON.parse(r.data),other=1-side;
@@ -96,15 +99,17 @@ export async function turnReminder(env,r,pid,send=sendPush){
  if(p.pending?.some(Boolean)||!p.teams)return;
  const target=other===0?r.host:r.guest,at=seconds(),finished=p.rounds.length===(p.tasks?.length||3);
  const rows=await env.DB.prepare(`UPDATE mvp_game_push SET last_turn=?
-  WHERE turns=1 AND touched>=? AND seen<? AND last_turn<? AND user_id=(
+  WHERE turns=1 AND touched>=? AND seen<? AND last_turn<?
+    AND (CASE WHEN endpoint LIKE 'fcm:%' THEN ? ELSE ? END)=1 AND user_id=(
     SELECT u.id FROM mvp_game_players a JOIN users u ON u.id=a.user_id
     JOIN mvp_game_rooms r ON r.code=json_extract(a.state,'$.room')
     WHERE a.pid=? AND r.code=? AND r.rev=? AND u.banned=0 AND u.merged_into IS NULL)
-  RETURNING endpoint,user_id,auth,p256dh,lang`).bind(at,at-validity,at-10,at-10,target,r.code,r.rev).all();
- await Promise.all(rows.results.map(row=>dispatch(env,row,finished?2:1,send)));
+  RETURNING endpoint,user_id,auth,p256dh,lang`).bind(at,at-validity,at-10,at-10,+phone,+web,target,r.code,r.rev).all();
+ await Promise.all(rows.results.map(row=>dispatch(env,row,finished?2:1,send,native)));
 }
-export async function dailyReminder(env,send=sendPush){
- if(!subscriptionKey(env))return {due:0,sent:0};
+export async function dailyReminder(env,send=sendPush,native=firebaseSender(env)){
+ const web=!!subscriptionKey(env),phone=nativeEnabled(env);
+ if(!web&&!phone)return {due:0,sent:0};
  const day=today(),at=seconds(),d=env.DB;
  // Atomic per-device claim. Concurrent retries never double-send. Another
  // batch can be delivered by the site's existing quarter-hour maintenance.
@@ -112,15 +117,17 @@ export async function dailyReminder(env,send=sendPush){
     SELECT q.endpoint FROM mvp_game_push q JOIN users u ON u.id=q.user_id
     JOIN mvp_game_players a ON a.user_id=q.user_id
     WHERE q.daily=1 AND q.last_day<? AND q.touched>=? AND u.banned=0 AND u.merged_into IS NULL
+    AND (CASE WHEN q.endpoint LIKE 'fcm:%' THEN ? ELSE ? END)=1
     AND coalesce(json_extract(a.state,'$.daily.day'),0)<? ORDER BY q.last_day LIMIT 48
-  ) RETURNING endpoint,user_id,auth,p256dh,lang`).bind(day,day,at-validity,day).all();
+  ) RETURNING endpoint,user_id,auth,p256dh,lang`).bind(day,day,at-validity,+phone,+web,day).all();
  let sent=0;
  for(let i=0;i<rows.results.length;i+=6){
-   const results=await Promise.all(rows.results.slice(i,i+6).map(row=>dispatch(env,row,0,send)));
+   const results=await Promise.all(rows.results.slice(i,i+6).map(row=>dispatch(env,row,0,send,native)));
    sent+=results.filter(Boolean).length;
  }
  return {due:rows.results.length,sent};
 }
 export async function prunePush(d,at=seconds()){
- await d.prepare('DELETE FROM mvp_game_push WHERE touched<?').bind(at-validity).run();
+ await d.prepare(`DELETE FROM mvp_game_push WHERE touched<?
+  OR (endpoint LIKE 'fcm:%' AND CAST(substr(endpoint,5,10) AS INTEGER)<=?)`).bind(at-validity,at).run();
 }

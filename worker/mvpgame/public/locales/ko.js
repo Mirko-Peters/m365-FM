@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "대결당 한 번 컨설팅 단계에서 결정적 발표를 선택하세요. 두 회사가 선택을 동시에 공개합니다.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "인계는 패를 새로 받은 뒤에도 바로 다음 의뢰에 다른 카드를 낼 때만 적용됩니다.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "소프트 스킬은 의뢰 하나에만 적용됩니다. 장비는 회의실에 남고 새 장비를 놓으면 교체됩니다.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP는 레벨 3, 5, 8, 10에서 능력을 얻습니다. 사용 가능한 레벨은 리그에 따라 제한됩니다."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP는 레벨 3, 5, 8, 10에서 능력을 얻습니다. 사용 가능한 레벨은 리그에 따라 제한됩니다.",
+  "Push in der App verwalten": "앱에서 푸시 알림 관리",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "동의하면 Firebase Cloud Messaging이 선택한 알림을 보냅니다. 설치 ID는 알림을 끄거나 로그아웃하거나 앱 세션이 끝날 때까지 암호화해 보관합니다."
 };

@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "Kies één keer per duel de grote pitch tijdens de adviesfase. Beide bedrijven onthullen hun keuze tegelijk.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "De overdracht geldt alleen voor een andere kaart in de volgende opdracht, ook na een nieuwe hand.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Soft skills gelden voor één opdracht. Hardware blijft in de ruimte. Een nieuw apparaat vervangt het vorige.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP’s krijgen vaardigheden op niveau 3, 5, 8 en 10. Je divisie begrenst het actieve niveau."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP’s krijgen vaardigheden op niveau 3, 5, 8 en 10. Je divisie begrenst het actieve niveau.",
+  "Push in der App verwalten": "Meldingen in de app beheren",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "Met jouw toestemming verstuurt Firebase Cloud Messaging de gekozen meldingen. We bewaren de installatie-ID versleuteld tot je meldingen uitzet, uitlogt of je appsessie eindigt."
 };

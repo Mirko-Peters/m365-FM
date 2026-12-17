@@ -71,14 +71,19 @@ ${schema?`<script type="application/ld+json">${JSON.stringify(schema).replaceAll
 }
 function cardPage(c,l,t){
  const name=c.name,topic=c.topic?t(T[c.topic].name):c.category;
- const title=name+' · '+c.kind+' | MVP Rush!';
+ const title=name+' · '+c.kind+(c.sale&&c.topic?' · '+topic:'')+' | MVP Rush!';
  const url=cardURL(c.id,l),img=imgURL(c.id,l);
  const description=[topic,c.role,c.info,c.perk+' · '+c.rule].filter(Boolean).join(' – ').slice(0,265);
  const schema={'@context':'https://schema.org','@type':'CreativeWork',name,description,image:img,url,inLanguage:l,
   identifier:c.serial,genre:copy[l].tag,isPartOf:{'@type':'VideoGame',name:'MVP Rush!',url:site+home(l)},about:topic};
+ const guide=home(l)+'cards/',themeLink=guide+(c.topic?c.topic+'/':'');
+ const trail=[['MVP Rush!',site+home(l)],[copy[l].guide,site+guide],...(c.topic?[[topic,site+themeLink]]:[]),[name,url]];
+ if(!c.personal)schema.mainEntityOfPage={'@type':'WebPage',url,breadcrumb:{'@type':'BreadcrumbList',
+   itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}};
  const main=`<div class="public-print" style="--tint:${c.tint}">
  <div class="exhibit">${c.face}</div>
  <article>
+   <a class="small-link card-guide" href="${themeLink}">${I('ChevronLeft',18,'flip')}${esc(copy[l].guide+(c.topic?' · '+topic:''))}</a>
    <div class="print-label"><span class="sticker">${esc(c.kind)}</span><bdi dir="ltr">${esc(c.serial)}</bdi></div>
    <h1 class="headline${name.length>32||name.split(/\s/).some(k=>k.length>16)?' long':''}" dir="auto">${esc(name)}</h1>
    <h2>${esc([...new Set([topic,...c.category.split(' · ')])].join(' · '))}</h2>

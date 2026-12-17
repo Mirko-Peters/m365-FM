@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "Оберіть великий пітч раз за дуель на етапі консалтингу. Обидві фірми відкривають вибір одночасно.",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "Передача діє лише на іншу карту в наступному завданні, навіть після оновлення руки.",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "Гнучкі навички діють одне завдання. Техніка залишається в залі. Новий пристрій замінює попередній.",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP отримують здібності на рівнях 3, 5, 8 і 10. Ліга обмежує активний рівень."
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVP отримують здібності на рівнях 3, 5, 8 і 10. Ліга обмежує активний рівень.",
+  "Push in der App verwalten": "Керувати сповіщеннями в застосунку",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "За вашою згодою Firebase Cloud Messaging надсилає вибрані сповіщення. Ми зберігаємо ідентифікатор встановлення в зашифрованому вигляді до вимкнення сповіщень, виходу з облікового запису або завершення сеансу."
 };

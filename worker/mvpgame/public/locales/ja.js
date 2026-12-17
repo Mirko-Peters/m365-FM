@@ -1166,5 +1166,7 @@ export default {
   "Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.": "対戦中に1回、コンサル時に勝負のプレゼンを選べます。両社の選択は同時に公開されます。",
   "Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.": "引き継ぎは次の案件で別のカードを出した場合のみ有効。手札を更新しても引き継げます。",
   "Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.": "ソフトスキルは1案件のみ。機材は会議室に残り、新しい機材を置くと入れ替わります。",
-  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVPはレベル3、5、8、10で能力を獲得。対戦時のレベル上限はリーグで決まります。"
+  "Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.": "MVPはレベル3、5、8、10で能力を獲得。対戦時のレベル上限はリーグで決まります。",
+  "Push in der App verwalten": "アプリでプッシュ通知を管理",
+  "Mit deiner Zustimmung sendet Firebase Cloud Messaging die gewählten Hinweise. Wir speichern die Installations-ID verschlüsselt, bis du Push abschaltest, dich abmeldest oder die App-Sitzung endet.": "同意すると、選択した通知が Firebase Cloud Messaging から届きます。インストール IDは、通知をオフにするか、ログアウトするか、アプリのセッションが終了するまで暗号化して保存します。"
 };

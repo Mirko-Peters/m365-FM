@@ -8,10 +8,13 @@ import {awardDay} from './public/firm.js';
 import {changed,Conflict,saveQuery} from './storage.js';
 import {seat,activeRoom,createOrJoin,offer,roomAction,closeExpired} from './rooms.js';
 import {subscriptionKey,preference,forgetDevice,present,turnReminder,dailyReminder,prunePush} from './notifications.js';
+import {nativeEnabled,nativeActions,nativePreference,forgetNative} from './firebase.js';
 import {HEROES} from './public/heroes.js';
 import {shareWin} from './wins.js';
 import {gameManifest} from './manifest.js';
 import {socialRoute,social} from './social.js';
+import {guide,guideRoute,cardMap} from './guide.js';
+import {associations} from './app-links.js';
 import {aboutMirko} from './bio.js';
 import {landing,updates,localGamePage,pageRoute,robots,sitemap} from './landing.js';
 import {directory,featuredEdition,GUID,listing,PHOTO,refresh} from './directory.js';
@@ -49,7 +52,7 @@ async function account(env,request,headers){
   if(token)headers.append('set-cookie',cookie(guestCookie,'',0));
   const pid=record?.pid||'u:'+await sha256hex('mvprush/account/'+uid);
   const scope=(await sha256hex('ui/'+pid+'/'+uid)).slice(0,20);
-  return {pid,member,admin:isAdmin(env,member),scope,rev:record?.rev||0,state:record?upgradeState(JSON.parse(record.state)):fresh()};
+  return {pid,member,mobile:!!session.mobile,admin:isAdmin(env,member),scope,rev:record?.rev||0,state:record?upgradeState(JSON.parse(record.state)):fresh()};
 }
 function view(u,r,db,providers){
   awardBadges(u.state,db);
@@ -105,11 +108,15 @@ export async function playAPI(env,request,providers,ctx){
     }
     const query=new URL(request.url).searchParams;
     const pushKey=subscriptionKey(env);
+    if(nativeActions.has(action?.type)){
+      if(!u.mobile)return send({error:'Diese Push-Anmeldung ist ungültig.'},403);
+      return send({notifications:await nativePreference(env,u,request,action)});
+    }
     if(action?.type==='pushSave'||action?.type==='pushStatus'){
       check(u.scope===action.scope,'Dieser Spielstand hat sich geändert.');
       return send({notifications:await preference(env,u.member.id,action)});
     }
-    if(!action&&query.has('watch')&&query.get('present')==='1'&&query.get('scope')===u.scope&&pushKey&&u.state.room)
+    if(!action&&query.has('watch')&&query.get('present')==='1'&&query.get('scope')===u.scope&&(pushKey||nativeEnabled(env))&&u.state.room)
       ctx?.waitUntil(present(d,u.member.id).catch(()=>{}));
     if(!action&&!query.has('watch')&&awardDay(u.state)){
       const write=await saveQuery(d,u).run();
@@ -134,7 +141,8 @@ export async function playAPI(env,request,providers,ctx){
         return send({offer:await offer(d,u,action)});
       }
       if(action.type==='logout'){
-        await forgetDevice(d,u.member.id,action.endpoint);
+        if(u.mobile)await forgetNative(d,u.member.id,request);
+        else await forgetDevice(d,u.member.id,action.endpoint);
         headers.append('set-cookie',cookie('m365s','',0));
         headers.append('set-cookie',clearGameLogin());
         headers.append('set-cookie',clearMobileLogin());
@@ -193,12 +201,15 @@ export async function playAPI(env,request,providers,ctx){
         else{changed(await saveQuery(d,u).run());u.rev++;}
       }
     }
-    if(pushKey&&r?.guest&&['join','play'].includes(action?.type))
+    if((pushKey||nativeEnabled(env))&&r?.guest&&['join','play'].includes(action?.type))
       ctx?.waitUntil(turnReminder(env,r,u.pid).catch(()=>{}));
     if(u.state.starter&&!query.has('watch')&&(!action||allianceActions.includes(action.type)||['finish','close','rename'].includes(action.type)))
       u.week=await allianceInfo(d,u);
     const state=view(u,r,db,providers);
-    if(!action&&!query.has('watch')&&pushKey)state.pushKey=pushKey;
+    if(!action&&!query.has('watch')){
+      if(pushKey)state.pushKey=pushKey;
+      if(u.mobile)state.nativeAlerts=true;
+    }
     return send(state);
   }catch(e){
     if(e instanceof RuleError)return send({error:e.message},400);
@@ -254,6 +265,19 @@ export async function gameSite(env,request,ctx){
   if(manifest)return page(JSON.stringify(manifest),'application/manifest+json',manifest.lang);
   if(path==='/robots.txt')return page(robots,'text/plain');
   if(path==='/sitemap.xml')return page(sitemap(),'application/xml');
+  if(path==='/sitemap-cards.xml')return page(cardMap(),'application/xml');
+  if(path.startsWith('/.well-known/')){
+    const association=associations(env,path);
+    if(!association)return missing();
+    const res=page(JSON.stringify(association),'application/json');
+    res.headers.set('x-robots-tag','noindex');
+    return res;
+  }
+  const book=guideRoute(path);
+  if(book){
+    if(book.target!==path)return Response.redirect(origin(env)+book.target,301);
+    return page(await guide(env,book),'text/html',book.l);
+  }
   if(path==='/index.html')return Response.redirect(origin(env)+'/',301);
   if(route){
     const {l,play,target}=route;
@@ -305,7 +329,7 @@ export async function maintain(env){
   await closeExpired(env.DB,time);
   await prunePush(env.DB,time);
   await maintainCup(env.DB,time);
-  if(subscriptionKey(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
+  if(subscriptionKey(env)||nativeEnabled(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
   await env.DB.batch([
     ...cleanupEvents(env.DB,time),
     cleanupAlliance(env.DB,time),

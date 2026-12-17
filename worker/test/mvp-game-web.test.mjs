@@ -25,8 +25,8 @@ test('Search engines get 15 unique complete landing pages and reciprocal transla
  const langs=Object.keys(LANGS),titles=new Set(),descriptions=new Set();
  assert.deepEqual(langs,['en',...community]);
  const map=await (await load('/sitemap.xml')).text();
- assert.equal(map.match(/<loc>/g).length,45);
- assert.equal(map.match(/<xhtml:link/g).length,45*16);
+ assert.equal(map.match(/<loc>/g).length,240);
+ assert.equal(map.match(/<xhtml:link/g).length,240*16);
  assert.match(await (await load('/robots.txt')).text(),/Disallow: \/portrait\/[\s\S]+sitemap\.xml/);
  for(const l of langs){
   const r=await load(home(l));
@@ -40,7 +40,7 @@ test('Search engines get 15 unique complete landing pages and reciprocal transla
   assert.equal(html.match(/<h1 /g).length,1);assert.equal(html.match(/ rel="alternate"/g).length,16);
   assert.ok(!html.includes('undefined'));
   const ld=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
-  assert.equal(ld[0]['@type'],'VideoGame');assert.equal(ld[0].url,canonical);
+  assert.deepEqual(ld[0]['@type'],['VideoGame','WebApplication']);assert.equal(ld[0].url,canonical);
   assert.equal(ld[1].inLanguage,l);assert.equal(ld[2]['@type'],'FAQPage');
   assert.equal(ld[2].mainEntity.length,6);
   assert.deepEqual(ld[0].inLanguage,langs);
