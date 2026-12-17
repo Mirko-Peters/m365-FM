@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "Proyek besar",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "Kamu belum meraih pencapaian ini.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "Gambar disalin. Tempelkan ke postingan LinkedIn kamu.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "Simpan PNG dan unggah ke LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "Simpan PNG dan unggah ke LinkedIn.",
+  "Updates": "Pembaruan",
+  "Über Mirko Peters": "Tentang Mirko Peters"
 };

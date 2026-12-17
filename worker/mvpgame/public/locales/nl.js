@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "Groot project",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "Je hebt deze prestatie nog niet behaald.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "Afbeelding gekopieerd. Plak deze in je LinkedIn-bericht.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "Sla de PNG op en upload hem naar LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "Sla de PNG op en upload hem naar LinkedIn.",
+  "Updates": "Updates",
+  "Über Mirko Peters": "Over Mirko Peters"
 };

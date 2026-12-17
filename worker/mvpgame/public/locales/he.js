@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "פרויקט גדול",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "ההישג עדיין נעול.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "התמונה הועתקה. יש להדביק אותה בפוסט ב־LinkedIn.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "יש לשמור את קובץ ה־PNG ולהעלות אותו ל־LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "יש לשמור את קובץ ה־PNG ולהעלות אותו ל־LinkedIn.",
+  "Updates": "עדכונים",
+  "Über Mirko Peters": "על מירקו פטרס"
 };

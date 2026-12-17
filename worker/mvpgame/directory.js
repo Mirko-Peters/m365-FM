@@ -117,6 +117,14 @@ async function read(env){
   const row=await env.DB.prepare('SELECT snapshot FROM mvp_game_directory WHERE id=1').first();
   return row?.snapshot?cache(env,catalog(JSON.parse(row.snapshot))):null;
 }
+// A public landing request may use the published edition. If the first
+// sync hasn't completed yet, render the illustrated cover without starting
+// a remote crawl in the critical path.
+export async function featuredEdition(env){
+  if(!env.DB)return null;
+  if(memory?.env===env.DB&&Date.now()<memory.until)return memory.db;
+  return read(env);
+}
 export async function directory(env,checkVersion=false){
   const cached=memory;
   if(cached&&cached.env===env.DB&&Date.now()<cached.until){

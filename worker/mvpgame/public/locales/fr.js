@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "Grand projet",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "Tu n’as pas encore débloqué cette réussite.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "Image copiée. Colle-la dans ta publication LinkedIn.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "Enregistre le PNG et ajoute-le sur LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "Enregistre le PNG et ajoute-le sur LinkedIn.",
+  "Updates": "Nouveautés",
+  "Über Mirko Peters": "À propos de Mirko Peters"
 };

@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "大型プロジェクト",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "この実績はまだ解除されていません。",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "画像をコピーしました。LinkedInの投稿に貼り付けてください。",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "PNGを保存してLinkedInにアップロードしてください。"
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "PNGを保存してLinkedInにアップロードしてください。",
+  "Updates": "更新情報",
+  "Über Mirko Peters": "Mirko Peters について"
 };

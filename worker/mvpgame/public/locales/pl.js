@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "Duży projekt",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "To osiągnięcie jest nadal zablokowane.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "Obraz skopiowany. Wklej go do posta na LinkedIn.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "Zapisz PNG i prześlij go na LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "Zapisz PNG i prześlij go na LinkedIn.",
+  "Updates": "Nowości",
+  "Über Mirko Peters": "O Mirko Petersie"
 };

@@ -1,8 +1,7 @@
 import {GEAR} from './products.js';
 import {revive} from './quirks.js';
 import {SPECIALS,stageBonus} from './specials.js';
-// The art belongs to fictional crew and items only. An MVP portrait comes from
-// the matching Microsoft profile, never from an illustration or a name match.
+// Each MVP print and its source portrait are keyed by exact profile ID.
 export const TOPICS = [
   // id, title, art index, accent, inked colour, icon, product, crew, sidekick, project
   ["azure","Azure",0,"#40deff","#075cca","Cloud","Azure Monitor","Volt Vega","Captain Cloud","Gewitter im Rechenzentrum"],

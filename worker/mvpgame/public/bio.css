@@ -1,0 +1,60 @@
+body.author-page{--max:min(1110px,90vw)}
+.byline{width:var(--max);margin:0 auto 30px;isolation:isolate;position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:7%;padding:46px 0 60px;align-items:center}
+.byline .hero-bg{height:100%;border-bottom:5px solid #03081f}
+.byline .hero-bg:before{background:linear-gradient(90deg,#040a27f0,#091741a6,#0f26698f)}
+.byline h1{margin:26px 0 32px;font-family:Bangers,Impact,sans-serif;font-size:clamp(59px,8.6vw,117px);letter-spacing:2px;line-height:1}
+.byline h1 em{display:inline}
+[dir=rtl] .byline h1{text-align:right}
+.author-page .byline h2{font:1000 18px/1.4 var(--body);color:#92f4ff;letter-spacing:0;text-shadow:0 2px #061034}
+.byline p{font-size:clamp(17px,1.47vw,21px);text-shadow:0 2px 4px #030525;margin-top:8px;line-height:1.55}
+.author-page .small-link{color:var(--aqua);width:fit-content}
+.author-page .small-link:hover{color:var(--yellow)}
+.byline-links{display:flex;gap:10px 23px;flex-wrap:wrap;align-items:center}
+.byline-body .byline-links{margin-top:29px}
+.author-page .byline-links .small-link{display:inline-flex;white-space:normal;line-height:1.35}
+.byline-body .byline-links a{background:#07163dd1;border-radius:7px;padding:9px 13px;border:1px solid #4e76ad}
+.byline-body .byline-links{column-gap:10px}
+.byline figure{width:90%;max-width:375px;position:relative;justify-self:center;transform:rotate(4deg);isolation:isolate}
+.byline figure:before{content:'';position:absolute;background:var(--yellow);inset:-3%;z-index:-1;transform:rotate(-12deg);box-shadow:0 0 0 5px var(--ink),0 9px 0 var(--ink);background-image:radial-gradient(#fa6614 1px,transparent 1.5px);background-size:6px 6px}
+.byline figure img{width:100%;height:auto;display:block;border:5px solid #090922;outline:5px solid #fff;border-radius:6px}
+.byline figcaption{position:absolute;text-align:center;bottom:-10px;left:10%;white-space:nowrap;max-width:95%;font-size:14px;font-weight:1000;background:#0d133b;box-shadow:0 4px var(--ink);padding:7px 18px;border:2px solid #60eaff;transform:rotate(-7deg)}
+.author-page main .block{margin:clamp(47px,6vw,90px) auto}
+.author-page main .block h2{font-size:clamp(31px,3.7vw,53px);margin-bottom:24px;line-height:1.15;overflow-wrap:anywhere}
+.author-page .block p{margin-bottom:13px;color:#d4e0ff;font-size:17px;line-height:1.57}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.author-page main .story h2,.author-page main .bio-sources h2{font-size:clamp(27px,3vw,39px);margin-bottom:14px}
+.bio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding-top:12px}
+.bio-grid article{display:flex;flex-direction:column;align-items:center}
+.bio-grid .bio-print{display:block;width:min(73%,211px);margin:8px auto 29px}
+.bio-grid h3{font:400 31px/1.12 Bangers,sans-serif;letter-spacing:1px;color:var(--yellow);margin-bottom:10px}
+.bio-talks a:not(.small-link){display:grid;grid-template-columns:minmax(170px,.37fr) 1fr 25px;gap:20px;font-size:17px;border-top:1px solid #43527a;align-items:center;padding:21px 0}
+.bio-talks time{font-size:14px;color:#abcbff;font-weight:900}
+.bio-talks .icon{color:var(--aqua)}
+.bio-talks .small-link{margin-top:15px}
+html:is([dir=rtl],:lang(ja),:lang(ko),:lang(ru),:lang(uk)) .author-page .block h2{font-size:clamp(23px,2.8vw,37px)}
+@media(max-width:880px){
+ .byline{grid-template-columns:1.5fr 1fr}
+ .byline-links{column-gap:14px}
+ .byline figcaption{font-size:12px;padding:6px 9px}
+ .author-page .block p{font-size:16px}
+ .bio-grid{grid-template-columns:1fr;gap:32px}
+ .bio-grid article{flex-direction:row;gap:30px}
+ .bio-grid .bio-print{flex:0 0 min(190px,28vw);margin:0;align-self:start}
+}
+@media(max-width:650px){
+ .byline{grid-template-columns:1fr;gap:31px;justify-items:center;text-align:center;padding:28px 0 53px}
+ .byline h1{font-size:16vw;margin:17px auto 20px}
+ .byline .byline-body h1{text-align:center}
+ .byline-body .byline-links{margin-top:18px;justify-content:center}
+ .byline-body .byline-links a{padding:7px 8px;font-size:13px}
+ .byline figure{width:min(57vw,245px)}
+ .story{grid-template-columns:1fr;gap:36px}
+ .bio-grid article{gap:18px}
+ .bio-grid .bio-print{flex-basis:33vw}
+ .bio-grid h3{font-size:23px}
+ .author-page .bio-grid p{font-size:14px;line-height:1.42}
+ .bio-talks a:not(.small-link){grid-template-columns:1fr 20px;gap:6px;font-size:16px}
+ .bio-talks .icon{grid-column:2;grid-row:1/span 2}
+ .bio-talks strong{grid-column:1}
+ .bio-talks .small-link{margin-top:7px}
+}

@@ -66,7 +66,7 @@ ${schema?`<script type="application/ld+json">${JSON.stringify(schema).replaceAll
 </div></header>
 <main>${main}</main>
 <footer><span><a href="https://www.m365.fm/">M365.FM</a>${esc(t.fan)}</span>
-<span><a href="https://www.m365.fm/impressum/">${esc(t.legal)}</a><a href="https://www.m365.fm/datenschutz/">${esc(t.privacy)}</a></span></footer>
+<span><a class="host-link" href="${home(l)}about/mirko-peters/">${esc(t.aboutMirko)}</a><a class="release-link" href="${home(l)}updates/">${esc(t.updates)}</a><a href="https://www.m365.fm/impressum/">${esc(t.legal)}</a><a href="https://www.m365.fm/datenschutz/">${esc(t.privacy)}</a></span></footer>
 </div></body></html>`;
 }
 function cardPage(c,l,t){

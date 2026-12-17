@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "مشروع كبير",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "لم تحقق هذا الإنجاز بعد.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "تم نسخ الصورة. ألصقها في منشورك على LinkedIn.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "احفظ ملف PNG وارفعه إلى LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "احفظ ملف PNG وارفعه إلى LinkedIn.",
+  "Updates": "التحديثات",
+  "Über Mirko Peters": "عن ميركو بيترز"
 };

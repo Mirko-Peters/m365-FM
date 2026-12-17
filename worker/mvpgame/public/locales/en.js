@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "Major project",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "You haven’t earned this achievement yet.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "Image copied. Paste it into your LinkedIn post.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "Save the PNG and upload it to LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "Save the PNG and upload it to LinkedIn.",
+  "Updates": "Updates",
+  "Über Mirko Peters": "About Mirko Peters"
 };

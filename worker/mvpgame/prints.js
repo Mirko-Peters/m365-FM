@@ -1,5 +1,6 @@
 // No save data, user names, access proofs or challenge metadata are read
 // when describing a card. Public links always show the same base edition.
+import {HEROES} from './public/heroes.js';
 import {GEAR,gearArt,GEAR_EFFECTS,CATEGORIES} from './public/products.js';
 import {ACTIONS} from './public/tactics.js';
 import {JUNK} from './public/junk.js';
@@ -50,7 +51,7 @@ export function printInfo(db,id,t,face=true){
  const name=[FOLLOW,NETWORK].includes(id)?t(p.name):p.name;
  const descriptor=personal?p.edition||'Microsoft MVP':t(typeName(p));
  const [perk,rule]=p.power?[p.power,p.hint]:quirk(id);
- const visual=id===MIRKO?['mirko',0]:id===NETWORK?['mirko',1]:id===EVENT?['stage',0]:id===HOST?['stage',1]:
+ const visual=p.kind==='mvp'&&p.photo&&HEROES.has(id)?['hero',HEROES.get(id)]:id===MIRKO?['mirko',0]:id===NETWORK?['mirko',1]:id===EVENT?['stage',0]:id===HOST?['stage',1]:
   id===FOLLOW?['audience',0]:!personal?[p.sheet,p.art]:null;
  const pid=p.kind==='event'?p.source:id;
  const photo=personal&&!visual&&db?.people?.[pid]?.photo?pid:null;

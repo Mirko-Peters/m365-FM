@@ -5,11 +5,13 @@ import {awardDay} from './public/firm.js';
 import {changed,Conflict,saveQuery} from './storage.js';
 import {seat,activeRoom,createOrJoin,offer,roomAction,closeExpired} from './rooms.js';
 import {subscriptionKey,preference,forgetDevice,present,turnReminder,dailyReminder,prunePush} from './notifications.js';
+import {HEROES} from './public/heroes.js';
 import {shareWin} from './wins.js';
 import {gameManifest} from './manifest.js';
 import {socialRoute,social} from './social.js';
-import {landing,localGamePage,pageRoute,robots,sitemap} from './landing.js';
-import {directory,GUID,listing,PHOTO,refresh} from './directory.js';
+import {aboutMirko} from './bio.js';
+import {landing,updates,localGamePage,pageRoute,robots,sitemap} from './landing.js';
+import {directory,featuredEdition,GUID,listing,PHOTO,refresh} from './directory.js';
 import {SPECIALS} from './public/specials.js';
 import {awardBadges} from './public/goals.js';
 import {proof,proofList,specialActions} from './rewards.js';
@@ -232,7 +234,9 @@ export async function gameSite(env,request,ctx){
   if(route){
     const {l,play,target}=route;
     if(path!==target)return Response.redirect(origin(env)+target+url.search,301);
-    if(!play)return page(landing(l),'text/html',l);
+    if(route.bio)return page(aboutMirko(l,await featuredEdition(env).catch(()=>null)),'text/html',l);
+    if(route.news)return page(updates(l),'text/html',l);
+    if(!play)return page(landing(l,await featuredEdition(env).catch(()=>null)),'text/html',l);
     if(!env.MVP_FILES)return missing();
     const file=await env.MVP_FILES.fetch(new Request(new URL('/',request.url)));
     if(!file.ok)return missing();
@@ -243,19 +247,30 @@ export async function gameSite(env,request,ctx){
     if(!env.MVP_FILES||!await rate(env,'social/'+(request.headers.get('cf-connecting-ip')||'local')))return new Response(null,{status:429,headers:noCache});
     return social(env,request,ctx,shared,page,missing,portrait);
   }
+  if(path.startsWith('/hero/')){
+    const id=path.match(/^\/hero\/([a-f0-9-]{36})\.jpg$/)?.[1];
+    if(!env.MVP_FILES||!HEROES.has(id))return missing();
+    const db=await featuredEdition(env);
+    if(!db?.people[id]?.photo)return missing();
+    const pic=await env.MVP_FILES.fetch(new Request(new URL('/prints/hero-'+HEROES.get(id)+'.jpg',request.url)));
+    if(!pic.ok)return missing();
+    return new Response(request.method==='HEAD'?null:pic.body,{headers:{...noIndex,
+      'content-type':'image/jpeg','cache-control':'private, max-age=3600',
+      'cross-origin-resource-policy':'same-origin','content-security-policy':"default-src 'none'; sandbox"}});
+  }
   if(path.startsWith('/portrait/'))return portrait(path.slice(10),env,request).catch(missing);
   if(path==='/directory'){
     if(!await rate(env,'catalog/'+(request.headers.get('cf-connecting-ip')||'local')))return json({error:'Bitte kurz warten.'},noCache,429);
     const db=await directory(env);
     return db?json(listing(db,url),noCache):json({error:'Verzeichnis lädt.'},noCache,503);
   }
-  if(!env.MVP_FILES||!/^\/(?:locales\/[a-z]{2}\.js|silhouette\.tflite|[a-z][a-z0-9._-]*\.(?:css|js|svg)|(?:art|fonts|licenses)\/[a-zA-Z0-9._-]+\.(?:webp|png|woff2|txt))?$/.test(path))return missing();
+  if(!env.MVP_FILES||!/^\/(?:locales\/[a-z]{2}\.js|silhouette\.tflite|[a-z][a-z0-9._-]*\.(?:css|js|svg)|(?:art|fonts|licenses)\/[a-zA-Z0-9._-]+\.(?:webp|jpg|png|woff2|txt))?$/.test(path))return missing();
   const art=path.startsWith('/art/');
   const asset=await env.MVP_FILES.fetch(request);
   const headers=new Headers(asset.headers);
   for(const [key,value] of Object.entries(strongHeaders))headers.set(key,value);
   headers.set('cache-control',art||path.endsWith('.tflite')||path.startsWith('/fonts/')?'public,max-age=604800':'no-cache');
-  if(path==='/art/share.webp')headers.delete('x-robots-tag');
+  if(path==='/art/share.webp'||path==='/art/mirko-peters.jpg')headers.delete('x-robots-tag');
   if(path==='/silhouette.tflite')headers.set('content-type','application/octet-stream');
   return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
 }

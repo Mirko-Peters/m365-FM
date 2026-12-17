@@ -1,7 +1,8 @@
+import {HEROES} from './heroes.js';
 import {edition,bezel,collectorId} from './frames.js';
 import {GEAR,gearArt} from './products.js';
 import {MIRKO,NETWORK,EVENT,HOST,FOLLOW} from './specials.js';
-import {lang,tr} from './lang.js';
+import {lang,tr,home} from './lang.js';
 import {icon as I} from './icons.js';
 import {T,TOPICS,STAFF,level,XP_MARKS,available,fighter,strength,lookup,odds} from './world.js';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,6 +23,8 @@ export function sprite(sheet,num,cls=''){
   return `<span aria-hidden="true" class="pic ${sheet} ${cls}" style="--at:${pos}"></span>`;
 }
 export function portrait(info,cls=''){
+  if(info.kind==='mvp'&&!info.archived&&info.photo&&HEROES.has(info.id))
+    return `<span class="pic hero-pic ${cls}"><img src="/hero/${info.id}.jpg" alt="${esc(info.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer"></span>`;
   if(info.id===FOLLOW)return sprite('audience',0,cls);
   if(info.id===EVENT||info.id===HOST&&!info.archived)return sprite('stage-art',info.id===EVENT?0:3,cls);
   if(info.id===NETWORK&&!info.archived||info.id===MIRKO&&!info.archived&&cls!=='mini-pic')return sprite('mirko',info.id===NETWORK?3:0,cls);
@@ -98,7 +101,7 @@ export function topbar(data,page,sound){
 }
 export function footer(){
   return `<footer><span><a href="https://www.m365.fm/" rel="noopener noreferrer" target="_blank">M365.FM</a> <i></i> Inoffizielles Fan-Spiel</span>
-    <span>${btn('about','Daten &amp; Quellen','link')}
+    <span><a class="host-link" href="${home(lang)}about/mirko-peters/">Über Mirko Peters</a><a class="release-link" href="${home(lang)}updates/">Updates</a>${btn('about','Daten &amp; Quellen','link')}
       <a href="https://www.m365.fm/impressum/" rel="noopener noreferrer" target="_blank">Impressum</a>
       ${btn('privacy','Datenschutz','link')}</span></footer>`;
 }
@@ -118,7 +121,7 @@ export function card(db,s,id,opts={}){
   const size=Math.max(5.3,Math.min(11.5,131/word,281/nm.length));
   const label=opts.label??typeName(info),frame=edition(info);
   const content=`<span class="card edition-${frame} ${rare?'rare':''} ${lv>=5?'holo':''} ${lv===10?'legend':''} ${c?'':'unowned'}" style="${styleT(t)}">
-     ${bezel(frame)}<span class="card-frame">
+     ${opts.plainFrame?'':bezel(frame)}<span class="card-frame">
        <span class="card-art">${portrait(info)}
         <span class="grade" title="Stärke">${I('Zap',16,'fill')}${power}</span>
         <span class="rank-tag">${rare?I('Star',15,'fill'):''}${esc(label)}</span>

@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "대형 프로젝트",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "아직 이 업적을 달성하지 못했습니다.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "이미지를 복사했습니다. LinkedIn 게시물에 붙여 넣으세요.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "PNG를 저장한 후 LinkedIn에 업로드하세요."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "PNG를 저장한 후 LinkedIn에 업로드하세요.",
+  "Updates": "업데이트",
+  "Über Mirko Peters": "Mirko Peters 소개"
 };

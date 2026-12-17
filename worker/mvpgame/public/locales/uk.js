@@ -917,5 +917,7 @@ export default {
   "Großprojekt": "Великий проєкт",
   "Dieser Erfolg ist noch nicht freigeschaltet.": "Це досягнення ще не здобуто.",
   "Bild kopiert. Füge es jetzt in deinen LinkedIn-Beitrag ein.": "Зображення скопійовано. Встав його в допис на LinkedIn.",
-  "Speichere das PNG und lade es bei LinkedIn hoch.": "Збережи PNG і завантаж його в LinkedIn."
+  "Speichere das PNG und lade es bei LinkedIn hoch.": "Збережи PNG і завантаж його в LinkedIn.",
+  "Updates": "Оновлення",
+  "Über Mirko Peters": "Про Мірко Петерса"
 };
