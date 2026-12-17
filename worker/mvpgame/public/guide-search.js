@@ -1,3 +1,4 @@
+import {hasKey} from './browser.js';
 // Progressive enhancement: no account, player session, remote search
 // request, analytics or persistent search history is needed.
 import {entry,pool} from './catalog.js';
@@ -47,4 +48,4 @@ async function start(){
  area.removeAttribute('aria-busy');
  if(input.value||filter.value)refresh();
 }
-if(Object.hasOwn(LANGS,lang))start().catch(()=>{document.querySelector('.lookup').hidden=true;});
+if(hasKey(LANGS,lang))start().catch(()=>{document.querySelector('.lookup').hidden=true;});

@@ -1,8 +1,9 @@
+import {hasKey} from './browser.js';
 export const LANGS={en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',pt:'Português',nl:'Nederlands',pl:'Polski',id:'Bahasa Indonesia',ru:'Русский',uk:'Українська',ar:'العربية',he:'עברית',ja:'日本語',ko:'한국어'};
 export const rtl=l=>l==='ar'||l==='he';
 export const home=l=>l==='en'?'/':'/'+l+'/';
 export const game=l=>home(l)+'play/';
-export const lang=typeof location!=='undefined'?(Object.hasOwn(LANGS,location.pathname.split('/')[1])?location.pathname.split('/')[1]:'en'):'de';
+export const lang=typeof location!=='undefined'?(hasKey(LANGS,location.pathname.split('/')[1])?location.pathname.split('/')[1]:'en'):'de';
 let words={};
 export async function language(){
  document.documentElement.lang=lang;
@@ -10,15 +11,15 @@ export async function language(){
  if(lang!=='de')words=(await import('/locales/'+lang+'.js')).default;
 }
 export function tr(key,...args){
- const value=Object.hasOwn(words,key)?words[key]:key;
+ const value=hasKey(words,key)?words[key]:key;
  return value.replace(/\{(\d+)\}/g,(_,n)=>args[n]??'{'+n+'}');
 }
 function local(text){
  const raw=text.trim();
  if(!raw)return text;
- if(Object.hasOwn(words,raw))return text.replace(raw,()=>words[raw]);
+ if(hasKey(words,raw))return text.replace(raw,()=>words[raw]);
  const mixed=raw.match(/^([+×\-↑ \d.,/%·★]*)(.+?)([ ·\d/%:↑!+.,…]*)$/u);
- if(mixed&&Object.hasOwn(words,mixed[2]))return text.replace(mixed[2],()=>words[mixed[2]]);
+ if(mixed&&hasKey(words,mixed[2]))return text.replace(mixed[2],()=>words[mixed[2]]);
  return text;
 }
 export function localize(root){

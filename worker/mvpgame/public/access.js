@@ -1,3 +1,4 @@
+import {hasKey} from './browser.js';
 import {actionCard} from './arsenal.js';
 import {shopTarget} from './market.js';
 import {COLLECTIBLES} from './collectibles.js';
@@ -24,7 +25,7 @@ export function signInPage(data,selected){
  const trial=location.hash==='#practice';
  const preview=trial?card({},{cards:{}},'p-azure',{sample:true}):offer?.id?(offer.tab==='gear'?itemCard({items:{}},offer.id,'',true):actionCard(offer.id,{sample:true})):'';
  const hero=preview?'<div class="entry-edition">'+preview+'</div>':gift?'<div class="entry-edition">'+relicCard(gift.id,tr,null)+'</div>':key?`<div class="entry-edition">${card({},{cards:{}},key,{sample:true,label:key===YOUTUBE?'YouTube':key===NETWORK||key===FOLLOW?'LinkedIn':'M365Con'})}</div>`:
-  Object.hasOwn(T,selected)?`<div class="entry-foil" dir="ltr">${foil(T[selected])}</div>`:
+  hasKey(T,selected)?`<div class="entry-foil" dir="ltr">${foil(T[selected])}</div>`:
   '<img src="/art/splash.webp" width="1254" height="1254" alt="" fetchpriority="high">';
  return `<header class="topbar"><div class="top-inner">
    <a class="brand" aria-label="MVP Rush!" href="${home(lang)}">${logo()}</a>

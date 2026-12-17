@@ -1,3 +1,4 @@
+import {hasKey,lastOf} from './browser.js';
 import {GEAR} from './products.js';
 import {currentLeg} from './format.js';
 import {revive} from './quirks.js';
@@ -38,8 +39,8 @@ export function catalog(edition) {
   return {people,pools,date:edition.updatedAt,size:edition.profiles.length};
 }
 export function lookup(db,id,primary){
-  if(Object.hasOwn(STAFF,id)) return STAFF[id];
-  if(Object.hasOwn(SPECIALS,id))return SPECIALS[id];
+  if(hasKey(STAFF,id)) return STAFF[id];
+  if(hasKey(SPECIALS,id))return SPECIALS[id];
   const p=db.people[id];
   // Retired profiles are no longer in loot pools. A private, dated edition
   // keeps its previous title. Their photos are not loaded after retirement.
@@ -93,7 +94,7 @@ export const SKILLS=[
 // Fractions carry over. Sums are exact even when several levels fuse at once.
 export const MAX_LEVEL=10;
 export const XP_MARKS=Array.from({length:MAX_LEVEL},(_,i)=>(2**i-1)*10);
-export const MAX_XP=XP_MARKS.at(-1);
+export const MAX_XP=lastOf(XP_MARKS);
 export const level=xp=>XP_MARKS.filter(v=>xp>=v).length;
 export const available=c=>level(c.xp)-1-c.skills.length;
 export const cap=c=>level(c.xp)===MAX_LEVEL;

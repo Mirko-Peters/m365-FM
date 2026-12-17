@@ -1,3 +1,4 @@
+import {lastOf} from './browser.js';
 import {MIRKO,NETWORK,HOST} from './specials.js';
 import {finalBrief} from './format.js';
 
@@ -52,9 +53,9 @@ export function canPitch(b,j,f){
  const n=pitchCount(b,j);
  return !n||n===1&&canHoldEncore(f);
 }
-export const room=(b,j)=>b.meeting?b.rounds.at(-1)?.effects?.[j]:null;
+export const room=(b,j)=>b.meeting?lastOf(b.rounds)?.effects?.[j]:null;
 export function previousCard(b,j){
- const slot=b.rounds.at(-1)?.moves[j].slot;
+ const slot=lastOf(b.rounds)?.moves[j].slot;
  return slot==null?null:b.teams[j].cards[slot];
 }
 export function incoming(b,j,f){
@@ -66,7 +67,7 @@ export const hardwarePower=(item,tactic)=>item?.family!=='hardware'?0:item.art==
 // A revived specialist cannot catch their own pass. Unclaimed passes expire.
 export function meetingEffect(b,j,m,item){
  const f=b.teams[j].cards[m.slot],level=mastery(f),role=roleOf(f.id);
- const onTopic=f.topics.includes(b.tasks[b.rounds.length]),last=b.rounds.at(-1);
+ const onTopic=f.topics.includes(b.tasks[b.rounds.length]),last=lastOf(b.rounds);
  const firstOff=()=>!b.rounds.some(r=>b.teams[j].cards[r.moves[j].slot].id===f.id&&!f.topics.includes(r.task));
  const pass=incoming(b,j,f);
  const points={role:0,mastery:0,handoff:pass?.sent||0,pitch:m.pitch?pitchPower(f):0};

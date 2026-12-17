@@ -1,3 +1,4 @@
+import {lastOf} from './browser.js';
 import {relicInfo,relicCard} from './relics.js';
 import {COLLECTIBLES} from './collectibles.js';
 import {packDetails} from './shop-packs.js';
@@ -216,7 +217,7 @@ export function dialog(ctx,m){
  case 'inspectOwn':case 'inspectOpp':
  case 'inspect':{
   const b=s.battle,which=k==='inspect'?Number(id):k==='inspectOwn'?b.side:1-b.side;
-  const f=b.teams[which].cards[k==='inspect'?b.rounds.at(-1).moves[which].slot:Number(id)];
+  const f=b.teams[which].cards[k==='inspect'?lastOf(b.rounds).moves[which].slot:Number(id)];
   return shell(esc(lookup(db,f.id).name),`<div class="inspect"><div>${card(db,s,f.id,{f,hint:false,action:'dismiss'})}</div>
     <div class="tag-list">${f.topics.map(t=>tag(t)).join('')}</div>
     <p><span>Basis</span> ${f.base}${f.gear?' · '+esc(GEAR[f.product||f.gear]?.product)+' +'+f.grade:''}</p>

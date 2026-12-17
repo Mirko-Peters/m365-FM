@@ -1,3 +1,4 @@
+import {hasKey,lastOf,prepareDialog,requestTimeout} from './browser.js';
 import {shopTarget} from './market.js';
 import {cup,createDraft,changePlan} from './cup.js';
 import {club} from './clubs.js';
@@ -25,7 +26,7 @@ import {topbar,footer,starter,btn,esc,stamp,ib} from './view.js';
 import {packScreen,lobby,collection,shop,goals,inboxScreen,field,report,waiting,medal,sideOf,projectLabel} from './screens.js';
 import {dialog} from './dialogs.js';
 import {sound,sparkle} from './effects.js';
-const app=document.getElementById('app'),modal=document.getElementById('modal'),status=document.getElementById('live');
+const app=document.getElementById('app'),modal=prepareDialog(document.getElementById('modal')),status=document.getElementById('live');
 let api;
 const getPref=(k,d='')=>{try{return localStorage.getItem('rush-'+k)??d;}catch{return d;}};
 const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
@@ -40,7 +41,7 @@ let data=null,db={people:Object.create(null),size:0,date:null};
 let dialogs=[],busy=false,watching=false,loadId=0,timer,toastTimer,showcase=0,requestSerial=0;
 let trial=null;
 const ctx=()=>({s:trial||data.state||{cards:{}},db,ui,data});
-const active=()=>dialogs.at(-1);
+const active=()=>lastOf(dialogs);
 const S=()=>trial||data.state;
 function hear(kind){sound(kind,ui.sound);feedback(kind,ui.reduced);}
 function notify(text,art){
@@ -148,7 +149,7 @@ function navigate(target){
  draw({top:true});
 }
 async function request(action=null,query='',signal=null,endpoint=api){
- const options={...endpointOptions(endpoint),credentials:'include',cache:'no-store',signal:signal||AbortSignal.timeout(80000)};
+ const options={...endpointOptions(endpoint),credentials:'include',cache:'no-store',signal:signal||requestTimeout(80000)};
  if(action){
     options.method='POST';
     options.headers={'content-type':'application/json','x-requested-with':'m365'};
@@ -182,7 +183,7 @@ function revealPhase(b){
 }
 function hit(b){
  if(!b||!b.rounds.length)return;
- const r=b.rounds.at(-1),i=b.side||0;
+ const r=lastOf(b.rounds),i=b.side||0;
  sparkle(r.details[i].taktik?'counter':'hit');
  hear('strike');
 }
@@ -234,7 +235,7 @@ async function watch(){
  const serial=requestSerial;
  watching=true;
  try{
-   const next=await request(null,'?watch='+r.code+'&version='+r.rev+'&scope='+data.scope+(advertisePresence()?'&present=1':''),AbortSignal.timeout(12000));
+   const next=await request(null,'?watch='+r.code+'&version='+r.rev+'&scope='+data.scope+(advertisePresence()?'&present=1':''),requestTimeout(12000));
    if(next.unchanged||serial!==requestSerial||busy||r.code!==data?.live?.code)return;
    const phase=S().battle?.phase,before=S().battle?.rounds.length||0;
    apply(next);
@@ -325,7 +326,7 @@ async function loadDirectory(){
  const token=++loadId;
  const params=new URLSearchParams({q:ui.q,topic:ui.filter,role:ui.role||'',page:ui.dirPage});
  try{
-   const res=await fetch('/directory?'+params,{signal:AbortSignal.timeout(15000)});
+   const res=await fetch('/directory?'+params,{signal:requestTimeout(15000)});
    if(!res.ok)throw new Error();
    const dir=await res.json();
    if(token!==loadId)return;
@@ -494,7 +495,7 @@ async function handle(a,v,el){
   }
   case 'shareBadge':case 'shareProject':{
    const kind=a==='shareBadge'?'badge':'project',id=v;
-   if(!Object.hasOwn(kind==='badge'?S().badges:S().projects,id))return;
+   if(!hasKey(kind==='badge'?S().badges:S().projects,id))return;
    el.disabled=true;
    try{
      const {award}=await request({type:'shareWin',kind,id});
@@ -758,7 +759,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#rush-login='))location.reload();else if(data)invite();});
 async function startRequest(endpoint,timeout){
  for(let n=0;;n++){
-   try{return await request(null,'',timeout?AbortSignal.timeout(timeout):null,endpoint);}
+   try{return await request(null,'',timeout?requestTimeout(timeout):null,endpoint);}
    catch(e){
      if(!e.initializing||n>=12)throw e;
      const boot=app.querySelector('.boot p');

@@ -33,7 +33,7 @@ async function fixture(t){
    if(init.method==='POST')return Response.json({access_token:'test-only'});
    return Response.json({id:7544,sub:subject,name:'Kai Muster'});
  });
- async function login(provider='linkedin',lang='de',extra=''){
+ async function login(provider='linkedin',lang='de',extra='',navigate=false){
    const start=await request(site+'/signin/'+provider+'?lang='+lang);
    assert.equal(start.status,303);
    assert.match(start.headers.get('cache-control'),/no-store/);
@@ -50,21 +50,22 @@ async function fixture(t){
    assert.equal(providerURL.searchParams.get('redirect_uri'),api+'/auth/callback/'+provider);
    assert.ok(!providerURL.href.includes(back.searchParams.get('web_sha256')));
    const state=providerURL.searchParams.get('state'),oauthCookie=cookie(oauth,'m365o');
-   const headers={cookie:[oauthCookie,extra].filter(Boolean).join('; ')};
+   const headers={cookie:[oauthCookie,extra].filter(Boolean).join('; '),accept:navigate?'text/html,application/xhtml+xml':'*/*'};
    const cb=api+'/auth/callback/'+provider+'?code=test&state=';
    const before=calls.length;
    assert.equal((await request(cb+'bad',{headers})).status,400);
    assert.equal((await request(cb+state)).status,400);
    assert.equal(calls.length,before);
    const done=await request(cb+state,{headers});
-   assert.equal(done.status,302);
    assert.match(done.headers.get('cache-control'),/no-store/);
+   const identity=cookie(done,'m365s')+'; '+cookie(done,'__Host-mvp-login');
+   if(navigate)return {flow,identity,done};
+   assert.equal(done.status,302);
    assert.equal(done.headers.get('referrer-policy'),'no-referrer');
    const target=new URL(done.headers.get('location'));
    assert.equal(target.origin+target.pathname+target.search,site+game(lang));
    const parts=target.hash.match(approved);
    assert.equal(parts[1],provider);
-   const identity=cookie(done,'m365s')+'; '+cookie(done,'__Host-mvp-login');
    assert.ok(!target.href.includes('test-only'));
    return {flow,identity,done,action:{type:'webLogin',provider,lang,code:parts[2]}};
  }
@@ -80,6 +81,68 @@ async function fixture(t){
  };
  return {env,DB,request,read,post,login,exchange,calls,change:()=>{subject='another-person'}};
 }
+async function transferFields(response,target){
+ assert.equal(response.status,200);
+ assert.match(response.headers.get('cache-control'),/private, no-store/);
+ assert.equal(response.headers.get('referrer-policy'),'origin');
+ assert.equal(response.headers.get('location'),null);
+ const html=await response.text();
+ assert.ok(html.includes('method="post" action="'+target+'"'));
+ const nonce=html.match(/<script nonce="([\w-]+)">document\.forms\[0\]\.submit/)[1];
+ const policy=response.headers.get('content-security-policy');
+ assert.ok(policy.includes("script-src 'nonce-"+nonce+"'")&&policy.includes("frame-ancestors 'none'"));
+ assert.doesNotMatch(html,/test-only|__Host-|m365s=|state=|#rush-login|\?code=/);
+ const fields=Object.fromEntries([...html.matchAll(/type="hidden" name="(\w+)" value="([\w-]+)"/g)].map(([,k,v])=>[k,v]));
+ assert.match(fields.code,/^[\w-]{43}$/);
+ return fields;
+}
+const finish=site+'/signin/finish',resume=api+'/auth/mvprush/continue';
+const submit=(request,dest,fields,jar='',extra={})=>request(dest,{
+ method:'POST',headers:{cookie:jar,origin:dest===finish?api:site,'content-type':'application/x-www-form-urlencoded',...extra},body:new URLSearchParams(fields)
+});
+test('Mobile browsers complete the handoff before /play/ loads, without depending on the address fragment',async t=>{
+ const {login,request,read}=await fixture(t);
+ for(const [provider,lang] of [['linkedin','de'],['google','en'],['github','ar']]){
+   const {flow,identity,done}=await login(provider,lang,'',true);
+   assert.ok(identity.startsWith('m365s=')&&identity.includes('__Host-mvp-login='));
+   const fields=await transferFields(done,finish);
+   assert.equal(fields.lang,lang);assert.equal(fields.provider,provider);
+   for(const headers of [{origin:'null'},{origin:site},{origin:'https://example.net'},{'content-type':'text/plain'}])
+     assert.equal((await submit(request,finish,fields,flow,headers)).status,403);
+   assert.equal((await request(finish)).status,403);
+   const r=await submit(request,finish,fields,flow);
+   assert.equal(r.status,303);assert.equal(r.headers.get('location'),site+game(lang));
+   const web=cookie(r,'__Host-mvp-web');assert.ok(web);
+   assert.equal((await (await read(web)).json()).member,'Kai M.');
+   assert.equal(cookie(await submit(request,finish,fields,flow),'__Host-mvp-web'),undefined);
+ }
+});
+test('Switching browser before consent requires the same signed community session and allows exactly one recovery',async t=>{
+ const {login,request,read,post,env}=await fixture(t);
+ const {flow,identity,done}=await login('linkedin','de','',true);
+ const first=await transferFields(done,finish);
+ const missing=await submit(request,finish,first);
+ const newFlow=cookie(missing,'__Host-mvp-flow');assert.ok(newFlow&&newFlow!==flow);
+ assert.equal(cookie(missing,'__Host-mvp-web'),undefined);
+ const challenge=await transferFields(missing,resume);
+ assert.equal(first.code,challenge.code);
+ assert.match(challenge.binding,/^[\w-]{43}$/);
+ for(const jar of ['',flow,'m365s='+await makeSession(env,42)]){
+   const r=await submit(request,resume,challenge,jar);
+   assert.equal(r.status,303);assert.equal(r.headers.get('location'),site+'/de/play/#rush-login=unavailable');
+   assert.equal(r.headers.get('set-cookie'),null);
+ }
+ assert.equal((await submit(request,resume,challenge,identity,{origin:api})).status,403);
+ const second=await transferFields(await submit(request,resume,challenge,identity),finish);
+ assert.notEqual(first.code,second.code);assert.equal(second.retry,'1');
+ assert.equal((await submit(request,resume,challenge,identity)).status,303);
+ assert.equal((await post(flow,{...first,type:'webLogin'})).status,401);
+ const noLoop=await submit(request,finish,second);
+ assert.equal(noLoop.status,303);assert.equal(noLoop.headers.get('set-cookie'),null);
+ const r=await submit(request,finish,second,newFlow);
+ assert.equal(r.headers.get('location'),site+'/de/play/');
+ assert.equal((await (await read(cookie(r,'__Host-mvp-web'))).json()).member,'Kai M.');
+});
 test('Web OAuth works when no api-dub cookies reach the first game request, across all three providers',async t=>{
  const {DB,env,request,read,post,login,exchange,calls}=await fixture(t);
  for(const provider of providersForGame){

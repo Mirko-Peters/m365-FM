@@ -1,3 +1,4 @@
+import {lastOf} from './browser.js';
 import {currentLeg,finalBrief} from './format.js';
 import {MIRKO,NETWORK,HOST} from './specials.js';
 export const isMirko=id=>id===MIRKO||id===NETWORK||id===HOST;
@@ -53,7 +54,7 @@ export function revive(b,side,slot){
 }
 export function habit(b,j,m,other,energy){
  const f=b.teams[j].cards[m.slot],n=b.rounds.length,task=b.tasks[n];
- const last=b.rounds.at(-1),previous=last&&b.teams[j].cards[last.moves[j].slot];
+ const last=lastOf(b.rounds),previous=last&&b.teams[j].cards[last.moves[j].slot];
  const aura=currentLeg(b).filter(r=>quirkId(b.teams[j].cards[r.moves[j].slot].id)===0).length;
  const lead=b.rounds.reduce((v,r)=>v+(r.winner===j?1:r.winner===1-j?-1:0),0);
  let value=0, refund=0;

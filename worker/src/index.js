@@ -2,7 +2,7 @@
 import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } from "../mvpgame/notifications.js";
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
 import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin, recoverGuest } from "../mvpgame/login.js";
-import { beginWebLogin, webApproval, revokeWebLogin, endCommunityLogin } from "../mvpgame/web-login.js";
+import { beginWebLogin, webApproval, browserApproval, finishWebNavigation, revokeWebLogin, endCommunityLogin } from "../mvpgame/web-login.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -170,6 +170,8 @@ async function oauthStart(env, provider, ret, intent = "", scope = "") {
 
 async function auth(env, request, url, path) {
   if (path === "/auth/mvprush/logout") return endCommunityLogin(env, request);
+  if (path === "/auth/mvprush/continue" && url.origin === env.API)
+    return finishWebNavigation(env, request, providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env)));
   if (path === "/auth/factory-legends" || path.startsWith("/auth/factory-legends/")) {
     const enabled = Object.keys(PROVIDERS).filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
     return factoryLegends(env, request, enabled);
@@ -314,6 +316,10 @@ async function auth(env, request, url, path) {
     if (request.headers.get("cookie")?.includes("__Host-mvp-app=")) h.append("set-cookie", clearMobileLogin());
   }
   h.append("set-cookie", cookie("m365o", "", 0));
+  if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env)) {
+    const form = browserApproval(env, request, h);
+    if (form) return form;
+  }
   return new Response(null, { status: 302, headers: h });
 }
 
@@ -722,6 +728,7 @@ const handlers = {
         if (url.pathname === "/play-data" || url.pathname.startsWith("/signin/")) {
           const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
           if (url.pathname === "/play-data") return await playAPI(env, request, providers, ctx);
+          if (url.pathname === "/signin/finish") return await finishWebNavigation(env, request, providers);
           return await beginWebLogin(env, request, providers);
         }
         return await gameSite(env, request, ctx);

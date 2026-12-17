@@ -4,7 +4,9 @@
 // a receipt, with a second secret that never leaves its HttpOnly cookie.
 import {b64u,cookie,randomToken,readSessionInfo,SESSION_DAYS,sha256hex,sign,verify} from '../src/util.js';
 import {clearGameLogin,clearMobileLogin,origin,providersForGame} from './login.js';
-import {game,LANGS} from './public/lang.js';
+import {game,LANGS,rtl} from './public/lang.js';
+import {copy} from './landing-copy.js';
+import {esc} from './public/view.js';
 
 const now=()=>Math.floor(Date.now()/1000);
 const duration=SESSION_DAYS*86400;
@@ -37,9 +39,78 @@ export async function webApproval(env,ret,uid,provider,session){
  const code=randomToken(32);
  await env.DB.prepare('INSERT INTO mvp_game_web_sessions(digest,challenge,community_hash,user_id,provider,expires) VALUES (?,?,?,?,?,?)')
   .bind(await receiptHash(code),binding,await communityHash(env,session),uid,provider,now()+90).run();
- // The fragment never enters HTTP access logs or Referer. The game removes
- // it immediately and POSTs the one-use code to its own origin only.
+ // Fragment transport for clients that do not request an HTML document.
+ // Navigating browsers use a form post before loading the game.
  return u.origin+u.pathname+'#rush-login='+provider+'.'+code;
+}
+
+// Keep one-use codes out of HTTP URLs. In-app browsers can drop fragments
+// or reopen /play/ while scripts are loading. Complete the exchange before
+// the first game request, using only two fixed destinations.
+function transfer(env,fields,headers=new Headers()){
+ const {lang}=fields,t=copy[lang],nonce=randomToken(18);
+ const toAPI=Boolean(fields.binding);
+ const host=toAPI?env.API:origin(env);
+ const path=toAPI?'/auth/mvprush/continue':'/signin/finish';
+ headers.delete('location');
+ for(const [k,v] of Object.entries(noCache))headers.set(k,v);
+ headers.set('referrer-policy','origin');
+ headers.set('content-type','text/html; charset=utf-8');
+ headers.set('x-content-type-options','nosniff');
+ headers.set('content-security-policy',"default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; form-action "+host+" "+origin(env)+"; base-uri 'none'; frame-ancestors 'none'");
+ const hidden=Object.entries(fields).map(([k,v])=>'<input type="hidden" name="'+k+'" value="'+esc(v)+'">').join('');
+ return new Response(`<!doctype html><html lang="${lang}" dir="${rtl(lang)?'rtl':'ltr'}"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MVP Rush!</title>
+  <style nonce="${nonce}">body{background:#070e28;color:#fff;text-align:center;padding:18vh 1rem;font:1rem/1.5 system-ui}button{background:#ffdc36;border:0;border-radius:8px;font:bold 1rem system-ui;padding:1rem 2rem;cursor:pointer}</style></head>
+  <body><h1>MVP Rush!</h1><p>${esc(t.load)}</p><form method="post" action="${host+path}" autocomplete="off">${hidden}<button>${esc(t.play)}</button></form>
+  <script nonce="${nonce}">document.forms[0].submit()</script></body></html>`,{headers});
+}
+
+export function browserApproval(env,request,headers){
+ if(!request.headers.get('accept')?.includes('text/html'))return null;
+ const u=new URL(headers.get('location'));
+ const grant=/^#rush-login=(linkedin|github|google)\.([\w-]{43})$/.exec(u.hash);
+ const lang=u.pathname==='/play/'?'en':u.pathname.split('/')[1];
+ if(!grant||u.origin!==origin(env)||!Object.hasOwn(LANGS,lang)||u.pathname!==game(lang)||u.search)return null;
+ return transfer(env,{lang,provider:grant[1],code:grant[2]},headers);
+}
+
+// A change of browser before OAuth can leave the destination without the
+// start cookie. Only the API host, after proving the matching signed session,
+// may rotate that pending receipt to a fresh challenge. At most one retry.
+export async function finishWebNavigation(env,request,providers){
+ const u=new URL(request.url),api=u.origin===env.API;
+ const fail=()=>new Response(null,{status:403,headers:noCache});
+ if(!origin(env)||request.method!=='POST'||u.search||
+    u.href!==(api?env.API+'/auth/mvprush/continue':origin(env)+'/signin/finish')||
+    request.headers.get('origin')!==(api?origin(env):env.API)||
+    !/^application\/x-www-form-urlencoded(?:;|$)/i.test(request.headers.get('content-type')||'')||
+    Number(request.headers.get('content-length'))>512)return fail();
+ const data=await request.text();
+ if(data.length>512)return fail();
+ const body=new URLSearchParams(data),lang=body.get('lang'),provider=body.get('provider'),code=body.get('code');
+ if(!Object.hasOwn(LANGS,lang)||!providersForGame.includes(provider)||!providers.includes(provider)||!opaque(code))return fail();
+ const back=new Headers({...noCache,location:origin(env)+game(lang)+'#rush-login=unavailable'});
+ const end=()=>new Response(null,{status:303,headers:back});
+ if(api){
+   const binding=body.get('binding');
+   if(!opaque(binding))return fail();
+   const session=await readSessionInfo(env,request);
+   if(!session)return end();
+   const next=randomToken(32);
+   const row=await env.DB.prepare(`UPDATE mvp_game_web_sessions SET digest=?,challenge=?
+     WHERE digest=? AND challenge IS NOT NULL AND provider=? AND community_hash=? AND user_id=? AND expires>?
+     AND EXISTS (SELECT 1 FROM users WHERE id=user_id AND banned=0 AND merged_into IS NULL) RETURNING user_id`)
+     .bind(await receiptHash(next),binding,await receiptHash(code),provider,await communityHash(env,session.raw),session.uid,now()).first();
+   return row?transfer(env,{lang,provider,code:next,retry:'1'}):end();
+ }
+ if(await exchangeWebLogin(env,request,{lang,provider,code},back,providers)){
+   back.set('location',origin(env)+game(lang));
+   return end();
+ }
+ if(body.has('retry')||take(request,flowName))return end();
+ const secret=randomToken(32),binding=await challenge(secret,provider,game(lang));
+ return transfer(env,{lang,provider,code,binding},new Headers({'set-cookie':cookie(flowName,secret,90)}));
 }
 
 export async function exchangeWebLogin(env,request,{code,lang,provider},headers,providers){

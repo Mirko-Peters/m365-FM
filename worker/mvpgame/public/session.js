@@ -1,3 +1,4 @@
+import {requestTimeout} from './browser.js';
 // Web browsers exchange an opaque one-use receipt with the game origin.
 // Existing community sessions and native apps keep the API on api-dub.
 import {installed} from './native.js';
@@ -35,7 +36,7 @@ export function recentLogin(){
 }
 async function redeem(grant){
  const response=await fetch(local,{...endpointOptions(local),method:'POST',credentials:'same-origin',cache:'no-store',
-  headers:{'content-type':'application/json','x-requested-with':'m365'},signal:AbortSignal.timeout(15000),body:JSON.stringify(grant)});
+  headers:{'content-type':'application/json','x-requested-with':'m365'},signal:requestTimeout(15000),body:JSON.stringify(grant)});
  return response.ok&&(await response.json()).ok;
 }
 

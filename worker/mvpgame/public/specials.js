@@ -1,3 +1,4 @@
+import {lastOf} from './browser.js';
 import {links} from './links.js';
 import {roster,agenda} from './program.js';
 export const MIRKO='9b0ca797-db5a-493a-a845-8b9158046cf5';
@@ -42,7 +43,7 @@ export const SPECIALS={
 };
 import {finalBrief} from './format.js';
 export function stageBonus(b,side,f){
- const prev=b.rounds.at(-1),effect=SPEAKERS[f.id]?.effect;
+ const prev=lastOf(b.rounds),effect=SPEAKERS[f.id]?.effect;
  if(f.id===YOUTUBE&&prev?.moves[side]?.pitch)return 3;
  if(f.id===FOLLOW&&prev?.effects?.[side]?.blocked)return 2;
  if(f.id===NETWORK&&prev&&b.teams[side].cards[prev.moves[side].slot].origin)return 2;

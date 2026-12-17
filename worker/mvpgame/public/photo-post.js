@@ -1,3 +1,4 @@
+import {prepareDialog} from './browser.js';
 import {tr,lang,home,localize} from './lang.js';
 import {esc} from './view.js';
 import {icon as I} from './icons.js';
@@ -28,9 +29,9 @@ export async function imagePost(src,revoke){
  const award=url.pathname.includes('/win/');
  const path=url.pathname,asset=path+(award?'':'?v=5');
  const link=site+(award?path.replace(/image\.png$/,''):path.replace('/image/','/card/').replace(/\.png$/,'/'));
- const filename='MVP-Rush-'+(award?'Award':path.split('/').at(-1).slice(0,-4))+'.png';
+ const filename='MVP-Rush-'+(award?'Award':path.split('/').pop().slice(0,-4))+'.png';
  closePost();
- const dialog=document.createElement('dialog');
+ const dialog=prepareDialog(document.createElement('dialog'));
  const native=installed();
  current=dialog;
  dialog.className='image-post';

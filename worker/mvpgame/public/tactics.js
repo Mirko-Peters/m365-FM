@@ -1,3 +1,4 @@
+import {lastOf} from './browser.js';
 import {TOPICS,TACTICS,boostCost,energyLeft,signature,points,duo,sum} from './world.js';
 import {currentLeg,finalBrief} from './format.js';
 import {productExtra} from './products.js';
@@ -91,10 +92,10 @@ export function actionSpent(b,side,id){
 export const expense=(f,m)=>boostCost(f,m.boost||0)+(ACTIONS[m.item]?.cost||0)+(ACTIONS[m.block]?.cost||0);
 export const sameTopic=(action,f)=>!!action&&f.topics.includes(action.topic);
 const different=(f,p)=>!!(p&&f.origin&&p.origin&&f.origin!==p.origin);
-const previous=(b,j)=>b.rounds.length?b.teams[j].cards[b.rounds.at(-1).moves[j].slot]:null;
+const previous=(b,j)=>b.rounds.length?b.teams[j].cards[lastOf(b.rounds).moves[j].slot]:null;
 
 export function itemEffect(b,j,m,op){
- const f=b.teams[j].cards[m.slot],item=ACTIONS[m.item],prev=b.rounds.at(-1),prior=previous(b,j);
+ const f=b.teams[j].cards[m.slot],item=ACTIONS[m.item],prev=lastOf(b.rounds),prior=previous(b,j);
  if(!item)return {value:0,combo:false,refund:0,match:false};
  const match=sameTopic(item,f);
  if(item.family==='hardware')return {value:Number(match),combo:hardwarePower(item,m.tactic)>0,match,refund:0};
@@ -110,7 +111,7 @@ export function itemEffect(b,j,m,op){
  return {value:(item.art===2?2:1)+extra+Number(match),combo:goal,match,refund:item.art===2&&goal?1:0};
 }
 function rawPoints(b,j,m,op){
- const f=b.teams[j].cards[m.slot],team=b.teams[j],last=b.rounds.at(-1),task=b.tasks[b.rounds.length];
+ const f=b.teams[j].cards[m.slot],team=b.teams[j],last=lastOf(b.rounds),task=b.tasks[b.rounds.length];
  const counter=duo(m.tactic,op.tactic),change=different(f,previous(b,j)),knows=k=>f.skills.includes(k);
  const item=itemEffect(b,j,m,op),x=habit(b,j,m,op,energyLeft(b,j)),focus=team.focus;
  const p={...points(f,task,m.boost),taktik:counter?3:0,special:signature(b,j,f),

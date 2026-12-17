@@ -1,3 +1,4 @@
+import {lastOf} from './browser.js';
 import {roleOf,ROLES,studioTake,canPitch} from './meeting.js';
 import {cupButton} from './cup.js';
 import {allianceButton} from './clubs.js';
@@ -52,7 +53,7 @@ export function packScreen({s,db,ui}){
       const drop=p.opened[i];
       const isRare=drop.type==='hero'&&isMvp(drop.id);
       const html=drop.type==='hero'?card(db,s,drop.id):drop.type==='item'?itemCard(s,drop.id):drop.type==='training'?trainingCard(drop.quantity):actionCard(drop.id);
-      return `<div class="draw ${isRare?'rare-drop':''}" style="--delay:${n*115}ms"><span class="pack-unseal"></span>${html}<span class="gain">${I(isRare?'Star':'Check',16,isRare?'fill':'')}${esc(drop.note.startsWith('Upgrade · ')?tr('Upgrade')+' · '+tr('Stufe')+' '+drop.note.split(' ').at(-1):drop.note)}</span></div>`;
+      return `<div class="draw ${isRare?'rare-drop':''}" style="--delay:${n*115}ms"><span class="pack-unseal"></span>${html}<span class="gain">${I(isRare?'Star':'Check',16,isRare?'fill':'')}${esc(drop.note.startsWith('Upgrade · ')?tr('Upgrade')+' · '+tr('Stufe')+' '+drop.note.split(' ').pop():drop.note)}</span></div>`;
     }).join('')}</div>
     <div class="pack-cta">
       ${incoming?btn('open',I('Gift',24)+'<span>Bonusbooster öffnen</span>'+I('ChevronRight'),'btn primary big'):btn('closePack','<span>Zur Firma</span>'+I('ArrowRight',23),'btn primary big')}
@@ -268,7 +269,7 @@ function studioCue(s,b,i,r){
  return `<div class="shoot-cue">${sprite('studio',0)} <strong dir="ltr">Captain Replay</strong> <span>${ready?'Kombi geschafft! Schließe das Duell ab.':'Jetzt mit einer anderen Karte den großen Pitch halten!'}</span></div>`;
 }
 function roundSummary({s,db}){
- const b=s.battle,i=b.side||0,r=b.rounds.at(-1),n=b.rounds.length;
+ const b=s.battle,i=b.side||0,r=lastOf(b.rounds),n=b.rounds.length;
  const won=r.winner===i,tie=r.winner===-1;
  function entry(j){
   const m=r.moves[j], f=b.teams[j].cards[m.slot], mark=TACTICS[m.tactic],p=r.details[j];

@@ -106,7 +106,7 @@ async function setupLineup(root){
     touch=null;
  },{passive:true});
  if('IntersectionObserver' in window){
-  const watch=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;schedule();},{threshold:.08});
+  const watch=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;schedule();},{threshold:.08});
   watch.observe(hand);
  }
  document.addEventListener('visibilitychange',schedule);
