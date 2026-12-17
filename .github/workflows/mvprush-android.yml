@@ -62,7 +62,10 @@ jobs:
             grep -Eiv 'key|auth|token|Bearer|private' "$RUNNER_TEMP/emulator.log" | tail -26 || true
             exit 1
           fi
+          adb shell wm size 720x1600
+          adb shell wm density 300
           adb shell input keyevent 82
+          adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
           adb install app/build/outputs/apk/preview/debug/app-preview-debug.apk
           python3 ../tests/AndroidScreen.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

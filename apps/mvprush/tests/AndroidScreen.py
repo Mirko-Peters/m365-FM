@@ -1,5 +1,6 @@
 """UI smoke test for a new Android emulator. Uses public pages in a signed-out app."""
 import os
+import re
 from pathlib import Path
 import subprocess
 import time
@@ -20,7 +21,8 @@ def check(name, needles, url=None):
     if url:
         cmd.extend(['-a', 'android.intent.action.VIEW', '-d', url])
     call(*cmd)
-    end = time.monotonic() + 75
+    end = time.monotonic() + 55
+    details = 'No UI dump'
     success = False
     while time.monotonic() < end:
         try:
@@ -28,8 +30,24 @@ def check(name, needles, url=None):
                 raise RuntimeError('No game process')
             call('shell', 'uiautomator', 'dump', '/sdcard/rush-screen.xml', timeout=10)
             root = ET.fromstring(call('exec-out', 'cat', '/sdcard/rush-screen.xml'))
+            nodes = list(root.iter('node'))
+            # A freshly provisioned Google emulator can show a launcher warning
+            # while installing its system packages. Only wait for that launcher,
+            # never dismiss a crash or a notification belonging to the game.
+            if any(n.get('package') == 'android' and 'Pixel Launcher' in n.get('text', '') and
+                   'responding' in n.get('text', '') for n in nodes):
+                wait = next((n for n in nodes if n.get('package') == 'android' and
+                             n.get('text') == 'Wait'), None)
+                if wait is not None:
+                    left, top, right, bottom = map(int, re.findall(r'\d+', wait.attrib['bounds']))
+                    call('shell', 'input', 'tap', str((left+right)//2), str((top+bottom)//2))
+                    time.sleep(2)
+                    continue
             labels = ' '.join(n.get('text', '') + ' ' + n.get('content-desc', '')
                               for n in root.iter('node') if n.get('package') == package)
+            details = 'Game nodes %d, label size %d, web views %d' % (
+                sum(n.get('package') == package for n in nodes), len(labels),
+                sum(n.get('class') == 'android.webkit.WebView' for n in nodes))
             if all(word.lower() in labels.lower() for word in needles):
                 success = True
                 break
@@ -38,11 +56,17 @@ def check(name, needles, url=None):
         time.sleep(2)
     (folder / (name + '.png')).write_bytes(call('exec-out', 'screencap', '-p'))
     if not success:
-        raise RuntimeError('Missing labels on ' + name)
+        print('Missing labels on', name, details)
+        return False
     print('OK', name)
+    return True
 
 
-check('01-Login', ('Google', 'LinkedIn', 'GitHub'))
-check('02-Azure', ('Azure',), 'https://mvprush.m365.fm/de/cards/azure/')
-check('03-Captain-Replay', ('Captain Replay',), 'https://mvprush.m365.fm/de/card/special-youtube/')
-check('04-Duell', ('Google', 'LinkedIn', 'GitHub'), 'https://mvprush.m365.fm/de/play/')
+checks = [
+    check('01-Login', ('Google', 'LinkedIn', 'GitHub')),
+    check('02-Azure', ('Azure',), 'https://mvprush.m365.fm/de/cards/azure/'),
+    check('03-Captain-Replay', ('Captain Replay',), 'https://mvprush.m365.fm/de/card/special-youtube/'),
+    check('04-Duell', ('Google', 'LinkedIn', 'GitHub'), 'https://mvprush.m365.fm/de/play/'),
+]
+if not all(checks):
+    raise SystemExit('Not all expected elements were visible')
