@@ -1,6 +1,6 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
-import { origin as gameOrigin, providersForGame, gameLogin } from "../mvpgame/login.js";
+import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin } from "../mvpgame/login.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -116,7 +116,7 @@ const safeReturn = (env, u) => {
   try {
     const x = new URL(u);
     // Keep an allowlisted game locale, never arbitrary callback URLs or parameters.
-    if (gameOrigin(env) && x.origin === gameOrigin(env)) {
+    if (gameOrigin(env) && (x.origin === gameOrigin(env) || x.origin === previousGameOrigin)) {
       const match = x.pathname.match(/^\/(?:(\w{2})\/)?play\/?$/);
       return gameOrigin(env) + (match && isLang(match[1]) ? "/" + match[1] : "") + "/play/";
     }
@@ -667,6 +667,11 @@ const handlers = {
     const url = new URL(request.url), path = url.pathname.replace(/\/+$/, "") || "/";
     try {
       // Game-only host and credential boundary. No access to other community API routes.
+      if (url.origin === previousGameOrigin && gameOrigin(env)) {
+        if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+        // Fixed origin. A double slash is part of the path, never a new host.
+        return Response.redirect(gameOrigin(env) + url.pathname + url.search, 301);
+      }
       if (url.origin === gameOrigin(env)) return await gameSite(env, request, ctx);
       if (url.origin === env.API && path === "/api/mvpgame" && gameOrigin(env)) {
         const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));

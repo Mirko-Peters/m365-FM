@@ -521,7 +521,7 @@ test("KI-Token (MCP) duerfen Anmeldungen weder lesen noch aendern", async () => 
 test("MVP Rush issues a game proof only on a game callback via LinkedIn, GitHub or Google", async (t) => {
   const { db, raw } = await d1();
   t.after(() => raw.close());
-  const game = "https://mvpgame.m365.fm", env = { ...ENV, MVP_GAME_SITE: game, DB: db };
+  const game = "https://mvprush.m365.fm", env = { ...ENV, MVP_GAME_SITE: game, DB: db };
   const { memberSession } = await import("../mvpgame/login.js");
   for (const [target, code] of [[game + "/de/play/", "li-anna"], [game + "/play/", "gh-anna"],
     [game + "/ar/play/", "go-anna"], [RET, "go-anna"], [RET, "ms-anna"]]) {

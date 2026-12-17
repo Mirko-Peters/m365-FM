@@ -10,7 +10,7 @@ import {packScreen,lobby,collection,shop,goals,inboxScreen,field,report,waiting,
 import {dialog} from './dialogs.js';
 import {sound,sparkle} from './effects.js';
 const app=document.getElementById('app'),modal=document.getElementById('modal'),status=document.getElementById('live');
-const api=(location.hostname==='mvpgame.m365.fm'?'https://api-dub.m365.fm':'')+'/api/mvpgame';
+const api=(location.hostname==='mvprush.m365.fm'?'https://api-dub.m365.fm':'')+'/api/mvpgame';
 const getPref=(k,d='')=>{try{return localStorage.getItem('rush-'+k)??d;}catch{return d;}};
 const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
 const initial=new URLSearchParams(location.search).get('topic');

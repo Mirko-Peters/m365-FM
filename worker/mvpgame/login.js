@@ -5,7 +5,8 @@
 import {cookie,readSessionInfo,sign,verify,SESSION_DAYS} from '../src/util.js';
 
 export const providersForGame=Object.freeze(['linkedin','github','google']);
-export const origin=env=>env.MVP_GAME_SITE==='https://mvpgame.m365.fm'?env.MVP_GAME_SITE:'';
+export const previousGameOrigin='https://mvpgame.m365.fm';
+export const origin=env=>env.MVP_GAME_SITE==='https://mvprush.m365.fm'?env.MVP_GAME_SITE:'';
 const proofName='__Host-mvp-login';
 const value=(provider,session)=>'mvp-rush/authorized/v1/'+provider+'/'+session;
 export const clearGameLogin=()=>cookie(proofName,'',0);

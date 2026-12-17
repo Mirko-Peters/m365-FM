@@ -27,7 +27,7 @@ export function signInPage(data,selected){
     <p>Zum Spielen ist eine Anmeldung erforderlich. Deine Sammlung bleibt mit deinem M365.FM-Konto verbunden.</p>
     <div class="entry-links">${allowed.map(k=>{
       const [name,image]=providers[k];
-      return `<a class="login-choice auth-${k}" href="https://api-dub.m365.fm/auth/login/${k}?return=${encodeURIComponent('https://mvpgame.m365.fm'+game(lang))}">
+      return `<a class="login-choice auth-${k}" href="https://api-dub.m365.fm/auth/login/${k}?return=${encodeURIComponent('https://mvprush.m365.fm'+game(lang))}">
         <b aria-hidden="true">${image}</b><span>${esc(tr('Weiter mit {0}',name))}</span>${I('ArrowRight',20,'flip')}</a>`;
     }).join('')||'<p>Die Anmeldung ist nur auf der Live-Seite verfügbar.</p>'}</div>
     <a class="entry-back" href="${home(lang)}">${I('ChevronLeft',17,'flip')}<span>Zurück</span></a>

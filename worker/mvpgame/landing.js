@@ -6,7 +6,7 @@ import {icon as I} from './public/icons.js';
 import {esc,logo,card,foil} from './public/view.js';
 import {SPECIALS,EVENT,NETWORK} from './public/specials.js';
 const locales=Object.keys(LANGS);
-const host='https://mvpgame.m365.fm';
+const host='https://mvprush.m365.fm';
 const site='https://www.m365.fm';
 const region={de:'de_DE',en:'en_US',es:'es_ES',fr:'fr_FR',it:'it_IT',pt:'pt_PT',nl:'nl_NL',pl:'pl_PL',id:'id_ID',ru:'ru_RU',uk:'uk_UA',ar:'ar_SA',he:'he_IL',ja:'ja_JP',ko:'ko_KR'};
 const localized=l=>copy[l]||copy.en;

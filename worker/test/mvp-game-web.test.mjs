@@ -8,7 +8,7 @@ import {copy} from '../mvpgame/landing-copy.js';
 import {gameSite} from '../mvpgame/service.js';
 import {TOPICS} from '../mvpgame/public/world.js';
 
-const site='https://mvpgame.m365.fm';
+const site='https://mvprush.m365.fm';
 const publicDir=new URL('../mvpgame/public/',import.meta.url);
 const file=name=>readFileSync(new URL(name,publicDir));
 const load=(url,options)=>gameSite({MVP_GAME_SITE:site,MVP_FILES:{fetch(req){

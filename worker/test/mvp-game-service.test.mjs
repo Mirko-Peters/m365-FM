@@ -9,7 +9,7 @@ import {topicIds} from '../mvpgame/public/world.js';
 import {NETWORK} from '../mvpgame/public/specials.js';
 import {maintain} from '../mvpgame/service.js';
 
-const site='https://mvpgame.m365.fm',api='https://api-dub.m365.fm',main='https://www.m365.fm';
+const site='https://mvprush.m365.fm',api='https://api-dub.m365.fm',main='https://www.m365.fm';
 const id=n=>n.toString(16).padStart(8,'0')+'-abcd-4567-89ab-0123456789ab';
 const sample=(n=1200)=>({schema:1,found:n,updatedAt:new Date().toISOString(),profiles:Array.from({length:n},(_,i)=>({
  id:id(i),name:i?'Player '+i:'Béate',region:'Test',photo:false,fields:[],topics:[topicIds[i%12]]
@@ -53,7 +53,7 @@ function player({env,request,nextId},uid=nextId()){
 }
 test('Only the game origin can play. No community endpoint is served on the game domain',async t=>{
  const {request,env}=await setup(t);
- for(const origin of [main,'https://mvpgame.m365.fm.example.org','null','']){
+ for(const origin of [main,'https://mvprush.m365.fm.example.org','null','']){
   const r=await request(api+'/api/mvpgame',{headers:{origin}});
   assert.equal(r.status,403);assert.equal(r.headers.get('access-control-allow-origin'),null);
  }
@@ -73,7 +73,7 @@ test('OAuth keeps the current game locale, never accepts a foreign return or a c
  const fixtures=await setup(t),p=player(fixtures);
  const {request}=fixtures;
  assert.deepEqual((await p.call()).providers.sort(),['github','google','linkedin']);
- for(const [target,back] of [[site+'/de/play/',site+'/de/play/'],[site+'/play/?x=1#test',site+'/play/'],
+ for(const [target,back] of [['https://mvpgame.m365.fm/de/play/',site+'/de/play/'],[site+'/de/play/',site+'/de/play/'],[site+'/play/?x=1#test',site+'/play/'],
     [site+'/zz/play/',site+'/play/'],[site+'/other',site+'/play/'],[main+'/de/foo/',main+'/de/foo/'],
     [site+'.example.org/de/play/',main+'/']]){
   const r=await request(api+'/auth/login/google?return='+encodeURIComponent(target));
@@ -304,4 +304,17 @@ test('The workerd portrait relay allows current profiles, detects image bytes an
  response=new Response('too big',{headers:{'content-length':'2300000'}});
  assert.equal((await get()).status,404);
  assert.equal(calls,4);
+});
+
+test('The original host redirects to the same path on MVP Rush without changing the API trust boundary',async t=>{
+ const {request}=await setup(t),previous='https://mvpgame.m365.fm';
+ for(const path of ['/','/de/play/?topic=bi','/ja/','/sitemap.xml','//example.org','/de/challenge/ABC222.AABBCCDDEEFF0011/']){
+  for(const method of ['GET','HEAD']){
+   const r=await request(previous+path,{method});
+   assert.equal(r.status,301);assert.equal(r.headers.get('location'),site+path);
+   assert.equal(new URL(r.headers.get('location')).origin,site);assert.ok(!r.headers.get('set-cookie'));
+  }
+ }
+ assert.equal((await request(previous+'/api/mvpgame',{method:'POST'})).status,405);
+ assert.equal((await request(api+'/api/mvpgame',{headers:{origin:previous}})).status,403);
 });

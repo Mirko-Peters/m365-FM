@@ -1,6 +1,6 @@
 # MVP Rush!
 
-[MVP Rush! auf Deutsch](https://mvpgame.m365.fm/de/) · [Direkt spielen](https://mvpgame.m365.fm/de/play/) · [Alle Sprachen](https://mvpgame.m365.fm/sitemap.xml)
+[MVP Rush! auf Deutsch](https://mvprush.m365.fm/de/) · [Direkt spielen](https://mvprush.m365.fm/de/play/) · [Alle Sprachen](https://mvprush.m365.fm/sitemap.xml)
 
 Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firma. Die Spielwerte und Spezialfähigkeiten sind erfunden und sagen nichts über die Fähigkeiten der dargestellten Personen aus.
 
@@ -25,8 +25,8 @@ Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ z�
 
 **M365Con 2027** hat 92 Speakerkarten in 88 Sessions. Ein Live-Nachweis gilt für genau eine Session und schaltet die Karten aller dort aufgeführten Speaker frei. Mehrere Auftritte derselben Person ergeben eine einzige Speakerkarte. Die Karten sind keine normalen Boosterfunde. Das Eventprogramm vergibt keinen MVP-Status.
 
-* [Marcel Broschk bei der Eröffnung](https://mvpgame.m365.fm/de/play/#session=917909) bringt im letzten Auftrag zwei zusätzliche Punkte. Marcel ist eine eigenständige Eventkarte. Die gemeinsame [Abschlusssession](https://mvpgame.m365.fm/de/play/#session=1105812) zählt für ihn und Mirko Peters.
-* [Mirko, der Vernetzer](https://mvpgame.m365.fm/de/play/#linkedin) hat „Lass uns kurz syncen“. Die Karte erhält zwei Punkte, wenn im vorherigen Auftrag eine Karte aus einem normalen Booster gespielt wurde. Diese Edition ist unabhängig von der Speakerkarte und der normalen MVP-Karte.
+* [Marcel Broschk bei der Eröffnung](https://mvprush.m365.fm/de/play/#session=917909) bringt im letzten Auftrag zwei zusätzliche Punkte. Marcel ist eine eigenständige Eventkarte. Die gemeinsame [Abschlusssession](https://mvprush.m365.fm/de/play/#session=1105812) zählt für ihn und Mirko Peters.
+* [Mirko, der Vernetzer](https://mvprush.m365.fm/de/play/#linkedin) hat „Lass uns kurz syncen“. Die Karte erhält zwei Punkte, wenn im vorherigen Auftrag eine Karte aus einem normalen Booster gespielt wurde. Diese Edition ist unabhängig von der Speakerkarte und der normalen MVP-Karte.
 
 ### Persönliche Kennung
 
