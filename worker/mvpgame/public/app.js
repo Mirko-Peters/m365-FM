@@ -1,3 +1,4 @@
+import {cup,createDraft,changePlan} from './cup.js';
 import {club} from './clubs.js';
 import {choose as battleChoice} from './arena.js';
 import {office,noticeText} from './enterprise.js';
@@ -43,6 +44,7 @@ function notify(text,art){
  toastTimer=setTimeout(()=>status.classList.remove('visible'),3800);
 }
 function apply(next){
+ if(!next.cup&&next.scope===data?.scope)next.cup=data?.cup;
  if(!next.week&&next.scope===data?.scope&&next.state?.alliance?.code===data?.state?.alliance?.code)next.week=data.week;
  if(next.events)next.events.received=Date.now();
  if(!next.events&&next.scope===data?.scope)next.events=data.events;
@@ -68,6 +70,7 @@ function showPage(){
  const state=S();
  if(state.battle)return field(ctx());
  if(state.room)return waiting(ctx());
+ if(ui.nav==='cup'&&state.starter)return cup(ctx());
  if(ui.nav==='alliance'&&state.starter)return club(ctx());
  if(ui.nav==='cards')return collection(ctx());
  if(ui.nav==='office'&&state.starter)return office(ctx());
@@ -128,6 +131,10 @@ function navigate(target){
  if(['items','skills','specials','rack','junk'].includes(target)){ui.tab=target==='skills'?'team':target;ui.only=target==='skills'?'skills':'';target='cards';}
  if(target==='goals'||target==='badges'){ui.goal=target==='badges'?'badges':'projects';target='goals';}
  ui.nav=target;
+ if(target==='cup'&&S().starter&&!S().inbox.length&&!S().report&&!S().pack){
+   data.cup=null;ui.draft=null;
+   queueMicrotask(()=>action('cupSync',{},()=>createDraft(ctx())));
+ }
  draw({top:true});
 }
 async function request(action=null,query='',signal=null){
@@ -230,7 +237,7 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|packs|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value)?value:'';
+const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|packs|cup|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value)?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
  const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
@@ -250,6 +257,10 @@ function resumeChoice(){
 function invite(){
  if(data.loginRequired){draw();return;}
  const group=location.hash.match(/^#team=([A-HJ-NP-Z2-9]{10})$/i);
+ if(location.hash==='#cup'&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
+   history.replaceState(null,'',location.pathname);
+   navigate('cup');return;
+ }
  if((group||location.hash==='#alliance')&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
    ui.teamInvite=group?.[1].toUpperCase()||'';
    history.replaceState(null,'',location.pathname);
@@ -344,6 +355,18 @@ async function handle(a,v,el){
     navigate(v);
     if(v==='alliance'&&ui.nav===v&&(S().alliance||!data.week||Date.now()>=data.week.end*1000)&&!S().inbox.length&&!S().report&&!S().pack)return action('teamSync');
     return;
+  case 'cupSync':return action('cupSync',{},()=>createDraft(ctx()));
+  case 'cupEdit':case 'cupCancel':createDraft(ctx(),a==='cupEdit');draw();return;
+  case 'cupSave':{
+    const {season,stage,version}=data.cup;
+    return action('cupSave',{season,stage,version,moves:ui.draft.moves,confirm:true},()=>{
+      createDraft(ctx());hear('up');notify(tr('Plan gespeichert.'));
+      requestAnimationFrame(()=>app.querySelector('.cup-heading')?.scrollIntoView({block:'center'}));
+    });
+  }
+  case 'cupCollect':return action('cupCollect',{season:v,confirm:true},()=>{
+   createDraft(ctx());hear('win');sparkle('win');
+  });
   case 'teamSync':return action('teamSync');
   case 'teamCollect':return action('teamCollect',{alliance:S().alliance.code,week:data.week.week},()=>{hear('win');sparkle('win');});
   case 'teamLeave':return action('teamLeave',{alliance:S().alliance.code,confirm:true},()=>{ui.teamInvite='';dismiss();});
@@ -571,6 +594,11 @@ async function reportPreview(form){
 }
 document.addEventListener('change',e=>{
  const el=e.target;
+ if(el.dataset.pick&&ui.nav==='cup'&&!busy){
+   const id=el.id;
+   changePlan(ui.draft,el);draw();
+   document.getElementById(id)?.focus({preventScroll:true});return;
+ }
  if(el.id==='order-supplies'){ui.sort=el.value;ui.page=0;draw();}
  if(el.id==='product-group'){ui.group=el.value;filter();}
  if(el.id==='mission-kind'){ui.kind=el.value;filter();}

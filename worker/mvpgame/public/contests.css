@@ -91,3 +91,112 @@
  .mode-title{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){.season-link{transition:none}}
+
+/* The cup uses the same printed team cards and colours as the duel table. */
+.cup-info,.cup-hand,.cup-controls,.cup-prizes,.cup-weeks{display:grid;gap:16px}
+.cup-info{grid-template-columns:1fr 1fr;align-items:start;margin:22px auto}
+.cup-page .pane{min-width:0;padding:clamp(18px,2vw,27px);overflow-wrap:anywhere}
+.cup-page p{color:#c4d2f3;font-weight:700;font-size:15px;line-height:1.45;margin:10px 0}
+.cup-page h2{font:clamp(26px,2.8vw,36px)/1.1 var(--comic);margin:0;letter-spacing:.65px;overflow-wrap:anywhere}
+.cup-page h2 svg,.cup-time svg,.cup-page summary svg,.cup-result-head h2 svg{color:#ffdc54;flex-shrink:0}
+.cup-meta,.cup-meta>b,.cup-rule,.cup-time,.cup-heading,.cup-page h2,.cup-buttons,.cup-submit,.cup-submit b,.contract-head,.plan-check,.plan-check b,.cup-results summary,.cup-result-head,.cup-sides,.cup-totals,.cup-totals>b,.bye-row,.cup-weeks li,.cup-weeks li>span,.cup-prizes li,.cup-saved>div,.cup-page .earned-stamp{display:flex;align-items:center;gap:8px}
+.cup-rule,.cup-meta,.cup-heading,.cup-time,.cup-submit,.cup-result-head,.cup-totals,.cup-weeks li,.cup-prizes li,.cup-results summary,.bye-row,.cup-buttons,.cup-page .earned-stamp{flex-wrap:wrap}
+.cup-meta,.cup-submit,.cup-heading,.cup-weeks li,.cup-results summary,.cup-sides,.bye-row,.cup-result-head{justify-content:space-between}
+.cup-meta{font-size:16px;color:white;gap:10px}
+.cup-rule{background:#ffde52;color:#080c21;font-size:17px;line-height:1.3;font-weight:950;padding:6px 12px;border-radius:7px}
+.cup-time,.cup-weeks{font-weight:850;color:#d6e5ff;font-size:14px}
+.cup-time{margin:14px 0 0}
+.cup-time bdi{color:white}
+.cup-prizes,.cup-weeks{list-style:none;padding:0;gap:6px;margin:14px 0}
+.cup-prizes{grid-template-columns:repeat(2,minmax(0,1fr));font-weight:850;font-size:14px}
+.cup-prizes li,.cup-weeks li{border-radius:8px;padding:7px 10px;background:#09163b}
+.cup-prizes .money{color:#ffdf56;font-size:15px}
+.cup-weeks .cup-rule{background:none;color:inherit;font-size:14px;padding:1px;flex-wrap:nowrap}
+.cup-weeks .now{color:#ffdc56;box-shadow:inset 0 0 0 1px #ffdc56}
+.cup-page summary{cursor:pointer;font-size:16px;font-weight:950;color:#8befff}
+.cup-hand{grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 17px}
+.cup-turn.pane{padding:clamp(13px,1.7vw,22px);background:linear-gradient(160deg,#253f7b,#111f46 62%,#0c193b);border:1px solid #5f77b3}
+.contract-head{justify-content:flex-start;flex-wrap:wrap}
+.contract-head>b{font:28px/1 var(--comic);background:#f8d741;color:#050a23;border:2px solid #05091e;transform:skew(-7deg);padding:3px 12px;border-radius:4px;box-shadow:0 2px 0 #040616}
+.cup-face{width:min(65%,188px);margin:17px auto}
+.cup-face .card-button{width:100%}
+.cup-heading{margin:26px 0 12px}
+.cup-heading:has(.plan-energy){position:sticky;top:5px;z-index:4;pointer-events:none;background:linear-gradient(95deg,#09132ff7,#102044f5);padding:10px 14px;border:1px solid #566fa4;border-radius:12px}
+.plan-energy{display:flex;align-items:center;gap:5px;font-size:17px;color:#ffdf58}
+.plan-energy.over{color:#ff9ab8}
+.cup-controls{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:10px}
+.cup-controls label{display:grid;gap:5px;min-width:0;font-size:14px;font-weight:850;color:#c5d6ff}
+.cup-controls label:not(.pick-tactic,.pick-boost),.plan-check{grid-column:1/-1}
+.cup-controls select{width:100%;min-width:0;font-size:15px;font-weight:850;min-height:40px;padding:6px;border:1px solid #495e96;border-radius:8px;color:white;background:#07142f;text-overflow:ellipsis}
+.cup-controls select:disabled{opacity:1;background:#15375d;color:#8afaff}
+.plan-check{font-size:14px;color:#6cf2dc;font-weight:850}
+.plan-check b{margin-inline-start:auto}
+.plan-check b,.cup-submit b{font-size:18px;color:#ffdc52}
+.cup-saved{font-size:15px;display:grid;gap:9px;font-weight:850}
+.cup-saved>div{padding:8px;background:#0a1637;border-radius:7px}
+.cup-submit.pane{background:#0c1b42f7;border-color:#6e8fc9;box-shadow:0 5px 32px #010413bf;padding:14px 21px}
+.cup-submit small{display:block;font-weight:750;margin-top:4px;color:#c3d4f4}
+.cup-submit.over :is(b,small){color:#ff919f}
+.cup-results{margin:20px 0}
+.cup-results[open]>summary{margin-bottom:16px}
+.cup-result-head,.cup-history summary,.bye-row{gap:12px}
+.cup-history,.bye-row{margin-top:15px;padding-top:15px;border-top:1px solid #84bdff44}
+.cup-history summary,.bye-row{color:#e0ecff;font-weight:800}
+.cup-history summary strong,.bye-row strong{margin-inline-start:auto}
+.advances{color:#5af6c9}
+.eliminated{color:#ff9fbc}
+.cup-sides,.cup-step,.cup-totals{margin-top:14px;font-weight:850}
+.cup-step{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;padding:10px 15px;background:#081739;border-radius:10px}
+.cup-step>div:first-child{grid-column:1/-1;text-align:center}
+.cup-step>div:last-child,.cup-sides>:last-child{text-align:end}
+.cup-step>strong{color:#ffe253;font:24px/1 var(--cond);align-self:center}
+.cup-step small{display:block;color:#b6ccef;margin-top:4px;font-weight:800}
+.cup-step small svg{display:inline-block;vertical-align:middle;margin-inline-end:4px}
+.cup-totals{gap:18px;font-size:15px}
+.cup-totals>b{color:#ffde5e}
+@media(max-width:960px){
+ .cup-info{grid-template-columns:1fr 1fr}
+ .cup-prizes{grid-template-columns:1fr}
+ .cup-hand{gap:9px}
+ .cup-face{width:min(74%,158px)}
+ .cup-submit.pane{padding:11px}
+}
+@media(max-width:800px){
+ .cup-info,.cup-hand{grid-template-columns:1fr}
+ .cup-prizes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cup-turn.pane{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;align-items:center}
+ .contract-head{grid-column:1/-1}
+ .cup-face{width:min(100%,190px);margin:auto}
+ .cup-controls{gap:7px}
+ .cup-controls select{font-size:16px}
+ .cup-results .user-text,.cup-sides>*{max-width:45%}
+ .cup-submit .btn{font-size:19px}
+}
+@media(max-width:560px){
+ .cup-submit.pane{gap:8px}
+ .cup-page .season-main>div{max-width:73%}
+ .cup-page .season-main .headline{font-size:clamp(27px,8.35vw,39px);line-height:1.15;text-wrap:balance}
+ .cup-page .season-main .team-limit,.cup-page .season-main .headline{text-shadow:1px 2px 2px #030820,0 1px 8px #02071f}
+ .cup-heading:has(.plan-energy){padding:8px 10px}
+ .plan-energy{font-size:15px}
+ .cup-page .cup-heading h2{font-size:23px}
+ .cup-submit:not(.over) small{display:none}
+ .cup-submit b{font-size:16px}
+ .cup-submit .btn{padding-inline:10px}
+ .cup-submit .cup-buttons{flex:1;justify-content:end}
+ .cup-submit .cup-buttons:has(.small-link){flex-basis:100%;justify-content:space-between}
+ .cup-rules .cup-prizes{gap:6px}
+ .cup-turn.pane{grid-template-columns:32% minmax(0,1fr);align-items:start;gap:10px}
+ .cup-face{margin:15px auto}
+ .cup-controls label:not(.pick-boost) select{font-size:14px}
+ .cup-controls .pick-tactic select{padding-inline:4px}
+ .cup-step{padding:9px;font-size:14px}
+ .cup-weeks li{font-size:13px}
+ .cup-page .cup-prizes li{padding:7px}
+}
+@media(max-width:380px){
+ .cup-turn.pane{grid-template-columns:1fr}
+ .cup-face{width:48%;margin:6px auto}
+ .cup-submit.pane .cup-buttons{flex-basis:100%;justify-content:center}
+ .cup-submit .btn{flex-grow:1}
+}

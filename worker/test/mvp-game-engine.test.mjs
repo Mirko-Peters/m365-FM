@@ -133,9 +133,9 @@ test('Energy cannot be overspent, moves stay private, tactics form a strict cycl
    for(const key of ['credits','xp'])assert.equal(prizes('room',outcome)[key],3*prizes('cpu',outcome)[key]);
  }
 });
-test('365 unique projects, all possible pairs and triples, 640 unique milestones',()=>{
+test('365 unique projects, all possible pairs and triples, 660 unique milestones',()=>{
  assert.equal(projects.length,365);assert.equal(new Set(projects.map(p=>p.id)).size,365);
- assert.equal(achievements.length,640);assert.equal(new Set(achievements.map(a=>a.id)).size,640);
+ assert.equal(achievements.length,660);assert.equal(new Set(achievements.map(a=>a.id)).size,660);
  for(const [kind,count] of [['pair',66],['triple',220]]){
    const keys=projects.filter(p=>p.kind===kind).map(p=>p.topics.slice().sort().join());
    assert.equal(new Set(keys).size,count);

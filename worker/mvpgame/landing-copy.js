@@ -84,7 +84,9 @@ export const copy = {
     "formatsRelease": "Du bestimmst die Duelllänge",
     "formatsReleaseText": "Wähle 3, 5, 7, 9, 12, 15 oder 18 Aufträge. Vor dem Start siehst du Kosten, Gewinn und Boostergröße. Nach je drei Aufträgen erneuern sich Team, Energie und dauerhafte Karten. Bei einer Einladung bestätigen beide Firmen die Länge.",
     "allianceRelease": "Allianzen und Wochenaufträge",
-    "allianceReleaseText": "Schließe dich mit bis zu sieben anderen Firmen zusammen. Sammelt 18 Punkte und holt euch je 150 Credits ab drei eigenen Punkten. Dazu kommen 40 neue Abzeichen."
+    "allianceReleaseText": "Schließe dich mit bis zu sieben anderen Firmen zusammen. Sammelt 18 Punkte und holt euch je 150 Credits ab drei eigenen Punkten. Dazu kommen 40 neue Abzeichen.",
+    "cupRelease": "Der Monatspokal beginnt",
+    "cupReleaseText": "Plane drei Aufträge gegen andere Firmen. Dein letzter Plan gilt weiter, bis du ihn änderst. Wer verliert, ist für diesen Monat raus. Zum Start warten 20 neue Abzeichen."
   },
   "en": {
     "title": "MVP Rush! The Microsoft MVP card game by M365.FM",
@@ -170,7 +172,9 @@ export const copy = {
     "formatsRelease": "Choose your duel length",
     "formatsReleaseText": "Pick 3, 5, 7, 9, 12, 15 or 18 contracts. Review costs, profit and pack size before you start. Your team, energy and permanent cards refresh every three contracts. Both firms confirm the length of a challenge.",
     "allianceRelease": "Alliances and weekly missions",
-    "allianceReleaseText": "Join up to seven other firms. Reach 18 points together to earn 150 credits each with a personal contribution of three points. Collect 40 new badges."
+    "allianceReleaseText": "Join up to seven other firms. Reach 18 points together to earn 150 credits each with a personal contribution of three points. Collect 40 new badges.",
+    "cupRelease": "The Monthly Cup opens",
+    "cupReleaseText": "Plan three contracts against other firms. Your last plan carries over until you edit it. Lose once and you’re out for the month. Collect 20 new badges."
   },
   "es": {
     "title": "MVP Rush! Juego de cartas de Microsoft MVP de M365.FM",
@@ -256,7 +260,9 @@ export const copy = {
     "formatsRelease": "Elige la duración del duelo",
     "formatsReleaseText": "Elige 3, 5, 7, 9, 12, 15 o 18 contratos. Revisa los costes, la ganancia y el tamaño del sobre. Equipo, energía y cartas permanentes se recuperan cada tres contratos. Ambas empresas confirman la duración.",
     "allianceRelease": "Alianzas y misiones semanales",
-    "allianceReleaseText": "Únete a otras siete empresas como máximo. Sumad 18 puntos y cada empresa que aporte tres recibirá 150 créditos. Hay 40 insignias nuevas."
+    "allianceReleaseText": "Únete a otras siete empresas como máximo. Sumad 18 puntos y cada empresa que aporte tres recibirá 150 créditos. Hay 40 insignias nuevas.",
+    "cupRelease": "Empieza la copa mensual",
+    "cupReleaseText": "Planifica tres encargos contra otras empresas. Tu plan sigue activo hasta que lo cambies. Una derrota te elimina este mes. Hay 20 insignias nuevas."
   },
   "fr": {
     "title": "MVP Rush ! Le jeu de cartes Microsoft MVP de M365.FM",
@@ -342,7 +348,9 @@ export const copy = {
     "formatsRelease": "Choisis la durée du duel",
     "formatsReleaseText": "Choisis 3, 5, 7, 9, 12, 15 ou 18 contrats. Consulte les coûts, le gain et la taille du booster. L’équipe, l’énergie et les cartes permanentes se renouvellent tous les trois contrats. Les deux cabinets confirment la durée.",
     "allianceRelease": "Alliances et missions hebdomadaires",
-    "allianceReleaseText": "Joue avec sept autres entreprises au maximum. Visez 18 points à plusieurs. Chaque membre qui apporte trois points gagne 150 crédits. Découvre 40 nouveaux badges."
+    "allianceReleaseText": "Joue avec sept autres entreprises au maximum. Visez 18 points à plusieurs. Chaque membre qui apporte trois points gagne 150 crédits. Découvre 40 nouveaux badges.",
+    "cupRelease": "La coupe du mois démarre",
+    "cupReleaseText": "Prépare trois contrats face à d’autres entreprises. Ton plan reste en jeu jusqu’à modification. Une défaite t’élimine pour le mois. Découvre 20 nouveaux badges."
   },
   "it": {
     "title": "MVP Rush! Il gioco di carte Microsoft MVP di M365.FM",
@@ -428,7 +436,9 @@ export const copy = {
     "formatsRelease": "Scegli la durata del duello",
     "formatsReleaseText": "Scegli 3, 5, 7, 9, 12, 15 o 18 incarichi. Controlla costi, guadagni e carte nella busta. Squadra, energia e carte permanenti si ripristinano ogni tre incarichi. Entrambe le aziende confermano la durata.",
     "allianceRelease": "Alleanze e missioni settimanali",
-    "allianceReleaseText": "Unisciti a un massimo di sette altre aziende. Raggiungete 18 punti insieme. Chi contribuisce con tre punti riceve 150 crediti. Ci sono 40 nuovi distintivi."
+    "allianceReleaseText": "Unisciti a un massimo di sette altre aziende. Raggiungete 18 punti insieme. Chi contribuisce con tre punti riceve 150 crediti. Ci sono 40 nuovi distintivi.",
+    "cupRelease": "Inizia la coppa mensile",
+    "cupReleaseText": "Pianifica tre incarichi contro altre aziende. Il piano vale finché non lo modifichi. Una sconfitta ti elimina per il mese. Raccogli 20 nuovi distintivi."
   },
   "pt": {
     "title": "MVP Rush! O jogo de cartas Microsoft MVP da M365.FM",
@@ -514,7 +524,9 @@ export const copy = {
     "formatsRelease": "Escolha a duração do duelo",
     "formatsReleaseText": "Escolha 3, 5, 7, 9, 12, 15 ou 18 contratos. Confira custos, lucro e tamanho do pacote. Equipe, energia e cartas permanentes se renovam a cada três contratos. As duas empresas confirmam a duração.",
     "allianceRelease": "Alianças e missões semanais",
-    "allianceReleaseText": "Junte-se a até sete outras empresas e somem 18 pontos. Quem contribuir com três pontos ganha 150 créditos. Colecione 40 novos emblemas."
+    "allianceReleaseText": "Junte-se a até sete outras empresas e somem 18 pontos. Quem contribuir com três pontos ganha 150 créditos. Colecione 40 novos emblemas.",
+    "cupRelease": "Começa a copa mensal",
+    "cupReleaseText": "Planeje três contratos contra outras empresas. Seu último plano vale até você mudar. Uma derrota encerra sua participação no mês. Há 20 novos emblemas."
   },
   "nl": {
     "title": "MVP Rush! Het Microsoft MVP-kaartspel van M365.FM",
@@ -600,7 +612,9 @@ export const copy = {
     "formatsRelease": "Kies de duur van je duel",
     "formatsReleaseText": "Kies 3, 5, 7, 9, 12, 15 of 18 opdrachten. Bekijk kosten, winst en boostergrootte vooraf. Team, energie en vaste kaarten worden na elke drie opdrachten vernieuwd. Beide bureaus bevestigen de duur.",
     "allianceRelease": "Allianties en weekopdrachten",
-    "allianceReleaseText": "Werk samen met tot zeven andere bedrijven. Haal samen 18 punten. Iedereen die drie punten bijdraagt, krijgt 150 credits. Verzamel 40 nieuwe badges."
+    "allianceReleaseText": "Werk samen met tot zeven andere bedrijven. Haal samen 18 punten. Iedereen die drie punten bijdraagt, krijgt 150 credits. Verzamel 40 nieuwe badges.",
+    "cupRelease": "De maandbeker begint",
+    "cupReleaseText": "Plan drie opdrachten tegen andere bedrijven. Je plan blijft staan tot je het wijzigt. Eén keer verliezen en je ligt er deze maand uit. Verzamel 20 nieuwe badges."
   },
   "pl": {
     "title": "MVP Rush! Gra karciana Microsoft MVP od M365.FM",
@@ -686,7 +700,9 @@ export const copy = {
     "formatsRelease": "Wybierz długość pojedynku",
     "formatsReleaseText": "Wybierz 3, 5, 7, 9, 12, 15 lub 18 zleceń. Zobacz koszty, zysk i rozmiar pakietu. Co trzy zlecenia odnawiają się drużyna, energia i karty stałe. Obie firmy potwierdzają długość.",
     "allianceRelease": "Sojusze i misje tygodniowe",
-    "allianceReleaseText": "Połącz siły z maksymalnie siedmioma innymi firmami. Zdobądźcie razem 18 punktów. Za wkład trzech punktów otrzymasz 150 kredytów. Zbierz 40 nowych odznak."
+    "allianceReleaseText": "Połącz siły z maksymalnie siedmioma innymi firmami. Zdobądźcie razem 18 punktów. Za wkład trzech punktów otrzymasz 150 kredytów. Zbierz 40 nowych odznak.",
+    "cupRelease": "Startuje puchar miesiąca",
+    "cupReleaseText": "Zaplanuj trzy zlecenia przeciw innym firmom. Plan obowiązuje do zmiany. Po jednej porażce odpadasz na ten miesiąc. Zbierz 20 nowych odznak."
   },
   "id": {
     "title": "MVP Rush! Gim kartu Microsoft MVP dari M365.FM",
@@ -772,7 +788,9 @@ export const copy = {
     "formatsRelease": "Pilih durasi duel",
     "formatsReleaseText": "Pilih 3, 5, 7, 9, 12, 15 atau 18 tugas. Lihat biaya, keuntungan, dan ukuran booster sebelum mulai. Tim, energi, dan kartu permanen pulih setiap tiga tugas. Kedua firma menyetujui durasi.",
     "allianceRelease": "Aliansi dan misi mingguan",
-    "allianceReleaseText": "Bergabunglah dengan hingga tujuh perusahaan lain. Kumpulkan 18 poin bersama. Setiap penyumbang tiga poin mendapat 150 kredit. Koleksi 40 lencana baru."
+    "allianceReleaseText": "Bergabunglah dengan hingga tujuh perusahaan lain. Kumpulkan 18 poin bersama. Setiap penyumbang tiga poin mendapat 150 kredit. Koleksi 40 lencana baru.",
+    "cupRelease": "Piala bulanan dimulai",
+    "cupReleaseText": "Rencanakan tiga kontrak melawan perusahaan lain. Rencanamu berlaku sampai kamu mengubahnya. Sekali kalah, kamu gugur bulan ini. Koleksi 20 lencana baru."
   },
   "ru": {
     "title": "MVP Rush! Карточная игра о Microsoft MVP от M365.FM",
@@ -858,7 +876,9 @@ export const copy = {
     "formatsRelease": "Выбери длину дуэли",
     "formatsReleaseText": "Выбери 3, 5, 7, 9, 12, 15 или 18 заданий. Затраты, прибыль и размер бустера видны заранее. Каждые три задания команда, энергия и постоянные карты восстанавливаются. Обе компании подтверждают длину дуэли.",
     "allianceRelease": "Альянсы и задания недели",
-    "allianceReleaseText": "Объединитесь с семью другими компаниями или меньшей группой. Наберите 18 очков вместе. Каждый участник с вкладом от трёх очков получит 150 кредитов. Соберите 40 новых значков."
+    "allianceReleaseText": "Объединитесь с семью другими компаниями или меньшей группой. Наберите 18 очков вместе. Каждый участник с вкладом от трёх очков получит 150 кредитов. Соберите 40 новых значков.",
+    "cupRelease": "Стартует кубок месяца",
+    "cupReleaseText": "Спланируйте три заказа против других компаний. Последний план действует до изменения. Одно поражение завершит участие в этом месяце. Соберите 20 новых значков."
   },
   "uk": {
     "title": "MVP Rush! Карткова гра про Microsoft MVP від M365.FM",
@@ -944,7 +964,9 @@ export const copy = {
     "formatsRelease": "Обери довжину дуелі",
     "formatsReleaseText": "Обери 3, 5, 7, 9, 12, 15 чи 18 завдань. Витрати, прибуток і розмір бустера видно заздалегідь. Кожні три завдання команда, енергія та постійні карти відновлюються. Обидві компанії підтверджують довжину.",
     "allianceRelease": "Альянси й завдання тижня",
-    "allianceReleaseText": "Об’єднайтеся з іншими компаніями, до восьми разом. Наберіть 18 очок. За внесок від трьох очок кожен отримає 150 кредитів. Зберіть 40 нових відзнак."
+    "allianceReleaseText": "Об’єднайтеся з іншими компаніями, до восьми разом. Наберіть 18 очок. За внесок від трьох очок кожен отримає 150 кредитів. Зберіть 40 нових відзнак.",
+    "cupRelease": "Стартує кубок місяця",
+    "cupReleaseText": "Сплануйте три замовлення проти інших компаній. Останній план діє до зміни. Одна поразка завершує участь цього місяця. Зберіть 20 нових відзнак."
   },
   "ar": {
     "title": "MVP Rush! لعبة بطاقات Microsoft MVP من M365.FM",
@@ -1030,7 +1052,9 @@ export const copy = {
     "formatsRelease": "اختر مدة المبارزة",
     "formatsReleaseText": "اختر 3 أو 5 أو 7 أو 9 أو 12 أو 15 أو 18 مهمة. راجع التكلفة والربح وحجم الحزمة أولًا. يتجدد الفريق والطاقة والبطاقات الدائمة كل ثلاث مهام. تؤكد الشركتان المدة.",
     "allianceRelease": "التحالفات والمهام الأسبوعية",
-    "allianceReleaseText": "انضم إلى سبع شركات أخرى على الأكثر. اجمعوا 18 نقطة معًا ليحصل كل من ساهم بثلاث نقاط على 150 رصيدًا. اجمع 40 شارة جديدة."
+    "allianceReleaseText": "انضم إلى سبع شركات أخرى على الأكثر. اجمعوا 18 نقطة معًا ليحصل كل من ساهم بثلاث نقاط على 150 رصيدًا. اجمع 40 شارة جديدة.",
+    "cupRelease": "انطلاق كأس الشهر",
+    "cupReleaseText": "خطط لثلاثة عقود ضد شركات أخرى. تستمر خطتك حتى تغيرها. خسارة واحدة تنهي مشاركتك هذا الشهر. اجمع 20 شارة جديدة."
   },
   "he": {
     "title": "MVP Rush! משחק הקלפים של Microsoft MVP מבית M365.FM",
@@ -1116,7 +1140,9 @@ export const copy = {
     "formatsRelease": "בחרו את אורך הדו־קרב",
     "formatsReleaseText": "בחרו 3, 5, 7, 9, 12, 15 או 18 משימות. המחיר, הרווח וגודל החבילה גלויים מראש. בכל שלוש משימות מתחדשים הצוות, האנרגיה והקלפים הקבועים. שתי החברות מאשרות את האורך.",
     "allianceRelease": "בריתות ומשימות שבועיות",
-    "allianceReleaseText": "הצטרפו לעד שבע חברות נוספות וצברו יחד 18 נקודות. כל חברה שתתרום שלוש נקודות תקבל 150 קרדיטים. אספו 40 תגים חדשים."
+    "allianceReleaseText": "הצטרפו לעד שבע חברות נוספות וצברו יחד 18 נקודות. כל חברה שתתרום שלוש נקודות תקבל 150 קרדיטים. אספו 40 תגים חדשים.",
+    "cupRelease": "הגביע החודשי מתחיל",
+    "cupReleaseText": "תכננו שלושה חוזים מול חברות אחרות. התוכנית האחרונה נשמרת עד שתשנו אותה. הפסד אחד מסיים את השתתפותכם החודש. אספו 20 תגים חדשים."
   },
   "ja": {
     "title": "MVP Rush! M365.FM の Microsoft MVP カードゲーム",
@@ -1202,7 +1228,9 @@ export const copy = {
     "formatsRelease": "デュエルの長さを選択",
     "formatsReleaseText": "依頼は3、5、7、9、12、15、18件から選択。費用、利益、パック枚数を事前に確認できます。依頼3件ごとにチーム、エネルギー、永続カードが回復。対人戦では両社が依頼数を確認します。",
     "allianceRelease": "同盟と週間ミッション",
-    "allianceReleaseText": "ほかの最大7社と組んで合計18ポイントを目指そう。3ポイント以上貢献した各社は150クレジットを受け取れます。新しいバッジは40種類。"
+    "allianceReleaseText": "ほかの最大7社と組んで合計18ポイントを目指そう。3ポイント以上貢献した各社は150クレジットを受け取れます。新しいバッジは40種類。",
+    "cupRelease": "月間カップ開幕",
+    "cupReleaseText": "ほかの会社を相手に3案件の作戦を立てよう。変更するまで前回の作戦を引き継ぎます。一度負けると今月は敗退です。新しいバッジは20種類。"
   },
   "ko": {
     "title": "MVP Rush! M365.FM의 Microsoft MVP 카드 게임",
@@ -1288,6 +1316,8 @@ export const copy = {
     "formatsRelease": "결투 길이 선택",
     "formatsReleaseText": "의뢰를 3, 5, 7, 9, 12, 15, 18건 중에서 고르세요. 비용과 수익, 팩 크기를 미리 확인하세요. 3건마다 팀과 에너지, 영구 카드가 회복돼요. 두 회사가 길이를 확인해야 해요.",
     "allianceRelease": "동맹과 주간 미션",
-    "allianceReleaseText": "최대 7개의 다른 회사와 함께 18점을 모으세요. 3점 이상 기여한 회사마다 150크레딧을 받습니다. 새 배지 40개도 모아 보세요."
+    "allianceReleaseText": "최대 7개의 다른 회사와 함께 18점을 모으세요. 3점 이상 기여한 회사마다 150크레딧을 받습니다. 새 배지 40개도 모아 보세요.",
+    "cupRelease": "월간 컵 개막",
+    "cupReleaseText": "다른 회사와 겨룰 의뢰 3건을 계획하세요. 바꾸기 전까지 직전 계획이 유지됩니다. 한 번 지면 이번 달은 탈락입니다. 새 배지 20개를 모아 보세요."
   }
 };

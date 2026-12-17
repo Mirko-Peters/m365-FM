@@ -1,3 +1,4 @@
+import {cupButton} from './cup.js';
 import {allianceButton} from './clubs.js';
 import {finished,prizeCount} from './format.js';
 import {packShop} from './shop-packs.js';
@@ -103,7 +104,7 @@ export function lobby({s,db,data}){
        ${nextProject?btn('nav','<span><b>Großprojekte</b><small>'+Object.keys(s.projects).length+' / '+projects.length+'</small></span>'+I('ArrowRight',20),'project-link','goals'):''}
      </aside>
    </div>
-   <div class="seasons">${allianceButton(s,data?.week)}</div>
+   <div class="seasons">${allianceButton(s,data?.week)}${cupButton(data?.cup)}</div>
    <p class="muted-copy tip">${I('Lightbulb',17)} <span>${countReady?'Pfeil an der Karte? Im Talentbaum wartet ein Punkt.':'Tippe auf eine Karte für Talente, Produkte und Training.'}</span></p>
   </section>`;
 }

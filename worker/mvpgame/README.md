@@ -31,7 +31,17 @@ Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ z�
 
 Mit dem Einladungscode oder dem persönlichen Link können sich zwei bis acht Firmen zusammenschließen. In der Allianz sind Firmenname und Punktestand sichtbar. Jede Woche wechselt das Thema am Montag um 00 Uhr UTC. Im abgeschlossenen Duell zählt jeder Auftrag einen Punkt. Ein passendes Fachgebiet und ein menschliches Gegenüber bringen je einen weiteren Punkt. Eine Firma kann höchstens zwölf Punkte pro Woche beisteuern. Ab insgesamt 18 Punkten kann jede Firma mit mindestens drei eigenen Punkten bis zum Wochenwechsel einmal 150 Credits abholen. Ein Austritt lässt erspielte Punkte im Team. Nach einem Beitrag ist ein Teamwechsel erst in der Folgewoche möglich.
 
-Unter **Erfolge** gibt es nun 640 Abzeichen. Langstreckenduelle, Siege in 18 Runden, Eventkarten, Allianzprämien, Teampunkte und Mirko mit Red Bull haben eigene Serien.
+Unter **Erfolge** gibt es 660 Abzeichen. Langstreckenduelle, Siege in 18 Runden, Eventkarten, Allianzprämien, Teampunkte, Mirko mit Red Bull und der Monatspokal haben eigene Serien.
+
+### [Monatspokal](https://mvprush.m365.fm/de/play/#cup)
+
+Die Teilnahme ist kostenlos und auf 256 Firmen pro Monat begrenzt. Die erste Anmeldung endet am 22. Dezember 2026 um 06 Uhr UTC, ab Januar am 8. jedes Monats um 06 Uhr UTC. Die erste Dezemberaufgabe schreibt Qualität vor. Im Januar beginnt der Pokal mit Azure. Jede Runde wechselt zwischen einer festgelegten Taktik und drei Aufträgen eines einzigen Fachgebiets. Die Termine verteilen sich nach der Auslosung bis zum Monatsletzten um 06 Uhr UTC.
+
+Plane drei verschiedene eigene Karten in der gewünschten Reihenfolge. Das Spiel übernimmt beim Speichern Produkte, Talente, Büro- und Eventboni. Die gewählte Liga begrenzt die Stufen der Karten und Produkte auf maximal 3. Du kannst insgesamt fünf Energiepunkte verplanen. Dauerhafte Items und Blocks kannst du je einmal einbauen. Jeder neu gespeicherte Plan ersetzt den vorigen. Er bleibt ohne weitere Eingabe in Kraft, auch wenn du das Team in der Sammlung später änderst. Eine vorgeschriebene Taktik gilt nur in ihrer Runde.
+
+Eine Niederlage beendet die Teilnahme für diesen Monat. Es gibt keine Computergegner. Weniger als zwei Anmeldungen ergeben keinen Wettbewerb. Die erste Runde kann Freilose haben. Es zählen gewonnene Aufträge, dann Gesamtstärke, dann Restenergie und zuletzt das bei der Anmeldung zufällig gezogene Los. Vor der Auswertung sind alle Züge privat. Danach sehen beide Firmen die Namen der beteiligten Firmen und die gespielten Karten. Beim Löschen des Spielstands verfällt die Teilnahme ohne erneuten Einstieg.
+
+Du bekommst 60 Credits pro gespieltem Duell, zusätzlich 90 pro Sieg und einmalig 500 für Platz zwei oder 1.200 für den Pokalsieg. Freilose zählen weder als Duell noch als Sieg. Die Prämie und die zugehörigen Pokalabzeichen kannst du nach dem Ausscheiden oder Finale bis zum Ende des Folgemonats abholen. Die vorhandene tägliche Wartung und der Aufruf der Pokalseite werten fällige Runden aus. Beide nutzen dieselbe Sperre pro Runde.
 
 ### [Shop](https://mvprush.m365.fm/de/play/#packs)
 
@@ -123,7 +133,7 @@ Unter **Konto** lassen sich Zugmeldungen und der Tagesbonus getrennt aktivieren.
 
 ## Veröffentlichung und Tests
 
-Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql`, `0064_mvp_rush_events.sql` und `0065_mvp_rush_alliance.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
+Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql`, `0064_mvp_rush_events.sql`, `0065_mvp_rush_alliance.sql` und `0066_mvp_rush_tournament.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
 
 Ab `worker/` mit Node 24 und installierten Abhängigkeiten ausführen
 

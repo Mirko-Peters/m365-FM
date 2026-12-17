@@ -204,10 +204,11 @@ export function dialog(ctx,m){
     ${ability(f.id)}${f.skills.map(k=>'<div class="node active">'+SKILLS.find(x=>x.id===k).text+'</div>').join('')}</div>`);
  }
  case 'leave':return shell('Duell verlassen?',`<p>Beim Abbruch nach dem Start verlierst du Vorbereitung und Einsatz. Ein wartender Raum wird vollständig erstattet.</p><p>Gespielte Einwegkarten bleiben verbraucht.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
- case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><p>Bereits abgeholte Eventprämien kannst du nicht erneut erhalten.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
+ case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><p>Du scheidest aus dem laufenden Monatspokal aus.</p><p>Bereits abgeholte Eventprämien kannst du nicht erneut erhalten.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
  case 'privacy':return shell('Datenschutz',`<div class="rules">
    <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Zwei geschützte Cookies bestätigen deine M365.FM-Sitzung und die Anmeldung im Spiel.</p>
    <p>Mit Login wird die Sammlung mit deinem M365.FM-Konto verknüpft. Im Privatduell sieht die andere Firma deinen Firmennamen und dein Team. Abgeschlossene Räume verfallen nach sieben Tagen.</p>
+   <p>Im Monatspokal sieht dein Gegenüber nach der Auswertung deinen Firmennamen und deine Züge. Wir speichern die Turnierdaten bis zum Ende des Folgemonats.</p>
    <p>In deiner Allianz sehen die Mitglieder deinen Firmennamen und deinen Beitrag. Die Wochenpunkte werden bis zum Ende der Folgewoche gespeichert.</p>
    <p>Die Sonderkartenprüfung speichert eine persönliche Kennung und die Bestätigung. Beim freiwilligen Session-Abgleich verwenden wir die bestätigte E-Mail und speichern geschützte Prüfsummen für bis zu 180 Tage nach der Session. Das Spiel liest weder Chats noch Kontaktlisten. Den Spielstand kannst du im Konto löschen.</p>
    <p>Für Eventkarten speichern wir den Aufruf aus dem Spiel oder einen geschützten Anmeldenachweis. Der Nachweis zur M365Con verfällt nach der Aktion. Ein Einlösevermerk bleibt bis zur Kontolöschung.</p>

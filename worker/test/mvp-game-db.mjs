@@ -25,6 +25,8 @@ export function gameDb(path=':memory:',full=false) {
   raw.exec(events);raw.exec(events);
   const team=readFileSync(new URL('../migrations/0065_mvp_rush_alliance.sql',import.meta.url),'utf8');
   raw.exec(team);raw.exec(team);
+  const cup=readFileSync(new URL('../migrations/0066_mvp_rush_tournament.sql',import.meta.url),'utf8');
+  raw.exec(cup);raw.exec(cup);
   return {raw,prepare(sql){
     const stmt=raw.prepare(sql);
     let args=[];

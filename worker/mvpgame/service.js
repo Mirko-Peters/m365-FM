@@ -1,6 +1,7 @@
 // D1 ownership and optimistic version checks. All outcomes, rewards, draws
 // and private moves are decided here, never accepted from a browser.
 import {act,check,displayBattle,displayState,fresh,upgradeState,RuleError} from './engine.js';
+import {cupActions,cupAction,maintainCup,withdrawCups} from './tournament.js';
 import {allianceActions,allianceInfo,allianceAction,cleanupAlliance,saveResult} from './alliance.js';
 import {eventActions,eventAction,eventInfo,visit,cleanupEvents} from './events.js';
 import {awardDay} from './public/firm.js';
@@ -62,8 +63,10 @@ function view(u,r,db,providers){
     else{live.token=room.token;live.length=room.length||3;live.stake=room.stake||0;live.league=room.host.league||1;}
   }
   const ids=new Set([...Object.keys(s.cards),s.wish?.id]);
+  for(const season of [u.cup,u.cup?.previous])for(const match of season?.history||[])
+    for(const round of match.rounds||[])for(const move of round.moves)ids.add(move.id);
   for(const t of s.battle?.teams||[])for(const c of t.cards)ids.add(c.id);
-  return {state:s,week:u.week,events:u.events,visit:u.visit,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
+  return {state:s,cup:u.cup,week:u.week,events:u.events,visit:u.visit,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
     unavailable:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]).map(p=>p.id),
     noPhoto:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]?.photo).map(p=>p.id),
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
@@ -150,6 +153,7 @@ export async function playAPI(env,request,providers,ctx){
           }
         }
         if(u.rev){
+          batch.push(withdrawCups(d,u));
           batch.push(d.prepare(`UPDATE mvp_game_rooms SET data=json_set(data,
               CASE WHEN host=? THEN '$.teams[0].name' ELSE '$.teams[1].name' END,'Gast Consulting',
               CASE WHEN host=? THEN '$.teams[0].emblem' ELSE '$.teams[1].emblem' END,NULL)
@@ -164,7 +168,10 @@ export async function playAPI(env,request,providers,ctx){
         }
         return send({reset:true});
       }
-      if(allianceActions.includes(action.type)){
+      if(cupActions.includes(action.type)){
+        u.cup=await cupAction(d,u,action,db);
+      }
+      else if(allianceActions.includes(action.type)){
         await allianceAction(d,u,action);
       }
       else if(eventActions.includes(action.type)){
@@ -297,6 +304,7 @@ export async function maintain(env){
   const time=seconds();
   await closeExpired(env.DB,time);
   await prunePush(env.DB,time);
+  await maintainCup(env.DB,time);
   if(subscriptionKey(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
   await env.DB.batch([
     ...cleanupEvents(env.DB,time),

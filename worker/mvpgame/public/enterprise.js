@@ -132,7 +132,7 @@ export function ledger(p){
  </div>`;
 }
 
-const reasons={alliance:'Wochenauftrag',item:'Item',block:'Block','event-treff':'MVP-Treff','event-con27':'M365Con 2027',daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
+const reasons={cup:'Monatspokal',alliance:'Wochenauftrag',item:'Item',block:'Block','event-treff':'MVP-Treff','event-con27':'M365Con 2027',daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
  shop:'Shop',office:'Büro',prep:'Vorbereitung',stake:'Einsatz',pot:'Topf',wage:'Honorare',refund:'Rückerstattung'};
 export const noticeText={cancel:'Raum geschlossen',forfeit:'Duell kampflos gewonnen',left:'Duell abgebrochen',expired:'Duell abgelaufen'};
 function cashbook(s){

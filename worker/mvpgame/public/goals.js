@@ -158,7 +158,11 @@ for(const [category,key,name,n,art,tip] of [
  ['special','cooperation','Gemeinsame Sache',[1,2,4,8,12,20,36,52],6,'Abgeholte Allianzprämien'],
  ['special','effort','Teamgeist',[3,6,12,24,60,120,300,600],8,'Punkte für die Allianz'],
  ['special','redbull','Dosenpfand',[1,3,7,15,30,60],10,'Red Bull mit Mirko kombiniert'],
- ['special','keeps','Erinnerungsstücke',[1,2],11,'Gesammelte Eventkarten']
+ ['special','keeps','Erinnerungsstücke',[1,2],11,'Gesammelte Eventkarten'],
+ ['duels','cups','Pokalfieber',[1,3,6,12,24],1,'Monatspokale mit abgeholter Prämie'],
+ ['duels','cupWins','K.-o.-Profi',[1,3,5,10,20,40,80],2,'Gewonnene Pokalduelle'],
+ ['duels','finals','Finalist',[1,3,6,12],5,'Erreichte Endspiele'],
+ ['duels','titles','Pokalsieger',[1,2,5,10],11,'Gewonnene Monatspokale']
 ])ladder(category,key,name,n,art,tip);
 export function recordMilestones(s,b,side,won){
  const add=key=>s.stats[key]=(s.stats[key]||0)+1;
