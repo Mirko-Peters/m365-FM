@@ -118,7 +118,7 @@ async function challenge(env,r,t,page){
  const open=!!(details&&details.token===token&&!details.rounds);
  const url=inviteURL(r,l);
  const title=t(open?'Spiel gegen mich!':'Dieser Raum wurde geschlossen.')+' · MVP Rush!';
- const description=open?t('Spiel gegen mich in MVP Rush! Drei Aufträge, zwei Firmen. Wer gewinnt den Pitch?'):copy[l].meta;
+ const description=open?t('Spiel gegen mich in MVP Rush! {0} Aufträge, zwei Firmen. Wer gewinnt den Pitch?').replace('{0}',details.length||3):copy[l].meta;
  const href=game(l)+(open?'#join='+code+'.'+token:'');
  const main=`<div class="public-print public-challenge"><div class="exhibit"><img width="720" height="720" src="/art/splash.webp" alt=""></div>
    <article><span class="sticker">${I('Swords',18)} MVP Rush!</span>

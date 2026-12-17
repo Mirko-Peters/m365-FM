@@ -7,6 +7,7 @@ import {GEAR,GEAR_EFFECTS} from './products.js';
 import {btn,ib,esc,portrait,card,tag,title} from './view.js';
 import {actionCard} from './arsenal.js';
 import {salary} from './firm.js';
+import {legStart} from './format.js';
 const nrg=(n,max=5)=>`<span class="energy-gauge" dir="ltr">${I('Zap',17,'fill')}${Array.from({length:max},(_,i)=>`<i class="${i<n?'lit':''}"></i>`).join('')} <b>${n} / ${max}</b></span>`;
 const label=x=>esc(tr(x));
 export function choose(b,ui){
@@ -96,21 +97,21 @@ function actions(ctx,b,i){
 }
 export function arena(ctx,scoreboard,project){
  const b=ctx.s.battle,i=b.side,t=b.tasks[b.rounds.length];
- const hero=b.phase==='hero';
+ const hero=b.phase==='hero',start=legStart(b);
  return `<section class="page battle phase-${b.phase}">
     <div class="round-top">${ib('leave','X','Duell verlassen','round-mini')}${scoreboard}${ib('duelHelp','CircleHelp','Spielregeln','round-mini')}</div>
     <div class="banner contract boss-${(b.art+b.rounds.length)%3}">
      <div class="banner-ink"></div>
-     <div class="brief"><div class="contract-info"><span class="sticker"><span>Auftrag</span> <bdi dir="ltr">${b.rounds.length+1} / 3</bdi></span>${tag(t,tr(T[t].name)+' +3')}</div>
+     <div class="brief"><div class="contract-info"><span class="sticker"><span>Auftrag</span> <bdi dir="ltr">${b.rounds.length+1} / ${b.tasks.length}</bdi></span>${tag(t,tr(T[t].name)+' +3')}</div>
       ${title(T[t].job)}${hero?`<p>${definition(t)}</p>`:''}
      </div>
     </div>
     <div class="next-tasks"><span>${I('CalendarClock',16)} <span>Aufträge</span></span>
-      ${b.tasks.map((t,n)=>`<span class="${n===b.rounds.length?'is-next':n<b.rounds.length?'past':''}"><b>${n+1}</b>${T[t].name}</span>`).join('')}
+      ${b.tasks.slice(start,start+3).map((t,n)=>`<span class="${start+n===b.rounds.length?'is-next':start+n<b.rounds.length?'past':''}"><b>${start+n+1}</b>${T[t].name}</span>`).join('')}
     </div>
     ${phaseLine(b,i)}
     ${b.locked?`<aside class="pane console wait-move">${I('CheckCheck',48)}<h3>Zug gespeichert</h3><p class="loading">Warte auf den Gegenzug …</p></aside>`:hero?crewHand(ctx,b,i,t,project):actions(ctx,b,i)}
-    <p class="tip muted-copy">${I('Lightbulb',16)} <span>${hero?'Du teilst deine Energie auf drei Aufträge auf.':'Jede Aktionskarte kannst du einmal pro Duell einsetzen.'}</span></p>
+    <p class="tip muted-copy">${I('Lightbulb',16)} <span>${b.tasks.length>3?'Nach je drei Aufträgen sind Team, Energie und dauerhafte Karten wieder einsatzbereit.':hero?'Du teilst deine Energie auf drei Aufträge auf.':'Jede Aktionskarte kannst du einmal pro Duell einsetzen.'}</span></p>
    </section>`;
 }
 export function breakdown(r,j,f){

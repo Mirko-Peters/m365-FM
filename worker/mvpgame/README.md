@@ -7,25 +7,31 @@ Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firm
 ## Die ersten fünf Minuten
 
 1. Melde dich über LinkedIn, GitHub oder Google an. Wähle einen von zwölf Themenboostern. Von den acht Karten ist ein Microsoft MVP garantiert. Zwei Spezialisten, ein Produkt, ein Training und drei Aktionen ergänzen das Team. Der zweite Booster ist kostenlos und hat ein anderes, zufälliges Thema.
-2. Stell vier Karten auf und bestücke die beiden Ablagen mit Items und Blocks. Für die drei Aufträge kannst du jede Teamkarte einmal einsetzen. Einzelne Fähigkeiten wie „Bin wieder da!“ erlauben einen zweiten Einsatz. Du hast für das ganze Duell fünf Energiepunkte.
-3. In jedem Auftrag wählst du zuerst eine Teamkarte und eine Taktik. Tempo schlägt Planung, Planung schlägt Qualität und Qualität schlägt Tempo. Ein erfolgreicher Konter gibt drei Punkte, das passende Fachgebiet ebenfalls. Danach spielst du ein Item oder passt und setzt bis zu drei Boostpunkte. Zum Schluss kannst du blocken oder passen. Die gespielten Aktionskarten bleiben in deiner Sammlung.
+2. Stell vier Karten auf und bestücke die beiden Ablagen mit Items und Blocks. Wähle 3, 5, 7, 9, 12, 15 oder 18 Aufträge. In jedem Abschnitt mit bis zu drei Aufträgen kannst du jede Teamkarte einmal einsetzen. Einzelne Fähigkeiten wie „Bin wieder da!“ erlauben einen zweiten Einsatz. Zu Beginn jedes Abschnitts bekommst du wieder fünf Energiepunkte.
+3. In jedem Auftrag wählst du zuerst eine Teamkarte und eine Taktik. Tempo schlägt Planung, Planung schlägt Qualität und Qualität schlägt Tempo. Ein erfolgreicher Konter gibt drei Punkte, das passende Fachgebiet ebenfalls. Danach spielst du ein Item oder passt und setzt bis zu drei Boostpunkte. Zum Schluss kannst du blocken oder passen. Einwegausrüstung wird bei der Bestätigung verbraucht.
 4. Es zählen erst gewonnene Aufträge, bei Gleichstand die Gesamtpunkte. In einem abgeschlossenen Duell gewinnen beide Firmen einen Booster. Wer gewinnt, wählt aus drei Themen. Für **Spiel gegen mich** teilst du eine Einladung mit einem zweiten Konto. Über LinkedIn kannst du den Link öffentlich posten oder privat als Nachricht verschicken. Der erste Beitritt schließt die Einladung. Die Vorschau zeigt Liga, Einsatz und Bedingungen ohne Kontodaten.
 5. Werte deine Karten und Produkte bis Stufe 10 auf. Zwei gleiche Stufen ergeben jeweils die nächste Stufe. Zehn EP entsprechen einem weiteren Exemplar, Stufe 10 benötigt insgesamt 512 Exemplare einschließlich der ersten Karte. Jede Stufe nach der ersten gibt einer Teamkarte einen Talentpunkt für einen der sechs Zweige mit je vier Talenten. Es gibt Holo-Rahmen ab Stufe 5 und Legenden ab Stufe 10. Ausrüstung lässt sich kostenlos übertragen.
 
 ### Booster und Firmenkonto
 
-| Duell in Liga 1 bei Bürostufe 1 | Sieg | Unentschieden | Niederlage | MVP-Chance je nach Leistung |
+| Drei Aufträge in Liga 1 bei Bürostufe 1 | Sieg | Unentschieden | Niederlage | MVP-Chance je nach Leistung |
 | --- | --- | --- | --- | --- |
 | Computer | 90 Credits, 10 EP | 60 Credits, 8 EP | 35 Credits, 5 EP | 10 / 15 / 20 % |
 | Mensch | 270 Credits, 30 EP | 180 Credits, 24 EP | 105 Credits, 15 EP | 20 / 30 / 40 % |
 
-Die EP zählen je gespielter Karte. Jeder gewonnene Auftrag bringt zwei Leistungspunkte. Jeder Konter, jede Item-Kombo und jeder erfolgreiche Block bringen einen weiteren. Ab vier Punkten gibt es Silber mit neun Karten, ab acht Punkten Gold mit zehn Karten. Der zweite Startbooster hat 10 % MVP-Chance. Nach vier gemischten Boostern ohne MVP ist der nächste Treffer garantiert. Legende und die sortenreinen Pakete ändern diesen Zähler nicht. Unter **Sammlung → MVP-Verzeichnis** kannst du einen Wunsch hinterlegen. Nach fünf weiteren Duellen gehört der nächste MVP-Treffer im Duellbooster diesem Profil, sofern es weiter im Verzeichnis steht.
+Die EP zählen je gespielter Karte. Jeder gewonnene Auftrag bringt zwei Leistungspunkte. Jeder Konter, jede Item-Kombo und jeder erfolgreiche Block bringen einen weiteren. Bei drei Aufträgen gibt es ab vier Punkten Silber mit neun Karten, ab acht Punkten Gold mit zehn Karten. Pro längerer Variante enthält der Booster eine weitere Karte. Bei 18 Aufträgen sind es 14 bis 16 Karten. Ab Silber und Gold gelten die entsprechend erhöhten Punkteschwellen von 4 bzw. 8 pro drei Aufträgen, auf volle Punkte aufgerundet. Die Basisprämie in Credits steigt proportional zur Länge, bei einem menschlichen Gegenüber auf das Dreifache des gerundeten Werts. Vorbereitung und Einsatz werden nur einmal berechnet. Die Firma zahlt das Honorar bei jedem Auftritt. Der zweite Startbooster hat 10 % MVP-Chance. Nach vier gemischten Boostern ohne MVP ist der nächste Treffer garantiert. Legende und die sortenreinen Pakete ändern diesen Zähler nicht. Unter **Sammlung → MVP-Verzeichnis** kannst du einen Wunsch hinterlegen. Nach fünf weiteren Duellen gehört der nächste MVP-Treffer im Duellbooster diesem Profil, sofern es weiter im Verzeichnis steht.
 
 Die Firma startet mit 120 Credits. Der tägliche Bonus steigt über sieben aufeinanderfolgende UTC-Tage von 30 auf 100 Credits. Unter **Büro** findest du die letzten 18 Buchungen, baust die Zentrale, die Akademie, die Finanzabteilung und sechs Forschungsschwerpunkte aus. Ein Schwerpunkt gilt jeweils für das ganze Team. Der Firmenruf eröffnet zehn Ligen. Den Wechsel bestätigst du selbst. Jede Liga begrenzt die Karten- und Produktstufen und erhöht den Vorbereitungsaufwand. Für eingesetzte Karten fallen Honorare an. Liga 1 hat keine Vorbereitungskosten. Optionale Einsätze in höheren Ligen sind begrenzt. Sämtliche Beträge sind reine Spielcredits ohne Ein- oder Auszahlung.
 
 Im Katalog stehen 4.488 ausbaubare Produkte, Dienste, Befehle, Module und SDKs. Die Edition ist ein dokumentierter Auszug aus den Microsoft-Katalogen. `tools/catalogue.mjs` erzeugt reproduzierbare IDs. Manche Produktnamen stammen aus älteren Katalogen. Der Katalog enthält weder Zugangsdaten noch Freischaltungen für echte Lizenzen.
 
-Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ zählt die Herkunft aus je einem Azure- und einem Fabric-Booster. Für „Projekt 365“ müssen drei Karten aus drei Boostern alle drei Aufträge gewinnen und dabei die gesamte Energie einsetzen. Unter **Erfolge** lassen sich Projekte markieren und verdiente Abzeichen als Firmenwappen anheften. Duelle haben kein Saisonende. „Erste Stunde“ erhalten Firmen, die bis einschließlich Januar 2027 gegründet wurden.
+Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ zählt die Herkunft aus je einem Azure- und einem Fabric-Booster. Für „Projekt 365“ müssen in einem Duell der kürzesten Variante drei Karten aus drei Boostern alle drei Aufträge gewinnen und dabei die gesamte Energie einsetzen. Unter **Erfolge** lassen sich Projekte markieren und verdiente Abzeichen als Firmenwappen anheften. Duelle haben kein Saisonende. „Erste Stunde“ erhalten Firmen, die bis einschließlich Januar 2027 gegründet wurden.
+
+### [Allianzen](https://mvprush.m365.fm/de/play/#alliance)
+
+Mit dem Einladungscode oder dem persönlichen Link können sich zwei bis acht Firmen zusammenschließen. In der Allianz sind Firmenname und Punktestand sichtbar. Jede Woche wechselt das Thema am Montag um 00 Uhr UTC. Im abgeschlossenen Duell zählt jeder Auftrag einen Punkt. Ein passendes Fachgebiet und ein menschliches Gegenüber bringen je einen weiteren Punkt. Eine Firma kann höchstens zwölf Punkte pro Woche beisteuern. Ab insgesamt 18 Punkten kann jede Firma mit mindestens drei eigenen Punkten bis zum Wochenwechsel einmal 150 Credits abholen. Ein Austritt lässt erspielte Punkte im Team. Nach einem Beitrag ist ein Teamwechsel erst in der Folgewoche möglich.
+
+Unter **Erfolge** gibt es nun 640 Abzeichen. Langstreckenduelle, Siege in 18 Runden, Eventkarten, Allianzprämien, Teampunkte und Mirko mit Red Bull haben eigene Serien.
 
 ### [Shop](https://mvprush.m365.fm/de/play/#packs)
 
@@ -41,7 +47,7 @@ Jedes der 365 Großprojekte ist einmal 30 Credits wert. Beim „Datenumzug“ z�
 
 Jede Stufe gibt es in allen zwölf Themen. Reine Item- und Blockpakete enthalten vier verschiedene Karten. Bei jedem achten Paket im statistischen Mittel wird die vierte Einwegkarte durch eine dauerhafte ersetzt. In Legende erhältst du ein zusätzliches Produkt, wenn der zweite MVP ausbleibt. Spezialisten, aktive MVPs und Eventkarten sind getrennte Kategorien.
 
-Im Einzelkauf kosten Einwegkarten 18 bis 48 Credits. Jede bestätigte Aktion verbraucht genau ein Exemplar, auch wenn du das Duell später abbrichst. Dauerhafte Karten kosten 135 bis 295 Credits und kommen im nächsten Duell zurück. Beide Arten sind einmal pro Duell spielbar. Der Preis der 4.488 ausrüstbaren Produkte hängt von Stufe und Lizenzbonus ab. Auf Stufe 1 kosten sie für +1, +2 oder +3 jeweils 100, 140 oder 180 Credits. In den Details steht, wann die Lizenz wirkt.
+Im Einzelkauf kosten Einwegkarten 18 bis 48 Credits. Jede bestätigte Aktion verbraucht genau ein Exemplar, auch wenn du das Duell später abbrichst. Dauerhafte Karten kosten 135 bis 295 Credits und sind nach je drei Aufträgen wieder spielbar. Beide Arten sind höchstens einmal pro Abschnitt spielbar, bei Einwegkarten nur solange der mitgebrachte Vorrat reicht. Der Preis der 4.488 ausrüstbaren Produkte hängt von Stufe und Lizenzbonus ab. Auf Stufe 1 kosten sie für +1, +2 oder +3 jeweils 100, 140 oder 180 Credits. In den Details steht, wann die Lizenz wirkt.
 
 ## Eventkarten
 
@@ -117,7 +123,7 @@ Unter **Konto** lassen sich Zugmeldungen und der Tagesbonus getrennt aktivieren.
 
 ## Veröffentlichung und Tests
 
-Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql` und `0064_mvp_rush_events.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
+Das bestehende Worker-Deployment richtet die Spiel-Domain, die statischen Dateien und die D1-Migrationen `0059_mvp_game.sql` bis `0062_mvp_game_award.sql`, `0064_mvp_rush_events.sql` und `0065_mvp_rush_alliance.sql` ein. Die vorhandene API und die Kurzlink-Domain laufen im selben Worker. Die Spiel-Domain ist von den übrigen Community-Routen getrennt.
 
 Ab `worker/` mit Node 24 und installierten Abhängigkeiten ausführen
 

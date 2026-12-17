@@ -1,0 +1,93 @@
+/* Two wide comic panels share a single, static print sheet. */
+.seasons,.club-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.team-banner{--mode:#41e7ff;--pos:top}
+.cup-banner{--mode:#ffce45;--pos:bottom}
+.season-link,.season-main{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;border:1px solid var(--mode);background-color:#101947;color:#fff;text-align:start;box-shadow:0 4px #04071a}
+.season-link:before,.season-main:before{content:"";position:absolute;inset:0;background:url('/art/competition.webp') center var(--pos)/100% 200% no-repeat;z-index:-2}
+.season-link:after,.season-main:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(94deg,#030e32fc,#05113ad9 29%,#07143900 63%),linear-gradient(0deg,#04092288,transparent 45%)}
+:dir(rtl):is(.season-main,.season-link):before,:dir(rtl):is(.season-main,.season-link):after{transform:scaleX(-1)}
+.season-link{display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start;padding:clamp(15px,1.8vw,24px);min-width:0;aspect-ratio:3.95;transition:border-color .15s,box-shadow .15s,transform .15s}
+.season-link:hover{border-color:#fff;box-shadow:0 0 16px #5bd5ff49,0 5px #030617;transform:translateY(-2px)}
+.season-link:active{transform:translateY(1px)}
+.season-link:only-child{grid-column:1/-1;aspect-ratio:7.4}
+.season-link:only-child:before{width:54%;inset-inline-start:auto}
+.season-link:only-child:after{background:linear-gradient(94deg,#132964,#09153c 46%,transparent 73%)}
+.season-link .mode-title,.mode-note,.contest-top,.contest-top button,.crew-title,.my-earnings,.my-earnings>span,.crew-title strong,.club-page h2,.private-code>div,.week-deadline,.coop-score,.team-line,.season-main .sticker{display:flex;align-items:center;gap:9px}
+.mode-title{font:clamp(26px,3.3vw,44px)/1 var(--comic);text-shadow:2px 3px #05081d;max-width:62%;overflow-wrap:anywhere}
+.mode-title svg{color:var(--mode);flex-shrink:0}
+.mode-note{font-size:14px;font-weight:900;background:#070d29ee;border:1px solid #91b9f04f;border-radius:9px;padding:6px 10px;max-width:92%;flex-wrap:wrap}
+.mode-note .user-text{max-width:19ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contest-top,.crew-title,.coop-score,.my-earnings{justify-content:space-between;flex-wrap:wrap}
+.contest-top{margin:0 0 14px}
+.season-main{padding:24px clamp(18px,3vw,40px);min-height:210px;display:flex;align-items:center}
+.season-main:before{inset-inline-start:20%}
+.season-main:after{background:linear-gradient(93deg,#091439,#09153df0 20%,#10246533 52%,transparent 80%)}
+.season-main>div{max-width:60%}
+.season-main .sticker{width:fit-content;color:#060d27;background:var(--mode)}
+.season-main .headline{margin:10px 0 6px;font-size:clamp(40px,6vw,78px)}
+.team-limit,.season-main .user-text{display:inline-block;font-size:18px;color:#eaf6ff;font-weight:900;overflow-wrap:anywhere}
+.club-layout{grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+.club-page .pane{padding:clamp(18px,2.8vw,32px);min-width:0}
+.club-page h2{margin:0;font:clamp(23px,2.6vw,32px)/1.17 var(--comic);letter-spacing:.35px}
+.club-page h2 svg{color:#78edff;flex-shrink:0}
+.weekly-job h2.headline{font-size:clamp(35px,4vw,55px);margin:21px 0}
+.club-page p,.week-deadline{font-size:15px;font-weight:700;line-height:1.5;color:#c7d7f6}
+.club-page p{margin:18px 0}
+.club-page .fine,.week-deadline{color:#aebfe9;font-size:14px;margin-bottom:0}
+.coop-score{font-size:15px;font-weight:850;color:#c9dcff;margin-bottom:9px}
+.coop-score bdi{color:var(--yellow);font-size:21px;font-weight:950}
+.coop-meter{height:14px;border-radius:5px;box-shadow:inset 0 2px 4px #080919;background:#222f5a;overflow:hidden}
+.coop-meter i{display:block;height:100%;background:repeating-linear-gradient(-55deg,#22dbe8,#22dbe8 7px,#44fbe1 7px,#44fbe1 14px);box-shadow:0 0 10px #00eaff55}
+.coop-points,.crew-list{display:grid;gap:8px;list-style:none;padding:0}
+.coop-points li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:850;background:#071436ab;border-radius:10px;padding:9px}
+.coop-points b,.member-no{border-radius:7px;color:#60ffdf;background:#0c3948;padding:4px 7px;font-weight:950;flex-shrink:0}
+.my-earnings,.week-deadline,.form-sheet .form+.form,.private-code{border-block-start:1px solid #4f6c9d73;padding-top:19px;margin-top:19px}
+.my-earnings{font-weight:900}
+.my-earnings svg,.team-line svg,.earned-stamp{color:#49edca}
+.my-earnings .btn.primary svg{color:inherit}
+.week-deadline{flex-wrap:wrap;gap:6px}
+.week-deadline bdi{color:#fff}
+.crew-title{row-gap:12px;color:#f2f7ff;font-weight:900}
+.crew-title strong{color:var(--yellow);gap:2px;font-size:23px}
+.form-sheet .form{gap:9px;margin:0}
+.form-sheet .form h2{margin-bottom:8px}
+.form-sheet .form input{min-width:0;max-width:100%}
+#team-code{text-transform:uppercase;font:bold 22px/1.2 var(--cond);letter-spacing:3px}
+.club-page p.week-warning{color:#ffcf79}
+.crew-list{margin-top:16px}
+.crew-member{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;background:#0a1537;padding:12px;border:1px solid transparent;border-radius:11px;font-weight:850}
+.crew-member .user-text{overflow-wrap:anywhere}
+.crew-member small{color:#75f9de}
+.crew-member .coop-meter{height:5px;margin-top:6px}
+.crew-member bdi{font-size:14px;color:#bed5fc}
+.crew-member.mine{border-color:#1ecbbd;background:#0a2a45}
+.private-code{display:grid;gap:6px;justify-items:start;margin-bottom:16px}
+.private-code>span{font-weight:850;color:#a5c1ff}
+.private-code strong{font:800 29px/1.15 var(--cond);letter-spacing:.12em;color:var(--yellow)}
+.team-line{justify-content:center;color:#7cf9e6;font-size:14px;font-weight:900;flex-wrap:wrap}
+.club-page button.small-link{padding-block:7px}
+@media(max-width:820px){
+ .club-layout{grid-template-columns:1fr}
+ .season-main{min-height:180px}
+ .season-main:before{inset-inline-start:0}
+ .season-link{aspect-ratio:auto;min-height:116px}
+ .season-link:only-child{min-height:120px;aspect-ratio:auto}
+ .season-link:only-child:before{width:70%}
+ .season-link:only-child:after{background:linear-gradient(94deg,#0c1946,#0a153af2 30%,transparent 70%)}
+ .mode-title{max-width:80%}
+ .season-link .mode-note{font-size:13px;gap:5px}
+}
+@media(max-width:620px){
+ .seasons{grid-template-columns:1fr;gap:12px;margin-top:18px}
+ .season-link:only-child:before{width:100%}
+ .season-link:only-child:after{background:linear-gradient(95deg,#070f36f5,transparent 76%)}
+ .season-main:before{width:128%;inset-inline-start:-14%}
+ .season-main{min-height:155px;padding:16px}
+ .season-main .headline{font-size:clamp(28px,10vw,50px);overflow-wrap:anywhere}
+ .season-main .sticker{font-size:13px}
+ .team-limit,.season-main .user-text{font-size:14px}
+ .club-page p,.coop-points li{font-size:14px}
+ .private-code strong{font-size:25px}
+ .mode-title{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){.season-link{transition:none}}

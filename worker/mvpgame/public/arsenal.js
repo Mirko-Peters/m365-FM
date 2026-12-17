@@ -63,7 +63,7 @@ export function rack(ctx,{pages,segments,searchTools,zero}){
  return `<div class="deck-pane pane">
   <div><span class="sticker">${I('SquareStack',17)} <span>Dein Deck</span></span>
    <h3>${ids.length} / ${n} <span>${kind==='item'?'Items':'Blocks'}</span></h3>
-   <p>Jede Karte ist einmal pro Duell spielbar. Mehr Plätze gibt es im Büro.</p>
+   <p>Jede Karte kannst du einmal je drei Aufträge spielen. Mehr Plätze gibt es im Büro.</p>
    ${editable(s)?btn('nav',I('House',16)+'<span>Büro ausbauen</span>','small-link','office'):''}</div>
    <div class="deck-shelf" style="--slots:${n}">${Array.from({length:n},(_,i)=>ids[i]?actionCard(ids[i]):'<span class="free-slot">'+I('Plus',19)+'</span>').join('')}</div>
  </div>

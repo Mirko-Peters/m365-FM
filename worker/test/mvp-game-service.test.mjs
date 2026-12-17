@@ -534,3 +534,141 @@ test('Event click, verified handoff, account-bound claim and replay after a rese
  await a.call({type:'startVisit'},400);
  await a.call({type:'collectEvent',prize},400);
 });
+
+test('18-contract challenge requires explicit consent, keeps stock private and settles both accounts just once',async t=>{
+ const f=await setup(t),a=player(f),b=player(f);
+ await a.starter();await b.starter('apps');
+ await a.call({type:'host',length:4,league:1},400);
+ await a.call({type:'buyAction',id:'item-azure-2'});
+ await a.call({type:'host',length:18,league:1});
+ const {code,length}=a.data.live;
+ assert.equal(length,18);
+ const {offer}=await b.call({type:'quote',code});
+ assert.equal(offer.length,18);
+ for(const wrong of [undefined,3,9,'18'])await b.call({type:'join',...offer,length:wrong,accept:true},400);
+ await b.join(code);await a.call();
+ assert.equal(a.data.state.battle.teams[0].copies['item-azure-2'],2);
+ assert.equal(b.data.state.battle.teams[0].copies,undefined);
+ assert.equal(b.data.state.battle.tasks.length,18);
+ for(let round=0;round<18;round++){
+   if(round===3)await a.call({type:'finish',code},400);
+   for(const phase of ['hero','item','block']){
+    const move={slot:round%3,tactic:round%3,boost:0,item:null,block:null};
+    const item=round===0||round===3?'item-azure-2':null;
+    if(round===6&&phase==='item')await a.call({type:'play',code,round,phase,move:{...move,item:'item-azure-2'}},400);
+    await Promise.all([a.call({type:'play',code,round,phase,move:{...move,item}}),
+      b.call({type:'play',code,round,phase,move})]);
+   }
+ }
+ for(const p of [a,b]){
+   await p.call();
+   assert.equal(p.data.state.battle.rounds.length,18);
+   assert.ok(p.data.live.expires>Date.now()/1000+6*86400);
+   await p.call({type:'leave',code},400);
+   await p.call({type:'finish',code});
+   const s=p.data.state;
+   assert.equal(s.duels,1);assert.equal(s.human,1);assert.equal(s.report.fees,54);
+   assert.equal(s.report.loot.factor,3);assert.equal(s.report.played.length,18);
+   assert.equal(s.inbox[0].length,18);
+   await p.call({type:'finish',code},400);
+   await p.call({type:'open',topic:s.inbox[0].options?.[0]});
+   assert.equal(p.data.state.pack.opened.length,14+s.report.stars.tier);
+ }
+});
+
+
+test('Alliances validate commitments, count completed hands, pay active partners once and keep membership private',async t=>{
+ const f=await setup(t),a=player(f),b=player(f),c=player(f);
+ for(const p of [a,b,c])await p.starter('azure');
+ const create={type:'teamCreate',name:'A & B',confirm:true};
+ await a.call({...create,name:'   <>'},400);
+ await a.call({...create,confirm:false},400);
+ await a.call(create);
+ const alliance=a.data.state.alliance.code;
+ assert.match(alliance,/^[A-HJ-NP-Z2-9]{10}$/);
+ const join={type:'teamJoin',alliance,confirm:true};
+ await a.call(join,400);
+ await b.call({...join,alliance:"' OR 1=1"},400);
+ await b.call({...join,alliance:alliance.toLowerCase()});
+ await c.call(join);
+ const week=c.data.week.week;
+ assert.equal(c.data.week.members.length,3);
+ assert.equal(c.data.week.members.filter(m=>m.self).length,1);
+ for(const m of c.data.week.members)assert.deepEqual(Object.keys(m).sort(),['company','points','self']);
+ assert.ok(!JSON.stringify(c.data.week).includes('User A'));
+ const claim={type:'teamCollect',alliance,week};
+ await b.call(claim,400);
+ await a.call({type:'battle',mode:'cpu',league:1,length:12});
+ await a.call({type:'teamLeave',alliance,confirm:true},400);
+ await a.call({type:'leave'});
+ await b.call({type:'teamSync'});assert.equal(b.data.week.score,0);
+ const complete=async(p,n)=>{
+   await p.call({type:'battle',mode:'cpu',league:1,length:n});
+   for(let round=0;round<n;round++)for(const phase of ['hero','item','block']){
+     await p.call({type:'play',round,phase,move:{slot:round%3,tactic:0,item:null,block:null,boost:0}});
+   }
+   await p.call({type:'finish'});
+   const delta=p.data.state.report.teamWork.delta;
+   await p.call({type:'finish'},400);
+   await p.call({type:'open',topic:p.data.state.inbox[0].options?.[0]});
+   await p.call({type:'close'});
+   return delta;
+ };
+ assert.equal(await complete(a,12),12);
+ assert.equal(await complete(a,3),0);
+ assert.equal(a.data.week.mine,12);assert.ok(!a.data.week.ready);
+ await a.call(claim,400);
+ assert.ok(await complete(b,7)>=7);
+ await c.call({type:'teamSync'});assert.ok(c.data.week.score>=19);
+ assert.equal(c.data.week.mine,0);assert.equal(c.data.week.ready,false);
+ await c.call(claim,400);
+ const old=a.data.state.credits;
+ const second=player(f,10);await second.call();
+ const dup=await Promise.allSettled([a.call(claim),second.call(claim)]);
+ assert.equal(dup.filter(x=>x.status==='fulfilled').length,1);
+ await a.call();assert.equal(a.data.state.credits,old+150);assert.equal(a.data.week.claimed,true);
+ await a.call(claim,400);
+ await a.call({type:'teamLeave',alliance,confirm:true});assert.ok(!a.data.state.alliance);
+ await a.call(create,400);
+ await a.call(join);
+ assert.equal(a.data.week.mine,12);assert.equal(a.data.week.claimed,true);
+ const oldB=b.data.state.credits;
+ await b.call({...claim,week:week-1},400);
+ await b.call(claim);assert.equal(b.data.state.credits,oldB+150);
+ assert.equal(b.data.state.stats.cooperation,1);
+ assert.equal(b.data.state.cashbook[0].amount,150);
+ await a.call({type:'reset'});
+ await a.starter();await a.call(join);await a.call(claim,400);
+ assert.equal(a.data.week.claimed,true);
+ assert.equal(f.DB.prepare("SELECT count(*) n FROM mvp_game_alliance_work WHERE receipt IS NOT NULL").first().n,2);
+});
+
+test('Private rosters cannot overbook the last seat, and linked PvP contributes even with a delayed claim',async t=>{
+ const f=await setup(t);
+ for(let id=13;id<=18;id++)
+   f.DB.prepare("INSERT INTO users(id,name,provider,sub,role) VALUES(?,'Another','google',?,'')").bind(id,''+id).run();
+ const pilots=Array.from({length:9},()=>player(f));
+ for(const p of pilots)await p.starter('bi');
+ const [a,b]=pilots;
+ await a.call({type:'teamCreate',name:'The Eight',confirm:true});
+ const alliance=a.data.state.alliance.code;
+ const join={type:'teamJoin',alliance,confirm:true};
+ for(const p of pilots.slice(1,7))await p.call(join);
+ const last=await Promise.allSettled(pilots.slice(7).map(p=>p.call(join)));
+ assert.equal(last.filter(x=>x.status==='fulfilled').length,1);
+ await a.call({type:'teamSync'});assert.equal(a.data.week.members.length,8);
+ await a.call({type:'host',league:1});
+ const {code}=a.data.live;
+ await b.join(code);
+ for(let round=0;round<3;round++)for(const phase of ['hero','item','block'])for(const p of [a,b]){
+   await p.call({type:'play',code,round,phase,move:{slot:round,tactic:0,boost:0,item:null,block:null}});
+ }
+ await a.call({type:'finish',code});
+ assert.ok(a.data.week.mine>=6);
+ f.DB.prepare('UPDATE mvp_game_rooms SET expires=0 WHERE code=?').bind(code).run();
+ await b.call();
+ assert.ok(b.data.week.mine>=6);assert.equal(b.data.week.active,2);
+ assert.equal(b.data.week.score,a.data.week.mine+b.data.week.mine);
+ await b.call();
+ assert.equal(b.data.state.duels,1);
+});

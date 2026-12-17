@@ -300,3 +300,74 @@ test('Price depends on the conditional license. A forged discount cannot buy a s
  s.credits=180;act(s,purchase,db);
  assert.equal(s.items.data,1);assert.equal(s.credits,0);
 });
+
+import {LENGTHS,finished,currentLeg,legStart,bonusCards,prizeCount,limits,finalBrief} from '../mvpgame/public/format.js';
+test('All seven formats keep the quoted fees, guaranteed payout, fair hands and exact bonus count',()=>{
+ assert.deepEqual(LENGTHS,[3,5,7,9,12,15,18]);
+ let prior=0;
+ for(const length of LENGTHS){
+  const s=start();s.keeps={'event-con27':{stamp:1}};
+  const original=s.credits;
+  const q=quotePitch(s,'cpu',1,0,length);
+  assert.equal(q.min,length*3);assert.equal(q.max,q.min);
+  assert.equal(q.gross,30*length);assert.ok(q.net>prior);prior=q.net;
+  const run=(type,a={})=>act(s,{type,...a},db,rand);
+  run('battle',{league:1,mode:'cpu',length});
+  const b=s.battle;
+  assert.equal(b.tasks.length,length);
+  assert.ok(b.tasks.every((t,n)=>!n||t!==b.tasks[n-1]));
+  const laptop='item-azure-0',coffee='item-azure-2';
+  for(let round=0;round<length;round++){
+   assert.equal(legStart(b),Math.floor(round/3)*3);
+   assert.equal(currentLeg(b).length,round%3);
+   assert.equal(finalBrief(b),round===length-1);
+   if(round%3===0){
+     assert.equal(energyLeft(b,0),5);
+     assert.equal(actionSpent(b,0,laptop),false);
+     assert.equal(actionSpent(b,0,coffee),round>0);
+     assert.equal(hasPlayed(b,0,0),false);
+   }
+   assert.equal(finished(b),false);
+   assert.throws(()=>run('finish'),RuleError);
+   const move={slot:round%3,tactic:0,item:round%3===0?laptop:round===1?coffee:null,block:null,boost:round%3===0?3:0};
+   for(const phase of ['hero','item','block'])run('play',{phase,round,move});
+   assert.equal(b.rounds.at(-1).details[0].applause||0,Number(round===length-1));
+  }
+  assert.equal(finished(b),true);
+  assert.throws(()=>run('leave'),RuleError);
+  assert.throws(()=>run('play',{round:length,phase:'hero',move:{slot:1,tactic:1}}),RuleError);
+  run('finish');
+  assert.equal(s.report.fees,q.min);assert.equal(s.report.length,length);
+  assert.equal(s.report.played.length,length);
+  assert.equal(s.report.net+s.report.extra,s.credits-original);
+  assert.equal(s.report.loot.credits,money('cpu',s.report.outcome,1,s.office,length).credits);
+  assert.equal(s.actions[coffee],undefined);assert.equal(s.actions[laptop],1);
+  const box=s.inbox[0],amt=prizeCount(box);
+  assert.equal(amt,8+s.report.stars.tier+LENGTHS.indexOf(length));
+  run('open',{topic:box.options?.[0]});
+  assert.equal(s.pack.opened.length,amt);
+  assert.equal(new Set(s.pack.opened.map(v=>v.id)).size,amt);
+  assert.equal(s.duels,1);
+ }
+});
+test('Length and league budgets stay solvent and the PvP multiplier rounds consistently',()=>{
+ for(const length of LENGTHS){
+  const {gold,silver}=limits(length);
+  assert.equal(gold,Math.ceil(length*8/3));assert.equal(silver,Math.ceil(length*4/3));
+  for(let lv=1;lv<=10;lv++){
+   const s=start();s.rep=800;s.division=lv;
+   for(const c of Object.values(s.cards))c.xp=MAX_XP;
+   const q=quotePitch(s,'cpu',lv,0,length);
+   assert.ok(money('cpu','loss',lv,s.office,length).credits>=q.max);
+   for(const outcome of ['win','draw','loss']){
+     const regular=money('cpu',outcome,lv,s.office,length);
+     assert.equal(money('room',outcome,lv,s.office,length).credits,3*regular.credits);
+   }
+  }
+ }
+ for(const length of [0,1,2,4,6,8,10,13,14,17,19,99,null,'18',5.5,true,{}]){
+   const s=start();
+   assert.throws(()=>act(s,{type:'battle',league:1,mode:'cpu',length},db),RuleError);
+   assert.equal(s.reserve,null);assert.equal(s.credits,120);
+ }
+});

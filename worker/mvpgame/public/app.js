@@ -1,6 +1,8 @@
+import {club} from './clubs.js';
 import {choose as battleChoice} from './arena.js';
 import {office,noticeText} from './enterprise.js';
 import {selected} from './firm.js';
+import {finished} from './format.js';
 import {startReminders,toggleReminder,advertisePresence,pushEndpoint,forget} from './reminders.js';
 import {printClicks,closePost,awardPost} from './photo-post.js';
 import {inviteText} from './share.js';
@@ -24,7 +26,7 @@ const pref=(k,v)=>{try{localStorage.setItem('rush-'+k,v);}catch{}};
 const initial=new URLSearchParams(location.search).get('topic');
 const ui={
  topic:Math.max(0,topicIds.indexOf(initial)),nav:'game',tab:'team',only:'',filter:'',q:'',directory:null,dirPage:0,page:0,
- group:'',tier:0,stockType:'',sort:'catalog',stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
+ group:'',tier:0,stockType:'',sort:'catalog',length:3,stake:0,item:null,block:null,showMissing:false,actionKind:'item',shop:'gear',kind:'',goal:'projects',goalCat:'',goalPage:0,
  sound:getPref('sound','1')==='1',reduced:getPref('motion')==='0',
  tracked:getPref('tracked'),ready:false,slot:null,tactic:0,boost:0,lastRound:null,reveal:false
 };
@@ -41,6 +43,7 @@ function notify(text,art){
  toastTimer=setTimeout(()=>status.classList.remove('visible'),3800);
 }
 function apply(next){
+ if(!next.week&&next.scope===data?.scope&&next.state?.alliance?.code===data?.state?.alliance?.code)next.week=data.week;
  if(next.events)next.events.received=Date.now();
  if(!next.events&&next.scope===data?.scope)next.events=data.events;
  if(db.date&&db.date!==next.updatedAt){db.people=Object.create(null);ui.directory=null;}
@@ -65,6 +68,7 @@ function showPage(){
  const state=S();
  if(state.battle)return field(ctx());
  if(state.room)return waiting(ctx());
+ if(ui.nav==='alliance'&&state.starter)return club(ctx());
  if(ui.nav==='cards')return collection(ctx());
  if(ui.nav==='office'&&state.starter)return office(ctx());
  if(ui.nav==='shop')return shop(ctx());
@@ -208,7 +212,7 @@ function showError(e){
  }else notify(tr(message));
 }
 async function watch(){
- if(watching||busy||!data?.live||document.hidden||S().battle?.rounds.length===3)return;
+ if(watching||busy||!data?.live||document.hidden||finished(S().battle))return;
  const r=data.live;
  const serial=requestSerial;
  watching=true;
@@ -226,7 +230,7 @@ async function watch(){
 }
 // An invitation never goes to an identity provider. Only a local, temporary
 // hint in the same tab survives the login round trip. Joining still takes a click.
-const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|packs)$/i.test(value)?value:'';
+const safeFragment=value=>/^#(?:join=[A-HJ-NP-Z2-9]{6}(?:\.[\w-]{16})?|session=[0-9]{1,14}|linkedin|show|treff|conbonus|packs|alliance|team=[A-HJ-NP-Z2-9]{10})$/i.test(value)?value:'';
 function rememberChoice(){
  const proof=dialogs.find(d=>d.key==='proof');
  const hash=proof?.id===FOLLOW?'#show':proof?.id===NETWORK?'#linkedin':proof?.session?'#session='+SESSIONS[proof.session]?.id:location.hash;
@@ -245,6 +249,12 @@ function resumeChoice(){
 }
 function invite(){
  if(data.loginRequired){draw();return;}
+ const group=location.hash.match(/^#team=([A-HJ-NP-Z2-9]{10})$/i);
+ if((group||location.hash==='#alliance')&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
+   ui.teamInvite=group?.[1].toUpperCase()||'';
+   history.replaceState(null,'',location.pathname);
+   navigate('alliance');return;
+ }
  if(location.hash==='#packs'&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
    history.replaceState(null,'',location.pathname);
    ui.shop='packs';navigate('shop');return;
@@ -323,14 +333,20 @@ async function copy(value,localOutput=null){
   if(el)el.textContent='✓ '+tr('Kopiert!');
  }else notify(tr('Kopiert!'));
 }
-const modalKeys=new Set(['catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','relic','zoomEvent','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
+const modalKeys=new Set(['leaveTeam','catalogInfo','pitch','leagues','inspectOwn','effect','replaceAction','help','duelHelp','account','about','privacy','company','stats','pvp','leave','themes','languages','join','detail','item','badge','proof','relic','zoomEvent','trainingInfo','trainList','artZoom','swap','equipList','equipTo','packInfo','opponent','inspect','inspectOpp','verify','reset']);
 async function handle(a,v,el){
  if(busy&&a!=='dismiss')return;
  if(a!=='sound'&&!['pick','prev','next'].includes(a))hear('click');
  if(data.loginRequired&&!['languages','help','privacy','about','dismiss','back'].includes(a))return;
  if(modalKeys.has(a)){if(a==='pvp')ui.stake=0;if(a==='detail'&&SPECIALS[v]&&!S().cards[v])a='proof';open(a,v);return;}
  switch(a){
-  case 'nav':return navigate(v);
+  case 'nav':
+    navigate(v);
+    if(v==='alliance'&&ui.nav===v&&(S().alliance||!data.week||Date.now()>=data.week.end*1000)&&!S().inbox.length&&!S().report&&!S().pack)return action('teamSync');
+    return;
+  case 'teamSync':return action('teamSync');
+  case 'teamCollect':return action('teamCollect',{alliance:S().alliance.code,week:data.week.week},()=>{hear('win');sparkle('win');});
+  case 'teamLeave':return action('teamLeave',{alliance:S().alliance.code,confirm:true},()=>{ui.teamInvite='';dismiss();});
   case 'dismiss':return dismiss();
   case 'back':return dismiss(false);
   case 'sound':ui.sound=!ui.sound;pref('sound',ui.sound?'1':'0');hear('shuffle');draw();break;
@@ -342,13 +358,14 @@ async function handle(a,v,el){
   case 'starter':return action('starter',{topic:topicIds[ui.topic]});
   case 'open':return action('open',{topic:v});
   case 'closePack':return action('close',{},()=>{ui.nav='game';dismiss();});
-  case 'host':return action('host',{league:selected(S()),stake:ui.stake},()=>{dismiss();moveReset();});
-  case 'cpu':return action('battle',{mode:a,league:selected(S())},()=>{dismiss();moveReset();});
+  case 'host':return action('host',{league:selected(S()),stake:ui.stake,length:ui.length},()=>{dismiss();moveReset();});
+  case 'cpu':return action('battle',{mode:a,league:selected(S()),length:ui.length},()=>{dismiss();moveReset();});
   case 'leaveConfirm':return action('leave',{code:data.live?.code},()=>{dismiss();moveReset();});
+  case 'length':ui.length=Number(v);redrawDialog(true);break;
   case 'stake':ui.stake=Number(v);redrawDialog(true);break;
   case 'accept':{
-    const {code,league,stake,token}=ui.offer;
-    return action('join',{code,league,stake,token,accept:true},()=>{dismiss();moveReset();});
+    const {code,league,stake,token,length}=ui.offer;
+    return action('join',{code,league,stake,token,length,accept:true},()=>{dismiss();moveReset();});
   }
   case 'build':return action('build',{dept:v},()=>{hear('up');sparkle('small');});
   case 'focus':return action('focus',{index:Number(v)},()=>hear('up'));
@@ -375,7 +392,7 @@ async function handle(a,v,el){
    return copy(tr('Hallo Mirko! Meine Idee für MVP Rush')+'\n'+idea+'\n\nMVP Rush · '+code,output);
   }
   case 'dm':{
-   const text=inviteText(v);
+   const text=inviteText(v,data.live?.length);
    const done=copy(text);
    window.open('https://www.linkedin.com/messaging/','_blank','noopener,noreferrer');
    return done;
@@ -571,6 +588,8 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  const d=Object.fromEntries(new FormData(form));
  switch(form.dataset.form){
+ case 'teamJoin':action('teamJoin',{alliance:d.code,confirm:true},()=>{ui.teamInvite='';hear('up');sparkle('small');});break;
+ case 'teamCreate':action('teamCreate',{name:d.name,confirm:true},()=>{hear('up');sparkle('small');});break;
  case 'rename':action('rename',{name:d.name},dismiss);break;
  case 'join':confirmOffer(d.code.trim().toUpperCase());break;
  case 'verify':if(d.report?.size){importReport(form,d).catch(showError);break;}action('grantProof',{special:d.special,ticket:d.ticket,confirm:d.special===NETWORK?d.ideaReceived==='on':d.confirm==='on',ideaReceived:d.ideaReceived==='on'},()=>{dismiss();notify(tr('Bestätigt!'));});break;
@@ -643,7 +662,7 @@ async function start(){
    apply(next);resumeChoice();moveReset();draw();invite();setInterval(watch,1650);
    startReminders(next,request,refreshAccount,watch);
    announceBalance();
-   if(S().battle?.phase==='hero'&&S().battle.rounds.length&&S().battle.rounds.length!==3&&!S().battle.locked){
+   if(S().battle?.phase==='hero'&&S().battle.rounds.length&&!finished(S().battle)&&!S().battle.locked){
     ui.lastRound=S().battle.rounds.length-1;draw();
    }
  }catch(e){

@@ -1,6 +1,7 @@
 // D1 ownership and optimistic version checks. All outcomes, rewards, draws
 // and private moves are decided here, never accepted from a browser.
 import {act,check,displayBattle,displayState,fresh,upgradeState,RuleError} from './engine.js';
+import {allianceActions,allianceInfo,allianceAction,cleanupAlliance,saveResult} from './alliance.js';
 import {eventActions,eventAction,eventInfo,visit,cleanupEvents} from './events.js';
 import {awardDay} from './public/firm.js';
 import {changed,Conflict,saveQuery} from './storage.js';
@@ -58,11 +59,11 @@ function view(u,r,db,providers){
     live={code:r.code,rev:r.rev,side,expires:r.expires};
     const room=JSON.parse(r.data);
     if(r.guest)s.battle=displayBattle(room,side);
-    else{live.token=room.token;live.stake=room.stake||0;live.league=room.host.league||1;}
+    else{live.token=room.token;live.length=room.length||3;live.stake=room.stake||0;live.league=room.host.league||1;}
   }
   const ids=new Set([...Object.keys(s.cards),s.wish?.id]);
   for(const t of s.battle?.teams||[])for(const c of t.cards)ids.add(c.id);
-  return {state:s,events:u.events,visit:u.visit,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
+  return {state:s,week:u.week,events:u.events,visit:u.visit,admin:u.admin,dailyBonus:u.dailyBonus||0,proofs:u.proofs,scope:u.scope,rev:u.rev,live,providers,member:u.member.name||'M365.FM',
     unavailable:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]).map(p=>p.id),
     noPhoto:Object.values(SPECIALS).filter(p=>p.source&&!db.people[p.source]?.photo).map(p=>p.id),
     people:Array.from(ids).map(id=>db.people[id]).filter(Boolean),total:db.size,updatedAt:db.date};
@@ -152,7 +153,7 @@ export async function playAPI(env,request,providers,ctx){
           batch.push(d.prepare(`UPDATE mvp_game_rooms SET data=json_set(data,
               CASE WHEN host=? THEN '$.teams[0].name' ELSE '$.teams[1].name' END,'Gast Consulting',
               CASE WHEN host=? THEN '$.teams[0].emblem' ELSE '$.teams[1].emblem' END,NULL)
-              WHERE (host=? OR guest=?) AND json_array_length(data,'$.rounds')=3
+              WHERE (host=? OR guest=?) AND json_array_length(data,'$.rounds')=json_array_length(data,'$.tasks')
               AND EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND rev=? AND user_id IS ?)`)
             .bind(u.pid,u.pid,u.pid,u.pid,u.pid,u.rev,uid));
           batch.push(d.prepare('DELETE FROM mvp_game_players WHERE pid=? AND rev=? AND user_id IS ?').bind(u.pid,u.rev,uid));
@@ -163,7 +164,10 @@ export async function playAPI(env,request,providers,ctx){
         }
         return send({reset:true});
       }
-      if(eventActions.includes(action.type)){
+      if(allianceActions.includes(action.type)){
+        await allianceAction(d,u,action);
+      }
+      else if(eventActions.includes(action.type)){
         u.visit=await eventAction(env,u,action);
         if(action.type!=='recordRegistrations')u.events=await eventInfo(d,u.member.id);
       }
@@ -178,12 +182,14 @@ export async function playAPI(env,request,providers,ctx){
       else{
         check(!action.code,'Dieser Raum wurde geschlossen.');
         act(u.state,action,db);
-        changed(await saveQuery(d,u).run());
-        u.rev++;
+        if(action.type==='finish')await saveResult(d,u);
+        else{changed(await saveQuery(d,u).run());u.rev++;}
       }
     }
     if(pushKey&&r?.guest&&['join','play'].includes(action?.type))
       ctx?.waitUntil(turnReminder(env,r,u.pid).catch(()=>{}));
+    if(u.state.starter&&!query.has('watch')&&(!action||allianceActions.includes(action.type)||['finish','close','rename'].includes(action.type)))
+      u.week=await allianceInfo(d,u);
     const state=view(u,r,db,providers);
     if(!action&&!query.has('watch')&&pushKey)state.pushKey=pushKey;
     return send(state);
@@ -294,6 +300,7 @@ export async function maintain(env){
   if(subscriptionKey(env))await dailyReminder(env).catch(()=>console.error('MVP Rush daily reminder unavailable'));
   await env.DB.batch([
     ...cleanupEvents(env.DB,time),
+    cleanupAlliance(env.DB,time),
     env.DB.prepare("DELETE FROM mvp_game_app_codes WHERE expires<=?").bind(time),
     env.DB.prepare("DELETE FROM mvp_game_attendance WHERE expires<?").bind(time),
     env.DB.prepare('DELETE FROM mvp_game_players WHERE user_id IS NULL AND touched<?').bind(time-30*86400)

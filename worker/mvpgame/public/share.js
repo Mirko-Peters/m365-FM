@@ -6,7 +6,7 @@ const base='https://mvprush.m365.fm';
 export const cardURL=(id,l=lang)=>base+home(l)+'card/'+encodeURIComponent(id)+'/';
 export const inviteURL=(r,l=lang)=>base+home(l)+'challenge/'+r.code+'.'+r.token+'/';
 export const linkedin=url=>'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
-export const inviteText=url=>tr('Spiel gegen mich in MVP Rush! Drei Aufträge, zwei Firmen. Wer gewinnt den Pitch?')+' '+url;
+export const inviteText=(url,length=3)=>tr('Spiel gegen mich in MVP Rush! {0} Aufträge, zwei Firmen. Wer gewinnt den Pitch?',length)+' '+url;
 const qr='<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM12 2v5M2 12h5m3 0h5v3h-3v4h4v3h-3m6-10h3v4h-3v3h3v3M5 5h1v1H5zM18 5h1v1h-1zM5 18h1v1H5z"/></svg>';
 function deviceShare(url){
  const label=I('Share2',16)+'<span>Teilen</span>';

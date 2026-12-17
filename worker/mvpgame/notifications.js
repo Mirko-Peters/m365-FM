@@ -94,7 +94,7 @@ export async function turnReminder(env,r,pid,send=sendPush){
  // Only notify when that player can do something. A first secret
  // selection never signals the opponent. Both players see the same reveal.
  if(p.pending?.some(Boolean)||!p.teams)return;
- const target=other===0?r.host:r.guest,at=seconds(),finished=p.rounds.length===3;
+ const target=other===0?r.host:r.guest,at=seconds(),finished=p.rounds.length===(p.tasks?.length||3);
  const rows=await env.DB.prepare(`UPDATE mvp_game_push SET last_turn=?
   WHERE turns=1 AND touched>=? AND seen<? AND last_turn<? AND user_id=(
     SELECT u.id FROM mvp_game_players a JOIN users u ON u.id=a.user_id

@@ -1,6 +1,7 @@
 import {icon as I} from './icons.js';
 import {tr,lang} from './lang.js';
 import {PATHS} from './world.js';
+import {LENGTHS,limits,bonusCards} from './format.js';
 import {companyLevel,RANKS,leagueCost,seats,quote,selected,floors,dailyPrize,departments,researchHints,canStake,STAKES,quotePitch,strategy} from './firm.js';
 import {btn,coin,title,esc,fmt} from './view.js';
 export const QUALITY=['Standard','Silber','Gold'];
@@ -32,7 +33,7 @@ function upgrade(s,id,index){
  const active=i>=0&&o.focus===i;
  const label=path?path.name:LABELS[index];
  const summary=path?`<b>+${q.lv}</b> <span>${researchHints[i]}</span>`:
- [`<b>+${(o.hq-1)*3}</b> <span>Credits pro Duell</span> · ${seats(o)} <span>Deckplätze je Typ</span>`,
+ [`<b>+${(o.hq-1)*3}</b> <span>Credits je drei Aufträge</span> · ${seats(o)} <span>Deckplätze je Typ</span>`,
  `<b>+${o.academy*10} %</b> <span>EP pro Karte</span>`,
  `<b>−${o.finance*4} %</b> <span>Honorare</span>`][index];
  const benefit=path?'+1':index===0?'+3 C'+([2,4,7].includes(q.lv+1)?' · +1 '+tr('Deckplatz'):''):index===1?'+10 %':'−4 %';
@@ -59,6 +60,7 @@ export function office({s}){
      <p>${lv===10?tr('Maximal'):tr('Noch {0} Ruf bis zur nächsten Liga.',RANKS[lv]-s.rep)}</p>
    </div><div class="btn-row">
     ${btn('leagues',I('Trophy',18)+'<span>Liga wählen</span>','btn primary')}
+    ${btn('nav',I('UsersRound',18)+'<span>Allianz</span>','small-link','alliance')}
     ${btn('nav',I('Layers',18)+'<span>Dein Deck</span>','btn','rack')}
    </div></div>
   </div>
@@ -71,7 +73,7 @@ export function office({s}){
 export function leagues(s){
  const lv=companyLevel(s);
  return `<p><span>Firmenstufe</span> ${lv} · ${s.rep} <span>Ruf</span></p>
- <p>Pro Sieg, Remis oder Niederlage erhältst du 3, 2 oder 1 Ruf. Gegen Menschen zählt der Ruf doppelt.</p>
+ <p><strong>3 <span>Aufträge</span></strong> · <span>Pro Sieg, Remis oder Niederlage erhältst du 3, 2 oder 1 Ruf. Gegen Menschen zählt der Ruf doppelt.</span></p>
  <p>Die Liga begrenzt Karten, Produkte und Talente. Im Duell gilt die niedrigere Auswahl.</p>
  <div class="league-grid">${RANKS.map((n,i)=>btn('division',I(lv<=i?'Lock':selected(s)===i+1?'Check':'Swords',20)+
  `<b><span>Liga</span> ${i+1}</b><small>${n} <span>Ruf</span></small>${coin(leagueCost(i+1),16)}`,
@@ -81,14 +83,27 @@ export function leagues(s){
 export function pitch(s,ui,mode='cpu'){
  const joining=mode==='join',room=mode!=='cpu',plan=joining?ui.offer:null;
  const level=plan?.league||selected(s),stake=joining?plan.stake:room?ui.stake||0:0;
- const q=quotePitch(s,room?'room':'cpu',level,stake),possible=canStake(s,level,stake);
+ const length=(joining?plan.length:ui.length)||3,extras=bonusCards(length);
+ const q=quotePitch(s,room?'room':'cpu',level,stake,length),possible=canStake(s,level,stake);
+ const {silver,gold}=limits(length);
  return `<div class="pitch">
   ${joining?`<h3 class="user-text">${esc(plan.name)}</h3>`:''}
   <div class="minor-row"><span class="sticker">${I(room?'UsersRound':'Monitor',18)}<span>Liga</span> ${level}</span>
    ${!joining?btn('leagues',I('Trophy',17)+'<span>Liga wählen</span>','small-link'):''}${coin(s.credits)}</div>
-  <p>${room?'PvP bringt dreifache Credits und EP sowie bis zu 40 % MVP-Chance vor der Garantie.':'Drei Aufträge, fünf Energiepunkte. Du stellst das Team.'}</p>
+  <div class="pitch-columns ${mode==='room'?'split':''}"><div>
+  <div class="pitch-format">
+    <div class="pitch-label"><b>Duelllänge</b><strong><bdi dir="ltr">${length}</bdi> <span>Aufträge</span></strong></div>
+    ${joining?'':'<div class="length-menu" role="group" aria-label="Duelllänge" dir="ltr">'+LENGTHS.map(n=>btn('length',String(n),'option '+(n===length?'chosen':''),n,'aria-pressed="'+(n===length)+'"')).join('')+'</div>'}
+    <div class="length-prize">${I('PackageOpen',21)}
+     <b><bdi dir="ltr">${8+extras}–${10+extras}</bdi> <span>Karten</span></b>
+     <span><strong class="quality q-1">Silber</strong> ${silver} · <strong class="quality q-2">Gold</strong> ${gold} <span>Punkte</span></span>
+    </div>
+    <p>${length===3?'Du teilst deine Energie auf drei Aufträge auf.':'Nach je drei Aufträgen sind Team, Energie und dauerhafte Karten wieder einsatzbereit.'}</p>
+   </div>
+  ${room?'<p>PvP bringt dreifache Credits und EP sowie bis zu 40 % MVP-Chance vor der Garantie.</p>':''}
   ${mode==='room'?`<b>Einsatz</b><div class="stake-menu">${STAKES.map(n=>btn('stake',coin(n,16),'option '+(n===stake?'chosen':''),n,'aria-pressed="'+(n===stake)+'" '+(canStake(s,level,n)?'':'disabled'))).join('')}</div>
    <p>Optional ab Liga 2 und zwei Duellen. Riskiere höchstens ein Viertel deines Guthabens nach Vorbereitung.</p>`:''}
+  </div><div>
   <dl class="balance">
     <dt>Vorbereitung</dt><dd>−${coin(q.prep,16)}</dd>
     ${room?`<dt>Einsatz</dt><dd>−${coin(stake,16)}</dd>`:''}
@@ -102,7 +117,7 @@ export function pitch(s,ui,mode='cpu'){
   <div class="stack-actions">
     ${btn(joining?'accept':room?'host':'cpu',I(room?'Globe':'Swords',20)+'<span>'+(joining?'Duell annehmen':room?'Raum erstellen':'Pitch starten')+'</span>','btn primary big','',possible?'':'disabled')}
     ${mode==='room'?btn('join',I('LogIn',20)+'<span>Mit Code beitreten</span>','btn'):''}
-  </div>
+  </div></div></div>
  </div>`;
 }
 export function ledger(p){
@@ -113,11 +128,11 @@ export function ledger(p){
   <p><span>Vorbereitung</span> −${p.prep} · <span>Honorare</span> −${p.fees} ${p.stake?`· <span>Einsatz</span> −${p.stake} · <span>Topf</span> +${p.pot}`:''}
    · <b><span>Netto</span> ${p.net>=0?'+':''}${coin(p.net,17)}</b></p>
   <div class="stars-result"><b>${r.score} <span>Punkte</span></b> · <span>Siege</span> ${r.won} × 2 · <span>Konter</span> ${r.counters} · <span>Kombos</span> ${r.combos} · <span>Blocks</span> ${r.blocks}</div>
-  <small>Silber ab 4 Punkten, Gold ab 8.</small>
+  <small><span>Silber</span> ≥ ${limits(p.length||3).silver} · <span>Gold</span> ≥ ${limits(p.length||3).gold} <span>Punkte</span></small>
  </div>`;
 }
 
-const reasons={item:'Item',block:'Block','event-treff':'MVP-Treff','event-con27':'M365Con 2027',daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
+const reasons={alliance:'Wochenauftrag',item:'Item',block:'Block','event-treff':'MVP-Treff','event-con27':'M365Con 2027',daily:'Tagesbonus',duel:'Duell',project:'Großprojekte',duplicate:'Doppelte Karten',pack:'Booster',product:'Produkt',
  shop:'Shop',office:'Büro',prep:'Vorbereitung',stake:'Einsatz',pot:'Topf',wage:'Honorare',refund:'Rückerstattung'};
 export const noticeText={cancel:'Raum geschlossen',forfeit:'Duell kampflos gewonnen',left:'Duell abgebrochen',expired:'Duell abgelaufen'};
 function cashbook(s){

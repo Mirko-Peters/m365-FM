@@ -1,6 +1,7 @@
 import {relicInfo,relicCard} from './relics.js';
 import {COLLECTIBLES} from './collectibles.js';
 import {packDetails} from './shop-packs.js';
+import {LENGTHS,limits,bonusCards} from './format.js';
 import {leagues,pitch} from './enterprise.js';
 import {gearArt,GEAR,CATEGORIES,GEAR_LIST,GEAR_EFFECTS,productGroup,documentation} from './products.js';
 import {sources} from './product-data.js';
@@ -100,9 +101,13 @@ function product({s,db},id){
 function help(){
  return `<div class="rules">
    ${section('1. Team aufbauen','<p>Dein Themenbooster enthält einen MVP, zwei Spezialisten, ein Produkt, ein Training und drei Aktionskarten. Der zweite Booster hat ein zufälliges Thema.</p>')}
-   ${section('2. Drei Aufträge','<p>Vier Karten bilden ein Team. Spiele pro Auftrag eine andere Karte. Die höhere Stärke gewinnt den Auftrag. Bei gleich vielen Aufträgen entscheidet die Gesamtstärke.</p><p>Passendes Fachgebiet +3. Verteile fünf Energiepunkte auf drei Aufträge. Jeder Boostpunkt bringt +1 Stärke.</p>')}
+   ${section('2. Duelllänge','<p>3 bis 18 Aufträge. Längere Duelle bringen mehr Credits und Karten.</p><p>Vier Karten bilden ein Team. Spiele pro Auftrag eine andere Karte. Die höhere Stärke gewinnt den Auftrag. Bei gleich vielen Aufträgen entscheidet die Gesamtstärke.</p><p>Passendes Fachgebiet +3. Verteile fünf Energiepunkte auf drei Aufträge. Jeder Boostpunkt bringt +1 Stärke.</p><p>Nach je drei Aufträgen sind Team, Energie und dauerhafte Karten wieder einsatzbereit.</p>')}
    ${section('3. Taktik wählen','<div class="rule-tactics">'+TACTICS.map(t=>'<span style="color:'+t.color+'">'+I(t.icon,19)+'<b>'+t.name+'</b><small>'+t.tip+'</small></span>').join('')+'</div><p>Ein erfolgreicher Konter bringt +3. Beide Firmen wählen verdeckt.</p><p>Erst Consulting mit Karte und Taktik, dann Item und Boost, zuletzt Block oder Passen. Nach jeder Phase werden beide Züge aufgedeckt. Passen beim Block lädt 1 Energie.</p>')}
-   ${section('4. Belohnung sichern',`<p>Jedes beendete Duell bringt 8 Karten. Ab 4 Punkten sind es 9, ab 8 Punkten 10. Ein gewonnener Auftrag zählt 2 Punkte. Konter, Item-Kombo und erfolgreicher Block zählen je 1.</p>
+   ${section('4. Belohnung sichern',`<p>Ein Sieg im Auftrag zählt zwei Punkte. Konter, Item-Kombo und erfolgreicher Block bringen je einen Punkt.</p>
+    <div class="format-help"><table><thead><tr><th>Aufträge</th><th>Karten</th><th>Silber</th><th>Gold</th></tr></thead>
+     <tbody>${LENGTHS.map(n=>'<tr><th>'+n+'</th><td><bdi dir="ltr">'+(8+bonusCards(n))+'–'+(10+bonusCards(n))+'</bdi></td><td>'+limits(n).silver+' <span>Punkte</span></td><td>'+limits(n).gold+' <span>Punkte</span></td></tr>').join('')}</tbody>
+    </table></div>
+    <p><b>3 <span>Aufträge</span></b></p>
     <p>Bei Sieg wählst du aus drei Themen. Die Tabelle zeigt die Basisprämie vor Kosten.</p><table><thead><tr><th></th><th>Sieg</th><th>Remis</th><th>Niederlage</th></tr></thead><tbody>${['cpu','room'].map(m=>'<tr><th>'+(m==='cpu'?'Computer':'PvP')+'</th>'+['win','draw','loss'].map(o=>{const p=prizes(m,o);return '<td>'+coin(p.credits,16)+'<br>'+p.xp+' '+tr('EP')+'</td>';}).join('')+'</tr>').join('')}</tbody></table>
     <p>Zwei Karten derselben Stufe ergeben die nächste Stufe. Je 10 EP zählen wie ein Exemplar. Stufe 10 entspricht 512 Exemplaren und gibt insgesamt neun Talentpunkte.</p>`)}
    ${section('5. Seltene Karten','<p>Im Duellbooster liegt die MVP-Chance bei 10, 15 oder 20 Prozent. Gegen Menschen ist sie doppelt so hoch. Nach vier Boostern ohne MVP ist der nächste Treffer garantiert.</p><p>Doppelte Teamkarten erhalten bis zu 10 EP. Doppelte Produkte steigen eine Stufe auf. Für Karten auf Höchststufe bekommst du Credits.</p>')}
@@ -139,6 +144,9 @@ export function dialog(ctx,m){
  case 'zoomEvent':return shell(esc(tr(COLLECTIBLES[id].name)),'<div class="zoomed">'+relicCard(id,tr,'back')+'</div>');
  case 'proof':return shell(SPECIALS[id].edition,evidence(ctx,m),'medium');
  case 'verify':return shell('Kennung prüfen',verify(),'medium');
+ case 'leaveTeam':return shell('Allianz verlassen',`<p class="user-text">${esc(s.alliance?.name)}</p>
+   <p>Deine Punkte bleiben beim Team. Nach einem Beitrag kannst du erst ab Montag für eine andere Allianz spielen. Hole offene Prämien vorher ab.</p>
+   <div class="stack-actions">${btn('dismiss','Abbrechen','btn')}${btn('teamLeave','Allianz verlassen','btn danger')}</div>`);
  case 'company':return shell('Firma umbenennen',`<form data-form="rename" class="form"><label for="company">Firmenname</label>
     <input autofocus id="company" name="name" maxlength="24" minlength="2" required value="${esc(s.company)}">
     <button type="submit" class="btn primary">Speichern</button></form>`);
@@ -170,7 +178,7 @@ export function dialog(ctx,m){
  }
  case 'leagues':return shell('Liga wählen',leagues(s),'medium');
  case 'pitch':return shell('Gegen Computer',pitch(s,ui));
- case 'pvp':return shell('Gegen Spieler',pitch(s,ui,'room'));
+ case 'pvp':return shell('Gegen Spieler',pitch(s,ui,'room'),'wide');
  case 'accept':return shell('Duell annehmen',pitch(s,ui,'join'));
  case 'effect':return shell(esc(tr((ACTIONS[id]||JUNK[id]).name)),effectDetail(s,id),'medium');
  case 'replaceAction':return shell('Wen ersetzt du?',swapAction(s,id));
@@ -195,11 +203,12 @@ export function dialog(ctx,m){
     <p><span>Basis</span> ${f.base}${f.gear?' · '+esc(GEAR[f.product||f.gear]?.product)+' +'+f.grade:''}</p>
     ${ability(f.id)}${f.skills.map(k=>'<div class="node active">'+SKILLS.find(x=>x.id===k).text+'</div>').join('')}</div>`);
  }
- case 'leave':return shell('Duell verlassen?',`<p>Beim Abbruch nach dem Start verlierst du Vorbereitung und Einsatz. Ein wartender Raum wird vollständig erstattet.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
+ case 'leave':return shell('Duell verlassen?',`<p>Beim Abbruch nach dem Start verlierst du Vorbereitung und Einsatz. Ein wartender Raum wird vollständig erstattet.</p><p>Gespielte Einwegkarten bleiben verbraucht.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
  case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><p>Bereits abgeholte Eventprämien kannst du nicht erneut erhalten.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);
  case 'privacy':return shell('Datenschutz',`<div class="rules">
    <p>Deine Firma, Karten und Duelle liegen in Cloudflare D1. Zwei geschützte Cookies bestätigen deine M365.FM-Sitzung und die Anmeldung im Spiel.</p>
    <p>Mit Login wird die Sammlung mit deinem M365.FM-Konto verknüpft. Im Privatduell sieht die andere Firma deinen Firmennamen und dein Team. Abgeschlossene Räume verfallen nach sieben Tagen.</p>
+   <p>In deiner Allianz sehen die Mitglieder deinen Firmennamen und deinen Beitrag. Die Wochenpunkte werden bis zum Ende der Folgewoche gespeichert.</p>
    <p>Die Sonderkartenprüfung speichert eine persönliche Kennung und die Bestätigung. Beim freiwilligen Session-Abgleich verwenden wir die bestätigte E-Mail und speichern geschützte Prüfsummen für bis zu 180 Tage nach der Session. Das Spiel liest weder Chats noch Kontaktlisten. Den Spielstand kannst du im Konto löschen.</p>
    <p>Für Eventkarten speichern wir den Aufruf aus dem Spiel oder einen geschützten Anmeldenachweis. Der Nachweis zur M365Con verfällt nach der Aktion. Ein Einlösevermerk bleibt bis zur Kontolöschung.</p>
    <p>Beim freiwilligen Follower-Abgleich nutzt das Spiel die Kennung deines verbundenen LinkedIn-Kontos. Bestätigte Einträge werden als geschützte Prüfsumme bis zu sieben Tage abgeglichen.</p>

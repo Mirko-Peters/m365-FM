@@ -24,9 +24,9 @@ export const copy = {
     "r1": "Stell dein Team auf",
     "r1Body": "Dein erster Booster enthält einen MVP, zwei Spezialisten, ein Produkt, ein Training und drei Aktionskarten. Nach zwei Boostern stellst du dein Viererteam auf.",
     "r2": "Lies den Gegenzug",
-    "r2Body": "Spiele drei Aufträge mit fünf Energiepunkten. Wähle zuerst Karte und Taktik, dann Item und Boost. Blocke zuletzt den Gegenzug oder passe für eine Energie.",
+    "r2Body": "Wähle 3 bis 18 Aufträge. Spiele Teamkarte und Taktik, dann Item und Boost. Blocke den Gegenzug oder passe für eine Energie. Alle drei Aufträge gibt es wieder fünf Energiepunkte.",
     "r3": "Hol dir den Booster",
-    "r3Body": "Verdiene 8 bis 10 Karten pro Duell. Baue dein Büro aus, verteile Talente und verstärke dein Team mit über 4.400 Produkten und Tools bis Stufe 10.",
+    "r3Body": "Verdiene je nach Duelllänge und Leistung 8 bis 16 Karten. Baue dein Büro aus und verstärke dein Team mit Talenten und mehr als 4.400 Produkten bis Stufe 10.",
     "exclusives": "Nur in der Community",
     "con": "92 Speaker, 88 Sessions. Sammle die Karten der Speaker, deren Session du live besucht hast. Für Marcel Broschk zählt zum Beispiel die Eröffnung. Die Teilnahme wird geprüft.",
     "net": "Vernetze dich auf LinkedIn mit Mirko Peters. Schick ihm eine Spielidee und deine Kennung als Direktnachricht. Nach seiner Bestätigung bekommst du „Mirko, der Vernetzer“.",
@@ -80,7 +80,11 @@ export const copy = {
     "shopRelease": "Sieben Booster und Einzelkauf",
     "shopReleaseText": "Wähle ein Thema und ein Paket. Vier Items kosten 60 Credits. Für 1.200 Credits gibt es 16 Karten mit einem sicheren MVP und 50 % Chance auf einen zweiten. Im Einzelkauf siehst du Preis und Nutzungsdauer.",
     "eventRelease": "Eventkarten mit Bonus",
-    "eventReleaseText": "Über das Spiel zu MVP-Treff und zurück bringt dir den Community-Pin und einmalig 100 Credits. Für die M365Con 2027 gibt es während der Konferenz nach bestätigter Anmeldung das Goldene Ticket und 300 Credits."
+    "eventReleaseText": "Über das Spiel zu MVP-Treff und zurück bringt dir den Community-Pin und einmalig 100 Credits. Für die M365Con 2027 gibt es während der Konferenz nach bestätigter Anmeldung das Goldene Ticket und 300 Credits.",
+    "formatsRelease": "Du bestimmst die Duelllänge",
+    "formatsReleaseText": "Wähle 3, 5, 7, 9, 12, 15 oder 18 Aufträge. Vor dem Start siehst du Kosten, Gewinn und Boostergröße. Nach je drei Aufträgen erneuern sich Team, Energie und dauerhafte Karten. Bei einer Einladung bestätigen beide Firmen die Länge.",
+    "allianceRelease": "Allianzen und Wochenaufträge",
+    "allianceReleaseText": "Schließe dich mit bis zu sieben anderen Firmen zusammen. Sammelt 18 Punkte und holt euch je 150 Credits ab drei eigenen Punkten. Dazu kommen 40 neue Abzeichen."
   },
   "en": {
     "title": "MVP Rush! The Microsoft MVP card game by M365.FM",
@@ -106,9 +110,9 @@ export const copy = {
     "r1": "Build your team",
     "r1Body": "Your first pack contains an MVP, two specialists, a product, training and three action cards. Build a team of four after opening both packs.",
     "r2": "Read your rival",
-    "r2Body": "Spend five energy across three contracts. Pick a card and a tactic, then an item and a boost. Block the other firm or pass to recover one energy.",
+    "r2Body": "Choose 3 to 18 contracts. Play a team card and tactic, then an item and a boost. Block or pass for one energy. You get five energy every three contracts.",
     "r3": "Earn a booster",
-    "r3Body": "Earn 8 to 10 cards per duel. Expand your office, pick talents and equip over 4,400 products and tools that reach level 10.",
+    "r3Body": "Earn 8 to 16 cards based on length and performance. Grow your office and equip your team with talents and over 4,400 products up to level 10.",
     "exclusives": "Community exclusives",
     "con": "92 speakers across 88 sessions. Earn cards for the speakers you saw live when your attendance is verified. For Marcel Broschk, catch the opening session.",
     "net": "Connect with Mirko Peters on LinkedIn. Send him a game idea and your code in a direct message. Once he confirms both, you can claim Mirko the Connector.",
@@ -162,7 +166,11 @@ export const copy = {
     "shopRelease": "Seven boosters and single cards",
     "shopReleaseText": "Pick a theme and a pack. Four items cost 60 credits. For 1,200 credits you get 16 cards, one guaranteed MVP and a 50% chance of a second. Single cards show their price and how long they last.",
     "eventRelease": "Event cards with perks",
-    "eventReleaseText": "Visit MVP-Treff from the game and return for a Community Pin and 100 credits once. Confirm your M365Con 2027 registration during the conference to claim the Golden Ticket and 300 credits."
+    "eventReleaseText": "Visit MVP-Treff from the game and return for a Community Pin and 100 credits once. Confirm your M365Con 2027 registration during the conference to claim the Golden Ticket and 300 credits.",
+    "formatsRelease": "Choose your duel length",
+    "formatsReleaseText": "Pick 3, 5, 7, 9, 12, 15 or 18 contracts. Review costs, profit and pack size before you start. Your team, energy and permanent cards refresh every three contracts. Both firms confirm the length of a challenge.",
+    "allianceRelease": "Alliances and weekly missions",
+    "allianceReleaseText": "Join up to seven other firms. Reach 18 points together to earn 150 credits each with a personal contribution of three points. Collect 40 new badges."
   },
   "es": {
     "title": "MVP Rush! Juego de cartas de Microsoft MVP de M365.FM",
@@ -188,9 +196,9 @@ export const copy = {
     "r1": "Forma tu equipo",
     "r1Body": "Tu primer sobre incluye un MVP, dos especialistas, un producto, un entrenamiento y tres cartas de acción. Forma un equipo de cuatro al abrir ambos sobres.",
     "r2": "Anticipa la jugada",
-    "r2Body": "Reparte cinco puntos de energía entre tres contratos. Elige carta y táctica, luego objeto y refuerzo. Bloquea o pasa para recuperar un punto de energía.",
+    "r2Body": "Elige de 3 a 18 contratos. Juega una carta y una táctica, después un objeto y un impulso. Bloquea o pasa para recuperar una energía. Recibes cinco cada tres contratos.",
     "r3": "Gana un sobre",
-    "r3Body": "Gana entre 8 y 10 cartas por duelo. Amplía la oficina, elige talentos y equipa más de 4400 productos y herramientas que llegan al nivel 10.",
+    "r3Body": "Gana entre 8 y 16 cartas según duración y rendimiento. Amplía tu oficina y refuerza al equipo con talentos y más de 4400 productos hasta el nivel 10.",
     "exclusives": "Exclusivas de la comunidad",
     "con": "92 ponentes en 88 sesiones. Consigue las cartas de los ponentes que hayas visto en directo una vez verificada tu asistencia. Para Marcel Broschk, asiste a la apertura.",
     "net": "Conecta con Mirko Peters en LinkedIn. Envíale un mensaje privado con una idea para el juego y tu código. Cuando lo confirme, podrás conseguir a Mirko el Conector.",
@@ -244,7 +252,11 @@ export const copy = {
     "shopRelease": "Siete sobres y cartas sueltas",
     "shopReleaseText": "Elige un tema y un sobre. Cuatro objetos cuestan 60 créditos. Por 1200 consigues 16 cartas, un MVP garantizado y un 50 % de probabilidad de otro. Las cartas sueltas muestran precio y duración.",
     "eventRelease": "Cartas de evento con ventajas",
-    "eventReleaseText": "Visita MVP-Treff desde el juego y vuelve para recibir el pin de la comunidad y 100 créditos una vez. Verifica tu inscripción en M365Con 2027 durante la conferencia para recibir la entrada dorada y 300 créditos."
+    "eventReleaseText": "Visita MVP-Treff desde el juego y vuelve para recibir el pin de la comunidad y 100 créditos una vez. Verifica tu inscripción en M365Con 2027 durante la conferencia para recibir la entrada dorada y 300 créditos.",
+    "formatsRelease": "Elige la duración del duelo",
+    "formatsReleaseText": "Elige 3, 5, 7, 9, 12, 15 o 18 contratos. Revisa los costes, la ganancia y el tamaño del sobre. Equipo, energía y cartas permanentes se recuperan cada tres contratos. Ambas empresas confirman la duración.",
+    "allianceRelease": "Alianzas y misiones semanales",
+    "allianceReleaseText": "Únete a otras siete empresas como máximo. Sumad 18 puntos y cada empresa que aporte tres recibirá 150 créditos. Hay 40 insignias nuevas."
   },
   "fr": {
     "title": "MVP Rush ! Le jeu de cartes Microsoft MVP de M365.FM",
@@ -270,9 +282,9 @@ export const copy = {
     "r1": "Compose ton équipe",
     "r1Body": "Ton premier booster contient un MVP, deux spécialistes, un produit, un entraînement et trois cartes d’action. Ouvre les deux boosters et forme ton équipe de quatre.",
     "r2": "Anticipe la riposte",
-    "r2Body": "Répartis cinq points d’énergie sur trois contrats. Choisis une carte et une tactique, puis un objet et un boost. Bloque ou passe pour récupérer un point d’énergie.",
+    "r2Body": "Choisis de 3 à 18 contrats. Joue une carte et une tactique, puis un objet et un boost. Bloque ou passe pour gagner une énergie. Tu reçois cinq points tous les trois contrats.",
     "r3": "Gagne un booster",
-    "r3Body": "Gagne 8 à 10 cartes par duel. Agrandis ton bureau, choisis des talents et équipe plus de 4 400 produits et outils à améliorer jusqu’au niveau 10.",
+    "r3Body": "Gagne 8 à 16 cartes selon la durée du duel et tes performances. Agrandis ton bureau et renforce ton équipe avec des talents et plus de 4 400 produits jusqu’au niveau 10.",
     "exclusives": "Exclusivités de la communauté",
     "con": "92 intervenants et 88 sessions. Une fois ta présence en direct vérifiée, tu reçois les cartes des intervenants de ta session. Pour Marcel Broschk, assiste à l’ouverture.",
     "net": "Ajoute Mirko Peters sur LinkedIn. Envoie-lui une idée de jeu et ton code en message privé. Après sa confirmation, récupère Mirko le Réseauteur.",
@@ -326,7 +338,11 @@ export const copy = {
     "shopRelease": "Sept boosters et cartes à l’unité",
     "shopReleaseText": "Choisis un thème et un paquet. Quatre objets coûtent 60 crédits. Pour 1 200 crédits, tu as 16 cartes, un MVP garanti et 50 % de chances d’en avoir un deuxième. Les cartes à l’unité indiquent leur prix et leur durée.",
     "eventRelease": "Cartes d’événement avec bonus",
-    "eventReleaseText": "Visite MVP-Treff depuis le jeu et reviens pour obtenir le pin’s et 100 crédits une fois. Confirme ton inscription à la M365Con 2027 pendant la conférence pour recevoir le ticket d’or et 300 crédits."
+    "eventReleaseText": "Visite MVP-Treff depuis le jeu et reviens pour obtenir le pin’s et 100 crédits une fois. Confirme ton inscription à la M365Con 2027 pendant la conférence pour recevoir le ticket d’or et 300 crédits.",
+    "formatsRelease": "Choisis la durée du duel",
+    "formatsReleaseText": "Choisis 3, 5, 7, 9, 12, 15 ou 18 contrats. Consulte les coûts, le gain et la taille du booster. L’équipe, l’énergie et les cartes permanentes se renouvellent tous les trois contrats. Les deux cabinets confirment la durée.",
+    "allianceRelease": "Alliances et missions hebdomadaires",
+    "allianceReleaseText": "Joue avec sept autres entreprises au maximum. Visez 18 points à plusieurs. Chaque membre qui apporte trois points gagne 150 crédits. Découvre 40 nouveaux badges."
   },
   "it": {
     "title": "MVP Rush! Il gioco di carte Microsoft MVP di M365.FM",
@@ -352,9 +368,9 @@ export const copy = {
     "r1": "Crea la tua squadra",
     "r1Body": "La prima busta contiene un MVP, due specialisti, un prodotto, un allenamento e tre carte azione. Dopo due buste forma una squadra di quattro.",
     "r2": "Anticipa la mossa",
-    "r2Body": "Dividi cinque punti energia tra tre contratti. Scegli carta e tattica, poi oggetto e potenziamento. Blocca o passa per recuperare un punto energia.",
+    "r2Body": "Scegli da 3 a 18 incarichi. Gioca carta e tattica, poi oggetto e potenziamento. Blocca o passa per recuperare un’energia. Ogni tre incarichi riparti con cinque energie.",
     "r3": "Vinci una busta",
-    "r3Body": "Guadagna da 8 a 10 carte a duello. Amplia l’ufficio, scegli i talenti ed equipaggia oltre 4400 prodotti e strumenti fino al livello 10.",
+    "r3Body": "Guadagna da 8 a 16 carte in base a durata e risultati. Espandi l’ufficio e rafforza la squadra con talenti e oltre 4400 prodotti fino al livello 10.",
     "exclusives": "Esclusive della community",
     "con": "92 relatori e 88 sessioni. Verificata la tua presenza in diretta, ricevi le carte dei relatori della sessione. Per ottenere Marcel Broschk, partecipa all’apertura.",
     "net": "Collegati con Mirko Peters su LinkedIn. Mandagli un messaggio privato con un’idea per il gioco e il tuo codice. Dopo la conferma potrai riscattare Mirko il Connettore.",
@@ -408,7 +424,11 @@ export const copy = {
     "shopRelease": "Sette buste e carte singole",
     "shopReleaseText": "Scegli tema e busta. Quattro oggetti costano 60 crediti. Con 1.200 crediti ottieni 16 carte, un MVP garantito e il 50% di probabilità di trovarne un secondo. Le singole carte mostrano prezzo e durata.",
     "eventRelease": "Carte evento con bonus",
-    "eventReleaseText": "Visita MVP-Treff dal gioco e torna per ricevere una volta la spilla della community e 100 crediti. Verifica l’iscrizione a M365Con 2027 durante la conferenza per ottenere il biglietto d’oro e 300 crediti."
+    "eventReleaseText": "Visita MVP-Treff dal gioco e torna per ricevere una volta la spilla della community e 100 crediti. Verifica l’iscrizione a M365Con 2027 durante la conferenza per ottenere il biglietto d’oro e 300 crediti.",
+    "formatsRelease": "Scegli la durata del duello",
+    "formatsReleaseText": "Scegli 3, 5, 7, 9, 12, 15 o 18 incarichi. Controlla costi, guadagni e carte nella busta. Squadra, energia e carte permanenti si ripristinano ogni tre incarichi. Entrambe le aziende confermano la durata.",
+    "allianceRelease": "Alleanze e missioni settimanali",
+    "allianceReleaseText": "Unisciti a un massimo di sette altre aziende. Raggiungete 18 punti insieme. Chi contribuisce con tre punti riceve 150 crediti. Ci sono 40 nuovi distintivi."
   },
   "pt": {
     "title": "MVP Rush! O jogo de cartas Microsoft MVP da M365.FM",
@@ -434,9 +454,9 @@ export const copy = {
     "r1": "Monta a tua equipa",
     "r1Body": "O primeiro pacote inclui um MVP, dois especialistas, um produto, um treino e três cartas de ação. Abre ambos e forma uma equipa de quatro.",
     "r2": "Antecipa a jogada",
-    "r2Body": "Divide cinco pontos de energia por três contratos. Escolhe carta e tática, depois item e reforço. Bloqueia ou passa para recuperar um ponto de energia.",
+    "r2Body": "Escolha de 3 a 18 contratos. Jogue carta e tática, depois item e reforço. Bloqueie ou passe para ganhar uma energia. A cada três contratos você volta a ter cinco energias.",
     "r3": "Ganha um pacote",
-    "r3Body": "Ganha de 8 a 10 cartas por duelo. Expande o escritório, escolhe talentos e equipa mais de 4400 produtos e ferramentas até ao nível 10.",
+    "r3Body": "Ganhe de 8 a 16 cartas conforme a duração e o desempenho. Amplie o escritório e reforce a equipe com talentos e mais de 4.400 produtos até o nível 10.",
     "exclusives": "Exclusivos da comunidade",
     "con": "92 oradores e 88 sessões. Depois de confirmada a tua presença em direto, recebes as cartas dos oradores dessa sessão. Para obteres Marcel Broschk, assiste à abertura.",
     "net": "Conecta-te com Mirko Peters no LinkedIn. Envia-lhe uma ideia para o jogo e o teu código por mensagem privada. Após a confirmação, podes obter Mirko das Ligações.",
@@ -490,7 +510,11 @@ export const copy = {
     "shopRelease": "Sete pacotes e cartas avulsas",
     "shopReleaseText": "Escolha tema e pacote. Quatro itens custam 60 créditos. Por 1.200 créditos você recebe 16 cartas, um MVP garantido e 50% de chance de um segundo. Cartas avulsas mostram preço e duração.",
     "eventRelease": "Cartas de evento com bônus",
-    "eventReleaseText": "Visite o MVP-Treff pelo jogo e volte para receber o broche e 100 créditos uma vez. Confirme sua inscrição na M365Con 2027 durante a conferência e receba o ingresso dourado e 300 créditos."
+    "eventReleaseText": "Visite o MVP-Treff pelo jogo e volte para receber o broche e 100 créditos uma vez. Confirme sua inscrição na M365Con 2027 durante a conferência e receba o ingresso dourado e 300 créditos.",
+    "formatsRelease": "Escolha a duração do duelo",
+    "formatsReleaseText": "Escolha 3, 5, 7, 9, 12, 15 ou 18 contratos. Confira custos, lucro e tamanho do pacote. Equipe, energia e cartas permanentes se renovam a cada três contratos. As duas empresas confirmam a duração.",
+    "allianceRelease": "Alianças e missões semanais",
+    "allianceReleaseText": "Junte-se a até sete outras empresas e somem 18 pontos. Quem contribuir com três pontos ganha 150 créditos. Colecione 40 novos emblemas."
   },
   "nl": {
     "title": "MVP Rush! Het Microsoft MVP-kaartspel van M365.FM",
@@ -516,9 +540,9 @@ export const copy = {
     "r1": "Stel je team samen",
     "r1Body": "Je eerste booster bevat een MVP, twee specialisten, een product, een training en drie actiekaarten. Stel na twee boosters je team van vier samen.",
     "r2": "Lees je tegenstander",
-    "r2Body": "Verdeel vijf energiepunten over drie opdrachten. Kies een kaart en tactiek, dan een item en boost. Blokkeer of pas voor één energiepunt.",
+    "r2Body": "Kies 3 tot 18 opdrachten. Speel een kaart en tactiek, dan een item en boost. Blokkeer of pas voor één energie. Elke drie opdrachten begin je weer met vijf energie.",
     "r3": "Verdien een booster",
-    "r3Body": "Verdien 8 tot 10 kaarten per duel. Breid je kantoor uit, kies talenten en rust je team uit met ruim 4400 producten en tools tot niveau 10.",
+    "r3Body": "Verdien 8 tot 16 kaarten op basis van duur en prestaties. Breid je kantoor uit en versterk je team met talenten en ruim 4.400 producten tot niveau 10.",
     "exclusives": "Alleen voor de community",
     "con": "92 sprekers en 88 sessies. Na bevestiging van je live deelname krijg je de kaarten van de sprekers van die sessie. Volg voor Marcel Broschk de opening.",
     "net": "Maak op LinkedIn een connectie met Mirko Peters. Stuur hem een spelidee en je code in een privébericht. Na zijn bevestiging krijg je Mirko de Verbinder.",
@@ -572,7 +596,11 @@ export const copy = {
     "shopRelease": "Zeven boosters en losse kaarten",
     "shopReleaseText": "Kies je thema en pakket. Vier items kosten 60 credits. Voor 1.200 credits krijg je 16 kaarten, één gegarandeerde MVP en 50% kans op een tweede. Bij losse kaarten zie je de prijs en gebruiksduur.",
     "eventRelease": "Evenementkaarten met bonus",
-    "eventReleaseText": "Bezoek MVP-Treff via het spel en kom terug voor de communityspeld en eenmalig 100 credits. Controleer je inschrijving tijdens M365Con 2027 voor het gouden ticket en 300 credits."
+    "eventReleaseText": "Bezoek MVP-Treff via het spel en kom terug voor de communityspeld en eenmalig 100 credits. Controleer je inschrijving tijdens M365Con 2027 voor het gouden ticket en 300 credits.",
+    "formatsRelease": "Kies de duur van je duel",
+    "formatsReleaseText": "Kies 3, 5, 7, 9, 12, 15 of 18 opdrachten. Bekijk kosten, winst en boostergrootte vooraf. Team, energie en vaste kaarten worden na elke drie opdrachten vernieuwd. Beide bureaus bevestigen de duur.",
+    "allianceRelease": "Allianties en weekopdrachten",
+    "allianceReleaseText": "Werk samen met tot zeven andere bedrijven. Haal samen 18 punten. Iedereen die drie punten bijdraagt, krijgt 150 credits. Verzamel 40 nieuwe badges."
   },
   "pl": {
     "title": "MVP Rush! Gra karciana Microsoft MVP od M365.FM",
@@ -598,9 +626,9 @@ export const copy = {
     "r1": "Zbuduj zespół",
     "r1Body": "Pierwszy pakiet zawiera MVP, dwóch specjalistów, produkt, trening i trzy karty akcji. Po otwarciu obu pakietów stwórz czteroosobowy zespół.",
     "r2": "Przewiduj ruchy rywala",
-    "r2Body": "Podziel pięć punktów energii na trzy zlecenia. Wybierz kartę i taktykę, potem przedmiot i wzmocnienie. Zablokuj lub spasuj, by odzyskać punkt energii.",
+    "r2Body": "Wybierz od 3 do 18 zleceń. Zagraj kartę i taktykę, potem przedmiot i wzmocnienie. Blokuj lub pasuj za jedną energię. Co trzy zlecenia odzyskujesz pięć energii.",
     "r3": "Zdobądź pakiet",
-    "r3Body": "Zdobywaj od 8 do 10 kart za pojedynek. Rozbuduj biuro, wybierz talenty i wyposaż zespół w ponad 4400 produktów i narzędzi do poziomu 10.",
+    "r3Body": "Zdobądź od 8 do 16 kart zależnie od długości pojedynku i wyniku. Rozbuduj biuro i wzmocnij drużynę talentami oraz ponad 4400 produktami do poziomu 10.",
     "exclusives": "Tylko dla społeczności",
     "con": "92 prelegentów i 88 sesji. Po potwierdzeniu udziału na żywo otrzymasz karty prelegentów z danej sesji. Aby zdobyć kartę Marcela Broschka, obejrzyj otwarcie.",
     "net": "Nawiąż kontakt z Mirko Petersem na LinkedIn. Wyślij mu w wiadomości prywatnej pomysł na grę i swój kod. Po potwierdzeniu odbierzesz kartę Mirko Łącznik.",
@@ -654,7 +682,11 @@ export const copy = {
     "shopRelease": "Siedem pakietów i pojedyncze karty",
     "shopReleaseText": "Wybierz temat i pakiet. Cztery przedmioty kosztują 60 kredytów. Za 1200 otrzymasz 16 kart, gwarantowanego MVP i 50% szans na drugiego. Pojedyncze karty pokazują cenę i trwałość.",
     "eventRelease": "Karty wydarzeń z premią",
-    "eventReleaseText": "Wejdź na MVP-Treff z gry i wróć po przypinkę oraz jednorazowe 100 kredytów. Potwierdź rejestrację podczas M365Con 2027, aby dostać złoty bilet i 300 kredytów."
+    "eventReleaseText": "Wejdź na MVP-Treff z gry i wróć po przypinkę oraz jednorazowe 100 kredytów. Potwierdź rejestrację podczas M365Con 2027, aby dostać złoty bilet i 300 kredytów.",
+    "formatsRelease": "Wybierz długość pojedynku",
+    "formatsReleaseText": "Wybierz 3, 5, 7, 9, 12, 15 lub 18 zleceń. Zobacz koszty, zysk i rozmiar pakietu. Co trzy zlecenia odnawiają się drużyna, energia i karty stałe. Obie firmy potwierdzają długość.",
+    "allianceRelease": "Sojusze i misje tygodniowe",
+    "allianceReleaseText": "Połącz siły z maksymalnie siedmioma innymi firmami. Zdobądźcie razem 18 punktów. Za wkład trzech punktów otrzymasz 150 kredytów. Zbierz 40 nowych odznak."
   },
   "id": {
     "title": "MVP Rush! Gim kartu Microsoft MVP dari M365.FM",
@@ -680,9 +712,9 @@ export const copy = {
     "r1": "Bentuk tim",
     "r1Body": "Paket pertama berisi satu MVP, dua spesialis, satu produk, satu latihan, dan tiga kartu aksi. Buka kedua paket dan bentuk tim beranggotakan empat orang.",
     "r2": "Baca gerak lawan",
-    "r2Body": "Bagi lima energi untuk tiga kontrak. Pilih kartu dan taktik, lalu item dan penguat. Blokir lawan atau lewatkan untuk memulihkan satu energi.",
+    "r2Body": "Pilih 3 hingga 18 tugas. Mainkan kartu tim dan taktik, lalu item dan penguat. Blok atau lewati untuk mendapat satu energi. Setiap tiga tugas energi kembali ke lima.",
     "r3": "Dapatkan booster",
-    "r3Body": "Dapatkan 8 hingga 10 kartu per duel. Perluas kantor, pilih bakat, dan pasang lebih dari 4.400 produk serta alat yang bisa naik hingga level 10.",
+    "r3Body": "Dapatkan 8 hingga 16 kartu sesuai durasi dan hasil. Perluas kantor dan perkuat tim dengan talenta dan lebih dari 4.400 produk hingga level 10.",
     "exclusives": "Eksklusif untuk komunitas",
     "con": "92 pembicara dalam 88 sesi. Setelah kehadiran langsungmu terverifikasi, kamu mendapat kartu para pembicara di sesi tersebut. Ikuti sesi pembukaan untuk mendapatkan Marcel Broschk.",
     "net": "Terhubunglah dengan Mirko Peters di LinkedIn. Kirim ide permainan dan kodemu lewat pesan pribadi. Setelah dikonfirmasi, kamu bisa mengambil kartu Mirko si Penghubung.",
@@ -736,7 +768,11 @@ export const copy = {
     "shopRelease": "Tujuh booster dan kartu satuan",
     "shopReleaseText": "Pilih tema dan paket. Empat item seharga 60 kredit. Dengan 1.200 kredit kamu mendapat 16 kartu, satu MVP pasti dan peluang 50% untuk MVP kedua. Kartu satuan menampilkan harga dan masa pakai.",
     "eventRelease": "Kartu acara dengan bonus",
-    "eventReleaseText": "Kunjungi MVP-Treff dari game lalu kembali untuk mendapat pin komunitas dan 100 kredit satu kali. Konfirmasi pendaftaran M365Con 2027 saat konferensi untuk mendapat tiket emas dan 300 kredit."
+    "eventReleaseText": "Kunjungi MVP-Treff dari game lalu kembali untuk mendapat pin komunitas dan 100 kredit satu kali. Konfirmasi pendaftaran M365Con 2027 saat konferensi untuk mendapat tiket emas dan 300 kredit.",
+    "formatsRelease": "Pilih durasi duel",
+    "formatsReleaseText": "Pilih 3, 5, 7, 9, 12, 15 atau 18 tugas. Lihat biaya, keuntungan, dan ukuran booster sebelum mulai. Tim, energi, dan kartu permanen pulih setiap tiga tugas. Kedua firma menyetujui durasi.",
+    "allianceRelease": "Aliansi dan misi mingguan",
+    "allianceReleaseText": "Bergabunglah dengan hingga tujuh perusahaan lain. Kumpulkan 18 poin bersama. Setiap penyumbang tiga poin mendapat 150 kredit. Koleksi 40 lencana baru."
   },
   "ru": {
     "title": "MVP Rush! Карточная игра о Microsoft MVP от M365.FM",
@@ -762,9 +798,9 @@ export const copy = {
     "r1": "Соберите команду",
     "r1Body": "В первом наборе есть MVP, два специалиста, продукт, тренировка и три карты действий. Открой оба набора и собери команду из четырёх карт.",
     "r2": "Предугадайте ход",
-    "r2Body": "Распредели пять единиц энергии на три заказа. Выбери карту и тактику, затем предмет и усиление. Блокируй или пропусти ход, чтобы вернуть единицу энергии.",
+    "r2Body": "Выбери от 3 до 18 заданий. Сыграй карту и тактику, затем предмет и усиление. Блокируй или пропусти ход за одну энергию. Каждые три задания энергия восстанавливается до пяти.",
     "r3": "Получите бустер",
-    "r3Body": "Получай от 8 до 10 карт за дуэль. Расширяй офис и выбирай таланты. Более 4400 продуктов и инструментов можно улучшить до уровня 10.",
+    "r3Body": "Получи от 8 до 16 карт по длине и результату дуэли. Расширяй офис и усиливай команду талантами и более чем 4400 продуктами до уровня 10.",
     "exclusives": "Эксклюзивы сообщества",
     "con": "92 спикера и 88 сессий. После подтверждения участия в прямом эфире вы получите карты спикеров этой сессии. Чтобы получить Марселя Брошка, посетите открытие.",
     "net": "Добавь Мирко Петерса в контакты LinkedIn. Отправь ему в личном сообщении идею для игры и свой код. После подтверждения забери карту «Мирко, мастер связей».",
@@ -818,7 +854,11 @@ export const copy = {
     "shopRelease": "Семь бустеров и отдельные карты",
     "shopReleaseText": "Выбери тему и набор. Четыре предмета стоят 60 кредитов. За 1200 кредитов получишь 16 карт, гарантированного MVP и 50% шанса на второго. У отдельных карт указаны цена и срок действия.",
     "eventRelease": "Карты событий с бонусами",
-    "eventReleaseText": "Зайди на MVP-Treff из игры и вернись за значком сообщества и разовыми 100 кредитами. Подтверди регистрацию во время M365Con 2027 и получи золотой билет и 300 кредитов."
+    "eventReleaseText": "Зайди на MVP-Treff из игры и вернись за значком сообщества и разовыми 100 кредитами. Подтверди регистрацию во время M365Con 2027 и получи золотой билет и 300 кредитов.",
+    "formatsRelease": "Выбери длину дуэли",
+    "formatsReleaseText": "Выбери 3, 5, 7, 9, 12, 15 или 18 заданий. Затраты, прибыль и размер бустера видны заранее. Каждые три задания команда, энергия и постоянные карты восстанавливаются. Обе компании подтверждают длину дуэли.",
+    "allianceRelease": "Альянсы и задания недели",
+    "allianceReleaseText": "Объединитесь с семью другими компаниями или меньшей группой. Наберите 18 очков вместе. Каждый участник с вкладом от трёх очков получит 150 кредитов. Соберите 40 новых значков."
   },
   "uk": {
     "title": "MVP Rush! Карткова гра про Microsoft MVP від M365.FM",
@@ -844,9 +884,9 @@ export const copy = {
     "r1": "Збери команду",
     "r1Body": "У першому наборі є MVP, два спеціалісти, продукт, тренування й три карти дій. Відкрий обидва набори та збери команду з чотирьох карт.",
     "r2": "Передбач хід суперника",
-    "r2Body": "Розподіли п’ять одиниць енергії на три замовлення. Обери карту й тактику, потім предмет і підсилення. Блокуй або пропусти хід, щоб повернути одиницю енергії.",
+    "r2Body": "Обери від 3 до 18 завдань. Зіграй карту й тактику, потім предмет і підсилення. Блокуй або пасуй за одну енергію. Кожні три завдання енергія відновлюється до п’яти.",
     "r3": "Отримай бустер",
-    "r3Body": "Отримуй від 8 до 10 карт за дуель. Розширюй офіс і обирай таланти. Понад 4400 продуктів та інструментів можна покращити до рівня 10.",
+    "r3Body": "Отримай від 8 до 16 карт залежно від тривалості й результату дуелі. Розширюй офіс і посилюй команду талантами та понад 4400 продуктами до рівня 10.",
     "exclusives": "Ексклюзиви спільноти",
     "con": "92 спікери та 88 сесій. Після підтвердження участі у прямому ефірі отримаєш картки спікерів своєї сесії. Щоб отримати картку Марселя Брошка, відвідай відкриття.",
     "net": "Додай Мірко Петерса до контактів у LinkedIn. Надішли йому ідею для гри та свій код приватним повідомленням. Після підтвердження забери карту «Мірко, майстер зв’язків».",
@@ -900,7 +940,11 @@ export const copy = {
     "shopRelease": "Сім бустерів і окремі карти",
     "shopReleaseText": "Обери тему й набір. Чотири предмети коштують 60 кредитів. За 1200 кредитів отримаєш 16 карт, гарантованого MVP та 50% шансу на другого. Окремі карти показують ціну та тривалість дії.",
     "eventRelease": "Карти подій з бонусом",
-    "eventReleaseText": "Зайди на MVP-Treff з гри й повернися за значком спільноти та одноразовими 100 кредитами. Підтвердь реєстрацію під час M365Con 2027 та отримай золотий квиток і 300 кредитів."
+    "eventReleaseText": "Зайди на MVP-Treff з гри й повернися за значком спільноти та одноразовими 100 кредитами. Підтвердь реєстрацію під час M365Con 2027 та отримай золотий квиток і 300 кредитів.",
+    "formatsRelease": "Обери довжину дуелі",
+    "formatsReleaseText": "Обери 3, 5, 7, 9, 12, 15 чи 18 завдань. Витрати, прибуток і розмір бустера видно заздалегідь. Кожні три завдання команда, енергія та постійні карти відновлюються. Обидві компанії підтверджують довжину.",
+    "allianceRelease": "Альянси й завдання тижня",
+    "allianceReleaseText": "Об’єднайтеся з іншими компаніями, до восьми разом. Наберіть 18 очок. За внесок від трьох очок кожен отримає 150 кредитів. Зберіть 40 нових відзнак."
   },
   "ar": {
     "title": "MVP Rush! لعبة بطاقات Microsoft MVP من M365.FM",
@@ -926,9 +970,9 @@ export const copy = {
     "r1": "كوّن فريقك",
     "r1Body": "تضم الحزمة الأولى بطاقة MVP ومتخصصين ومنتجًا وتدريبًا وثلاث بطاقات إجراءات. افتح الحزمتين وشكّل فريقًا من أربع بطاقات.",
     "r2": "توقّع حركة خصمك",
-    "r2Body": "وزّع خمس نقاط طاقة على ثلاث مهام. اختر بطاقة وتكتيكًا، ثم أداة وتعزيزًا. تصدَّ للخصم أو مرّر لاستعادة نقطة طاقة.",
+    "r2Body": "اختر من 3 إلى 18 مهمة. العب بطاقة وتكتيكًا ثم عنصرًا وتعزيزًا. صد الهجوم أو مرر لاستعادة نقطة طاقة. تستعيد خمس نقاط كل ثلاث مهام.",
     "r3": "اربح حزمة",
-    "r3Body": "اربح من 8 إلى 10 بطاقات في كل مبارزة. وسّع مكتبك واختر المواهب وجهّز فريقك بأكثر من 4400 منتج وأداة قابلة للتطوير حتى المستوى 10.",
+    "r3Body": "احصل على 8 إلى 16 بطاقة وفقًا للمدة والأداء. وسّع مكتبك وعزز فريقك بالمواهب وأكثر من 4400 منتج حتى المستوى 10.",
     "exclusives": "حصريًا للمجتمع",
     "con": "92 متحدثًا في 88 جلسة. بعد التحقق من حضورك البث المباشر، تحصل على بطاقات متحدثي تلك الجلسة. احضر الافتتاح لتحصل على بطاقة مارسيل بروشك.",
     "net": "أضف ميركو بيترز إلى جهات اتصالك على LinkedIn. أرسل له فكرة للعبة ورمزك في رسالة خاصة. بعد تأكيده ستحصل على بطاقة «ميركو صانع العلاقات».",
@@ -982,7 +1026,11 @@ export const copy = {
     "shopRelease": "سبع حزم وبطاقات منفردة",
     "shopReleaseText": "اختر الموضوع والحزمة. أربعة عناصر مقابل 60 رصيدًا. مقابل 1200 تحصل على 16 بطاقة مع MVP مضمون وفرصة 50٪ للحصول على ثانٍ. تعرض البطاقات المنفردة السعر ومدة الاستخدام.",
     "eventRelease": "بطاقات فعاليات مع مكافآت",
-    "eventReleaseText": "زر MVP-Treff من اللعبة ثم عد لتحصل على دبوس المجتمع و100 رصيد مرة واحدة. أكد تسجيلك خلال M365Con 2027 لتستلم التذكرة الذهبية و300 رصيد."
+    "eventReleaseText": "زر MVP-Treff من اللعبة ثم عد لتحصل على دبوس المجتمع و100 رصيد مرة واحدة. أكد تسجيلك خلال M365Con 2027 لتستلم التذكرة الذهبية و300 رصيد.",
+    "formatsRelease": "اختر مدة المبارزة",
+    "formatsReleaseText": "اختر 3 أو 5 أو 7 أو 9 أو 12 أو 15 أو 18 مهمة. راجع التكلفة والربح وحجم الحزمة أولًا. يتجدد الفريق والطاقة والبطاقات الدائمة كل ثلاث مهام. تؤكد الشركتان المدة.",
+    "allianceRelease": "التحالفات والمهام الأسبوعية",
+    "allianceReleaseText": "انضم إلى سبع شركات أخرى على الأكثر. اجمعوا 18 نقطة معًا ليحصل كل من ساهم بثلاث نقاط على 150 رصيدًا. اجمع 40 شارة جديدة."
   },
   "he": {
     "title": "MVP Rush! משחק הקלפים של Microsoft MVP מבית M365.FM",
@@ -1008,9 +1056,9 @@ export const copy = {
     "r1": "בנו את הצוות",
     "r1Body": "בחבילה הראשונה יש MVP, שני מומחים, מוצר, אימון ושלושה קלפי פעולה. אחרי פתיחת שתי החבילות מרכיבים צוות של ארבעה.",
     "r2": "צפו את מהלך היריב",
-    "r2Body": "מחלקים חמש נקודות אנרגיה בין שלוש משימות. בוחרים קלף וטקטיקה, אחר כך פריט וחיזוק. בסוף חוסמים או מוותרים כדי להחזיר נקודת אנרגיה.",
+    "r2Body": "בחרו 3 עד 18 משימות. שחקו קלף וטקטיקה, ואז פריט וחיזוק. חסמו או דלגו בשביל נקודת אנרגיה. כל שלוש משימות מקבלים שוב חמש נקודות.",
     "r3": "זכו בחבילה",
-    "r3Body": "מרוויחים 8 עד 10 קלפים בכל דו־קרב. מרחיבים את המשרד, בוחרים כישרונות ומשדרגים יותר מ־4,400 מוצרים וכלים עד רמה 10.",
+    "r3Body": "קבלו 8 עד 16 קלפים לפי האורך והביצועים. הרחיבו את המשרד וחזקו את הצוות בעזרת כישרונות ויותר מ־4,400 מוצרים עד רמה 10.",
     "exclusives": "בלעדי לקהילה",
     "con": "92 מרצים ב־88 הרצאות. לאחר אימות הנוכחות בשידור החי, תקבלו את קלפי המרצים באותה הרצאה. לקלף של מרסל ברושק, השתתפו במפגש הפתיחה.",
     "net": "מתחברים למירקו פטרס ב־LinkedIn ושולחים לו רעיון למשחק ואת הקוד שלך בהודעה פרטית. לאחר אישורו אפשר לקבל את הקלף ״מירקו המחבר״.",
@@ -1064,7 +1112,11 @@ export const copy = {
     "shopRelease": "שבע חבילות וקלפים בודדים",
     "shopReleaseText": "בחרו נושא וחבילה. ארבעה פריטים עולים 60 קרדיטים. ב־1,200 קרדיטים תקבלו 16 קלפים עם MVP מובטח וסיכוי של 50% לעוד אחד. קלפים בודדים מציגים מחיר ומשך שימוש.",
     "eventRelease": "קלפי אירועים עם בונוס",
-    "eventReleaseText": "בקרו ב־MVP-Treff מהמשחק וחזרו לקבל פעם אחת סיכת קהילה ו־100 קרדיטים. אשרו הרשמה במהלך M365Con 2027 כדי לקבל כרטיס זהב ו־300 קרדיטים."
+    "eventReleaseText": "בקרו ב־MVP-Treff מהמשחק וחזרו לקבל פעם אחת סיכת קהילה ו־100 קרדיטים. אשרו הרשמה במהלך M365Con 2027 כדי לקבל כרטיס זהב ו־300 קרדיטים.",
+    "formatsRelease": "בחרו את אורך הדו־קרב",
+    "formatsReleaseText": "בחרו 3, 5, 7, 9, 12, 15 או 18 משימות. המחיר, הרווח וגודל החבילה גלויים מראש. בכל שלוש משימות מתחדשים הצוות, האנרגיה והקלפים הקבועים. שתי החברות מאשרות את האורך.",
+    "allianceRelease": "בריתות ומשימות שבועיות",
+    "allianceReleaseText": "הצטרפו לעד שבע חברות נוספות וצברו יחד 18 נקודות. כל חברה שתתרום שלוש נקודות תקבל 150 קרדיטים. אספו 40 תגים חדשים."
   },
   "ja": {
     "title": "MVP Rush! M365.FM の Microsoft MVP カードゲーム",
@@ -1090,9 +1142,9 @@ export const copy = {
     "r1": "チームを組もう",
     "r1Body": "最初のパックは MVP 1枚、スペシャリスト2枚、製品1枚、トレーニング1枚、アクションカード3枚。2パックを開けて4枚のチームを組もう。",
     "r2": "相手の手を読もう",
-    "r2Body": "エネルギー5を3つの案件に配分しよう。カードと戦術、次にアイテムとブーストを選択。最後にブロックするか、パスしてエネルギーを1回復。",
+    "r2Body": "依頼は3〜18件。チームカードと戦術、次にアイテムとブーストを選択。ブロックするか、パスしてエネルギーを1回復。依頼3件ごとにエネルギーは5に戻ります。",
     "r3": "パックを獲得",
-    "r3Body": "対戦ごとに8〜10枚のカードを獲得。オフィスを拡張して才能を選び、4,400種類以上の製品やツールをレベル10まで強化しよう。",
+    "r3Body": "長さと成績に応じて8〜16枚を獲得。オフィスを拡張し、才能とレベル10まで強化できる4,400以上の製品でチームを強くしよう。",
     "exclusives": "コミュニティ限定",
     "con": "全 88 セッションに 92 人が登壇。ライブ参加が確認されると、そのセッションの登壇者カードが手に入ります。Marcel Broschk のカードはオープニングで獲得できます。",
     "net": "LinkedIn で Mirko Peters とつながり、ゲームのアイデアと自分のコードを DM で送ろう。本人の確認後に「つながりの達人ミルコ」のカードが手に入る。",
@@ -1146,7 +1198,11 @@ export const copy = {
     "shopRelease": "7種のブースターと単品購入",
     "shopReleaseText": "テーマとパックを選ぼう。アイテム4枚は60クレジット。1,200クレジットなら16枚入りでMVPが1枚確定し、50%の確率でもう1枚。単品には価格と使用期間を表示します。",
     "eventRelease": "特典付きイベントカード",
-    "eventReleaseText": "ゲームからMVP-Treffにアクセスして戻ると一度だけコミュニティピンと100クレジットを獲得。M365Con 2027の会期中に登録を確認するとゴールドチケットと300クレジットを獲得。"
+    "eventReleaseText": "ゲームからMVP-Treffにアクセスして戻ると一度だけコミュニティピンと100クレジットを獲得。M365Con 2027の会期中に登録を確認するとゴールドチケットと300クレジットを獲得。",
+    "formatsRelease": "デュエルの長さを選択",
+    "formatsReleaseText": "依頼は3、5、7、9、12、15、18件から選択。費用、利益、パック枚数を事前に確認できます。依頼3件ごとにチーム、エネルギー、永続カードが回復。対人戦では両社が依頼数を確認します。",
+    "allianceRelease": "同盟と週間ミッション",
+    "allianceReleaseText": "ほかの最大7社と組んで合計18ポイントを目指そう。3ポイント以上貢献した各社は150クレジットを受け取れます。新しいバッジは40種類。"
   },
   "ko": {
     "title": "MVP Rush! M365.FM의 Microsoft MVP 카드 게임",
@@ -1172,9 +1228,9 @@ export const copy = {
     "r1": "팀 구성하기",
     "r1Body": "첫 팩에는 MVP 1장, 전문가 2장, 제품 1장, 훈련 1장, 행동 카드 3장이 들어 있어요. 두 팩을 열고 네 장으로 팀을 꾸리세요.",
     "r2": "상대의 수 읽기",
-    "r2Body": "에너지 5를 세 건의 의뢰에 나눠 쓰세요. 카드와 전술, 아이템과 부스트를 차례로 고르세요. 마지막에 막거나 패스해서 에너지 1을 회복하세요.",
+    "r2Body": "의뢰 3~18건을 고르세요. 팀 카드와 전술을 내고 아이템과 부스트를 정하세요. 방어하거나 패스해 에너지 1을 얻으세요. 3건마다 에너지가 5로 회복돼요.",
     "r3": "부스터 획득하기",
-    "r3Body": "대결마다 카드 8~10장을 얻어요. 사무실을 키우고 특성을 고르세요. 제품과 도구 4,400여 종을 장착해 10레벨까지 강화하세요.",
+    "r3Body": "결투 길이와 성과에 따라 카드 8~16장을 받아요. 사무실을 넓히고 재능과 레벨 10까지 강화 가능한 제품 4,400여 종으로 팀을 키우세요.",
     "exclusives": "커뮤니티 한정 카드",
     "con": "세션 88개에 연사 92명이 참여합니다. 실시간 참석이 확인되면 해당 세션의 연사 카드를 받습니다. Marcel Broschk 카드는 개막 세션에서 얻을 수 있습니다.",
     "net": "LinkedIn에서 Mirko Peters와 1촌을 맺고 게임 아이디어와 내 코드를 메시지로 보내세요. 미르코가 확인하면 ‘인맥왕 미르코’ 카드를 받을 수 있어요.",
@@ -1228,6 +1284,10 @@ export const copy = {
     "shopRelease": "부스터 7종과 낱장 구매",
     "shopReleaseText": "테마와 팩을 선택하세요. 아이템 4장은 60크레딧이에요. 1,200크레딧짜리 16장 팩은 MVP 한 장을 보장하며 50% 확률로 한 장 더 나와요. 낱장에는 가격과 사용 기간이 표시돼요.",
     "eventRelease": "보너스가 있는 이벤트 카드",
-    "eventReleaseText": "게임에서 MVP-Treff에 방문하고 돌아오면 한 번만 커뮤니티 핀과 100크레딧을 받아요. M365Con 2027 기간에 등록을 확인하면 황금 티켓과 300크레딧을 받아요."
+    "eventReleaseText": "게임에서 MVP-Treff에 방문하고 돌아오면 한 번만 커뮤니티 핀과 100크레딧을 받아요. M365Con 2027 기간에 등록을 확인하면 황금 티켓과 300크레딧을 받아요.",
+    "formatsRelease": "결투 길이 선택",
+    "formatsReleaseText": "의뢰를 3, 5, 7, 9, 12, 15, 18건 중에서 고르세요. 비용과 수익, 팩 크기를 미리 확인하세요. 3건마다 팀과 에너지, 영구 카드가 회복돼요. 두 회사가 길이를 확인해야 해요.",
+    "allianceRelease": "동맹과 주간 미션",
+    "allianceReleaseText": "최대 7개의 다른 회사와 함께 18점을 모으세요. 3점 이상 기여한 회사마다 150크레딧을 받습니다. 새 배지 40개도 모아 보세요."
   }
 };

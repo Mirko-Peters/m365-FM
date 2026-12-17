@@ -1,4 +1,5 @@
 import {TOPICS,TACTICS,boostCost,energyLeft,signature,points,duo,sum} from './world.js';
+import {currentLeg,finalBrief} from './format.js';
 import {productExtra} from './products.js';
 import {habit,favorite,isMirko} from './quirks.js';
 
@@ -43,7 +44,7 @@ const offers={
 export const USE_ONCE='Einmalig';
 export const KEEP='Dauerhaft';
 export const useLabel=p=>p.single?USE_ONCE:KEEP;
-export const useRule=p=>p.single?'Nach dem Ausspielen wird ein Exemplar verbraucht, auch bei Abbruch.':'Einmal pro Duell. Die Karte bleibt in deiner Sammlung.';
+export const useRule=p=>p.single?'Nach dem Ausspielen wird ein Exemplar verbraucht, auch bei Abbruch.':'Kehrt nach je drei Aufträgen und im nächsten Duell zurück.';
 export const stock=(s,id)=>Number(s.actions?.[id]||0);
 export function signatureHint(id,t){
  const which=favorite(id);
@@ -65,7 +66,12 @@ for(const [kind,list] of Object.entries({item:itemTypes,block:blockTypes})){
 }
 export const poolIds=(kind,topic)=>Object.keys(ACTIONS).filter(id=>ACTIONS[id].kind===kind&&ACTIONS[id].topic===topic);
 export const actionArt=a=>a.custom===undefined?[a.sheet,a.art]:['relic',a.custom];
-export const actionSpent=(b,side,id)=>b.rounds.some(r=>[r.moves[side].item,r.moves[side].block].includes(id));
+export function actionSpent(b,side,id){
+ const used=r=>r.moves[side].item===id||r.moves[side].block===id;
+ if(currentLeg(b).some(used))return true;
+ if(!ACTIONS[id]?.single)return false;
+ return b.rounds.filter(used).length>=(b.teams[side].copies?.[id]||1);
+}
 export const expense=(f,m)=>boostCost(f,m.boost||0)+(ACTIONS[m.item]?.cost||0)+(ACTIONS[m.block]?.cost||0);
 export const sameTopic=(action,f)=>!!action&&f.topics.includes(action.topic);
 const different=(f,p)=>!!(p&&f.origin&&p.origin&&f.origin!==p.origin);
@@ -78,7 +84,7 @@ export function itemEffect(b,j,m,op){
  if(item.art===12)return {value:2+Number(match),combo:m.tactic===0||isMirko(f.id),match,refund:Number(m.tactic===0)};
  const goal=[m.tactic===0,!!(f.gear&&f.topics.includes(f.gear)),m.boost===0,duo(op.tactic,m.tactic),
   different(f,prior),prev?.winner===1-j,!f.topics.includes(b.tasks[b.rounds.length]),!!f.gear,
-  m.tactic===1,m.boost>0,b.rounds.length===2,m.tactic===2][item.art];
+  m.tactic===1,m.boost>0,finalBrief(b),m.tactic===2][item.art];
  const extra=goal?[3,3,0,3,2,3,3,2,3,m.boost,3,3][item.art]:0;
  return {value:(item.art===2?2:1)+extra+Number(match),combo:goal,match,refund:item.art===2&&goal?1:0};
 }
@@ -94,14 +100,14 @@ function rawPoints(b,j,m,op){
  // Album perks are locked at match start. A switch must connect two real
  // pack origins. No duplicated benefit in the later legs of a long match.
  if(team.pin&&change&&!b.rounds.some(r=>r.details?.[j]?.teamwork))p.teamwork=1;
- if(team.ticket&&b.rounds.length===b.tasks.length-1)p.applause=1;
+ if(team.ticket&&finalBrief(b))p.applause=1;
  p.license=productExtra(b,j,m,f,counter,change,item.combo);
  if(f.id.startsWith('x-')&&m.tactic===2)p.special+=1;
  if(f.id.startsWith('a-')&&counter)p.special+=2;
  if(focus&&[p.fach,f.gear&&f.topics.includes(f.gear),!m.boost,change,item.combo,false][focus.branch])p.office=focus.n;
  p.talent+=(knows('lesen')&&counter?1:0)+(knows('mentor')&&change?2:0)+(knows('modul')&&item.match?1:0)+
    (knows('auftakt')&&!last?1:0)+(knows('rettung')&&last?.winner===1-j?2:0)+
-   (knows('wechsel')&&last&&last.moves[j].tactic!==m.tactic?1:0)+(knows('finale')&&b.rounds.length===2?2:0)+
+   (knows('wechsel')&&last&&last.moves[j].tactic!==m.tactic?1:0)+(knows('finale')&&finalBrief(b)?2:0)+
    (knows('plan')&&m.tactic===1?1:0)+(knows('prototyp')&&ACTIONS[m.item]?.cost===0?1:0)+
    (knows('tempo')&&m.tactic===0?1:0)+(knows('kette')&&item.combo&&last?.effects?.[j]?.combo?2:0)+
    (knows('siegel')&&m.tactic===2?1:0)+(knows('revue')&&duo(op.tactic,m.tactic)?2:0);

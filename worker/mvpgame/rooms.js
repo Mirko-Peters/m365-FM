@@ -1,4 +1,6 @@
 import {battle,check,dice,play,settle,team,upgradeState,prepareBattle,reserve,refund,consumeAction} from './engine.js';
+import {saveResult,settlementWrites} from './alliance.js';
+import {finished,validLength} from './public/format.js';
 import {awardBadges} from './public/goals.js';
 import {book,selected,canStake,leagueCost} from './public/firm.js';
 import {randomToken} from '../src/util.js';
@@ -15,7 +17,7 @@ async function loadRoom(d,code){
  if(r.host&&r.guest)return r;
  const game=JSON.parse(r.data);
  if(!game.rounds)return r.host?r:null;
- if(game.rounds.length!==3||!r.host&&!r.guest)return null;
+ if(!finished(game)||!r.host&&!r.guest)return null;
  const removed=r.host?1:0;
  game.teams[removed].name='Gast Consulting';game.teams[removed].emblem=null;
  return {...r,host:r.host||'closed',guest:r.guest||'closed',data:JSON.stringify(game)};
@@ -30,7 +32,7 @@ const latest=(d,u)=>d.prepare('SELECT state,rev FROM mvp_game_players WHERE pid=
 // is written. A waiting seat gets everything back. An active walkover costs
 // the quitter the stake. Two inactive players split it.
 export async function closeRoom(d,r,quitter=null){
- const g=JSON.parse(r.data),joined=!!g.rounds,complete=g.rounds?.length===3;
+ const g=JSON.parse(r.data),joined=!!g.rounds,complete=finished(g);
  check(!complete||quitter===null,'Bitte hole deine Belohnung ab.');
  const rows=await d.prepare("SELECT pid,user_id,rev,state FROM mvp_game_players WHERE pid IN (?,?) AND json_extract(state,'$.room')=?").bind(r.host,r.guest,r.code).all();
  const entries=rows.results.map(row=>({pid:row.pid,member:{id:row.user_id},rev:row.rev,state:upgradeState(JSON.parse(row.state))}));
@@ -56,7 +58,9 @@ export async function closeRoom(d,r,quitter=null){
    s.notice={key:nonce,kind:!joined?'cancel':winner===i?'forfeit':winner<0?'expired':'left',amount:s.credits-start};
    s.room=null;s.reserve=null;
   }
-  batch.push(saveQuery(d,u,'AND EXISTS(SELECT 1 FROM mvp_game_rooms WHERE '+guard+')',keys));
+  const extra='AND EXISTS(SELECT 1 FROM mvp_game_rooms WHERE '+guard+')';
+  if(complete)batch.push(...settlementWrites(d,u,extra,keys));
+  else batch.push(saveQuery(d,u,extra,keys));
  }
  batch.push(d.prepare('DELETE FROM mvp_game_rooms WHERE '+guard).bind(...keys));
  const writes=await d.batch(batch);
@@ -70,7 +74,7 @@ export async function activeRoom(d,u){
    if(r.host&&r.guest)return r;
    const g=JSON.parse(r.data);
    if(!g.rounds&&r.host)return r;
-   if(g.rounds?.length===3)return loadRoom(d,r.code);
+   if(finished(g))return loadRoom(d,r.code);
   }
   await closeRoom(d,r);
   reload(u,await latest(d,u));
@@ -90,10 +94,10 @@ export async function offer(d,u,a){
  check(/^[A-HJ-NP-Z2-9]{6}$/.test(code),'Der Code hat sechs Zeichen.');
  const r=await loadRoom(d,code);
  check(r&&!r.guest&&r.host!==u.pid,absent);
- const {host,stake=0,token=''}=JSON.parse(r.data);
+ const {host,stake=0,length=3,token=''}=JSON.parse(r.data);
  check(!Object.hasOwn(a,'token')||a.token===token,absent);
  const league=Math.min(selected(u.state),host.league||1);
- return {code,token,name:host.name,league,stake,prep:leagueCost(league),expires:r.expires};
+ return {code,token,name:host.name,length,league,stake,prep:leagueCost(league),expires:r.expires};
 }
 export async function createOrJoin(d,u,a,db){
  const s=u.state;
@@ -104,6 +108,8 @@ export async function createOrJoin(d,u,a,db){
  const code=plan?.code||roomKey();
  const stake=plan?.stake??a.stake??0,league=plan?.league||own.league;
  check(!join||a.accept===true&&a.stake===stake&&a.token===plan.token,'Bitte bestätige den Einsatz.');
+ const length=a.length===undefined?3:a.length;
+ check(validLength(length)&&(!join||length===plan.length),'Bitte bestätige die Anzahl der Aufträge.');
  check(a.league===league,'Bitte bestätige die Liga.');
  check(canStake(s,league,stake),'Einsatz oder Pitch zu teuer.');
  reserve(s,league,stake);s.room=code;
@@ -112,7 +118,7 @@ export async function createOrJoin(d,u,a,db){
    check(r&&!r.guest&&r.host!==u.pid,absent);
    const saved=JSON.parse(r.data);
    check((saved.token||'')===plan.token,absent);
-   const game=battle('room',saved.host,own,dice,Math.floor(dice()*3),stake);
+   const game=battle('room',saved.host,own,dice,Math.floor(dice()*3),stake,length);
    const first=saveQuery(d,u,'AND EXISTS(SELECT 1 FROM mvp_game_rooms WHERE code=? AND rev=? AND guest IS NULL AND expires>?)',[code,r.rev,seconds()]);
    const second=d.prepare("UPDATE mvp_game_rooms SET guest=?,data=?,rev=rev+1,expires=? WHERE code=? AND rev=? AND guest IS NULL AND EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND rev=? AND json_extract(state,'$.room')=?)")
      .bind(u.pid,JSON.stringify(game),seconds()+3600,code,r.rev,u.pid,u.rev+1,code);
@@ -121,7 +127,7 @@ export async function createOrJoin(d,u,a,db){
  }else{
    const writes=await d.batch([saveQuery(d,u),
     d.prepare("INSERT INTO mvp_game_rooms(code,host,rev,data,expires) SELECT ?,?,1,?,? WHERE EXISTS(SELECT 1 FROM mvp_game_players WHERE pid=? AND rev=? AND json_extract(state,'$.room')=?)")
-    .bind(code,u.pid,JSON.stringify({host:own,stake,token:randomToken(12)}),seconds()+1800,u.pid,u.rev+1,code)]);
+    .bind(code,u.pid,JSON.stringify({host:own,stake,length,token:randomToken(12)}),seconds()+1800,u.pid,u.rev+1,code)]);
    changed(writes[0]);changed(writes[1]);
  }
  u.rev++;
@@ -136,7 +142,7 @@ export async function roomAction(d,u,a,r,db){
  check(r.guest,'Die zweite Firma ist noch nicht da.');
  if(a.type==='finish'){
    settle(u.state,prepareBattle(JSON.parse(r.data)),side);awardBadges(u.state,db);
-   changed(await saveQuery(d,u).run());u.rev++;return null;
+   await saveResult(d,u);return null;
  }
  check(a.type==='play');
  for(let n=0;n<3;n++){
@@ -144,7 +150,7 @@ export async function roomAction(d,u,a,r,db){
    const game=prepareBattle(JSON.parse(r.data));
    check(a.round===game.rounds.length&&a.phase===game.phase&&!game.pending[side],'Dein Zug wurde schon gespeichert.');
    play(game,side,a.move);
-   const expiry=seconds()+(game.rounds.length===3?7*86400:3600);
+   const expiry=seconds()+(finished(game)?7*86400:3600);
    const state=game.consumables&&a.phase!=='hero'?structuredClone(u.state):null;
    let commit;
    if(state&&consumeAction(state,a)){

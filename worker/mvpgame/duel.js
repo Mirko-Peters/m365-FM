@@ -1,5 +1,6 @@
 import {topicIds,STAFF,BOTS,strength,energyLeft,hasPlayed,basePower} from './public/world.js';
 import {ACTIONS,PHASES,actionSpent,expense,resolveRound} from './public/tactics.js';
+import {finished,validLength,legStart} from './public/format.js';
 import {capFighter} from './public/firm.js';
 import {check,dice,int,pick,shuffled} from './rules.js';
 
@@ -9,7 +10,9 @@ function fit(team,league){
  const size=3+[2,4,7].filter(l=>l<=league).length;
  const kit={};
  for(const kind of ['item','block'])kit[kind]=(team.kit?.[kind]||[]).slice(0,size);
- return {name:team.name,emblem:team.emblem,pin:!!team.pin,ticket:!!team.ticket,cards:team.cards.map(c=>capFighter(c,league)),kit,focus};
+ const copies={};
+ for(const id of [...kit.item,...kit.block])if(ACTIONS[id]?.single)copies[id]=Math.min(team.copies?.[id]||1,6);
+ return {name:team.name,emblem:team.emblem,copies,pin:!!team.pin,ticket:!!team.ticket,cards:team.cards.map(c=>capFighter(c,league)),kit,focus};
 }
 function rival(a,rng,n,league){
  const all=shuffled(Object.keys(STAFF),rng),avg=a.cards.reduce((v,c)=>v+strength(c,null),0)/4;
@@ -37,9 +40,12 @@ function rival(a,rng,n,league){
   const branch=league>=9&&rng()<.56?1:league>=6&&rng()<.35?1:Math.floor(rng()*6);
   focus={branch,n:Math.ceil(league/4)};
  }
- return {name:BOTS[n%3],cards,kit,focus};
+ const copies={};
+ for(const id of [...kit.item,...kit.block])if(ACTIONS[id]?.single)copies[id]=league<=3?1:league<=6?2:3;
+ return {name:BOTS[n%3],cards,kit,focus,copies};
 }
-export function battle(mode,a,b,rng=dice,n=0,stake=0){
+export function battle(mode,a,b,rng=dice,n=0,stake=0,length=3){
+ check(validLength(length));
  const league=Math.min(a.league||1,b?.league||a.league||1);
  a=fit(a,league);
  if(mode==='cpu')b=rival(a,rng,n,league);
@@ -47,14 +53,21 @@ export function battle(mode,a,b,rng=dice,n=0,stake=0){
  else b=fit(b,league);
  const themes=t=>[...new Set(t.cards.flatMap(c=>c.topics))];
  const own=themes(a),other=themes(b);
- const one=pick(own,rng),two=pick(other.filter(t=>t!==one),rng)||pick(topicIds.filter(t=>t!==one),rng);
- // A balanced third brief. Pooling all unused themes gave a four-theme
- // CPU a systematic advantage over a new two-booster company.
- const remaining=list=>list.filter(t=>t!==one&&t!==two);
- const extra=remaining(rng()<.5?own:other);
- const neutral=topicIds.filter(t=>!own.includes(t)&&!other.includes(t));
- const third=pick(extra.length?extra:neutral.length?neutral:remaining(topicIds),rng);
- const tasks=mode==='cpu'?[one,two,third]:shuffled([one,two,third],rng);
+ const tasks=[];
+ // Give both companies one theme before drawing a third. Rotate the first
+ // pick and alternate the short last leg's advantage across seats.
+ const starts=mode==='cpu'||mode==='local'?0:Number(rng()<.5);
+ for(let leg=0;tasks.length<length;leg++){
+   const [first,second]=(starts+leg)%2?[other,own]:[own,other];
+   const one=pick(first,rng),two=pick(second.filter(t=>t!==one),rng)||pick(topicIds.filter(t=>t!==one),rng);
+   const remaining=list=>list.filter(t=>t!==one&&t!==two);
+   const extra=remaining(rng()<.5?own:other);
+   const neutral=topicIds.filter(t=>!own.includes(t)&&!other.includes(t));
+   const third=pick(extra.length?extra:neutral.length?neutral:remaining(topicIds),rng);
+   const group=mode==='cpu'?[one,two,third]:shuffled([one,two,third],rng);
+   if(group[0]===tasks.at(-1))[group[0],group[1]]=[group[1],group[0]];
+   tasks.push(...group.slice(0,length-tasks.length));
+ }
  return {mode,league,stake,consumables:true,teams:[a,b],tasks,art:n%3,rounds:[],phase:'hero',picks:[{},{}],pending:[null,null]};
 }
 // A player may still have an unfinished pre-expansion match. Keep resolved
@@ -69,7 +82,7 @@ export function prepareBattle(b){
  return b;
 }
 export function validateMove(b,i,m){
- check(b&&b.teams.length===2&&b.rounds.length<3&&!b.pending[i],'Du hast bereits gespielt.');
+ check(b&&b.teams.length===2&&!finished(b)&&!b.pending[i],'Du hast bereits gespielt.');
  check(m&&typeof m==='object'&&!Array.isArray(m));
  if(b.phase==='hero'){
    check(int(m.slot,3)&&int(m.tactic,2));
@@ -88,11 +101,12 @@ export function validateMove(b,i,m){
 function cpuMove(b,rng){
  // Only resolved information. The human move has not entered b.pending.
  const n=b.rounds.length,task=b.tasks[n],energy=energyLeft(b,1),hand=b.teams[1],lv=b.league;
+ const end=Math.min(b.tasks.length,legStart(b)+3);
  const jitter=lv<=2?2.6:lv<=5?1.45:.7;
  if(b.phase==='hero'){
   const choices=hand.cards.flatMap((c,slot)=>{
     if(hasPlayed(b,1,slot))return [];
-    const reserve=b.tasks.slice(n+1).some(t=>c.topics.includes(t))?(lv>=5?3.5:2.3):0;
+    const reserve=b.tasks.slice(n+1,end).some(t=>c.topics.includes(t))?(lv>=5?3.5:2.3):0;
     return [{slot,priority:strength(c,task)-reserve+rng()*jitter}];
   });
   const prev=b.rounds.at(-1)?.moves[0].tactic;
@@ -106,8 +120,8 @@ function cpuMove(b,rng){
    const move={...b.picks[1],boost,[phase]:id},price=expense(f,move);
    if(price>energy)continue;
    const r=resolveRound(b,[foe,move]),delta=r.total[1]-r.total[0];
-   const saved=n===2?0:Math.min(5,energy-price+r.refund[1]);
-   const reserve=phase==='item'&&!saved&&n<2?.86:0;
+   const saved=n===end-1?0:Math.min(5,energy-price+r.refund[1]);
+   const reserve=phase==='item'&&!saved&&n<end-1?.86:0;
    const useful=delta>0?Math.min(1.8,delta*.26)+2:delta===0?0:Math.max(-3,delta*.43)-1;
    let priority=useful+delta*.27+saved*(.65+lv*.045)-reserve+rng()*jitter;
    if(phase==='block'&&id&&ACTIONS[id].art===9)priority+=lv*.09;
@@ -134,7 +148,7 @@ export function displayBattle(b,side=0){
  const {pending,teams,debit,...rest}=prepareBattle(b);
  return {...rest,teams:teams.map((t,j)=>{
   if(j===side)return t;
-  const {kit,...visible}=t;
+  const {kit,copies,...visible}=t;
   return visible;
  }),side,locked:!!pending[side]};
 }

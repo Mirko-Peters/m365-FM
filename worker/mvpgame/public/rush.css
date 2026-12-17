@@ -697,3 +697,57 @@ dialog.image-post::backdrop{background:#030618cf;backdrop-filter:blur(5px)}
  .new-cards .draw .gain{max-width:100%;overflow-wrap:anywhere}
  .new-cards .draw .gain svg{flex-shrink:0}
 }
+
+/* The quote, locked offer and settlement all read the same length. */
+.pitch-format{border:1px solid #445b9c;border-radius:14px;background:linear-gradient(135deg,#14296a85,#090e2b);padding:14px 15px;margin:14px 0;color:#edf6ff}
+.pitch-label,.length-prize,.hand-refresh,.contract-run,.contract-meter,.contract-meter i{display:flex;align-items:center;justify-content:center;gap:7px}
+.pitch-label{justify-content:space-between;font-weight:900;flex-wrap:wrap}
+.pitch-label strong{color:var(--yellow)}
+.length-menu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0;gap:6px}
+.pitch .length-menu .option{min-height:44px;min-width:0;padding:0;font:800 1.26rem var(--cond);position:relative;border-radius:9px}
+.length-prize{flex-wrap:wrap;margin-top:12px;justify-content:flex-start;color:#f5f8ff;font-size:14px;font-weight:850}
+.length-prize svg{color:var(--yellow)}
+.length-prize>span{margin-inline-start:auto;color:#becfef}
+.length-prize .quality{font-size:12px;padding:2px 6px}
+.pitch .pitch-format p{font-size:14px;line-height:1.35;margin:7px 0 0}
+.contract-run{gap:16px;color:#d3e7ff;font-size:13px;font-weight:900;flex-wrap:wrap}
+.contract-meter{gap:3px}
+.contract-meter i{border-radius:5px;width:16px;height:17px;background:#1b2b5b;border:solid 1px #576d9c;color:var(--ink);font-size:13px;font-style:normal}
+.contract-meter i:nth-child(3n+4){margin-inline-start:5px}
+.contract-meter i.won{background:#49edca;border-color:#7fffd4}
+.contract-meter i.lost{background:#fa6088;border-color:#ff758e}
+.contract-meter i.tie{background:#e2e6fb;border-color:#fff}
+.hand-refresh{color:#81ffdf;font-weight:900;font-size:14px;text-align:center}
+.progress-list{flex-wrap:wrap}
+@media(max-width:540px){
+ .pitch-format{padding:10px}
+ .length-menu{gap:3px}
+ .pitch .length-menu .option{font-size:1.05rem;min-height:41px}
+ .length-prize{gap:4px;font-size:13px}
+ .length-prize>span{margin-inline-start:0}
+ .pitch .pitch-format p,.pitch .balance{font-size:13px}
+ .contract-run{gap:6px 10px}
+ .contract-meter{gap:2px}
+ .contract-meter i{width:12px;height:14px;border-radius:3px;font-size:11px}
+ .contract-meter i:nth-child(3n+4){margin-inline-start:3px}
+ .progress-list{gap:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hand-refresh svg{animation:cycle-glow .85s ease-out}
+ .contract-meter i.won,.contract-meter i.lost,.contract-meter i.tie{animation:dot-score .35s ease-out}
+}
+@keyframes cycle-glow{from{transform:rotate(-225deg) scale(.7);filter:drop-shadow(0 0 9px #5ffae0)}to{transform:none}}
+@keyframes dot-score{from{transform:translateY(-3px) scale(.9);opacity:.5}to{transform:none;opacity:1}}
+
+
+@media(min-width:820px){
+ .pitch-columns.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px}
+ .pitch-columns.split>div+div{border-inline-start:1px solid #395584;padding-inline-start:25px}
+ .pitch-format p,.pitch-columns.split p{font-size:14px}
+}
+
+.format-help{max-width:100%;overflow-x:auto}
+.format-help table{min-width:100%;font-variant-numeric:tabular-nums}
+.format-help td:nth-child(3){color:#cadaff}
+.format-help td:nth-child(4){color:var(--yellow)}
+@media(max-width:490px){.format-help :is(th,td){font-size:12px;overflow-wrap:anywhere;padding-inline:4px}}

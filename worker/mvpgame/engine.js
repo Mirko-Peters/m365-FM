@@ -1,6 +1,8 @@
 import {T,topicIds,STAFF,SKILLS,level,available,fighter,result,odds,SHOP_PACKS,productPrice,MAX_XP,squadSize,fusion} from './public/world.js';
 import {completeProjects,awardBadges,recordMilestones,achievements} from './public/goals.js';
 import {book,companyLevel,leagueCost,money,newOffice,quote,rating,salary,seats,selected,strategy,upgrades} from './public/firm.js';
+import {weekId,contribution,LIMIT} from './public/week.js';
+import {bonusCards,finished,validLength,scale} from './public/format.js';
 import {GEAR,GEAR_LIMIT,productPools} from './public/products.js';
 import {TREFF,CON} from './public/collectibles.js';
 import {ACTIONS,poolIds,stock} from './public/tactics.js';
@@ -102,7 +104,7 @@ function giveJunk(s,rng){
   s.junk[id]=(s.junk[id]||0)+1;
   return {type:'junk',id,note:s.junk[id]===1?'Neu':'×'+s.junk[id]};
 }
-function drawPack(s,db,kind,theme,rng,tier=0,league=1){
+function drawPack(s,db,kind,theme,rng,tier=0,league=1,length=3){
   const isStart=kind==='starter',free=kind==='bonus',offer=kind==='shop'?SHOP_PACKS[tier]:null;
   if(offer?.only){
     const product=offer.only==='product';
@@ -148,7 +150,7 @@ function drawPack(s,db,kind,theme,rng,tier=0,league=1){
   const extras=shuffled([...pool('item'),...pool('block')],rng).filter(id=>!candidates.includes(id));
   // Merit slots favour discoveries over repeats in the selected theme.
   if(!free&&!isStart)candidates.push(extras.shift());
-  const extraCount=offer?offer.count-8-Number(!!offer.second):tier;
+  const extraCount=offer?offer.count-8-Number(!!offer.second):tier+bonusCards(length);
   for(let n=0;n<extraCount;n++){
     const index=extras.findIndex(id=>!s.actions[id]);
     candidates.push(extras.splice(Math.max(0,index),1)[0]);
@@ -181,19 +183,21 @@ export function team(s,db){
   check(s.squad.length===squadSize&&new Set(s.squad).size===squadSize,'Dein Team braucht vier verschiedene Karten.');
   return {name:s.company,emblem:s.emblem||null,cards:s.squad.map(id=>fighter(db,s,id)),
    pin:!!s.keeps?.[TREFF],ticket:!!s.keeps?.[CON],
+   copies:Object.fromEntries([...s.kit.item,...s.kit.block].filter(id=>ACTIONS[id].single).map(id=>[id,stock(s,id)])),
    kit:structuredClone(s.kit),league:selected(s),focus:strategy(s.office,selected(s))};
 }
 export function settle(s,b,side){
-  check(b.rounds.length===3,'Das Duell läuft noch.');
+  check(finished(b),'Das Duell läuft noch.');
   const tally=result(b);
   const outcome=tally.winner===-1?'draw':tally.winner===side?'win':'loss';
   const beforeLevel=companyLevel(s),league=b.league||1;
-  const loot=money(b.mode,outcome,league,s.office);
+  const length=b.tasks.length;
+  const loot=money(b.mode,outcome,league,s.office,length);
   const stars=rating(b,side),stake=b.stake||0;
   const prep=s.reserve?leagueCost(league):0;
   const paid=s.reserve?.prep||0,rebate=paid-prep;
   const pot=stake*(outcome==='win'?2:outcome==='draw'?1:0);
-  const rep=({win:3,draw:2,loss:1})[outcome]*(b.mode==='room'?2:1);
+  const rep=scale(({win:3,draw:2,loss:1})[outcome],length)*(b.mode==='room'?2:1);
   const role=b.teams[side];
   s.rep+=rep;
   const afterLevel=companyLevel(s);
@@ -225,7 +229,7 @@ export function settle(s,b,side){
   if(outcome==='win'){s.wins++;s.streak++;}
   else {if(outcome==='draw')s.draws++;s.streak=0;}
   s.best=Math.max(s.best,s.streak);
-  if(tally.wins[side]===3)s.stats.perfect=(s.stats.perfect||0)+1;
+  if(tally.wins[side]===length)s.stats.perfect=(s.stats.perfect||0)+1;
   for(const r of b.rounds){
     const c=b.teams[side].cards[r.moves[side].slot],stat='use-'+c.origin;
     if(c.origin)s.stats[stat]=(s.stats[stat]||0)+1;
@@ -235,11 +239,21 @@ export function settle(s,b,side){
   const done=completeProjects(s,played.map(p=>s.cards[p.id]),outcome==='win',b,side);
   const extra=done.length*30;
   book(s,'project',extra);
-  s.report={done,extra,mode:b.mode,outcome,loot,played,stars,league,fees,prep,stake,pot,net,rep,beforeLevel,afterLevel,opponent:b.teams[1-side].name,
+  s.report={length,done,extra,mode:b.mode,outcome,loot,played,stars,league,fees,prep,stake,pot,net,rep,beforeLevel,afterLevel,opponent:b.teams[1-side].name,
     scores:[tally.scores[side],tally.scores[1-side]],wins:[tally.wins[side],tally.wins[1-side]]};
-  s.history.unshift({mode:b.mode,outcome,wins:s.report.wins,league,tier:stars.tier,net:net+extra});
+  if(s.alliance){
+    const group=s.alliance,week=weekId(Math.floor(Date.now()/1000));
+    const before=group.week===week?group.points:0;
+    const delta=Math.min(LIMIT-before,contribution(b,side,week));
+    group.week=week;group.points=before+delta;
+    s.report.teamWork={week,delta,total:group.points};
+    if(delta)add('effort',delta);
+  }
+  if(length>=9)add('marathon');
+  if(length===18&&outcome==='win')add('fullwin');
+  s.history.unshift({length,mode:b.mode,outcome,wins:s.report.wins,league,tier:stars.tier,net:net+extra});
   s.history.length=Math.min(8,s.history.length);
-  s.inbox.push({kind:b.mode,tier:stars.tier,league,options:outcome==='win'?shuffled(topicIds,dice).slice(0,3):null});
+  s.inbox.push({length,kind:b.mode,tier:stars.tier,league,options:outcome==='win'?shuffled(topicIds,dice).slice(0,3):null});
   s.room=null;
   s.battle=null;
 }
@@ -258,7 +272,7 @@ function applyAction(s,a,db,rng){
     const b=s.battle;
     if(a.type==='finish'){settle(s,b,0);return;}
     if(a.type==='leave'){
-      check(b.rounds.length<3,'Bitte hole deine Belohnung ab.');
+      check(!finished(b),'Bitte hole deine Belohnung ab.');
       s.reserve=null;s.battle=null;return;
     }
     check(a.type==='play'&&a.phase===b.phase&&a.round===b.rounds.length,'Der Auftrag hat sich geändert.');
@@ -288,12 +302,12 @@ function applyAction(s,a,db,rng){
   }
   if(a.type==='open'){
     check(s.inbox.length,'Kein Booster übrig.');
-    const {kind,options,tier,league}=s.inbox[0];
+    const {kind,options,tier,league,length}=s.inbox[0];
     if(options)check(options.includes(a.topic),'Wähle ein Boosterthema.');
     s.inbox.shift();
     const theme=options?a.topic:null;
     s.report=null;
-    drawPack(s,db,kind,theme,rng,tier,league);return;
+    drawPack(s,db,kind,theme,rng,tier,league,length);return;
   }
   check(!s.pack&&!s.report,'Schließe zuerst die Kartenansicht.');
   if(a.type==='division'){
@@ -372,9 +386,11 @@ function applyAction(s,a,db,rng){
   if(a.type==='battle'){
     check(!s.inbox.length&&a.mode==='cpu');
     check(a.league===selected(s),'Bitte bestätige die Liga.');
+    const length=a.length===undefined?3:a.length;
+    check(validLength(length),'Wähle die Anzahl der Aufträge.');
     const own=team(s,db);
     reserve(s,own.league);
-    s.battle=battle(a.mode,own,null,rng,s.duels);return;
+    s.battle=battle(a.mode,own,null,rng,s.duels,0,length);return;
   }
   const c=typeof a.id==='string'&&Object.hasOwn(s.cards,a.id)?s.cards[a.id]:null;
   check(c,'Diese Karte gehört dir noch nicht.');
@@ -404,5 +420,7 @@ function applyAction(s,a,db,rng){
   }
 }
 export function displayState(s){
-  return {...s,battle:displayBattle(s.battle)};
+  const {alliance,...state}=s;
+  const team=alliance?{name:alliance.name,code:alliance.code,joined:alliance.joined}:undefined;
+  return {...state,alliance:team,battle:displayBattle(s.battle)};
 }

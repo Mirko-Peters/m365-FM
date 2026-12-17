@@ -1,3 +1,4 @@
+import {finalBrief} from './format.js';
 import {products,kits,cli,sources} from './product-data.js';
 export const GEAR=Object.create(null);
 export const CATEGORIES={cloud:'Azure-Kataloge',apps:'Microsoft-Tools',toys:'PowerToys',it:'Sysinternals',cli:'Azure CLI',sdk:'Azure SDK',arm:'Azure Resource Manager',azps:'Azure PowerShell',graph:'Microsoft Graph PowerShell',pac:'Power Platform CLI',win:'Windows CMD',gh:'GitHub CLI'};
@@ -43,7 +44,7 @@ export function productExtra(b,side,m,f,counter,different,combo){
  const p=GEAR[f.product||f.gear];
  if(!p)return 0;
  const n=b.rounds.length;
- return p.license*Number([m.tactic===0,m.tactic===1,m.tactic===2,n===0,n===1,n===2,m.boost===0,m.boost===3,combo,
+ return p.license*Number([m.tactic===0,m.tactic===1,m.tactic===2,n===0,n===1,finalBrief(b),m.boost===0,m.boost===3,combo,
    f.topics.includes(b.tasks[n]),counter,different][p.effect]);
 }
 

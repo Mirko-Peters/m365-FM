@@ -1,4 +1,5 @@
 import {GEAR} from './products.js';
+import {currentLeg} from './format.js';
 import {revive} from './quirks.js';
 import {SPECIALS,stageBonus} from './specials.js';
 // Each MVP print and its source portrait are keyed by exact profile ID.
@@ -103,8 +104,8 @@ export function fusion(c){
 }
 export const boostCost=(card,n)=>Math.max(0,n-(card?.skills.includes('spar')?1:0));
 export const rankName=n=>['Start-up','Agentur','Beratungshaus','Tech-Pioniere','Cloud-Legenden'][Math.min(4,Math.floor(n/5))];
-export const energyLeft=(battle,i)=>battle.rounds.reduce((v,r)=>Math.min(5,v-r.cost[i]+(r.refund?.[i]||0)),5);
-export const hasPlayed=(battle,i,slot)=>battle.rounds.some(r=>r.moves[i].slot===slot)&&!revive(battle,i,slot);
+export const energyLeft=(battle,i)=>currentLeg(battle).reduce((v,r)=>Math.min(5,v-r.cost[i]+(r.refund?.[i]||0)),5);
+export const hasPlayed=(battle,i,slot)=>currentLeg(battle).some(r=>r.moves[i].slot===slot)&&!revive(battle,i,slot);
 export const duo=(i,j)=>((i+1)%3)===j;
 export const squadSize=4;
 export const SHOP_PACKS=[

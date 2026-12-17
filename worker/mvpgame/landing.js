@@ -138,6 +138,8 @@ ${lineup?'<link rel="modulepreload" href="/ink.js">':'<link rel="preload" href="
 // One entry per shipped player-facing release, newest first. The localized
 // changelog, direct links and metadata share these stable slugs.
 export const releases=[
+ ['alliance','2026-12-17','0.8','Network','allianceRelease','play/#alliance'],
+ ['formats','2026-12-17','0.7','Swords','formatsRelease','play/'],
  ['supplies','2026-12-17','0.6','ShoppingBag','shopRelease','play/#packs'],
  ['events','2026-12-17','0.5','Gift','eventRelease','play/#treff'],
  ['squad','2026-12-17','0.4','UsersRound','teamRelease',''],

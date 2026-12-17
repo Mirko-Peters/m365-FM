@@ -63,7 +63,7 @@ export function completeProjects(s,cards,won,b,side){
    if(p.kind==='gear'?tech.size<p.n:serials.size<p.n)continue;
    if(p.kind==='win'&&!won)continue;
    if(p.topics&&!p.topics.every(t=>topics.has(t)))continue;
-   if(p.kind==='grand365'&&(!b.rounds.every(r=>r.winner===side)||energyLeft(b,side)!==0))continue;
+   if(p.kind==='grand365'&&(b.rounds.length!==3||!b.rounds.every(r=>r.winner===side)||energyLeft(b,side)!==0))continue;
    if(challenges[p.kind]&&!cards.some((c,i)=>{
     if(!c.pack||p.topics[0]!==c.origin)return false;
     const r=b.rounds[i];
@@ -73,7 +73,7 @@ export function completeProjects(s,cards,won,b,side){
      case 'expert':return r.winner===side&&r.details[side].fach>0;
      case 'tool':return GEAR[c.gear]?.topic===c.origin;
      case 'counter':return r.details[side].taktik>0;
-     case 'finish':return i===2&&r.winner===side;
+     case 'finish':return i===b.rounds.length-1&&r.winner===side;
     }
     return false;
    }))continue;
@@ -92,7 +92,7 @@ ladder('duels','duels','Dauerbrenner',[1,3,5,10,25,50,100,250,500,1000],1,'Gespi
 ladder('duels','wins','Projektprofi',[1,3,5,10,25,50,100,250,500],0,'Gewonnene Duelle');
 ladder('duels','best','Unaufhaltsam',[2,3,5,7,10,15,20,30],2,'Siege in Folge');
 ladder('duels','human','Rivalität',[1,3,5,10,20,50,100,200],3,'Duelle gegen Menschen');
-ladder('duels','perfect','Durchmarsch',[1,3,5,10,20,50,100],9,'Duelle mit drei gewonnenen Aufträgen');
+ladder('duels','perfect','Durchmarsch',[1,3,5,10,20,50,100],9,'Duelle mit allen gewonnenen Aufträgen');
 ladder('duels','counters','Taktikgenie',[1,5,10,25,50,100,250,500],2,'Erfolgreiche Konter');
 ladder('collection','packs','Packfieber',[1,2,5,10,25,50,100,250,500,1000],4,'Geöffnete Booster');
 ladder('collection','mvps','Sternensammler',[1,2,3,5,10,20,50,100,250,500],5,'Verschiedene MVPs');
@@ -151,6 +151,15 @@ for(const [category,key,name,n,art,tip] of [
  ['collection','office','Schlüsselübergabe',[2,3,4,5,6,7,8,9,10],7,'Bürostufe'],
  ['special','show','Stammgast',[1],10,'M365 Show auf LinkedIn']
 ])ladder(category,key,name,n,art,tip);
+// Keep sequence numbers stable in previously issued share links.
+for(const [category,key,name,n,art,tip] of [
+ ['duels','marathon','Langstrecke',[1,3,10,25,50,100,250,500],4,'Duelle mit mindestens neun Runden'],
+ ['duels','fullwin','Bis zum Schluss',[1,2,5,10,20,50,100,250],5,'Siege in 18 Runden'],
+ ['special','cooperation','Gemeinsame Sache',[1,2,4,8,12,20,36,52],6,'Abgeholte Allianzprämien'],
+ ['special','effort','Teamgeist',[3,6,12,24,60,120,300,600],8,'Punkte für die Allianz'],
+ ['special','redbull','Dosenpfand',[1,3,7,15,30,60],10,'Red Bull mit Mirko kombiniert'],
+ ['special','keeps','Erinnerungsstücke',[1,2],11,'Gesammelte Eventkarten']
+])ladder(category,key,name,n,art,tip);
 export function recordMilestones(s,b,side,won){
  const add=key=>s.stats[key]=(s.stats[key]||0)+1;
  if(won){
@@ -161,6 +170,7 @@ export function recordMilestones(s,b,side,won){
  }
  for(const r of b.rounds){
    const m=r.moves[side],f=b.teams[side].cards[m.slot];
+   if(r.effects?.[side]?.bonusXP)add('redbull');
    if(r.details[side].taktik&&f.origin)add('master-'+f.origin);
    if(f.gear===r.task&&f.topics.includes(r.task))add('gearplay');
    if(f.skills.length>=4)add('trained');
@@ -176,7 +186,7 @@ export function recordMilestones(s,b,side,won){
 }
 export function metrics(s,db){
  const all=Object.values(s.cards),ids=Object.keys(s.cards);
- const scores={...s.stats,duels:s.duels,wins:s.wins,best:s.best,human:s.human,packs:s.packs,
+ const scores={...s.stats,keeps:Object.keys(s.keeps||{}).length,duels:s.duels,wins:s.wins,best:s.best,human:s.human,packs:s.packs,
   mvps:ids.filter(isMvp).length,team:ids.filter(id=>/^[phxa]-/.test(id)).length,
   items:Object.keys(s.items).length,maxgear:Object.values(s.items).filter(n=>n>=3).length,
   actions:Object.keys(s.actions||{}).length,clutter:Object.keys(s.junk||{}).length,

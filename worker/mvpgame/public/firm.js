@@ -1,4 +1,5 @@
 // Shared, deterministic price quotes. Only the Worker mutates balances.
+import {limits,scale} from './format.js';
 import {quirkId} from './quirks.js';
 import {prizes,PATHS,level} from './world.js';
 export const RANKS=[0,4,12,25,50,90,150,240,375,560];
@@ -38,22 +39,24 @@ export function capFighter(f,league){
  const lv=Math.min(f.lv,league),grade=Math.min(f.grade,league);
  return {...f,lv,grade,skills:f.skills.slice(0,lv-1)};
 }
-export function quotePitch(s,mode,league,stake=0){
+export function quotePitch(s,mode,league,stake=0,length=3){
  const prep=leagueCost(league),fees=s.squad.flatMap(id=>{
    const fee=salary({lv:level(s.cards[id].xp)},league,s.office);
    return quirkId(id)===2?[fee,fee]:[fee];
  }).sort((a,b)=>a-b);
  const total=a=>a.reduce((n,x)=>n+x,0);
- const min=total(fees.slice(0,3)),max=total(fees.slice(-3));
- const income=money(mode,'win',league,s.office);
+ const full=Math.floor(length/3),tail=length%3;
+ const min=full*total(fees.slice(0,3))+total(fees.slice(0,tail));
+ const max=full*total(fees.slice(-3))+(tail?total(fees.slice(-tail)):0);
+ const income=money(mode,'win',league,s.office,length);
  return {prep,stake,min,max,win:income.credits,gross:income.credits+stake*2,net:income.credits+stake-prep-min};
 }
-export function money(mode,outcome,league,office){
+export function money(mode,outcome,league,office,length=3){
  const p=prizes(mode,outcome);
- // A high pitch is more valuable. The preparation cost and salaries apply
- // once, while human opponents pay triple rewards to both participants.
+ // Charge preparation and stake once per duel, wages per appearance.
+ // Round the base credits before the human multiplier to preserve exact 3×.
  const growth=[0,0,12,27,46,69,96,127,162,201,245][league];
- return {...p,credits:p.credits+p.factor*(growth+(office.hq-1)*3),
+ return {...p,credits:p.factor*scale(p.credits/p.factor+growth+(office.hq-1)*3,length),
   xp:Math.round((p.xp+(league-1)*p.factor)*(1+office.academy/10))};
 }
 export function rating(b,side){
@@ -63,7 +66,8 @@ export function rating(b,side){
  const combos=count(r=>r.effects?.[side]?.combo);
  const blocks=count(r=>r.effects?.[side]?.blocked>0);
  const score=won*2+counters+combos+blocks;
- return {won,counters,combos,blocks,score,tier:score>=8?2:score>=4?1:0};
+ const {gold,silver}=limits(b.tasks?.length||3);
+ return {won,counters,combos,blocks,score,tier:score>=gold?2:score>=silver?1:0};
 }
 export function awardDay(s,ms=Date.now()){
  const day=today(ms),last=s.daily||{};

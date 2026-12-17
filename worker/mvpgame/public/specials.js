@@ -36,12 +36,13 @@ export const SPECIALS={
   edition:'LinkedIn · 1°',link:'https://www.linkedin.com/in/m365showpodcast/',power:'Lass uns kurz syncen',hint:'+2 nach einer Karte aus einem anderen Booster.'},
  ...SPEAKERS
 };
+import {finalBrief} from './format.js';
 export function stageBonus(b,side,f){
  const prev=b.rounds.at(-1),effect=SPEAKERS[f.id]?.effect;
  if(f.id===FOLLOW&&prev?.effects?.[side]?.blocked)return 2;
  if(f.id===NETWORK&&prev&&b.teams[side].cards[prev.moves[side].slot].origin)return 2;
  if(effect===undefined)return 0;
- const trigger=[b.rounds.length===2,b.rounds.length===0,b.rounds.length===1,f.gear===b.tasks[b.rounds.length],
+ const trigger=[finalBrief(b),b.rounds.length===0,b.rounds.length===1,f.gear===b.tasks[b.rounds.length],
   prev?.winner===1-side,prev?.winner===side];
  return trigger[effect]?2:0;
 }

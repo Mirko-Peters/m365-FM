@@ -1,3 +1,5 @@
+import {allianceButton} from './clubs.js';
+import {finished,prizeCount} from './format.js';
 import {packShop} from './shop-packs.js';
 import {COLLECTIBLES} from './collectibles.js';
 import {actionShop,actionCard,drawer,productsPanel,rack} from './arsenal.js';
@@ -63,7 +65,7 @@ export function inboxScreen({s}){
      ${rewardBox(s,box)}
    </section>`;
 }
-export function lobby({s,db}){
+export function lobby({s,db,data}){
  const countReady=s.squad.filter(id=>available(s.cards[id])>0).length;
  const hero=s.duels%3;
  const nextProject=projects.some(p=>!s.projects[p.id]);
@@ -80,7 +82,7 @@ export function lobby({s,db}){
      <div class="brief">
       <span class="sticker">${I('Swords',17)}<span>Duell</span> #${s.duels+1}</span>
       ${title('Wer holt den','Auftrag?')}
-      <p>Drei Aufträge, fünf Energiepunkte. Du stellst das Team.</p>
+      <p>3 bis 18 Aufträge. Längere Duelle bringen mehr Credits und Karten.</p>
       <div class="join-row">${btn('pitch',I('Monitor',22)+'<span>Gegen Computer</span>','btn primary big')}${btn('pvp',I('UsersRound',22)+'<span>Gegen Spieler</span> <b>3×</b>','btn pink big')}</div>
      </div>
    </div>
@@ -101,6 +103,7 @@ export function lobby({s,db}){
        ${nextProject?btn('nav','<span><b>Großprojekte</b><small>'+Object.keys(s.projects).length+' / '+projects.length+'</small></span>'+I('ArrowRight',20),'project-link','goals'):''}
      </aside>
    </div>
+   <div class="seasons">${allianceButton(s,data?.week)}</div>
    <p class="muted-copy tip">${I('Lightbulb',17)} <span>${countReady?'Pfeil an der Karte? Im Talentbaum wartet ein Punkt.':'Tippe auf eine Karte für Talente, Produkte und Training.'}</span></p>
   </section>`;
 }
@@ -164,7 +167,7 @@ export function shop({s,ui}){
  const tabs=segments('shop',[['gear','Produkte','Package'],['packs','Booster','GalleryVerticalEnd'],['item','Items','Zap'],['block','Blocks','ShieldCheck']],ui.shop);
  return `<section class="page album shop">
    ${pageTitle('Shop',coin(s.credits,26))}${tabs}
-   <p class="subtitle"><span>${equipment?'Rüste Produkte aus und verbessere sie bis Stufe 10.':packs?'Wähle zuerst die Boosterstufe und dann dein Thema.':'Einmalige Karten verbrauchst du beim Spielen. Dauerhafte Karten sind im nächsten Duell wieder verfügbar.'}</span> <span>Nur Spielcredits.</span></p>
+   <p class="subtitle"><span>${equipment?'Rüste Produkte aus und verbessere sie bis Stufe 10.':packs?'Wähle zuerst die Boosterstufe und dann dein Thema.':'Einmalige Karten verbrauchst du beim Spielen. Dauerhafte Karten kehren nach drei Aufträgen oder im nächsten Duell zurück.'}</span> <span>Nur Spielcredits.</span></p>
    ${equipment?productsPanel(s,ui,{pages,searchTools,zero},true):packs?packShop(s,ui.tier):actionShop(s,ui,{pages,segments,searchTools,zero})}
  </section>`;
 }
@@ -217,7 +220,7 @@ export function waiting({s,data}){
    <p class="loading">Warte auf die zweite Firma …</p>
    <p class="muted-copy">Der Raum bleibt 30 Minuten offen.</p>
    <p class="muted-copy">Für eine DM kopieren wir den Einladungstext. Füge ihn im LinkedIn-Chat ein und sende ihn selbst.</p>
-   <p><span>Liga</span> ${data.live.league} · <span>Einsatz</span> ${coin(data.live.stake||0)}</p>
+   <p><span>Liga</span> ${data.live.league} · ${data.live.length||3} <span>Aufträge</span> · <span>Einsatz</span> ${coin(data.live.stake||0)}</p>
    ${shareButtons(null,data.live)}
    <div class="btn-row">${btn('leave','Abbrechen','btn')}</div>
   </section>`;
@@ -239,9 +242,18 @@ function scorebar(b,side){
 }
 export function field(ctx){
  const {s,ui}=ctx,b=s.battle;
- if(b.rounds.length===3||ui.lastRound!==null&&ui.lastRound<b.rounds.length)return roundSummary(ctx);
+ if(finished(b)||ui.lastRound!==null&&ui.lastRound<b.rounds.length)return roundSummary(ctx);
  const activeProject=projects.find(p=>p.id===ui.tracked&&!s.projects[p.id]);
  return arena(ctx,scorebar(b,b.side),activeProject?projectLabel(activeProject):null);
+}
+function progress(b,i){
+ const dots=b.tasks.map((t,n)=>{
+    const r=b.rounds[n];
+    const badge=!r?'':r.winner===-1?'tie':r.winner===i?'won':'lost';
+    return '<i class="'+badge+'" title="'+esc(tr(T[t].name))+'">'+(!r?'':badge==='tie'?'=':badge==='won'?'✓':'×')+'</i>';
+ }).join('');
+ return `<div class="contract-run"><span><span>Auftrag</span> <bdi dir="ltr">${b.rounds.length} / ${b.tasks.length}</bdi></span>
+   <span class="contract-meter" dir="ltr" aria-hidden="true">${dots}</span></div>`;
 }
 function roundSummary({s,db}){
  const b=s.battle,i=b.side||0,r=b.rounds.at(-1),n=b.rounds.length;
@@ -258,26 +270,35 @@ function roundSummary({s,db}){
  }
  return `<section class="page center round-result">
     ${scorebar(b,i)}
+    ${b.tasks.length>3?progress(b,i):''}
     ${title(tie?'Gleichstand!':won?'Auftrag gewonnen!':'Auftrag verpasst!')}
     <div class="clash">${entry(i)}<div class="vs-burst">${I('Zap',44,'fill')}<b>VS</b></div>${entry(1-i)}</div>
-    ${btn(n===3?'finish':'nextRound','<span>'+(n===3?'Duell auswerten':'Nächster Auftrag')+'</span>'+I('ChevronRight'),'btn primary big')}
+    ${!finished(b)&&n%3===0?'<div class="hand-refresh">'+I('RotateCcw',17)+' <span>Team und Energie wieder voll</span></div>':''}
+    ${btn(finished(b)?'finish':'nextRound','<span>'+(finished(b)?'Duell auswerten':'Nächster Auftrag')+'</span>'+I('ChevronRight'),'btn primary big')}
     </section>`;
 }
 function rewardBox(s,box){
- return `<div class="reward-box"><strong class="quality q-${box.tier||0}">${QUALITY[box.tier||0]} · <span>${8+(box.tier||0)} <span>Karten</span></span></strong><p>${box.options?'Wähle deinen Siegbooster.':'Dein zufälliger Booster ist bereit.'} <b>${odds(s,box.kind,box.tier)} % <span>MVP-Chance</span></b></p>
-  ${box.options?`<div class="prize-options">${box.options.map(id=>btn('open',foil(T[id],8+(box.tier||0)),'mini-foil',id,'aria-label="'+T[id].name+'"')).join('')}</div>`:
+ return `<div class="reward-box"><strong class="quality q-${box.tier||0}">${QUALITY[box.tier||0]} · <span>${prizeCount(box)} <span>Karten</span></span></strong><p>${box.options?'Wähle deinen Siegbooster.':'Dein zufälliger Booster ist bereit.'} <b>${odds(s,box.kind,box.tier)} % <span>MVP-Chance</span></b></p>
+  ${box.options?`<div class="prize-options">${box.options.map(id=>btn('open',foil(T[id],prizeCount(box)),'mini-foil',id,'aria-label="'+T[id].name+'"')).join('')}</div>`:
    btn('open',I('PackageOpen',24)+'<span>Booster öffnen</span>','btn primary big')}
  </div>`;
 }
 export function report({s,db}){
  const p=s.report;
+ const appearances=new Map();
+ for(const row of p.played){
+   const agg=appearances.get(row.id)||{id:row.id,up:0,delta:0,n:0};
+   agg.up+=row.up;agg.delta+=row.delta;agg.n++;
+   appearances.set(row.id,agg);
+ }
  return `<section class="page center report">
   <span class="sticker">${I('Swords',18)}<span>Duell</span> #${s.duels} <b>·</b>${p.wins.join(' – ')}</span>
   ${title(p.outcome==='win'?'Sieg!':p.outcome==='draw'?'Unentschieden!':'Kopf hoch!')}
   <p class="subtitle"><span>Aufträge</span> ${p.wins.join(' – ')} · <span>Stärke</span> ${p.scores.join(' – ')}</p>
-  <div class="loot-bar pane"><b>+${coin(p.loot.credits,24)}</b><b>${I('GraduationCap',23)} +${p.loot.xp} <span>EP pro Karte</span></b>${p.loot.factor===3?'<strong>3× PvP</strong>':''}</div>
+  <div class="loot-bar pane"><b>+${coin(p.loot.credits,24)}</b><b>${I('GraduationCap',23)} +${p.loot.xp} <span>EP pro Einsatz</span></b>${p.loot.factor===3?'<strong>3× PvP</strong>':''}</div>
   ${ledger(p)}
-  <div class="progress-list">${p.played.map(c=>`<span>${portrait(lookup(db,c.id),'mini-pic')} <span> ${c.up?'<em>↑ '+tr('Stufe')+' '+level(s.cards[c.id].xp)+'</em>':c.delta?'+'+c.delta+' '+tr('EP'):'Holo'}</span></span>`).join('')}</div>
+  ${p.teamWork?.delta?'<div class="team-line">'+I('Network',18)+' <span>Allianz</span> +'+p.teamWork.delta+' · <span>Dein Beitrag</span> <bdi dir="ltr">'+p.teamWork.total+' / 12</bdi></div>':''}
+  <div class="progress-list">${[...appearances.values()].map(c=>`<span>${portrait(lookup(db,c.id),'mini-pic')} <span>${c.n>1?c.n+'× · ':''}${c.up?'<em>↑ '+tr('Stufe')+' '+level(s.cards[c.id].xp)+'</em>':c.delta?'+'+c.delta+' '+tr('EP'):'Holo'}</span></span>`).join('')}</div>
   ${p.extra?`<div class="project-bonus">${I('Trophy',18)}<b>Großprojekte</b> +${coin(p.extra,17)}<small>${p.done.map(id=>esc(projectLabel(projects.find(x=>x.id===id)))).join(' · ')}</small></div>`:''}
   ${rewardBox(s,s.inbox[0])}
  </section>`;
