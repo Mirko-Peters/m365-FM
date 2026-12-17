@@ -1,5 +1,6 @@
 import {topicIds,STAFF,BOTS,strength,energyLeft,hasPlayed,basePower} from './public/world.js';
-import {ACTIONS,PHASES,actionSpent,expense,resolveRound} from './public/tactics.js';
+import {ACTIONS,PHASES,actionSpent,poolIds,expense,resolveRound} from './public/tactics.js';
+import {canPitch,roleOf,meetingEffect} from './public/meeting.js';
 import {finished,validLength,legStart} from './public/format.js';
 import {capFighter} from './public/firm.js';
 import {check,dice,int,pick,shuffled} from './rules.js';
@@ -32,7 +33,7 @@ function rival(a,rng,n,league){
  });
  const kit={};
  for(const kind of ['item','block']){
-   const ids=shuffled(Array.from({length:13},(_,i)=>i),rng);
+   const ids=shuffled(poolIds(kind,cards[0].topic).map(id=>ACTIONS[id].art),rng);
    kit[kind]=ids.slice(0,league===1&&n<3?2:league<=3?3:3+[2,4,7].filter(l=>l<=league).length).map((x,i)=>kind+'-'+cards[i%4].topic+'-'+x);
  }
  let focus=null;
@@ -68,7 +69,7 @@ export function battle(mode,a,b,rng=dice,n=0,stake=0,length=3){
    if(group[0]===tasks.at(-1))[group[0],group[1]]=[group[1],group[0]];
    tasks.push(...group.slice(0,length-tasks.length));
  }
- return {mode,league,stake,consumables:true,teams:[a,b],tasks,art:n%3,rounds:[],phase:'hero',picks:[{},{}],pending:[null,null]};
+ return {mode,league,stake,meeting:true,consumables:true,teams:[a,b],tasks,art:n%3,rounds:[],phase:'hero',picks:[{},{}],pending:[null,null]};
 }
 // A player may still have an unfinished pre-expansion match. Keep resolved
 // scores and hidden opening choices. Old hands have no tactics to spend.
@@ -87,7 +88,9 @@ export function validateMove(b,i,m){
  if(b.phase==='hero'){
    check(int(m.slot,3)&&int(m.tactic,2));
    check(!hasPlayed(b,i,m.slot),'Diese Karte war schon im Einsatz.');
-   return {slot:m.slot,tactic:m.tactic};
+   check(m.pitch===undefined||typeof m.pitch==='boolean');
+   if(m.pitch)check(canPitch(b,i,b.teams[i].cards[m.slot]));
+   return {slot:m.slot,tactic:m.tactic,...(m.pitch?{pitch:true}:{})};
  }
  const phase=b.phase,id=m[phase],team=b.teams[i];
  check(id===null||typeof id==='string'&&ACTIONS[id]?.kind===phase&&team.kit[phase].includes(id)&&!actionSpent(b,i,id));
@@ -107,11 +110,15 @@ function cpuMove(b,rng){
   const choices=hand.cards.flatMap((c,slot)=>{
     if(hasPlayed(b,1,slot))return [];
     const reserve=b.tasks.slice(n+1,end).some(t=>c.topics.includes(t))?(lv>=5?3.5:2.3):0;
-    return [{slot,priority:strength(c,task)-reserve+rng()*jitter}];
+    const room=b.meeting?meetingEffect(b,1,{slot,tactic:0}):null;
+    const value=room?room.points.role+room.points.handoff+(room.exit?.send||0)*.62:0;
+    return [{slot,priority:strength(c,task)+value-reserve+rng()*jitter}];
   });
   const prev=b.rounds.at(-1)?.moves[0].tactic;
   const tactic=prev!==undefined&&rng()<.12+.035*lv?(prev+2)%3:Math.floor(rng()*3);
-  return {slot:choices.sort((a,c)=>c.priority-a.priority)[0].slot,tactic};
+  const slot=choices.sort((a,c)=>c.priority-a.priority)[0].slot,c=hand.cards[slot];
+  const pitch=canPitch(b,1,c)&&(n===b.tasks.length-1||rng()<(roleOf(c.id)==='pitch'?.65:.54/(b.tasks.length-n)));
+  return {slot,tactic,...(pitch?{pitch:true}:{})};
  }
  const phase=b.phase,items=hand.kit[phase].filter(id=>!actionSpent(b,1,id));
  const f=hand.cards[b.picks[1].slot],choices=[];
@@ -125,6 +132,13 @@ function cpuMove(b,rng){
    const useful=delta>0?Math.min(1.8,delta*.26)+2:delta===0?0:Math.max(-3,delta*.43)-1;
    let priority=useful+delta*.27+saved*(.65+lv*.045)-reserve+rng()*jitter;
    if(phase==='block'&&id&&ACTIONS[id].art===9)priority+=lv*.09;
+   if(b.meeting){
+     const effect=r.effects[1],later=b.tasks.length-n-1;
+     if(phase==='item'&&ACTIONS[id]?.family==='hardware'&&later)
+       priority+=Math.min(3,later)*(ACTIONS[id].art===17?.86:.5);
+     if(effect.sent)priority+=effect.sent*.36;
+     if(r.effects[0].muted||r.effects[0].unplugged&&later)priority+=.75;
+   }
    choices.push({move,priority});
  }
  choices.sort((a,c)=>c.priority-a.priority);

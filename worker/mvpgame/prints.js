@@ -5,7 +5,8 @@ import {COLLECTIBLES} from './public/collectibles.js';
 import {relicCard} from './public/relics.js';
 import {HEROES} from './public/heroes.js';
 import {GEAR,gearArt,GEAR_EFFECTS,CATEGORIES} from './public/products.js';
-import {ACTIONS,actionArt,useRule,useLabel} from './public/tactics.js';
+import {ROLES,roleOf,LEVELS,isMvp} from './public/meeting.js';
+import {ACTIONS,actionArt,familyNames,useRule,useLabel} from './public/tactics.js';
 import {JUNK} from './public/junk.js';
 import {STAFF,T,lookup,basePower} from './public/world.js';
 import {SPECIALS,NETWORK,MIRKO,HOST,EVENT,FOLLOW,issuable} from './public/specials.js';
@@ -40,7 +41,7 @@ export function printInfo(db,id,t,face=true){
  }
  if(act){
    const k=act.kind,junk=k==='junk',theme=T[act.topic];
-   const kind=t(({item:'Item',block:'Block',junk:'Bürokram'})[k]),name=t(act.name);
+   const kind=t(familyNames[act.family]||'Bürokram'),name=t(act.name);
    return {id,name,topic:act.topic,tint:theme?.accent||'#ffbf76',kind,category:junk?t('Kein Effekt'):t(k==='item'?'Verstärken':'Blocken'),
      serial:prefix[k]+' · '+String(act.number).padStart(3,'0'),info:t(junk?'Hat exakt null Einfluss auf dein Duell. Sieht dafür im Regal gut aus.':act.text),
      perk:junk?t('Recyceln'):t(useLabel(act))+' · '+act.price+' C',rule:t(junk?'Drei doppelte Karten ergeben eine neue Aktionskarte. Das erste Exemplar bleibt im Regal.':useRule(act)),
@@ -57,6 +58,7 @@ export function printInfo(db,id,t,face=true){
  if(!issuable(db,id))return null;
  const p=lookup(db,id),topic=p.topics[0],theme=T[topic],personal=p.kind==='mvp'||p.kind==='event';
  const name=[FOLLOW,NETWORK].includes(id)?t(p.name):p.name;
+ const role=ROLES[roleOf(id)];
  const descriptor=personal?p.edition||'Microsoft MVP':t(typeName(p));
  const [perk,rule]=p.power?[p.power,p.hint]:quirk(id);
  const visual=p.kind==='mvp'&&p.photo&&HEROES.has(id)?['hero',HEROES.get(id)]:id===MIRKO?['mirko',0]:id===NETWORK?['mirko',1]:id===EVENT?['stage',0]:id===HOST?['stage',1]:
@@ -67,6 +69,7 @@ export function printInfo(db,id,t,face=true){
  const route=id===NETWORK?'#linkedin':id===FOLLOW?'#show':p.sessions?'#session='+p.sessions[0].id:'?topic='+topic;
  return {id,name,personal,photo,topic,points:String(basePower(id)),tint:theme.accent,kind:descriptor,category:p.topics.map(k=>t(T[k].name)).join(' · '),
   serial:collectorId(p),info:profile||([NETWORK,FOLLOW].includes(id)?t(id===NETWORK?'Vernetze dich direkt mit Mirko Peters auf LinkedIn. Schick ihm eine Spielidee und deine Kennung per Nachricht. Er bestätigt beides und du erhältst seine Karte.':'Folgst du der M365 Show auf LinkedIn? Der Abgleich nutzt bestätigte Einträge der Seite und dein verknüpftes LinkedIn-Konto. Alternativ sende der Seitenleitung deine Kennung zur Prüfung.'):t('Basis')+' · '+basePower(id)),
+  role:t(role.name),roleText:t(role.base),levels:isMvp(id)?role.abilities.map(([name,desc],k)=>[LEVELS[k],t(name),t(desc)]):[],
   perk:t(perk),rule:t(rule),art:visual,frame:edition(p),cta:route,
   face:face?staticAttrs(card({...db,noPhoto:new Set(!photo&&!visual?[id]:[])},blank,id,{name,label:t(typeName(p)),sample:true,power:basePower(id)}),t):''};
 }

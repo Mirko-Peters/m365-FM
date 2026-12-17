@@ -2,7 +2,8 @@ import {T,TOPICS,energyLeft,level} from './world.js';
 import {GEAR} from './products.js';
 import {companyLevel} from './firm.js';
 import {NETWORK,FOLLOW,SPEAKERS} from './specials.js';
-export const isMvp=id=>/^[a-f0-9]{8}-/.test(id);
+import {isMvp} from './meeting.js';
+export {isMvp};
 export const projects=[
  {id:'mix',n:2,art:3,name:'Bunt gemischt',kind:'mix'},
  {id:'three',n:3,art:4,name:'Dreierpack',kind:'mix'},

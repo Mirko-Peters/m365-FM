@@ -12,6 +12,7 @@ import {feedback,nativeNavigation} from './native.js';
 import {ink} from './ink.js';
 import {signInPage} from './access.js';
 import {TOPICS,T,topicIds,boostCost,energyLeft,hasPlayed,level,lookup,fusion} from './world.js';
+import {LEVELS,isMvp,ROLES,roleOf} from './meeting.js';
 import {achievements,projects,metrics} from './goals.js';
 import {NETWORK,FOLLOW,SPECIALS,SESSIONS} from './specials.js';
 import {COLLECTIBLES,TREFF,CON,CON_ID} from './collectibles.js';
@@ -65,7 +66,7 @@ function announceBalance(){
  if(messages.length)notify(messages.join(' · '),4);
 }
 function moveReset(){
- ui.ready=false;ui.item=null;ui.block=null;ui.slot=null;ui.boost=0;ui.tactic=0;ui.lastRound=null;
+ ui.ready=false;ui.item=null;ui.block=null;ui.slot=null;ui.boost=0;ui.tactic=0;ui.spotlight=false;ui.lastRound=null;
 }
 function showPage(){
  const state=S();
@@ -128,7 +129,7 @@ function navigate(target){
  if((S().battle||S().room)&&target!=='game'){
    notify(tr('Beende zuerst dein Duell.'));return;
  }
- dismiss();ui.page=0;ui.goalPage=0;ui.goalCat='';ui.kind='';ui.q='';ui.day='';ui.filter='';ui.only='';ui.tab='team';ui.group='';ui.showMissing=false;
+ dismiss();ui.page=0;ui.goalPage=0;ui.goalCat='';ui.kind='';ui.q='';ui.day='';ui.filter='';ui.only='';ui.role='';ui.family='';ui.tab='team';ui.group='';ui.showMissing=false;
  if(['items','skills','specials','rack','junk'].includes(target)){ui.tab=target==='skills'?'team':target;ui.only=target==='skills'?'skills':'';target='cards';}
  if(target==='goals'||target==='badges'){ui.goal=target==='badges'?'badges':'projects';target='goals';}
  ui.nav=target;
@@ -270,7 +271,7 @@ function invite(){
  const offer=shopTarget(location.hash);
  if(offer&&S().starter&&!S().room&&!S().battle&&!S().pack&&!S().report&&!S().inbox.length){
    history.replaceState(null,'',location.pathname);
-   ui.shop=offer.tab;ui.affordable=false;ui.stockType='';ui.sort='catalog';
+   ui.shop=offer.tab;ui.affordable=false;ui.stockType='';ui.family='';ui.sort='catalog';
    navigate('shop');
    if(offer.id){
      ui.filter=offer.topic;draw();open(offer.modal,offer.id);
@@ -305,7 +306,7 @@ function invite(){
 }
 async function loadDirectory(){
  const token=++loadId;
- const params=new URLSearchParams({q:ui.q,topic:ui.filter,page:ui.dirPage});
+ const params=new URLSearchParams({q:ui.q,topic:ui.filter,role:ui.role||'',page:ui.dirPage});
  try{
    const res=await fetch('/directory?'+params,{signal:AbortSignal.timeout(15000)});
    if(!res.ok)throw new Error();
@@ -402,15 +403,18 @@ async function handle(a,v,el){
   case 'division':return action('division',{league:Number(v)},()=>{ui.stake=0;dismiss(false);});
   case 'deck':return action('deck',{id:v},()=>{hear('shuffle');dismiss();});
   case 'swapAction':return action('deck',{id:active().id,replace:v},()=>{hear('shuffle');dismiss();});
-  case 'actionKind':ui.actionKind=v;ui.page=0;draw();break;
+  case 'role':ui.role=v;filter();break;
+  case 'family':ui.family=v;ui.page=0;ui.stockType='';draw();break;
+  case 'actionKind':ui.family='';ui.actionKind=v;ui.page=0;draw();break;
   case 'showMissing':ui.showMissing=!ui.showMissing;ui.page=0;draw();break;
   case 'affordable':ui.affordable=!ui.affordable;ui.page=0;draw();break;
-  case 'stockType':ui.stockType=v;ui.page=0;draw();break;
+  case 'stockType':ui.family='';ui.stockType=v;ui.page=0;draw();break;
   case 'buyAction':return action('buyAction',{id:v},()=>{hear('up');requestAnimationFrame(()=>sparkle('small'));});
-  case 'clearCatalog':ui.affordable=false;ui.stockType='';ui.q='';ui.group='';ui.filter='';filter();break;
+  case 'clearCatalog':ui.affordable=false;ui.stockType='';ui.family='';ui.q='';ui.group='';ui.filter='';filter();break;
   case 'recycle':return action('recycle',{},()=>{hear('up');open(S().salvage==='training'?'trainingInfo':'effect',S().salvage);});
   case 'pickAction':{const k=S().battle.phase;ui[k]=ui[k]===v?null:v||null;draw();break;}
-  case 'slot':ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
+  case 'spotlight':ui.spotlight=!ui.spotlight;draw();break;
+  case 'slot':if(ui.slot!==Number(v))ui.spotlight=false;ui.slot=Number(v);ui.boost=Math.min(ui.boost,energyLeft(S().battle,sideOf(S().battle))+(S().battle.teams[sideOf(S().battle)].cards[ui.slot].skills.includes('spar')?1:0));draw();break;
   case 'tactic':case 'boost':ui[a]=Number(v);draw();break;
   case 'play':{const b=S().battle;return action('play',{code:data.live?.code,phase:b.phase,round:b.rounds.length,move:battleChoice(b,ui)});}
   case 'nextRound':moveReset();draw({top:true});break;
@@ -454,9 +458,9 @@ async function handle(a,v,el){
   }
   case 'copyURL':return copy(v);
   case 'copy':return copy(v);
-  case 'shop':ui.shop=v;ui.affordable=false;ui.stockType='';ui.sort='catalog';ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
-  case 'tab':ui.group='';ui.showMissing=false;ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
-  case 'only':ui.only=v;ui.page=0;if(!v){ui.filter='';ui.q='';ui.day='';}draw();break;
+  case 'shop':ui.shop=v;ui.affordable=false;ui.stockType='';ui.family='';ui.sort='catalog';ui.q='';ui.group='';ui.filter='';ui.page=0;draw();break;
+  case 'tab':ui.role='';ui.family='';ui.group='';ui.showMissing=false;ui.tab=v;ui.day='';ui.only='';ui.q='';ui.filter='';ui.page=0;ui.dirPage=0;ui.directory=null;draw();if(v==='directory')loadDirectory();break;
+  case 'only':ui.only=v;ui.page=0;if(!v){ui.role='';ui.filter='';ui.q='';ui.day='';}draw();break;
   case 'albumPage':ui.page=Number(v);draw({top:true});break;
   case 'directory':case 'dirPage':ui.dirPage=Number(v||0);ui.directory=null;draw({top:true});return loadDirectory();
   case 'emblem':return action('emblem',{id:v||null},()=>{dismiss();hear('up');});
@@ -468,6 +472,8 @@ async function handle(a,v,el){
   case 'trainMany':case 'train':{
    const lv=level(S().cards[v].xp);
    return action('train',{id:v,n:a==='trainMany'?Math.min(S().training,fusion(S().cards[v]).training):1},()=>{hear('up');if(level(S().cards[v].xp)>lv){
+      const unlocked=LEVELS.indexOf(level(S().cards[v].xp));
+      if(unlocked!==-1&&isMvp(v))notify(tr('Fähigkeit')+' · '+tr(ROLES[roleOf(v)].abilities[unlocked][0]),4);
       requestAnimationFrame(()=>{
        const bar=modal.querySelector('.xp-block');if(!bar)return;
        modal.querySelector('.dialog-body')?.classList.add('level-up');

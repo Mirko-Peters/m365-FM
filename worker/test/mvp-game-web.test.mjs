@@ -8,7 +8,8 @@ import {copy} from '../mvpgame/landing-copy.js';
 import {gameSite} from '../mvpgame/service.js';
 import {TOPICS,SKILLS,PATHS,TACTICS,QUALITY} from '../mvpgame/public/world.js';
 import {QUIRKS} from '../mvpgame/public/quirks.js';
-import {ACTIONS,LABELS} from '../mvpgame/public/tactics.js';
+import {ROLES} from '../mvpgame/public/meeting.js';
+import {ACTIONS,LABELS,familyNames,useRule} from '../mvpgame/public/tactics.js';
 import {JUNK} from '../mvpgame/public/junk.js';
 import {researchHints} from '../mvpgame/public/firm.js';
 import {GEAR_EFFECTS} from '../mvpgame/public/products.js';
@@ -77,6 +78,9 @@ test('Translated text and interpolations have complete key parity',async()=>{
 });
 test('Every playable talent, tactic, card effect and collectible has translated text',async()=>{
  const keys=new Set([
+  ...Object.values(ROLES).flatMap(r=>[r.name,r.base,...r.abilities.flat()]),
+  ...Object.values(familyNames),...Object.values(ACTIONS).map(useRule),
+  'Meetingraum','Großer Pitch','Übergabe','MVP-Fähigkeiten','Alle Rollen',
   ...QUIRKS.flat(),...researchHints,...GEAR_EFFECTS,...QUALITY,...Object.values(LABELS),
   ...Object.values(JUNK).map(v=>v.name),...PATHS.map(p=>p.name),
   ...TACTICS.flatMap(t=>[t.name,t.tip]),
@@ -89,7 +93,7 @@ test('Every playable talent, tactic, card effect and collectible has translated 
  }
 });
 test('Local fonts, images and models are present. Only allowlisted static assets are served',async()=>{
- for(const page of ['home.css','game.css']){
+ for(const page of ['home.css','game.css','rush.css','contests.css']){
   const css=file(page).toString();
   for(const m of css.matchAll(/url\(['"]?\/([^"')]+)/g)){
    assert.ok(existsSync(new URL(m[1],publicDir)),m[1]);

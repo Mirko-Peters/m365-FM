@@ -1,3 +1,4 @@
+import {roleOf,ROLES} from './meeting.js';
 import {cupButton} from './cup.js';
 import {allianceButton} from './clubs.js';
 import {finished,prizeCount} from './format.js';
@@ -10,7 +11,7 @@ import {ledger,career,QUALITY} from './enterprise.js';
 import {album as sessionAlbum} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang} from './lang.js';
-import {btn,ib,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo} from './view.js';
+import {btn,ib,roleMenu,roleLabel,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo} from './view.js';
 import {
   TOPICS,T,topicIds,STAFF,fighter,level,lookup,available,rankName,strength,result,hasPlayed,boostCost,energyLeft,
   signature,TACTICS,odds,SHOP_PACKS,definition,BOTS,prizes
@@ -137,26 +138,26 @@ export function collection(ctx){
  else if(tab==='specials')body=specials(ctx);
  else if(tab==='directory'){
     const dir=ui.directory;
-    body=searchTools(ui,'Name oder Land');
+    body=searchTools(ui,'Name oder Land')+roleMenu(ui);
     if(dir?.error)body+=zero('Verzeichnis nicht erreichbar',btn('directory','Erneut versuchen','btn'));
     else if(!dir)body+='<p class="loading">Profile werden geladen …</p>';
     else{
       body+=`<div class="minor-row"><span>${fmt(dir.found)} <span>Profile</span></span><span><span>Datenstand</span> ${stamp(db.date)}</span></div>`;
-      body+=dir.found?`<div class="profile-grid">${dir.profiles.map(p=>btn('detail',portrait({...p,kind:'mvp'},'mini-pic')+'<span class="profile-title"><strong class="user-text">'+esc(p.name)+'</strong><small>'+esc(p.region)+'</small><small>'+esc(p.fields.slice(0,2).join(' · '))+'</small></span>'+I(s.cards[p.id]?'CheckCheck':s.wish?.id===p.id?'Heart':'ChevronRight',18),'profile-row',p.id)).join('')}</div>`+pages('dirPage',dir.page,Math.ceil(dir.found/16)):zero();
+      body+=dir.found?`<div class="profile-grid">${dir.profiles.map(p=>btn('detail',portrait({...p,kind:'mvp'},'mini-pic')+'<span class="profile-title"><strong class="user-text">'+esc(p.name)+'</strong><small>'+esc(p.region)+'</small><small>'+esc(p.fields.slice(0,2).join(' · '))+'</small>'+roleLabel(roleOf(p.id))+'</span>'+I(s.cards[p.id]?'CheckCheck':s.wish?.id===p.id?'Heart':'ChevronRight',18),'profile-row',p.id)).join('')}</div>`+pages('dirPage',dir.page,Math.ceil(dir.found/16)):zero();
     }
  }else{
     const list=Array.from(new Set([...s.squad,...characters])).filter(id=>{
       const c=s.cards[id],p=lookup(db,id,c.topic);
-      const match=!ui.q||[p.name,p.region,...p.topics.map(t=>tr(T[t].name))].join(' ').toLowerCase().includes(ui.q.toLowerCase());
-      return match&&(!ui.filter||p.topics.includes(ui.filter)||c.origin===ui.filter)&&
+      const match=!ui.q||[p.name,p.region,tr(ROLES[roleOf(id)].name),...p.topics.map(t=>tr(T[t].name))].join(' ').toLowerCase().includes(ui.q.toLowerCase());
+      return match&&(!ui.role||roleOf(id)===ui.role)&&(!ui.filter||p.topics.includes(ui.filter)||c.origin===ui.filter)&&
        (!ui.only||ui.only==='skills'&&available(c)>0||ui.only==='mvp'&&isMvp(id)||ui.only==='archive'&&p.archived);
     });
     const quick=segments('only',[['','Alle'],['mvp','MVPs'],['skills','Talentpunkte'],['archive','Archiv']],ui.only);
-    body=characters.length?'<div class="toolbar">'+quick+searchTools(ui,'Karte suchen')+'</div>':'';
+    body=characters.length?'<div class="toolbar">'+quick+searchTools(ui,'Karte suchen')+'</div>'+roleMenu(ui):'';
     if(!characters.length)body+=zero('Dein erster Booster wartet!',btn('nav','Starter wählen','btn primary','game'));
     else if(!list.length)body+=zero('Keine Treffer',btn('only','Alle Karten','btn',''));
     else{
-      body+=`<div class="gallery">${list.slice(ui.page*12,ui.page*12+12).map(id=>`<div class="owned-card">${card(db,s,id)}<div class="card-action">${s.squad.includes(id)?'<span class="equipped">'+I('Check',15)+'<span>Im Team</span></span>':btn('swap',I('Plus',15)+'<span>Ins Team</span>','small-link',id)}</div></div>`).join('')}</div>`;
+      body+=`<div class="gallery">${list.slice(ui.page*12,ui.page*12+12).map(id=>`<div class="owned-card">${card(db,s,id)}${roleLabel(roleOf(id))}<div class="card-action">${s.squad.includes(id)?'<span class="equipped">'+I('Check',15)+'<span>Im Team</span></span>':btn('swap',I('Plus',15)+'<span>Ins Team</span>','small-link',id)}</div></div>`).join('')}</div>`;
       body+=pages('albumPage',ui.page,Math.ceil(list.length/12));
     }
  }

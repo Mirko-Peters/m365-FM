@@ -1,5 +1,6 @@
 // Public MVP search only. Never fetch private profiles, bios or contacts.
 // A complete UTC edition replaces the previous one in a single D1 write.
+import {roleOf} from './public/meeting.js';
 import {catalog,topicIds} from './public/world.js';
 const BASE='https://mavenapi-prod.microsoft.com/api/';
 const SEARCH=BASE+'CommunityLeaders/search/';
@@ -162,9 +163,9 @@ export async function refresh(env,reader=assemble){
 const lower=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
 export function listing(db,url,excluded=new Set()){
   const term=lower((url.searchParams.get('q')||'').trim().slice(0,55));
-  const topic=url.searchParams.get('topic');
+  const topic=url.searchParams.get('topic'),role=url.searchParams.get('role');
   const page=Math.min(1000,Math.max(0,parseInt(url.searchParams.get('page'),10)||0));
-  const list=Object.values(db.people).filter(p=>!excluded.has(p.id)&&(!topic||p.topics.includes(topic))&&
+  const list=Object.values(db.people).filter(p=>!excluded.has(p.id)&&(!role||roleOf(p.id)===role)&&(!topic||p.topics.includes(topic))&&
       (!term||lower([p.name,p.region,...p.fields].join(' ')).includes(term)));
   list.sort((a,b)=>a.name.localeCompare(b.name,'de'));
   return {updatedAt:db.date,total:db.size,found:list.length,page,profiles:list.slice(page*16,page*16+16)};

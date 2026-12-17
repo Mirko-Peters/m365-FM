@@ -1,8 +1,9 @@
-import {esc,btn,card,tag,coin,title} from './view.js';
+import {roleLabel,esc,btn,card,tag,coin,title} from './view.js';
 import {tr,lang} from './lang.js';
 import {icon as I} from './icons.js';
 import {TACTICS,T,fighter,lookup,strength} from './world.js';
 import {capFighter,selected} from './firm.js';
+import {meetingEffect,roleOf,hardwarePower,pitchPower} from './meeting.js';
 import {ACTIONS,expense} from './tactics.js';
 import {cupRule,CUP_LEVEL,CUP_PRIZES,CUP_LIMIT,CUP_ENERGY} from './cup-rules.js';
 
@@ -27,7 +28,7 @@ export function createDraft({s,data,ui},edit=false){
  if(!cup||!cup.canPlan){ui.draft=null;return;}
  const rule=cupRule(cup.season,cup.stage);
  const moves=cup.plan?cup.plan.turns.map(m=>({id:cup.plan.team.cards[m.slot].id,
-    tactic:rule.tactic??m.tactic,item:m.item,block:m.block,boost:m.boost})):
+    tactic:rule.tactic??m.tactic,pitch:!!m.pitch,item:m.item,block:m.block,boost:m.boost})):
   s.squad.slice(0,3).map((id,j)=>({id,tactic:rule.tactic??j,item:null,block:null,boost:[2,2,1][j]}));
  ui.draft={editing:!cup.plan||edit,moves};
 }
@@ -36,7 +37,10 @@ export function changePlan(draft,el){
  if(!draft?.editing)return;
  const row=draft.moves[index];
  if(!row)return;
- if(key==='id'){
+ if(key==='pitch'){
+   for(const m of draft.moves)m.pitch=false;
+   row.pitch=el.checked;
+ }else if(key==='id'){
    const other=draft.moves.find(m=>m.id===v);
    if(other)other.id=row.id;
    row.id=v;
@@ -63,6 +67,8 @@ function controls(s,db,draft,j,rule,f){
   ${select('tactic',TACTICS.map((a,i)=>option(i,tr(a.name),m.tactic===i)).join(''),rule.tactic!==null)}
   ${select('boost',[0,1,2,3].map(n=>option(n,'+'+n,m.boost===n)).join(''))}
   ${equipment('item')}${equipment('block')}
+  <label class="cup-pitch"><input type="checkbox" data-pick="pitch" data-turn="${j}" id="turn-${j}-pitch" ${m.pitch?'checked':''}>
+   ${I('Target',17)} <span>Großer Pitch</span> <bdi dir="ltr">+${pitchPower(f)}</bdi></label>
   <div class="plan-check">${f.topics.includes(rule.tasks[j])?I('Check',17)+' <span>Passendes Fachgebiet</span> · +3':''}
    <b>${I('Zap',16,'fill')} ${expense(f,m)}</b></div>
  </div>`;
@@ -71,9 +77,25 @@ function planned(m){
  const a=TACTICS[m.tactic];
  return `<div class="cup-saved">
    <div style="color:${a.color}">${I(a.icon,18)} <span>${a.name}</span> · +${m.boost}</div>
+   ${m.pitch?'<div class="pitch-active">'+I('Target',17)+' <span>Großer Pitch</span></div>':''}
    <div>${I('Package',18)} ${actionName(m.item)}</div>
    <div>${I('ShieldCheck',18)} ${actionName(m.block)}</div>
  </div>`;
+}
+// An open-loop forecast includes only guaranteed role and hardware points.
+// There are no consumable counters in the cup and no hidden opponent is read.
+function forecast(cards,moves,tasks){
+ const b={meeting:true,tasks,teams:[{cards}],rounds:[]};
+ let device;
+ return moves.map((m,slot)=>{
+  const move={...m,slot},played=ACTIONS[m.item];
+  if(played?.family==='hardware')device=played;
+  const {points,exit}=meetingEffect(b,0,move,played);
+  const bonus=hardwarePower(device,m.tactic);
+  b.rounds.push({task:tasks[slot],moves:[move],effects:[{sent:exit?.send}]});
+  const base=strength(cards[slot],tasks[slot],m.boost);
+  return {power:base+bonus+Object.values(points).reduce((a,v)=>a+v,0),pass:points.handoff,bonus};
+ });
 }
 function planner({s,data,db,ui}){
  const c=data.cup,draft=ui.draft,rule=cupRule(c.season,c.stage);
@@ -81,10 +103,14 @@ function planner({s,data,db,ui}){
  const {editing,moves}=draft;
  const cards=editing?moves.map(m=>fighterFor(s,db,m.id)):c.plan.team.cards;
  const cost=cards.reduce((n,f,i)=>n+expense(f,moves[i]),0);
- const over=cost>CUP_ENERGY;
+ const over=cost>CUP_ENERGY,estimate=forecast(cards,moves,rule.tasks);
  const plan=cards.map((f,i)=>`<article class="pane cup-turn">
     <div class="contract-head"><b>${i+1}</b>${tag(rule.tasks[i])}</div>
-    <div class="cup-face">${card(db,s,f.id,{f,power:strength(f,rule.tasks[i],moves[i].boost),hint:false})}</div>
+    <div class="cup-face">${card(db,s,f.id,{f,power:estimate[i].power,hint:false})}
+     ${roleLabel(roleOf(f.id))}
+     ${estimate[i].pass?'<small>'+I('ArrowRight',14)+' <span>Übergabe</span> +'+estimate[i].pass+'</small>':''}
+     ${estimate[i].bonus?'<small>'+I('Cpu',14)+' <span>Hardware</span> +'+estimate[i].bonus+'</small>':''}
+    </div>
     ${editing?controls(s,db,draft,i,rule,f):planned(moves[i])}
    </article>`).join('');
  return `<section class="cup-planner">
@@ -92,7 +118,7 @@ function planner({s,data,db,ui}){
    ${editing?'<b class="plan-energy'+(over?' over':'')+'">'+I('Zap',17,'fill')+' <span>Energie</span> '+number(cost+' / '+CUP_ENERGY)+'</b>':btn('cupEdit',I('Pencil',18)+' <span>Plan ändern</span>','btn')}
   </div>
   <p>Ohne Änderung spielt dein letzter Plan weiter. Die Pflicht-Taktik gilt nur für die jeweilige Runde.</p>
-  ${editing?'<p>Wähle drei verschiedene Karten. Der Stern zeigt das passende Fachgebiet. Nur dauerhafte Items und Blocks sind erlaubt.</p>':''}
+  ${editing?'<p>Wähle drei verschiedene Karten. Der Stern zeigt das passende Fachgebiet. Nur dauerhafte Items und Blocks sind erlaubt.</p><p>Lege den großen Pitch auf einen deiner drei Aufträge.</p>':''}
   <div class="cup-hand">${plan}</div>
   ${editing?`<div class="cup-submit pane ${over?'over':''}">
    <div role="status"><b>${I('Zap',19,'fill')} <span>Energie</span> ${number(cost+' / '+CUP_ENERGY)}</b>
@@ -140,6 +166,7 @@ function playLog(db,m,c){
      const move=turn.moves[side],tic=TACTICS[move.tactic];
      return `<div><b class="user-text" dir="auto">${word(db,move.id)}</b>
        <small style="color:${tic.color}"><span>${tic.name}</span> · +${move.boost}</small>
+       ${move.pitch?'<small class="pitch-active">'+I('Target',15)+' <span>Großer Pitch</span></small>':''}
        ${move.item?'<small>'+I('Package',15)+actionName(move.item)+'</small>':''}
        ${move.block?'<small>'+I('ShieldCheck',15)+actionName(move.block)+'</small>':''}</div>`;
    };

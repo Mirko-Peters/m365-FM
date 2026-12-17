@@ -145,7 +145,7 @@ function drawPack(s,db,kind,theme,rng,tier=0,league=1,length=3){
   const slot=(role,n)=>role+'-'+theme+'-'+n;
   const pool=(role)=>shuffled(poolIds(role,theme),rng);
   const candidates=isStart?[slot('item',2),slot('item',0),slot('block',0)]:
-      free?[slot('item',7),slot('block',4),slot('block',8)]:
+      free?[slot('item',17),slot('block',4),slot('block',13)]:
       [pool('item')[0],pool('block')[0]];
   const extras=shuffled([...pool('item'),...pool('block')],rng).filter(id=>!candidates.includes(id));
   // Merit slots favour discoveries over repeats in the selected theme.

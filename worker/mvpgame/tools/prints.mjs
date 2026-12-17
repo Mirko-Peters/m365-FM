@@ -5,7 +5,7 @@ import {mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const dir=fileURLToPath(new URL('../public/',import.meta.url));
 await mkdir(dir+'prints',{recursive:true});
-for(const sheet of ['crew','pets','analyst','expert','gear','enhance','deflect','junk','toolkit','cloudkit','stage','mirko','audience','medals']){
+for(const sheet of ['crew','pets','analyst','expert','gear','enhance','deflect','junk','toolkit','cloudkit','stage','mirko','audience','medals','meeting']){
  const source=sharp(dir+'art/'+sheet+'.webp');
  const {width,height}=await source.metadata();
  const columns=sheet==='audience'?1:['stage','mirko'].includes(sheet)?2:4;

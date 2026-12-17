@@ -19,6 +19,7 @@ const invalid='Plane drei verschiedene eigene Karten und verwende jede dauerhaft
 // ability, license, bonus and cost from the authoritative save at submission.
 export function sealPlan(s,db,moves,rule){
  check(Array.isArray(moves)&&moves.length===3,invalid);
+ check(moves.filter(m=>m?.pitch).length<=1,invalid);
  const league=Math.min(CUP_LEVEL,selected(s));
  const cards=[],seen=new Set();
  let energy=0;
@@ -28,7 +29,8 @@ export function sealPlan(s,db,moves,rule){
    const f=capFighter(fighter(db,s,m.id),league);
    cards.push(f);
    check(int(m.boost,3)&&int(m.tactic,2),invalid);
-   const turn={slot,tactic:rule.tactic??m.tactic,boost:m.boost};
+   check(m.pitch===undefined||typeof m.pitch==='boolean',invalid);
+   const turn={slot,tactic:rule.tactic??m.tactic,boost:m.boost,...(m.pitch?{pitch:true}:{})};
    for(const kind of ['item','block']){
     const key=m[kind];
     if(key!==null){
@@ -50,7 +52,7 @@ export function sealPlan(s,db,moves,rule){
 // match. Each side must have sealed a deck independently in this season.
 export function contest(season,stage,entries){
  const rule=cupRule(season,stage);
- const b={mode:'cup',teams:entries.map(e=>e.plan.team),tasks:rule.tasks,rounds:[]};
+ const b={mode:'cup',meeting:true,teams:entries.map(e=>e.plan.team),tasks:rule.tasks,rounds:[]};
  for(let i=0;i<3;i++){
   const moves=entries.map(e=>e.plan.turns[i]).map(m=>({...m,tactic:rule.tactic??m.tactic}));
   b.rounds.push(resolveRound(b,moves));

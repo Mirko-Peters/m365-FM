@@ -5,6 +5,8 @@ import {LENGTHS,limits,bonusCards} from './format.js';
 import {leagues,pitch} from './enterprise.js';
 import {gearArt,GEAR,CATEGORIES,GEAR_LIST,GEAR_EFFECTS,productGroup,documentation} from './products.js';
 import {sources} from './product-data.js';
+import {LEVELS,isMvp,ROLES,roleOf,roleIDs} from './meeting.js';
+import {selected} from './firm.js';
 import {quirk} from './quirks.js';
 import {shareButtons} from './share.js';
 import {ACTIONS,signatureHint} from './tactics.js';
@@ -13,9 +15,9 @@ import {afterPurchase,effectDetail,swapAction} from './arsenal.js';
 import {evidence,verify} from './con.js';
 import {icon as I} from './icons.js';
 import {tr,lang,LANGS,game,home} from './lang.js';
-import {btn,ib,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo,xp} from './view.js';
+import {roleLabel,btn,ib,tag,card,coin,portrait,sprite,itemCard,trainingCard,styleT,foil,title,esc,fmt,stamp,logo,xp} from './view.js';
 import {TOPICS,T,lookup,level,fusion,MAX_XP,XP_MARKS,available,SKILLS,PATHS,productPrice,odds,TACTICS,prizes,STAFF} from './world.js';
-import {achievements,projects,metrics,isMvp} from './goals.js';
+import {achievements,projects,metrics} from './goals.js';
 import {SPECIALS,EVENT,NETWORK} from './specials.js';
 import {medal,insignia} from './screens.js';
 
@@ -42,6 +44,17 @@ function skillTree(c,ui){
     <div class="talent-foot"><span>${I('Gem',16)} <span>Holo ab Stufe 5 (+1), Legende ab Stufe 10 (+2).</span></span>${c.skills.length?btn('respec',I('RotateCcw',14)+'<span>Neu verteilen</span>','small-link'):''}</div>
    </div>`;
 }
+function roadmap(id,lv,league){
+ const role=roleOf(id),r=ROLES[role],steps=isMvp(id);
+ return `<section class="roadmap role-${role}">
+   <div>${roleLabel(role)}${steps?' <span class="rank-count">'+LEVELS.filter(n=>n<=lv&&n<=league).length+' / 4</span>':''}</div>
+   <p>${r.base}</p>
+   ${steps?`<ol>${r.abilities.map(([name,desc],k)=>{
+     const n=LEVELS[k],status=n>lv?'locked':n>league?'limited':'unlocked';
+     return `<li class="${status}"><b dir="ltr">${n}</b><div><strong>${name}</strong><span>${desc}</span></div>${I(status==='unlocked'?'Check':status==='limited'?'Scale':'Lock',15)}</li>`;
+   }).join('')}</ol><small>${lv>league?'Deine Liga begrenzt die aktiven Fähigkeiten.':'MVP-Fähigkeiten werden automatisch freigeschaltet.'}</small>`:''}
+ </section>`;
+}
 const ability=id=>`<div class="habit-box"><b>${I('Sparkles',16)} ${esc(tr(quirk(id)[0]))}</b><span>${quirk(id)[1]}</span>${signatureHint(id,tr)?'<small>'+esc(signatureHint(id,tr))+'</small>':''}</div>`;
 function detail({s,db,ui},id){
  const c=s.cards[id],p=lookup(db,id,c?.topic),busy=!!(s.pack||s.room||s.battle||s.report);
@@ -57,7 +70,7 @@ function detail({s,db,ui},id){
  const left=`<div class="detail-left">${card(db,s,id,{action:'artZoom',hint:false})}${pInfo}${ability(id)}${p.archived||db.unavailable?.has(id)?'':shareButtons(id)}</div>`;
  if(!c){
   const wanted=s.wish?.id===id;
-  return shell(esc(p.name),`<div class="detail-view locked-detail">${left}<div><h3>${wanted?'Dein Wunsch-MVP':'Noch nicht gesammelt'}</h3>
+  return shell(esc(p.name),`<div class="detail-view locked-detail">${left}<div><h3>${wanted?'Dein Wunsch-MVP':'Noch nicht gesammelt'}</h3>${roadmap(id,0,selected(s))}
    <div class="tag-list">${p.topics.map(t=>tag(t)).join('')}</div><p>Wähle ein Profil. Nach fünf Duellen gehört der nächste MVP-Treffer im Duellbooster dieser Person.</p>
    <p>Ein Wechsel startet die fünf Duelle von vorn.</p>${!busy?btn('wish',I('Heart',19,wanted?'fill':'')+'<span>'+(wanted?'Wunsch entfernen':'Als Wunsch wählen')+'</span>','btn primary',wanted?'':id):''}
   </div></div>`,'medium');
@@ -76,7 +89,7 @@ function detail({s,db,ui},id){
     ${batch>1?btn('trainMany',I('GraduationCap',16)+'<span>Training</span> × '+batch,'small-link',id):''}
     ${meter.lv<10?'<small>2 × <span>Stufe</span> '+meter.lv+' → <span>Stufe</span> '+(meter.lv+1)+'</small>':'<b>Maximal</b>'}
     </div>
-    ${actions}${busy?'<p>Du kannst dein Team zwischen den Duellen und nach der Boosteransicht anpassen.</p>':skillTree(c,ui)}
+    ${actions}${roadmap(id,level(c.xp),s.battle?.league||selected(s))}${busy?'<p>Du kannst dein Team zwischen den Duellen und nach der Boosteransicht anpassen.</p>':skillTree(c,ui)}
    </div></div>`,'wide');
 }
 function product({s,db},id){
@@ -103,6 +116,11 @@ function help(){
    ${section('1. Team aufbauen','<p>Dein Themenbooster enthält einen MVP, zwei Spezialisten, ein Produkt, ein Training und drei Aktionskarten. Der zweite Booster hat ein zufälliges Thema.</p>')}
    ${section('2. Duelllänge','<p>3 bis 18 Aufträge. Längere Duelle bringen mehr Credits und Karten.</p><p>Vier Karten bilden ein Team. Spiele pro Auftrag eine andere Karte. Die höhere Stärke gewinnt den Auftrag. Bei gleich vielen Aufträgen entscheidet die Gesamtstärke.</p><p>Passendes Fachgebiet +3. Verteile fünf Energiepunkte auf drei Aufträge. Jeder Boostpunkt bringt +1 Stärke.</p><p>Nach je drei Aufträgen sind Team, Energie und dauerhafte Karten wieder einsatzbereit.</p>')}
    ${section('3. Taktik wählen','<div class="rule-tactics">'+TACTICS.map(t=>'<span style="color:'+t.color+'">'+I(t.icon,19)+'<b>'+t.name+'</b><small>'+t.tip+'</small></span>').join('')+'</div><p>Ein erfolgreicher Konter bringt +3. Beide Firmen wählen verdeckt.</p><p>Erst Consulting mit Karte und Taktik, dann Item und Boost, zuletzt Block oder Passen. Nach jeder Phase werden beide Züge aufgedeckt. Passen beim Block lädt 1 Energie.</p>')}
+   ${section('Meetingraum',`<div class="role-primer">${roleIDs.map(r=>roleLabel(r)+'<span>'+ROLES[r].base+'</span>').join('')}</div>
+    <p>Wähle einmal pro Duell den großen Pitch beim Consulting. Beide Firmen decken ihn gleichzeitig auf.</p>
+    <p>Die Übergabe gilt nur im nächsten Auftrag für eine andere Karte, auch nach dem Handwechsel.</p>
+    <p>Soft Skills wirken einen Auftrag. Hardware bleibt im Raum. Ein neues Gerät ersetzt das vorige.</p>
+    <p>Auf Stufe 3, 5, 8 und 10 erhalten MVPs zusätzliche Fähigkeiten. Die Liga begrenzt die aktive Stufe.</p>`)}
    ${section('4. Belohnung sichern',`<p>Ein Sieg im Auftrag zählt zwei Punkte. Konter, Item-Kombo und erfolgreicher Block bringen je einen Punkt.</p>
     <div class="format-help"><table><thead><tr><th>Aufträge</th><th>Karten</th><th>Silber</th><th>Gold</th></tr></thead>
      <tbody>${LENGTHS.map(n=>'<tr><th>'+n+'</th><td><bdi dir="ltr">'+(8+bonusCards(n))+'–'+(10+bonusCards(n))+'</bdi></td><td>'+limits(n).silver+' <span>Punkte</span></td><td>'+limits(n).gold+' <span>Punkte</span></td></tr>').join('')}</tbody>
@@ -201,7 +219,7 @@ export function dialog(ctx,m){
   return shell(esc(lookup(db,f.id).name),`<div class="inspect"><div>${card(db,s,f.id,{f,hint:false,action:'dismiss'})}</div>
     <div class="tag-list">${f.topics.map(t=>tag(t)).join('')}</div>
     <p><span>Basis</span> ${f.base}${f.gear?' · '+esc(GEAR[f.product||f.gear]?.product)+' +'+f.grade:''}</p>
-    ${ability(f.id)}${f.skills.map(k=>'<div class="node active">'+SKILLS.find(x=>x.id===k).text+'</div>').join('')}</div>`);
+    ${ability(f.id)}${b.meeting?roadmap(f.id,f.lv,b.league):''}${f.skills.map(k=>'<div class="node active">'+SKILLS.find(x=>x.id===k).text+'</div>').join('')}</div>`);
  }
  case 'leave':return shell('Duell verlassen?',`<p>Beim Abbruch nach dem Start verlierst du Vorbereitung und Einsatz. Ein wartender Raum wird vollständig erstattet.</p><p>Gespielte Einwegkarten bleiben verbraucht.</p><div class="btn-row">${btn('dismiss','Weiterspielen','btn primary')}${btn('leaveConfirm','Verlassen','btn')}</div>`);
  case 'reset':return shell('Spielstand löschen?',`<p>Du verlierst alle Karten, Talente, Erfolge und Eventbestätigungen. Diese Aktion ist endgültig.</p><p>Du scheidest aus dem laufenden Monatspokal aus.</p><p>Bereits abgeholte Eventprämien kannst du nicht erneut erhalten.</p><div class="btn-row">${btn('dismiss','Abbrechen','btn')}${btn('resetConfirm','Endgültig löschen','btn danger')}</div>`);

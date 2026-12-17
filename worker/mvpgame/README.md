@@ -12,6 +12,31 @@ Ein unabhängiges Sammelkartenspiel von M365.FM. Du leitest eine Consulting-Firm
 4. Es zählen erst gewonnene Aufträge, bei Gleichstand die Gesamtpunkte. In einem abgeschlossenen Duell gewinnen beide Firmen einen Booster. Wer gewinnt, wählt aus drei Themen. Für **Spiel gegen mich** teilst du eine Einladung mit einem zweiten Konto. Über LinkedIn kannst du den Link öffentlich posten oder privat als Nachricht verschicken. Der erste Beitritt schließt die Einladung. Die Vorschau zeigt Liga, Einsatz und Bedingungen ohne Kontodaten.
 5. Werte deine Karten und Produkte bis Stufe 10 auf. Zwei gleiche Stufen ergeben jeweils die nächste Stufe. Zehn EP entsprechen einem weiteren Exemplar, Stufe 10 benötigt insgesamt 512 Exemplare einschließlich der ersten Karte. Jede Stufe nach der ersten gibt einer Teamkarte einen Talentpunkt für einen der sechs Zweige mit je vier Talenten. Es gibt Holo-Rahmen ab Stufe 5 und Legenden ab Stufe 10. Ausrüstung lässt sich kostenlos übertragen.
 
+### Meetingraum und Rollen
+
+Vor dem ersten Auftrag deiner Firma wählst du vier Teamkarten. Im Duell bestimmt die erste Phase, wer den Auftrag übernimmt. Einmal pro Duell kannst du dabei **Großer Pitch** aktivieren. Beide Firmen entscheiden verdeckt. Erst nach der gemeinsamen Aufdeckung siehst du, ob sich eine Zwischenfrage lohnt. Die Rollensymbole und der Filter in Sammlung und Verzeichnis helfen beim Zusammenstellen des Teams.
+
+| Rolle | Grundeffekt | Stufe 3 | Stufe 5 | Stufe 8 | Stufe 10 |
+| --- | --- | --- | --- | --- | --- |
+| Allrounder | +1 außerhalb des Fachgebiets | +1 bei eigener Taktikänderung | +1 Energie außerhalb des Fachgebiets | Nach einem Fachauftrag +2 als Übergabe | Einmalig +3 beim ersten fachfremden Auftrag dieser Karte im Duell |
+| Pitch-Profi | Großer Pitch bringt +4 statt +2 | +1 im eigenen Fachgebiet | +1 Energie nach dem Pitch | +2 bei Empfang einer Übergabe | Diese Karte kann den zweiten Pitch der Firma übernehmen |
+| Support | +2 als Übergabe | Übergabe steigt auf +3 | +1 Energie beim Verlassen | Nach einer Niederlage zusätzlich +2 als Übergabe | Die Übergabe schützt zusätzlich vor 2 Punkten Abzug |
+
+MVPs erhalten die Zusatzfähigkeiten automatisch und behalten frühere Fähigkeiten. Die Liga begrenzt die aktive Stufe. Die vier Freischaltungen kosten keine Talentpunkte. Spezialisten, Sidekicks und Event-Ausgaben haben einen Grundeffekt. Die Rolle ist eine feste Spielregel der Karte und unabhängig von Beruf, Popularität oder Herkunft.
+
+Die aktive Karte verlässt den Meetingraum nach dem Blocken. Eine Übergabe gilt ausschließlich im unmittelbar folgenden Auftrag und nur für eine andere Karte, auch über eine Auffrischung der Hand hinweg. Eine wiederbelebte Karte kann ihre eigene Übergabe nicht annehmen. Im letzten Auftrag entfällt der Ausgangseffekt.
+
+**Beispiel für einen Spielzug**
+
+Du stellst ein Konferenzmikrofon auf und gewinnst den ersten Auftrag mit einem Support-MVP auf Stufe 3. Im zweiten Auftrag erhält dein Pitch-Profi auf Stufe 8 bei einer Übergabe +3, durch Steilvorlage +2, durch das Mikrofon +1 und durch den großen Pitch +4. Mit Storytelling kommen +4 hinzu. Das ergibt 14 zusätzliche Punkte vor Thema, Taktik und Gegenkarten.
+
+**456 Aktionskarten in zwölf Themen**
+
+- Soft Skills kosten 24 bis 39 Credits pro Exemplar. Aktives Zuhören, Storytelling und Improvisation wirken im aktuellen Auftrag. Coaching gibt jetzt +1 und hinterlässt eine Übergabe von +2.
+- Für Hardware zahlst du 185 oder 195 Credits. Das Gerät kostet beim Aufstellen einmalig eine Energie und wirkt ab diesem Auftrag. Der Fachbonus für das Ausspielen zählt einmal. Ein neues Gerät ersetzt das vorige. Die Karte bleibt in der Sammlung.
+- Zwischenfrage zieht bis zu vier Pitchpunkte ab. Stecker raus entfernt die Hardware aus dem Raum. Tür zu! verhindert Übergabe und Energie beim Verlassen. Das Empfangskomitee gibt +1 und bei einer Übergabe weitere +3. Abgelehnt! kann den Gegenblock stoppen.
+- Der Monatspokal übernimmt pro Plan einen großen Pitch. Hier gelten weiterhin höchstens Stufe 3, drei unterschiedliche Teamkarten und nur dauerhafte Aktionskarten. Gespeicherte Pläne ohne Pitch bleiben gültig.
+
 ### Booster und Firmenkonto
 
 | Drei Aufträge in Liga 1 bei Bürostufe 1 | Sieg | Unentschieden | Niederlage | MVP-Chance je nach Leistung |

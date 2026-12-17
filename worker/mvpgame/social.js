@@ -73,7 +73,7 @@ function cardPage(c,l,t){
  const name=c.name,topic=c.topic?t(T[c.topic].name):c.category;
  const title=name+' · '+c.kind+' | MVP Rush!';
  const url=cardURL(c.id,l),img=imgURL(c.id,l);
- const description=[topic,c.info,c.perk+' · '+c.rule].filter(Boolean).join(' – ').slice(0,265);
+ const description=[topic,c.role,c.info,c.perk+' · '+c.rule].filter(Boolean).join(' – ').slice(0,265);
  const schema={'@context':'https://schema.org','@type':'CreativeWork',name,description,image:img,url,inLanguage:l,
   identifier:c.serial,genre:copy[l].tag,isPartOf:{'@type':'VideoGame',name:'MVP Rush!',url:site+home(l)},about:topic};
  const main=`<div class="public-print" style="--tint:${c.tint}">
@@ -84,6 +84,9 @@ function cardPage(c,l,t){
    <h2>${esc([...new Set([topic,...c.category.split(' · ')])].join(' · '))}</h2>
    <p>${esc(c.info)}</p>
    <div class="habit-box"><b>${I('Sparkles',19)} ${esc(c.perk)}</b>${esc(c.rule)}</div>
+   ${c.role?`<div class="share-role"><b>${I('UsersRound',17)} ${esc(c.role)}</b> ${esc(c.roleText)}
+    ${c.levels.length?`<details><summary>${esc(t('MVP-Fähigkeiten'))} · 3 / 5 / 8 / 10</summary>
+     <ol>${c.levels.map(([n,key,desc])=>`<li><strong>${n} · ${esc(key)}</strong> ${esc(desc)}</li>`).join('')}</ol></details>`:''}</div>`:''}
    <div class="public-cta">
     <a href="${game(l)+c.cta}" class="btn primary big">${I('Gamepad2',21)} ${esc(c.sale?t('Zum Shop'):c.cta.startsWith('#')?t('Karte freischalten'):copy[l].play)} ${I('ArrowRight',21)}</a>
     ${imageActions(t,imgURL(c.id,l,true),url)}

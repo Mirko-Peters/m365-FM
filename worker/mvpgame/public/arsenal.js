@@ -2,20 +2,20 @@ import {ask,affordable,bounds} from './market.js';
 import {icon as I} from './icons.js';
 import {tr} from './lang.js';
 import {T,productPrice} from './world.js';
-import {ACTIONS,useRule,useLabel,stock} from './tactics.js';
+import {ACTIONS,actionArt,familyNames,useRule,useLabel,stock} from './tactics.js';
 import {GEAR_LIST,GEAR,GEAR_EFFECTS,productGroup,CATEGORIES} from './products.js';
 import {btn,sprite,esc,tag,fmt,coin,styleT,nameSize,itemCard} from './view.js';
 import {bezel} from './frames.js';
 import {shareButtons} from './share.js';
 import {JUNK,JUNK_RATE,duplicateJunk} from './junk.js';
 import {seats} from './firm.js';
-const actionPic=(p,cls='')=>p.custom===undefined?sprite(p.sheet,p.art,cls):'<span class="pic custom-action '+cls+'"><img width="560" height="560" src="/art/relic-'+p.custom+'.webp" alt=""></span>';
+const actionPic=(p,cls='')=>p.custom===undefined?sprite(...actionArt(p),cls):'<span class="pic custom-action '+cls+'"><img width="560" height="560" src="/art/relic-'+p.custom+'.webp" alt=""></span>';
 const types={item:'Item',block:'Block',junk:'Bürokram'};
 export function actionCard(id,opts={}){
  const p=ACTIONS[id]||JUNK[id],isJunk=p.kind==='junk',name=opts.name||tr(p.name),t=T[p.topic];
- const label=types[p.kind];
+ const label=familyNames[p.family]||types[p.kind];
  const style=t?styleT(t):'--accent:#ffce9b;--base:#8d3a3c;--hue:'+(p.variant*47)+'deg';
- const face=`<span class="card edition-${p.sheet}" style="${style}">${bezel(p.sheet)}<span class="card-frame">
+ const face=`<span class="card edition-${p.sheet} family-${p.family||p.kind}" style="${style}">${bezel(p.sheet)}<span class="card-frame">
     <span class="card-art">${actionPic(p)}<span class="grade">${isJunk?'0':I('Zap',13,'fill')+p.cost}</span>
       <span class="rank-tag">${label}</span></span>
     <span class="card-strip">${t?I(t.icon,16)+t.name:I('Trash2',16)+'<span>Kein Effekt</span>'}</span>
@@ -46,20 +46,27 @@ export function effectDetail(s,id){
    ${junk?`<span class="sticker">${I('Frown',16)} Error 404</span>
     <h3>Bürokram</h3><p>Hat exakt null Einfluss auf dein Duell. Sieht dafür im Regal gut aus.</p>
     <p><span>Exemplare</span> × ${owned||0}</p><p>Drei doppelte Karten ergeben eine neue Aktionskarte. Das erste Exemplar bleibt im Regal.</p>`:
-    `${tag(p.topic)}<h3>${types[p.kind]} · ${I('Zap',19,'fill')} ${p.cost} <span>Energie</span></h3>
+    `${tag(p.topic)}<h3><span>${familyNames[p.family]||types[p.kind]}</span> · ${I('Zap',19,'fill')} ${p.cost} <span>Energie</span></h3>
      <p>${p.text}</p><p>${p.kind==='item'?'+1 mit einer Teamkarte des gleichen Themas.':'+1 bei einem wirksamen Block mit passendem Thema.'}</p>
      <div class="stock-line">${durability(s,p)}</div>
      <p>${useRule(p)}</p>
+     ${p.family==='hardware'?'<p>Du zahlst nur beim Aufstellen. Der Fachbonus gilt einmalig.</p>':p.family==='soft'?'<p>Wirkt nur für diesen Auftrag.</p>':''}
      <div class="restock-buttons">${owned&&editable(s)?deckButton(s,p):''}${purchase(s,p)}</div>`}
     ${!owned?'<p>Noch nicht gesammelt</p>':''}
    </div></div>`;
 }
+function familyMenu(ui,kind){
+ if(kind!=='item')return '';
+ return `<div class="role-menu family-menu">${[['','Alle','SquareStack'],['item','Items','Zap'],['soft','Soft Skills','Sparkles'],['hardware','Hardware','Cpu']].map(([key,title,icon])=>btn('family',I(icon,15)+'<span>'+title+'</span>','role-choice',key,`aria-pressed="${key===(ui.family||'')}"`)).join('')}</div>
+  ${ui.family==='soft'?'<p class="family-hint">Wirkt nur für diesen Auftrag.</p>':ui.family==='hardware'?'<p class="family-hint">'+useRule({family:'hardware'})+'</p>':''}`;
+}
+const matchesFamily=(ui,p)=>p.kind!=='item'||!ui.family||p.family===ui.family;
 export function rack(ctx,{pages,segments,searchTools,zero}){
  const {s,ui}=ctx,n=seats(s.office),kind=ui.actionKind||'item',list=Object.values(ACTIONS);
  const owned=k=>list.filter(p=>p.kind===k&&s.actions[p.id]).length;
  const ids=s.kit[kind],query=ui.q.toLowerCase();
- const cards=list.filter(p=>p.kind===kind&&(ui.showMissing||s.actions[p.id])&&(!ui.filter||p.topic===ui.filter)&&
-   (!query||[tr(p.name),tr(T[p.topic].name),tr(p.text)].join(' ').toLowerCase().includes(query)));
+ const cards=list.filter(p=>p.kind===kind&&matchesFamily(ui,p)&&(ui.showMissing||s.actions[p.id])&&(!ui.filter||p.topic===ui.filter)&&
+   (!query||[tr(p.name),tr(familyNames[p.family]),tr(T[p.topic].name),tr(p.text)].join(' ').toLowerCase().includes(query)));
  cards.sort((a,b)=>Number(inUse(s,b))-Number(inUse(s,a))||Number(!!s.actions[b.id])-Number(!!s.actions[a.id]));
  return `<div class="deck-pane pane">
   <div><span class="sticker">${I('SquareStack',17)} <span>Dein Deck</span></span>
@@ -70,6 +77,7 @@ export function rack(ctx,{pages,segments,searchTools,zero}){
  </div>
  <div class="toolbar">${segments('actionKind',[['item','Items','Zap',owned('item')],['block','Blocks','ShieldCheck',owned('block')]],kind)}
    ${searchTools(ui,'Karte suchen')}</div>
+ ${familyMenu(ui,kind)}
  <div class="minor-row"><b>${owned(kind)} / ${list.filter(p=>p.kind===kind).length}</b>${btn('showMissing',I(ui.showMissing?'EyeOff':'Eye',16)+'<span>'+(ui.showMissing?'Nur gesammelt':'Alle Karten')+'</span>','small-link')}</div>
  ${cards.length?
    `<div class="gallery rack-grid">${cards.slice(ui.page*12,ui.page*12+12).map(p=>`<div class="owned-card ${!s.actions[p.id]?'not-yet':''}">
@@ -156,14 +164,14 @@ function purchase(s,p){
 }
 export function actionShop(s,ui,{pages,segments,searchTools,zero}){
  const kind=ui.shop,query=ui.q.toLowerCase().trim();
- const matches=Object.values(ACTIONS).filter(p=>p.kind===kind&&(!ui.affordable||affordable(s,p.id))&&(!ui.filter||ui.filter===p.topic)
+ const matches=Object.values(ACTIONS).filter(p=>p.kind===kind&&matchesFamily(ui,p)&&(!ui.affordable||affordable(s,p.id))&&(!ui.filter||ui.filter===p.topic)
    &&(!ui.stockType||(ui.stockType==='single')===p.single)
-   &&(!query||[tr(p.name),tr(T[p.topic].name),tr(p.text),tr(useLabel(p))].join(' ').toLowerCase().includes(query)));
+   &&(!query||[tr(p.name),tr(familyNames[p.family]),tr(T[p.topic].name),tr(p.text),tr(useLabel(p))].join(' ').toLowerCase().includes(query)));
  // Give each theme one complete row of choices before the next one. Default
  // sorting features a new card and both ends of the price range.
  const sort=ui.sort||'catalog';
  const theme=p=>Object.keys(T).indexOf(p.topic);
- const rank=p=>p.art===12?-3:p.art===2?-2:p.art===0?-1:p.price;
+ const rank=p=>p.art===12?-6:p.art===2?-5:p.art===0?-4:p.art===17||p.kind==='block'&&p.art===14?-3:p.art===15?-2:p.art===13?-1:p.price;
  matches.sort((a,b)=>sort==='price'?a.price-b.price:sort==='premium'?b.price-a.price:
      theme(a)-theme(b)||rank(a)-rank(b));
  ui.page=Math.min(ui.page,Math.max(0,Math.ceil(matches.length/12)-1));
@@ -171,6 +179,7 @@ export function actionShop(s,ui,{pages,segments,searchTools,zero}){
    ${segments('stockType',[['','Alle'],['single','Einmalig','Zap'],['keep','Dauerhaft','RotateCcw']],ui.stockType)}
    ${searchTools(ui,'Karte suchen')}
    </div>
+   ${familyMenu(ui,kind)}
    <div class="minor-row">
      <b>${matches.length} <span>${kind==='item'?'Items':'Blocks'}</span></b>
      ${sortMenu(sort)}

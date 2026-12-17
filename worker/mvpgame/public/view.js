@@ -1,3 +1,4 @@
+import {ROLES,roleOf,roleIDs} from './meeting.js';
 import {HEROES} from './heroes.js';
 import {edition,bezel,collectorId} from './frames.js';
 import {GEAR,gearArt} from './products.js';
@@ -111,6 +112,13 @@ export function xp(c){
   return `<span class="xp"><i style="width:${lv===10?100:Math.round((c.xp-XP_MARKS[lv-1])/(XP_MARKS[lv]-XP_MARKS[lv-1])*100)}%"></i></span>`;
 }
 export const typeName=info=>info.kind==='event'?'Special':info.archived?'Archiv':info.kind==='mvp'?'MVP':info.sheet==='pets'?'Sidekick':'Spezialist';
+export function roleLabel(role,medallion=false){
+ const r=ROLES[role],symbol={pitch:'Target',support:'UsersRound',flex:'Layers'}[role];
+ return `<span class="role-badge role-${role}${medallion?' medallion':''}" title="${esc(tr(r.name)+' · '+tr(r.base))}">${I(symbol,15)}${medallion?'':'<span>'+r.name+'</span>'}</span>`;
+}
+export function roleMenu(ui){
+ return `<div class="role-menu">${btn('role','<span>Alle Rollen</span>','role-choice','',`aria-pressed="${!ui.role}"`)}${roleIDs.map(r=>btn('role',roleLabel(r),'role-choice',r,`aria-pressed="${ui.role===r}"`)).join('')}</div>`;
+}
 export function card(db,s,id,opts={}){
   const c=s.cards[id], f=opts.f||c&&fighter(db,s,id);
   const raw=lookup(db,id,f?.topic||opts.topic);
@@ -125,6 +133,7 @@ export function card(db,s,id,opts={}){
        <span class="card-art">${portrait(info)}
         <span class="grade" title="Stärke">${I('Zap',16,'fill')}${power}</span>
         <span class="rank-tag">${rare?I('Star',15,'fill'):''}${esc(label)}</span>
+        ${opts.sample?'':roleLabel(roleOf(info.id),true)}
         ${c&&available(c)>0&&opts.hint!==false?'<span class="skill-hint" title="Talentpunkt verfügbar">'+I('ArrowUp',15)+'</span>':''}
        </span>
        <span class="card-strip">${I(t.icon,16)}${t.name}${info.topics.length>1?' +'+(info.topics.length-1):''}</span>
@@ -138,7 +147,7 @@ export function card(db,s,id,opts={}){
     </span>`;
   if(opts.sample)return `<span aria-hidden="true" dir="ltr" class="card-button">${content.replace('Stufe 1','★ 1')}</span>`;
   return btn(opts.action||'detail',content,'card-button '+(opts.cls||''),opts.value??id,
-    `aria-label="${esc(nm)}, ${esc(tr(label))}, ${esc(tr(t.name))}, ${esc(tr('Stufe'))} ${lv}, ${esc(tr('Stärke'))} ${power}" ${opts.attrs||''}`);
+    `aria-label="${esc(nm)}, ${esc(tr(label))}, ${esc(tr(ROLES[roleOf(info.id)].name))}, ${esc(tr(t.name))}, ${esc(tr('Stufe'))} ${lv}, ${esc(tr('Stärke'))} ${power}" ${opts.attrs||''}`);
 }
 export function nameSize(name){
  const words=Array.from(name),length=words.length,longest=Math.max(...name.split(/\s+/).map(k=>k.length));

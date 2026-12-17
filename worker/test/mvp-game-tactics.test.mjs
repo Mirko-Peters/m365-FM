@@ -157,7 +157,7 @@ test('Reward tiers and the seven-day UTC cycle never pay twice for the same even
 });
 test('Duplicate clutter converts to an undiscovered playable action without consuming originals',()=>{
  const s=start(),ids=Object.keys(JUNK);
- assert.equal(ids.length,48);assert.equal(Object.keys(ACTIONS).length,312);
+ assert.equal(ids.length,48);assert.equal(Object.keys(ACTIONS).length,456);
  s.junk={[ids[0]]:3,[ids[1]]:2};
  assert.equal(duplicateJunk(s),3);act(s,{type:'recycle'},db,rand);
  assert.equal(duplicateJunk(s),0);assert.equal(s.junk[ids[0]],1);assert.equal(s.junk[ids[1]],1);
@@ -254,7 +254,7 @@ test('Action shop prices and quantities are authoritative. Consumables are commi
   assert.ok(Number.isInteger(x.price)&&x.price>=18);
   assert.ok(x.single?x.price<=50:x.price>=100);
  }
- assert.equal(new Set(Object.values(ACTIONS).map(p=>p.kind+p.number)).size,312);
+ assert.equal(new Set(Object.values(ACTIONS).map(p=>p.kind+p.number)).size,456);
  const run=(type,args={})=>act(s,{type,...args},db,rand);
  assert.throws(()=>run('buyAction',{id:laptop}),RuleError);
  assert.throws(()=>run('buyAction',{id:'__proto__'}),RuleError);

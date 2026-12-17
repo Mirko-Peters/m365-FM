@@ -88,7 +88,9 @@ export const copy = {
     "cupRelease": "Der Monatspokal beginnt",
     "cupReleaseText": "Plane drei Aufträge gegen andere Firmen. Dein letzter Plan gilt weiter, bis du ihn änderst. Wer verliert, ist für diesen Monat raus. Zum Start warten 20 neue Abzeichen.",
     "budgetRelease": "Was passt ins Budget?",
-    "budgetReleaseText": "Vergleiche Preise für Einwegkarten und dauerhafte Ausrüstung. „Jetzt bezahlbar“ zeigt dir passende Angebote. Vor dem Kauf siehst du den neuen Kontostand oder die fehlenden Credits."
+    "budgetReleaseText": "Vergleiche Preise für Einwegkarten und dauerhafte Ausrüstung. „Jetzt bezahlbar“ zeigt dir passende Angebote. Vor dem Kauf siehst du den neuen Kontostand oder die fehlenden Credits.",
+    "meetingRelease": "Der große Pitch",
+    "meetingReleaseText": "Schicke den Support zuerst ins Meeting und nutze die Übergabe für den großen Pitch. MVPs lernen auf Stufe 3, 5, 8 und 10 neue Fähigkeiten. 144 neue Karten bringen Soft Skills, Hardware und Konter ins Spiel."
   },
   "en": {
     "title": "MVP Rush! The Microsoft MVP card game by M365.FM",
@@ -178,7 +180,9 @@ export const copy = {
     "cupRelease": "The Monthly Cup opens",
     "cupReleaseText": "Plan three contracts against other firms. Your last plan carries over until you edit it. Lose once and you’re out for the month. Collect 20 new badges.",
     "budgetRelease": "What fits your budget?",
-    "budgetReleaseText": "Compare single-use and permanent cards. Use “Within budget” to see what you can afford. Check your balance after purchase or the credits you still need."
+    "budgetReleaseText": "Compare single-use and permanent cards. Use “Within budget” to see what you can afford. Check your balance after purchase or the credits you still need.",
+    "meetingRelease": "The big pitch",
+    "meetingReleaseText": "Send in Support first, then use the handoff for your big pitch. MVPs gain abilities at levels 3, 5, 8 and 10. Discover 144 new cards with soft skills, hardware and counters."
   },
   "es": {
     "title": "MVP Rush! Juego de cartas de Microsoft MVP de M365.FM",
@@ -268,7 +272,9 @@ export const copy = {
     "cupRelease": "Empieza la copa mensual",
     "cupReleaseText": "Planifica tres encargos contra otras empresas. Tu plan sigue activo hasta que lo cambies. Una derrota te elimina este mes. Hay 20 insignias nuevas.",
     "budgetRelease": "¿Qué entra en tu presupuesto?",
-    "budgetReleaseText": "Compara cartas de un solo uso y permanentes. «A tu alcance» muestra lo que puedes comprar. Comprueba el saldo restante o los créditos que te faltan."
+    "budgetReleaseText": "Compara cartas de un solo uso y permanentes. «A tu alcance» muestra lo que puedes comprar. Comprueba el saldo restante o los créditos que te faltan.",
+    "meetingRelease": "La gran presentación",
+    "meetingReleaseText": "Envía primero al apoyo y aprovecha el relevo para la gran presentación. Los MVP ganan habilidades en los niveles 3, 5, 8 y 10. Hay 144 cartas nuevas de habilidades sociales, hardware y contraataques."
   },
   "fr": {
     "title": "MVP Rush ! Le jeu de cartes Microsoft MVP de M365.FM",
@@ -358,7 +364,9 @@ export const copy = {
     "cupRelease": "La coupe du mois démarre",
     "cupReleaseText": "Prépare trois contrats face à d’autres entreprises. Ton plan reste en jeu jusqu’à modification. Une défaite t’élimine pour le mois. Découvre 20 nouveaux badges.",
     "budgetRelease": "Quel est ton budget ?",
-    "budgetReleaseText": "Compare les cartes à usage unique et permanentes. « Dans ton budget » affiche les offres à ta portée. Vérifie le solde après achat ou les crédits manquants."
+    "budgetReleaseText": "Compare les cartes à usage unique et permanentes. « Dans ton budget » affiche les offres à ta portée. Vérifie le solde après achat ou les crédits manquants.",
+    "meetingRelease": "Le grand pitch",
+    "meetingReleaseText": "Envoie le soutien en premier et profite du relais pour ton grand pitch. Les MVP gagnent des capacités aux niveaux 3, 5, 8 et 10. Découvre 144 nouvelles cartes de savoir-être, de matériel et de contre."
   },
   "it": {
     "title": "MVP Rush! Il gioco di carte Microsoft MVP di M365.FM",
@@ -448,7 +456,9 @@ export const copy = {
     "cupRelease": "Inizia la coppa mensile",
     "cupReleaseText": "Pianifica tre incarichi contro altre aziende. Il piano vale finché non lo modifichi. Una sconfitta ti elimina per il mese. Raccogli 20 nuovi distintivi.",
     "budgetRelease": "Cosa puoi permetterti?",
-    "budgetReleaseText": "Confronta carte monouso e permanenti. «Nel tuo budget» mostra le offerte alla tua portata. Controlla il saldo dopo l’acquisto o i crediti mancanti."
+    "budgetReleaseText": "Confronta carte monouso e permanenti. «Nel tuo budget» mostra le offerte alla tua portata. Controlla il saldo dopo l’acquisto o i crediti mancanti.",
+    "meetingRelease": "La grande presentazione",
+    "meetingReleaseText": "Gioca prima il supporto e sfrutta il passaggio per la grande presentazione. Gli MVP ottengono abilità ai livelli 3, 5, 8 e 10. Scopri 144 nuove carte tra abilità sociali, hardware e contromosse."
   },
   "pt": {
     "title": "MVP Rush! O jogo de cartas Microsoft MVP da M365.FM",
@@ -538,7 +548,9 @@ export const copy = {
     "cupRelease": "Começa a copa mensal",
     "cupReleaseText": "Planeje três contratos contra outras empresas. Seu último plano vale até você mudar. Uma derrota encerra sua participação no mês. Há 20 novos emblemas.",
     "budgetRelease": "O que cabe no orçamento?",
-    "budgetReleaseText": "Compare cartas de uso único e permanentes. Filtre pelo seu orçamento e veja o saldo após a compra ou quantos créditos faltam."
+    "budgetReleaseText": "Compare cartas de uso único e permanentes. Filtre pelo seu orçamento e veja o saldo após a compra ou quantos créditos faltam.",
+    "meetingRelease": "O grande pitch",
+    "meetingReleaseText": "Jogue primeiro o apoio e aproveite a passagem para o grande pitch. Os MVPs ganham habilidades nos níveis 3, 5, 8 e 10. Descubra 144 novas cartas de competências sociais, hardware e contra-ataques."
   },
   "nl": {
     "title": "MVP Rush! Het Microsoft MVP-kaartspel van M365.FM",
@@ -628,7 +640,9 @@ export const copy = {
     "cupRelease": "De maandbeker begint",
     "cupReleaseText": "Plan drie opdrachten tegen andere bedrijven. Je plan blijft staan tot je het wijzigt. Eén keer verliezen en je ligt er deze maand uit. Verzamel 20 nieuwe badges.",
     "budgetRelease": "Wat past in je budget?",
-    "budgetReleaseText": "Vergelijk wegwerpkaarten en permanente kaarten. ‘Binnen budget’ toont wat je kunt kopen. Bekijk je saldo na aankoop of de ontbrekende credits."
+    "budgetReleaseText": "Vergelijk wegwerpkaarten en permanente kaarten. ‘Binnen budget’ toont wat je kunt kopen. Bekijk je saldo na aankoop of de ontbrekende credits.",
+    "meetingRelease": "De grote pitch",
+    "meetingReleaseText": "Speel eerst een helper en gebruik de overdracht voor je grote pitch. MVP’s krijgen vaardigheden op niveau 3, 5, 8 en 10. Ontdek 144 nieuwe kaarten met soft skills, hardware en tegenzetten."
   },
   "pl": {
     "title": "MVP Rush! Gra karciana Microsoft MVP od M365.FM",
@@ -718,7 +732,9 @@ export const copy = {
     "cupRelease": "Startuje puchar miesiąca",
     "cupReleaseText": "Zaplanuj trzy zlecenia przeciw innym firmom. Plan obowiązuje do zmiany. Po jednej porażce odpadasz na ten miesiąc. Zbierz 20 nowych odznak.",
     "budgetRelease": "Co mieści się w budżecie?",
-    "budgetReleaseText": "Porównaj karty jednorazowe i stałe. Filtr „W budżecie” pokazuje dostępne oferty. Sprawdź saldo po zakupie lub brakujące kredyty."
+    "budgetReleaseText": "Porównaj karty jednorazowe i stałe. Filtr „W budżecie” pokazuje dostępne oferty. Sprawdź saldo po zakupie lub brakujące kredyty.",
+    "meetingRelease": "Wielka prezentacja",
+    "meetingReleaseText": "Najpierw zagraj wsparciem, a potem wykorzystaj przekazanie do wielkiej prezentacji. MVP zyskują zdolności na poziomach 3, 5, 8 i 10. Odkryj 144 nowe karty umiejętności miękkich, sprzętu i kontr."
   },
   "id": {
     "title": "MVP Rush! Gim kartu Microsoft MVP dari M365.FM",
@@ -808,7 +824,9 @@ export const copy = {
     "cupRelease": "Piala bulanan dimulai",
     "cupReleaseText": "Rencanakan tiga kontrak melawan perusahaan lain. Rencanamu berlaku sampai kamu mengubahnya. Sekali kalah, kamu gugur bulan ini. Koleksi 20 lencana baru.",
     "budgetRelease": "Apa yang sesuai anggaran?",
-    "budgetReleaseText": "Bandingkan kartu sekali pakai dan permanen. Filter sesuai anggaran, lalu lihat saldo setelah pembelian atau berapa kredit yang masih kurang."
+    "budgetReleaseText": "Bandingkan kartu sekali pakai dan permanen. Filter sesuai anggaran, lalu lihat saldo setelah pembelian atau berapa kredit yang masih kurang.",
+    "meetingRelease": "Presentasi besar",
+    "meetingReleaseText": "Mainkan pendukung lebih dulu, lalu manfaatkan operan untuk presentasi besar. MVP mendapat kemampuan di level 3, 5, 8 dan 10. Temukan 144 kartu baru berisi keterampilan sosial, perangkat keras dan serangan balik."
   },
   "ru": {
     "title": "MVP Rush! Карточная игра о Microsoft MVP от M365.FM",
@@ -898,7 +916,9 @@ export const copy = {
     "cupRelease": "Стартует кубок месяца",
     "cupReleaseText": "Спланируйте три заказа против других компаний. Последний план действует до изменения. Одно поражение завершит участие в этом месяце. Соберите 20 новых значков.",
     "budgetRelease": "Что вам по карману?",
-    "budgetReleaseText": "Сравнивайте цены одноразовых и постоянных карт. Фильтр «По бюджету» покажет доступные предложения. Проверьте остаток после покупки или недостающие кредиты."
+    "budgetReleaseText": "Сравнивайте цены одноразовых и постоянных карт. Фильтр «По бюджету» покажет доступные предложения. Проверьте остаток после покупки или недостающие кредиты.",
+    "meetingRelease": "Большой питч",
+    "meetingReleaseText": "Сначала сыграйте поддержку и используйте передачу для большого питча. MVP получают способности на уровнях 3, 5, 8 и 10. Вас ждут 144 новые карты гибких навыков, техники и контрходов."
   },
   "uk": {
     "title": "MVP Rush! Карткова гра про Microsoft MVP від M365.FM",
@@ -988,7 +1008,9 @@ export const copy = {
     "cupRelease": "Стартує кубок місяця",
     "cupReleaseText": "Сплануйте три замовлення проти інших компаній. Останній план діє до зміни. Одна поразка завершує участь цього місяця. Зберіть 20 нових відзнак.",
     "budgetRelease": "Що в межах бюджету?",
-    "budgetReleaseText": "Порівнюйте одноразові та постійні картки. Фільтр за бюджетом показує доступні пропозиції. Перевірте залишок після покупки або скільки кредитів бракує."
+    "budgetReleaseText": "Порівнюйте одноразові та постійні картки. Фільтр за бюджетом показує доступні пропозиції. Перевірте залишок після покупки або скільки кредитів бракує.",
+    "meetingRelease": "Великий пітч",
+    "meetingReleaseText": "Спершу зіграйте підтримку й використайте передачу для великого пітчу. MVP отримують здібності на рівнях 3, 5, 8 і 10. Відкрийте 144 нові карти гнучких навичок, техніки й контрходів."
   },
   "ar": {
     "title": "MVP Rush! لعبة بطاقات Microsoft MVP من M365.FM",
@@ -1078,7 +1100,9 @@ export const copy = {
     "cupRelease": "انطلاق كأس الشهر",
     "cupReleaseText": "خطط لثلاثة عقود ضد شركات أخرى. تستمر خطتك حتى تغيرها. خسارة واحدة تنهي مشاركتك هذا الشهر. اجمع 20 شارة جديدة.",
     "budgetRelease": "ما الذي يناسب ميزانيتك؟",
-    "budgetReleaseText": "قارن أسعار البطاقات الدائمة وأحادية الاستخدام. اعرض ما يناسب ميزانيتك وتحقق من رصيدك بعد الشراء أو المبلغ الناقص."
+    "budgetReleaseText": "قارن أسعار البطاقات الدائمة وأحادية الاستخدام. اعرض ما يناسب ميزانيتك وتحقق من رصيدك بعد الشراء أو المبلغ الناقص.",
+    "meetingRelease": "العرض الكبير",
+    "meetingReleaseText": "ابدأ ببطاقة الدعم واستفد من التمريرة في العرض الكبير. تكتسب بطاقات MVP قدرات في المستويات 3 و5 و8 و10. اكتشف 144 بطاقة جديدة للمهارات الشخصية والأجهزة والردود المضادة."
   },
   "he": {
     "title": "MVP Rush! משחק הקלפים של Microsoft MVP מבית M365.FM",
@@ -1168,7 +1192,9 @@ export const copy = {
     "cupRelease": "הגביע החודשי מתחיל",
     "cupReleaseText": "תכננו שלושה חוזים מול חברות אחרות. התוכנית האחרונה נשמרת עד שתשנו אותה. הפסד אחד מסיים את השתתפותכם החודש. אספו 20 תגים חדשים.",
     "budgetRelease": "מה מתאים לתקציב שלכם?",
-    "budgetReleaseText": "השוו מחירי קלפים חד־פעמיים וקבועים. סננו לפי תקציב ובדקו את היתרה לאחר הרכישה או כמה קרדיטים חסרים."
+    "budgetReleaseText": "השוו מחירי קלפים חד־פעמיים וקבועים. סננו לפי תקציב ובדקו את היתרה לאחר הרכישה או כמה קרדיטים חסרים.",
+    "meetingRelease": "המצגת הגדולה",
+    "meetingReleaseText": "שחקו קודם בקלף תמיכה ונצלו את המסירה למצגת הגדולה. קלפי MVP מקבלים יכולות ברמות 3, 5, 8 ו־10. גלו 144 קלפים חדשים של מיומנויות רכות, חומרה ומהלכי נגד."
   },
   "ja": {
     "title": "MVP Rush! M365.FM の Microsoft MVP カードゲーム",
@@ -1258,7 +1284,9 @@ export const copy = {
     "cupRelease": "月間カップ開幕",
     "cupReleaseText": "ほかの会社を相手に3案件の作戦を立てよう。変更するまで前回の作戦を引き継ぎます。一度負けると今月は敗退です。新しいバッジは20種類。",
     "budgetRelease": "予算内で何が買える？",
-    "budgetReleaseText": "使い切りカードと恒久カードの価格を比較。「予算内のみ」で絞り込むと、購入後の残高や不足分を確認できます。"
+    "budgetReleaseText": "使い切りカードと恒久カードの価格を比較。「予算内のみ」で絞り込むと、購入後の残高や不足分を確認できます。",
+    "meetingRelease": "勝負のプレゼン",
+    "meetingReleaseText": "まずサポートを出して、引き継ぎを勝負のプレゼンに活用しよう。MVPはレベル3、5、8、10で能力を獲得。ソフトスキル、機材、対抗策の新カードが144枚登場。"
   },
   "ko": {
     "title": "MVP Rush! M365.FM의 Microsoft MVP 카드 게임",
@@ -1348,6 +1376,8 @@ export const copy = {
     "cupRelease": "월간 컵 개막",
     "cupReleaseText": "다른 회사와 겨룰 의뢰 3건을 계획하세요. 바꾸기 전까지 직전 계획이 유지됩니다. 한 번 지면 이번 달은 탈락입니다. 새 배지 20개를 모아 보세요.",
     "budgetRelease": "예산에 맞는 카드 찾기",
-    "budgetReleaseText": "일회용 카드와 영구 카드 가격을 비교하세요. 구매 가능한 카드만 골라 보고 구매 후 잔액이나 부족한 크레딧을 확인하세요."
+    "budgetReleaseText": "일회용 카드와 영구 카드 가격을 비교하세요. 구매 가능한 카드만 골라 보고 구매 후 잔액이나 부족한 크레딧을 확인하세요.",
+    "meetingRelease": "결정적 발표",
+    "meetingReleaseText": "지원 카드를 먼저 내고 인계를 받아 결정적 발표에 활용하세요. MVP는 레벨 3, 5, 8, 10에서 능력을 얻습니다. 소프트 스킬, 장비, 대응 카드 144장이 추가됩니다."
   }
 };
