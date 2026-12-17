@@ -39,7 +39,7 @@ Die Tests erzeugen kurzlebige Testschlüssel und verwenden eine Datenbank im Arb
 
 ## Daten und Abschaltung
 
-M365.FM fordert bei Apple weder Namen noch E-Mail-Adresse an. Für die Zuordnung dient die bestätigte Apple-Kennung. Der für den Widerruf erforderliche Refresh-Token liegt mit AES-GCM verschlüsselt in `apple_login_grants` in der bestehenden D1-Datenbank. Sie wird bei Bedarf angelegt. Bei einer Profilzusammenführung bleibt der Widerruf an die jeweilige Apple-Kennung gebunden.
+M365.FM fordert bei Apple weder Namen noch E-Mail-Adresse an. Für die Zuordnung dient die bestätigte Apple-Kennung. Der für den Widerruf erforderliche Refresh-Token liegt mit AES-GCM verschlüsselt in `apple_login_grants` in der bestehenden D1-Datenbank. Die Migration `0068_apple_login_grants.sql` legt die Tabelle an. Für die erste Verbindung mit Apple lässt sich dieselbe leere Tabelle auch direkt im Worker anlegen. Bei einer Profilzusammenführung bleibt der Widerruf an die jeweilige Apple-Kennung gebunden.
 
 Factory Legends erhält nach der Freigabe eine eigene zufällige Kennung, die Ausstellerangabe und die Anwendungskennung. Der Austausch ist durch PKCE und einen einmalig verwendbaren Code geschützt. Die Zertifikatsadresse muss unabhängig bestätigt werden. Zugangscodes, Token und Cookies dürfen nicht protokolliert werden.
 

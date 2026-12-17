@@ -281,3 +281,21 @@ test("Removing a local account works during an Apple outage, with explicit manua
   assert.equal(model.revocations,1);assert.equal(count("apple_login_grants"),0);
   assert.equal(count("users"),0);assert.equal(count("user_identities"),0);
 });
+
+test("Apple grant migration is repeatable before and after the first login",async t=>{
+  const script=readFileSync(new URL("../migrations/0068_apple_login_grants.sql",import.meta.url),"utf8");
+  const { rememberApple }=await import("../src/apple_login.js");
+  for(const migrated of [false,true]){
+    const {raw,DB}=database();
+    t.after(()=>raw.close());
+    if(!migrated)raw.exec("DROP TABLE apple_login_grants");
+    await rememberApple({DB},{ref:"test-reference",sealed:"first"});
+    raw.exec(script);
+    raw.exec(script);
+    const value=()=>raw.prepare("SELECT sealed FROM apple_login_grants WHERE ref=?").get("test-reference").sealed;
+    assert.equal(value(),"first");
+    await rememberApple({DB},{ref:"test-reference",sealed:"updated"});
+    assert.equal(value(),"updated");
+    assert.equal(raw.prepare("SELECT count(*) n FROM apple_login_grants").get().n,1);
+  }
+});
