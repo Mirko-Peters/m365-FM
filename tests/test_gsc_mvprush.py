@@ -57,6 +57,31 @@ class Console(unittest.TestCase):
         self.assertEqual(self.sent, [])
         self.assertEqual(self.inspected, list(g.URLS))
 
+    def test_visibility_details_are_allowlisted_and_exclude_external_urls(self):
+        def read(method, url, body):
+            return {'inspectionResult': {'indexStatusResult': {
+                'verdict': 'NEUTRAL', 'coverageState': 'URL is unknown to Google',
+                'lastCrawlTime': '2026-12-01T04:02:11.123Z', 'pageFetchState': 'SUCCESSFUL',
+                'robotsTxtState': 'ALLOWED', 'indexingState': 'INDEXING_ALLOWED',
+                'googleCanonical': 'https://other.invalid/private', 'referringUrls': ['private'],
+            }}}
+
+        with contextlib.redirect_stdout(self.logs):
+            g.inspect(read, g.PARENTS[1])
+        log = self.logs.getvalue()
+        self.assertIn('unknown-to-Google SUCCESSFUL ALLOWED INDEXING_ALLOWED crawled=2026-12-01 other-canonical', log)
+        self.assertIn('de/card/special-youtube/', log)
+        self.assertNotIn('private', log)
+
+    def test_public_failure_blocks_all_writes_but_preserves_read_access(self):
+        def blocked(_):
+            raise g.Failure(403)
+        self.assertFalse(self.run_setup(False, public=blocked))
+        self.assertEqual(self.inspected, list(g.URLS))
+        with self.assertRaises(g.Failure):
+            self.run_setup(public=blocked)
+        self.assertEqual(self.sent, [])
+
     def test_owner_can_add_prefix_and_submits_only_once(self):
         self.assertTrue(self.run_setup())
         self.assertTrue(self.run_setup())

@@ -21,7 +21,35 @@ import update_ai_stats as U
 SITE = 'https://mvprush.m365.fm/'
 PARENTS = ('sc-domain:mvprush.m365.fm', 'sc-domain:m365.fm')
 SITEMAPS = (SITE + 'sitemap.xml', SITE + 'sitemap-cards.xml')
-URLS = (SITE, SITE + 'de/', SITE + 'de/cards/', SITE + 'de/cards/azure/')
+URLS = (SITE, SITE + 'de/', SITE + 'cards/', SITE + 'de/cards/',
+        SITE + 'de/cards/azure/', SITE + 'de/card/special-youtube/')
+# Only these English labels and fixed enums may reach the public job log.
+COVERAGE = {
+    'URL is unknown to Google': 'unknown-to-Google',
+    'Crawled - currently not indexed': 'crawled-unindexed',
+    'Discovered - currently not indexed': 'discovered-unindexed',
+    'Page with redirect': 'redirect',
+    'Not found (404)': 'not-found',
+    'Blocked by robots.txt': 'robots-block',
+    "Excluded by ‘noindex’ tag": 'noindex',
+    "Excluded by 'noindex' tag": 'noindex',
+    'Crawled as duplicate': 'duplicate',
+    'Duplicate without user-selected canonical': 'duplicate',
+    'Duplicate, Google chose different canonical than user': 'duplicate',
+    'Alternate page with proper canonical tag': 'alternate',
+    'URL is on Google': 'indexed',
+    'Submitted and indexed': 'indexed',
+    'Indexed, not submitted in sitemap': 'indexed',
+    'Page is indexed': 'indexed',
+    'Soft 404': 'soft-404',
+    'Server error (5xx)': 'server-error',
+}
+SIGNALS = {
+    'pageFetchState': ('SUCCESSFUL', 'SOFT_404', 'BLOCKED_ROBOTS_TXT', 'NOT_FOUND', 'ACCESS_DENIED',
+                       'SERVER_ERROR', 'REDIRECT_ERROR', 'BLOCKED_4XX', 'INTERNAL_CRAWL_ERROR', 'INVALID_URL'),
+    'robotsTxtState': ('ALLOWED', 'DISALLOWED'),
+    'indexingState': ('INDEXING_ALLOWED', 'BLOCKED_BY_META_TAG', 'BLOCKED_BY_HTTP_HEADER', 'BLOCKED_BY_ROBOTS_TXT'),
+}
 BASE = 'https://searchconsole.googleapis.com/'
 SITES = BASE + 'webmasters/v3/sites'
 INSPECT = BASE + 'v1/urlInspection/index:inspect'
@@ -130,18 +158,33 @@ def inspect(api, target):
     for url in URLS:
         try:
             result = api('POST', INSPECT, {'siteUrl': target, 'inspectionUrl': url, 'languageCode': 'en-US'})
-            verdict = result['inspectionResult']['indexStatusResult']['verdict']
+            status = result['inspectionResult']['indexStatusResult']
+            verdict = status['verdict']
             if verdict not in {'PASS', 'PARTIAL', 'FAIL', 'NEUTRAL'}:
                 verdict = 'UNKNOWN'
-            print('GSC: index', url, verdict)
+            labels = [COVERAGE.get(status.get('coverageState'), 'coverage-unreported')]
+            for field, allowed in SIGNALS.items():
+                if status.get(field) in allowed:
+                    labels.append(status[field])
+            when = status.get('lastCrawlTime', '')
+            if isinstance(when, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}T[\d:.]+Z', when):
+                labels.append('crawled=' + when[:10])
+            if status.get('googleCanonical'):
+                labels.append('self-canonical' if status['googleCanonical'] == url else 'other-canonical')
+            print('GSC: index', url, verdict, *labels)
         except (Failure, KeyError):
             print('GSC: index', url, 'unavailable')
 
 
 def run(api, apply=False, public=request, editor=None):
     rights = sites(api)
-    if apply:
+    try:
         validate(public)
+    except (Failure, ValueError, ET.ParseError):
+        if apply:
+            raise
+        # A runner blocked by an edge filter must not stop URL inspection.
+        print('GSC: public XML could not be verified from this runner')
     writer = None
 
     def put(url):
