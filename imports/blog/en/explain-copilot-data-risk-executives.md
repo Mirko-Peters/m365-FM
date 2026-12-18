@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-11
 topics: [copilot-governance, oversharing, ai-governance, chief-information-security-officer]
+video: QotT06Rs1yA
+video_title: "Microsoft 365 Copilot: The Security Risk Nobody Is Talking About"
+video_date: 2026-12-07
 keypoints:
   - "The core message for executives is that Microsoft 365 Copilot works within the access a person already has, so the risk is the access your organization has left too wide."
   - "Microsoft says Copilot only surfaces organizational data to which a user has at least view permissions, and that overshared or poorly governed content can increase risk."
