@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-21
 topics: [sensitivity-labels, purview, microsoft-365]
+video: QEzNM91Gm3Y
+video_title: "Your MIP Rollout Is Broken   How to Fix Microsoft Information Protection Labels, Governance and User"
+video_date: 2026-12-09
 keypoints:
   - "A sensitivity label is stored in clear text in the metadata of files and emails and stays with the content wherever it is saved. Each item can have one sensitivity label."
   - "Create labels in the Microsoft Purview portal under Solutions > Information Protection > Sensitivity labels. A label is not available in apps until it is published in a label policy."
