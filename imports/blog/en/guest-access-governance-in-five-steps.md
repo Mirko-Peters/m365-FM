@@ -1,8 +1,8 @@
 ---
 title: "Guest access governance in five steps"
 summary: "Guest access is easy to open and hard to keep tidy. Five practical steps cover policy, ownership, sharing settings, regular reviews and clean-up, using native Microsoft 365 and Microsoft Entra features first."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-19
 topics: [guest-access, access-reviews, sharepoint-governance]
