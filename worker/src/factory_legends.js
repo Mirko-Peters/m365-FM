@@ -7,7 +7,7 @@ const origin = "https://api-dub.m365.fm";
 const target = "https://factorylegends.com/auth/callback/m365fm";
 const path = "/auth/factory-legends", resume = origin + path;
 const app = "factory-legends", ticketName = "__Host-m365-factory";
-const labels = { google: "Google", linkedin: "LinkedIn", github: "GitHub", microsoft: "Microsoft" };
+const labels = { apple: "Apple", google: "Google", linkedin: "LinkedIn", github: "GitHub", microsoft: "Microsoft" };
 const seconds = () => Math.floor(Date.now() / 1000);
 const bytes = new TextEncoder();
 const opaque = (v) => typeof v === "string" && /^[\w-]{43}$/.test(v);
