@@ -1,8 +1,8 @@
 ---
 title: "What a site owner needs to know"
 summary: "A SharePoint site owner has more duties than the Full Control permission suggests. This article covers the role, how it differs from site administrator, and what governance expects from owners."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-20
 topics: [sharepoint-site-owner, sharepoint-governance]
