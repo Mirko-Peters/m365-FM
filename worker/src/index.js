@@ -33,6 +33,7 @@ import { importSearchIndex, syncSearchVectors, handleSearch } from "./search.js"
 import { handleSearchDemand, classifySearches, aggregateDemand, purgeSearchStats, deleteUserSearchDemand } from "./search_demand.js";
 import { entityMap, tickEnv } from "./entities.js";
 import { track } from "./track.js";   // Cron-Protokoll (cron_runs), D1-Messung je Aufgabe
+import { createTaskQueue } from "./cronqueue.js";
 import { handleProfiles, deleteUserData, refreshProfilesExportIfStale } from "./profiles.js";
 import { handleClaimVerify } from "./claimverify.js";
 import { handleOrgPair } from "./orgpair.js";
@@ -784,7 +785,8 @@ const handlers = {
     env = tickEnv(env);   // D1-Kosten: entityMap() laedt einmal je Lauf statt in jeder Aufgabe (entities.js)
     const daily = event.cron === "0 6 * * *";   // Tageslauf: er uebernimmt um 06:00 auch alle Aufgaben des 30-Minuten-Laufs (siehe oben)
     // Jede Aufgabe bekommt ihr eigenes env (Messhuelle um D1, track); die Funktionen nehmen es als Parameter env.
-    const T = (name, fn) => { const p = track(env, name, fn, { daily }); ctx.waitUntil(p); return p; };
+    const enqueue = createTaskQueue(2);   // grosse Import-Antworten nicht fuer alle Aufgaben gleichzeitig im Speicher halten
+    const T = (name, fn) => { const p = enqueue(() => track(env, name, fn, { daily })); ctx.waitUntil(p); return p; };
     if (event.cron === "*/15 * * * *") {
       if (gameOrigin(env) && gamePushKey(env) && tick.getUTCHours() >= 6 && tick.getUTCHours() < 12 && !(tick.getUTCHours() === 6 && tick.getUTCMinutes() === 0))
         T("mvpReminders", (env) => gameDailyReminder(env));
@@ -798,8 +800,8 @@ const handlers = {
       // Aufgaben, und erst NACH den Benachrichtigungen (sie bekommen ihr Kontingent zuerst). Jeder Lauf ist hart gedeckelt (eventimport.js CAP:
       // rund 100 D1-Aufrufe und 12 Abrufe); was nicht hineinpasst, folgt im naechsten.
       // Event <-> Event-Entitaet: Namensvergleich fuer neue Events (evententity.js suggestEventEntities, wenige D1-Aufrufe); eigene Aufgabe, damit die Zeile des Event-Imports unveraendert bleibt
-      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => track(env, "eventEntity", (env) => suggestEventEntities(env))));
-      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => track(env, "eventImport", (env) => runEventImport(env))));
+      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => T("eventEntity", (env) => suggestEventEntities(env))));
+      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => T("eventImport", (env) => runEventImport(env))));
       return;
     }
     if (daily) {
@@ -827,7 +829,7 @@ const handlers = {
     T("refreshFollowers", (env) => refreshFollowers(env));
     // Sprecher verknuepfen einmal je Lauf, nachdem beide Event-Aufgaben fertig sind (vorher nach jeder von beiden, also doppelt)
     const events = [T("ensurePastEvents", (env) => ensurePastEvents(env)), T("ensureM365Con", (env) => ensureM365Con(env))];
-    ctx.waitUntil(Promise.all(events).then(() => track(env, "linkSpeakers", async (env) => ({ speakers: await linkSpeakers(env), entities: await linkSpeakerEntities(env) }), { daily })));
+    ctx.waitUntil(Promise.all(events).then(() => T("linkSpeakers", async (env) => ({ speakers: await linkSpeakers(env), entities: await linkSpeakerEntities(env) }))));
     T("seedRoadmap", (env) => seedRoadmap(env));
     T("purgeMessages", (env) => purgeMessages(env.DB));
     T("purgeEntityClaimReview", (env) => purgeEntityClaimReview(env.DB));
@@ -862,7 +864,7 @@ const handlers = {
     T("syncExpertVectors", (env) => syncExpertVectors(env));
     T("closeExpiredExpertRequests", (env) => closeExpiredExpertRequests(env));
     // Protokoll 7 Tage; das DELETE liest ohne Index auf started die ganze Tabelle, daher einmal am Tag statt in jedem Lauf
-    if (daily) ctx.waitUntil(env.DB.prepare("DELETE FROM cron_runs WHERE started<?").bind(Math.floor(Date.now() / 1000) - 7 * 86400).run().catch(() => 0));
+    if (daily) ctx.waitUntil(enqueue(() => env.DB.prepare("DELETE FROM cron_runs WHERE started<?").bind(Math.floor(Date.now() / 1000) - 7 * 86400).run().catch(() => 0)));
   },
 };
 
@@ -879,3 +881,4 @@ export default {
     return handlers.scheduled(event, env, ctx);
   },
 };
+

@@ -15,12 +15,58 @@ const SLUG = /^[a-z0-9][a-z0-9-]{1,100}$/, LANG = /^[a-z]{2}$/;
 // Freigabe, tools/blog_index_r2.py). Es gilt der mit dem juengeren "built"; faellt eine Quelle aus oder fehlt (Staging: kein R2), gilt die andere.
 export const INDEX_KEY = "blog-index/index.json";
 const ok = (x) => (Array.isArray(x?.items) ? x : null);
+const HEADER_BYTES = 2048;
+// Both index writers put version/built before items. Read and cancel a bounded prefix,
+// even when the site ignores Range, before choosing which large HTML index to parse.
+async function indexHeader(body) {
+  if (!body?.getReader) return null;
+  const reader = body.getReader(), prefix = new Uint8Array(HEADER_BYTES);
+  let length = 0;
+  try {
+    while (length < HEADER_BYTES) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const part = value.subarray(0, HEADER_BYTES - length);
+      prefix.set(part, length); length += part.length;
+      const match = new TextDecoder().decode(prefix.subarray(0, length)).match(/^\s*\{\s*"version"\s*:\s*1\s*,\s*"built"\s*:\s*(\d+)\s*,\s*"items"\s*:\s*\[/);
+      if (match) return { built: Number(match[1]) };
+    }
+    return null;
+  } finally { await reader.cancel().catch(() => 0); reader.releaseLock(); }
+}
 export async function loadIndex(env) {
-  const site = fetch(env.SITE + "/blog-content/index.json", { cf: { cacheTtl: 60 } }).then((r) => (r.ok ? r.json() : null)).then(ok).catch(() => null);
-  const r2 = (async () => (env.PAGES ? ok(await (await env.PAGES.get(INDEX_KEY))?.json()) : null))().catch(() => null);
-  const [a, b] = await Promise.all([site, r2]);
-  if (a && b) return Number(b.built) > (Number(a.built) || 0) ? { idx: b, src: "r2" } : { idx: a, src: "site" };
-  return b ? { idx: b, src: "r2" } : { idx: a, src: a ? "site" : "none" };
+  const sources = [{ src: "site", get: async (range = false) => {
+    const r = await fetch(env.SITE + "/blog-content/index.json", { cf: { cacheTtl: 60 }, ...(range ? { headers: { Range: `bytes=0-${HEADER_BYTES - 1}` } } : {}) });
+    if (r.ok) return r;
+    await r.body?.cancel().catch(() => 0); return null;
+  } }];
+  if (env.PAGES) sources.push({ src: "r2", get: (range = false) => env.PAGES.get(INDEX_KEY, range ? { range: { offset: 0, length: HEADER_BYTES } } : undefined) });
+  const full = async (source) => { try { return ok(await (await source.get())?.json()); } catch { return null; } };
+  if (sources.length === 1) { const idx = await full(sources[0]); return { idx, src: idx ? "site" : "none" }; }
+  const hints = await Promise.all(sources.map(async (source) => {
+    try { const r = await source.get(true); return { source, header: r ? await indexHeader(r.body) : null }; } catch { return { source, header: null }; }
+  }));
+  // Legacy/non-canonical JSON remains supported. Inspect those sources one at a time;
+  // retain only their timestamp, never two complete parsed indices for comparison.
+  for (let i = 0; i < hints.length; i++) if (hints[i] && !hints[i].header) {
+    const idx = await full(hints[i].source);
+    hints[i] = idx ? { source: hints[i].source, header: { built: idx.built } } : null;
+  }
+  const preferred = () => {
+    const [a, b] = hints;
+    return b && (!a || Number(b.header.built) > (Number(a.header.built) || 0)) ? b : a;
+  };
+  // A deployment/rollback may change a source between its prefix and full GET.
+  // Re-evaluate the actual timestamp, releasing this index before trying another.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const hint = preferred();
+    if (!hint) return { idx: null, src: "none" };
+    const idx = await full(hint.source);
+    if (!idx) { hints[hints.indexOf(hint)] = null; continue; }
+    hint.header.built = idx.built;
+    if (preferred() === hint) return { idx, src: hint.source.src };
+  }
+  throw new Error("Content blog sources changed repeatedly while loading; retry next run");
 }
 
 export async function importContentBlog(env, now = () => Math.floor(Date.now() / 1000)) {
@@ -74,3 +120,4 @@ export async function importContentBlog(env, now = () => Math.floor(Date.now() /
   }
   return res;
 }
+
