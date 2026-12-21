@@ -53,7 +53,7 @@ test("stagingEnv: gesperrte Secrets und Bindungen sind weg, DB bleibt, Zahlung u
 
 test("blockedHost: Dienste mit Wirkung nach aussen gesperrt, Lesen und Anmelden nicht", () => {
   for (const h of ["api.resend.com", "api.anthropic.com", "gateway.ai.cloudflare.com", "api.spreaker.com", "api.linkedin.com", "www.linkedin.com", "www.googleapis.com",
-    "maps.googleapis.com", "fcm.googleapis.com", "api.heysummit.com", "api-m.paypal.com", "updates.push.services.mozilla.com", "web.push.apple.com",
+    "maps.googleapis.com", "fcm.googleapis.com", "securetoken.google.com", "identitytoolkit.googleapis.com", "api.heysummit.com", "api-m.paypal.com", "updates.push.services.mozilla.com", "web.push.apple.com",
     "db5p.notify.windows.com", "API.RESEND.COM", "api-dub.m365.fm", "api.cloudflare.com"]) assert.ok(blockedHost(h), h);
   for (const h of ["api-m.sandbox.paypal.com", "oauth2.googleapis.com", "openidconnect.googleapis.com", "login.microsoftonline.com", "graph.microsoft.com", "github.com",
     "api.github.com", "challenges.cloudflare.com", "staging.m365.fm", "api-staging.m365.fm", "www.m365.fm", "img.m365.fm", "www.youtube.com", "notify.windows.com.evil.example"]) assert.ok(!blockedHost(h), h);
@@ -69,6 +69,8 @@ test("fetch-Schutz: gesperrter Host wirft, bevor das Netz erreicht wird; anderes
   await assert.rejects(() => scope.fetch("https://api.resend.com/emails", { method: "POST" }), (e) => e instanceof StagingBlocked && e.code === "staging_blocked");
   await assert.rejects(() => scope.fetch(new Request("https://api.spreaker.com/v2/me")), StagingBlocked);
   await assert.rejects(() => scope.fetch(new URL("https://api-dub.m365.fm/api/health")), StagingBlocked);
+  await assert.rejects(() => scope.fetch("https://securetoken.google.com/m365-fm"), StagingBlocked);
+  await assert.rejects(() => scope.fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup", { method: "POST" }), StagingBlocked);
   assert.deepEqual(seen, []);
   assert.equal(await (await scope.fetch("https://staging.m365.fm/entities.json")).text(), "ok");
   assert.deepEqual(seen, ["https://staging.m365.fm/entities.json"]);
@@ -190,3 +192,4 @@ test("jeder Host im Quelltext des Workers ist klassifiziert (gesperrt oder erlau
   assert.deepEqual([...unknown.entries()], [], "Neuer Host im Worker-Quelltext: in BLOCKED_HOSTS (src/staging.js) aufnehmen, wenn er sendet/schreibt/kostet, sonst hier als erlaubt eintragen");
   for (const h of BLOCKED_HOSTS) assert.ok(blockedHost(h.replace("*.", "x.")), h);
 });
+
