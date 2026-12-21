@@ -66,6 +66,7 @@ jobs:
       - name: Pruefen vor dem Deploy (Syntax, Tests, MCP-Abdeckung) - rot heisst kein Deploy
         working-directory: worker
         run: |
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
           for f in src/*.js setup.mjs; do node --check "$f"; done
           node --test
           node ../tools/check_mcp_coverage.mjs
@@ -85,6 +86,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          # Public Firebase Auth configuration; backend stays off until explicitly enabled.
+          FIREBASE_AUTH_MODE: ${{ vars.FIREBASE_AUTH_MODE || 'off' }}
+          FIREBASE_PROJECT_ID: m365-fm
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          FIREBASE_ALLOW_SIGNUP: ${{ vars.FIREBASE_ALLOW_SIGNUP || '0' }}
+          FIREBASE_MICROSOFT_ENABLED: ${{ vars.FIREBASE_MICROSOFT_ENABLED || '0' }}
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
           GOOGLE_GEOCODING_KEY: ${{ secrets.GOOGLE_GEOCODING_KEY }}
           LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
@@ -161,3 +168,4 @@ jobs:
           path: worker/backup-d1.sql.enc
           retention-days: 14
           if-no-files-found: error
+

@@ -796,6 +796,9 @@ def community_tags(lang, vid=None, mode="", css_async=False):
     Lighthouse zaehlte das Stylesheet am Seitenende als blockierend, ~0,4 s auf dem Handy). Ohne JavaScript gibt es dort ohnehin keine Widgets."""
     priv = CPG.privacy_url(BASE, lang)   # gleiche Adresse wie im statischen Anmeldekasten der Community-Seite
     cfg = {"api": COMMUNITY_API, "lang": lang, "vid": vid, "privacy": priv, "communityUrl": HOSTS.profile_url(BASE, lang) or f"{BASE}/{lang}/community/", "roles": ROLE.js_cfg(BASE, lang)}
+    import site_firebase as FB
+    firebase = FB.browser_config(BASE, _cv)
+    if firebase: cfg["firebase"] = firebase
     import site_legal as SL
     if SL.TERMS_IN_FORCE: cfg["terms"] = 1   # Community-Bedingungen gelten (community.js: Link bei der Kontoloeschung ohne "Entwurf")
     # Die Oberflaechentexte (ca. 6 KB je Sprache, auf jeder Seite gleich) liegen in assets/cm-<sprache>.js (gecacht), nicht mehr in jeder Seite.
