@@ -58,14 +58,22 @@ def faq_in_html(p):
 def fetch_posts(api):
     items = (_fetch_json(f"{api}/api/blog/export", timeout=120) or {}).get("items", [])
     if any(p.get("has_html") for p in items):   # uebernommene Beitraege: HTML seitenweise nachladen
-        html, off = {}, 0
-        while True:
-            part = (_fetch_json(f"{api}/api/blog/html?offset={off}&limit=40", timeout=120) or {}).get("items", [])
-            for x in part: html[x["id"]] = x["html"]
-            if len(part) < 40: break
-            off += 40
+        html = {}
+        wanted = list(dict.fromkeys(p["id"] for p in items if p.get("has_html")))
+        for off in range(0, len(wanted), 40):
+            ids = wanted[off:off + 40]
+            query = ",".join(str(i) for i in ids)
+            payload = _fetch_json(f"{api}/api/blog/html?ids={query}", timeout=120)
+            if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+                raise RuntimeError("Blog-HTML konnte nicht vollstaendig geladen werden")
+            for x in payload["items"]:
+                if x.get("id") in ids and isinstance(x.get("html"), str) and x["html"]:
+                    html[x["id"]] = x["html"]
+            missing = [i for i in ids if i not in html]
+            if missing:
+                raise RuntimeError(f"Blog-HTML fehlt fuer {len(missing)} exportierte Beitraege")
         for p in items:
-            if p.get("has_html"): p["html"] = html.get(p["id"], "")
+            if p.get("has_html"): p["html"] = html[p["id"]]
     return items
 
 
