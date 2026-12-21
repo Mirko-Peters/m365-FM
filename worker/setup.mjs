@@ -125,6 +125,9 @@ if (!have.includes("VAPID_PRIVATE_JWK") || !have.includes("VAPID_PUBLIC")) {
 }
 // Vom Betreiber gelieferte Secrets (GitHub-Secrets -> Umgebung); nur setzen, wenn vorhanden
 for (const k of ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_MAPS_API_KEY", "GOOGLE_GEOCODING_KEY", "MS_CLIENT_ID", "MS_CLIENT_SECRET", "LINKEDIN_CLIENT_ID", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_EVENTS_CLIENT_ID", "LINKEDIN_EVENTS_CLIENT_SECRET", "LINKEDIN_TOKEN_KEY", "HEYSUMMIT_API_KEY", "GH_OAUTH_CLIENT_ID", "GH_OAUTH_CLIENT_SECRET", "RESEND_API_KEY", "SPREAKER_TOKEN", "SPREAKER_CLIENT_ID", "SPREAKER_CLIENT_SECRET", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "ADMIN_SUBS", "CRON_KEY", "CLOUDFLARE_ACCOUNT_ID", "CF_AIG_TOKEN", "ANTHROPIC_API_KEY", "CERTOPUS_API_KEY"]) if (process.env[k]) put(k, process.env[k]);
+// Native app push and public app-link identifiers. Empty values leave existing bindings intact.
+// Store these as Worker secrets so a later deploy cannot erase dashboard-provided values.
+for (const k of ["MVP_FCM_SERVICE_ACCOUNT", "MVP_ANDROID_CERT_SHA256", "MVP_APPLE_APP_ID_PREFIX"]) if (process.env[k]) put(k, process.env[k]);
 console.log("Fertig. Worker: https://api-dub.m365.fm");
 // Nachpruefung: Custom Domain und DNS-Eintrag
 {
