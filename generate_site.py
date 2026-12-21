@@ -1523,6 +1523,8 @@ def build():
         # "Mehr laden" auf der Startseite verlinkt Seite 2 - ohne JavaScript und fuer Crawler erreichbar statt nur per fetch().
         _hp = HUB.PAGES.get(_hk) or {"lang": "en" if _hk == "root" else _hk, "prefix": "" if _hk == "root" else _hk + "/"}
         _hl, _pre, _pw = _hp["lang"], _hp["prefix"], _SD.PAGE_WORD.get(_hp["lang"], "Page")
+        for _json_path, _json_payload in HUB.more_pages(_hc, BASE, _pre, _hp["version"]):
+            write(_json_path, json.dumps(_json_payload, ensure_ascii=False))
         _chunks = [_hc[i:i + HUB.N_FIRST] for i in range(0, len(_hc), HUB.N_FIRST)]
         _purl = lambda n: f"{BASE}/{_pre}" if n == 1 else f"{BASE}/{_pre}page/{n}/"
         _hname = "M365.FM Community" + ("" if _hk == "root" else f" · {LANGS[_hl][0]}")
@@ -2175,3 +2177,4 @@ def footer_en():
 if __name__ == "__main__":
     (ROOT / "data").mkdir(exist_ok=True)
     build()
+
