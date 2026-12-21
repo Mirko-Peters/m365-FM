@@ -1,0 +1,15 @@
+name: Einmaliger Skript-Export (verschlüsselt)
+on:
+  push: { branches: [export-skripte] }
+permissions: { contents: read }
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - env: { SUBSCRIBR_API_TOKEN: "${{ secrets.SUBSCRIBR_API_TOKEN }}" }
+        run: python3 .export/export.py
+      - run: tar czf s.tgz out && openssl cms -encrypt -binary -aes256 -outform DER -in s.tgz -out s.enc .export/cert.pem
+      - uses: actions/upload-artifact@v4
+        with: { name: skripte, path: s.enc, retention-days: 1 }
