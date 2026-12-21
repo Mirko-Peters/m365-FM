@@ -65,10 +65,17 @@ test("daily and quarter-hour cron keep their schedule and dependency order", asy
   const daily = await scheduled("0 6 * * *", "2026-12-21T06:00:00Z");
   assert.equal(daily.peak, 2); assert.ok(daily.log.some((r) => r[0] === "cleanup"));
   assert.ok(daily.log.some((r) => r[0] === "start" && r[1] === "syncExpertise"));
+  assert.ok(!daily.log.some((r) => r[0] === "start" && r[1] === "eventImport"));
   assert.ok(daily.log.filter((r) => r[0] === "start").every((r) => r[2] === true));
   assert.deepEqual((await scheduled("*/30 * * * *", "2026-12-21T06:00:00Z")).log, []);
   const quarter = await scheduled("*/15 * * * *", "2026-12-21T10:15:00Z");
   assert.deepEqual(quarter.log.filter((r) => r[0] === "start").map((r) => r[1]), ["topicSessionReminders", "eventEntity", "eventImport"]);
   const done = quarter.log.findIndex((r) => r[0] === "end" && r[1] === "topicSessionReminders");
   assert.ok(quarter.log.findIndex((r) => r[0] === "start" && r[1] === "eventImport") > done); assert.equal(quarter.peak, 2);
+  const later = await scheduled("*/15 * * * *", "2026-12-21T10:45:00Z");
+  assert.ok(later.log.some((r) => r[0] === "start" && r[1] === "eventImport"));
+  for (const at of ["2026-12-21T10:00:00Z", "2026-12-21T10:30:00Z"]) {
+    const even = await scheduled("*/15 * * * *", at);
+    assert.ok(!even.log.some((r) => r[0] === "start" && r[1] === "eventImport"));
+  }
 });
