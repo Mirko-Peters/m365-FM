@@ -85,3 +85,56 @@ jobs:
           path: ${{ runner.temp }}/RushScreens/*.png
           retention-days: 1
           if-no-files-found: warn
+
+  push-build:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/mvprush/android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: apps/mvprush
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check Firebase setup and prepare an offline build fixture
+        run: |
+          set -euo pipefail
+          node --test ../tests/firebase.test.mjs
+          test ! -f app/google-services.json
+          node --input-type=module <<'JS'
+          import {writeFileSync} from 'node:fs';
+          import {checkConfig, id} from '../setup/firebase.mjs';
+          const project = 'mvp-rush-ci-fixture';
+          const number = '123456789012';
+          const appId = '1:' + number + ':android:0123456789abcdef012345';
+          const config = JSON.stringify({
+            project_info: {project_number: number, project_id: project},
+            client: [{
+              client_info: {mobilesdk_app_id: appId, android_client_info: {package_name: id}},
+              oauth_client: [],
+              api_key: [{current_key: 'ci-fixture-not-a-real-firebase-api-key'}],
+              services: {appinvite_service: {other_platform_oauth_client: []}}
+            }],
+            configuration_version: '1'
+          }, null, 2);
+          checkConfig('android', config, project, appId);
+          writeFileSync('app/google-services.json', config, {flag: 'wx', mode: 0o600});
+          JS
+      - name: Build, test and lint the Firebase Messaging variant
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          echo '81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+          ./gradlew --no-daemon --max-workers=3 :app:assemblePushDebug :app:testPushDebugUnitTest :app:lintPushDebug
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/push/debug/app-push-debug.apk
+      # This job only compiles/tests locally; it never installs the fixture on a device,
+      # sends a push or uploads an APK/configuration as an artifact.
+      - name: Remove the build fixture
+        if: always()
+        run: rm -f app/google-services.json

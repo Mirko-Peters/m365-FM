@@ -110,6 +110,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_SHOW }}   # ein Schlüssel für alles (Mirko 5.11.)
           AI_GATEWAY_ID: ${{ vars.AI_GATEWAY_ID || 'm365fm' }}
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          # Native MVP Rush push. App SDK configs and Apple APNs keys stay outside this workflow.
+          MVP_FCM_SERVICE_ACCOUNT: ${{ secrets.MVP_FCM_SERVICE_ACCOUNT }}
+          MVP_ANDROID_CERT_SHA256: ${{ vars.MVP_ANDROID_CERT_SHA256 || secrets.MVP_ANDROID_CERT_SHA256 }}
+          MVP_APPLE_APP_ID_PREFIX: ${{ vars.MVP_APPLE_APP_ID_PREFIX || secrets.MVP_APPLE_APP_ID_PREFIX }}
           CERTOPUS_API_KEY: ${{ secrets.CERTOPUS_API_KEY }}   # Lernpfad-Zertifikate (learnquiz.js, CERTOPUS.md); ohne Secret bleibt das Zertifikat "pending"
       # Antwortschluessel des Lernpfad-Tests nach dem Deploy (wieder) einspielen: data/pillar_quiz_keys.enc (verschluesselt, aus CRON_KEY abgeleitet)
       # entschluesselt tools/pillar_quiz.py push und schickt ihn an /api/internal/learn-quiz (Upsert, idempotent). Fehlt Werkzeug oder Datei: nichts zu tun.
