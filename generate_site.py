@@ -1366,7 +1366,361 @@ def build():
                         parts[k] = h2 + parts[k]
                 art_html = "".join(parts)
         if art_html:
-            ld.append({"@context": "https://schema.org", "@type": "Article", "headline": e["title"][:110], "inLanguage":        if _pvx: _ctx["pillar_videos"] = _pvx
+            ld.append({"@context": "https://schema.org", "@type": "Article", "headline": e["title"][:110], "inLanguage": LANGS[l][1],
+                       "datePublished": it["date"], "dateModified": it["date"], "mainEntityOfPage": canonical,
+                       "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}, "publisher": {"@id": f"{BASE}/#org"},
+                       "image": [f"{OG_BASE}/{canonical.replace(BASE, '').strip('/')}.png", f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"], "wordCount": len(strip_tags(art_html).split()), "articleSection": cat_name(pc, l), "keywords": ", ".join(tagraw[l][vid])})
+        _t = re.sub(r"\s*[（(][^()（）]*[)）]\s*$", "", e["title"]).strip()
+        h1_main, h1_rest = _t, ""
+        if len(_t) > 70:
+            _m = re.match(r"^(.{18,}?)(?:\s*[:：]\s+|\s+[–—-]\s+)(.+)$", _t)
+            if _m and len(_m.group(1)) <= 70:
+                h1_main, h1_rest = _m.group(1).strip(), _m.group(2).strip()
+        faq_items = art.get("faq") or []
+        quiz_block = quiz_html(art["quiz"], l, e["title"], canonical) if (art_html and art.get("quiz")) else ""
+        faq_block = ""
+        if art_html and faq_items:
+            faq_block = ('<section class="faq" style="margin-top:2.2em"><h2>' + esc(FAQ_T.get(l, "FAQ")) + "</h2>"
+                         + "".join(f"<details><summary>{esc(x['q'])}</summary><p>{esc(x['a'])}</p></details>" for x in faq_items) + "</section>")
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANGS[l][1], "mainEntity": [
+                {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in faq_items]})
+        lis = _lis_h
+        faq_block, _ = _EMX.link_html(faq_block, _du, l, _dctx, used=_dused)
+        notes_block, _ = _EMX.link_html(notes_block, _du, l, _dctx, used=_dused)
+        _dm = _EM.mentions(BASE, [i for i in _dused if i in LRN.ENTS], _xids)
+        for _n in (ld if _dm else []):   # im Text verlinkte Entitaeten (Audit E7); about bleibt die Extraktion
+            if _n.get("@type") in ("PodcastEpisode", "VideoObject"): _n["mentions"] = _dm
+        el = _ep_links; sh = plat.get(l, {})
+        btns = ep_btns(l, el, sh, spk, yt, e["title"], _trf, tr)
+        showrow = show_row(l, sh)
+        _mtx = LT.ep_texts([(x["e"]["title"], url_of(x)) for x in more])   # voller Titel, nie derselbe Text fuer zwei Folgen (Audit SEO-7)
+        rel = "".join(f'<a class="row" href="{url_of(x)}" title="{esc(x["e"]["title"])}"><h3>{esc(t_)}</h3></a>' for x, t_ in zip(more, _mtx))
+        _ct = common_topic(it, more, tagraw[l], tagsets[l], catsets[l])   # gemeinsames Thema aller verwandten Folgen: "Weitere Folgen zu {Thema}"
+        _rel_in = LC.intro(l, "ep.more", t=(_ct[1] if _ct[0] == "tag" else cat_name(_ct[1], l))) if _ct else LC.intro(l, "ep.more0")
+        _igs = ORIG.get(vid)   # Infografiken der englischen Folge (Art "episode") auch auf der Videoseite; ohne Freigabe oder ohne Zuordnung alles wie vorher
+        _ig_hero = IG.hero_figure("episode", _igs, l) if _igs else ""
+        _art_ig = IG.inject(art_html, "episode", _igs, l) if _igs else art_html
+        _ig_ld = IG.image_ld(BASE, "episode", _igs, l, canonical) if _igs else []   # ohne title: die Bilder stehen schon mit der englischen Folge auf der Infografiken-Seite
+        body = f"""{header(l, lang_switch(l, alts, active))}
+<main class="wrap"><article>
+<nav class="crumbs" aria-label="breadcrumb"><a href="{BASE}/{l}/">{esc(ui[7])}</a> / {esc(LANGS[l][0])} / {it["date"]}</nav>
+<div class="kicker">M365.FM · {esc(LANGS[l][0])}</div>{orig_link(l, ORIG.get(vid), ORIG_T.get(vid))}
+<h1>{esc(h1_main)}</h1>{("<p class=sub>" + esc(h1_rest) + "</p>") if h1_rest else ""}{SPM.note(l, _spr, "episode")}
+{chips_html(l, it)}<p class="lede">{_intro_h}</p>
+{_ig_hero or f'<figure class="cover" style="margin-inline:0">{art_svg(vid, LANGS[l][0], "M365.FM · " + ui[0], l)}</figure>'}
+<div class="panel">{PL.player("spreaker", it["eid"], e["title"], ui[0], link=spk)}
+<div class="btns">{btns}</div>{"<p class=showrow>" + showrow + "</p>" if showrow else ""}</div>{LST.follow_for(BASE, l)}
+<div style="margin:22px 0">{PL.player("youtube", vid, e["title"], ui[1], link=yt)}</div>
+<p class="mut">▶ {esc(e["title"])}</p>{VSEO.section(l, vid)}
+<h2>{esc(hdr)}</h2><ol class="points">{lis}</ol>
+{_aud_h}
+{("<section class=article>" + _art_ig + "</section>") if _art_ig else ""}{quiz_block}{faq_block}{notes_block}
+{author_box(l)}
+</article>
+{PAGER(l, *[(url_of(x), x['e']['title']) if x else None for x in NEIGH(by_lang[l], DPOS[l][vid])])}
+{('<h2>' + esc(ui[4]) + '</h2>' + _rel_in + '<div class="list">' + rel + '</div>') if rel else ''}
+<p style="margin-top:1.6em">{all_eps_btn(l)}</p>
+<section id="c-comments"></section><section id="c-sub"></section></main>
+{footer(l)}{community_tags(l, vid, css_async=True)}"""
+        if _spr: body = SPM.mark(body, _spr, "episode")   # T37 Sponsor: Links zum Sponsor mit rel="sponsored"
+        OG_COVER[canonical] = art_svg(vid, LANGS[l][0], lang=l)
+        _mt = MP.episode_title(l, VSEO.title(l, vid, e["title"]), uniq=MPU); _md = VSEO.meta(l, vid, None) or MP.episode_desc(l, intro, prefer_answer=True, has_video=True, has_transcript=bool(_trf or tr)) or short(intro)   # Thema zuerst, dann Format und Marke; Description = Kernaussage
+        write(f'{l}/{it["slug"]}/index.html',
+              page(l, _mt, _md, canonical, body, alts, ld + _nld + _ig_ld, xdefault=alts.get("en"), side=side_for(l, e["title"], body, topics_h=LC.plain(l, "side.episode"), key=(f"e:{ORIG[vid]}" if vid in ORIG else f"v:{vid}")), extra_head=f'<meta property="article:section" content="{esc(cat_name(pc, l))}">' + "".join(f'<meta property="article:tag" content="{esc(t)}">' for t in tagraw[l][vid]), **((IG.page_kw("episode", _igs, l) if _igs else {}) or ({"og_image": _ogv, "og_share": True} if (_ogv := R2.og_video(vid)) else {}))))   # Teilen-/Discover-Bild: Infografik-Kopfbild, sonst das YouTube-Vorschaubild aus dem eigenen Bucket (>= 1200 px), sonst wie bisher
+        sitemap.append((canonical, it["date"], alts))
+        if vid in ORIG: ORIG_ALTS.setdefault(ORIG[vid], {})[l] = (canonical, e["title"])
+
+    # Blogbeitraege fuer Startseiten und Blog: Datenbank + Sprachfassungen (Uebersetzer-Team) + fruehere Podpage-Beitraege mit ihren Sprachfassungen.
+    # Steht vor den Sprach-Startseiten (6.11.2026), damit jede Startseite die Beitraege ihrer Sprache zeigt.
+    import site_blog as BLG
+    import site_legacy_blog as LBL
+    _posts = list(BLG.fetch_posts(COMMUNITY_API)); _have = {(p["slug"], p.get("lang") or "en") for p in _posts if p["handle"] == "mirko-p"}
+    import site_content_blog as CBL; _posts += [p for p in CBL.translations(BASE, _posts, LRN.ENTS) if (p["slug"], p["lang"]) not in _have]   # Sprachfassungen der englischen Content-Pakete (Uebersetzer-Team, data/blog_i18n), nur zu live stehenden Originalen
+    _leg_all = LBL.items(BASE)   # alle frueheren Beitraege aus der Quelle (auch die schon in der Datenbank stehen): Grundlage der Uebersetzungsuebersicht
+    _posts += [p for p in _leg_all if (p["slug"], p.get("lang") or "en") not in _have]   # plus die frueheren Podpage-Blogbeitraege als Community-Beitraege von mirko-p; T6: je Slug UND Sprache (die deutschen Fassungen blieben sonst beim D1-Import auf der Strecke)
+    # Sprach-Startseiten (Wunsch Mirko 6.11.2026: "Behandle die Startseite als komplett eigene"): /<sprache>/ ist die Startseite von "/" in der
+    # eigenen Sprache - Hub mit den Inhalten der Sprache (Blog inkl. Sprachfassungen, Podcast, Events, Bibliothek, Videos; ohne Eintrag einer Art:
+    # englische Eintraege, gekennzeichnet), dazu ein Abschnitt "Podcast in <Sprache>". Die fruehere Podcast-Startseite der Sprache (Titel,
+    # Beschreibung, Abo-Knoepfe, Top-Folgen, Themen, PodcastSeries) steht jetzt unter /<sprache>/podcast/ (s. unten, Kategorie-Seiten).
+    # Kein neues CSS: Startseiten-Stile stehen weiter gebuendelt in site_home.CSS und den Hub-Klassen von site_design (#295: eigenes CSS-Paket spaeter).
+    def sub_btns(l):
+        sh = plat.get(l, {}); ui = UI[l]; b = ""
+        if sh.get("apple_show"): b += f'<a class="btn" data-p="apple" href="{sh["apple_show"]}">Apple Podcasts</a>'
+        if sh.get("spotify_show"): b += f'<a class="btn" data-p="spotify" href="{sh["spotify_show"]}">Spotify</a>'
+        return b + f'<a class="btn" data-p="spreaker" href="https://www.spreaker.com/show/{LANGS[l][3]}">🎧 {esc(ui[0])}</a>' + extra_btns(sh)
+    alts_home = {"en": f"{BASE}/", **{x: f"{BASE}/{x}/" for x in active}}   # T3: englische Startseite gehoert zum Cluster, x-default = "/"
+    n_langs = len(active)
+    def lang_tiles(cur):
+        t = "".join(lang_tile(x, LANGS[x][0], EN_NAMES.get(x, ""), f"{BASE}/{x}/", LANGS[x][1], HT(cur, "tile_eps").format(n=len(by_lang[x]))) for x in active)
+        return t + lang_tile("EN", "English", HT(cur, "tile_orig"), f"{BASE}/", "en", HT(cur, "tile_main"), True)
+    def how_steps(cur):
+        return [(f"0{i}", HT(cur, f"s{i}t"), HT(cur, f"s{i}d").format(n=n_langs)) for i in (1, 2, 3, 4)]
+    for l in active:
+        ui = UI[l]; s = seo.get(l, {})
+        home = f"{BASE}/{l}/"; pod = f"{BASE}/{l}/podcast/"
+        title = HT(l, "title"); d = HT(l, "desc").format(n=n_langs)
+        newest = by_lang[l]
+        thumb_html = lambda i: f'<div class="thumb"><a href="{url_of(i)}" title="{esc(i["e"]["title"])}"><figure class="cover" style="margin-inline:0">{yt_thumb(i["vid"], "")}</figure><h3>{esc(anchor_title(i["e"]["title"]))}</h3></a><p>{esc(short(parse_desc(i["e"]["desc"])[0], 110))}</p></div>'
+        nvid = len({i["vid"] for i in newest})
+        cats = "".join(f'<a class="chip cat" href="{cat_url(l, c)}">{esc(cat_name(c, l))} · {len(catidx[l][c])}</a>' for c in ORDER if c in catidx[l])
+        pod_sec = (f'<h2 style="margin-top:0">{esc(HT(l, "podcast_in"))}</h2><p class="lede">{esc(short(s.get("description", ""), 300))}</p>'
+                   f'<div class="btns">{all_eps_btn(l, len(newest), "btn main")}{sub_btns(l)}</div>{top_block(l)}')
+        ld = [{"@context": "https://schema.org", "@type": "WebSite", "@id": f"{home}#website", "name": "M365.FM", "url": home, "inLanguage": LANGS[l][1],
+               "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": f"{home}search/?q={{search_term_string}}"}, "query-input": "required name=search_term_string"},
+               "publisher": {"@id": f"{BASE}/#org"}, "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}},
+              {"@context": "https://schema.org", "@type": "CollectionPage", "@id": f"{home}#page", "name": bare_title(title), "url": home, "description": d, "inLanguage": LANGS[l][1],
+               "isPartOf": {"@id": f"{home}#website"}, "hasPart": {"@id": f"{pod}#series"},
+               "mainEntity": {"@type": "ItemList", "numberOfItems": min(len(newest), 12),
+                              "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": url_of(i)} for n, i in enumerate(newest[:12])]}},
+              faq_ld(l), person_ld(), org_ld(), event_ld()]
+        body = f"""{header(l, lang_switch(l, alts_home, active))}
+<main class="wrap"><div class="hero"><div class="kicker" style="max-width:34em">Microsoft 365 · Copilot · Azure · AI</div>
+<h1>{esc(HT(l, "h1a"))} <em>{esc(HT(l, "h1b"))}</em></h1>
+<p class="lede">{esc(HT(l, "lede").format(n=n_langs))}</p>
+<div class="btns"><a class="btn main" href="{BASE}/{l}/community/">{esc(HT(l, "join"))}</a><a class="btn" href="#podcast">{esc(HT(l, "podcast_in"))} ↓</a><a class="btn" href="#languages">{esc(HT(l, "choose"))} ↓</a><a class="btn" href="{YT_CHANNEL}">{esc(HT(l, "youtube"))}</a><a class="btn" href="{(f"{BASE}/{l}/about/mirko-peters/" if l in _ABOUT_L else about_url(l))}">{esc(ui[5])}</a></div></div>
+<div class="stats"><div><b>{len(newest)}</b><span>{esc(HT(l, "st_episodes"))}</span></div><div><b>{nvid}</b><span>{esc(HT(l, "st_videos"))}</span></div><div><b>{n_langs}</b><span>{esc(HT(l, "st_languages"))}</span></div><div><b>0 €</b><span>{esc(HT(l, "st_free"))}</span></div></div>
+{section(1, HT(l, "sec_latest"), HUB.hub(globals_ctx, l, BASE, COMMUNITY_API, newest, thumb_html, posts=_posts))}
+{section(2, HT(l, "podcast_in"), pod_sec, "podcast")}
+{section(3, HT(l, "sec_languages"), f'<div class="lgrid">{lang_tiles(l)}</div>', "languages")}
+{section(4, HT(l, "sec_how"), spec_table(HT(l, "how_caption"), (HT(l, "col_no"), HT(l, "col_step"), HT(l, "col_detail")), how_steps(l)))}
+{section(5, HT(l, "sec_topics"), f'<h2 style="margin-top:0">{esc(HT(l, "topics_h"))}</h2><div class="chips">{cats}</div>')}</main>
+{m365con_band()}
+<main class="wrap"><section id="c-curator"></section><section id="c-sub"></section>{faq_html(l, "FAQ")}</main>{footer(l)}{community_tags(l)}"""   # Startseite ohne "Now dubbed", "Want the full interviews?" und Autorenkasten (Wunsch Mirko, 16.11.2026)
+        write(f"{l}/index.html", page(l, title, d, home,   # Titel/Description der Sprach-Startseiten kommen aus data/home_i18n.json (PR Teil C)
+               body, alts_home, ld, xdefault=f"{BASE}/", og_type="website"))
+        sitemap.append((home, TODAY, alts_home))
+
+    # Wurzel
+    alts_home = {"en": f"{BASE}/", **{x: f"{BASE}/{x}/" for x in active}}   # T3: Startseite (Englisch) im Cluster
+    grid = "".join(f'<a class="tile" href="{BASE}/{l}/podcast/" hreflang="{LANGS[l][1]}" lang="{LANGS[l][1]}"><b>{esc(LANGS[l][0])}</b><span>{len(by_lang[l])} episodes</span></a>' for l in active)
+    vids_new = sorted(by_vid, key=lambda v: max(x["date"] for x in by_vid[v].values()), reverse=True)[:9]
+    latest = []
+    for n, v in enumerate(vids_new):
+        avail = [x for x in active if x in by_vid[v]]
+        latest.append(by_vid[v][avail[n % len(avail)]])
+    lt = "".join(f'<div class="thumb"><a href="{url_of(i)}" hreflang="{LANGS[i["lang"]][1]}" title="{esc(i["e"]["title"])}"><figure class="cover" style="margin-inline:0">{yt_thumb(i["vid"], "")}</figure><h3>{esc(anchor_title(i["e"]["title"]))}</h3></a><p>{esc(LANGS[i["lang"]][0])}</p></div>' for i in latest)
+    nvid_all = len(by_vid)
+    tiles = lang_tiles("en")   # Sprachwahl: Startseite der Sprache (Klick setzt das Sprach-Cookie, assets/page.js)
+    steps = how_steps("en")
+    topics_root = " ".join(f'<span class="chip">{esc(t)}</span>' for t in ("Microsoft 365 Copilot", "AI agents", "Teams", "SharePoint", "Exchange", "Power Platform", "Microsoft Fabric", "Entra ID", "Purview", "Azure", "Security", "Governance"))
+    root_body = f"""{header('en', '')}
+<main class="wrap"><div class="hero"><div class="kicker" style="max-width:34em">Microsoft 365 · Copilot · Azure · AI</div>
+<h1>The Microsoft community: <em>blog, podcast, events and explainers</em></h1>
+<p class="lede">Posts and podcasts from community members, events with their sessions and animated explainers about Microsoft 365, Copilot, Azure and the Power Platform by Microsoft MVP Mirko Peters – in {len(active)} languages. Free.</p>
+<div class="btns"><a class="btn main" href="{BASE}/community/">Join the community</a><a class="btn" href="#languages">Choose your language ↓</a><a class="btn" href="{YT_CHANNEL}">Watch on YouTube</a><a class="btn" href="{BASE}/entity/mirko-peters/">About Mirko Peters</a></div></div>
+<div class="stats"><div><b>{len(items)}</b><span>Episodes</span></div><div><b>{nvid_all}</b><span>Videos</span></div><div><b>{len(active)}</b><span>Languages</span></div><div><b>0 €</b><span>Free</span></div></div>
+{section(1, "Languages", f'<div class="lgrid">{tiles}</div>', "languages")}
+{section(2, "How it works", spec_table("From one video to many shows", ("No.", "Step", "Detail"), steps))}
+{section(3, "Latest from the community", HUB.hub(None, "en", BASE, COMMUNITY_API, latest, lambda i: f'<div class="thumb"><a href="{url_of(i)}" hreflang="{LANGS[i["lang"]][1]}" title="{esc(i["e"]["title"])}"><figure class="cover" style="margin-inline:0">{yt_thumb(i["vid"], "")}</figure><h3>{esc(anchor_title(i["e"]["title"]))}</h3></a><p>{esc(LANGS[i["lang"]][0])}</p></div>', root=True))}
+{section(4, "Topics", f'<h2 style="margin-top:0">The Microsoft cloud, one concept at a time</h2><div class="chips">{topics_root}</div>')}</main>
+{m365con_band()}
+<main class="wrap">{faq_html('en', 'FAQ')}</main>{footer_en()}"""   # ohne "Now dubbed", "Want the full interviews?" und Autorenkasten (Wunsch Mirko, 16.11.2026)
+    write("index.html", page("en", "M365.FM: Microsoft 365 Podcast, Blog & Explainers",   # Suchabsicht (12.11.2026); eigener Wortlaut, damit / und /en/ (data/home_i18n.json) keinen doppelten Titel haben
+          f"Microsoft 365, Copilot, Azure and Power Platform explained: podcast, blog, events and animated videos by Microsoft MVP Mirko Peters, in {len(active)} languages.",
+          f"{BASE}/", root_body, alts_home, [person_ld(), org_ld(), event_ld(), faq_ld("en"), {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{BASE}/#website", "name": "M365.FM international", "url": f"{BASE}/",
+           "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": f"{BASE}/search/?q={{search_term_string}}"}, "query-input": "required name=search_term_string"}, "inLanguage": [LANGS[x][1] for x in active], "publisher": {"@id": f"{BASE}/#org"}, "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}}], og_type="website"))
+    sitemap.append((f"{BASE}/", TODAY, alts_home))   # T42: wie im HTML
+    for _hk, _hc in HUB.MORE.items():   # T6: Karten jenseits der ersten 24 je Hub als JSON (Mehr laden / Filter)
+        write(("" if _hk == "root" else _hk + "/") + "hub-more.json", json.dumps({"cards": _hc}, ensure_ascii=False))
+        # Jede Seite mit eigener Adresse: dieselben Karten als /page/2/, /page/3/ ... (je 24, kanonisch auf sich selbst, Vor/Zurueck mit rel),
+        # "Mehr laden" auf der Startseite verlinkt Seite 2 - ohne JavaScript und fuer Crawler erreichbar statt nur per fetch().
+        _hp = HUB.PAGES.get(_hk) or {"lang": "en" if _hk == "root" else _hk, "prefix": "" if _hk == "root" else _hk + "/"}
+        _hl, _pre, _pw = _hp["lang"], _hp["prefix"], _SD.PAGE_WORD.get(_hp["lang"], "Page")
+        for _json_path, _json_payload in HUB.more_pages(_hc, BASE, _pre, _hp["version"]):
+            write(_json_path, json.dumps(_json_payload, ensure_ascii=False))
+        _chunks = [_hc[i:i + HUB.N_FIRST] for i in range(0, len(_hc), HUB.N_FIRST)]
+        _purl = lambda n: f"{BASE}/{_pre}" if n == 1 else f"{BASE}/{_pre}page/{n}/"
+        _hname = "M365.FM Community" + ("" if _hk == "root" else f" · {LANGS[_hl][0]}")
+        for _i, _ch in enumerate(_chunks):
+            _n = _i + 2
+            _pv = (_purl(_n - 1), f"{_pw} {_n - 1}")
+            _nx = (_purl(_n + 1), f"{_pw} {_n + 1}") if _i + 1 < len(_chunks) else None
+            _ttl = f"{_hname} – {_pw} {_n}"
+            _b = (f'{header(_hl, "")}<main class="wrap"><p class="mut"><a href="{_purl(1)}">{esc(_hname)}</a></p><h1>{esc(_ttl)}</h1>{HUB.CSS}'
+                  f'<div class="thumbs">{"".join(_ch)}</div>{PAGER(_hl, _pv, _nx, kind="page")}</main>{footer(_hl) if _hl in LANGS else footer_en()}')
+            write(f"{_pre}page/{_n}/index.html", page(_hl, _ttl, f"{_SD.HUB_DESC.get(_hl, _SD.HUB_DESC['en'])} – {_pw} {_n}.", _purl(_n), _b,
+                                                         og_type="website", og_of=_purl(1), noindex=True))   # Seite 2 ff. der Hubs: noindex,follow (Mirko 18.11.2026), kanonisch auf sich selbst, nicht in der Sitemap
+    # /updates/ (Wochenzusammenfassungen) entsteht nach dem Laden der Blogbeitraege: site_milestones.build weiter unten
+
+    # Rechtliche Seiten (noindex)
+    import site_legal as SL
+    for path, fn, lg, ttl in (("impressum", SL.impressum_de, "de", "Impressum"), ("legal", SL.impressum_en, "en", "Legal notice"),
+                              ("datenschutz", SL.privacy_de, "de", "Datenschutz"), ("privacy", SL.privacy_en, "en", "Privacy policy"),
+                              ("security", SL.security_en, "en", "Security"), ("sicherheit", SL.security_de, "de", "Sicherheit"),
+                              ("nutzungsbedingungen", SL.terms_de, "de", "Community-Bedingungen"), ("terms", SL.terms_en, "en", "Community terms")):
+        _pair = {"impressum": "legal", "legal": "impressum", "datenschutz": "privacy", "privacy": "datenschutz", "security": "sicherheit", "sicherheit": "security",
+                 "nutzungsbedingungen": "terms", "terms": "nutzungsbedingungen"}[path]   # T42: Umschalter auf das Gegenstueck
+        _lsw = {lg: f"{BASE}/{path}/", ("en" if lg == "de" else "de"): f"{BASE}/{_pair}/"}
+        write(f"{path}/index.html", page(lg, f"{ttl} – M365.FM", ttl, f"{BASE}/{path}/", f"{header(lg, '')}<main class=\"wrap\" style=\"max-width:46em\">{fn()}</main>{footer(lg)}", og_type="website", noindex=True, switch=_lsw))
+
+    # Bot-Seite: erklaert den EventBot (User-Agent "M365.FM-EventBot (+https://www.m365.fm/bot/)"), noindex wie die Rechtsseiten
+    write("bot/index.html", page("en", "M365.FM EventBot – M365.FM", "M365.FM EventBot", f"{BASE}/bot/", f"{header('en', '')}<main class=\"wrap\" style=\"max-width:46em\">{SL.bot_page()}</main>{footer('en')}", og_type="website", noindex=True))
+
+    # Barrierefreiheitserklaerung je Sprache
+    for lg in ["en"] + list(active):
+        if lg not in _AST and lg != "en":
+            continue
+        u = ast_url(lg)
+        alts_ast = {"en": ast_url("en"), **{x: ast_url(x) for x in active if x in _AST}}   # T42: Englisch gehoert in den Cluster (Umschalter, Sitemap)
+        write(("accessibility" if lg == "en" else f"{lg}/accessibility") + "/index.html", page(lg, ast_label(lg) + " – M365.FM", (_AST.get(lg) or _AST["en"]).get("meta", ""), u,
+              f'{header(lg, "")}<main class="wrap" style="max-width:46em">{ast_body(lg)}</main>{footer(lg)}', alts_ast if len(alts_ast) > 1 else None, [], xdefault=ast_url("en"), og_type="website"))
+        sitemap.append((u, TODAY, alts_ast if len(alts_ast) > 1 else None))
+
+    # Community-Seite je Sprache (noindex) + Service Worker fuer Web-Push
+    for l in list(active) + ["en"]:
+        ct = _CI.get(l, _CI.get("en", {})).get("profile", "Profile")
+        # Bereiche, sofort geladene Skripte und Nachladen der Bereichs-Skripte: site_community_page.py (Ladezeit/CLS auf dem Handy)
+        _cb, _ch = CPG.build(l, esc(ct), base=BASE, api=COMMUNITY_API, cv=_cv, header=header(l, ""), footer=footer(l), community_tags=community_tags(l))
+        write("community/index.html" if l == "en" else f"{l}/community/index.html", page(l, f"{ct} – M365.FM" + ("" if l == "en" else f" {LANGS[l][0]}"), ct, (f"{BASE}/community/" if l == "en" else f"{BASE}/{l}/community/"), _cb, og_type="website", extra_head=LRN.WCSS + _ch, noindex=True))
+    # MVP-Tracker als eigene App "M365.FM Contributor" (PWA nur fuer /community/contributor/, eigenes Manifest und eigener Service Worker)
+    import site_contributor as CONTRIB
+    CONTRIB.build({"BASE": BASE, "write": write, "page": page, "header": header, "footer": footer, "community_tags": community_tags,
+                   "COMMUNITY_API": COMMUNITY_API, "CI": _CI, "langs": list(dict.fromkeys(list(active) + ["en"]))})
+    shutil.copy(ROOT / "assets" / "sw.js", OUT / "sw.js")
+    if (ROOT / "data" / "m365con_program.json").exists():
+        shutil.copy(ROOT / "data" / "m365con_program.json", OUT / "m365con_program.json")
+    for _pf in ("m365con_program_2026.json", "m365con_program_dach.json"):
+        if (ROOT / "data" / _pf).exists():
+            shutil.copy(ROOT / "data" / _pf, OUT / _pf)
+
+    # Entity-Seite
+    A_EN = json.loads((ROOT / "data" / "about_en.json").read_text("utf-8"))
+    A_ALL = json.loads((ROOT / "data" / "about_i18n.json").read_text("utf-8")) if (ROOT / "data" / "about_i18n.json").exists() else {}
+    about_alts = {l: f"{BASE}/{l}/about/mirko-peters/" for l in active if l in A_ALL}
+    about_en_url = f"{BASE}/about/mirko-peters/"
+    hl_en = f'<link rel="alternate" hreflang="en" href="{about_en_url}">\n'
+
+    def about_body(lang):
+        A = A_EN if lang == "en" else A_ALL[lang]
+        sub = lambda t: (t.replace("{MVP}", MVP).replace("{LINKEDIN}", LINKEDIN).replace("{YT}", YT_CHANNEL).replace("{LLMS}", f"{BASE}/llms.txt").replace("{N}", str(len(active))))
+        g = lambda k: sub(A[k])
+        portrait = (f'<img class="portrait" src="{BASE}/assets/mirko-peters.jpg" alt="{esc(A["portrait_alt"])}" width="190" height="190">' if (ROOT / "assets" / "mirko-peters.jpg").exists() else "")
+        eps = f'<h2>{esc(A["eps_h"])}</h2><div class="btns"><a class="btn main" href="{BASE}/{lang}/podcast/">{esc(A["eps_btn"])}</a></div>' if lang != "en" else f'<h2>Podcast episodes by language</h2><div class="grid">{grid}</div>'
+        fq = faq_html(lang, "FAQ")
+        return f"""{header(lang, '')}
+<main class="wrap"><div class="kicker">{esc(A["kicker"])}</div>{portrait}<h1>Mirko Peters</h1>
+<p class="lede">{g("lede")}</p>
+<div class="btns"><a class="btn main" href="https://www.m365.fm">M365.FM</a><a class="btn" href="https://m365con.net">M365Con</a><a class="btn" href="{LINKEDIN}" rel="me">LinkedIn</a><a class="btn" href="{YT_CHANNEL}">YouTube</a><a class="btn" href="{MVP}" rel="me">{esc(A["btn_mvp"])}</a></div>
+<h2>{esc(A["short_h"])}</h2>
+<ul class="points">{"".join(f"<li><span>{g(k)}</span></li>" for k in ("li1","li2","li3","li4","li5"))}</ul>
+<h2>{esc(A["work_h"])}</h2>
+<div class="cols">{"".join(f"<div><h3>{esc(A[k+'h'])}</h3><p>{g(k+'p')}</p></div>" for k in ("c1","c2","c3","c4"))}</div>
+<h2>{esc(A["bio_h"])}</h2><p>{g("bio_p")}</p>
+<h2>{esc(A["press_h"])}</h2><p>{g("press_p")}</p>
+<h2>{esc(A["topics_h"])}</h2><p>{esc(A["topics_p"])}</p>
+<h2>{esc(A["online_h"])}</h2>
+<ul class="points">{"".join(f"<li><span>{g(k)}</span></li>" for k in ("o1","o2","o3","o4","o5"))}</ul>
+{eps}</main>
+{m365con_band()}
+<main class="wrap">{fq}</main>{footer(lang) if lang != "en" else footer_en()}"""
+
+    # Ausgemusterte Seiten: Hinweisseite mit Verknüpfung zum Nachfolger (kein Auto-Redirect), noindex
+    _RT = {"en": ("Page retired", "This page no longer exists.", "It has been replaced by:", "Home"),
+           "de": ("Seite ausgemustert", "Diese Seite gibt es nicht mehr.", "Sie wurde ersetzt durch:", "Startseite")}
+    _ret = json.loads((ROOT / "data" / "retired.json").read_text("utf-8")).get("pages", []) if (ROOT / "data" / "retired.json").exists() else []
+    for r in _ret:
+        for lang in (["en"] + list(active) if r.get("langs") else ["en"]):
+            pre = "" if lang == "en" else f"{lang}/"
+            path = pre + r["path"]
+            tl = _RT.get(lang, _RT["en"])
+            to = r.get("to")
+            tgt = (f"{BASE}/{pre}{to}" if (lang in ("en", "de") or not r.get("to_all_langs")) and lang == "de" else f"{BASE}/{to}") if to else None
+            body = f'<main class="wrap"><h1>{tl[0]}</h1><p>{tl[1]}</p>' + (f'<p>{tl[2]} <a class="btn main" href="{tgt}">{esc(r.get("name") or to)}</a></p>' if tgt else "") + f'<p><a class="btn" href="{BASE}/{pre if lang in LANGS else ""}">{tl[3]}</a></p></main>'
+            write(path + "index.html", page("de" if lang == "de" else "en", tl[0], tl[1], f"{BASE}/{path}", body, None, [], noindex=True))
+
+    LRN.build_learn(dict(write=write, write_r2=write_r2, page=page, header=header, footer=footer, footer_en=footer_en, BASE=BASE, LANGS=LANGS, active=active, by_lang=by_lang, catidx=catidx,
+                        articles=articles, url_of=url_of, cat_name=cat_name, ORDER=ORDER, strip_tags=strip_tags, anchor_title=anchor_title, short=short, parse_desc=parse_desc,
+                        sitemap=sitemap, TODAY=TODAY, api=COMMUNITY_API, SCORE={l: (_QUI.get(l, {}).get("score") or _QUI["en"]["score"]) for l in list(LANGS) + ["en"]}))
+
+    _ctx = dict(OGLIST=OGLIST, OG_BASE=OG_BASE, community_tags=community_tags, write=write, write_r2=write_r2, page=page, header=header, footer=footer, footer_en=footer_en, BASE=BASE, LANGS=LANGS, active=active, url_of=url_of, anchor_title=anchor_title, sitemap=sitemap, TODAY=TODAY, api=COMMUNITY_API, google_maps_key=os.environ.get("GOOGLE_MAPS_API_KEY", ""), orig_alts=ORIG_ALTS, side=sidebar, og_cover=OG_COVER)   # side: die eine Sidebar der Inhaltsseiten (Entitaeten, Blog, Videos, Bibliothek, Events, Profile, Show)
+    phase("Folgenseiten (Dub-Sprachen), Startseiten")
+    _people, _orgs = MEM.fetch_members(COMMUNITY_API)
+    ROLE.set_people(_people)   # Editor/Moderator-Abzeichen (Ring, Chip, JSON-LD) fuer Profile, Listen, Autorenkasten und Event-Speaker
+
+    import site_podpage as PP
+    _epc = {}
+    def _ep_find(e, lang="de"):
+        """Folgen zu einer Entitaet: englisch aus der Hauptshow (Titel 3 Punkte, Kernpunkte/FAQ 1 Punkt), Dub-Sprachen per Titel-/Tag-Treffer."""
+        k = (e["id"], lang)
+        if k not in _epc:
+            if lang == "en":
+                _epc[k] = PP.find_episodes(BASE, e)
+            else:
+                _bye = {str(it["eid"]): it for it in by_lang.get(lang, [])}
+                _ext = [_bye[sid] for sid in SX.episodes_for(e["id"]) if sid in _bye]   # T27: QA-gepruefte Extraktion der Dub-Folge nennt die Entitaet
+                _hit = [it for it in by_lang.get(lang, []) if e["id"] in _dub_hits(lang, it)]   # gemeinsamer Namensindex (site_entmatch): Titel mit Schreibung, Tags nur eindeutige Formen
+                _epc[k] = list({it["slug"]: it for it in _ext + _hit}.values())[:12]
+        return _epc[k]
+    _yt_by_slug = {v: k for k, v in ORIG.items()}   # Hauptshow-Folge -> YouTube-Video (gleiches Video wie die Dub-Fassungen)
+    def _yt_of(x):
+        if x.get("lang") != "en": return x.get("vid") or ""   # Dub-Folge: ihr YouTube-Video
+        return x.get("yt") or _yt_by_slug.get(x.get("slug") or "", "")   # Hauptshow: aus der Extraktion, sonst ueber die Dub-Zuordnung
+    _ctx["yt_of"] = _yt_of
+    _ctx["ep_sum"] = lambda x: x.get("sum") or short(parse_desc(x["e"]["desc"])[0], 260)
+    _ep_about = {}   # Folge der Hauptshow -> Entitaeten, auf deren Seite sie steht (fuer PodcastEpisode.about)
+    for _e in ENT.ENTS.values():
+        for _x in _ep_find(_e, "en"):
+            _ep_about.setdefault(_x["slug"], []).append(_e["id"])
+    _ctx["ep_about"] = _ep_about
+    _epq = {str(it["eid"]): (url_of(it), it["e"]["title"]) for it in items.values()}   # Quotes: Spreaker-Folgen-ID -> (Seite, Titel); Dub-Folgen
+    for _it in PP.episode_index(BASE)["items"]:   # Hauptshow: Spreaker-ID aus den Show Notes
+        _nr = SNT.get("en", title=_it["e"]["title"])
+        if _nr and _nr.get("id"): _epq.setdefault(str(_nr["id"]), (_it["url"], _it["e"]["title"]))
+    _ctx["ep_by_spreaker"] = _epq
+    print(len(_ep_about), "Folgen der Hauptshow auf Entitaetsseiten")
+    _cl = (LRN._fetch_json(f"{COMMUNITY_API}/api/entity/claims") or {}).get("claims", []) if hasattr(LRN, "_fetch_json") else []
+    ENT.ORGPAGES.update({o["eid"]: o["handle"] for o in _orgs if o.get("eid")})
+    _events = EVT.fetch_events(COMMUNITY_API)
+    for _ev in _events:
+        ENT.EVENTS[_ev["handle"]] = _ev
+        for _t in _ev.get("topics", []):
+            ENT.EVENTS.setdefault(_t, _ev)
+    for _x in (LRN._fetch_json(f"{COMMUNITY_API}/api/qa/export") or {}).get("items", []):
+        ENT.FAQ.setdefault(_x["eid"], []).append(_x)
+    ENT.CLAIMS.update({c["eid"]: c["handle"] for c in _cl}); MEM.load_claims(_cl, ENT.ENTS)
+    import site_event_link as _EVL; _EVL.load(_events, {p["handle"] for p in _people}, {o["handle"] for o in _orgs}, TODAY)   # Event <-> Event-Entitaet (bestaetigte Zuordnung aus dem Export): Termine auf der Entitaetsseite, superEvent auf der Event-Seite
+    ENT.set_kinds(_orgs, _people)   # Branchen und Jobs: Mitglieder und Firmen auf den Entitaetsseiten
+    ENT.set_teams(_orgs, _people, {p["handle"]: MEM.person_entity(p["handle"]) for p in _people})   # Mitarbeitende der Community-Firma -> Personen auf der verknuepften Firmen-Entitaet
+    import site_updates as _SU
+    _SU.load(COMMUNITY_API)
+    # (Blogbeitraege samt Sprachfassungen: _posts entsteht seit 6.11. vor den Sprach-Startseiten, die sie zeigen)
+    SPM.check_posts(_posts + CBL.live_refs(LRN.ENTS))   # T37 Sponsor: Beitraege in data/sponsorships.json muessen existieren (auch Content-Pakete, die der Worker erst nach diesem Bau anlegt)
+    LBL.publish(write, BASE); MEM.BLOGLANGS = {p["lang"] for p in _posts}   # stand seit T6 versehentlich im Kommentar: blog-import/ fuer den Worker und die Blog-Sprachen der Profile
+    import site_content_blog as CBL; CBL.publish(write, LRN.ENTS)   # T15: freigegebene Content-Pakete imports/blog/<sprache>/*.md -> blog-content/index.json (Worker-Cron importContentBlog)
+    for _p in _posts:
+        MEM.BLOGS.setdefault(_p["handle"], set()).add(_p["lang"])
+        if _p["handle"] == "mirko-p" and _p.get("html") and _p["slug"] in LBL.TOPICS: _p["topics"] = LBL.TOPICS[_p["slug"]]   # Datenbank-Fassung: Themen beim Import eingefroren, hier die aktuelle Zuordnung
+    _pname = {x["handle"]: x["name"] for x in _people}
+    _pbt = {}   # Entitaet -> Blogbeitraege (neueste zuerst): jede Entitaetsseite zeigt und verlinkt ihre Artikel
+    for _p in sorted(_posts, key=lambda x: x.get("published") or 0, reverse=True):
+        _p.setdefault("name", _pname.get(_p["handle"], _p["handle"]))
+        for _t in _p.get("topics", []):
+            _pbt.setdefault(_t, []).append(_p)
+    _ctx["posts_by_topic"] = _pbt; _ctx["author_box"] = author_box
+    import site_listen as _LSTm   # Anhoeren-Karten (Stoerer): Katalog der Folgen einmal, Beitraege und Entitaetsseiten nutzen dieselbe Zuordnung (site_listen.py)
+    _lst = _LSTm.configure(_ctx)
+    if _lst: _lst.index_posts(_posts)
+    import site_milestones as MST
+    print("Updates-Seite (Wochenzusammenfassungen):", MST.build(_ctx, _posts))   # Mirko 6.11.2026: nur die woechentlichen Meilensteine, keine Tagesliste mit Inhalten oder GitHub-Meldungen
+    phase("Blog geladen, Folgen der Hauptshow zugeordnet")
+    ENT.PERSON_LD = person_ld   # T4: eine Definition der Person Mirko Peters (Entitaetsseite nutzt denselben Knoten)
+    _glc = {}   # verlinkbare Begriffe je Sprache einmal (vorher je Entitaetsseite neu: 1.800 Eintraege x Seiten x Sprachen); nur gelesen
+    ENT.build(_ctx, lambda lang: _glc[lang] if lang in _glc else _glc.setdefault(lang, LRN.gloss_links(lang, BASE)), MEM.experts_index(_people, _orgs), _ep_find)
+    phase("Entitaetsseiten")
+    MEM.build(_ctx, _people, _orgs, extra={l: EVT.blocks(BASE, _events, l) for l in COMM_LANGS})
+    INV.build(_ctx, _people)   # persoenliche Einladungsseiten mit eigener Teilen-Vorschau (site_invite.py)
+    DIR.build(_ctx)
+    EVT.build(_ctx, _events, _people, _orgs)
+    import site_pillars as PIL   # Pillar-Kompendien und Lernpfad (imports/pillars, data/pillars.json): Zuordnung der Beitraege vor dem Blog (Kasten "Teil des Lernpfads")
+    PIL.assign(_posts)
+    BLG.build(_ctx, _posts, _people, COMMUNITY_API)
+    try:   # Passende Sticky-Man-Videos je Leitfaden (data/pillar_videos.json): neue Videos pruefen, Treffer anhaengen, Karte auf den Leitfaden.
+        import site_pillar_videos as PVID   # Ein Fehler hier kostet nur die Karte, nicht den Bau (Hand-Eintraege in der Datei)
+        _pvp = PVID.pages_index([(_v, _l, url_of(_it), _it["e"]["title"]) for (_v, _l), _it in items.items()], ORIG, ORIG_T, _PPs.episode_index(BASE)["by_slug"], _et)
+        _pvm = _EMX
+        _pvx = PVID.prepare(PVID.load(), PIL.order(), _pvp, {_v: (videos.get(_v) or {}).get("date") for _v in _pvp}, TODAY,
+                            ent_ids=lambda s: list(_pvm.ids(s, "en", set())), ld_urls={url_of(_it) for _it in items.values()}, r2map=R2.MAP, dims=R2._dims())
+        if _pvx: _ctx["pillar_videos"] = _pvx
     except Exception as _ex:
         print(f"::warning::Passende Videos: {type(_ex).__name__}: {_ex} - Leitfaeden ohne Karte")
         _ctx.pop("pillar_videos", None)
