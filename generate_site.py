@@ -1930,7 +1930,7 @@ def build():
          f"- [M365.FM podcast, all episodes]({BASE}/show/episodes/): {len(_showix['items'])} English episodes with key points, FAQ and transcript – list in [llms-show.txt]({BASE}/llms-show.txt)",
          *([f"- [Transcripts]({BASE}/show/transcripts.txt): {len(TRF.REG.entries)} episode transcripts (English main show and language versions) as plain text, one line per episode with title and URL; WebVTT with timestamps next to it where available (…/transcript.vtt)"] if TRF.REG.entries else []),   # #266
          f"- [Entities]({BASE}/entity/): {len(ENT.ENTS)} Microsoft products, concepts, certifications and people with definition, facts, sources, episodes and articles – list in [llms-entities.txt]({BASE}/llms-entities.txt), data in [entities.json]({BASE}/entities.json) and [entities.jsonld]({BASE}/entities.jsonld); each entity has a feed at /entity/<id>/feed.xml",
-         f"- [Blog]({BASE}/community/u/mirko-p/blog/): {sum(1 for p in _posts if p.get('lang') == 'en')} articles by Mirko Peters – list in [llms-blog.txt]({BASE}/llms-blog.txt), data in [articles.json]({BASE}/articles.json)",
+         f"- [Community blog]({BASE}/community/blog/): {sum(1 for p in _posts if p.get('lang') == 'en')} English articles by community members – list in [llms-blog.txt]({BASE}/llms-blog.txt), data in [articles.json]({BASE}/articles.json)",
          f"- [Glossary]({BASE}/glossary/): short definitions of Microsoft terms (English and German)",
          f"- [M365 Show live stream]({BASE}/live/): the running live show on YouTube, past and upcoming streams",
          f"- Programmatic access: [OpenAPI]({BASE}/openapi.json), [MCP server card]({BASE}/.well-known/mcp/server-card.json), [A2A agent card]({BASE}/.well-known/agent-card.json), [auth.md]({BASE}/auth.md)", "",
@@ -1954,13 +1954,15 @@ def build():
         if e.get("type") == "person" and not (e.get("desc") or {}).get("en"): continue
         _E.append(f"- [{e['name']}]({BASE}/entity/{e['id']}/) ({e['type']}): {((e.get('desc') or {}).get('en') or (e.get('desc') or {}).get('de') or '')[:220]}")
     write("llms-entities.txt", "\n".join(_E) + "\n")
-    _B = [f"# M365.FM blog – articles by Mirko Peters", "", "> Articles about Microsoft 365, Copilot, Azure, Power Platform, security, governance and AI. Each article links its topics (entities).", ""]
+    _B = [f"# M365.FM blog – community articles", "", "> Articles about Microsoft 365, Copilot, Azure, Power Platform, security, governance and AI. Each article names its author and links its topics (entities).", ""]
     _bp = sorted([p for p in _posts if p.get("lang") == "en"], key=lambda p: -(p.get("published") or 0))
     for p in _bp:
-        _B.append(f"- [{p['title']}]({BASE}/community/u/{p['handle']}/blog/{p['slug']}/) – {BLG.iso(p['published'])}" + (f" – {(p.get('summary') or '')[:200]}" if p.get("summary") else "") + (f" – topics: {', '.join(ENT.ENTS[t]['name'] for t in (p.get('topics') or [])[:4] if t in ENT.ENTS)}" if p.get("topics") else ""))
+        _B.append(f"- [{p['title']}]({BASE}/community/u/{p['handle']}/blog/{p['slug']}/) – {BLG.iso(p['published'])} – {p.get('name') or p['handle']}" + (f" – {(p.get('summary') or '')[:200]}" if p.get("summary") else "") + (f" – topics: {', '.join(ENT.ENTS[t]['name'] for t in (p.get('topics') or [])[:4] if t in ENT.ENTS)}" if p.get("topics") else ""))
     write("llms-blog.txt", "\n".join(_B) + "\n")
-    write("articles.json", json.dumps({"name": "M365.FM blog", "author": "Mirko Peters", "generated": TODAY, "count": len(_bp), "articles": [
+    write("articles.json", json.dumps({"name": "M365.FM blog", "publisher": "M365.FM", "generated": TODAY, "count": len(_bp), "articles": [
         {"slug": p["slug"], "title": p["title"], "url": f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/", "date": BLG.iso(p["published"]), "summary": (p.get("summary") or "")[:300], "topics": [t for t in (p.get("topics") or []) if t in ENT.ENTS],
+         "author": {"name": p.get("name") or p["handle"], "url": f"{BASE}/community/u/{p['handle']}/"},
+         "coauthors": [{"name": c.get("name") or c["handle"], "url": f"{BASE}/community/u/{c['handle']}/"} for c in (p.get("coauthors") or []) if c.get("handle") and c["handle"] != p["handle"]],
          "translations": {q["lang"]: f"{BASE}/{q['lang']}/community/u/{q['handle']}/blog/{q['slug']}/" for q in _posts if q.get("tr_of") and q["slug"] == p["slug"] and q["handle"] == p["handle"]}} for p in _bp]}, ensure_ascii=False))
     F = [f"# M365.FM international – all episodes", "", f"> {summ}", ""]
     for l in active:
@@ -1992,7 +1994,7 @@ def build():
         "provider": {"organization": "M365.FM", "url": "https://www.m365.fm", "person": "Mirko Peters", "personUrl": f"{BASE}/entity/mirko-peters/"},
         "documentationUrl": f"{BASE}/llms.txt", "license": "Content © Mirko Peters / M365.FM. Citation with link to the episode page welcome.",
         "capabilities": {"streaming": False, "readOnly": True, "authentication": "none"},
-        "languages": [LANGS[l][1] for l in active],
+        "languages": sorted({x["language"] for x in feed}),
         "interfaces": {"llms": f"{BASE}/llms.txt", "llmsFull": f"{BASE}/llms-full.txt", "llmsShow": f"{BASE}/llms-show.txt", "llmsEntities": f"{BASE}/llms-entities.txt", "llmsBlog": f"{BASE}/llms-blog.txt",
                        "episodesJson": f"{BASE}/episodes.json", "entitiesJson": f"{BASE}/entities.json", "entitiesJsonLd": f"{BASE}/entities.jsonld", "articlesJson": f"{BASE}/articles.json", "openapi": f"{BASE}/openapi.json", "mcp": f"{BASE}/.well-known/mcp/server-card.json", "a2a": f"{BASE}/.well-known/agent-card.json", "sitemap": f"{BASE}/sitemap.xml",
                        "rss": {l: f"https://www.spreaker.com/show/{LANGS[l][3]}/episodes/feed" for l in active}},
@@ -2175,3 +2177,4 @@ def footer_en():
 if __name__ == "__main__":
     (ROOT / "data").mkdir(exist_ok=True)
     build()
+
