@@ -81,8 +81,19 @@ export async function handleBlog(env, request, url, path, user, J) {
     return J({ items: await withAcctKeys(env, rows.map((r) => ({ ...r, topics: parse(r.topics, []), keypoints: jsonList(r.keypoints), faq: jsonList(r.faq), coauthors: by[r.id] || [] })).concat(trs)) }, 200, { "cache-control": "public, max-age=300" });
   }
   if (path === "/api/blog/html" && method === "GET") {   // oeffentlich, nur fuer den Seitenbau: HTML uebernommener Beitraege seitenweise
-    const off = Math.max(0, +url.searchParams.get("offset") || 0), lim = Math.min(Math.max(+url.searchParams.get("limit") || 40, 1), 60);
-    const rows = (await db.prepare("SELECT b.id,b.html FROM blog_posts b JOIN profiles p ON p.user_id=b.user_id AND p.public=1 AND p.handle IS NOT NULL JOIN users u ON u.id=b.user_id AND u.banned=0 WHERE b.status='live' AND b.html<>'' ORDER BY b.id LIMIT ? OFFSET ?").bind(lim, off).all()).results || [];
+    const rawIds = url.searchParams.get("ids");
+    let rows;
+    if (rawIds !== null) {
+      // Der Seitenbau kennt die IDs aus /api/blog/export: Punktzugriffe statt wiederholter OFFSET-Scans ueber breite HTML-Zeilen.
+      const ids = [...new Set(rawIds.split(","))];
+      if (ids.length > 60 || ids.some((id) => !/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id)))) return J({ error: "ids" }, 400);
+      // NOT INDEXED laesst INTEGER PRIMARY KEY (id) zu, verhindert aber den breiten status/published-Index mit anschliessender HTML-Sortierung.
+      rows = (await db.prepare(`SELECT b.id,b.html FROM blog_posts b NOT INDEXED JOIN profiles p ON p.user_id=b.user_id AND p.public=1 AND p.handle IS NOT NULL JOIN users u ON u.id=b.user_id AND u.banned=0 WHERE b.id IN (${ids.map(() => "?").join(",")}) AND b.status='live' AND b.html<>'' ORDER BY b.id`).bind(...ids.map(Number)).all()).results || [];
+    } else {
+      // Bestehende Clients mit offset/limit bleiben kompatibel.
+      const off = Math.max(0, +url.searchParams.get("offset") || 0), lim = Math.min(Math.max(+url.searchParams.get("limit") || 40, 1), 60);
+      rows = (await db.prepare("SELECT b.id,b.html FROM blog_posts b JOIN profiles p ON p.user_id=b.user_id AND p.public=1 AND p.handle IS NOT NULL JOIN users u ON u.id=b.user_id AND u.banned=0 WHERE b.status='live' AND b.html<>'' ORDER BY b.id LIMIT ? OFFSET ?").bind(lim, off).all()).results || [];
+    }
     return J({ items: rows }, 200, { "cache-control": "public, max-age=300" });
   }
   if (path === "/api/blog/top" && method === "GET") {   // Top-Listen nach Upvotes: Tag, Woche, Monat, Jahr (Stimmen im Zeitraum) und evergreen (alle Stimmen). Sprachfilter mit okLang (auch "en", sonst kaeme die englische Liste ungefiltert). Hat mit dem Index nichts zu tun: alle Beitraege stehen auf index
@@ -219,3 +230,4 @@ export async function handleBlog(env, request, url, path, user, J) {
   }
   return null;
 }
+
