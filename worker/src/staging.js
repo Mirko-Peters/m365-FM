@@ -14,6 +14,7 @@ export const cacheEnv = (env) => (isStaging(env) ? "stg" : "live");
 // Secrets und Bindungen mit Wirkung nach aussen. In Staging gelten sie als nicht vorhanden (auch wenn sie gesetzt sind).
 // Anmelde-Anbieter (Google, Microsoft, GitHub) bleiben: sie lesen nur eine Identitaet und schreiben nichts.
 export const STAGING_STRIPPED = [
+  "APPLE_ENABLED", "APPLE_CLIENT_ID", "APPLE_TEAM_ID", "APPLE_KEY_ID", "APPLE_PRIVATE_KEY", "APPLE_TOKEN_KEY",
   "EMAIL", "RESEND_API_KEY",                                   // Mailversand
   "AI", "VEC", "ANTHROPIC_API_KEY", "CF_AIG_TOKEN", "AI_GATEWAY_ID",   // KI (Workers AI, Vectorize, Claude ueber das Gateway)
   "SPREAKER_TOKEN", "SPREAKER_API", "SPREAKER_CLIENT_ID", "SPREAKER_CLIENT_SECRET",   // Spreaker (auch die OAuth-App: /auth/spreaker/start, /api/admin/spreaker-exchange)
@@ -39,6 +40,7 @@ export function stagingEnv(env) {
 
 // Gesperrte Hosts: Dienste, die senden, schreiben, Geld oder Kontingent kosten. Eintrag "*.x.y" = x.y und alle Subdomains.
 export const BLOCKED_HOSTS = [
+  "appleid.apple.com",
   "factorylegends.com", "factorylegends.app",                            // Anmelderücksprung nur in der produktiven Community
   "api.resend.com",                                                       // Mail
   "api.anthropic.com", "gateway.ai.cloudflare.com",                       // KI

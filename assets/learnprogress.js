@@ -411,7 +411,7 @@
   // Reihenfolge im Kasten: was erst nach der Antwort des Servers dazukommt (Weiterlesen, Anmeldelinks), steht zuletzt -> nichts darueber verschiebt sich
   function loginLine(force) {
     if ((!force && signed()) || off || !C.login || !C.login.length) return null;
-    var p = h("p", { class: "lpx-s" }), ret = encodeURIComponent(location.href.split("#")[0]), parts = t("lp_signin").split("{p}"), names = { linkedin: "LinkedIn", microsoft: "Microsoft", google: "Google", github: "GitHub" };
+    var p = h("p", { class: "lpx-s" }), ret = encodeURIComponent(location.href.split("#")[0]), parts = t("lp_signin").split("{p}"), names = { linkedin: "LinkedIn", microsoft: "Microsoft", google: "Google", github: "GitHub", apple:"Apple" };
     p.appendChild(D.createTextNode(parts[0]));
     C.login.forEach(function (pv, i) {
       if (!names[pv]) return;
