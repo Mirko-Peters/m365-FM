@@ -1,7 +1,7 @@
 name: Einmaliger Skript-Export (verschlüsselt)
 on:
   push: { branches: [export-skripte] }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   export:
     runs-on: ubuntu-latest
@@ -11,5 +11,6 @@ jobs:
       - env: { SUBSCRIBR_API_TOKEN: "${{ secrets.SUBSCRIBR_API_TOKEN }}" }
         run: python3 .export/export.py
       - run: tar czf s.tgz out && openssl cms -encrypt -binary -aes256 -outform DER -in s.tgz -out s.enc .export/cert.pem
-      - uses: actions/upload-artifact@v4
-        with: { name: skripte, path: s.enc, retention-days: 1 }
+      - run: |
+          git config user.name "m365-site-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f s.enc && git commit -q -m "Export (verschlüsselt)" && git push -q origin HEAD:export-skripte

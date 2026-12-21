@@ -5,7 +5,7 @@ os.makedirs("out", exist_ok=True)
 bad = 0
 for sid in open(".export/ids.txt").read().split():
     for i in range(5):
-        rq = urllib.request.Request(f"https://subscribr.ai/api/v1/scripts/{sid}", headers={"Authorization": "Bearer " + T, "Accept": "application/json", "User-Agent": "m365fm-subscribr-queue/1.0 (+https://www.m365.fm)"})
+        rq = urllib.request.Request(f"https://subscribr.ai/api/v1/scripts/{sid}/content", headers={"Authorization": "Bearer " + T, "Accept": "application/json", "User-Agent": "m365fm-subscribr-queue/1.0 (+https://www.m365.fm)"})
         try:
             raw = urllib.request.urlopen(rq, timeout=60).read(); json.loads(raw)
             open(f"out/{sid}.json", "wb").write(raw); print(sid, len(raw)); break
@@ -16,5 +16,5 @@ for sid in open(".export/ids.txt").read().split():
         except Exception as e:
             print(sid, type(e).__name__); time.sleep(5)
     else: bad += 1
-    time.sleep(3)
+    time.sleep(2)
 print("Fehler:", bad)
