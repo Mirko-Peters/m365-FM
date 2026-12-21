@@ -1,8 +1,8 @@
 ---
 title: "Site lifecycle: create, review, archive"
 summary: "SharePoint sites need a lifecycle: clear ownership, regular review and a controlled path to archive. Learn how SharePoint Advanced Management policies support this without deleting sites, and where manual governance still matters."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-21
 topics: [sharepoint-site-lifecycle, content-lifecycle-management, orphaned-sites]
