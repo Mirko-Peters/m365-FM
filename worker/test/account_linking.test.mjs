@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import W from "../src/index.js";
 import { sign } from "../src/util.js";
+import { findUserByIdentity } from "../src/identities.js";
 
 async function d1() {
   const { DatabaseSync } = await import("node:sqlite");
@@ -88,6 +89,24 @@ async function staleSession(env, uid) {   // gueltige Sitzung, aber vor einer St
   const exp = Math.floor(Date.now() / 1000) + 60 * 86400 - 3600, body = `${uid}.${exp}`;
   return `${body}.${await sign(env.SESSION_SECRET, body)}`;
 }
+
+test("Optionaler readOnly-Lookup veraendert weder verknuepfte noch alte Identitaeten", async () => {
+  const { db, raw } = await d1();
+  try {
+    const legacy = await db.prepare("INSERT INTO users(provider,sub,name,created) VALUES('google','readonly-legacy','Existing',1)").run();
+    const uid = legacy.meta.last_row_id;
+    await db.prepare("INSERT INTO user_identities(user_id,provider,sub,created) VALUES(?,'github','readonly-linked',1)").bind(uid).run();
+    const before = raw.prepare('SELECT total_changes() n').get().n;
+    for (const [provider, sub] of [['google','readonly-legacy'],['github','readonly-linked']]) {
+      assert.equal((await findUserByIdentity(db, provider, sub, { readOnly: true })).id, uid);
+    }
+    assert.equal(await findUserByIdentity(db, 'google', 'readonly-missing', { readOnly: true }), null);
+    assert.equal(raw.prepare('SELECT total_changes() n').get().n, before);
+    assert.equal((await db.prepare("SELECT COUNT(*) n FROM user_identities WHERE user_id=?").bind(uid).first()).n, 1);
+    assert.equal((await findUserByIdentity(db, 'google', 'readonly-legacy')).id, uid);
+    assert.equal((await db.prepare("SELECT COUNT(*) n FROM user_identities WHERE user_id=?").bind(uid).first()).n, 2);
+  } finally { raw.close(); }
+});
 
 test("Migration: user_identities wird aus users gefuellt, users.provider/sub bleiben", async () => {
   const { DatabaseSync } = await import("node:sqlite");
