@@ -4,6 +4,7 @@
 // a receipt, with a second secret that never leaves its HttpOnly cookie.
 import {b64u,cookie,randomToken,readSessionInfo,SESSION_DAYS,sha256hex,sign,verify} from '../src/util.js';
 import {clearGameLogin,clearMobileLogin,origin,providersForGame} from './login.js';
+import {communityHash,revokeCommunitySession} from './community-session.js';
 import {blockedTransfer} from './web-oauth.js';
 import {game,LANGS,rtl} from './public/lang.js';
 import {copy} from './landing-copy.js';
@@ -18,7 +19,6 @@ const noCache={'cache-control':'private, no-store','referrer-policy':'no-referre
 const challenge=async (secret,provider,path)=>b64u.enc(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mvprush/web/1/'+provider+path+'/'+secret)));
 const receiptHash=code=>sha256hex('mvprush/receipt/1/'+code);
 const sessionHash=(env,secret)=>sign(env.SESSION_SECRET,'mvprush/browser/1/'+secret);
-const communityHash=(env,session)=>sign(env.SESSION_SECRET,'mvprush/community/1/'+session);
 const logoutMessage=(hash,until,lang)=>'mvprush/logout/1/'+hash+'/'+until+'/'+lang;
 
 export async function beginWebLogin(env,request,providers){
@@ -157,10 +157,7 @@ export async function webSession(env,request,headers){
 // A community sign-out or account switch revokes exactly its game session,
 // including a receipt still in flight. No logout on a second device.
 export async function revokeWebLogin(env,request){
- if(!origin(env))return;
- const session=await readSessionInfo(env,request);
- if(session)await env.DB.prepare('DELETE FROM mvp_game_web_sessions WHERE community_hash=?')
-   .bind(await communityHash(env,session.raw)).run();
+ return revokeCommunitySession(env,request);
 }
 
 export async function endWebLogin(env,request,headers,lang){
@@ -192,3 +189,4 @@ export async function endCommunityLogin(env,request){
  }
  return new Response(null,{status:303,headers:h});
 }
+

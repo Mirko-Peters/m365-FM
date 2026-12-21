@@ -53,11 +53,31 @@ export async function makeSession(env, uid, days = SESSION_DAYS) {
   const body = `${uid}.${exp}`;
   return `${body}.${await sign(env.SESSION_SECRET, body)}`;
 }
-// Sitzung samt Anmeldezeitpunkt: Sitzungen laufen immer SESSION_DAYS Tage, also ist iat = exp - SESSION_DAYS Tage.
+// Firebase sessions retain authentication time independently of token refresh.
+// Short expiry limits how long a revoked Firebase session can survive as a cookie.
+export async function makeFirebaseSession(env, uid, authTime, expiresAt, sessionId = randomToken(16)) {
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isSafeInteger(uid) || uid < 1 || !Number.isSafeInteger(authTime) || authTime < 1 || authTime > now ||
+      !Number.isSafeInteger(expiresAt) || !/^[A-Za-z0-9_-]{22}$/.test(sessionId)) throw new Error('Invalid authenticated session');
+  const exp = Math.min(expiresAt, now + 3600, authTime + SESSION_DAYS * 86400);
+  if (exp <= now) throw new Error('Reauthentication required');
+  const body = `v2.${uid}.${exp}.${authTime}.${sessionId}`;
+  return {value: `${body}.${await sign(env.SESSION_SECRET, 'm365/session/' + body)}`, maxAge: exp - now};
+}
+// Alte Sitzungen: iat = exp - SESSION_DAYS Tage. v2 bewahrt auth_time getrennt von exp.
 // raw = Cookie-Wert (fuer die Bindung des Verknuepfungs-state an genau diese Sitzung, #279)
 export async function readSessionInfo(env, request) {
   const m = /(?:^|;\s*)m365s=([^;]+)/.exec(request.headers.get("cookie") || "");
   if (!m) return null;
+  if (m[1].startsWith('v2.')) {
+    const parts = /^v2\.([1-9]\d*)\.([1-9]\d*)\.([1-9]\d*)\.([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(m[1]);
+    if (!parts) return null;
+    const uid = Number(parts[1]), exp = Number(parts[2]), iat = Number(parts[3]), now = Math.floor(Date.now() / 1000);
+    if (![uid, exp, iat].every(Number.isSafeInteger) || exp <= now || iat > now || exp > iat + SESSION_DAYS * 86400) return null;
+    const body = m[1].slice(0, m[1].lastIndexOf('.'));
+    if (!(await verify(env.SESSION_SECRET, 'm365/session/' + body, parts[5]))) return null;
+    return {uid, iat, sessionId: parts[4], raw: m[1]};
+  }
   const [uid, exp, sig] = m[1].split(".");
   if (!uid || !exp || !sig || +exp < Date.now() / 1000) return null;
   if (!(await verify(env.SESSION_SECRET, `${uid}.${exp}`, sig))) return null;
@@ -156,7 +176,7 @@ export async function rateLimit(db, key, max, windowSec) {
 // fehlender (rateLimit legt ihn neu an), Loeschen aendert also kein Verhalten. Taeglich (Cron 06:00): Praefixe mit Fenster hoechstens 1 Tag
 // (Liste RL_SHORT, Test worker/test/cron_schedule.test.mjs prueft jedes Fenster) nach 2 Tagen, alle uebrigen nach RL_MAX_WINDOW (laengstes
 // Fenster im Code: 365 Tage). Bereichsabfrage auf dem Primaerschluessel k, kein Vollscan je Praefix.
-export const RL_SHORT = ["search:", "expert_search:", "sdq:", "adlead:", "sponsor:", "ps:", "em:", "mk_ip:", "mk_mail:", "hw_ip:", "hw_mail:", "learnp:"];
+export const RL_SHORT = ["search:", "expert_search:", "sdq:", "adlead:", "sponsor:", "ps:", "em:", "mk_ip:", "mk_mail:", "hw_ip:", "hw_mail:", "learnp:", "firebase-exchange:"];
 export const RL_MAX_WINDOW = 366 * 86400;
 export async function purgeRateLimits(db, at = Date.now()) {
   const t = Math.floor(at / 1000); let deleted = 0;

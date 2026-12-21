@@ -1,4 +1,6 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
+import {firebaseSession} from './firebase_session.js';
+import {finishFirebaseGameSession} from '../mvpgame/community-session.js';
 import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } from "../mvpgame/notifications.js";
 import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
 import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin, recoverGuest } from "../mvpgame/login.js";
@@ -383,6 +385,13 @@ async function api(env, request, url, path, asUser, ctx) {
   const uid = asUser === undefined ? await readSession(env, request) : null, user = asUser === undefined ? (uid ? await me(env, uid) : null) : asUser;
   const need = () => (user ? null : J({ error: "login" }, 401));
   const db = env.DB;
+
+  if (path === "/api/auth/firebase/session") {
+    if (asUser !== undefined) return J({error: 'forbidden'}, 403);
+    return firebaseSession(env, request, {findUserByIdentity,
+      createUser: (provider, sub, name) => upsertUser(env, provider, sub, name),
+      finishSession: (session) => finishFirebaseGameSession(env, request, session)});
+  }
 
   if (path === "/api/internal/entity-fill") return handleEntFill(env, request, path, J);   // KI-Entwurf fuer Entitaeten (CRON_KEY), Details in entfill.js
   if (path === "/api/internal/learn-quiz" || path.startsWith("/api/learn/")) { const q = await handleLearnQuiz(env, request, url, path, user, J, { providers: Object.keys(PROVIDERS).filter((k) => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env)) }); if (q) return q; }   // Lernpfad-Abschlusstest + Certopus-Zertifikat (learnquiz.js); Schluessel-Upsert per CRON_KEY

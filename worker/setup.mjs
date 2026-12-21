@@ -111,6 +111,10 @@ let have = [];
 try { have = JSON.parse(run(["secret", "list", "--format", "json"]).stdout).map((s) => s.name); } catch {}
 const put = (k, v) => { const r = run(["secret", "put", k], v); console.log(k, r.status === 0 ? "gesetzt" : "FEHLER " + maskAccount(r.stderr.slice(0, 200))); };
 
+// Public Auth configuration from GitHub variables (worker.yml supplies safe defaults).
+// Follow the existing optional put convention; never print the configured values.
+for (const k of ["FIREBASE_AUTH_MODE", "FIREBASE_PROJECT_ID", "FIREBASE_API_KEY", "FIREBASE_ALLOW_SIGNUP", "FIREBASE_MICROSOFT_ENABLED"]) if (process.env[k]) put(k, process.env[k]);
+
 const gen = {
   SESSION_SECRET: () => b64u(crypto.getRandomValues(new Uint8Array(32))),
   CRON_KEY: () => b64u(crypto.getRandomValues(new Uint8Array(24))),
@@ -137,3 +141,4 @@ console.log("Fertig. Worker: https://api-dub.m365.fm");
   console.log("::notice::DNS (dub/api):", maskAccount(JSON.stringify((r.result || []).filter((x) => /dub|api/.test(x.name)).map((x) => `${x.type} ${x.name} -> ${String(x.content).slice(0, 40)}`))), r.success ? "" : maskAccount(JSON.stringify(r.errors)));
   try { const t = await fetch("https://api-dub.m365.fm/api/health"); console.log("::notice::Test api-dub.m365.fm:", t.status, maskAccount((await t.text()).slice(0, 80))); } catch (e) { console.log("Test api-dub.m365.fm: nicht erreichbar", maskAccount(String(e.cause?.code || e))); }
 }
+
