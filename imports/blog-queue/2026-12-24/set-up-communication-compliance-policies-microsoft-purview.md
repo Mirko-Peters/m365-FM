@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-24
 topics: [communication-compliance, purview]
+video: KiDnDTv1Hp8
+video_title: "Communication Compliance Simply Explained"
+video_date: 2026-12-05
 keypoints:
   - "Open Communication Compliance in the Microsoft Purview portal, select Policies, then Create policy. Use a template or a custom policy."
   - "The audit log is required. Auditing is on by default, and after you turn it on the log takes a couple of hours to prepare."
