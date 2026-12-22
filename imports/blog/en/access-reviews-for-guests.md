@@ -1,8 +1,8 @@
 ---
 title: "Access reviews for guests"
 summary: "Guest accounts tend to outlive the projects they were created for. Here is how Microsoft Entra access reviews help you ask the right people whether external users still need access to groups and Teams."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-22
 topics: [access-reviews, guest-access]
