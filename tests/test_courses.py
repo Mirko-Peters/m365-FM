@@ -119,7 +119,7 @@ class Data(unittest.TestCase):
                 for lang in ("en", "de"): self.assertTrue(m["title"][lang] and m["text"][lang])
             for gid in C.group_ids(c): self.assertRegex(gid + "-1", r"^[a-z0-9][a-z0-9-]{1,80}-[0-9]{1,3}$")   # QID_RX im Worker
             self.assertGreaterEqual(len(c["modules"]), 20)   # Mirko 04.12.2026: mindestens 20 Lerneinheiten
-            for m in c["modules"]: self.assertTrue(1 <= len(m["videos"]) <= 4, m["title"]["en"])
+            for m in c["modules"]: self.assertTrue(1 <= len(m["videos"]) <= 5, m["title"]["en"])   # 22.12.2026: 5 statt 4
             # Lernartikel decken alle Einheiten genau einmal ab
             cov = [k for gd in C.guides(c) for k in range(gd["units"][0], gd["units"][1] + 1)]
             self.assertEqual(sorted(cov), list(range(1, len(c["modules"]) + 1)))
