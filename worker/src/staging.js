@@ -39,11 +39,13 @@ export function stagingEnv(env) {
 
 // Gesperrte Hosts: Dienste, die senden, schreiben, Geld oder Kontingent kosten. Eintrag "*.x.y" = x.y und alle Subdomains.
 export const BLOCKED_HOSTS = [
+  "factorylegends.com", "factorylegends.app",                            // Anmelderücksprung nur in der produktiven Community
   "api.resend.com",                                                       // Mail
   "api.anthropic.com", "gateway.ai.cloudflare.com",                       // KI
   "api.spreaker.com",                                                     // Spreaker
   "api.linkedin.com", "www.linkedin.com", "linkedin.com",                 // LinkedIn
   "www.googleapis.com", "maps.googleapis.com", "fcm.googleapis.com",      // YouTube, Geocoding, Push (Chrome)
+  "securetoken.google.com", "identitytoolkit.googleapis.com",              // Firebase Auth bleibt in Staging aus; securetoken ist auch JWT-Issuer
   "api.heysummit.com",                                                    // HeySummit
   "api-m.paypal.com",                                                     // echtes PayPal (api-m.sandbox.paypal.com bleibt erlaubt)
   "updates.push.services.mozilla.com", "web.push.apple.com", "*.notify.windows.com",   // Web-Push der Browser-Anbieter
@@ -95,3 +97,4 @@ export function stagingResponse(res) {
 export function robotsResponse() {
   return new Response(ROBOTS_DISALLOW, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 }
+

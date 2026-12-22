@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-17
 topics: [bicep, arm-template, azure-resource-manager]
+video: pistylg3fao
+video_title: "Why ARM Templates Are Holding You Back And How Bicep Fixes Azure Deployments"
+video_date: 2026-12-08
 keypoints:
   - "Learn says Bicep syntax is less verbose than the equivalent JSON in most cases, and its side-by-side example is about half the size."
   - "Bicep needs no bracketed expressions, uses symbolic names, and creates implicit dependencies when one resource references another."

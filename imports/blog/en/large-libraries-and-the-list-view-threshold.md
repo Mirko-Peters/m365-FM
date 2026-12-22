@@ -1,8 +1,8 @@
 ---
 title: "Large libraries and the list view threshold"
 summary: "The list view threshold limits how many items one query can process, not how many a library can hold. Learn what triggers it, how indexed columns and filtered views help, and what to check first in Microsoft's documentation."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-16
 topics: [sharepoint-list-view-threshold, sharepoint-document-libraries]

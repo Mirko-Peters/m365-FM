@@ -66,6 +66,7 @@ jobs:
       - name: Pruefen vor dem Deploy (Syntax, Tests, MCP-Abdeckung) - rot heisst kein Deploy
         working-directory: worker
         run: |
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
           for f in src/*.js setup.mjs; do node --check "$f"; done
           node --test
           node ../tools/check_mcp_coverage.mjs
@@ -85,6 +86,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          # Public Firebase Auth configuration; backend stays off until explicitly enabled.
+          FIREBASE_AUTH_MODE: ${{ vars.FIREBASE_AUTH_MODE || 'off' }}
+          FIREBASE_PROJECT_ID: m365-fm
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          FIREBASE_ALLOW_SIGNUP: ${{ vars.FIREBASE_ALLOW_SIGNUP || '0' }}
+          FIREBASE_MICROSOFT_ENABLED: ${{ vars.FIREBASE_MICROSOFT_ENABLED || '0' }}
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
           GOOGLE_GEOCODING_KEY: ${{ secrets.GOOGLE_GEOCODING_KEY }}
           LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
@@ -110,6 +117,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_SHOW }}   # ein Schlüssel für alles (Mirko 5.11.)
           AI_GATEWAY_ID: ${{ vars.AI_GATEWAY_ID || 'm365fm' }}
           CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          # Native MVP Rush push. App SDK configs and Apple APNs keys stay outside this workflow.
+          MVP_FCM_SERVICE_ACCOUNT: ${{ secrets.MVP_FCM_SERVICE_ACCOUNT }}
+          MVP_ANDROID_CERT_SHA256: ${{ vars.MVP_ANDROID_CERT_SHA256 || secrets.MVP_ANDROID_CERT_SHA256 }}
+          MVP_APPLE_APP_ID_PREFIX: ${{ vars.MVP_APPLE_APP_ID_PREFIX || secrets.MVP_APPLE_APP_ID_PREFIX }}
           CERTOPUS_API_KEY: ${{ secrets.CERTOPUS_API_KEY }}   # Lernpfad-Zertifikate (learnquiz.js, CERTOPUS.md); ohne Secret bleibt das Zertifikat "pending"
       # Antwortschluessel des Lernpfad-Tests nach dem Deploy (wieder) einspielen: data/pillar_quiz_keys.enc (verschluesselt, aus CRON_KEY abgeleitet)
       # entschluesselt tools/pillar_quiz.py push und schickt ihn an /api/internal/learn-quiz (Upsert, idempotent). Fehlt Werkzeug oder Datei: nichts zu tun.
@@ -157,3 +168,4 @@ jobs:
           path: worker/backup-d1.sql.enc
           retention-days: 14
           if-no-files-found: error
+

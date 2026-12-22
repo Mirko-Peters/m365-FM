@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-28
 topics: [microsoft-365, viva, copilot-adoption]
+video: cMAok5sB2GA
+video_title: "Why Your M365 Adoption Is Failing (It’s Not the Tools)"
+video_date: 2026-12-09
 keypoints:
   - "Microsoft's change management guidance says technology projects struggle when little attention goes to the human side of change."
   - "Its eight best practices start with stakeholders, champions and user profiles, then scenarios, a pilot, a campaign and a champion program."

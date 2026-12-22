@@ -1,0 +1,19 @@
+// Standalone recovery page, served on the OAuth host even without scripts.
+// Interrupted, guidance, cancelled, provider failure, retry, return to game.
+export const messages={
+ de:['Anmeldung unterbrochen','Öffne MVP Rush in Safari, Chrome oder Edge. Erlaube Cookies für M365.FM und bleib bis zum Spielstart im selben Browser.','Anmeldung abgebrochen','Die Anmeldung ist fehlgeschlagen. Bitte versuche es noch einmal.','Erneut anmelden','Zum Spiel'],
+ en:['Sign-in interrupted','Open MVP Rush in Safari, Chrome or Edge. Allow cookies for M365.FM and stay in the same browser until the game opens.','Sign-in cancelled','Sign-in failed. Please try again.','Sign in again','Back to the game'],
+ es:['Inicio de sesión interrumpido','Abre MVP Rush en Safari, Chrome o Edge. Permite las cookies de M365.FM y sigue en el mismo navegador hasta que se abra el juego.','Inicio de sesión cancelado','No se pudo iniciar sesión. Inténtalo de nuevo.','Volver a iniciar sesión','Volver al juego'],
+ fr:['Connexion interrompue','Ouvrez MVP Rush dans Safari, Chrome ou Edge. Autorisez les cookies de M365.FM et restez dans le même navigateur jusqu’au démarrage du jeu.','Connexion annulée','La connexion a échoué. Veuillez réessayer.','Se reconnecter','Retour au jeu'],
+ it:['Accesso interrotto','Apri MVP Rush in Safari, Chrome o Edge. Consenti i cookie per M365.FM e resta nello stesso browser fino all’avvio del gioco.','Accesso annullato','Accesso non riuscito. Riprova.','Accedi di nuovo','Torna al gioco'],
+ pt:['Início de sessão interrompido','Abre o MVP Rush no Safari, Chrome ou Edge. Permite os cookies de M365.FM e fica no mesmo navegador até o jogo abrir.','Início de sessão cancelado','Não foi possível iniciar sessão. Tenta novamente.','Iniciar sessão novamente','Voltar ao jogo'],
+ nl:['Aanmelden onderbroken','Open MVP Rush in Safari, Chrome of Edge. Sta cookies van M365.FM toe en blijf in dezelfde browser tot het spel opent.','Aanmelden geannuleerd','Aanmelden is mislukt. Probeer het opnieuw.','Opnieuw aanmelden','Terug naar het spel'],
+ pl:['Logowanie przerwane','Otwórz MVP Rush w Safari, Chrome lub Edge. Zezwól na pliki cookie z M365.FM i pozostań w tej samej przeglądarce do uruchomienia gry.','Logowanie anulowane','Nie udało się zalogować. Spróbuj ponownie.','Zaloguj się ponownie','Wróć do gry'],
+ id:['Proses masuk terputus','Buka MVP Rush di Safari, Chrome, atau Edge. Izinkan cookie untuk M365.FM dan tetap gunakan peramban yang sama hingga game terbuka.','Proses masuk dibatalkan','Gagal masuk. Silakan coba lagi.','Masuk lagi','Kembali ke game'],
+ ru:['Вход прерван','Откройте MVP Rush в Safari, Chrome или Edge. Разрешите файлы cookie для M365.FM и оставайтесь в том же браузере до запуска игры.','Вход отменён','Не удалось войти. Повторите попытку.','Войти ещё раз','Вернуться в игру'],
+ uk:['Вхід перервано','Відкрийте MVP Rush у Safari, Chrome або Edge. Дозвольте файли cookie для M365.FM і залишайтеся в тому самому браузері до запуску гри.','Вхід скасовано','Не вдалося ввійти. Спробуйте ще раз.','Увійти ще раз','Повернутися до гри'],
+ ar:['انقطع تسجيل الدخول','افتح MVP Rush في Safari أو Chrome أو Edge. اسمح بملفات تعريف الارتباط لموقع M365.FM وابقَ في المتصفح نفسه حتى تفتح اللعبة.','تم إلغاء تسجيل الدخول','تعذّر تسجيل الدخول. حاول مرة أخرى.','تسجيل الدخول من جديد','العودة إلى اللعبة'],
+ he:['תהליך הכניסה נקטע','פתחו את MVP Rush בדפדפן Safari, Chrome או Edge. אפשרו קובצי Cookie עבור M365.FM והישארו באותו דפדפן עד שהמשחק ייפתח.','הכניסה בוטלה','הכניסה נכשלה. נסו שוב.','כניסה מחדש','חזרה למשחק'],
+ ja:['ログインが中断されました','Safari、Chrome、Edge のいずれかで MVP Rush を開いてください。M365.FM の Cookie を許可し、ゲームが開くまで同じブラウザをお使いください。','ログインをキャンセルしました','ログインできませんでした。もう一度お試しください。','もう一度ログイン','ゲームに戻る'],
+ ko:['로그인이 중단되었습니다','Safari, Chrome 또는 Edge에서 MVP Rush를 여세요. M365.FM의 쿠키를 허용하고 게임이 열릴 때까지 같은 브라우저를 사용하세요.','로그인이 취소되었습니다','로그인할 수 없습니다. 다시 시도해 주세요.','다시 로그인','게임으로 돌아가기']
+};

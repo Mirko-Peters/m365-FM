@@ -1,8 +1,8 @@
 ---
 title: "Cleaning up orphaned users and direct access"
 summary: "Orphaned users and direct permissions pile up quietly in SharePoint. Learn where they come from, how to find them, and how to clean up safely with group-based access and a tested offboarding routine."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-18
 topics: [sharepoint-permissions, user-offboarding, permission-debt]

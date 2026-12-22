@@ -796,6 +796,9 @@ def community_tags(lang, vid=None, mode="", css_async=False):
     Lighthouse zaehlte das Stylesheet am Seitenende als blockierend, ~0,4 s auf dem Handy). Ohne JavaScript gibt es dort ohnehin keine Widgets."""
     priv = CPG.privacy_url(BASE, lang)   # gleiche Adresse wie im statischen Anmeldekasten der Community-Seite
     cfg = {"api": COMMUNITY_API, "lang": lang, "vid": vid, "privacy": priv, "communityUrl": HOSTS.profile_url(BASE, lang) or f"{BASE}/{lang}/community/", "roles": ROLE.js_cfg(BASE, lang)}
+    import site_firebase as FB
+    firebase = FB.browser_config(BASE, _cv)
+    if firebase: cfg["firebase"] = firebase
     import site_legal as SL
     if SL.TERMS_IN_FORCE: cfg["terms"] = 1   # Community-Bedingungen gelten (community.js: Link bei der Kontoloeschung ohne "Entwurf")
     # Die Oberflaechentexte (ca. 6 KB je Sprache, auf jeder Seite gleich) liegen in assets/cm-<sprache>.js (gecacht), nicht mehr in jeder Seite.
@@ -1523,6 +1526,8 @@ def build():
         # "Mehr laden" auf der Startseite verlinkt Seite 2 - ohne JavaScript und fuer Crawler erreichbar statt nur per fetch().
         _hp = HUB.PAGES.get(_hk) or {"lang": "en" if _hk == "root" else _hk, "prefix": "" if _hk == "root" else _hk + "/"}
         _hl, _pre, _pw = _hp["lang"], _hp["prefix"], _SD.PAGE_WORD.get(_hp["lang"], "Page")
+        for _json_path, _json_payload in HUB.more_pages(_hc, BASE, _pre, _hp["version"]):
+            write(_json_path, json.dumps(_json_payload, ensure_ascii=False))
         _chunks = [_hc[i:i + HUB.N_FIRST] for i in range(0, len(_hc), HUB.N_FIRST)]
         _purl = lambda n: f"{BASE}/{_pre}" if n == 1 else f"{BASE}/{_pre}page/{n}/"
         _hname = "M365.FM Community" + ("" if _hk == "root" else f" · {LANGS[_hl][0]}")
@@ -1740,7 +1745,7 @@ def build():
     phase("Community (Profile, Events, Blog, Bibliothek, Podcast, Video, Feed, Shows)")
     PP.build(_ctx)
     import site_anchor as _ANC; print(_ANC.summary())   # Linktexte im Altbestand (Blog BLG.build, Show Notes PP.build): ersetzte Anker je Regel
-    import site_i18n_overrides as OVR; OVR.publish(OUT)   # Veraltet-Liste und Einheiten-Ansicht fuer /redaktion/: erst HIER, nach allen note_blog/note_podpage (PP.build merkt Folgen und Show Notes vor)
+    import site_i18n_overrides as OVR; OVR.publish(R2OUT)   # nur r2out/ (site_size.DATA_RX, seit 16.12.2026; Rueckweg OVR.publish(OUT)). Veraltet-Liste und Einheiten-Ansicht fuer /redaktion/: erst HIER, nach allen note_blog/note_podpage (PP.build merkt Folgen und Show Notes vor)
     phase("Englische Show (Podpage)")
     MCPS.build(_ctx)
     LIVE.build(_ctx)   # M365 Show: Livestream-Seite + Seite je Stream (data/live.json, sync_live.py)
@@ -1930,7 +1935,7 @@ def build():
          f"- [M365.FM podcast, all episodes]({BASE}/show/episodes/): {len(_showix['items'])} English episodes with key points, FAQ and transcript – list in [llms-show.txt]({BASE}/llms-show.txt)",
          *([f"- [Transcripts]({BASE}/show/transcripts.txt): {len(TRF.REG.entries)} episode transcripts (English main show and language versions) as plain text, one line per episode with title and URL; WebVTT with timestamps next to it where available (…/transcript.vtt)"] if TRF.REG.entries else []),   # #266
          f"- [Entities]({BASE}/entity/): {len(ENT.ENTS)} Microsoft products, concepts, certifications and people with definition, facts, sources, episodes and articles – list in [llms-entities.txt]({BASE}/llms-entities.txt), data in [entities.json]({BASE}/entities.json) and [entities.jsonld]({BASE}/entities.jsonld); each entity has a feed at /entity/<id>/feed.xml",
-         f"- [Blog]({BASE}/community/u/mirko-p/blog/): {sum(1 for p in _posts if p.get('lang') == 'en')} articles by Mirko Peters – list in [llms-blog.txt]({BASE}/llms-blog.txt), data in [articles.json]({BASE}/articles.json)",
+         f"- [Community blog]({BASE}/community/blog/): {sum(1 for p in _posts if p.get('lang') == 'en')} English articles by community members – list in [llms-blog.txt]({BASE}/llms-blog.txt), data in [articles.json]({BASE}/articles.json)",
          f"- [Glossary]({BASE}/glossary/): short definitions of Microsoft terms (English and German)",
          f"- [M365 Show live stream]({BASE}/live/): the running live show on YouTube, past and upcoming streams",
          f"- Programmatic access: [OpenAPI]({BASE}/openapi.json), [MCP server card]({BASE}/.well-known/mcp/server-card.json), [A2A agent card]({BASE}/.well-known/agent-card.json), [auth.md]({BASE}/auth.md)", "",
@@ -1954,13 +1959,15 @@ def build():
         if e.get("type") == "person" and not (e.get("desc") or {}).get("en"): continue
         _E.append(f"- [{e['name']}]({BASE}/entity/{e['id']}/) ({e['type']}): {((e.get('desc') or {}).get('en') or (e.get('desc') or {}).get('de') or '')[:220]}")
     write("llms-entities.txt", "\n".join(_E) + "\n")
-    _B = [f"# M365.FM blog – articles by Mirko Peters", "", "> Articles about Microsoft 365, Copilot, Azure, Power Platform, security, governance and AI. Each article links its topics (entities).", ""]
+    _B = [f"# M365.FM blog – community articles", "", "> Articles about Microsoft 365, Copilot, Azure, Power Platform, security, governance and AI. Each article names its author and links its topics (entities).", ""]
     _bp = sorted([p for p in _posts if p.get("lang") == "en"], key=lambda p: -(p.get("published") or 0))
     for p in _bp:
-        _B.append(f"- [{p['title']}]({BASE}/community/u/{p['handle']}/blog/{p['slug']}/) – {BLG.iso(p['published'])}" + (f" – {(p.get('summary') or '')[:200]}" if p.get("summary") else "") + (f" – topics: {', '.join(ENT.ENTS[t]['name'] for t in (p.get('topics') or [])[:4] if t in ENT.ENTS)}" if p.get("topics") else ""))
+        _B.append(f"- [{p['title']}]({BASE}/community/u/{p['handle']}/blog/{p['slug']}/) – {BLG.iso(p['published'])} – {p.get('name') or p['handle']}" + (f" – {(p.get('summary') or '')[:200]}" if p.get("summary") else "") + (f" – topics: {', '.join(ENT.ENTS[t]['name'] for t in (p.get('topics') or [])[:4] if t in ENT.ENTS)}" if p.get("topics") else ""))
     write("llms-blog.txt", "\n".join(_B) + "\n")
-    write("articles.json", json.dumps({"name": "M365.FM blog", "author": "Mirko Peters", "generated": TODAY, "count": len(_bp), "articles": [
+    write("articles.json", json.dumps({"name": "M365.FM blog", "publisher": "M365.FM", "generated": TODAY, "count": len(_bp), "articles": [
         {"slug": p["slug"], "title": p["title"], "url": f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/", "date": BLG.iso(p["published"]), "summary": (p.get("summary") or "")[:300], "topics": [t for t in (p.get("topics") or []) if t in ENT.ENTS],
+         "author": {"name": p.get("name") or p["handle"], "url": f"{BASE}/community/u/{p['handle']}/"},
+         "coauthors": [{"name": c.get("name") or c["handle"], "url": f"{BASE}/community/u/{c['handle']}/"} for c in (p.get("coauthors") or []) if c.get("handle") and c["handle"] != p["handle"]],
          "translations": {q["lang"]: f"{BASE}/{q['lang']}/community/u/{q['handle']}/blog/{q['slug']}/" for q in _posts if q.get("tr_of") and q["slug"] == p["slug"] and q["handle"] == p["handle"]}} for p in _bp]}, ensure_ascii=False))
     F = [f"# M365.FM international – all episodes", "", f"> {summ}", ""]
     for l in active:
@@ -1992,7 +1999,7 @@ def build():
         "provider": {"organization": "M365.FM", "url": "https://www.m365.fm", "person": "Mirko Peters", "personUrl": f"{BASE}/entity/mirko-peters/"},
         "documentationUrl": f"{BASE}/llms.txt", "license": "Content © Mirko Peters / M365.FM. Citation with link to the episode page welcome.",
         "capabilities": {"streaming": False, "readOnly": True, "authentication": "none"},
-        "languages": [LANGS[l][1] for l in active],
+        "languages": sorted({x["language"] for x in feed}),
         "interfaces": {"llms": f"{BASE}/llms.txt", "llmsFull": f"{BASE}/llms-full.txt", "llmsShow": f"{BASE}/llms-show.txt", "llmsEntities": f"{BASE}/llms-entities.txt", "llmsBlog": f"{BASE}/llms-blog.txt",
                        "episodesJson": f"{BASE}/episodes.json", "entitiesJson": f"{BASE}/entities.json", "entitiesJsonLd": f"{BASE}/entities.jsonld", "articlesJson": f"{BASE}/articles.json", "openapi": f"{BASE}/openapi.json", "mcp": f"{BASE}/.well-known/mcp/server-card.json", "a2a": f"{BASE}/.well-known/agent-card.json", "sitemap": f"{BASE}/sitemap.xml",
                        "rss": {l: f"https://www.spreaker.com/show/{LANGS[l][3]}/episodes/feed" for l in active}},
@@ -2121,6 +2128,7 @@ Mirko Peters, {BASE}/about/
     write("callback/index.html", CBK.page(COMMUNITY_API))   # Rueckleitung YouTube/Spreaker; Spreaker-Code wird sofort beim Worker getauscht (site_callback.py)
     write("og-manifest.json", json.dumps(OGLIST, ensure_ascii=False))
     write("404.html", page("en", "Not found", "Page not found", f"{BASE}/404.html", '<main class="wrap"><h1>404</h1><p><a class="btn" href="%s/">M365.FM</a></p></main>' % BASE, noindex=True))
+    import site_fallback as SFB; SFB.build(write, BASE)   # /wartung/ (noindex, eigenstaendig): Rueckfallseite des Site-Workers bei R2-Ausfall (503), liegt im Rueckfall-Satz von GitHub Pages
     json.dump([u for u, _, _ in sitemap], open(ROOT / "data" / "urls.json", "w", encoding="utf-8"), indent=0)
     from site_i18n import write_src
     write_src(OUT, ROOT / "data" / "ui_js_en.json")
@@ -2162,7 +2170,7 @@ Mirko Peters, {BASE}/about/
         import traceback; traceback.print_exc(); print("Interne Links nicht umgeschrieben:", _e)
     phase("Interne Links ohne Umweg")
     import i18n_overrides as _OVR; _OVR.report()   # Handtexte der Redaktion: je Art und Sprache angewendet / nicht angewendet (ohne Quell-Anker, verwaist, ohne angezeigte Fassung)
-    sizes()
+    sizes(enforce=os.environ.get("PAGES_MODE", "") != "fallback")   # Rueckfall-Modus: GitHub Pages bekommt nur den Rueckfall-Satz (tools/pages_fallback.py); site.yml prueft im Modus full erneut
     print(f"r2out/: {_r2n[0]} Seiten, {_r2n[1] / 1e6:.0f} MB (werden in den R2-Bucket geladen, nicht in GitHub Pages)")
     print(f"{len(items)} Episodenseiten, {len(active)} Sprachen, {len(sitemap)} URLs → docs/")
 
@@ -2174,3 +2182,4 @@ def footer_en():
 if __name__ == "__main__":
     (ROOT / "data").mkdir(exist_ok=True)
     build()
+

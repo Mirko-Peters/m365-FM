@@ -111,6 +111,10 @@ let have = [];
 try { have = JSON.parse(run(["secret", "list", "--format", "json"]).stdout).map((s) => s.name); } catch {}
 const put = (k, v) => { const r = run(["secret", "put", k], v); console.log(k, r.status === 0 ? "gesetzt" : "FEHLER " + maskAccount(r.stderr.slice(0, 200))); };
 
+// Public Auth configuration from GitHub variables (worker.yml supplies safe defaults).
+// Follow the existing optional put convention; never print the configured values.
+for (const k of ["FIREBASE_AUTH_MODE", "FIREBASE_PROJECT_ID", "FIREBASE_API_KEY", "FIREBASE_ALLOW_SIGNUP", "FIREBASE_MICROSOFT_ENABLED"]) if (process.env[k]) put(k, process.env[k]);
+
 const gen = {
   SESSION_SECRET: () => b64u(crypto.getRandomValues(new Uint8Array(32))),
   CRON_KEY: () => b64u(crypto.getRandomValues(new Uint8Array(24))),
@@ -125,6 +129,9 @@ if (!have.includes("VAPID_PRIVATE_JWK") || !have.includes("VAPID_PUBLIC")) {
 }
 // Vom Betreiber gelieferte Secrets (GitHub-Secrets -> Umgebung); nur setzen, wenn vorhanden
 for (const k of ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_MAPS_API_KEY", "GOOGLE_GEOCODING_KEY", "MS_CLIENT_ID", "MS_CLIENT_SECRET", "LINKEDIN_CLIENT_ID", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_EVENTS_CLIENT_ID", "LINKEDIN_EVENTS_CLIENT_SECRET", "LINKEDIN_TOKEN_KEY", "HEYSUMMIT_API_KEY", "GH_OAUTH_CLIENT_ID", "GH_OAUTH_CLIENT_SECRET", "RESEND_API_KEY", "SPREAKER_TOKEN", "SPREAKER_CLIENT_ID", "SPREAKER_CLIENT_SECRET", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "ADMIN_SUBS", "CRON_KEY", "CLOUDFLARE_ACCOUNT_ID", "CF_AIG_TOKEN", "ANTHROPIC_API_KEY", "CERTOPUS_API_KEY"]) if (process.env[k]) put(k, process.env[k]);
+// Native app push and public app-link identifiers. Empty values leave existing bindings intact.
+// Store these as Worker secrets so a later deploy cannot erase dashboard-provided values.
+for (const k of ["MVP_FCM_SERVICE_ACCOUNT", "MVP_ANDROID_CERT_SHA256", "MVP_APPLE_APP_ID_PREFIX"]) if (process.env[k]) put(k, process.env[k]);
 console.log("Fertig. Worker: https://api-dub.m365.fm");
 // Nachpruefung: Custom Domain und DNS-Eintrag
 {
@@ -137,3 +144,4 @@ console.log("Fertig. Worker: https://api-dub.m365.fm");
   console.log("::notice::DNS (dub/api):", maskAccount(JSON.stringify((r.result || []).filter((x) => /dub|api/.test(x.name)).map((x) => `${x.type} ${x.name} -> ${String(x.content).slice(0, 40)}`))), r.success ? "" : maskAccount(JSON.stringify(r.errors)));
   try { const t = await fetch("https://api-dub.m365.fm/api/health"); console.log("::notice::Test api-dub.m365.fm:", t.status, maskAccount((await t.text()).slice(0, 80))); } catch (e) { console.log("Test api-dub.m365.fm: nicht erreichbar", maskAccount(String(e.cause?.code || e))); }
 }
+

@@ -1,4 +1,11 @@
 // Community-API (Cloudflare Worker + D1): Login (Google/Microsoft), Kommentare, Abzeichen, Kurator, Push, E-Mail
+import {firebaseSession} from './firebase_session.js';
+import {finishFirebaseGameSession} from '../mvpgame/community-session.js';
+import { dailyReminder as gameDailyReminder, subscriptionKey as gamePushKey } from "../mvpgame/notifications.js";
+import { gameSite, playAPI, maintain as maintainGame } from "../mvpgame/service.js";
+import { origin as gameOrigin, previousGameOrigin, providersForGame, gameLogin, gameReturn, mobileRedirect, memberSession as gameSession, clearGameLogin, clearMobileLogin, recoverGuest } from "../mvpgame/login.js";
+import { beginWebLogin, webApproval, browserApproval, finishWebNavigation, revokeWebLogin, endCommunityLogin } from "../mvpgame/web-login.js";
+import { webAttempt, readWebAttempt, pruneAttempts, signInHelp } from "../mvpgame/web-oauth.js";
 import { invalidateProfileExport, forgetPublicPerson } from "./privacy.js";
 import { isStaging, stagingEnv, installFetchGuard, stagingResponse, robotsResponse } from "./staging.js";
 import { json, cors, isOwnSite, cookie, makeSession, readSession, readSessionInfo, sha256hex, cleanText, cleanName, randomToken, rateLimit, purgeRateLimits, isLang, esc, b64u, sign, verify, audit, aiBudgetStatus, reportExternalAiUsage, memberOf } from "./util.js";
@@ -28,6 +35,7 @@ import { importSearchIndex, syncSearchVectors, handleSearch } from "./search.js"
 import { handleSearchDemand, classifySearches, aggregateDemand, purgeSearchStats, deleteUserSearchDemand } from "./search_demand.js";
 import { entityMap, tickEnv } from "./entities.js";
 import { track } from "./track.js";   // Cron-Protokoll (cron_runs), D1-Messung je Aufgabe
+import { createTaskQueue } from "./cronqueue.js";
 import { handleProfiles, deleteUserData, refreshProfilesExportIfStale } from "./profiles.js";
 import { handleClaimVerify } from "./claimverify.js";
 import { handleOrgPair } from "./orgpair.js";
@@ -77,6 +85,8 @@ import { handleContributions, refreshContributions } from "./contributions.js";
 import { findUserByIdentity, createUserWithIdentity, linkIdentity, mergeProof, handleIdentities, MERGE_WINDOW, freshSession, reloginFor } from "./identities.js";
 import { handleSpreakerExchange, spreakerStart } from "./spreaker_connect.js";
 
+import { factoryLegends, isFactoryReturn } from "./factory_legends.js";
+
 const PROVIDERS = {
   google: {
     auth: "https://accounts.google.com/o/oauth2/v2/auth", token: "https://oauth2.googleapis.com/token",
@@ -110,7 +120,19 @@ function shortName(full) {
   if (p.length < 2) return p[0] || "User";
   return `${p[0]} ${[...p[p.length - 1]][0]}.`;
 }
-const safeReturn = (env, u) => { try { const x = new URL(u); return isOwnSite(env, x.origin) ? x.href : env.SITE + "/"; } catch { return env.SITE + "/"; } };   // PARTNER_SITE: Rueckkehr zum Dashboard auf partner.m365.fm
+const safeReturn = (env, u) => {
+  try {
+    const x = new URL(u);
+    // One exact, local consent page with a signed, short-lived request cookie.
+    if (isFactoryReturn(env, x)) return x.href;
+    // Keep an allowlisted game locale, never arbitrary callback URLs or parameters.
+    if (gameOrigin(env) && (x.origin === gameOrigin(env) || x.origin === previousGameOrigin)) {
+      const match = x.pathname.match(/^\/(?:(\w{2})\/)?play\/?$/);
+      return gameReturn(x, gameOrigin(env) + (match && isLang(match[1]) ? "/" + match[1] : "") + "/play/");
+    }
+    return isOwnSite(env, x.origin) ? x.href : env.SITE + "/";
+  } catch { return env.SITE + "/"; }
+};
 
 const firstName = (full) => cleanName(full).split(" ").filter(Boolean)[0] || "";
 async function namePrefs(db, user) {
@@ -144,13 +166,38 @@ async function upsertUser(env, provider, sub, name) {
 // Absicht L... = Verknuepfen (#279), C... = nur die bestaetigte E-Mail fuer das Lernpfad-Zertifikat holen (learnquiz.js, eigene Scopes CERTMAIL_SCOPE).
 // Die Redirect-URI bleibt fuer alle Faelle /auth/callback/<anbieter> (keine neuen URIs bei den Anbietern noetig).
 async function oauthStart(env, provider, ret, intent = "", scope = "") {
-  const P = PROVIDERS[provider], state = randomToken(16);
+  const P = PROVIDERS[provider], nonce = randomToken(16);
+  const rush = !intent && webAttempt(env, ret, provider, nonce);
+  const state = rush ? rush.state : nonce;
   const val = `${state}|${b64u.enc(new TextEncoder().encode(ret))}${intent ? "|" + intent : ""}`;
   const q = new URLSearchParams({ client_id: P.id(env), redirect_uri: `${env.API}/auth/callback/${provider}`, response_type: "code", scope: scope || P.scope, state, ...(provider === "linkedin" || P.noPrompt ? {} : { prompt: "select_account" }) });
-  return { location: `${P.auth}?${q}`, setCookie: cookie("m365o", `${val}.${await sign(env.SESSION_SECRET, val)}`, 600) };
+  return { location: `${P.auth}?${q}`, rush, setCookie: cookie(rush ? rush.name : "m365o", `${val}.${await sign(env.SESSION_SECRET, val)}`, 600) };
 }
 
 async function auth(env, request, url, path) {
+  if (path === "/auth/mvprush/logout") return endCommunityLogin(env, request);
+  if (path === "/auth/mvprush/continue" && url.origin === env.API)
+    return finishWebNavigation(env, request, providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env)));
+  if (path === "/auth/factory-legends" || path.startsWith("/auth/factory-legends/")) {
+    const enabled = Object.keys(PROVIDERS).filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+    return factoryLegends(env, request, enabled);
+  }
+  // Stable, provider-neutral entry point for links from M365.FM and native
+  // clients. Callback addresses stay entirely within the community API.
+  if (path === "/auth/mvprush" && url.origin === env.API && gameOrigin(env)) {
+    if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
+    const lang = url.searchParams.get("lang"), p = url.searchParams.get("provider");
+    const challenge = url.searchParams.get("app_sha256");
+    const ret = gameOrigin(env) + (isLang(lang) ? "/" + lang : "") + "/play/";
+    const h = new Headers({ "cache-control": "private, no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex" });
+    if (p && (!providersForGame.includes(p) || !PROVIDERS[p].id(env) || !PROVIDERS[p].secret(env))) return new Response(null, { status: 403, headers: h });
+    if (challenge !== null && (!p || !/^[a-zA-Z0-9_-]{43}$/.test(challenge))) return new Response(null, { status: 400, headers: h });
+    const signedIn = !challenge && await gameSession(env, request, h);
+    h.set("location", !p || signedIn ? ret : challenge
+      ? env.API + "/auth/login/" + p + "?return=" + encodeURIComponent(ret + "?app_sha256=" + challenge)
+      : gameOrigin(env) + "/signin/" + p + "?lang=" + (isLang(lang) ? lang : "en"));
+    return new Response(null, { status: 302, headers: h });
+  }
   const m = /^\/auth\/(login|callback)\/(google|microsoft|linkedin|github)$/.exec(path);
   if (path === "/auth/dev" && env.DEV_LOGIN === "1") {
     const u = await upsertUser(env, "dev", url.searchParams.get("name") || "dev", url.searchParams.get("name") || "Dev User");
@@ -192,6 +239,7 @@ async function auth(env, request, url, path) {
   const back = (ret, k, v) => { const t = new URL(ret); t.searchParams.set(k, v); return new Response(null, { status: 302, headers: { location: t.href, "set-cookie": cookie("m365o", "", 0), "cache-control": "no-store" } }); };
   if (m[1] === "login") {
     const ret = safeReturn(env, url.searchParams.get("return") || env.SITE);
+    if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env) && !providersForGame.includes(m[2])) return html("<p>This sign-in provider is unavailable for MVP Rush.</p>", 403);
     if (url.searchParams.get("purpose") === "certmail") {   // nur E-Mail holen, die normale Anmeldung (Scopes, Ablauf) bleibt unberuehrt
       const ci = await certMailIntent(env, request, m[2], url.searchParams.get("path"));
       if (ci.error) return back(ret, "certmail", ci.error);
@@ -199,26 +247,35 @@ async function auth(env, request, url, path) {
       return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie, "cache-control": "no-store" } });
     }
     const o = await oauthStart(env, m[2], ret);
-    return new Response(null, { status: 302, headers: { location: o.location, "set-cookie": o.setCookie } });
+    const headers = new Headers({ location: o.location, "set-cookie": o.setCookie, "cache-control": "private, no-store", "referrer-policy": "no-referrer" });
+    if (o.rush) pruneAttempts(request, headers);
+    return new Response(null, { status: 302, headers });
   }
   // callback
-  const c = /(?:^|;\s*)m365o=([^;]+)/.exec(request.headers.get("cookie") || "");
   const code = url.searchParams.get("code"), st = url.searchParams.get("state");
-  if (!c || !st) return html("<p>Login failed (missing data). Please try again.</p>", 400);
+  const rush = readWebAttempt(env, st, m[2]);
+  const cookieName = rush ? rush.name : "m365o";
+  const c = new RegExp("(?:^|;\\s*)" + cookieName + "=([^;]+)").exec(request.headers.get("cookie") || "");
+  if (!c || !st) return rush ? signInHelp(env, rush, "MR-01") : html("<p>Login failed (missing data). Please try again.</p>", 400);
   const dot = c[1].lastIndexOf("."), val = c[1].slice(0, dot);
-  if (!(await verify(env.SESSION_SECRET, val, c[1].slice(dot + 1))) || val.split("|")[0] !== st) return html("<p>Login failed (invalid state).</p>", 400);
+  if (!(await verify(env.SESSION_SECRET, val, c[1].slice(dot + 1))) || val.split("|")[0] !== st) return rush ? signInHelp(env, rush, "MR-01") : html("<p>Login failed (invalid state).</p>", 400);
   const ret = safeReturn(env, new TextDecoder().decode(b64u.dec(val.split("|")[1])));
   const intent = val.split("|")[2] || "", certmail = intent[0] === "C";
   // Zusatzschritt: jeder Fehler fuehrt zur Testseite zurueck (nie zu einer Anmeldung); abgebrochen beim Anbieter -> certmail=cancel
-  const bad = (msg) => (certmail ? back(ret, "certmail", code ? "error" : "cancel") : html(`<p>${msg}</p>`, 400));
-  if (!code) return bad("Login failed (missing data). Please try again.");
-  const tr = await fetch(P.token, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", ...(P.tokenHeaders || {}) },
+  const bad = (msg) => {
+    if (rush) return signInHelp(env, rush, !code && /^(user_cancelled_login|user_cancelled_authorize|access_denied)$/.test(url.searchParams.get("error")) ? "MR-02" : "MR-03");
+    return certmail ? back(ret, "certmail", code ? "error" : "cancel") : html(`<p>${msg}</p>`, 400);
+  };
+  if (!code || (rush && url.searchParams.has("error"))) return bad("Login failed (missing data). Please try again.");
+  // A transient outage is recoverable from the game. Never resend a code.
+  const providerFetch = (url, init) => rush ? fetch(url, init).catch(() => null) : fetch(url, init);
+  const tr = await providerFetch(P.token, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", ...(P.tokenHeaders || {}) },
     body: new URLSearchParams({ code, client_id: P.id(env), client_secret: P.secret(env), redirect_uri: redirect, grant_type: "authorization_code" }) });
-  if (!tr.ok) return bad("Login failed (token).");
+  if (!tr?.ok) return bad("Login failed (token).");
   const tok = await tr.json().catch(() => ({}));
   if (!tok || !tok.access_token) return bad("Login failed (token).");   // GitHub meldet Fehler mit Status 200 und {error}
-  const ir = await fetch(P.info, { headers: { authorization: `Bearer ${tok.access_token}`, ...(P.infoHeaders || {}) } });
-  if (!ir.ok) return bad("Login failed (profile).");
+  const ir = await providerFetch(P.info, { headers: { authorization: `Bearer ${tok.access_token}`, ...(P.infoHeaders || {}) } });
+  if (!ir?.ok) return bad("Login failed (profile).");
   const raw = await ir.json().catch(() => null);
   const info = P.profile ? P.profile(raw) : { sub: raw && raw.sub ? String(raw.sub) : "", name: raw && (raw.name || raw.given_name) };
   if (!info.sub) return bad("Login failed.");
@@ -240,13 +297,16 @@ async function auth(env, request, url, path) {
   }
   const u = await upsertUser(env, m[2], info.sub, info.name || "User");
   if (u.banned) return html("<p>This account is blocked.</p>", 403);
-  const h = new Headers({ location: ret });
+  const handoff = await mobileRedirect(env, ret, u.id, m[2]);
+  if (handoff) return handoff;
+  const h = new Headers({ location: ret, "cache-control": "private, no-store", "referrer-policy": "no-referrer" });
   if (m[2] === "linkedin") {
     const target = new URL(ret), claim = target.searchParams.get("claim");
     const match = claim === "linkedin" && /^\/(?:[a-z]{2}\/)?entity\/([a-z0-9][a-z0-9-]{1,78})\/?$/i.exec(target.pathname);
     if (match) {
       const result = await claimLinkedinEntity(env, u, raw, match[1]);
       if (result.error === "claimed") {
+        await revokeWebLogin(env, request);
         const response = html("<p>Dieses Profil wurde bereits beansprucht.</p>", 409);
         response.headers.append("set-cookie", cookie("m365s", await makeSession(env, u.id), 5184000));
         response.headers.append("set-cookie", cookie("m365o", "", 0));
@@ -257,8 +317,24 @@ async function auth(env, request, url, path) {
       h.set("location", target.href);
     }
   }
-  h.append("set-cookie", cookie("m365s", await makeSession(env, u.id), 5184000));
-  h.append("set-cookie", cookie("m365o", "", 0));
+  const session = await makeSession(env, u.id);
+  h.append("set-cookie", cookie("m365s", session, 5184000));
+  if (gameOrigin(env)) {
+    await revokeWebLogin(env, request);
+    if (new URL(ret).origin === gameOrigin(env)) {
+      await recoverGuest(env, request, h, u.id);
+      h.set("location", await webApproval(env, ret, u.id, m[2], session));
+    }
+    // The proof follows a successful M365.FM sign-in, even when the member
+    // opened the community first. No game save is created at this point.
+    h.append("set-cookie", providersForGame.includes(m[2]) ? await gameLogin(env, m[2], session) : clearGameLogin());
+    if (request.headers.get("cookie")?.includes("__Host-mvp-app=")) h.append("set-cookie", clearMobileLogin());
+  }
+  h.append("set-cookie", cookie(cookieName, "", 0));
+  if (gameOrigin(env) && new URL(ret).origin === gameOrigin(env)) {
+    const form = browserApproval(env, request, h);
+    if (form) return form;
+  }
   return new Response(null, { status: 302, headers: h });
 }
 
@@ -310,6 +386,13 @@ async function api(env, request, url, path, asUser, ctx) {
   const uid = asUser === undefined ? await readSession(env, request) : null, user = asUser === undefined ? (uid ? await me(env, uid) : null) : asUser;
   const need = () => (user ? null : J({ error: "login" }, 401));
   const db = env.DB;
+
+  if (path === "/api/auth/firebase/session") {
+    if (asUser !== undefined) return J({error: 'forbidden'}, 403);
+    return firebaseSession(env, request, {findUserByIdentity,
+      createUser: (provider, sub, name) => upsertUser(env, provider, sub, name),
+      finishSession: (session) => finishFirebaseGameSession(env, request, session)});
+  }
 
   if (path === "/api/internal/entity-fill") return handleEntFill(env, request, path, J);   // KI-Entwurf fuer Entitaeten (CRON_KEY), Details in entfill.js
   if (path === "/api/internal/learn-quiz" || path.startsWith("/api/learn/")) { const q = await handleLearnQuiz(env, request, url, path, user, J, { providers: Object.keys(PROVIDERS).filter((k) => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env)) }); if (q) return q; }   // Lernpfad-Abschlusstest + Certopus-Zertifikat (learnquiz.js); Schluessel-Upsert per CRON_KEY
@@ -396,7 +479,15 @@ async function api(env, request, url, path, asUser, ctx) {
       return J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
     }
   }
-  if (path === "/api/logout" && method === "POST") return J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
+  if (path === "/api/logout" && method === "POST") {
+    await revokeWebLogin(env, request);
+    const out = J({ ok: true }, 200, { "set-cookie": cookie("m365s", "", 0) });
+    if (gameOrigin(env)) {
+      out.headers.append("set-cookie", clearGameLogin());
+      out.headers.append("set-cookie", clearMobileLogin());
+    }
+    return out;
+  }
 
   if (path === "/api/comments" && method === "GET") {
     const vid = url.searchParams.get("vid"), lang = url.searchParams.get("lang");
@@ -649,6 +740,25 @@ const handlers = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), path = url.pathname.replace(/\/+$/, "") || "/";
     try {
+      // Game-only host and credential boundary. No access to other community API routes.
+      if (url.origin === previousGameOrigin && gameOrigin(env)) {
+        if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+        // Fixed origin. A double slash is part of the path, never a new host.
+        return Response.redirect(gameOrigin(env) + url.pathname + url.search, 301);
+      }
+      if (url.origin === gameOrigin(env)) {
+        if (url.pathname === "/play-data" || url.pathname.startsWith("/signin/")) {
+          const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+          if (url.pathname === "/play-data") return await playAPI(env, request, providers, ctx);
+          if (url.pathname === "/signin/finish") return await finishWebNavigation(env, request, providers);
+          return await beginWebLogin(env, request, providers);
+        }
+        return await gameSite(env, request, ctx);
+      }
+      if (url.origin === env.API && path === "/api/mvpgame" && gameOrigin(env)) {
+        const providers = providersForGame.filter(k => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env));
+        return await playAPI(env, request, providers, ctx);
+      }
       // Kurzlink-Domain (GO_BASE, c.m365.fm): nur /<code> zaehlt und leitet weiter; sonst nichts (keine API, kein Login, keine Cookies).
       // robots: alles gesperrt; die Startseite fuehrt auf die Website. Der Code wird wie unter /go/<code> geprueft (nur bekannte Codes, kein offener Redirect).
       const gh = goHost(env);
@@ -684,8 +794,11 @@ const handlers = {
     env = tickEnv(env);   // D1-Kosten: entityMap() laedt einmal je Lauf statt in jeder Aufgabe (entities.js)
     const daily = event.cron === "0 6 * * *";   // Tageslauf: er uebernimmt um 06:00 auch alle Aufgaben des 30-Minuten-Laufs (siehe oben)
     // Jede Aufgabe bekommt ihr eigenes env (Messhuelle um D1, track); die Funktionen nehmen es als Parameter env.
-    const T = (name, fn) => { const p = track(env, name, fn, { daily }); ctx.waitUntil(p); return p; };
+    const enqueue = createTaskQueue(2);   // grosse Import-Antworten nicht fuer alle Aufgaben gleichzeitig im Speicher halten
+    const T = (name, fn) => { const p = enqueue(() => track(env, name, fn, { daily })); ctx.waitUntil(p); return p; };
     if (event.cron === "*/15 * * * *") {
+      if (gameOrigin(env) && gamePushKey(env) && tick.getUTCHours() >= 6 && tick.getUTCHours() < 12 && !(tick.getUTCHours() === 6 && tick.getUTCMinutes() === 0))
+        T("mvpReminders", (env) => gameDailyReminder(env));
       const cleanup = tick.getUTCHours() === 6 && tick.getUTCMinutes() === 0;   // Aufraeumen der Themen-Benachrichtigungen einmal am Tag
       const reminders = T("topicSessionReminders", async (env) => {
         const queued = await queueSessionReminders(env);
@@ -696,11 +809,12 @@ const handlers = {
       // Aufgaben, und erst NACH den Benachrichtigungen (sie bekommen ihr Kontingent zuerst). Jeder Lauf ist hart gedeckelt (eventimport.js CAP:
       // rund 100 D1-Aufrufe und 12 Abrufe); was nicht hineinpasst, folgt im naechsten.
       // Event <-> Event-Entitaet: Namensvergleich fuer neue Events (evententity.js suggestEventEntities, wenige D1-Aufrufe); eigene Aufgabe, damit die Zeile des Event-Imports unveraendert bleibt
-      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => track(env, "eventEntity", (env) => suggestEventEntities(env))));
-      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => track(env, "eventImport", (env) => runEventImport(env))));
+      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => T("eventEntity", (env) => suggestEventEntities(env))));
+      if (tick.getUTCMinutes() % 30 === 15) ctx.waitUntil(reminders.catch(() => 0).then(() => T("eventImport", (env) => runEventImport(env))));
       return;
     }
     if (daily) {
+      if (gameOrigin(env)) T("mvpGame", (env) => maintainGame(env));
       T("runPushDigest", (env) => runPushDigest(env));
       T("syncAutoRoles", (env) => syncAutoRoles(env.DB));   // taeglich: MVP/MCT -> Editor, entzogene Verifizierung -> Rolle zurueck (idempotent)
       T("runDigest", (env) => runDigest(env, { at: scheduledAt }));
@@ -724,7 +838,7 @@ const handlers = {
     T("refreshFollowers", (env) => refreshFollowers(env));
     // Sprecher verknuepfen einmal je Lauf, nachdem beide Event-Aufgaben fertig sind (vorher nach jeder von beiden, also doppelt)
     const events = [T("ensurePastEvents", (env) => ensurePastEvents(env)), T("ensureM365Con", (env) => ensureM365Con(env))];
-    ctx.waitUntil(Promise.all(events).then(() => track(env, "linkSpeakers", async (env) => ({ speakers: await linkSpeakers(env), entities: await linkSpeakerEntities(env) }), { daily })));
+    ctx.waitUntil(Promise.all(events).then(() => T("linkSpeakers", async (env) => ({ speakers: await linkSpeakers(env), entities: await linkSpeakerEntities(env) }))));
     T("seedRoadmap", (env) => seedRoadmap(env));
     T("purgeMessages", (env) => purgeMessages(env.DB));
     T("purgeEntityClaimReview", (env) => purgeEntityClaimReview(env.DB));
@@ -759,7 +873,7 @@ const handlers = {
     T("syncExpertVectors", (env) => syncExpertVectors(env));
     T("closeExpiredExpertRequests", (env) => closeExpiredExpertRequests(env));
     // Protokoll 7 Tage; das DELETE liest ohne Index auf started die ganze Tabelle, daher einmal am Tag statt in jedem Lauf
-    if (daily) ctx.waitUntil(env.DB.prepare("DELETE FROM cron_runs WHERE started<?").bind(Math.floor(Date.now() / 1000) - 7 * 86400).run().catch(() => 0));
+    if (daily) ctx.waitUntil(enqueue(() => env.DB.prepare("DELETE FROM cron_runs WHERE started<?").bind(Math.floor(Date.now() / 1000) - 7 * 86400).run().catch(() => 0)));
   },
 };
 
@@ -776,3 +890,4 @@ export default {
     return handlers.scheduled(event, env, ctx);
   },
 };
+

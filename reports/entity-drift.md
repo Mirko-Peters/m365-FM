@@ -1,4 +1,4 @@
-# Entitäten: JSON gegen D1 (2026-12-14T07:12Z)
+# Entitäten: JSON gegen D1 (2026-12-21T06:58Z)
 
 JSON-Basis 2420 · D1 live 2468 · in beiden 2420 · nur JSON 0 · nur D1 48
 

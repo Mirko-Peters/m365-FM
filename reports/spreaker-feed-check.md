@@ -1,6 +1,6 @@
-# Spreaker-Feed gegen geschriebene Shownotes (2026-12-15T08:43Z)
+# Spreaker-Feed gegen geschriebene Shownotes (2026-12-22T08:33Z)
 
-Geschrieben: 643 · im Feed: 574 · Text gleich: 574 · alle m365-Links im Feed: 574
+Geschrieben: 643 · im Feed: 547 · Text gleich: 547 · alle m365-Links im Feed: 547
 
 | Folge | im Feed | Text gleich | Links Datei | Links Feed | HTML im Feed |
 |---|---|---|---|---|---|
@@ -73,33 +73,33 @@ Geschrieben: 643 · im Feed: 574 · Text gleich: 574 · alle m365-Links im Feed:
 | 68457645 | nein | nein |  |  | nein |
 | 68465419 | nein | nein |  |  | nein |
 | 68482217 | nein | nein |  |  | nein |
-| 68487095 | ja | ja | 8 | 8 | ja |
-| 68492222 | ja | ja | 7 | 7 | ja |
-| 68500794 | ja | ja | 7 | 7 | ja |
-| 68515331 | ja | ja | 6 | 6 | ja |
-| 68515934 | ja | ja | 6 | 6 | ja |
-| 68517411 | ja | ja | 8 | 8 | ja |
-| 68517496 | ja | ja | 6 | 6 | ja |
-| 68517778 | ja | ja | 6 | 6 | ja |
-| 68517897 | ja | ja | 7 | 7 | ja |
-| 68518023 | ja | ja | 7 | 7 | ja |
-| 68518288 | ja | ja | 6 | 6 | ja |
-| 68518432 | ja | ja | 6 | 6 | ja |
-| 68518551 | ja | ja | 7 | 7 | ja |
-| 68518731 | ja | ja | 8 | 8 | ja |
-| 68519015 | ja | ja | 7 | 7 | ja |
-| 68519435 | ja | ja | 7 | 7 | ja |
-| 68519611 | ja | ja | 6 | 6 | ja |
-| 68519790 | ja | ja | 7 | 7 | ja |
-| 68519897 | ja | ja | 8 | 8 | ja |
-| 68520628 | ja | ja | 7 | 7 | ja |
-| 68520867 | ja | ja | 7 | 7 | ja |
-| 68520944 | ja | ja | 6 | 6 | ja |
-| 68603267 | ja | ja | 7 | 7 | ja |
-| 68603397 | ja | ja | 8 | 8 | ja |
-| 68603657 | ja | ja | 6 | 6 | ja |
-| 68603887 | ja | ja | 7 | 7 | ja |
-| 68604156 | ja | ja | 7 | 7 | ja |
+| 68487095 | nein | nein |  |  | nein |
+| 68492222 | nein | nein |  |  | nein |
+| 68500794 | nein | nein |  |  | nein |
+| 68515331 | nein | nein |  |  | nein |
+| 68515934 | nein | nein |  |  | nein |
+| 68517411 | nein | nein |  |  | nein |
+| 68517496 | nein | nein |  |  | nein |
+| 68517778 | nein | nein |  |  | nein |
+| 68517897 | nein | nein |  |  | nein |
+| 68518023 | nein | nein |  |  | nein |
+| 68518288 | nein | nein |  |  | nein |
+| 68518432 | nein | nein |  |  | nein |
+| 68518551 | nein | nein |  |  | nein |
+| 68518731 | nein | nein |  |  | nein |
+| 68519015 | nein | nein |  |  | nein |
+| 68519435 | nein | nein |  |  | nein |
+| 68519611 | nein | nein |  |  | nein |
+| 68519790 | nein | nein |  |  | nein |
+| 68519897 | nein | nein |  |  | nein |
+| 68520628 | nein | nein |  |  | nein |
+| 68520867 | nein | nein |  |  | nein |
+| 68520944 | nein | nein |  |  | nein |
+| 68603267 | nein | nein |  |  | nein |
+| 68603397 | nein | nein |  |  | nein |
+| 68603657 | nein | nein |  |  | nein |
+| 68603887 | nein | nein |  |  | nein |
+| 68604156 | nein | nein |  |  | nein |
 | 68604308 | ja | ja | 6 | 6 | ja |
 | 68604476 | ja | ja | 6 | 6 | ja |
 | 68612821 | ja | ja | 7 | 7 | ja |

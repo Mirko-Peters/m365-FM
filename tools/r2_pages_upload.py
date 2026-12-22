@@ -26,7 +26,11 @@ moved = lambda k: bool(SITEMAP.match(k) or EXPORT.match(k))   # nur in r2out/, a
 # Blog-Import und Blog-Uebersetzungen liegen schon seit 04.11.2026 nur in r2out/ (R2_EXPORT im Site-Worker, ebenfalls ohne src=docs): im Bucket mitpruefen,
 # damit auch ein (unwahrscheinliches) src=docs-Objekt dort sicher ersetzt wird; fehlen blockiert den Deploy wie bisher nicht (Worker-Import holt sie spaeter).
 BLOG = re.compile(r"^pages/(?:blog-import/[^/]+\.json|translations-blog\.json)$")
-checked = lambda k: moved(k) or bool(BLOG.match(k))
+# Arbeitsdateien der Redaktion (seit 16.12.2026 nur in r2out/, site_size.DATA_RX und DATA_R2 im Site-Worker): beim Umzug liegen sie im Bucket noch als
+# Spiegel aus docs/ (src=docs), den Site-Worker und siteFetch nicht ausliefern - deshalb wie der Blog-Import im Bucket mitpruefen; fehlen blockiert nicht
+# (/redaktion/ zeigt dann bis zum naechsten Lauf keine Absatz-Ansicht).
+DATA = re.compile(r"^pages/(?:i18n-units/[a-z]+/[a-z]{2}\.json|i18n-stale\.json)$")
+checked = lambda k: moved(k) or bool(BLOG.match(k) or DATA.match(k))
 MD5 = re.compile(r"^[0-9a-f]{32}$")   # ETag eines einfachen PUT; mehrteilige Uploads ("<md5>-<n>") zaehlen als unbekannt (werden neu geladen)
 
 

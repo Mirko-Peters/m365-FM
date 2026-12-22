@@ -39,7 +39,7 @@ jobs:
         working-directory: sitewrk
         run: node --check index.js && node --test
       - name: Tests der Seiten-Skripte (Sponsor-Rechner, Player, Entitäts-Abgleich, Suchzähler)
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs tools/firebase-web/test/*.test.mjs
 
   python-tests:
     name: Python-Tests (unittest)
@@ -113,6 +113,13 @@ jobs:
         run: python check_sitemaps.py docs r2out
       - name: Interne Links ohne Weiterleitung (wie site.yml)
         run: python check_redirect_links.py docs r2out
+      # R2-Vollumzug: Rueckfall-Satz fuer GitHub Pages (Modus PAGES_MODE=fallback) aus diesem Bau zusammenstellen - Pflichtdateien vorhanden, Groesse je Gruppe
+      # in der Zusammenfassung. Nur in ein Verzeichnis des Runners, nichts wird veroeffentlicht. r2-build.txt setzt sonst erst site.yml.
+      - name: Rueckfall-Satz (wie site.yml im Modus fallback, nur lokal)
+        run: |
+          [ -f docs/r2-build.txt ] || echo "probe-pfad" > docs/r2-build.txt
+          python3 tools/pages_fallback.py docs "$RUNNER_TEMP/pages-fallback"
+          echo "Rueckfall-Satz: $(du -sh "$RUNNER_TEMP/pages-fallback" | cut -f1), docs/: $(du -sh docs | cut -f1), r2out/: $(du -sh r2out | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Größe des Baus ins Protokoll
         if: always()
         run: |

@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-20
 topics: [teams, governance, microsoft-365-groups, group-expiration-policy]
+video: oYusNrSDC9A
+video_title: "Microsoft Teams Sprawl: Why Your Tenant Is a Mess & How to Fix It"
+video_date: 2026-12-12
 keypoints:
   - "Every team sits on a Microsoft 365 group, so group-level policies in Microsoft Entra ID (creation limits, naming, expiration) govern Teams."
   - "Naming policy enforces prefix and suffix rules and blocked words. Exact-match only, 63 characters in total, and Global Administrator and User Administrator are exempt."

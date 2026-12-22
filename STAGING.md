@@ -40,7 +40,7 @@ Der Workflow [`staging-checks.yml`](.github/workflows/staging-checks.yml) läuft
 | Python-Tests | `python3 -m unittest discover -s tests` und `tools/test_sync_platforms.py` |
 | MCP-Abdeckung | `tools/check_mcp_coverage.mjs`: jede API-Route hat ein MCP-Tool oder eine Begründung |
 | Migrationen | `tools/check_migrations.py`: keine Nummernkollision (zwei Pull Requests mit `0047`), neue Nummern liegen über der höchsten auf `main`, schon veröffentlichte Migrationen bleiben unverändert, alle laufen der Reihe nach auf einer leeren SQLite-Datenbank durch |
-| Seitenbau-Probelauf | `generate_site.py` baut die Seite wirklich (nur Deutsch und Englisch, von Hand mit „voll“ alle Sprachen), danach `check_schema.py`, `check_titles.py`, `check_encoding.py`. Es wird nichts hochgeladen. |
+| Seitenbau-Probelauf | `generate_site.py` baut die Seite wirklich (nur Deutsch und Englisch, von Hand mit „voll“ alle Sprachen), danach `check_schema.py`, `check_titles.py`, `check_encoding.py`, `check_sitemaps.py` und `check_redirect_links.py`. Danach stellt `tools/pages_fallback.py` den Rückfall-Satz für GitHub Pages zusammen (R2-Vollumzug, nur im Runner; Pflichtdateien und Größe stehen in der Zusammenfassung). Es wird nichts hochgeladen. |
 | Trennung von Live | `tools/check_staging_isolation.py`: die Staging-Konfiguration nennt keine Live-Ressource (siehe „Testumgebung bei Cloudflare“) |
 | Rauchtest Testumgebung | `tools/staging_smoke.mjs` gegen staging.m365.fm / api-staging.m365.fm, nur nach einem Push auf `staging` (bei Pull Requests übersprungen) |
 

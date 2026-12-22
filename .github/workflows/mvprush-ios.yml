@@ -1,0 +1,78 @@
+name: MVP Rush – iOS simulator build
+on: workflow_dispatch
+permissions:
+  contents: read
+
+# Manual simulator check only. No Apple account, Firebase project, signing key
+# or production credential is available to this job. Never deploy from here.
+jobs:
+  simulator:
+    if: github.event.repository.private == false
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/mvprush
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: apps/mvprush
+          persist-credentials: false
+      - name: Static checks and Swift tests
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          test ! -f ios/MVPRush/GoogleService-Info.plist
+          plutil -lint -- ios/MVPRush/{Info.plist,PrivacyInfo.xcprivacy,MVPRush.entitlements,*.lproj/Localizable.strings}
+          swiftc -parse-as-library ios/MVPRush/{RushLinks,RushAPI}.swift tests/TestLinks.swift -o "$RUNNER_TEMP/verify-links"
+          "$RUNNER_TEMP/verify-links"
+      - name: Build preview for Apple Silicon
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project ios/MVPRushPreview.xcodeproj -scheme MVPRushPreview \
+            -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            -derivedDataPath "$RUNNER_TEMP/preview" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build
+          app="$RUNNER_TEMP/preview/Build/Products/Debug-iphonesimulator/MVPRushPreview.app"
+          test -x "$app/MVPRushPreview"
+          test ! -f "$app/GoogleService-Info.plist"
+          test -f "$app/de.lproj/Localizable.strings"
+          test -f "$app/PrivacyInfo.xcprivacy"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/MVPRush-Simulator.zip"
+      - name: Launch the signed-out game on a clean iPhone simulator
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list -j devices available | python3 -c 'import json,sys; print(next(d["udid"] for r,g in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if ".iOS-" in r for d in g if d["name"].startswith("iPhone")))')
+          echo 'Booting simulator'
+          xcrun simctl bootstatus "$device" -b
+          echo 'Simulator is ready'
+          xcrun simctl install "$device" "$RUNNER_TEMP/preview/Build/Products/Debug-iphonesimulator/MVPRushPreview.app"
+          xcrun simctl launch "$device" fm.m365.mvprush -AppleLanguages "(de)" -AppleLocale de_DE
+          python3 - "$device" <<'PY'
+          import subprocess,sys,time
+          for _ in range(15):
+              status = subprocess.check_output(["xcrun","simctl","spawn",sys.argv[1],"launchctl","list"],text=True)
+              if not any("fm.m365.mvprush" in l and l.split()[0].isdigit() for l in status.splitlines()):
+                  raise SystemExit("Preview unexpectedly stopped")
+              time.sleep(1)
+          PY
+          xcrun simctl io "$device" screenshot "$RUNNER_TEMP/MVPRush-Login.png"
+          xcrun simctl terminate "$device" fm.m365.mvprush
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: MVPRush-Simulator
+          path: |
+            ${{ runner.temp }}/MVPRush-Simulator.zip
+            ${{ runner.temp }}/MVPRush-Login.png
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Compile the Firebase Messaging variant without any account
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project ios/MVPRush.xcodeproj -scheme MVPRush \
+            -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            -derivedDataPath "$RUNNER_TEMP/push" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build
+          test -x "$RUNNER_TEMP/push/Build/Products/Debug-iphonesimulator/MVPRush.app/MVPRush"

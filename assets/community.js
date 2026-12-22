@@ -18,6 +18,51 @@
     return fetch(API + path, o).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); });
   }
   var mePromise = null;
+  // Optional Firebase client: no import or SDK request while the build flag is off.
+  var firebaseReady = C.firebase ? import(C.firebase.module).then(function (m) {
+    return m.createFirebaseClient(C.firebase, {api: API, lang: LANG});
+  }).catch(function () { try { sessionStorage.removeItem("m365.firebase.session.v1"); } catch (e) {} return null; }) : Promise.resolve(null);
+  var firebaseRestore = firebaseReady.then(function (client) { if (client) return client.restore(); }).catch(function () {});
+  function beforeAccountChange(action) { return firebaseReady.then(async function (client) {
+    var epoch=client?await client.pause():null;
+    try { var result=await action();if(client){if(result.s===200)await client.detach().catch(function(){});else await client.resume(epoch).catch(function(){});}return result; }
+    catch(error){if(client)await client.resume(epoch).catch(function(){});throw error;}
+  }); }
+  function signOut() { return firebaseReady.then(function (client) { return client ? client.logout() : api("/api/logout", {method:"POST"}).then(function (r) { if(r.s!==200)throw new Error(); }); }).then(function () { authHint(false); location.reload(); }); }
+  function firebaseMessage(error) {
+    var de = LANG === "de", code = error && error.code;
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" || code === "cancelled") return de ? "Anmeldung abgebrochen." : "Sign-in cancelled.";
+    if (code === "auth/popup-blocked") return de ? "Bitte das Anmeldefenster erlauben und erneut versuchen." : "Please allow the sign-in popup and try again.";
+    if (code === "auth/account-exists-with-different-credential") return de ? "Bitte mit einer bisherigen Anmeldung einloggen und den Anbieter im Konto verknüpfen." : "Sign in with an existing method, then link the provider in your account.";
+    if (code === "auth/user-mismatch" || code === "account_changed") return de ? "Bitte dieselbe Anmeldung wie für dieses Konto verwenden." : "Please use the same sign-in as this account.";
+    if (code === "registration_required") return de ? "Dieser Anbieter ist noch nicht mit deinem Konto verknüpft. Bitte eine bisherige Anmeldung verwenden." : "This provider is not linked to your account yet. Please use an existing sign-in.";
+    return de ? "Anmeldung derzeit nicht möglich. Bitte erneut versuchen." : "Sign-in is currently unavailable. Please try again.";
+  }
+  function loginStatus(link, error) {
+    var parent = link.closest(".clogin,.cids,.cprof") || link.parentElement;
+    var message = parent.querySelector("[data-firebase-status]");
+    if (!message) { message = h("p", {class:"cmsg", role:"status", "aria-live":"polite", "data-firebase-status":"1"}); parent.appendChild(message); }
+    message.textContent = firebaseMessage(error);
+  }
+  // Plain login/re-auth links only. Certificate, linking and game handoffs keep their established server flows.
+  document.addEventListener("click", function (event) {
+    if (!C.firebase || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest && event.target.closest("a[href]"); if (!link || (link.target && link.target !== "_self")) return;
+    var url = new URL(link.href, location.href), match = /^\/auth\/login\/(google|github|microsoft|linkedin)$/.exec(url.pathname);
+    if (url.origin !== new URL(API).origin || !match) return;
+    var name = match[1], ret = new URL(url.searchParams.get("return") || location.href, location.href);
+    var useFirebase = C.firebase.providers[name] === true && Array.from(url.searchParams.keys()).every(function (key) { return key === "return"; }) && ret.origin === location.origin &&
+      !ret.searchParams.has("app_sha256") && !ret.searchParams.has("web_sha256");
+    event.preventDefault(); if (link.getAttribute("aria-busy") === "true") return; link.setAttribute("aria-busy", "true");
+    firebaseReady.then(async function (client) {
+      if (!client) { location.assign(url.href); return; }
+      if (!useFirebase) { await client.detach(); location.assign(url.href); return; }
+      if (link.hasAttribute("data-m365-reauth")) {
+        if (!await client.reauthenticate(name)) { await client.detach(); location.assign(url.href); return; }
+      } else await client.signIn(name);
+      authHint(true); location.assign(ret.href);
+    }).catch(function (error) { loginStatus(link, error); }).finally(function () { link.removeAttribute("aria-busy"); });
+  });
   /* Einladungslink: ?ref=<handle> 30 Tage im Browser merken (nur localStorage dieser Website). Der Server bestaetigt den Klick sofort mit einem
      signierten Beleg (Kuerzel + Serverzeit); nach der Anmeldung loest ihn der Browser einmal ein, zugerechnet wird allein nach dem Beleg (inviter.js). */
   var SH = window.M365Share;
@@ -36,7 +81,7 @@
      Anmeldekasten von Anfang an ausgeblendet. Nur eine Merkhilfe, keine Anmeldung: entscheidend bleibt /api/me. */
   var AUTH_KEY = "m365_auth";
   function authHint(on) { try { if (on) localStorage.setItem(AUTH_KEY, "1"); else localStorage.removeItem(AUTH_KEY); } catch (e) { /* ignore */ } }
-  function me(force) { if (!mePromise || force) mePromise = api("/api/me").then(function (r) { var u = r.j.user || null; if (r.s === 200 || r.s === 401) authHint(!!u); attributeRef(u); return u; }); return mePromise; }
+  function me(force) { if (!mePromise || force) mePromise = firebaseRestore.then(function () { return api("/api/me"); }).then(function (r) { var u = r.j.user || null; if (r.s === 200 || r.s === 401) authHint(!!u); attributeRef(u); return u; }); return mePromise; }
   function hideAll(sel) { document.querySelectorAll(sel).forEach(function (e) { e.hidden = true; }); }
   function date(ts) { try { return new Date(ts * 1000).toLocaleDateString(LANG); } catch (e) { return ""; } }
 
@@ -80,7 +125,7 @@
   }
   /* keep: statischer Kasten der Community-Seite - Knoepfe nicht entfernen (der Kasten wuerde schrumpfen und alles darunter verschieben),
      sondern nur abschalten, damit sie nicht auf die Seite "Login not configured" (503) fuehren */
-  function pruneLogin(box, keep){var P=window.__m365p=window.__m365p||fetch(API+"/api/providers").then(function(r){return r.json()}).catch(function(){return null});P.then(function(j){if(!j||!j.providers)return;[].slice.call(box.querySelectorAll("a[href*=\"/auth/login/\"]")).forEach(function(a){var m=/login\/(\w+)/.exec(a.href);if(m&&j.providers.indexOf(m[1])<0){if(keep){a.removeAttribute("href");a.setAttribute("aria-disabled","true");}else a.remove()}})})}
+  function pruneLogin(box, keep){var P=window.__m365p=window.__m365p||fetch(API+"/api/providers").then(function(r){return r.json()}).catch(function(){return null});P.then(function(j){if(!j||!j.providers)return;var available=j.providers.slice();if(C.firebase)Object.keys(C.firebase.providers).forEach(function(p){if(C.firebase.providers[p]&&available.indexOf(p)<0)available.push(p)});[].slice.call(box.querySelectorAll("a[href*=\"/auth/login/\"]")).forEach(function(a){var m=/login\/(\w+)/.exec(a.href);if(m&&available.indexOf(m[1])<0){if(keep){a.removeAttribute("href");a.setAttribute("aria-disabled","true");}else a.remove()}});if(C.firebase)firebaseReady.then(function(client){return client&&client.prepare()}).catch(function(){})})}
   function loginRet() { return encodeURIComponent(location.href.split("#")[0]); }
   function loginBox() {
     var ret = loginRet();
@@ -257,7 +302,7 @@
     function needFresh(r) {   // Verknuepfen/Entfernen nur mit frischer Anmeldung (Schutz bei einer alten oder entwendeten Sitzung)
       if (!(r.j && r.j.error === "fresh")) return false;
       msg.textContent = tt("ids_fresh_one") + " ";
-      if (r.j.relogin) msg.appendChild(h("a", { class: "btn", rel: "nofollow", href: API + "/auth/login/" + encodeURIComponent(r.j.relogin) + "?return=" + encodeURIComponent(ret), text: tt("ids_relogin").replace("{p}", pn(r.j.relogin)) }));
+      if (r.j.relogin) msg.appendChild(h("a", { class: "btn", rel: "nofollow", "data-m365-reauth":"1", href: API + "/auth/login/" + encodeURIComponent(r.j.relogin) + "?return=" + encodeURIComponent(ret), text: tt("ids_relogin").replace("{p}", pn(r.j.relogin)) }));
       return true;
     }
     function load() {
@@ -268,7 +313,7 @@
         ids.forEach(function (i) {
           var rm = h("button", { type: "button", class: "btn", text: tt("ids_remove"), "aria-label": tt("ids_remove") + " – " + pn(i.provider), onclick: function () {
             if (!confirm(tt("ids_remove_q").replace("{p}", pn(i.provider)))) return;
-            api("/api/me/identities/" + i.id, { method: "DELETE" }).then(function (r) { if (needFresh(r)) return; msg.textContent = r.s === 200 ? "✓ " + tt("saved") : r.s === 429 ? tt("ids_rate") : r.j && r.j.error === "last" ? tt("ids_last") : tt("error"); load(); });
+            beforeAccountChange(function () { return api("/api/me/identities/" + i.id, { method: "DELETE" }); }).then(function (r) { if (needFresh(r)) return; msg.textContent = r.s === 200 ? "✓ " + tt("saved") : r.s === 429 ? tt("ids_rate") : r.j && r.j.error === "last" ? tt("ids_last") : tt("error"); load(); }).catch(function () { msg.textContent=tt("error"); });
           } });
           if (ids.length < 2) rm.disabled = true;
           list.appendChild(h("li", {}, [h("b", { text: pn(i.provider) }), h("span", { class: "cmut", text: tt("ids_since").replace("{d}", date(i.created)) }), rm]));
@@ -277,7 +322,7 @@
         prov.filter(function (p) { return !ids.some(function (i) { return i.provider === p; }); }).forEach(function (p) {
           add.appendChild(h("button", { type: "button", class: "btn", text: tt("ids_link").replace("{p}", pn(p)), onclick: function (e) {
             var b = e.currentTarget; b.disabled = true;
-            api("/api/me/identities/link", { method: "POST", body: { provider: p, return: ret } }).then(function (r) {
+            beforeAccountChange(function () { return api("/api/me/identities/link", { method: "POST", body: { provider: p, return: ret } }); }).then(function (r) {
               if (r.s === 200 && r.j.url) location.href = r.j.url; else { b.disabled = false; if (!needFresh(r)) msg.textContent = r.s === 429 ? tt("ids_rate") : tt("error"); }
             }).catch(function () { b.disabled = false; msg.textContent = tt("error"); });
           } }));
@@ -298,13 +343,13 @@
         var btns = h("div", { class: "btns" });
         if (!j.fresh) {
           card.appendChild(h("p", { text: tt("ids_fresh") }));
-          btns.appendChild(h("a", { class: "btn main", rel: "nofollow", href: API + "/auth/login/" + encodeURIComponent(j.relogin) + "?return=" + encodeURIComponent(ret), text: tt("ids_relogin").replace("{p}", pn(j.relogin)) }));
+          btns.appendChild(h("a", { class: "btn main", rel: "nofollow", "data-m365-reauth":"1", href: API + "/auth/login/" + encodeURIComponent(j.relogin) + "?return=" + encodeURIComponent(ret), text: tt("ids_relogin").replace("{p}", pn(j.relogin)) }));
         } else btns.appendChild(h("button", { type: "button", class: "btn main", text: tt("ids_merge_btn"), onclick: function (e) {
           var b = e.currentTarget; b.disabled = true;
-          api("/api/me/merge", { method: "POST", body: { confirm: true } }).then(function (x) {
+          beforeAccountChange(function () { return api("/api/me/merge", { method: "POST", body: { confirm: true } }); }).then(function (x) {
             if (x.s === 200) { mg.textContent = ""; msg.textContent = "✓ " + tt("ids_merged"); setTimeout(function () { location.reload(); }, 1200); }
             else { b.disabled = false; msg.textContent = x.s === 429 ? tt("ids_rate") : x.j && x.j.error === "fresh" ? tt("ids_fresh") : tt("error"); merge(); }
-          });
+          }).catch(function () { b.disabled=false;msg.textContent=tt("error"); });
         } }));
         btns.appendChild(h("button", { type: "button", class: "btn", text: tt("ids_cancel"), onclick: function () { api("/api/me/merge", { method: "DELETE" }).then(function () { mg.textContent = ""; msg.textContent = ""; }); } }));
         card.appendChild(btns); mg.appendChild(card);
@@ -381,8 +426,8 @@
           h("h2", { text: tt("profile") }), h("p", { class: "cmut", text: u.points + " " + tt("points") + " · " + u.comments + " " + tt("comments_count") + " · " + u.likes + " " + tt("likes_count") }),
           h("label", { text: tt("nm_label") }), mode, nlab, name, h("p", { class: "cmut", text: tt("nm_hint") }),
           h("div", { class: "btns" }, [h("button", { type: "button", class: "btn main", text: tt("save"), onclick: function () { api("/api/me", { method: "POST", body: { name: name.value, name_mode: mode.value, lang: LANG } }).then(function (r) { ok.textContent = r.s === 200 ? "✓ " + tt("saved") : tt("error"); }); } }),
-            h("button", { type: "button", class: "btn", text: tt("signout"), onclick: function () { authHint(false); api("/api/logout", { method: "POST" }).then(function () { location.reload(); }); } }), ok]),
-          h("details", { class: "cdel" }, [h("summary", { text: tt("delete_account") }), h("p", { class: "cmut", text: tt("delete_account_d") }), h("p", { class: "cmut" }, [h("a", { href: (document.documentElement.lang || "en").slice(0, 2) === "de" ? "/nutzungsbedingungen/" : "/terms/", text: ((document.documentElement.lang || "en").slice(0, 2) === "de" ? "Community-Bedingungen" : "Community terms") + (C.terms ? "" : ((document.documentElement.lang || "en").slice(0, 2) === "de" ? " (Entwurf)" : " (draft)")) })]), h("button", { type: "button", class: "btn", text: tt("delete_account_btn"), onclick: function () { if (confirm(tt("delete_account_d"))) api("/api/me", { method: "DELETE" }).then(function () { authHint(false); location.reload(); }); } })])]));
+            h("button", { type: "button", class: "btn", text: tt("signout"), onclick: function () { signOut().catch(function () { ok.textContent=tt("error"); }); } }), ok]),
+          h("details", { class: "cdel" }, [h("summary", { text: tt("delete_account") }), h("p", { class: "cmut", text: tt("delete_account_d") }), h("p", { class: "cmut" }, [h("a", { href: (document.documentElement.lang || "en").slice(0, 2) === "de" ? "/nutzungsbedingungen/" : "/terms/", text: ((document.documentElement.lang || "en").slice(0, 2) === "de" ? "Community-Bedingungen" : "Community terms") + (C.terms ? "" : ((document.documentElement.lang || "en").slice(0, 2) === "de" ? " (Entwurf)" : " (draft)")) })]), h("button", { type: "button", class: "btn", text: tt("delete_account_btn"), onclick: function () { if (confirm(tt("delete_account_d"))) beforeAccountChange(function () { return api("/api/me", { method: "DELETE" }); }).then(function (r) { if(r.s!==200)throw new Error(); authHint(false); location.reload(); }).catch(function () { ok.textContent=tt("error"); }); } })])]));
         root.appendChild(signinsCard());
         root.appendChild(inviteCard());
       }

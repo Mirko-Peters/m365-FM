@@ -19,24 +19,103 @@ def _load(api):
 CSS = ('<style>.hub-f{font:inherit;cursor:pointer;border:1px solid var(--bd);border-radius:2em;padding:.4em 1em;margin:.2em .3em .2em 0;background:var(--card);color:inherit}'
        '.hub-f[aria-pressed=true]{border-color:var(--ac);font-weight:700}.hub-card .kicker{margin-bottom:.3em}.hub-card{border:1px solid var(--bd);border-radius:.6em;padding:.9em 1em;background:var(--card)}'
        '.hub-card a{text-decoration:none}.hub-card h3{margin:.1em 0 .3em}.hub-ctl{display:flex;flex-wrap:wrap;gap:.5em;margin:.6em 0}.hub-ctl input,.hub-ctl select{font:inherit;padding:.4em .7em;border:1px solid var(--bd);border-radius:.4em;background:var(--card);color:inherit;max-width:100%}.hub-card[hidden],.thumb[hidden]{display:none}</style>')
-# T6: nur die ersten N Karten stehen im HTML; der Rest liegt in hub-more.json und wird bei "Mehr laden" oder beim ersten Filtern nachgeladen
-JS = ('<script>(function(){var H=document.getElementById("hub"),b=[].slice.call(document.querySelectorAll(".hub-f")),N=%N%,NM=%NAMES%,'
-      'q=document.getElementById("hub-q"),sa=document.getElementById("hub-a"),st=document.getElementById("hub-t"),sel=document.getElementById("hub-sel"),mb=document.getElementById("hub-more"),S={k:"all",ts:[]},L=0;'
-      'function cs(){return [].slice.call(H.querySelectorAll("[data-k]"))}'
-      'function more(cb){if(L||!H.dataset.more){if(cb)cb();return}L=1;if(mb)mb.disabled=true;fetch(H.dataset.more).then(function(r){return r.json()}).then(function(j){var t=document.createElement("template");t.innerHTML=(j.cards||[]).join("");H.appendChild(t.content);N=1e9;if(mb)mb.hidden=true;if(cb)cb()}).catch(function(){L=0;if(mb)mb.disabled=false})}'
-      'function ap(){var n=0,ql=q?q.value.trim().toLowerCase():"",a=sa?sa.value:"",f=S.k!=="all"||ql||a||S.ts.length;'
-      'if(f&&!L&&H.dataset.more){more(ap);return}'
-      'b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===S.k?"true":"false")});'
-      'cs().forEach(function(e){var t=(e.dataset.t||"").split(" "),ok=(S.k==="all"||e.dataset.k===S.k)&&(!a||e.dataset.a===a)&&(!ql||(e.dataset.q||"").indexOf(ql)>-1||(e.dataset.a||"").toLowerCase().indexOf(ql)>-1)&&S.ts.every(function(x){return t.indexOf(x)>-1});'
-      'if(ok&&!f){ok=n<N;n++}e.hidden=!ok});'
-      'if(sel){sel.textContent="";S.ts.forEach(function(x){var s=document.createElement("button");s.type="button";s.className="hub-f";s.textContent=NM[x]+" ✕";s.title="%RM%";s.onclick=function(){S.ts=S.ts.filter(function(y){return y!==x});ap()};sel.appendChild(s)})}}'
-      'b.forEach(function(x){x.addEventListener("click",function(){S.k=x.dataset.k;ap()})});'
-      'if(mb)mb.addEventListener("click",function(e){e.preventDefault();more(ap)});'
-      'if(q)q.addEventListener("input",ap);if(sa)sa.addEventListener("change",ap);'
-      'if(st)st.addEventListener("change",function(){if(st.value&&S.ts.indexOf(st.value)<0)S.ts.push(st.value);st.value="";ap()});ap()})();</script>')
+# Nur die ersten N Karten stehen im HTML. Neue Clients laden einen versionierten Snapshot;
+# hub-more.json bleibt fuer alte Clients. Entfernte Snapshots wechseln auf die HTML-Seite.
+JS = '''<script>(function(){
+  var H=document.getElementById("hub"),b=[].slice.call(document.querySelectorAll(".hub-f")),N=%N%,NM=%NAMES%,
+      q=document.getElementById("hub-q"),sa=document.getElementById("hub-a"),st=document.getElementById("hub-t"),
+      sel=document.getElementById("hub-sel"),mb=document.getElementById("hub-more"),S={k:"all",ts:[]},L=null,
+      F=!H.dataset.more,A=0,next=H.dataset.next;
+  function cs(){return [].slice.call(H.querySelectorAll("[data-k]"))}
+  function busy(on){H.setAttribute("aria-busy",on?"true":"false");if(mb)mb.setAttribute("aria-disabled",on?"true":"false")}
+  function stale(){var e=Error("Hub snapshot expired");e.stale=true;return e}
+  function more(cb,all){
+    // The pending request calls ap() after completion, using the latest filter state.
+    if(L)return;
+    if(F){if(cb)cb();return}
+    var full=all||!next,url=full?H.dataset.more:next;
+    busy(true);
+    L=fetch(url).then(function(r){if(r.status===404||r.status===410)throw stale();if(!r.ok)throw Error("Hub HTTP "+r.status);return r.json()}).then(function(j){
+      if(j.version!==H.dataset.version)throw stale();
+      if(!Array.isArray(j.cards))throw Error("Invalid hub page");
+      var cards=full?j.cards.slice(A):j.cards,t=document.createElement("template");
+      t.innerHTML=cards.join("");H.appendChild(t.content);A+=cards.length;
+      N=full?1e9:N+cards.length;F=full||!j.next;next=full?null:j.next;
+      if(mb){mb.hidden=F;if(j.href&&!full)mb.href=j.href}
+      L=null;busy(false);if(cb)cb();return true;
+    }).catch(function(e){L=null;busy(false);if(e.stale)location.assign(full?H.dataset.home:mb.href);return false});
+  }
+  function ap(){
+    var n=0,ql=q?q.value.trim().toLowerCase():"",a=sa?sa.value:"",f=S.k!=="all"||ql||a||S.ts.length;
+    if(f&&!F){more(ap,true);return}
+    b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===S.k?"true":"false")});
+    cs().forEach(function(e){
+      var t=(e.dataset.t||"").split(" "),ok=(S.k==="all"||e.dataset.k===S.k)&&(!a||e.dataset.a===a)&&(!ql||(e.dataset.q||"").indexOf(ql)>-1||(e.dataset.a||"").toLowerCase().indexOf(ql)>-1)&&S.ts.every(function(x){return t.indexOf(x)>-1});
+      if(ok&&!f){ok=n<N;n++}e.hidden=!ok;
+    });
+    if(sel){sel.textContent="";S.ts.forEach(function(x){var s=document.createElement("button");s.type="button";s.className="hub-f";s.textContent=NM[x]+" ✕";s.title="%RM%";s.onclick=function(){S.ts=S.ts.filter(function(y){return y!==x});ap()};sel.appendChild(s)})}
+  }
+  b.forEach(function(x){x.addEventListener("click",function(){S.k=x.dataset.k;ap()})});
+  if(mb)mb.addEventListener("click",function(e){e.preventDefault();more(ap)});
+  if(q)q.addEventListener("input",ap);if(sa)sa.addEventListener("change",ap);
+  if(st)st.addEventListener("change",function(){if(st.value&&S.ts.indexOf(st.value)<0)S.ts.push(st.value);st.value="";ap()});ap();
+})();</script>'''
 MORE = {}      # Schluessel ("root" oder Sprache) -> Karten jenseits der ersten N (schreibt generate_site als hub-more.json und als Seiten /page/N/)
 PAGES = {}     # Schluessel -> Sprache und Pfad-Praefix der Hub-Seite
 N_FIRST = 24   # Karten im HTML (T6: Startseite unter 300 kB)
+
+
+def order_cards(cards):
+    """Neueste Inhalte mit dem jeweils naechsten Event nach je fuenf Inhalten.
+
+    Ein Eventstart ist kein Veroeffentlichungsdatum: weit entfernte Termine
+    duerfen die neuen Beitraege nicht verdraengen. Der Eventfilter behaelt
+    dieselbe zeitlich aufsteigende Reihenfolge. Keine Karte geht verloren.
+    """
+    content = sorted((c for c in cards if c[1] != "event"), key=lambda c: c[0], reverse=True)
+    events = sorted((c for c in cards if c[1] == "event"), key=lambda c: c[0])
+    mixed = []
+    for i in range(0, len(content), 5):
+        mixed.extend(content[i:i + 5])
+        if i // 5 < len(events):
+            mixed.append(events[i // 5])
+    mixed.extend(events[(len(content) + 4) // 5:])
+    return mixed
+
+
+def hub_version(cards, base, prefix, rewrite=None):
+    """Eine Fassung fuer erste HTML-Karten, JSON-Seiten und vollstaendigen Filter.
+
+    Format und Seitengroesse gehoeren zur Fassung, damit sich die Bedeutung
+    eines vorhandenen Dateinamens auch bei einer Protokollaenderung nicht aendert.
+    """
+    import hashlib, json
+    data = json.dumps({"format": 1, "size": N_FIRST, "base": base, "prefix": prefix, "cards": cards}, ensure_ascii=False, separators=(",", ":"))
+    if rewrite:
+        data = rewrite(data)   # gleiche Bild-URL-Umschreibung wie beim Schreiben der JSON-Dateien
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()[:16]
+
+
+def more_pages(cards, base, prefix, version):
+    """Versionierter Vollfilter und kleine JSON-Seiten fuer Mehr laden.
+
+    Bestehende HTML-/page/N/-Links bleiben auch ohne JavaScript erreichbar.
+    Alte JSON-Fassungen duerfen wie bisher aus R2 entfernt werden; der Client
+    wechselt dann auf HTML, statt Daten aus verschiedenen Bauten zu mischen.
+    """
+    if not cards:
+        return
+    stem = f"{prefix}hub-{version}"
+    yield f"{stem}-more.json", {"version": version, "cards": cards}
+    for i in range(0, len(cards), N_FIRST):
+        n = i // N_FIRST + 2
+        has_next = i + N_FIRST < len(cards)
+        yield f"{stem}-{n}.json", {
+            "version": version,
+            "cards": cards[i:i + N_FIRST],
+            "next": f"{base}/{stem}-{n + 1}.json" if has_next else None,
+            "href": f"{base}/{prefix}page/{n + 1}/" if has_next else None,
+        }
 
 
 # Startseite je Sprache (6.11.2026): Inhalte der Sprache zuerst; gibt es von einer Art (Blog, Podcast, Bibliothek, Creator-Videos) in der Sprache
@@ -133,7 +212,7 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
         _m = _re0.search(r'data-q="([^"]*)"', c_[2]); _key = (c_[1], _m.group(1) if _m else c_[2][:200])
         if _key in _seen_t: continue
         _seen_t.add(_key); _dedup.append(c_)
-    cards = _dedup
+    cards = order_cards(_dedup)
     counts = {}
     for _, k, _h in cards: counts[k] = counts.get(k, 0) + 1
     labels = [("all", T(lang, "All", "Alle")), ("blog", "Blog"), ("podcast", "Podcast"), ("event", T(lang, "Events", "Events")), ("library", T(lang, "Library", "Bibliothek")), ("feed", T(lang, "From the creators", "Von den Creatorn")), ("update", T(lang, "Microsoft updates", "Microsoft-Updates")), ("creatorvideo", T(lang, "Creator videos", "Creator-Videos")), ("video", T(lang, "Stick-man videos", "Stick-Man-Videos"))]
@@ -153,8 +232,13 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
            f'<select id="hub-t" aria-label="{esc(T(lang, "Topic", "Thema"))}"><option value="">{esc(T(lang, "Add topic filter", "Thema hinzufügen"))}</option>{topts}</select></div><div id="hub-sel" aria-live="polite"></div>') if (auth or tcount) else ""
     _key = "root" if root else lang
     MORE[_key] = [h for _, _k, h in cards[N_FIRST:]]
-    _more_url = f"{base}/{'' if root else lang + '/'}hub-more.json"
-    PAGES[_key] = {"lang": "en" if root else lang, "prefix": "" if root else lang + "/"}
+    _prefix = "" if root else lang + "/"
+    _version = hub_version([h for _, _k, h in cards], base, _prefix, rewrite=__import__("site_r2").rewrite)
+    _more_url = f"{base}/{_prefix}hub-{_version}-more.json"
+    PAGES[_key] = {"lang": "en" if root else lang, "prefix": _prefix, "version": _version}
     _p2 = f"{base}/{PAGES[_key]['prefix']}page/2/"   # eigene Adresse je Seite: Karten jenseits der ersten N stehen auf /page/2/, /page/3/ ... (generate_site)
     _mb = f'<p><a class="btn" id="hub-more" href="{_p2}" rel=next>{esc(T(lang, "Load more", "Mehr laden"))} ({len(cards) - N_FIRST})</a></p>' if len(cards) > N_FIRST else ""
-    return (CSS + f'<div role="group" aria-label="{esc(T(lang, "Filter", "Filter"))}">{chips}</div>{ctl}<div id="hub" class="thumbs"{(" data-more=" + chr(34) + _more_url + chr(34)) if MORE[_key] else ""}>' + "".join(h for _, _k, h in cards[:N_FIRST]) + "</div>" + _mb + cta + JS.replace("%N%", str(N_FIRST)).replace("%NAMES%", __import__("json").dumps({i: EN.ename(ENTS[i], lang) for i in tcount}, ensure_ascii=False)).replace("%RM%", esc(T(lang, "remove", "entfernen"))))
+    _next_url = f"{base}/{_prefix}hub-{_version}-2.json"
+    _data = f' data-more="{_more_url}" data-next="{_next_url}" data-version="{_version}" data-home="{base}/{_prefix}"' if MORE[_key] else ""
+    return (CSS + f'<div role="group" aria-label="{esc(T(lang, "Filter", "Filter"))}">{chips}</div>{ctl}<div id="hub" class="thumbs"{_data}>' + "".join(h for _, _k, h in cards[:N_FIRST]) + "</div>" + _mb + cta + JS.replace("%N%", str(N_FIRST)).replace("%NAMES%", __import__("json").dumps({i: EN.ename(ENTS[i], lang) for i in tcount}, ensure_ascii=False)).replace("%RM%", esc(T(lang, "remove", "entfernen"))))
+

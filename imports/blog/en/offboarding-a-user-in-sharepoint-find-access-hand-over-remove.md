@@ -1,8 +1,8 @@
 ---
 title: "Offboarding a user in SharePoint: find access, hand over, remove"
 summary: "When someone leaves, their access doesn't disappear with the account. A practical walk through finding what a former employee could reach in SharePoint and OneDrive, handing it over safely, and removing the account."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-17
 topics: [user-offboarding, sharepoint-permissions, sharepoint-essentials-toolkit]

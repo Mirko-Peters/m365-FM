@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2026-12-31
 topics: [dataverse-elastic-tables, dataverse, power-apps, cosmos-db]
+video: 6aNxwI5FsTY
+video_title: "Scaling Power Pages SaaS: Why You Need Dataverse Elastic Tables"
+video_date: 2026-12-03
 keypoints:
   - "In Power Apps, select Tables, then New table, then Set advanced properties, open Advanced options and choose the type Elastic."
   - "Elastic tables are backed by Azure Cosmos DB and use a partition ID. Logical partitions hold 20 GB each, and a partition ID value can be at most 1,024 bytes."

@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-16
 topics: [microsoft-purview-audit, audit-logs, purview]
+video: aIKunMTfvzc
+video_title: "Microsoft Purview Audit   Simply Explained"
+video_date: 2026-12-03
 keypoints:
   - "Audit is enabled by default. To search you need the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal."
   - "Search at purview.microsoft.com, Audit solution, Search page. The default range is the last 7 days and the maximum is 180 days."

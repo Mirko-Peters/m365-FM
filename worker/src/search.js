@@ -7,6 +7,7 @@ import { cacheEnv } from "./staging.js";
 
 const TYPES = new Set(["episode", "dub_episode", "entity", "person", "glossary", "blog", "event", "show", "page"]);
 const VECTOR_BATCH_SIZE = 200;
+const VECTOR_DELETE_BATCH_SIZE = 100; // Vectorize: maximal 100 IDs pro deleteByIds-Aufruf.
 const now = () => Math.floor(Date.now() / 1000);
 const ftsReady = new WeakMap();
 const hash = (value) => {
@@ -298,7 +299,9 @@ export async function syncSearchVectors(env) {
   ).bind(VECTOR_BATCH_SIZE).all()).results || [];
   if (gone.length) {
     const ids = gone.map(({ id }) => id);
-    await env.VEC.deleteByIds(gone.map(({ vid }) => vid));
+    for (let i = 0; i < gone.length; i += VECTOR_DELETE_BATCH_SIZE) {
+      await env.VEC.deleteByIds(gone.slice(i, i + VECTOR_DELETE_BATCH_SIZE).map(({ vid }) => vid));
+    }
     const statements = ids.map((id) => env.DB.prepare("DELETE FROM search_vector WHERE id=?").bind(id));
     for (let i = 0; i < statements.length; i += 99) await env.DB.batch(statements.slice(i, i + 99));
     return { deleted: ids.length };
