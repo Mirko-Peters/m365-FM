@@ -1,6 +1,6 @@
-# Spreaker-Feed gegen geschriebene Shownotes (2026-12-23T16:31Z)
+# Spreaker-Feed gegen geschriebene Shownotes (2026-12-23T18:37Z)
 
-Geschrieben: 643 · im Feed: 545 · Text gleich: 545 · alle m365-Links im Feed: 545
+Geschrieben: 643 · im Feed: 544 · Text gleich: 544 · alle m365-Links im Feed: 544
 
 | Folge | im Feed | Text gleich | Links Datei | Links Feed | HTML im Feed |
 |---|---|---|---|---|---|
@@ -103,7 +103,7 @@ Geschrieben: 643 · im Feed: 545 · Text gleich: 545 · alle m365-Links im Feed:
 | 68604308 | nein | nein |  |  | nein |
 | 68604476 | nein | nein |  |  | nein |
 | 68612821 | ja | ja | 7 | 7 | ja |
-| 68612907 | ja | ja | 7 | 7 | ja |
+| 68612907 | nein | nein |  |  | nein |
 | 68613313 | ja | ja | 8 | 8 | ja |
 | 68638335 | ja | ja | 7 | 7 | ja |
 | 68638393 | ja | ja | 7 | 7 | ja |
