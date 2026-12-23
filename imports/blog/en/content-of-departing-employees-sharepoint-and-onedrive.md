@@ -1,8 +1,8 @@
 ---
 title: "Content of departing employees: SharePoint and OneDrive"
 summary: "When someone leaves, their files do not all sit in one place. This article explains what happens to OneDrive and SharePoint content, how long deleted data is kept, and how to hand over files safely."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-23
 topics: [user-offboarding, onedrive, retention-labels]
