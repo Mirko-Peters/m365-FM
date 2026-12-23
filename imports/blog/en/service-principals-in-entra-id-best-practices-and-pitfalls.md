@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-22
 topics: [service-principal, entra-id, app-registration, managed-identity]
+video: DiGuJTLcOJk
+video_title: "The Service Principal Crisis: Why Personal Accounts Are Killing Your Security"
+video_date: 2026-12-05
 keypoints:
   - "The application object is the global blueprint in the home tenant. The service principal is the local instance in each tenant that defines what the app can do there."
   - "Microsoft orders credentials from most to least preferred: managed identity, federated credentials, certificates. It says not to use secrets (passwords)."

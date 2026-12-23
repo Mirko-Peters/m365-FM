@@ -6,6 +6,9 @@ publish: false
 author: mirko-p
 date: 2027-01-01
 topics: [windows-365-link, windows-365, intune]
+video: yWXeUzLBuxQ
+video_title: "Windows 365 Link: Simply Explained"
+video_date: 2026-12-05
 keypoints:
   - "Windows 365 Link works with Windows 365 Enterprise, Flex and Business, and requires Intune. Devices must be Microsoft Entra joined and enroll automatically in Intune during OOBE."
   - "Link devices can connect only to Cloud PCs with Microsoft Entra ID single sign-on enabled. Otherwise users get an error and cannot connect."
