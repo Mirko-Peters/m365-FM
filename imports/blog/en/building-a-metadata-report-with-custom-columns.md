@@ -1,8 +1,8 @@
 ---
 title: "Building a metadata report with custom columns"
 summary: "A metadata report is only as useful as its columns. Learn how to plan custom and managed metadata columns, export the results, and see where built-in SharePoint reports end and other tools may help."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-24
 topics: [sharepoint-reporting, sharepoint-managed-metadata, sharepoint-essentials-toolkit]
