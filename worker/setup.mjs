@@ -113,7 +113,7 @@ const put = (k, v) => { const r = run(["secret", "put", k], v); console.log(k, r
 
 // Public Auth configuration from GitHub variables (worker.yml supplies safe defaults).
 // Follow the existing optional put convention; never print the configured values.
-for (const k of ["FIREBASE_AUTH_MODE", "FIREBASE_PROJECT_ID", "FIREBASE_API_KEY", "FIREBASE_ALLOW_SIGNUP", "FIREBASE_MICROSOFT_ENABLED"]) if (process.env[k]) put(k, process.env[k]);
+for (const k of ["FIREBASE_AUTH_MODE", "FIREBASE_PROJECT_ID", "FIREBASE_API_KEY", "FIREBASE_ALLOW_SIGNUP", "FIREBASE_MICROSOFT_ENABLED", "FIREBASE_AUTH_TEST_USER_IDS"]) if (process.env[k]) put(k, process.env[k]);
 
 const gen = {
   SESSION_SECRET: () => b64u(crypto.getRandomValues(new Uint8Array(32))),

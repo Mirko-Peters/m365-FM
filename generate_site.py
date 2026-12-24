@@ -2127,6 +2127,8 @@ Mirko Peters, {BASE}/about/
     import site_callback as CBK
     write("callback/index.html", CBK.page(COMMUNITY_API))   # Rueckleitung YouTube/Spreaker; Spreaker-Code wird sofort beim Worker getauscht (site_callback.py)
     write("og-manifest.json", json.dumps(OGLIST, ensure_ascii=False))
+    import site_firebase as FB
+    FB.build_test_page(write, page, BASE, COMMUNITY_API, _cv)   # eigener Schalter, noindex, nicht in der Sitemap
     write("404.html", page("en", "Not found", "Page not found", f"{BASE}/404.html", '<main class="wrap"><h1>404</h1><p><a class="btn" href="%s/">M365.FM</a></p></main>' % BASE, noindex=True))
     import site_fallback as SFB; SFB.build(write, BASE)   # /wartung/ (noindex, eigenstaendig): Rueckfallseite des Site-Workers bei R2-Ausfall (503), liegt im Rueckfall-Satz von GitHub Pages
     json.dump([u for u, _, _ in sitemap], open(ROOT / "data" / "urls.json", "w", encoding="utf-8"), indent=0)

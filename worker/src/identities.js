@@ -43,12 +43,12 @@ export async function ensureIdentities(db) {
 }
 
 // Konto zu einer Anmeldung: zuerst user_identities, dann (alte Konten) users.provider/sub
-export async function findUserByIdentity(db, provider, sub) {
-  await ensureIdentities(db);
+export async function findUserByIdentity(db, provider, sub, { readOnly = false } = {}) {
+  if (!readOnly) await ensureIdentities(db);
   const u = await db.prepare("SELECT u.* FROM user_identities i JOIN users u ON u.id=i.user_id WHERE i.provider=? AND i.sub=?").bind(provider, sub).first();
   if (u) return u;
   const legacy = await db.prepare("SELECT * FROM users WHERE provider=? AND sub=?").bind(provider, sub).first();
-  if (!legacy) return null;
+  if (!legacy || readOnly) return legacy || null;
   await db.prepare(IDENTITY_UPSERT).bind(legacy.id, provider, sub, legacy.created || now()).run();
   return legacy;
 }
