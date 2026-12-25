@@ -1,8 +1,8 @@
 ---
 title: "Managed metadata: why it matters for search and Copilot"
 summary: "Managed metadata gives SharePoint content a consistent, centrally governed vocabulary. Learn why that matters for search, filtering and Copilot, and how content types and governance fit in."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-25
 topics: [sharepoint-managed-metadata, sharepoint-content-types, copilot-governance]
