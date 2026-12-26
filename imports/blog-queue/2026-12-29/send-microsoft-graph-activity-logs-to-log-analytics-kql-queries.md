@@ -22,7 +22,7 @@ faq:
   - q: "Do the logs include a multitenant app's activity in other tenants?"
     a: "No. Learn says logs cover only the resource tenant."
   - q: "How do I recognise MCP Server requests?"
-    a: "Learn says requests to the Microsoft MCP Server for Enterprise have a RequestUri that includes /enterprise."
+    a: "Filter on the AppId column. Learn says requests made through Microsoft MCP Server for IT Admins (formerly MCP Server for Enterprise) have the AppId e8c77dc2-69b3-43f4-bc51-3213c9d915b4."
 ---
 
 Microsoft Graph activity logs are an audit trail of the HTTP requests that the Graph service receives and processes for your tenant. They cover line-of-business apps, API clients, SDKs, AI clients and Microsoft apps. This guide follows the Microsoft Learn overview.
@@ -86,7 +86,7 @@ This section is a suggestion. Use a dedicated workspace, check ingestion volume 
 
 ## Clouds and sources
 
-The page lists the global service, US Government L4, US Government L5 (DOD) and China operated by 21Vianet as supported. Besides apps and SDKs, the logs include requests from AI clients that query the Microsoft MCP Server for Enterprise, and from Microsoft apps such as Outlook, Teams and the Microsoft admin portals.
+The page lists the global service, US Government L4, US Government L5 (DOD) and China operated by 21Vianet as supported. Besides apps and SDKs, the logs include requests from AI clients that query Microsoft MCP Server for IT Admins (formerly MCP Server for Enterprise), and from Microsoft apps such as Outlook, Teams and the Microsoft admin portals.
 
 ## More columns worth knowing
 
