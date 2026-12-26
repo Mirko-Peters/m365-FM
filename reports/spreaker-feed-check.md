@@ -1,4 +1,4 @@
-# Spreaker-Feed gegen geschriebene Shownotes (2026-12-26T14:43Z)
+# Spreaker-Feed gegen geschriebene Shownotes (2026-12-26T16:31Z)
 
 Geschrieben: 643 · im Feed: 535 · Text gleich: 535 · alle m365-Links im Feed: 535
 
