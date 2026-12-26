@@ -1,8 +1,8 @@
 ---
 title: "Content types done right"
 summary: "Content types bundle columns, templates and settings for a kind of document. This guide covers how to plan them, where managed metadata fits in, and which mistakes to avoid when you roll them out across sites and libraries."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-26
 topics: [sharepoint-content-types, sharepoint-managed-metadata]
