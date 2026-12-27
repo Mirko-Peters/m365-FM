@@ -1,8 +1,8 @@
 ---
 title: "Exporting SharePoint reports to Excel"
 summary: "SharePoint's built-in sharing report creates a CSV file that can be analysed in Excel. This guide covers what the data access governance reports and the site sharing CSV contain, what they leave out, and how to work with the exported data safely."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-27
 topics: [sharepoint-reporting, excel]
