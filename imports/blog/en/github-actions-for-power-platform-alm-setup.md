@@ -105,7 +105,7 @@ pac solution create-settings --solution-zip C:\SampleSolution.zip --settings-fil
 
 The generated `ConnectionId` values are empty. Create the connections in the target environment first, then copy each ID from **Data** > **Connections** in Power Apps. Keep one settings file per environment in the repository.
 
-The `pac solution import` command accepts the file through `--settings-file`. The Learn reference for the `import-solution` action doesn't list a settings-file parameter, so check the action definition in the `microsoft/powerplatform-actions` repository for your version, or run the import as a `pac solution import` step after `actions-install`.
+The `pac solution import` command accepts the file through `--settings-file`. In a workflow, set `use-deployment-settings-file: true` and `deployment-settings-file` on the `import-solution` action. The Learn reference doesn't list these inputs, but the [action definition on GitHub](https://github.com/microsoft/powerplatform-actions/blob/main/import-solution/action.yml) does.
 
 ## How do you run solution checker in GitHub Actions?
 
