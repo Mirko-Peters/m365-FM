@@ -255,6 +255,7 @@ class Edition:
         self.dropped = set()
         self.new = {}
         self.search = {"docs": [], "remove": []}
+        self.cards, self.card_drops = {}, set()
         self.notifications = []
         self.pending = {}
         self.old_urls = {entry[0] for entry in self.old.get("sitemap", [])}
@@ -587,12 +588,61 @@ class Edition:
         if bad:
             raise RuntimeError(f"Unvollständige oder veraltete Quellen im Seitenbau ({len(bad)})")
 
-    def capture(self, roots, sitemap, report):
+    def share_cards(self, items, roots):
+        """Track the public cards used by this edition, including translated
+        pages that share the English original. The weekly OG bucket stays
+        untouched. Private versioned PNGs switch with the approved HTML.
+        """
+        urls = {row[0] for row in self.state["sitemap"]}
+        old = self.old.get("cards", {})
+        now = dict(old)
+        active = set(self.old.get("card_overlays", ()))
+        for url in self.old_urls - urls:
+            path = "og/" + (urlsplit(url).path.strip("/") or "index") + ".png"
+            if path in now:
+                now.pop(path)
+                self.card_drops.add(path)
+                active.discard(path)
+        for item in items:
+            url = item.get("seed")
+            if url not in urls:
+                continue  # never render drafts, admin pages or invitation cards
+            key = "og/" + (urlsplit(url).path.strip("/") or "index") + ".png"
+            if key != item["path"] or not safe_relative(key):
+                raise ValueError(f"Unzulässiges Teilen-Bild {key}")
+            if self.fast and rel_of(url) not in self.writes:
+                continue
+            digest = fingerprint(item)
+            now[key] = digest
+            if self.fast and old.get(key) != digest and ("cards" in self.old or url not in self.old_urls):
+                self.cards[key] = item
+                active.add(key)
+        self.state["cards"] = now
+        self.state["card_overlays"] = sorted(active)
+        if not active:
+            return
+        # Rewrite the OG, Twitter and structured image together; untouched
+        # titles and every hand-picked image keep their original URLs.
+        prefix = b"https://img.m365.fm/"
+        pattern = re.compile(rb'https://img\.m365\.fm/(og/[^"<> \t\r\n]+?\.png)(?=["<>\s])')
+        def image(match):
+            key = match[1]
+            return prefix + b"release-share/" + key[3:] if key.decode("utf-8") in active else match[0]
+        for path in self.writes:
+            if path.endswith(".html"):
+                page = self.file(roots, path)
+                body = page.read_bytes()
+                final = pattern.sub(image, body)
+                if body != final:
+                    page.write_bytes(final)
+
+    def capture(self, roots, sitemap, report, *, cards=()):
         """Capture a weekly inventory, outside both public roots."""
         if self.fast:
             raise ValueError("Ein Teilbau darf keine Ausgangsfassung ersetzen")
         self.check_sources()
         self.state["sitemap"] = list(sitemap)
+        self.share_cards(cards, roots)
         self.collect(roots)
         self.state["paths"] = sorted({f.relative_to(root).as_posix() for root in roots for f in root.rglob("*") if f.is_file()})
         self.state["redirects"] = json.loads(self.file(roots, "show/redirects.json").read_bytes())
@@ -600,7 +650,7 @@ class Edition:
         self.store()
         print("Ausgangsfassung für Teilbauten", len(self.writes), "Dateien")
 
-    def finish(self, roots, sitemap, today, langs, write, switches, finish_hreflang):
+    def finish(self, roots, sitemap, today, langs, write, switches, finish_hreflang, *, cards=()):
         """Merge only rebuilt paths into the complete sitemap. Derive search from
         the exact HTML being switched live. No incomplete tree reaches R2."""
         import site_images
@@ -624,6 +674,7 @@ class Edition:
         self.state["redirects"] = table
         rows, _ = site_sitemaps.drop_redirected(keep + delta_rows, table)
         self.state["sitemap"] = rows
+        self.share_cards(cards, roots)
         self.start("sitemaps")
         images = site_images.build(rows, roots, self.base, langs, write, today, edition=self)
         site_sitemaps.write_all(rows, write, self.base, langs, today, extra=images)

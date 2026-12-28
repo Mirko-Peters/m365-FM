@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { expireCampaign, publishedResponse } from "../index.js";
+import worker, { expireCampaign, publishedCard, publishedResponse } from "../index.js";
 
 const prefix = "meta/editions/";
 const a = "a".repeat(24), b = "b".repeat(24);
@@ -27,6 +27,31 @@ function setup() {
   };
   return { env, page, values, reads, release };
 }
+
+test("release shares follow the page revision and cannot expose arbitrary bucket objects", async () => {
+  const { env, values, release, reads } = setup();
+  const req = new Request("https://img.m365.fm/release-share/de/article.png");
+  const read = at => publishedCard(req, env, new URL(req.url), at);
+  release(a, { "@og/de/article.png": a });
+  assert.equal((await read(1)).status, 503);
+  values.set(prefix + a + "/cards/og/de/article.png", "sample");
+  const img = await worker.fetch(req, env, { waitUntil() {} });
+  assert.equal(img.headers.get("content-type"), "image/png");
+  assert.equal(img.headers.get("x-m365-edition"), a);
+  assert.equal(await img.text(), "sample");
+  const count = reads.length;
+  for (const path of ["x.txt", "foo/%2e%2e%2fprivate.png", "fake%5ckey.png", "article.png%00", "x//file.png"]) {
+    const url = new URL("/release-share/" + path, req.url);
+    assert.equal((await publishedCard(new Request(url), env, url)).status, 404);
+  }
+  assert.equal(reads.length, count);
+  release(b, { "@og/de/article.png": "-" });
+  assert.equal((await read(Date.now() + 13000)).status, 410);
+  release(a, {});
+  const weekly = await read(Date.now() + 26000);
+  assert.equal(weekly.status, 302);
+  assert.equal(weekly.headers.get("location"), "https://img.m365.fm/og/de/article.png");
+});
 
 test("weekly fallback, versioned HTML, redirect, assets, ETag and withdrawal", async () => {
   const { page, values, release, reads } = setup();

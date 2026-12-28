@@ -551,7 +551,7 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
         SW_REG.append((lang, _self, noindex, _auto, alternates, switch))   # T42: fuer Umschalter (alle Seiten) und hreflang (nur _auto) am Ende des Baus
         if _auto: alt = "<!--hl-auto-->"
     body = switch_from(body, {**(switch or alternates or {}), (lang if lang in LANGS else "en"): _self})   # T42: eigene Sprache = diese Seite
-    ld = "".join(_jsonld_script(j) for j in complete_ld(jsonld))
+    _ld_nodes = complete_ld(jsonld)
     _ov = SEO_OVERRIDES.get(canonical[len(BASE):]) if canonical.startswith(BASE + "/") else None   # CTR-Texte fuer einzelne Seiten
     if 'class="portal"' in body or 'class="guide-answer"' in body:
         _ov = None  # The localized home title and description follow the visible search intent.
@@ -573,9 +573,18 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
         if share: body = body.replace("<footer>", share_html(lang, canonical, title) + "<footer>", 1)
     else:
         rel = canonical.replace(BASE, "").strip("/") or "index"
-        OGLIST.append({"path": f"og/{rel}.png", "title": bare_title(title), "lang": lang, "seed": canonical, "cover": OG_COVER.get(canonical)})
+        card = {"path": f"og/{rel}.png", "title": bare_title(title), "lang": lang, "seed": canonical, "cover": OG_COVER.get(canonical)}
+        if 'class="portal"' in body or 'class="guide-answer"' in body or 'class="pl-art"' in body:
+            card["portal"] = 1
+        OGLIST.append(card)
         ogimg = f"{OG_BASE}/{rel}.png"
         if share: body = body.replace("<footer>", share_html(lang, canonical, title) + "<footer>", 1)   # T37: share=False (Sponsor-Seite, keine Fremdmarken)
+    # Prefer the article's own illustrations. A title card is a page-specific
+    # fallback for the editorial articles that have no image in the source.
+    if not noindex and ('class="guide-answer"' in body or 'class="pl-art"' in body):
+        _ld_nodes = [dict(j, image=ogimg) if isinstance(j, dict) and j.get("@type") in ("Article", "BlogPosting")
+                     and not j.get("image") and j.get("mainEntityOfPage") == canonical else j for j in _ld_nodes]
+    ld = "".join(_jsonld_script(j) for j in _ld_nodes)
     if side:   # Sidebar neben dem Hauptinhalt (wie auf den Show-Seiten): erstes <main> in zwei Spalten
         body = re.sub(r'<main class="wrap"([^>]*)>(.*?)</main>', lambda m: f'<main class="wrap shw"{m.group(1)}><div class="shmain">{m.group(2)}</div>{side}</main>', body, count=1, flags=re.S)
     body = single_main(body)
@@ -2036,7 +2045,7 @@ def build(edition=None):
 
     if quick:
         begin("")
-        return quick.finish([OUT, R2OUT], sitemap, TODAY, LANGS, write, SW_REG, finish_hreflang)
+        return quick.finish([OUT, R2OUT], sitemap, TODAY, LANGS, write, SW_REG, finish_hreflang, cards=OGLIST)
     begin("")
     # Top 10 der Vorwoche je Sprache (Wochen-Schnappschuss Mo-So aus data/top.json, sync_spreaker.py); Englisch: /top/ (Hauptshow)
     topfeed = {}
@@ -2290,7 +2299,7 @@ Mirko Peters, {BASE}/about/
         if edition: raise
         import traceback; traceback.print_exc(); print("Interne Links nicht umgeschrieben:", _e)
     if edition:
-        edition.capture([OUT, R2OUT], sitemap, _lrep)
+        edition.capture([OUT, R2OUT], sitemap, _lrep, cards=OGLIST)
     phase("Interne Links ohne Umweg")
     import i18n_overrides as _OVR; _OVR.report()   # Handtexte der Redaktion: je Art und Sprache angewendet / nicht angewendet (ohne Quell-Anker, verwaist, ohne angezeigte Fassung)
     sizes(enforce=os.environ.get("PAGES_MODE", "") != "fallback")   # Rueckfall-Modus: GitHub Pages bekommt nur den Rueckfall-Satz (tools/pages_fallback.py); site.yml prueft im Modus full erneut

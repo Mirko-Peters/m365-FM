@@ -10,6 +10,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import sys
 import time
 import urllib.request
@@ -157,6 +158,39 @@ def complete_weekly(store, ticket):
     return True
 
 
+def render_cards(edition):
+    """Render only changed share images. No scripts or outbound requests may
+    run in a browser handling user-supplied titles. Files are staged privately.
+    """
+    if not edition.cards:
+        return {}
+    from playwright.sync_api import sync_playwright
+    from generate_og import card
+    output = edition.path.parent / "release-cards"
+    output.mkdir(exist_ok=True, parents=True)
+    paths = {}
+    exe = shutil.which("google-chrome") or shutil.which("chromium")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=exe)
+        try:
+            page = browser.new_page(viewport={"width": 1200, "height": 630}, java_script_enabled=False)
+            page.route("**/*", lambda route: route.abort())
+            for key, item in edition.cards.items():
+                if key != item["path"] or not key.startswith("og/") or not key.endswith(".png") or not safe_relative(key):
+                    raise ValueError(f"Unzulässiges Teilen-Bild {key}")
+                page.set_content(card(item), timeout=10000)
+                data = page.screenshot(type="png", timeout=10000)
+                if data[:8] != b"\x89PNG\r\n\x1a\n" or data[16:24] != b"\x00\x00\x04\xb0\x00\x00\x02\x76":
+                    raise ValueError(f"Ungültiges Teilen-Bild {key}")
+                img = output / f"{len(paths)}.png"
+                img.write_bytes(data)
+                paths[key] = img
+        finally:
+            browser.close()
+    print("Geänderte Teilen-Bilder", len(paths))
+    return paths
+
+
 def stage_delta(store, ticket, edition, workers=12):
     """Write all versioned files first. A failed PUT leaves the old pointer untouched."""
     previous = ticket["previous"]
@@ -175,15 +209,24 @@ def stage_delta(store, ticket, edition, workers=12):
     for rel in set(edition.new) | edition.dropped:
         if not safe_relative(rel):
             raise ValueError(f"Unzulässiger Pfad {rel}")
+    cards = render_cards(edition)
     def write(item):
         rel, file = item
         store.put(prefix + "public/" + rel, file.read_bytes(), r2_common.ctype(rel))
         return rel
+    def write_card(item):
+        key, file = item
+        store.put(prefix + "cards/" + key, file.read_bytes(), "image/png")
+        return "@" + key
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for rel in pool.map(write, edition.new.items()):
             routes[rel] = version
+        for key in pool.map(write_card, cards.items()):
+            routes[key] = version
     for rel in edition.dropped:
         routes[rel] = "-"
+    for key in edition.card_drops:
+        routes["@" + key] = "-"
     for doc in edition.search["docs"]:
         search[doc["id"]] = dict(doc=doc, fetched=edition.state["fetched"])
     for key in edition.search["remove"]:
@@ -279,6 +322,7 @@ def render(store, ticket, out, *, dry=False):
     import generate_site
     generate_site.build(edition)
     if dry:
+        render_cards(edition)
         print("Nur Prüfung, keine Veröffentlichung")
         return
     if (not any(edition.changed.values()) and ticket["queue"].get("token", "") == previous.get("token", "")

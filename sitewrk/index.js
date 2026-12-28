@@ -968,6 +968,37 @@ async function editionRoutes(bucket, at) {
   return next;
 }
 
+// A card can be published or withdrawn in exactly the same revision as its
+// article. No caller-supplied bucket key or version is accepted. A URL saved
+// before weekly reconciliation can still resolve to the regular OG image.
+export async function publishedCard(request, env, url, at = Date.now()) {
+  const headers = { "cache-control": "no-store", "x-content-type-options": "nosniff" };
+  const reject = status => new Response(null, { status, headers });
+  if (url.hostname !== "img.m365.fm" || !url.pathname.startsWith("/release-share/") ||
+      env.CONTENT_RELEASES !== "1" || !env.PAGES || !["GET", "HEAD"].includes(request.method)) return reject(404);
+  let suffix;
+  try { suffix = decodeURIComponent(url.pathname.slice("/release-share/".length)); } catch { return reject(404); }
+  if (!suffix.endsWith(".png") || suffix.length > 950 || /[\x00-\x1f\\%?#]/.test(suffix) ||
+      suffix.split("/").some(part => !part || part === "." || part === "..")) return reject(404);
+  const key = "og/" + suffix;
+  try {
+    const { routes } = await editionRoutes(env.PAGES, at);
+    if (!Object.hasOwn(routes, "@" + key)) {
+      const location = "https://img.m365.fm/og/" + suffix.split("/").map(encodeURIComponent).join("/");
+      return new Response(null, { status: 302, headers: { ...headers, location } });
+    }
+    const version = routes["@" + key];
+    if (version === "-") return reject(410);
+    if (!EDITION_ID.test(version)) return reject(503);
+    const obj = await env.PAGES.get("meta/editions/" + version + "/cards/" + key);
+    if (!obj) return reject(503);
+    return new Response(request.method === "HEAD" ? null : obj.body,
+      { headers: { ...headers, "content-type": "image/png", "x-m365-edition": version } });
+  } catch {
+    return reject(503);
+  }
+}
+
 export async function publishedResponse(request, env, url, meas = {}, at = Date.now()) {
   if (env.CONTENT_RELEASES !== "1" || !env.PAGES || !["GET", "HEAD"].includes(request.method)) return null;
   let p;
@@ -1042,6 +1073,7 @@ const site = {
     // img.m365.fm ist die oeffentliche Adresse des R2-Buckets: Spiegel- und Sprachseiten (pages/) und Verwaltungsdateien (meta/) sind dort nicht
     // gedacht (doppelte Inhalte, als entfernt markierte Seiten), die Mediadaten (mediakit/) nur per Formular. Nur diese Pfade sind hierher geroutet;
     // Bilder (i/, og/) kommen weiter direkt aus R2.
+    if (url.hostname === "img.m365.fm" && url.pathname.startsWith("/release-share/")) return publishedCard(request, env, url);
     // x-m365-guard: zoneGet erkennt daran, dass ein Zonen-Abruf hier statt in R2 gelandet ist (dann heutiger Weg, nie als "fehlt" gewertet)
     if (url.hostname === "img.m365.fm") return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "public, max-age=3600", "x-m365-guard": "1" } });
     if (SCANNER.test(url.pathname)) return new Response(request.method === "HEAD" ? null : "Not found", { status: 404, headers: { ...SEC, "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "public, max-age=86400" } });   // Scanner (s. SCANNER)

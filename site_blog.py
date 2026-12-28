@@ -304,6 +304,8 @@ def build(g, posts, people, api):
                 if noidx or len(_alt) < 2: _alt = None
             _og = f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/" if p.get("tr_of") else None   # Sprachfassungen teilen das Teilen-Bild des Originals (sonst Tausende neue Bilder)
             curated = GUIDES.entry(p)
+            if curated:
+                _og = None  # Give each editorial language its own share title.
             page_title = p["title"] if curated else f'{p["title"]} – {a["name"]} | M365.FM'
             description = p.get("summary") or ""
             if curated:

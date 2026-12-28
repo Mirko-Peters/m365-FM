@@ -80,7 +80,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - run: python -m pip install -q "boto3>=1.38" requests cryptography pyyaml pillow reportlab
+      # Use the runner's installed Chrome only for new or changed share cards.
+      - run: python -m pip install -q "boto3>=1.38" requests cryptography pyyaml pillow reportlab playwright
       - name: Freigaben prüfen, Inhalte rendern und zusammen umschalten
         env:
           CONTENT_COMMAND: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && 'check' || github.event_name == 'schedule' && 'poll' || 'delta' }}

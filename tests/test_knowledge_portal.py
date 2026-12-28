@@ -21,6 +21,17 @@ POST = dict(handle="mirko-p", title="Original headline", slug=SLUG, lang="de", t
 
 
 class PortalTest(unittest.TestCase):
+    def test_localized_share_cards_have_no_remote_dependencies(self):
+        import generate_og
+        for lang in ALL_COMM_LANGS:
+            art = generate_og.card({"title": 'Text <script>oops</script>', "lang": lang, "portal": 1})
+            self.assertIn("data:image/svg+xml;base64,", art)
+            self.assertIn("data:font/woff2;base64,", art)
+            self.assertIn("&lt;script&gt;", art)
+            self.assertNotIn("<script>", art)
+            self.assertNotIn("https://", art)
+            self.assertEqual('dir="rtl"' in art, lang in {"ar", "he"})
+
     @patch.dict("sys.modules", site_learn=SimpleNamespace(esc=escape, ENTS={}, _fetch_json=None),
                 site_podpage=SimpleNamespace(D=None, episode_index=None))
     def test_podcast_links_follow_the_localized_show_and_dub_urls(self):

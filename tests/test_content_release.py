@@ -106,6 +106,70 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(edit.post_selection(rows), {"p1", "p2", "p3", "p4", "p6"})
         self.assertIn("de", edit.locales)
 
+    def test_cards_share_the_public_visibility_window_with_their_articles(self):
+        state = dict(self.base, cards={})
+        edit = pub.Edition(self.state, state)
+        url = release.SITE + "/de/article/"
+        item = {"path": "og/de/article.png", "lang": "de", "title": "Artikel", "seed": url, "portal": 1}
+        private = dict(item, seed=release.SITE + "/draft/", path="og/draft.png")
+        rel = pub.rel_of(url)
+        html = self.root / rel
+        html.parent.mkdir(parents=True)
+        img = "https://img.m365.fm/og/de/article.png"
+        body = f'<meta property="og:image" content="{img}"><script>{{"image":"{img}"}}</script>'
+        html.write_text(body)
+        edit.state["sitemap"] = [*state["sitemap"], [url, "2026-12-28", None]]
+        edit.writes[rel] = "article:publisher/article"
+        edit.share_cards([item, private], [self.root])
+        self.assertEqual(edit.cards, {item["path"]: item})
+        self.assertEqual(html.read_text().count("https://img.m365.fm/release-share/de/article.png"), 2)
+        again = pub.Edition(self.state, edit.state)
+        again.state.update(edit.state)
+        again.writes[rel] = "article:publisher/article"
+        html.write_text(body)
+        again.share_cards([item], [self.root])
+        self.assertFalse(again.cards)
+        self.assertIn("release-share/", html.read_text())
+        retired = pub.Edition(self.state, again.state)
+        retired.state["sitemap"] = state["sitemap"]
+        retired.share_cards([], [self.root])
+        self.assertEqual(retired.card_drops, {item["path"]})
+        self.assertFalse(retired.state["card_overlays"])
+        self.assertEqual(retired.state["cards"], {})
+
+    def test_weekly_cards_do_not_need_a_new_render_until_the_title_changes(self):
+        item = dict(seed=release.SITE + "/", path="og/index.png", title="Help", lang="en")
+        weekly = pub.Edition(self.state)
+        weekly.state["sitemap"] = self.base["sitemap"]
+        weekly.share_cards([item], [])
+        self.assertFalse(weekly.cards)
+        edit = pub.Edition(self.state, weekly.state)
+        edit.state["sitemap"] = self.base["sitemap"]
+        edit.writes["index.html"] = "home:en"
+        edit.share_cards([item], [])
+        self.assertFalse(edit.cards)
+        (self.root / "index.html").write_text("<p>Test</p>")
+        edit.share_cards([dict(item, title="Microsoft 365 help")], [self.root])
+        self.assertIn("og/index.png", edit.cards)
+        with self.assertRaises(ValueError):
+            edit.share_cards([dict(item, path="og/../meta.png")], [self.root])
+
+    def test_card_failures_keep_the_previous_edition_live(self):
+        head = self.store.head()
+        edit = self.delta("probe")
+        with patch.object(release, "render_cards", side_effect=ValueError("broken image")):
+            with self.assertRaises(ValueError):
+                release.stage_delta(self.store, release.reserve(self.store), edit)
+        self.assertEqual(head, self.store.head())
+        with patch.object(release, "render_cards", return_value={"og/probe.png": self.root / "probe"}):
+            record = release.stage_delta(self.store, release.reserve(self.store), edit)
+        prefix = release.directory(record["id"])
+        self.assertEqual(self.store.read(prefix + "routes.json")[0]["@og/probe.png"], record["id"])
+        self.assertEqual(self.store.get(prefix + "cards/og/probe.png")[0], b"probe")
+        edit.card_drops = {"og/probe.png"}
+        new = release.stage_delta(self.store, release.reserve(self.store), edit)
+        self.assertEqual(self.store.read(release.directory(new["id"]) + "routes.json")[0]["@og/probe.png"], "-")
+
     def test_partial_upload_does_not_change_live_pointer(self):
         before = self.store.head()
         self.store.client.fail = "routes.json"

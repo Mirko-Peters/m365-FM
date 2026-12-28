@@ -5,7 +5,8 @@ Schlägt etwas fehl, wird das Standardbild kopiert, damit og:image nie ins Leere
 Ablage: r2img/og/<pfad>.png (OG_OUT), nicht in docs/ - tools/r2_og_upload.py lädt sie vor dem Deploy in den R2-Bucket (auf main
 blockierend), ausgeliefert über https://img.m365.fm/og/<pfad>.png (generate_site.py OG_BASE). So bleibt GitHub Pages unter dem
 1-GB-Limit (CLAUDE.md: Bilder nur über img.m365.fm). --fallback-only: ohne Browser nur fehlende Bilder durch das Standardbild ersetzen."""
-import hashlib, html, json, os, shutil
+import base64, hashlib, html, json, os, shutil
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -30,8 +31,43 @@ def _fonts():
 FONTS = ""
 
 
+@lru_cache(maxsize=1)
+def portal_art():
+    assets = ROOT / "assets"
+    fonts = []
+    for w in (600, 800):
+        for sub, rg in (("latin", "U+0000-00FF,U+2000-206F,U+20AC"), ("latin-ext", "U+0100-02FF,U+1E00-1EFF")):
+            data = (assets / "fonts" / f"barlow-{sub}-{w}-normal.woff2").read_bytes()
+            fonts.append(f"@font-face{{font-family:Barlow;font-weight:{w};src:url(data:font/woff2;base64,"
+                         f"{base64.b64encode(data).decode()}) format('woff2');unicode-range:{rg}}}")
+    graphic = base64.b64encode((assets / "find-guide.svg").read_bytes()).decode()
+    return "".join(fonts), "data:image/svg+xml;base64," + graphic
+
+
+def portal_card(item):
+    fonts, art = portal_art()
+    direction = "rtl" if item["lang"] in RTL else "ltr"
+    title = item["title"].removesuffix(" | M365.FM").strip()
+    tag = html.escape(NAMES.get(item["lang"], item["lang"]))
+    size = 76 if len(title) < 33 else 62 if len(title) < 67 else 50 if len(title) < 95 else 42
+    return f"""<!doctype html><meta charset="utf-8"><style>{fonts}
+    *{{box-sizing:border-box}}html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
+    body{{font:600 24px/1.2 Barlow,sans-serif;color:#0b1c3c;background:linear-gradient(122deg,#fbfdff,#d6ebff)}}
+    header{{border-top:12px solid #0753d9;display:flex;align-items:center;justify-content:space-between;padding:42px 64px}}
+    b{{font-weight:800;font-size:53px;letter-spacing:-2px}}b span{{color:#064ed1}}
+    header div{{color:#174a91;background:#fff;border:2px solid #bfdbff;padding:10px 24px;border-radius:28px}}
+    main{{display:flex;align-items:center;height:423px;padding-inline:64px 21px;gap:12px}}
+    h1{{flex:1;margin:0;padding-block:.16em;font:800 {size}px/1.075 Barlow,'Noto Sans',sans-serif;letter-spacing:-.03em;
+        overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden;text-wrap:balance}}
+    img{{width:438px;flex:none}}
+    </style><body dir="{direction}"><header><b dir="ltr">M365<span>.FM</span></b><div>{tag}</div></header>
+    <main><h1>{html.escape(title)}</h1><img alt="" src="{art}"></main>"""
+
+
 def card(item):
     global FONTS
+    if item.get("portal") and not item.get("cover"):
+        return portal_card(item)
     if not FONTS:
         FONTS = _fonts()
     """1200x630: Folgen-Cover im Seitendesign oben, darunter Absenderzeile. Seiten ohne Cover: Titel-Tafel im gleichen Stil."""
