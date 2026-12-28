@@ -51,7 +51,7 @@ class Titles:
                 y, m, d = day.groups()
                 title = labelled(title, ("Event " if "/community/" in path else "") + f"{d}.{m}.{y}")
         old = self.items.get(path)
-        if old:
+        if old and self.owners.get(tuple(old)) == path:
             self.owners.pop(tuple(old), None)
         if (lang, title) in self.owners:
             # Use only the format or the page's actual headline. Sidebar

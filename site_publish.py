@@ -718,7 +718,9 @@ class Edition:
         class PublishedSite(site_links.Site):
             def _f(self, folder, rel):
                 return rel in present
-        resolver = site_links.Resolver(table, PublishedSite())
+        # A Site without roots means "redirects only" to the resolver. Bind
+        # the roots so it also checks existence in the merged inventory.
+        resolver = site_links.Resolver(table, PublishedSite(*roots))
         stats = site_links.Stats()
         verified = self.verified_sitemaps(roots, removed, table)
         site_links.fix_tree(roots, resolver, stats, verified_sitemaps=verified)

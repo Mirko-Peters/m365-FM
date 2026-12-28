@@ -334,6 +334,42 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(set(edit.notifications), {thin, indexed})  # lost indexability, never new noindex pages
         self.assertEqual({r[0] for r in pub.load_state(self.state)["sitemap"]}, {indexed})
 
+    def test_article_link_follows_missing_published_and_retired_targets_in_partial_tree(self):
+        prefix = release.SITE + "/community/u/user/blog/"
+        source, target, kept = (prefix + name + "/" for name in ("source", "pending", "kept"))
+        state = dict(self.base, redirects={}, paths=["index.html", pub.rel_of(kept)])
+        state["outputs"][pub.rel_of(kept)] = ["article:user/kept", "stable"]
+        html = (f'<p><a href="{kept}">Unchanged page</a> and '
+                f'<a href="{target}"><strong>Next step</strong></a></p>')
+        for n, live in enumerate((False, True, False)):
+            roots = [self.root / str(n) / folder for folder in ("docs", "r2out")]
+            for root in roots:
+                root.mkdir(parents=True)
+            edit = pub.Edition(self.state, state)
+            edit.base, edit.api = release.SITE, "https://example.test"
+            edit.articles.update(("user/source", "user/pending"))
+
+            def save(rel, data):
+                path = roots[1 if rel.endswith(".html") else 0] / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(data, encoding="utf-8")
+
+            write = edit.track(save)
+            edit.start("article:user/pending")
+            rows = []
+            for url in ([target, source] if live else [source]):
+                edit.start("article:" + pub.article_key(url.removeprefix(release.SITE)))
+                write(pub.rel_of(url), f'<html><title>Article</title><link rel="canonical" href="{url}">'
+                      f'<main><h1>Article</h1>{html if url == source else "Published"}</main></html>')
+                rows.append([url, "2026-12-28", None])
+            edit.finish(roots, rows, "2026-12-28", ["en"], write, [], lambda roots, *, rendered: (0, 0, {}))
+            state = pub.load_state(self.state)
+            page = (roots[1] / pub.rel_of(source)).read_text(encoding="utf-8")
+            self.assertEqual(f'href="{target}"' in page, live)
+            self.assertIn(f'href="{kept}"', page)
+            self.assertIn("<strong>Next step</strong>", page)
+            self.assertEqual(state["inbound"]["user/pending"], ["user/source"])
+
     def test_reuse_only_identical_published_sitemaps_with_stable_destinations(self):
         import site_links
         out = self.root / "docs"

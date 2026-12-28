@@ -286,6 +286,23 @@ class PortalTest(unittest.TestCase):
             self.assertIn("2027", event)
         self.assertEqual(len({t for l, t in titles.items.values()}), 4)
 
+    def test_three_similar_japanese_articles_keep_distinct_titles_when_rebuilt(self):
+        prefix = BASE + "/ja/community/u/mirko-p/blog/overcoming-the-latency-wall-why-your-cloud-strategy-needs-the-edge"
+        name = "レイテンシの壁を越える: クラウド戦略にエッジが必要な理由 – Mirko Peters | M365.FM"
+        urls = [prefix + variant + "/" for variant in ("", "-1", "-2")]
+        registry = Titles()
+        titles = [registry.choose("ja", url, name, "") for url in urls]
+        self.assertEqual(len(set(titles)), 3)
+        next_build = Titles(registry.items)
+        self.assertEqual(titles[1], next_build.choose("ja", urls[1], name, ""))
+        self.assertIn("リアルタイム", titles[1])
+
+    def test_repairing_one_old_duplicate_preserves_the_other_owners_title(self):
+        name = "A guide to analytics for Teams"
+        registry = Titles({"/a/": ["en", name], "/b/": ["en", name]})
+        registry.choose("en", BASE + "/a/", "Teams reporting for meetings", "")
+        self.assertIn("Podcast", registry.choose("en", BASE + "/show/episodes/teams/", name, ""))
+
     def test_dub_and_localized_show_keep_distinct_titles_after_partial_build(self):
         registry = Titles()
         name = "IoT Hub Message Routing vs. Event Grid | M365.FM"
