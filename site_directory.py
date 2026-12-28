@@ -213,7 +213,7 @@ def build(g):
         _hm = MM.directory_hub_meta(lang, *(sum(i.get("type") == k for i in items) for k in ("expert", "company", "event"))) or (s["title"], s["intro"])   # en/de: Inhalt + Zahlen aus den Eintraegen
         write(f"{pfx2(lang)}directory/index.html", page(lang, _hm[0], _hm[1], canonical, body, alternates, hub_schema, xdefault=alternates.get("en") if alternates else None, og_type="website", extra_head=LCSS + DIR_CSS, noindex=not hub_indexable))
         if hub_indexable:
-            g["sitemap"].append((canonical, today, None))
+            g["sitemap"].append((canonical, today, alternates))
 
     groups, city_names = {}, {}
     for item in items:

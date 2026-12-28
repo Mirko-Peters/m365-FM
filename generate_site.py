@@ -2118,6 +2118,10 @@ def build(edition=None):
                                       "to": topdata.get("to") or topdata.get("week_end"), "languages": topfeed}, ensure_ascii=False, indent=1))
         print(len(topfeed), "Sprachen mit Top-Woche", topdata.get("week") or "")
 
+    # Public role descriptions participate in the language switch, search
+    # and sitemap. The private desks below stay outside those inventories.
+    ROLE.about_pages(dict(BASE=BASE, langs=COMM_LANGS, write=write, page=page, header=header,
+                          footer=footer, sitemap=sitemap))
     phase("Lernseiten, Updates, Top-Listen")
     # Sitemap-Index je Sprache und Typ (T1): sitemap-<sprache>-<typ>.xml mit echtem lastmod und x-default; Hubs (lastmod = Baudatum)
     # bekommen das juengste Datum ihrer Gruppe, der Index das juengste Datum je Datei. Grenzen je Datei: 45.000 URLs.
@@ -2278,11 +2282,6 @@ Mirko Peters, {BASE}/about/
           f'<div id="adm"><p class="mut">Lädt …</p></div>{_adm_css}'
           f'<script>window.M365ADM={{api:"{COMMUNITY_API}",base:"{BASE}"}}</script><script defer src="{BASE}/assets/admin.js"></script></main>{footer("de")}',
           noindex=True, og_type="website"))
-    # Rollen-Erklaerung (/rollen/) sowie Arbeitsseiten der Redaktion (/redaktion/) und Moderation (/moderation/): alle Sprachen, noindex fuer die Arbeitsseiten
-    for _l in COMM_LANGS:
-        _pf = ROLE.pfx_for(_l)
-        _rt = ROLE._t(_l)["title"]
-        write(f"{_pf}rollen/index.html", page(_l, f"{_rt} – M365.FM", _rt, ROLE.about_url(BASE, _l), f'{header(_l, "")}{ROLE.about_page_body(BASE, _l)}{footer(_l)}', og_type="website"))
     ROLE.desk_pages(dict(BASE=BASE, API=COMMUNITY_API, langs=COMM_LANGS, write=write, page=page, header=header, footer=footer))   # noindex, nicht in der Sitemap, ohne Daten im HTML
     import site_callback as CBK
     write("callback/index.html", CBK.page(COMMUNITY_API))   # Rueckleitung YouTube/Spreaker; Spreaker-Code wird sofort beim Worker getauscht (site_callback.py)

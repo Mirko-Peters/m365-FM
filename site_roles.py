@@ -132,10 +132,78 @@ def js_cfg(BASE, lang):
     return {"editor": t["editor"], "moderator": t["moderator"], "subject": SUBJ.get(lang) or SUBJ["en"], "url": about_url(BASE, lang)}
 
 
+# Public explanations are separate from the compact badge tooltips. The two
+# visible answers also supply the description in search and shared links.
+ABOUT_UPDATED = "2026-12-28"
+ABOUT = {
+    "en": ("The pencil next to a name identifies someone who reviews and improves articles.",
+           "The shield marks a moderator who keeps comments and replies respectful.",
+           "For a subject editor, the badge tooltip also lists the topics they cover."),
+    "de": ("Der Stift neben einem Namen zeigt, wer Beiträge prüft und verbessert.",
+           "Das Schild zeigt, wer in Kommentaren und Antworten auf einen respektvollen Ton achtet.",
+           "Bei Fachredakteuren nennt der Hinweis am Abzeichen auch die Themen, für die sie zuständig sind."),
+    "es": ("El lápiz junto al nombre indica quién revisa y mejora los artículos.",
+           "El escudo identifica a quien vela por el respeto en los comentarios y las respuestas.",
+           "Si el editor se especializa en un área, la información de la insignia muestra los temas que cubre."),
+    "fr": ("Le crayon à côté du nom indique qui relit et améliore les articles.",
+           "Le bouclier désigne la personne qui veille au respect dans les commentaires et les réponses.",
+           "Pour les spécialistes, l’infobulle du badge précise aussi les sujets dont ils s’occupent."),
+    "it": ("La matita accanto al nome indica chi rivede e migliora gli articoli.",
+           "Lo scudo identifica chi vigila sul rispetto reciproco nei commenti e nelle risposte.",
+           "Per chi cura un settore specifico, il suggerimento sul badge indica anche gli argomenti trattati."),
+    "pt": ("O lápis ao lado do nome indica quem revisa e melhora os artigos.",
+           "O escudo identifica quem zela pelo respeito nos comentários e nas respostas.",
+           "No caso de editores especializados, a dica do selo também mostra os temas pelos quais são responsáveis."),
+    "nl": ("Het potlood naast een naam laat zien wie artikelen nakijkt en verbetert.",
+           "Aan het schild herken je wie erop let dat reacties en antwoorden respectvol blijven.",
+           "Bij vakredacteuren vermeldt de uitleg bij de badge ook voor welke onderwerpen ze verantwoordelijk zijn."),
+    "pl": ("Ołówek przy nazwisku wskazuje osobę, która sprawdza i poprawia artykuły.",
+           "Tarcza oznacza osobę dbającą o wzajemny szacunek w komentarzach i odpowiedziach.",
+           "W przypadku redaktorów tematycznych podpowiedź przy odznace zawiera też listę ich tematów."),
+    "id": ("Ikon pensil di samping nama menunjukkan siapa yang meninjau dan memperbaiki artikel.",
+           "Ikon perisai menandai moderator yang menjaga kesantunan diskusi.",
+           "Untuk editor bidang tertentu, keterangan lencana juga mencantumkan topik yang mereka tangani."),
+    "ru": ("Карандаш рядом с именем указывает на того, кто проверяет и улучшает статьи.",
+           "Щитом отмечены те, кто следит за вежливостью в комментариях и ответах.",
+           "У профильных редакторов в подсказке значка также указаны темы, за которые они отвечают."),
+    "uk": ("Олівець біля імені вказує, хто перевіряє та вдосконалює статті.",
+           "Щитом позначено тих, хто дбає про взаємоповагу в коментарях і відповідях.",
+           "Для профільних редакторів у підказці до значка також зазначено теми, за які вони відповідають."),
+    "ar": ("يشير رمز القلم بجوار الاسم إلى من يراجع المقالات ويحسّنها.",
+           "يشير الدرع إلى من يحرص على الاحترام المتبادل في التعليقات والردود.",
+           "توضّح تلميحات شارات المحررين المتخصصين أيضًا الموضوعات التي يشرفون عليها."),
+    "he": ("סמל העיפרון ליד השם מציין מי בודק ומשפר את המאמרים.",
+           "סמל המגן מציין מי מקפיד על שיח מכבד בתגובות ובתשובות.",
+           "אצל עורכים המתמחים בתחום מסוים, ההסבר שמופיע על התג מציג גם את הנושאים שבאחריותם."),
+    "ja": ("名前の横にある鉛筆は、記事を確認し、改善する編集者の印です。",
+           "盾は、コメントや返信で互いを尊重したやり取りができるよう見守るモデレーターの印です。",
+           "専門分野を担当する編集者の場合は、バッジのツールチップに担当トピックも表示されます。"),
+    "ko": ("이름 옆의 연필은 글을 검토하고 다듬는 편집자를 나타냅니다.",
+           "방패는 댓글과 답변에서 서로 존중하는 대화가 이루어지도록 돕는 운영자를 나타냅니다.",
+           "특정 분야를 담당하는 편집자의 배지에 마우스를 올리면 담당 주제도 확인할 수 있습니다."),
+}
+
+
 def about_page_body(BASE, lang):
-    t = _t(lang)
-    sec = "".join(f'<section id="{r}"><h2>{ICON[r].replace("12", "20")} {NAME[r]}</h2><p>{esc(t[r])}.</p></section>' for r in ROLES)
-    return f'<main class="wrap" id="main" style="max-width:44em"><h1>{esc(t["title"])}</h1>{sec}</main>'
+    editor, moderator, scope = ABOUT.get(lang, ABOUT["en"])
+    sections = []
+    for role, detail in (("editor", editor), ("moderator", moderator)):
+        icon = ICON[role].replace('width="12" height="12"', 'width="20" height="20"')
+        more = f"<p>{esc(scope)}</p>" if role == "editor" else ""
+        sections.append(f'<section id="{role}"><h2>{icon} {NAME[role]}</h2><p>{esc(detail)}</p>{more}</section>')
+    return f'<main class="wrap" id="main" style="max-width:44em"><h1>{esc(_t(lang)["title"])}</h1>{"".join(sections)}</main>'
+
+
+def about_pages(g):
+    base = g["BASE"]
+    alts = {lang: about_url(base, lang) for lang in g["langs"] if lang in ABOUT}
+    for lang, url in alts.items():
+        desc = " ".join(ABOUT[lang][:2])
+        body = g["header"](lang, "") + about_page_body(base, lang) + g["footer"](lang)
+        g["write"](pfx_for(lang) + "rollen/index.html",
+                   g["page"](lang, _t(lang)["title"], desc, url, body, alts,
+                             xdefault=alts.get("en"), og_type="website"))
+        g["sitemap"].append((url, ABOUT_UPDATED, alts))
 
 
 # Arbeitsseiten der Redaktion (/redaktion/) und Moderation (/moderation/)

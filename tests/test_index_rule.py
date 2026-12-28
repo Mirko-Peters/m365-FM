@@ -321,6 +321,35 @@ class MemberProfileTests(unittest.TestCase):
 # ---------------------------------------------------------------- Verzeichnis, englische Folgen
 
 class DirectoryTests(unittest.TestCase):
+    def test_localized_information_pages_are_not_podcast_episodes(self):
+        import site_sitemaps
+        import site_search
+        for name in ("directory", "rollen"):
+            path = f"/de/{name}/"
+            lang, kind = site_sitemaps.classify(path, {"de"})
+            self.assertEqual((lang, kind), ("de", "pages"))
+            self.assertEqual(site_search._type(path, kind, set()), "page")
+        self.assertEqual(site_sitemaps.classify("/de/folge-1/", {"de"}), ("de", "episodes"))
+
+    def test_only_indexable_directory_alternates_enter_the_sitemap(self):
+        pages, sitemap = {}, []
+
+        def page(lang, title, desc, url, body, alternates, jsonld, **kw):
+            if kw.get("noindex"):
+                self.assertFalse(alternates)
+            else:
+                self.assertEqual(alternates[lang], url)
+                pages[url] = alternates
+            return body
+
+        items = [dict(name=f"Person {n}", type="expert", url=BASE + f"/community/u/p{n}/") for n in range(3)]
+        with patch.object(DIR, "fetch_directory", return_value=items):
+            DIR.build(dict(BASE=BASE, write=lambda *_: None, page=page, TODAY=TODAY, LANGS=DIR.COMM_LANGS,
+                           header=lambda *_: "", footer=lambda *_: "", footer_en=lambda: "", intros={}, sitemap=sitemap))
+        self.assertIn(BASE + "/directory/", pages)
+        self.assertEqual(set(pages[BASE + "/directory/"].values()), set(pages))
+        self.assertEqual({url: alts for url, _, alts in sitemap}, pages)
+
     ITEMS = [{"type": "expert"}]
 
     def test_long_own_text_indexes_a_place_page_with_few_entries(self):
