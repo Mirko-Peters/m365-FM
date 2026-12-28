@@ -13,6 +13,7 @@ with patch("site_fetch.fetch", return_value=None):
     import site_members
     import site_directory
     import site_legal
+    import site_search
 
 BASE = "https://www.m365.fm"
 API = "https://api-dub.m365.fm"
@@ -91,6 +92,21 @@ class ProviderTest(unittest.TestCase):
         self.assertIn("Microsoft 365",node["knowsAbout"])
         self.assertNotRegex(json.dumps(node),"confidential|private-token|secret@|domain_verified")
         self.assertNotIn("memberOf",node)
+
+    def test_company_search_terms_come_only_from_visible_offers(self):
+        url=BASE+"/community/c/muster/"
+        def indexed(company):
+            node=site_members.org_ld(BASE,company,{})
+            html=('<html lang="en"><title>Musterfirma</title>'
+                  '<script type="application/ld+json">'+json.dumps(node)+'</script></html>')
+            return site_search.extract(url, html, "en", "community")["keywords"]
+        terms = indexed(COMPANY)
+        self.assertIn("Microsoft 365",terms)
+        self.assertIn("Training",terms)
+        self.assertNotRegex(terms,"invented|draft|confidential|private-token|secret@")
+        for field in ("public", "claimed", "eid_ok"):
+            self.assertEqual(indexed({**COMPANY, field:False}), "")
+        self.assertEqual(indexed({**COMPANY,"provider":{"domain_verified":True}}), "")
 
     def test_no_proof_without_a_domain_and_no_unreleased_data(self):
         for name in ("public","claimed","eid_ok"):

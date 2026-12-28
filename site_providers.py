@@ -105,6 +105,11 @@ def public_ld(node, o, lang="en"):
     if not p:
         return
     ix = 0 if lang == "de" else 1
+    # Site search indexes keywords on the company's own Organization node.
+    # Use only the same published, localised labels shown in the public table.
+    tags = _labels(p, "products", ix) + _labels(p, "services", ix)
+    if tags:
+        node["keywords"] = list(dict.fromkeys(tags))
     if p.get("regions"):
         node["areaServed"] = p["regions"]
     if p.get("products"):
