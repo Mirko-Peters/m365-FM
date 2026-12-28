@@ -102,7 +102,9 @@ export async function dispatchPending(env, head, now) {
     { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
   if (env.CONTENT_DISPATCH_TOKEN) {
     const response = await fetch(DISPATCH, {
-      method: "POST", redirect: "error", signal: AbortSignal.timeout(10000),
+      // workerd supports "manual" and "follow". Never forward the bearer
+      // token to a redirect target. A 3xx fails the response.ok check below.
+      method: "POST", redirect: "manual", signal: AbortSignal.timeout(10000),
       headers: { Authorization: "Bearer " + env.CONTENT_DISPATCH_TOKEN, Accept: "application/vnd.github+json",
         "Content-Type": "application/json", "User-Agent": "M365.FM content release" },
       body: JSON.stringify({ ref: "main", inputs: { dry: "false" } }),

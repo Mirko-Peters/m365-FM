@@ -1742,6 +1742,7 @@ test("content release: nur sichtbare Änderungen, Aufträge zusammenfassen und b
     globalThis.fetch = async (url, opts) => {
       called++;
       assert.equal(url, "https://api.github.com/repos/Mirko-Peters/m365-FM/actions/workflows/content-release.yml/dispatches");
+      assert.equal(opts.redirect, "manual");
       assert.deepEqual(JSON.parse(opts.body), { ref: "main", inputs: { dry: "false" } });
       return new Response(null, { status: 204 });
     };
@@ -1762,6 +1763,8 @@ test("content release: nur sichtbare Änderungen, Aufträge zusammenfassen und b
     assert.equal(await contentTick(env, 1462), "acknowledged");
     raw.exec("UPDATE blog_posts SET status='pending'");
     assert.notEqual(pending(), first);
+    globalThis.fetch = async () => Response.redirect("https://example.test/moved", 307);
+    await assert.rejects(() => dispatchPending(env, head, 1499), /307/);
     globalThis.fetch = async () => new Response(null, { status: 503 });
     await assert.rejects(() => dispatchPending(env, head, 1500), /503/);
     const next = pending();
