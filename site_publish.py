@@ -247,6 +247,9 @@ class Edition:
         self.started = int(time.time())
         self.state = {"format": VERSION, "started": self.started}
         self.state["live_slugs"] = self.old.get("live_slugs", {})
+        # An unrelated release does not visit the directory renderer. Keep
+        # the last complete set until a directory pass replaces it.
+        self.state["directory_pages"] = self.old.get("directory_pages", {})
         self.inputs = {}
         self.changed = {}
         self.touched = set()
