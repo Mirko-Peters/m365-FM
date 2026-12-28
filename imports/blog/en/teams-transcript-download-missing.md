@@ -42,7 +42,7 @@ If there is no transcript at all, ask whether someone started transcription. A r
 
 For a recorded, non-channel meeting, the organizer can open **OneDrive** in Teams, choose **My files**, then **Recordings**, and find the recording. Under **More actions**, open **Manage access**. Review the permission attached to the person or link, including any download restriction.
 
-[Microsoft's transcript permission instructions](https://support.microsoft.com/teams/meetings/edit-or-delete-a-meeting-transcript-in-microsoft-teams) describe the options. Some depend on IT policy. For a channel recording, check the [channel's SharePoint storage and permissions](https://learn.microsoft.com/en-us/microsoftteams/tmr-meeting-recording-change) instead. For a transcript without a recording, begin in Recap.
+[Microsoft's transcript permission instructions](https://support.microsoft.com/teams/meetings/edit-or-delete-a-meeting-transcript-in-microsoft-teams) describe the options. Some depend on IT policy. For a channel recording, check the [channel's SharePoint storage and permissions](https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change) instead. For a transcript without a recording, begin in Recap.
 
 ## Ask for the access you actually need
 

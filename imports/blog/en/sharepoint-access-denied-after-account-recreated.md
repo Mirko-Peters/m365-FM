@@ -33,8 +33,8 @@ SharePoint keeps information about site users in a **UserInfo** list. Reusing th
 
 1. Ask the identity team to confirm whether the original account was restored or a different account was created. Verify the returning person's current responsibilities with the site owner.
 2. Collect the affected sign-in name and the original site URL. Use the site address instead of a document sharing link. For OneDrive, confirm the original address using the diagnostic information in OneDrive settings.
-3. As a SharePoint administrator, open [Microsoft's Site User ID Mismatch diagnostic instructions](https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sharing-and-permissions/fix-site-user-id-mismatch) and select **Run Tests**. Enter the account and original URL in the Microsoft 365 admin center.
-4. Review the finding and the proposed action. If there is no mismatch, continue with the [standard SharePoint access checks](https://learn.microsoft.com/en-us/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business).
+3. As a SharePoint administrator, open [Microsoft's Site User ID Mismatch diagnostic instructions](https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/fix-site-user-id-mismatch) and select **Run Tests**. Enter the account and original URL in the Microsoft 365 admin center.
+4. Review the finding and the proposed action. If there is no mismatch, continue with the [standard SharePoint access checks](https://learn.microsoft.com/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business).
 
 ## Decide what the proposed repair will affect
 

@@ -43,7 +43,7 @@ If the setup option is missing, your organization may restrict where you registe
 
 A useful ticket reads “I replaced my phone. My work account asks for approval on the old device. I cannot complete another verification method. Please check my registered methods and help me register the replacement.”
 
-Include the work address and whether the device was lost, stolen or wiped. Leave out passwords, one-time codes and QR codes. After verifying your identity, an authorized administrator can review the methods and, where enabled, issue a [Temporary Access Pass](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass) for registration.
+Include the work address and whether the device was lost, stolen or wiped. Leave out passwords, one-time codes and QR codes. After verifying your identity, an authorized administrator can review the methods and, where enabled, issue a [Temporary Access Pass](https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass) for registration.
 
 ## What a backup can recover
 

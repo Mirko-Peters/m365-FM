@@ -27,7 +27,7 @@ A project plan says the pilot starts on 2 April. The appendix says the date appl
 | The summary omits a specific section | Ask about that heading and compare the result with the original. |
 | The text is plausible but there is no reference near the end | Look up the relevant sentence yourself before using it. |
 
-Microsoft documents a minimum of **200 words for automatic summaries**. Whether that preview opens automatically also depends on the work license and storage in OneDrive or SharePoint. [Microsoft's Word guidance](https://support.microsoft.com/en-US/Word/copilot/create-a-summary-of-your-document-with-copilot-in-word) distinguishes the automatic preview from an on-demand request.
+Microsoft documents a minimum of **200 words for automatic summaries**. Whether that preview opens automatically also depends on the work license and storage in OneDrive or SharePoint. [Microsoft's Word guidance](https://support.microsoft.com/Word/copilot/create-a-summary-of-your-document-with-copilot-in-word) distinguishes the automatic preview from an on-demand request.
 
 ## A prompt for checking decisions
 
@@ -50,4 +50,4 @@ If Copilot cannot access the file at all, check [file access and search visibili
 
 Choose one known fact each from the beginning, middle and end. Ask for all three and record which claims you can verify. This small sample can reveal an omission. A decision with legal or financial consequences still warrants a complete review by the responsible person.
 
-[Microsoft's prompt guidance](https://support.microsoft.com/en-us/word/copilot/write-effective-prompts) explains how to specify the source and output. The episode [How to prompt Microsoft Copilot](https://www.m365.fm/show/episodes/microsoft-copilot-prompting-art-science-or-misdirection/) explores how the question shapes the answer.
+[Microsoft's prompt guidance](https://support.microsoft.com/word/copilot/write-effective-prompts) explains how to specify the source and output. The episode [How to prompt Microsoft Copilot](https://www.m365.fm/show/episodes/microsoft-copilot-prompting-art-science-or-misdirection/) explores how the question shapes the answer.

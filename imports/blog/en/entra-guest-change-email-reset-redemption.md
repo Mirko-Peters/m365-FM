@@ -33,7 +33,7 @@ A reset preserves access assignments. That is useful for continuity, and it is a
 
 Work in the resource tenant. Record the guest object ID, current sign-in address, approved groups and a representative application. Check for an existing guest with the proposed address. If two records might refer to different people, pause and resolve ownership with the project sponsor.
 
-The [Microsoft Entra instructions](https://learn.microsoft.com/en-us/entra/external-id/reset-redemption-status) list the required directory roles. For the portal procedure below, use an authorized User Administrator in the resource tenant.
+The [Microsoft Entra instructions](https://learn.microsoft.com/entra/external-id/reset-redemption-status) list the required directory roles. For the portal procedure below, use an authorized User Administrator in the resource tenant.
 
 ## Reset redemption for the existing guest
 
@@ -46,7 +46,7 @@ The [Microsoft Entra instructions](https://learn.microsoft.com/en-us/entra/exter
 
 Compare the guest's object ID with your record. Ask the guest to open the agreed app and one project resource. Check that the retained group memberships match the approved list. Record the outcome and review any unrelated access you found.
 
-If the invitation opens with the wrong identity, follow [Microsoft's explanation of B2B redemption](https://learn.microsoft.com/en-us/entra/external-id/redemption-experience). For an error after account selection, check [Conditional Access for external guests](https://www.m365.fm/community/u/mirko-p/blog/conditional-access-breaks-b2b-guest-access-troubleshooting/).
+If the invitation opens with the wrong identity, follow [Microsoft's explanation of B2B redemption](https://learn.microsoft.com/entra/external-id/redemption-experience). For an error after account selection, check [Conditional Access for external guests](https://www.m365.fm/community/u/mirko-p/blog/conditional-access-breaks-b2b-guest-access-troubleshooting/).
 
 ## Further listening
 

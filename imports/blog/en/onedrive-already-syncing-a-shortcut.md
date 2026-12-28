@@ -30,7 +30,7 @@ Before changing anything, save open documents. Check the latest edits on the Sha
 ## Find a shortcut you cannot see
 
 1. Sign in to OneDrive on the web with the account named in the error.
-2. In the search box, enter **ProgID:"AddToOneDrive.MountPoint"**. Microsoft documents this search in its [shortcut troubleshooting guide](https://support.microsoft.com/en-us/onedrive/onedrive-sync-app-error-unable-to-sync-shortcut).
+2. In the search box, enter **ProgID:"AddToOneDrive.MountPoint"**. Microsoft documents this search in its [shortcut troubleshooting guide](https://support.microsoft.com/onedrive/onedrive-sync-app-error-unable-to-sync-shortcut).
 3. Compare the results with the two folder paths in the warning. Open the source library separately so you can confirm which files should remain.
 
 ## Case 1. Both the parent and child have shortcuts
@@ -43,7 +43,7 @@ Check File Explorer after OneDrive has finished processing the change. Open a fi
 
 If you want the entire library, remove the conflicting shortcut from My files, wait for the change to sync and start **Sync** from the SharePoint library. If the shortcut is all you need, cancel the new library sync request.
 
-If the library is already synced, follow [Microsoft's steps to stop syncing a library](https://support.microsoft.com/en-us/office/stop-syncing-a-library-with-the-onedrive-for-work-or-school-app-a7e41f1f-3a98-4ca7-9443-f10250688330) before changing methods. A disconnected local folder can still contain files. Confirm the cloud copy before cleaning it up.
+If the library is already synced, follow [Microsoft's steps to stop syncing a library](https://support.microsoft.com/office/stop-syncing-a-library-with-the-onedrive-for-work-or-school-app-a7e41f1f-3a98-4ca7-9443-f10250688330) before changing methods. A disconnected local folder can still contain files. Confirm the cloud copy before cleaning it up.
 
 ## If OneDrive still reports a conflict
 
