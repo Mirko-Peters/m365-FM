@@ -61,6 +61,16 @@ def fetch_posts(api, selected=None):
     if selected is not None:
         selected.post_selection(items)
         items = [dict(p) for p in items]
+        # A full build scores imported articles from their HTML. The API only
+        # carries the original tags. Retain the published ranking when that
+        # HTML is deliberately omitted, so unrelated cards stay identical.
+        ranked = {(p["lang"], p["handle"], p["slug"]): p["topics"] for p in selected.old["posts"]
+                  if "topics" in p and not p.get("legacy")}
+        for p in items:
+            if p.get("has_html") and not selected.needs("blog", p["handle"] + "/" + p["slug"]):
+                key = (p["lang"], p["handle"], p["slug"])
+                if key in ranked:
+                    p["topics"] = list(ranked[key] or [])
     if any(p.get("has_html") for p in items):   # uebernommene Beitraege: HTML seitenweise nachladen
         html = {}
         wanted = list(dict.fromkeys(p["id"] for p in items if p.get("has_html") and

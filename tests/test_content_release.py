@@ -106,6 +106,24 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(edit.post_selection(rows), {"p1", "p2", "p3", "p4", "p6"})
         self.assertIn("de", edit.locales)
 
+    def test_partial_blog_fetch_keeps_scored_topics_only_for_untouched_articles(self):
+        import site_blog
+        rows = [dict(id=n, handle="mirko-p", slug=f"p{n}", lang="en", published=n,
+                     has_html=True, topics=["source"]) for n in range(1, 5)]
+        previous = [dict(p, topics=[f"scored-{p['id']}"]) for p in rows]
+        previous.append(dict(previous[0], lang="de", topics=["de"]))
+        edit = pub.Edition(self.state, dict(self.base, posts=previous))
+        edit.changed = {k: set() for k in ("packages", "translations", "lblog-edits", "blog")}
+        edit.primary_articles = {"mirko-p/p4"}
+        edit.articles = edit.primary_articles.copy()
+        bodies = [dict(id=n, html=f"<p>{n}</p>") for n in (3, 4)]
+        with patch.object(site_blog, "_fetch_json", side_effect=[{"items": rows}, {"items": bodies}]) as http:
+            posts = site_blog.fetch_posts("https://example.test", edit)
+        self.assertEqual(http.call_args.args[0], "https://example.test/api/blog/html?ids=3,4")
+        self.assertEqual([p["topics"] for p in posts], [["scored-1"], ["scored-2"], ["source"], ["source"]])
+        self.assertEqual([p.get("html") for p in posts], [None, None, "<p>3</p>", "<p>4</p>"])
+        self.assertEqual(rows[0]["topics"], ["source"])
+
     def test_cards_share_the_public_visibility_window_with_their_articles(self):
         state = dict(self.base, cards={})
         edit = pub.Edition(self.state, state)
