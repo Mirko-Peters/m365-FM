@@ -82,6 +82,8 @@ class ProviderBrowser(unittest.TestCase):
             self.posts.append((path,body))
             if q.headers.get("x-requested-with")!="m365":
                 self.issues.append("missing CSRF header")
+        elif q.method=="GET" and "x-requested-with" in q.headers:
+            self.issues.append("unnecessary preflight for read-only request")
         def respond(x,status=200):
             r.fulfill(status=status,content_type="application/json",body=json.dumps(x))
         if path=="/api/me":

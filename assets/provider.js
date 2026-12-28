@@ -122,8 +122,10 @@
   }
   async function api(endpoint,body) {
     const opts={credentials:"include",cache:"no-store",referrerPolicy:"no-referrer"};
-    if (body!==undefined) Object.assign(opts,{method:"POST",body:JSON.stringify(body),
-      headers:{"content-type":"application/json","x-requested-with":"m365"}});
+    if (body!==undefined) Object.assign(opts,{
+      method:"POST", headers:{"content-type":"application/json","x-requested-with":"m365"},
+      body:JSON.stringify(body)
+    });
     if (window.AbortSignal && AbortSignal.timeout) opts.signal=AbortSignal.timeout(25000);
     const response=await fetch(cfg.api+endpoint,opts);
     const payload=await response.json();
