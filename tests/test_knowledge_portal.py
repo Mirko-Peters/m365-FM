@@ -94,12 +94,15 @@ class PortalTest(unittest.TestCase):
                 p, = guides.enrich([dict(POST, slug=slug, lang=lang)])
                 self.assertEqual(p["title"], guide[lang]["title"])
                 self.assertEqual(p["summary"], guide[lang]["answer"])
+                self.assertGreaterEqual(len(guide[lang]["description"]), 100)
+                self.assertLessEqual(len(guide[lang]["description"]), 160)
                 self.assertEqual(p["_original_title"], POST["title"])
                 self.assertEqual(p["topics"][0], guide["topic"])
                 html, sources = guides.render(p, "<p>Body</p>", "", "", lambda key: BASE + "/entity/" + key + "/")
                 self.assertIn(guide["source"], unescape(html))
                 self.assertEqual(sources[0]["url"], guide["source"])
                 self.assertIn(guide[lang]["step"], unescape(html))
+                self.assertIn(f'<time datetime="{guides.REVIEW_DATE}">', html)
                 self.assertLess(html.index("guide-source"), html.index(guides.AD_BREAK))
 
     def test_follow_up_only_when_target_is_live_and_indexable_in_this_language(self):
@@ -115,8 +118,9 @@ class PortalTest(unittest.TestCase):
     def test_editorial_guide_packages_assemble_with_the_current_source(self):
         import site_content_blog as cb
         import translate_blog as tb
-        selected = {k for k, item in guides.ANSWERS.items() if item["en"].get("description")}
-        self.assertIn("onedrive-already-syncing-a-shortcut", selected)
+        selected = {"microsoft-authenticator-new-phone-without-old-phone", "onedrive-already-syncing-a-shortcut",
+                    "teams-transcript-download-missing", "sharepoint-access-denied-after-account-recreated",
+                    "copilot-word-summary-skips-sections", "entra-guest-change-email-reset-redemption"}
         posts = cb.tr_sources(slugs=selected)
         self.assertEqual({p["cp_slug"] for p in posts}, selected)
         translations = tb.load_lang("de", {p["slug"] for p in posts})

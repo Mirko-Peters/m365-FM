@@ -135,12 +135,16 @@ def render(p, body, notice, keypoints, topic_url):
     text = guide[lang]
     label, first = ("Kurzantwort", "Erster Schritt") if lang == "de" else ("Short answer", "First step")
     publisher = "Microsoft Learn" if "learn.microsoft.com/" in guide["source"] else "Microsoft Support"
+    reviewed = "Stand der Kurzantwort" if lang == "de" else "Answer last checked"
+    year, month, day = REVIEW_DATE.split("-")
+    shown = f"{day}.{month}.{year}" if lang == "de" else REVIEW_DATE
     href = escape(guide["source"])
     topic = guide["topic"]
     related = f'<a href="{escape(topic_url(topic))}">{_TOPICS[topic]}</a>' if topic_url(topic) else ""
     answer = (f'<section class="guide-answer"><h2>{label}</h2><p>{escape(text["answer"])}</p>'
               f'<h3>{first}</h3><p>{escape(text["step"])}</p>'
-              f'<p class="guide-source"><a href="{href}">{publisher} · {escape(text["label"])}</a>{related}</p></section>')
+              f'<p class="guide-source"><a href="{href}">{publisher} · {escape(text["label"])}</a>{related}'
+              f'<span>{reviewed} <time datetime="{REVIEW_DATE}">{shown}</time></span></p></section>')
     follow = ""
     if p.get("_next_guide"):
         slug = p["_next_guide"]

@@ -218,7 +218,7 @@ def page_body(lang, api, base, lang_names):
             "other": OTHER_LANG.get(lang, OTHER_LANG["en"])}
     return (f'<style>{CSS}</style><h1>{_h.escape(t[0])}</h1>'
             f'<form class="srch-f" role="search" method="get"><label class="sr-only" for="srch-q">{_h.escape(t[0])}</label>'
-            f'<input id="srch-q" type="search" name="q" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" enterkeyhint="search">'
+            f'<input id="srch-q" type="search" name="q" dir="auto" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" enterkeyhint="search">'
             f'<button class="btn main" type="submit">{_h.escape(t[2])}</button></form>'
             f'<div class="srch" id="srch" data-cfg="{_h.escape(json.dumps(data, ensure_ascii=False))}">'
             f'<details class="srch-panel" hidden><summary>{FILTER_LABELS.get(lang, "Filters")}</summary><div class="srch-fa"></div></details>'
