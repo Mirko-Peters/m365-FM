@@ -458,7 +458,13 @@ test("schema: Migrationen sind idempotent und enthalten jede zur Laufzeit angele
       inProviderCleanup = true;
       continue;
     }
+    if (/^CREATE TRIGGER IF NOT EXISTS provider_proof_removed AFTER DELETE ON org_provider_check\s+WHEN OLD\.confirmed_at>0 BEGIN\s+UPDATE orgs SET public=public WHERE id=OLD\.org_id AND public=1$/.test(s)) {
+      assert.equal(inProviderCleanup, false);
+      inProviderCleanup = "proof";
+      continue;
+    }
     if (inProviderCleanup) {
+      if (inProviderCleanup === "proof") assert.equal(s, "END", "proof removal only refreshes its own public profile");
       if (s === "END") inProviderCleanup = false;
       else assert.match(s, /^(?:DELETE FROM org_provider_check WHERE org_id=OLD\.id|DELETE FROM org_provider WHERE org_id=OLD\.id AND NEW\.unclaimed=1|UPDATE org_provider SET answers=NULL, published_eid='', published_at=0, revision=revision\+1 WHERE org_id=OLD\.org_id)$/);
       continue;
