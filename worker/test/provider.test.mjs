@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { handleProfiles, refreshProfilesExport } from "../src/profiles.js";
 import { providerInvitations } from "../src/provider_invites.js";
-import { directoryItems, handleDirectory } from "../src/directory.js";
+import { directoryItems, ensureDirectoryCols, handleDirectory } from "../src/directory.js";
 import { makeSession, sha256hex } from "../src/util.js";
 import worker from "../src/index.js";
 
@@ -466,6 +466,20 @@ test("preview returns the exact normalised publish values without creating a dra
   assert.deepEqual({...released.profile,...released.published},preview.values);
 });
 
+
+test("company search accepts names typed without accents and in decomposed form",async t=>{
+  const {env,raw}=setup(t);
+  await ensureDirectoryCols(env.DB);
+  raw.exec("UPDATE orgs SET name='Némoura'");
+  const results=q=>directoryItems(env,{type:"company",q});
+  for (const q of ["Némoura","nemoura","NE\u0301MOURA"]) {
+    assert.deepEqual((await results(q)).map(i=>i.name),["Némoura"]);
+  }
+  assert.deepEqual(await results("\u0301"),[]);
+  assert.deepEqual(await results("nemourax"),[]);
+  raw.exec("UPDATE orgs SET public=0");
+  assert.deepEqual(await results("nemoura"),[]);
+});
 
 test("public directory filters see released services and languages only, including after a draft, unlink and withdrawal",async t=>{
   const {env,get,post,raw}=setup(t);

@@ -23,12 +23,17 @@ export function directoryChoices(answers) {
 
 export function directoryMatches(item,query) {
   if (!query) return true;
-  const base=[item.name,item.headline,item.city,item.country,...item.topics,...item.programs].join(" ").toLocaleLowerCase();
+  // Keep the original display names. Also match unaccented typing and
+  // text pasted from keyboards that send a separate combining accent.
+  const fold=s=>s.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  query=fold(query).trim();
+  if (!query) return false;
+  const base=fold([item.name,item.headline,item.city,item.country,...item.topics,...item.programs].join(" "));
   if (base.includes(query)) return true;
   const p=item.provider;
   if (!p) return false;
   const terms=[base,p.regions];
   for (const k of Object.keys(fields)) for (const option of p[k]) terms.push(option,...fields[k].options[option]);
-  const corpus=terms.join(" ").toLocaleLowerCase();
+  const corpus=fold(terms.join(" "));
   return query.split(/\s+/).every(word=>corpus.includes(word));
 }
