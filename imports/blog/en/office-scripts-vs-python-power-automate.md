@@ -48,6 +48,8 @@ Office Scripts are TypeScript scripts that automate Excel workbooks and run in a
 | Main limits | 1,600 calls per user per day, 120-second timeout | Hosting plan limits and runtime retirements |
 | Best fit | Excel, table and file chores | Statistics, ML, heavy transforms |
 
+One caveat as of December 2026: Microsoft's connector reference labels both **Run script** actions as deprecated, without naming a replacement or an end date. Check which action your designer offers before you build a new flow.
+
 My recommendation: if the task touches an Excel workbook, start with Office Scripts and only move to Python when the logic needs libraries TypeScript can't give you.
 
 ## Can you run Python in Power Automate cloud flows?
