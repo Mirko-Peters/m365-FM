@@ -47,6 +47,8 @@ Der Minutenlauf der API startet `content-release.yml` auf `main`. Änderungen an
 
 `team-analytics.yml` legt `organic.md` im verschlüsselten Artefakt `team-analytics` ab. Google-Webklicks und Bing-Webklicks werden auf gleichen, vollständigen 28-Tage-Zeiträumen verglichen. Ziel nach 90 Tagen sind 25 Prozent mehr gemeinsame Suchklicks gegenüber den 28 Tagen vor dem Start. Google-KI-Impressionen, Zitate bei Bing und Copilot sowie tatsächliche Einstiege über Assistenten stehen getrennt. Fehlende Daten bleiben offen. Die KI-Berichte stammen aus `data/stats/ai_performance.json` und brauchen regelmäßige Aktualisierung aus den jeweiligen Konsolen.
 
+Die Seitenübersicht im Bericht trennt Deutsch und Englisch. Pro Themenbereich zählen die Themenseite und die in `data/guide_answers.json` aufgeführten Ratgeber. Google fragt diese URLs gezielt ab. Bei Bing fließen die Adressen aus dem verfügbaren Seitenexport ein. Fehlende Einträge bleiben offen.
+
 Der Site-Worker erkennt die Herkunft eines Einstiegs, ohne Prompt, Referrer oder Suchbegriff zu protokollieren. Bots und Vorabrufe sind ausgeschlossen, soweit die Anfrage sie erkennen lässt. Für die zusätzliche Auswertung im geschützten Arbeitsverzeichnis den entschlüsselten Datenordner und einen zeitlich passenden Workers-Logs-Export verwenden.
 
 ```sh

@@ -556,8 +556,10 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
         _ov = None  # The localized home title and description follow the visible search intent.
     tag_title = _ov["title"] if _ov else title
     title_text = seo_title(tag_title)
-    if _TITLES is not None and not noindex and canonical == _self:
-        title_text = _TITLES.choose(lang, canonical, title_text, body)
+    if _TITLES is not None and not noindex and (canonical == _self or "/show/episodes/" in _self):
+        # A localized show page can point to the dubbed recording as its
+        # canonical. It still needs its own browser title and registry key.
+        title_text = _TITLES.choose(lang, _self, title_text, body)
     desc = meta_desc(_ov["description"] if _ov else desc)   # T7: Beschreibung einheitlich begrenzt
     ogw, ogh = 1200, 630
     if canonical.endswith("404.html") or noindex:

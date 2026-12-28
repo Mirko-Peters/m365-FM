@@ -150,3 +150,15 @@ class PortalTest(unittest.TestCase):
             self.assertLessEqual(len(event), 70)
             self.assertIn("2027", event)
         self.assertEqual(len({t for l, t in titles.items.values()}), 4)
+
+    def test_dub_and_localized_show_keep_distinct_titles_after_partial_build(self):
+        registry = Titles()
+        name = "IoT Hub Message Routing vs. Event Grid | M365.FM"
+        dub = BASE + "/de/iot-hub-message-routing-vs-event-grid/"
+        show = BASE + "/de/show/episodes/iot-hub-message-routing/"
+        registry.choose("de", dub, name, "")
+        shown = registry.choose("de", show, name, "")
+        self.assertIn("Podcast", shown)
+        next_build = Titles(registry.items)
+        self.assertEqual(shown, next_build.choose("de", show, name, ""))
+        self.assertEqual(name, next_build.choose("de", dub, name, ""))

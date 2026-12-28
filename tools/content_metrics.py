@@ -3,18 +3,81 @@
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 import argparse
 import json
 import math
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 AI_FILE = ROOT / "data/stats/ai_performance.json"
+GUIDES = ROOT / "data/guide_answers.json"
+TOPICS = {"home": "Startseite", "entra-id": "Entra ID", "teams": "Teams", "sharepoint": "SharePoint",
+          "onedrive": "OneDrive", "copilot": "Copilot"}
 ASSISTANTS = {"chatgpt", "copilot", "gemini", "perplexity", "claude"}
 DAY = timedelta(days=1)
 
 
 def load(path):
     return json.loads(path.read_bytes()) if path.exists() else {}
+
+
+def focus_filter():
+    """Keep the Console query separate from the top pages, which omit small guides."""
+    slugs = [s for s in load(GUIDES) if re.fullmatch(r"[a-z0-9-]+", s)]
+    topics = "|".join(t for t in TOPICS if t != "home")
+    group = "(entity/(" + topics + ")/|community/u/mirko-p/blog/(" + "|".join(slugs) + ")/)?"
+    return r"^https://(www\.)?m365\.fm/(de/)?" + group + "$"
+
+
+def focus(rows):
+    """Roll up only the two home pages, five hubs and reviewed EN/DE guides."""
+    guides = load(GUIDES)
+    pattern = re.compile(focus_filter())
+    counts = {}
+    for row in rows:
+        page = row.get("page") or ""
+        if not pattern.fullmatch(page):
+            continue
+        path = urlsplit(page).path
+        lang = "de" if path.startswith("/de/") else "en"
+        slug = path.rstrip("/").rsplit("/", 1)[-1]
+        topic = "home" if path in ("/", "/de/") else guides[slug]["topic"] if "/blog/" in path else slug
+        key = topic + "/" + lang
+        values = counts.setdefault(key, {"clicks": 0, "impressions": 0})
+        for field in values:
+            values[field] += int(row.get(field) or 0)
+    return counts
+
+
+def focus_report(gsc, bing):
+    sources = [("Google", gsc.get("focus")), ("Bing", bing.get("focus"))]
+    if not any(data and data.get("current") for _, data in sources):
+        return []
+    lines = ["", "## Klicks auf die überarbeiteten Seiten", "",
+             "Je Thema zählen die Themenseite und die redaktionell überarbeiteten Artikel. "
+             "Ein Strich bedeutet, dass der Export keinen entsprechenden Wert enthält.", "",
+             "| Suche | Thema | Sprache | Vorher | Aktuell | Änderung | Impressionen | CTR |",
+             "|---|---|---|---:|---:|---:|---:|---:|"]
+    periods = []
+    for name, data in sources:
+        if not data or not data.get("current"):
+            continue
+        periods.append(f"{name} ab {data['start']} gegenüber den 28 Tagen ab {data['previous_start']}")
+        for topic, label in TOPICS.items():
+            for lang in ("de", "en"):
+                key = topic + "/" + lang
+                old = data["previous"].get(key, {}).get("clicks")
+                now = data["current"].get(key, {})
+                clicks, imps = now.get("clicks"), now.get("impressions")
+                if old is None and clicks is None:
+                    continue
+                diff = delta(old, clicks) if old is not None and clicks is not None else "–"
+                ctr = f"{100 * clicks / imps:.2f} %".replace(".", ",") if imps else "–"
+                values = [name, label, lang.upper(), old, clicks, diff, imps, ctr]
+                lines.append("| " + " | ".join("–" if v is None else str(v) for v in values) + " |")
+    lines += ["", " · ".join(periods) + ". Die Seitenübersicht verwendet die jüngsten 28 Tage im Export."]
+    return lines
 
 
 def delta(old, new):
@@ -105,6 +168,7 @@ def report(gsc, bing, ai, launch=None, logs=None, latencies=()):
         lines.extend(["", f"Start am {launch}. Ziel bis Tag 90 sind 25 % mehr Suchklicks gegenüber den 28 Tagen vor dem Start."])
     else:
         lines.extend(["", "Ohne bestätigten Starttermin beziehen sich die Werte auf die beiden letzten vollständigen Zeiträume."])
+    lines.extend(focus_report(gsc, bing))
     lines.extend(["", "## Aufrufe über KI-Assistenten", ""])
     if logs is None:
         lines.append("Es liegt kein Export der Website-Aufrufe vor.")

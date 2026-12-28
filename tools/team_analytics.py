@@ -85,6 +85,17 @@ def gsc(site=None):
             pages = [row(r, "page") for r in q(START, END, ["page"], 500)]
         except Exception:   # noqa: BLE001
             pages = []
+        targets = {}
+        if site == "sc-domain:m365.fm" or site.rstrip("/") in ("https://www.m365.fm", "https://m365.fm"):
+            from tools.content_metrics import focus, focus_filter
+            def targeted(start, end):
+                group = {"filters": [{"dimension": "page", "operator": "includingRegex", "expression": focus_filter()}]}
+                return focus(row(r, "page") for r in q(start, end, ["page"], 500, dimensionFilterGroups=[group]))
+            try:
+                targets = {"start": START.isoformat(), "previous_start": PREV_START.isoformat(),
+                           "current": targeted(START, END), "previous": targeted(PREV_START, PREV_END)}
+            except Exception:
+                pass  # The supplementary breakdown must not hide an otherwise valid export.
         quick = sorted([x for x in queries if 4 <= x["position"] <= 20 and x["impressions"] >= 100], key=lambda x: -x["impressions"])[:50]
         expect = {1: 25, 2: 15, 3: 10, 4: 7, 5: 5}
         ctr_gap = sorted([x for x in queries if x["position"] <= 5 and x["impressions"] >= 300 and x["ctr"] < expect.get(max(1, round(x["position"])), 5) / 2],
@@ -92,7 +103,7 @@ def gsc(site=None):
         return {"status": "ok", "site": site, "period": {"from": START.isoformat(), "to": END.isoformat()},
                 "totals": tot(cur), "previous": {**tot(prev), "from": PREV_START.isoformat(), "to": PREV_END.isoformat()},
                 "daily": [[r["keys"][0], int(r.get("clicks", 0)), int(r.get("impressions", 0))] for r in series],
-                "queries": queries[:300], "pages": pages[:200],
+                "queries": queries[:300], "pages": pages[:200], "focus": targets,
                 "countries": [row(r, "country") for r in q(START, END, ["country"], 30)],
                 "devices": [row(r, "device") for r in q(START, END, ["device"], 5)],
                 "quick_wins": quick, "ctr_gaps": ctr_gap}
@@ -172,27 +183,35 @@ def bing(site_url="https://m365.fm/"):
     try:
         q = lambda m: get_json(base + m + "?" + urllib.parse.urlencode({"siteUrl": site_url, "apikey": key})).get("d") or []
         rows = sorted((day(r.get("Date")), int(r.get("Clicks") or 0), int(r.get("Impressions") or 0)) for r in q("GetRankAndTrafficStats") if day(r.get("Date")))
-        since = TODAY - dt.timedelta(days=28)
+        since = START
         wk = {}
         for d, c, i in rows:
             if d >= TODAY - dt.timedelta(days=7 * 13):
                 k = (d - dt.timedelta(days=d.weekday())).isoformat(); a = wk.setdefault(k, [0, 0]); a[0] += c; a[1] += i
 
-        def agg(method, key_name):
+        def agg(method, key_name, start=START, end=END):
             a = {}
-            for r in q(method):
+            for r in (page_rows if method == "GetPageStats" else q(method)):
                 d = day(r.get("Date"))
-                if d and d >= since:
-                    x = a.setdefault(r.get(key_name, ""), [0, 0, 0.0, 0]); x[0] += int(r.get("Clicks") or 0); x[1] += int(r.get("Impressions") or 0)
+                if d and start <= d <= end:
+                    key_field = (r.get("Page") or r.get("Url") or r.get("Query")) if key_name == "Page" else r.get(key_name)
+                    x = a.setdefault(key_field, [0, 0, 0.0, 0]); x[0] += int(r.get("Clicks") or 0); x[1] += int(r.get("Impressions") or 0)
                     x[2] += float(r.get("AvgImpressionPosition") or 0); x[3] += 1
             return [{key_name.lower(): k, "clicks": v[0], "impressions": v[1], "position": round(v[2] / v[3], 1) if v[3] else None}
                     for k, v in sorted(a.items(), key=lambda kv: -kv[1][1]) if k]
 
-        return {"status": "ok", "site": site_url, "period": {"from": since.isoformat(), "to": TODAY.isoformat()},
-                "totals": {"clicks": sum(r[1] for r in rows if r[0] >= since), "impressions": sum(r[2] for r in rows if r[0] >= since)},
+        from tools.content_metrics import focus
+        page_rows = q("GetPageStats")
+        pages = agg("GetPageStats", "Page")
+        targets = {"start": START.isoformat(), "previous_start": PREV_START.isoformat(),
+                   "current": focus(pages), "previous": focus(agg("GetPageStats", "Page", PREV_START, PREV_END))}
+        return {"status": "ok", "site": site_url, "period": {"from": since.isoformat(), "to": END.isoformat()},
+                "totals": {"clicks": sum(r[1] for r in rows if since <= r[0] <= END),
+                           "impressions": sum(r[2] for r in rows if since <= r[0] <= END)},
                 "weekly": [[k, v[0], v[1]] for k, v in sorted(wk.items())],
                 "daily": [[d.isoformat(), c, i] for d, c, i in rows if END - dt.timedelta(days=179) <= d <= END],
-                "queries": agg("GetQueryStats", "Query")[:300], "pages": agg("GetPageStats", "Query")[:200],
+                "queries": agg("GetQueryStats", "Query")[:300],
+                "pages": [dict(row, query=row["page"]) for row in pages[:200]], "focus": targets,
                 "note": "AI Performance (Copilot-Zitate) hat keine API: data/stats/ai_performance.json (monatlich per Workflow ai-stats.yml)."}
     except Exception as e:   # noqa: BLE001
         return {"status": f"Abruf fehlgeschlagen ({err(e)})"}
