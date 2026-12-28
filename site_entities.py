@@ -1112,7 +1112,7 @@ def build(g, wiki_links, experts_by_ent, ep_find):
             if _spr:   # T37 Sponsor: alle Links auf die Website des Sponsors als bezahlt kennzeichnen
                 b = SPM.mark(b, _spr, "entity")
             node = ent_ld(BASE, e, lang, gl_ids, person_aka, inv)
-            _qld = SQ.ld(BASE, e["id"], lang, _qurl) if e["type"] == "person" else []
+            _qld = SQ.ld(BASE, e["id"], lang, _qurl, ENTS) if e["type"] == "person" else []
             if arturls:
                 node["subjectOf"] = (node.get("subjectOf") or []) + [{"@id": x + "#post"} for x in arturls[:20]]   # Artikel ueber diese Entitaet (Gegenrichtung zu BlogPosting.about)
             if MEN.for_entity(e["id"]):   # Belege: Erwaehnungen in fremden Medien (z. B. Microsoft Tech Community)

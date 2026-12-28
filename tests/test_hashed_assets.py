@@ -131,6 +131,20 @@ class BuildOutput(unittest.TestCase):
         a, b = (self.tmp / "docs" / u.lstrip("/")).read_bytes(), (self.tmp / "r2out" / u.lstrip("/")).read_bytes()
         self.assertEqual(a, b); self.assertEqual(u, "/assets/site." + hashlib.sha1(a).hexdigest()[:10] + ".css", "Name = Hash des Inhalts (wie vor dem 27.11.)")
 
+    def test_article_and_audio_styles_are_shared_by_the_versioned_site_sheet(self):
+        G = self.G
+        own = "<style>.sample{font-size:2rem}</style>"
+        body = "<main><h1>T</h1>" + "".join(G.component_styles()) + own + "</main><footer></footer>"
+        with patch.object(G, "SW_REG", []), patch.object(G, "OGLIST", []):
+            page = G.page("en", "Title", "Summary", G.BASE + "/x/", body, extra_head=G.LRN.LCSS)
+        self.assertIn(own, page)
+        for fragment in G.component_styles():
+            self.assertNotIn(fragment, page)
+            self.assertEqual(G._CSSF["css"].count(fragment.removeprefix("<style>").removesuffix("</style>")), 1)
+        self.assertNotIn("<style>" + G.FXCSS + "</style>", page)
+        self.assertIn(G.FXCSS, G._CSSF["css"])
+        self.assertNotIn("<style>", G._CSSF["css"])
+
     def test_preload_sources_before_jsonld(self):
         """Site-Worker (withPreload) liest den Kopf bis </head>, hoechstens 64 KiB; reicht der Kopf weiter (grosses JSON-LD), zaehlt das Gelesene.
         Das klappt, weil Stylesheet (data-sbar) und LCP-Bild-Preload vor dem JSON-LD stehen und frueh im Dokument."""

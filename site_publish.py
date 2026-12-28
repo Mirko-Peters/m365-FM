@@ -662,10 +662,13 @@ class Edition:
         import site_sitemaps
         self.check_sources()
         removed = {path for path, (owner, _) in self.old["outputs"].items() if owner in self.touched and path not in self.writes}
-        keep = [r for r in self.old["sitemap"] if rel_of(r[0]) not in removed and not self.is_rendered(r[0])]
-        # Retain peers for automatic hreflang, including unchanged translations.
-        known = {(lang, url) for url, _, alts in keep for lang, url in (alts or {}).items()
-                 if rel_of(url) not in removed and not self.is_rendered(url)}
+        replaced = removed | self.writes.keys()
+        keep = [r for r in self.old["sitemap"] if rel_of(r[0]) not in replaced]
+        # A language group repeats the same set of peers up to 15 times.
+        # Resolve each distinct peer once, including unchanged translations.
+        peers = {pair for _, _, alts in keep if alts for pair in alts.items()}
+        known = {(lang, url) for lang, url in peers if rel_of(url) not in replaced}
+        del peers
         n = len(switches)
         switches.extend((lg, u, False, True, None, None) for lg, u in known)
         try:
@@ -723,9 +726,10 @@ class Edition:
 
         retired.update(url_of(self.base, rel) for rel in self.dropped if extra_entity(rel, old_ent_langs))
         for u, _, alts in self.state["sitemap"]:
-            if not u.startswith(self.base + "/") or rel_of(u) in self.dropped:
+            path = rel_of(u)
+            if not u.startswith(self.base + "/") or path in self.dropped:
                 raise ValueError(f"Ungültige Sitemap-Adresse {u}")
-            if self.is_rendered(u):
+            if path in self.writes:
                 for v in (alts or {}).values():
                     if v.startswith(self.base + "/") and rel_of(v) not in present:
                         raise ValueError(f"Sprachziel fehlt {v}")

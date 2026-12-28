@@ -148,7 +148,8 @@ def iso(ts):
 def modified(post):
     """Redaktionsarbeit vor der Veröffentlichung ist keine spätere Aktualisierung."""
     changed = iso(max(post["published"], post.get("updated") or 0))
-    return max(changed, GUIDES.REVIEW_DATE) if GUIDES.entry(post) else changed
+    guide = GUIDES.entry(post)
+    return max(changed, guide[post["lang"]]["reviewed"]) if guide else changed
 
 
 VOTEJS = ('(function(){var A="%API%",H="%H%",bs=[].slice.call(document.querySelectorAll(".bl-vote"));if(!bs.length)return;'

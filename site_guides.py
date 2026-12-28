@@ -8,7 +8,6 @@ from site_i18n import pfx
 from site_titles import fill_missing
 
 ANSWERS = json.loads((Path(__file__).parent / "data/guide_answers.json").read_text("utf-8"))
-REVIEW_DATE = "2026-12-28"
 AD_BREAK = "<!--guide-ad-break-->"
 _TITLES = {"en": "On this page", "de": "Auf dieser Seite", "es": "En esta página", "fr": "Sur cette page",
            "it": "In questa pagina", "pt": "Nesta página", "nl": "Op deze pagina", "pl": "Na tej stronie",
@@ -44,7 +43,7 @@ def export(base, posts, is_public):
             continue
         copy = guide[lang]
         items.append({"lang": lang, "topic": guide["topic"], "title": copy["title"], "url": url,
-                      "answer": copy["answer"], "firstStep": copy["step"], "reviewed": REVIEW_DATE,
+                      "answer": copy["answer"], "firstStep": copy["step"], "reviewed": copy["reviewed"],
                       "source": {"title": copy["label"], "url": guide["source"]}})
     items.sort(key=lambda row: (row["lang"], row["topic"], row["url"]))
     return {"publisher": "M365.FM", "count": len(items), "guides": items}
@@ -156,15 +155,16 @@ def render(p, body, notice, keypoints, topic_url):
     label, first = ("Kurzantwort", "Erster Schritt") if lang == "de" else ("Short answer", "First step")
     publisher = "Microsoft Learn" if "learn.microsoft.com/" in guide["source"] else "Microsoft Support"
     reviewed = "Stand der Kurzantwort" if lang == "de" else "Answer last checked"
-    year, month, day = REVIEW_DATE.split("-")
-    shown = f"{day}.{month}.{year}" if lang == "de" else REVIEW_DATE
+    checked = text["reviewed"]
+    year, month, day = checked.split("-")
+    shown = f"{day}.{month}.{year}" if lang == "de" else checked
     href = escape(guide["source"])
     topic = guide["topic"]
     related = f'<a href="{escape(topic_url(topic))}">{_TOPICS[topic]}</a>' if topic_url(topic) else ""
     answer = (f'<section class="guide-answer"><h2>{label}</h2><p>{escape(text["answer"])}</p>'
               f'<h3>{first}</h3><p>{escape(text["step"])}</p>'
               f'<p class="guide-source"><a href="{href}">{publisher} · {escape(text["label"])}</a>{related}'
-              f'<span>{reviewed} <time datetime="{REVIEW_DATE}">{shown}</time></span></p></section>')
+              f'<span>{reviewed} <time datetime="{checked}">{shown}</time></span></p></section>')
     follow = ""
     if p.get("_next_guide"):
         slug = p["_next_guide"]

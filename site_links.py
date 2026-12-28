@@ -297,6 +297,7 @@ def rewrite_html(html, res, stats=None, page=""):
         if not href or href[3] not in unavailable:
             return m[0]
         if isinstance(stats, Stats):
+            stats.deferred_count += 1
             stats.deferred.setdefault(article_path(href[3]), set()).add(page)
         return m[2]  # Inline-Auszeichnungen im Linktext behalten
     return _ANCHOR.sub(defer, html)
@@ -385,6 +386,7 @@ class Stats:
         self.examples = {}   # status -> {alt: ziel}
         self.unfixed = {}   # status -> {href: [seiten]}
         self.deferred = {}  # fehlendes Artikelziel -> bei Veröffentlichung erneut rendern
+        self.deferred_count = 0
         self.linked = {}    # bei Rückzug auch verweisende Beiträge aktualisieren
 
     def add(self, page, href, st, tgt):
@@ -403,7 +405,7 @@ class Stats:
     def summary(self):
         return (f"Interne Links ohne Umweg: {self.n['redirect'] + self.n['soft']} umgeschrieben in {len(self.pages)} Seiten "
                 f"({self.n['soft']} davon nur auf eine Uebersicht) | Ziel fehlt im Bau: {self.n['missing']} | Schleife/zu lange Kette: {self.n['loop'] + self.n['long']} "
-                f"| kaputt (404, keine Weiterleitung): {self.n['broken']}")
+                f"| 404 im Ausgangstext: {self.n['broken']} | Artikelverweise bis zur Freigabe als Text: {self.deferred_count}")
 
     def report(self):
         top = sorted(self.pages.items(), key=lambda x: -x[1])
@@ -412,7 +414,7 @@ class Stats:
             a = sec.setdefault(section(p), [0, 0]); a[0] += 1; a[1] += n
         return {"counts": self.n, "pages_fixed": len(self.pages), "by_section": dict(sorted(sec.items(), key=lambda x: -x[1][1])),
                 "top_pages": top[:300], "examples": self.examples, "unfixed": self.unfixed,
-                "deferred_articles": {k: sorted(v) for k, v in self.deferred.items()},
+                "deferred_count": self.deferred_count, "deferred_articles": {k: sorted(v) for k, v in self.deferred.items()},
                 "linked_articles": {k: sorted(v) for k, v in self.linked.items()}}
 
 

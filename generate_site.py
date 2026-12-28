@@ -475,7 +475,7 @@ def _mini_css(name):
     return re.sub(r"/\*.*?\*/|\s*([{};:,])\s*", lambda m: m.group(1) or "", (ROOT / "assets" / name).read_text(encoding="utf-8"), flags=re.S).strip()
 
 
-FXCSS = _mini_css("fx.css")   # kleines CSS inline statt eigener Anfrage (Ladezeit)
+FXCSS = _mini_css("fx.css")
 # Barrierefreiheits-Regeln stehen im gehashten site.css statt in einer eigenen Datei: vorher lag a11y.css als zweites renderblockierendes
 # Stylesheet am Anfang von <body> (eigene Anfrage, nur 1 h Cache). assets/a11y.css bleibt fuer noch gecachte alte Seiten liegen.
 A11Y_CSS = _mini_css("a11y.css")
@@ -591,6 +591,10 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
     body = ADS.inject(BASE, body, lang, canonical, noindex)
     if 'id="main"' in body:
         body = f'<a class="skip" href="#main">{esc(SKIP_T.get(lang, SKIP_T["en"]))}</a>' + body
+    # These component helpers are also used as standalone fragments. Only
+    # remove their exact, bundled style blocks inside a complete site page.
+    extra_head = extra_head.replace(LRN.LCSS, "")
+    body = without_component_styles(body)
     return f"""<!doctype html>
 <html lang="{hl}" dir="{d}">
 <head>
@@ -605,7 +609,7 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
 <meta property="og:image" content="{ogimg}"><meta property="og:image:width" content="{ogw}"><meta property="og:image:height" content="{ogh}"><meta property="og:image:alt" content="{esc(bare_title(title))}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(bare_title(title))}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{ogimg}">
 {font_preloads()}{SBR.con_preload(body)}
-{extra_head}{ADS.head(BASE, body, canonical, noindex)}{css_link()}<style>{FXCSS}</style>{A11Y_EARLY}
+{extra_head}{ADS.head(BASE, body, canonical, noindex)}{css_link()}{A11Y_EARLY}
 {ld}</head>
 <body>
 {ext_links(body)}
@@ -621,12 +625,27 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
 _CSSF = {}
 
 
+def component_styles():
+    return (LRN.LCSS, LRN.WCSS, LST.CSS_CARD, LST.CSS_FOLLOW)
+
+
+def without_component_styles(body):
+    if "<style>" in body:
+        for style in component_styles():
+            body = body.replace(style, "")
+    return body
+
+
 def css_link():
     """Das gesamte Stylesheet liegt einmal als Datei mit Inhalts-Hash unter /assets/ (statt ~33 KB inline in jeder Seite): kleinere Seiten, Browser- und CDN-Cache."""
     # Name site.<sha1[:10]>.css wie bisher, seit 27.11.2026 ueber site_assets: auch in r2out/ (r2out-Seiten gehen vor dem Deploy live, das neue
     # Stylesheet war bis zum Deploy nur ueber GitHub Pages erreichbar). data-sbar: der Site-Worker setzt daraus den Preload-Link-Header (Early Hints).
     if "css" not in _CSSF:
         css = SBAR_CSS + "\n" + CSS + (ADS.CSS if ADS.css_needed(BASE) else "") + "\n" + FORMS_CSS + "\n" + A11Y_CSS + "\n" + ROLE.CSS + "\n" + _mini_css("portal.css") + "\n"
+        # Preserve the cascade. Learn styles preceded the main sheet and
+        # article and podcast controls followed it. No extra HTTP request.
+        learn, *content = [s.removeprefix("<style>").removesuffix("</style>") for s in component_styles()]
+        css = "\n".join((learn, css, FXCSS, *content))
         _CSSF["css"] = PORTAL.cdn_css(css) if os.getenv("PORTAL_R2") == "1" else css
     return f'<link rel="stylesheet" href="{BASE}{SA.put("site.css", _CSSF["css"])}" data-sbar>'
 

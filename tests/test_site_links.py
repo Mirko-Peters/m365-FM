@@ -119,6 +119,7 @@ class RenderTest(unittest.TestCase):
             SL.fix_tree([docs, r2], res, st)
             self.assertEqual(page.read_text(), "<strong>Metadaten</strong>" + original.split("</a>", 1)[1])
             self.assertEqual(st.report()["deferred_articles"], {path: ["/"]})
+            self.assertEqual(st.report()["deferred_count"], 1)
             self.assertEqual(SL.verify_tree([docs, r2], res)[1], [])
             target = r2 / path.strip("/")
             target.mkdir(parents=True)

@@ -1,4 +1,5 @@
 from html import escape, unescape
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -21,6 +22,35 @@ POST = dict(handle="mirko-p", title="Original headline", slug=SLUG, lang="de", t
 
 
 class PortalTest(unittest.TestCase):
+    def test_quote_topics_require_a_published_entity_on_both_pages(self):
+        import site_quotes
+        quote = dict(person="mirko-peters", lang="en", text="A public quotation.", about=["teams", "retired"], id="a")
+        rows = [quote, dict(quote, id="b", about=["retired"])]
+        ents = {"teams": {}, "mirko-peters": {"name": "Mirko Peters"}}
+        with patch.object(site_quotes, "for_episode", return_value=rows), patch.object(site_quotes, "for_person", return_value=rows):
+            body, episode = site_quotes.episode_block("123", "en", BASE, ents)
+            person = site_quotes.ld(BASE, "mirko-peters", "en", lambda q: (BASE + "/show/episodes/title/", "Title"), ents)
+        self.assertIn(quote["text"], body)
+        for nodes in (person, episode):
+            self.assertEqual(nodes[0]["about"], [{"@id": BASE + "/entity/teams/#entity"}])
+            self.assertNotIn("about", nodes[1])
+            self.assertEqual(nodes[1]["text"], quote["text"])
+        self.assertEqual(person[0]["isPartOf"]["@id"], BASE + "/show/episodes/title/#episode")
+
+    def test_a_review_only_changes_the_date_of_the_selected_language(self):
+        import site_blog
+        de = dict(POST, published=1609459200, updated=1609459200)
+        en = dict(de, lang="en", tr_of=None)
+        guide = guides.ANSWERS[SLUG]
+        with patch.dict(guide["de"], reviewed="2026-03-15"), patch.dict(guide["en"], reviewed="2025-02-01"):
+            self.assertEqual(site_blog.modified(de), "2026-03-15")
+            self.assertEqual(site_blog.modified(en), "2025-02-01")
+            self.assertEqual(site_blog.modified(dict(en, published=1798416000)), "2026-12-28")
+            rows = guides.export(BASE, [de, en], lambda _: True)["guides"]
+            self.assertEqual([(r["lang"], r["reviewed"]) for r in rows], [("de", "2026-03-15"), ("en", "2025-02-01")])
+            body, _ = guides.render(de, "", "", "", lambda _: None)
+            self.assertIn('datetime="2026-03-15">15.03.2026', body)
+
     def test_citation_feed_only_contains_public_answers_and_matches_visible_copy(self):
         english = dict(POST, lang="en", tr_of=None)
         other = dict(POST, handle="other")
@@ -167,7 +197,8 @@ class PortalTest(unittest.TestCase):
                 self.assertIn(guide["source"], unescape(html))
                 self.assertEqual(sources[0]["url"], guide["source"])
                 self.assertIn(guide[lang]["step"], unescape(html))
-                self.assertIn(f'<time datetime="{guides.REVIEW_DATE}">', html)
+                reviewed = date.fromisoformat(guide[lang]["reviewed"])
+                self.assertIn(f'<time datetime="{reviewed.isoformat()}">', html)
                 self.assertLess(html.index("guide-source"), html.index(guides.AD_BREAK))
 
     def test_follow_up_only_when_target_is_live_and_indexable_in_this_language(self):
