@@ -106,8 +106,10 @@ export async function providerInvitations(env,request,user,J,asToken=false) {
   // anyone into a redirect, a missing route or a login that isn't published.
   for (const target of new Set(selected.map(g=>g.mail.url))) {
     try {
-      const r=await fetch(target,{redirect:"error",cache:"no-store"});
-      if (!r.ok || !(await r.text()).includes('id="provider-portal"')) return reply({error:"portal_offline"},409);
+      // workerd supports only "manual" and "follow". Check the original
+      // response so a redirect can never count as a working sign-in page.
+      const r=await fetch(target,{redirect:"manual",cache:"no-store"});
+      if (r.status!==200 || !(await r.text()).includes('id="provider-portal"')) return reply({error:"portal_offline"},409);
     } catch { return reply({error:"portal_offline"},409); }
   }
   const result={sent:0,companies:0,skipped:0,unconfirmed:0};

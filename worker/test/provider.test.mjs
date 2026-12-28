@@ -338,10 +338,12 @@ function invitations(t) {
   const action=(body,user=admin,token=false)=>providerInvitations(env,
     new Request("https://api.test/api/admin/provider-invitations",body?{method:"POST",body:JSON.stringify(body)}:{}),
     user,(v,status=200,headers)=>({status,headers,...v}),token);
-  const site=(ok=true)=>{globalThis.fetch=async (url,opts)=>{
+  const site=(ok=true,status=200)=>{globalThis.fetch=async (url,opts)=>{
     assert.match(url,/^https:\/\/site\.test\/(de\/anbieter|providers)\/$/);
-    assert.equal(opts.redirect,"error");
-    return new Response(ok?'<div id="provider-portal"></div>':"<html>not online</html>");
+    assert.equal(opts.redirect,"manual");
+    assert.equal(opts.cache,"no-store");
+    return new Response(ok?'<div id="provider-portal"></div>':"<html>not online</html>",
+      {status,headers:status===302?{Location:"https://site.test/moved/"}:{}});
   };};
   site();
   return {raw,env,mails,action,site,admin};
@@ -388,6 +390,8 @@ test("invitations fail closed when the portal is unavailable, an owner opts out,
   const {raw,env,mails,action,site}=invitations(t);
   const selection=choose(await action());
   site(false);
+  assert.equal((await action(selection)).error,"portal_offline");
+  site(true,302);
   assert.equal((await action(selection)).error,"portal_offline");
   site();
   raw.exec("INSERT INTO mail_prefs(user_id,kind,on_) VALUES(1,'provider_invite',0)");
