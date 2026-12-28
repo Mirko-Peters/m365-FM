@@ -306,7 +306,9 @@ def build(g, posts, people, api):
             curated = GUIDES.entry(p)
             page_title = p["title"] if curated else f'{p["title"]} – {a["name"]} | M365.FM'
             description = p.get("summary") or ""
-            if not curated:
+            if curated:
+                description = curated[lang].get("description") or description
+            else:
                 description = description[:155]
             (g.get("write_r2") if (p.get("tr_of") and g.get("write_r2")) else write)(f"{pfx2(lang)}community/u/{p['handle']}/blog/{p['slug']}/index.html", page(lang, page_title, description, u, b, _alt, ld, xdefault=(_alt or {}).get("en"), og_type="article", extra_head=LCSS, noindex=noidx, og_of=_og, **_igkw, side=(g["side"](lang, p["title"] + " " + (p.get("summary") or ""), ids=topics, topics_h=LC.plain(lang, "side.post") if topics else "", key=f"blog:{p['handle']}/{p['slug']}") if g.get("side") else "")))   # Sprachfassungen liegen im R2-Bucket
             if not noidx:

@@ -24,6 +24,8 @@ Fehlt der Dispatch-Zugang, kann `CONTENT_POLL=1` den R2-Eintrag alle fünf Minut
 
 Der Minutenlauf der API startet `content-release.yml` auf `main`. Änderungen an Inhaltsdateien starten ihn über `push` oder nach erfolgreichen Import- und Übersetzungs-Workflows. Letzteres ist für Commits mit `GITHUB_TOKEN` wichtig. Ein neuer Inhaltslieferant braucht einen passenden Auslöser und eine Zuordnung in `site_publish.py`.
 
+Der Teilbau und der vollständige Bau verwenden für Medien einen festen UTC-Stichtag. Der Worker prüft die nächste hinterlegte Freigabezeit im Minutenlauf. Öffentlich angekündigte Streams behalten ihre Terminseite. Aufzeichnungen erscheinen erst, wenn sie verfügbar sind. Der Wochenbau übernimmt bereits veröffentlichte Feed-Einträge aus dem privaten Ausgangsstand, solange der reguläre Import sie noch nicht erfasst hat. Eine neuere redaktionelle Fassung hat Vorrang.
+
 ## Was wird umgeschaltet?
 
 - Der Generator vergleicht die Quellen mit dem zuletzt **veröffentlichten** Stand. Jeder erzeugte Pfad gehört zu einem definierten Bereich. Nur ein vollständig neu erzeugter Bereich darf frühere Pfade zurückziehen. Betroffene Listen, Nachbarn, Sprachverweise, Autoren- und Themenseiten, Feeds sowie die maschinenlesbaren Verzeichnisse werden mitgeführt.

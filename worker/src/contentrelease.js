@@ -76,7 +76,7 @@ async function markArrival(env, now, key, fields) {
   if (signature === await read(env.DB, key)) return;
   await env.DB.batch([
     env.DB.prepare("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(key, signature),
-    env.DB.prepare("INSERT INTO meta(k,v) VALUES('edition_pending',?||':'||lower(hex(randomblob(12)))) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(now),
+    env.DB.prepare("INSERT INTO meta(k,v) VALUES('edition_pending',?||':'||lower(hex(randomblob(12)))) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(String(Math.floor(now))),
   ]);
 }
 
@@ -121,6 +121,8 @@ export async function contentTick(env, now = Math.floor(Date.now() / 1000)) {
   // feed must never prevent an unrelated withdrawal or block search updates.
   const tasks = await Promise.allSettled([
     importPackages(env, now), importEditionSearch(env, head),
+    Number.isSafeInteger(head.watch?.nextDue) && head.watch.nextDue <= now
+      ? markArrival(env, head.watch.nextDue, "edition_due", [head.watch.nextDue]) : null,
     env.CONTENT_FEED === "1" ? watchFeeds(env, head, now) : null,
   ]);
   const result = await dispatchPending(env, head, now);

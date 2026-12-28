@@ -82,6 +82,55 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(self.store.head(), before)
         self.assertTrue(all(path.startswith(release.PREFIX) for path in self.store.client.items))
 
+    def test_weekly_recovers_approved_feed_entries_that_the_regular_sync_missed(self):
+        release_feeds.save(self.root / "config.json", {"show_map": {"en": 1234}})
+        release_feeds.save(self.root / "data/live.json", {"channel": "UC" + "k" * 22, "streams": []})
+        path = self.root / "arrivals.gz"
+        release.save_arrivals(self.store, {"previous": {}}, path)
+        self.assertEqual(release_feeds.restore(path, self.root), {})
+        episode = dict(title="New recording", spreaker_id="12345678", pub="Mon, 28 Dec 2026 10:00:00 GMT")
+        notes = {"en": {"12345678": {"id": 12345678, "markup": "Released notes"}}}
+        video = {"id": "abcdefghijk", "title": "New video", "published": "2026-12-27T09:00:00"}
+        pub.write_state(self.state, dict(self.base, feed_inputs={"main": {"12345678": episode}, "notes": notes},
+                                         live_inputs={"abcdefghijk": {"base": None, "row": video}},
+                                         live_slugs={"abcdefghijk": "abcdefghijk-new-video"},
+                                         inputs={"main": {"original-slug": ["hash", "12345678", []]}}))
+        release.stage_delta(self.store, release.reserve(self.store), self.delta("weekly"))
+        release.save_arrivals(self.store, release.reserve(self.store), path)
+        with patch("urllib.request.urlopen", side_effect=AssertionError("no second feed request")):
+            kept = release_feeds.restore(path, self.root)
+        self.assertEqual(kept["feed_inputs"]["main"]["12345678"], episode)
+        self.assertEqual(kept["live_inputs"]["abcdefghijk"]["row"]["title"], "New video")
+        self.assertEqual(kept["live_slugs"]["abcdefghijk"], "abcdefghijk-new-video")
+        self.assertEqual(release_feeds.read(self.root / "data/episode_slugs.json"), {"12345678": "original-slug"})
+        # A regular sync has now caught up. Its fields take precedence.
+        release_feeds.save(self.root / "data/en_episodes.json", {"a": dict(episode, title="Reviewed")})
+        self.assertFalse(release_feeds.restore(path, self.root)["feed_inputs"]["main"])
+        self.assertEqual(release_feeds.read(self.root / "data/en_episodes.json")["a"]["title"], "Reviewed")
+
+    def test_staged_episode_and_recording_wait_for_their_utc_instant(self):
+        from site_availability import media, timestamp
+        import site_podpage as pp
+        current = timestamp("2026-12-28T15:00:00+01:00")
+        self.addCleanup(media.begin)
+        media.begin(current)
+        recording = {"id": "abcdefghijk", "published": "2026-12-28T14:00:40Z"}
+        self.assertFalse(media.recording(recording))
+        self.assertTrue(media.recording(dict(recording, live_status="is_upcoming")))
+        self.assertFalse(media.due(timestamp("2026-12-28 14:00:50")))
+        f = self.root / "data"
+        release_feeds.save(f / "en_episodes.json", {"test": {"spreaker_id": "12345678", "title": "New",
+                                                            "pub": "Mon, 28 Dec 2026 14:00:03 GMT"}})
+        release_feeds.save(f / "show_notes/en.json", {"episodes": {"12345678": {"id": 12345678, "markup": "Notes"}}})
+        archive = [{"slug": "old", "name": "Old", "published": "2026-01-01T10:00:00Z"}]
+        with patch.object(pp, "D", f), patch.object(pp, "_SLUGS_F", f / "episode_slugs.json"), \
+                patch.object(pp, "spreaker_id", return_value=""):
+            self.assertEqual(pp._build_extra(archive), [])
+            self.assertEqual(media.next_due, current + 3)
+            media.begin(current + 3)
+            self.assertEqual(pp._build_extra(archive)[0]["spreaker_id"], "12345678")
+            self.assertIsNone(media.next_due)
+
     def test_concurrent_releases_and_weekly_finish(self):
         self.store.put(release.QUEUE, {"token": "1" * 24})
         weekly, ticket = release.reserve(self.store), release.reserve(self.store)

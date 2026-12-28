@@ -1702,7 +1702,7 @@ test("content release: neue Folgen und Videos melden, Termine respektieren und Z
     assert.equal(token(), undefined);
     await watchMainFeed({ DB }, now, 7393187);
     const audio = token();
-    assert.ok(audio);
+    assert.match(audio, /^\d+:[a-f0-9]{24}$/);
     await watchVideoFeed({ DB }, now, channel);
     const video = token();
     assert.notEqual(video, audio);
@@ -1753,6 +1753,13 @@ test("content release: nur sichtbare Änderungen, Aufträge zusammenfassen und b
     assert.equal(called, 2);
     head.token = written.token;
     assert.equal(await contentTick(env, 1400), "acknowledged");
+    head.watch = { nextDue: 1459 };
+    assert.equal(await contentTick(env, 1458), "acknowledged");
+    assert.equal(await contentTick(env, 1460), "dispatched");
+    assert.equal(written.available, 1459);
+    assert.notEqual(written.token, head.token);
+    head.token = written.token;
+    assert.equal(await contentTick(env, 1462), "acknowledged");
     raw.exec("UPDATE blog_posts SET status='pending'");
     assert.notEqual(pending(), first);
     globalThis.fetch = async () => new Response(null, { status: 503 });

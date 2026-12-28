@@ -102,6 +102,41 @@ class PortalTest(unittest.TestCase):
                 self.assertIn(guide[lang]["step"], unescape(html))
                 self.assertLess(html.index("guide-source"), html.index(guides.AD_BREAK))
 
+    def test_follow_up_only_when_target_is_live_and_indexable_in_this_language(self):
+        source = dict(POST, slug="microsoft-authenticator-sign-in-request-not-arriving-fixes", lang="de")
+        dest = dict(POST, slug="microsoft-authenticator-new-phone-without-old-phone", lang="de",
+                    tr_of="en", tr_index=True)
+        for peers, visible in (([], False), ([dict(dest, lang="en")], False),
+                               ([dict(dest, tr_index=False)], False), ([dest], True)):
+            post = next(guides.enrich([source] + peers))
+            html, _ = guides.render(post, "<p>Body</p>", "", "", lambda key: None)
+            self.assertEqual("/de/community/u/mirko-p/blog/" + dest["slug"] + "/" in html, visible)
+
+    def test_editorial_guide_packages_assemble_with_the_current_source(self):
+        import site_content_blog as cb
+        import translate_blog as tb
+        selected = {k for k, item in guides.ANSWERS.items() if item["en"].get("description")}
+        self.assertIn("onedrive-already-syncing-a-shortcut", selected)
+        posts = cb.tr_sources(slugs=selected)
+        self.assertEqual({p["cp_slug"] for p in posts}, selected)
+        translations = tb.load_lang("de", {p["slug"] for p in posts})
+        for post in posts:
+            data = guides.ANSWERS[post["cp_slug"]]
+            translated = translations[post["slug"]]
+            self.assertEqual(tb.source_of(post)[2], translated["h"])
+            de = tb.assemble(post, translated, "de")
+            en = post["title"], post["desc"], post["html"], post["faq"]
+            for lang, (title, desc, html, faq) in (("en", en), ("de", de)):
+                self.assertEqual(data[lang]["title"], title)
+                self.assertEqual(data[lang]["description"], desc)
+                self.assertLessEqual(len(desc), 160)
+                self.assertIn("<table", html)
+                self.assertIn("<th>", html)
+                self.assertGreaterEqual(html.count("<h2>"), 3)
+                self.assertRegex(html, r"https://(?:learn|support)\.microsoft\.com/")
+                self.assertIn(("/de" if lang == "de" else "") + "/community/u/mirko-p/blog/", html)
+                self.assertGreaterEqual(len(faq), 2)
+
     def test_heading_ids_are_preserved_unique_and_safe(self):
         html = '<h2 id="history">A &amp; B</h2><h2><em>C</em> &lt;D&gt;</h2><h2>Ende</h2>'
         toc, body = guides.outline(html, "de")

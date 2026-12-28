@@ -322,6 +322,7 @@ jobs:
         env:
           PORTAL_R2: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
           CONTENT_STATE: ${{ vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main' && 'work/content-state.json.gz' || '' }}
+          CONTENT_ARRIVALS: ${{ vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main' && 'work/content-arrivals.json.gz' || '' }}
           CONTENT_FRESH: ${{ vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main' && '1' || '0' }}
           # Notschalter feste "Aehnliche Folgen" der Seitenleiste (site_related.py): Repo-Variable SIDEBAR_RELATED=0 = keine Folgen-Karte. Leer = an.
           SIDEBAR_RELATED: ${{ vars.SIDEBAR_RELATED }}

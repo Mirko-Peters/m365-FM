@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
+import gzip
 import json
 import re
 import time
@@ -52,6 +53,17 @@ def watch(root=ROOT):
             "youtube": youtube if re.fullmatch(r"UC[\w-]{22}", youtube) else ""}
 
 
+def restore(path, root=ROOT):
+    """After the normal weekly sync, carry over only still-unmerged public arrivals."""
+    with gzip.open(path, "rt", encoding="utf-8") as file:
+        previous = json.load(file)
+    if not previous:
+        return {}
+    return {"feed_inputs": refresh(previous, root, fetch=None),
+            "live_inputs": live(previous, root, fetch=None),
+            "live_slugs": previous.get("live_slugs", {})}
+
+
 def live(previous, root=ROOT, fetch=request, now=None):
     """Merge newly available recordings into the weekly archive. Keep
     uncommitted arrivals across short feed windows and provider failures."""
@@ -72,7 +84,7 @@ def live(previous, root=ROOT, fetch=request, now=None):
         if cached["base"] == base(key):
             current[key] = cached["row"]
     try:
-        rows = parse_rss(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel))
+        rows = parse_rss(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel)) if fetch else []
     except Exception as exc:
         print("Video-Feed nicht erreichbar, gesicherte Fassung bleibt", type(exc).__name__)
         rows = []
@@ -122,6 +134,8 @@ def refresh(previous, root=ROOT, fetch=feed, now=None):
     langs = set(pending) | {"en"} | staged.get("notes", {}).keys()
 
     def load(lang):
+        if not fetch:
+            return lang, [], {}
         try:
             xml = fetch(shows[lang])
             return lang, check.feed_items(xml), parse_feed(xml, include_guid=lang == "en")

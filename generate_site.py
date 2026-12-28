@@ -8,6 +8,7 @@ import site_learn as LRN
 import site_community_page as CPG   # Community-Seite: Bereiche und Nachladen der Bereichs-Skripte
 import site_fetch as SF
 import site_titles
+from site_availability import media, timestamp
 _TITLES = None
 import time
 import site_press as PRS
@@ -1073,9 +1074,13 @@ def phase(name):
 def build(edition=None):
     """Normal site build or selected output owners with the same templates."""
     global _TITLES
+    media.begin(edition.started if edition else None)
     if edition is None and os.environ.get("CONTENT_STATE"):
         from site_publish import Edition
         edition = Edition(os.environ["CONTENT_STATE"])
+        if os.environ.get("CONTENT_ARRIVALS"):
+            from tools.release_feeds import restore
+            edition.state.update(restore(os.environ["CONTENT_ARRIVALS"]))
     quick = edition if edition and edition.fast else None
     _TITLES = site_titles.Titles(quick.old.get("titles") if quick else None)
     if edition:
@@ -1126,7 +1131,7 @@ def build(edition=None):
             if l not in LANGS:
                 continue
             p = pub.get(f"{vid}:{l}") or pub.get(f"{vid}:{l}-pub")
-            if not p:
+            if not p or not p.get("episode_id") or not media.due(timestamp(p.get("at"))):
                 continue
             slug = dub_slug(e["title"], vid)
             items[(vid, l)] = dict(vid=vid, lang=l, e=e, eid=p["episode_id"], slug=slug, date=(p.get("at") or TODAY)[:10])
@@ -1544,7 +1549,7 @@ def build(edition=None):
     # Wurzel
     alts_home = {"en": f"{BASE}/", **{x: f"{BASE}/{x}/" for x in active}}   # T3: Startseite (Englisch) im Cluster
     vids_new = sorted(by_vid, key=lambda v: max(x["date"] for x in by_vid[v].values()), reverse=True)[:9]
-    latest = LIVE.recordings(TODAY, known=quick.old.get("live_slugs") if quick else None)
+    latest = LIVE.recordings(TODAY, known=edition.state.get("live_slugs") if edition else None)
     if not latest:
         for n, v in enumerate(vids_new):
             avail = [x for x in active if x in by_vid[v]]

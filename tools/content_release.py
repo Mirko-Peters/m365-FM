@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import argparse
 import gzip
+import io
 import json
 import os
 import re
@@ -75,6 +76,20 @@ def reserve(store):
     head, etag = store.head()
     queue, _ = store.read(QUEUE, True)
     return dict(previous=head, etag=etag, queue=queue or {}, candidate=secrets.token_hex(12))
+
+
+def save_arrivals(store, ticket, path):
+    """Keep approved feed entries that have not reached the regular sync yet."""
+    previous = ticket["previous"]
+    arrivals = {}
+    if previous:
+        raw, _ = store.get(directory(previous["id"]) + "state.json.gz")
+        state = load_state(io.BytesIO(raw))
+        arrivals = {k: state.get(k, {}) for k in ("feed_inputs", "live_inputs", "live_slugs")}
+        pending = arrivals["feed_inputs"].get("main", {})
+        arrivals["inputs"] = {"main": {slug: row for slug, row in state.get("inputs", {}).get("main", {}).items()
+                                       if row[1] in pending}}
+    path.write_bytes(gzip.compress(packed(arrivals), compresslevel=2))
 
 
 def candidate_path():
@@ -291,7 +306,9 @@ def main():
         args.state.write_bytes(packed([seconds for _, seconds in rows]))
     elif args.command == "reserve":
         ticket_file.parent.mkdir(exist_ok=True, parents=True)
-        ticket_file.write_bytes(packed(reserve(store)))
+        ticket = reserve(store)
+        ticket_file.write_bytes(packed(ticket))
+        save_arrivals(store, ticket, args.state.with_name("content-arrivals.json.gz"))
     elif args.command == "stage-weekly":
         stage_weekly(store, json.loads(ticket_file.read_bytes()), args.state)
     elif args.command == "complete-weekly":

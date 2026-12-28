@@ -186,6 +186,14 @@ def repository_inputs(languages, previous, root=ROOT):
     for group, patterns in FILE_GROUPS.items():
         src[group] = {f.relative_to(root).as_posix(): digest_file(f)
                       for pattern in patterns for f in root.glob(pattern) if f.is_file()}
+    # Crossing an announced release time is itself a source change, even if
+    # no one edited the recording in Git during the interval.
+    if "data/live.json" in src["live"]:
+        from site_availability import media
+        streams = json.loads((root / "data/live.json").read_bytes()).get("streams", [])
+        for item in streams:
+            if item.get("id") and not media.recording(item):
+                src["live"]["scheduled:" + item["id"]] = True
     # A video has its own dub URL. Neither the live stream page nor the
     # archive filename reflects an edited title, chapter or upload date.
     video_file = root / "data/videos.json"
@@ -282,6 +290,9 @@ class Edition:
         self.inputs["dub"] = {lg + ":" + vid: [fingerprint(item), str(item["eid"]), originals.get(vid, ""),
                                                 topics_by_episode.get(str(item["eid"]), [])] for (vid, lg), item in dubs.items()}
         self.state["order"] = [x["slug"] for x in episodes]
+        from site_availability import media
+        if media.next_due is not None:
+            self.state.setdefault("watch", {})["nextDue"] = media.next_due
         old = self.old.get("inputs", {})
         if not self.fast:
             return
@@ -329,6 +340,13 @@ class Edition:
         # Formerly missing cross-links and removed targets invalidate the sources as well.
         for slug in tuple(self.articles):
             self.articles.update(self.old.get("inbound", {}).get(slug, ()))
+        # A contextual link first becomes visible when its destination is
+        # approved. Before that moment there is no inbound link to follow.
+        if self.articles:
+            from site_guides import ANSWERS
+            targets = self.articles.copy()
+            self.articles.update("mirko-p/" + key for key, guide in ANSWERS.items()
+                                 if guide.get("next") and "mirko-p/" + guide["next"] in targets)
         self.shows.update(self.changed["main"])
         self.shows.update(self.changed["episode-sections"])
         for group in ("episode-text", "episode-edits", "localized-notes"):

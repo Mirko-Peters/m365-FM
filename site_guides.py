@@ -32,6 +32,8 @@ def entry(post):
 
 def enrich(posts):
     """Apply display copy after checking the original titles against the approved translations."""
+    posts = list(posts)
+    available = {(p.get("lang"), p["slug"]) for p in posts if entry(p) and (not p.get("tr_of") or p.get("tr_index"))}
     for p in posts:
         guide = entry(p)
         if not guide:
@@ -40,7 +42,8 @@ def enrich(posts):
         copy = guide[p["lang"]]
         topics = list(dict.fromkeys([guide["topic"], *(p.get("topics") or [])]))
         yield {**p, "_original_title": p.get("_original_title", p["title"]), "title": copy["title"],
-               "summary": copy["answer"], "topics": topics}
+               "summary": copy["answer"], "topics": topics,
+               "_next_guide": guide.get("next") if (p["lang"], guide.get("next")) in available else None}
 
 
 def hubs(base, posts):
@@ -57,7 +60,14 @@ def hubs(base, posts):
                 links.append(f'<li><a href="{escape(href)}">{escape(guide[lang]["title"])}</a></li>')
             if links:
                 title = "Häufige Fragen und Lösungen" if lang == "de" else "Common questions and solutions"
-                result[(lang, eid)] = f'<section class="guide-links"><h2>{title}</h2><ul>{"".join(links)}</ul></section>'
+                more = ""
+                if len(links) > 5:
+                    count = len(links) - 5
+                    label = f"{count} weitere Lösungen" if lang == "de" else f"{count} more solutions"
+                    if count == 1:
+                        label = "Eine weitere Lösung" if lang == "de" else "One more solution"
+                    more = f'<details><summary>{label}</summary><ul>{"".join(links[5:])}</ul></details>'
+                result[(lang, eid)] = f'<section class="guide-links"><h2>{title}</h2><ul>{"".join(links[:5])}</ul>{more}</section>'
     return result
 
 
@@ -131,5 +141,11 @@ def render(p, body, notice, keypoints, topic_url):
     answer = (f'<section class="guide-answer"><h2>{label}</h2><p>{escape(text["answer"])}</p>'
               f'<h3>{first}</h3><p>{escape(text["step"])}</p>'
               f'<p class="guide-source"><a href="{href}">{publisher} · {escape(text["label"])}</a>{related}</p></section>')
-    return (answer + notice + contents + AD_BREAK + keypoints + body,
+    follow = ""
+    if p.get("_next_guide"):
+        slug = p["_next_guide"]
+        link = f"{pfx(lang)}/community/u/mirko-p/blog/{slug}/"
+        lead = "Passende Anleitung" if lang == "de" else "Related guide"
+        follow = f'<p class="guide-next">{lead} · <a href="{escape(link)}">{escape(ANSWERS[slug][lang]["title"])}</a></p>'
+    return (answer + notice + contents + AD_BREAK + keypoints + follow + body,
             [{"title": f'{publisher} · {text["label"]}', "url": guide["source"]}])
