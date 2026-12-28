@@ -73,16 +73,16 @@ export async function decideReview(env, id, action, t = now()) {
   const cur = reviewOf(ev);
   if (action === "approve") {
     if (cur !== "pending" && cur !== "rejected") return { error: "not_pending" };
-    const r = await db.prepare("UPDATE events SET review='approved',review_at=?,public=?,updated=? WHERE id=? AND review=? AND merged_into=0").bind(t, ev.start ? 1 : 0, t, ev.id, cur).run();
-    if (Number(r.meta?.changes || 0) !== 1) return { error: "not_pending" };
+    const r = await db.prepare("UPDATE events SET review='approved',review_at=?,public=?,updated=? WHERE id=? AND review=? AND merged_into=0 RETURNING id").bind(t, ev.start ? 1 : 0, t, ev.id, cur).first();
+    if (!r) return { error: "not_pending" };
     // Von einem Mitglied eingetragen: jetzt, wo es oeffentlich ist, bekommt es wie frueher gleich beim Speichern seine Entitaet (Seite des Events fuer Verknuepfungen)
     if (ev.owner_id && ev.start) await ownedEntity(env, { id: ev.owner_id }, { eid: ev.handle, type: "event", name: ev.title, en: `${ev.title} is an event in the Microsoft community, starting ${ev.start}.`, de: `${ev.title} ist eine Veranstaltung der Microsoft-Community, Beginn ${ev.start}.`, web: String(ev.url || "").startsWith("https://") ? ev.url : "" });
     return { ok: true, review: "approved", before: cur, handle: ev.handle, title: ev.title };
   }
   if (action === "reject") {
     if (cur !== "pending") return { error: "not_pending" };
-    const r = await db.prepare("UPDATE events SET review='rejected',review_at=?,public=0,updated=? WHERE id=? AND review='pending' AND merged_into=0").bind(t, t, ev.id).run();
-    if (Number(r.meta?.changes || 0) !== 1) return { error: "not_pending" };
+    const r = await db.prepare("UPDATE events SET review='rejected',review_at=?,public=0,updated=? WHERE id=? AND review='pending' AND merged_into=0 RETURNING id").bind(t, t, ev.id).first();
+    if (!r) return { error: "not_pending" };
     return { ok: true, review: "rejected", before: cur, handle: ev.handle, title: ev.title };
   }
   return { error: "bad_action" };
