@@ -201,6 +201,9 @@ class CommunityFirstView(unittest.TestCase):
             pg.evaluate('html => document.querySelector(".sh nav.menu").insertAdjacentHTML("afterend",html)', controls)
             self.assertTrue(self.visible(pg, ".sh nav.menu"))
             self.assertTrue(self.visible(pg, ".sh .srch-l"))
+            # Revealing the menu starts font requests. Let the test server
+            # answer them before the browser context is closed.
+            pg.evaluate("document.fonts.ready.then(() => true)")
         finally:
             self.close(pg)
 
