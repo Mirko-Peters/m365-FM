@@ -184,6 +184,9 @@
   "/api/admin/mediakit": {
    "skip": "Admin-Funktionen: bewusst nicht per KI-Token; Admin-Listen laufen über list_*_todo, list_event_transfers"
   },
+  "/api/admin/provider-invitations": {
+   "skip": "Einmaliger Versand nur nach Vorschau und Bestätigung in der persönlichen Admin-Sitzung"
+  },
   "/api/admin/panel/episode-urls": {
    "skip": "Admin-Funktionen: Spreaker-Adressen (Zuordnung Folge <-> m365.fm-Adresse) nur im Admin-Reiter; Daten kommen aus dem GitHub-Workflow spreaker-urls.yml"
   },
@@ -819,6 +822,18 @@
    "tools": [
     "list_my_orgs"
    ]
+  },
+  "/api/org/provider/confirm": {
+   "skip": "Persönliche Bestätigung der Firmendomain mit Einmallink im Browser"
+  },
+  "/api/org/provider/profile": {
+   "tools": [
+    "get_provider_profile",
+    "save_provider_profile"
+   ]
+  },
+  "/api/org/provider/verify": {
+   "skip": "Die Firmenadresse wird direkt im Browser eingegeben und nicht an KI-Tools übermittelt"
   },
   "/api/orgoffer/list": {
    "tools": [

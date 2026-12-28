@@ -72,11 +72,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
+        # check_migrations reads files from two trees with ls-tree and show.
+        # Fetching the entire history of the media archive can exhaust this job.
+        with: { fetch-depth: 1 }
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: main als Vergleich holen
-        run: git fetch --no-tags origin main:refs/remotes/origin/main
+        run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Nummernkollision, Reihenfolge, unveränderte Altdateien, Einspielen in leere SQLite
         run: python3 tools/check_migrations.py --base origin/main
 

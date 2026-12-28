@@ -625,6 +625,12 @@ def linkedin_profile(url):
 
 def claim_html(eid, lang, entity, api):
     oh = ORGPAGES.get(eid)
+    if entity.get("type") == "org":
+        from site_providers import link
+        profile = (f'<a href="{BASE_}{pfx(lang)}/community/c/{oh}/">{T(lang, "Company profile on M365.FM", "Firmenprofil auf M365.FM")}</a> ' if oh else "")
+        if CLAIMS.get(eid):
+            profile += f'<a href="{BASE_}{pfx(lang)}/community/u/{esc(CLAIMS[eid])}/">{T(lang, "Maintained by", "Gepflegt von")} @{esc(CLAIMS[eid])}</a> '
+        return f'<p>{profile}{link(BASE_, lang, handle=oh or "", entity=eid)}</p>'
     if oh and not CLAIMS.get(eid):
         return f'<p><a href="{BASE_}{pfx(lang)}/community/c/{oh}/">{T(lang, "Company profile on M365.FM", "Firmenprofil auf M365.FM")}</a></p>'
     h = CLAIMS.get(eid)

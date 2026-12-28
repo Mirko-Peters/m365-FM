@@ -7,6 +7,7 @@ from site_i18n import COMM_LANGS, pfx, pfx2, overlay
 from site_learn import esc, LCSS, ENTS
 import site_index_rule as IR   # Index-Regel "ab 2500 Zeichen eigener Text" (13.11.2026)
 import site_meta_entities as MM   # SEO-Titel und Meta-Descriptions nach Suchabsicht
+import site_providers as PROVIDERS
 
 ROOT = Path(__file__).parent
 
@@ -72,7 +73,9 @@ def _list(items, lang, s):
     for item in items:
         details = item.get("headline") or item.get("city") or item.get("country") or ""
         badge = f' <span class="dir-badge">{esc(s["online_badge"])}</span>' if item.get("online") else ""
-        rows.append(f'<li class="dir-item"><a href="{esc(item["url"])}"><strong>{esc(item["name"])}</strong></a>{badge}<p>{esc(details)}</p></li>')
+        summary = (item.get("provider") or {}).get("summary") or []
+        brief = f'<p class="mut">{esc(summary[0 if lang == "de" else 1])}</p>' if isinstance(summary, list) and len(summary) == 2 else ""
+        rows.append(f'<li class="dir-item"><a href="{esc(item["url"])}"><strong>{esc(item["name"])}</strong></a>{badge}<p>{esc(details)}</p>{brief}</li>')
     empty = f'<li>{esc(s["none"])}</li>'
     return f'<ul class="dir-items">{"".join(rows) or empty}</ul>'
 
@@ -165,6 +168,8 @@ def _facets(items):
         seen = {}
         for item in items:
             values = (item.get("topics") or []) if key == "topic" else (item.get("programs") or []) if key == "program" else [item.get(key)]
+            if key == "lang" and item.get("provider"):
+                values = item["provider"].get("languages") or []
             for raw in values:
                 value = str(raw or "").strip()
                 if value and value.lower() not in seen:
@@ -204,6 +209,7 @@ def build(g):
         hub_schema = [{"@context": "https://schema.org", "@type": "ItemList", "name": s["title"], "url": canonical, "numberOfItems": len(items),
                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": _schema_item(BASE, item)} for i, item in enumerate(items)]}]
         body = (f'{g["header"](lang, "")}<main class="wrap dir-wrap" style="padding-top:2em"><h1>{esc(s["title"])}</h1><p class="mut">{esc(s["intro"])}</p>'
+                f'<p>{PROVIDERS.link(BASE, lang)}</p>'
                 f'<form class="dir-filters" aria-label="{esc(s["search"])}">{filters}</form><div class="dir-view" role="group" aria-label="{map_aria}"><button class="btn" type="button" data-view="list" aria-pressed="true">{esc(s["list"])}</button>{map_view}</div><div class="dir-layout" data-view="list" data-map-available="{str(bool(maps_key)).lower()}"><section class="dir-list"><h2>{esc(s["list"])}</h2><p class="mut" data-count></p><div data-results>{_list(items[:30], lang, s)}</div><button class="btn" type="button" data-more hidden>{esc(s["more"])}</button></section>{map_panel}</div></main>'
                 f'<style>.dir-filters{{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:.6em;margin:1.2em 0}}.dir-filters label{{display:grid;gap:6px;font-weight:600}}.dir-filters input,.dir-filters select{{width:100%;min-width:0}}.dir-layout{{display:grid;grid-template-columns:minmax(0,1fr) minmax(20em,1fr);gap:1.2em}}.dir-layout[data-map-available=false]{{grid-template-columns:1fr}}.dir-list,.dir-map-panel{{min-width:0}}.dir-items{{list-style:none;padding:0}}.dir-item{{padding:.8em 0;border-bottom:1px solid var(--bd)}}.dir-item p{{margin:.2em 0;color:var(--mut)}}.dir-badge{{display:inline-block;border:1px solid var(--ac);padding:.05em .5em;font:600 .8em "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}}.dir-map-placeholder,.dir-map{{height:26em;border:1px solid var(--bd);overflow:hidden}}.dir-map-placeholder svg{{width:100%;height:100%}}.dir-map{{background:var(--card)}}.dir-wrap nav ol{{display:flex;flex-wrap:wrap;gap:.5em;list-style:none;padding:0;color:var(--mut)}}.dir-wrap nav li+li:before{{content:"/";margin-inline-end:.5em}}.dir-wrap section{{margin:2em 0}}@media(max-width:48em){{.dir-layout{{grid-template-columns:1fr}}.dir-layout[data-view=map] .dir-list{{display:none}}.dir-layout[data-view=list] .dir-map-panel{{display:none}}.dir-map-placeholder,.dir-map{{height:20em}}}}</style>'
                 f'<script>window.M365D={config}</script><script defer src="{BASE}/assets/directory.js"></script>'

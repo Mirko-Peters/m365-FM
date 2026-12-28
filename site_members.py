@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from site_learn import ENTS, esc, _fetch_json, LCSS
 import site_learn as LRN   # resolve_profile: zusammengefuehrte Entitaets-ids in Expertise/Zertifikaten
 import site_meta_community as PM   # Titel/Description der Profile und Verzeichnisse (Suchabsicht)
+import site_providers as PROVIDERS
 
 
 def _topic_name(eid):
@@ -335,6 +336,7 @@ def org_ld(BASE, o, people_by_handle):
         same.append(eurl(BASE, "en", o["eid"]))
     if same:
         n["sameAs"] = same
+    PROVIDERS.public_ld(n, o)
     return n
 
 
@@ -502,6 +504,7 @@ def build(g, people, orgs, extra=None):
             ft = '<table class="mb-facts"><tbody>' + "".join(f'<tr><th scope="row">{esc(a)}</th><td>{b_}</td></tr>' for a, b_ in facts) + "</tbody></table>" if facts else ""
             b = shell(lang, f'<nav aria-label="breadcrumb"><a href="{croot}companies/">{esc(s["companies"])}</a></nav>{img_tag("o", o, T(lang, "Logo of {n}", "Logo von {n}").replace("{n}", o["name"]))}<h1>{esc(o["name"])}</h1><button type="button" class="btn" data-topic-follow data-topic-kind="creator" data-topic-id="{esc(o["handle"])}" data-topic-label="{esc(T(lang, "Follow", "Folgen"))}">🔔 {T(lang, "Follow", "Folgen")}</button><p style="font-size:1.1em">{esc(o.get("tagline", ""))}</p><p>{tags_of_p(o, li, s)}</p>{ft}'
                           + (f'<h2>{esc(s["about"])}</h2><p style="white-space:pre-line">{esc(o["about"])}</p>' if o.get("about") else "")
+                          + PROVIDERS.public_html(o, lang) + f'<p>{PROVIDERS.link(BASE, lang, o["handle"])}</p>'
                           + (f'<h2>{esc(s["expertise"])}</h2>{LC.intro(lang, "org.expertise", s=o["name"])}{exp_ul(o, lang, li, s)}' if o.get("expertise") else "") + (f'<h2>{esc(s["team"])}</h2>{LC.intro(lang, "org.team", s=o["name"])}{mem}' if mem else "")
                           + (f'<h2>{esc(s["latest"])}</h2>{LC.intro(lang, "prof.posts", s=o["name"])}{items_ul(o)}' if items_ul(o) else "") + (f'<h2>{esc(s["channels"])}</h2>{LC.intro(lang, "prof.channels", s=o["name"])}{chan_ul(o, lang)}' if chan_ul(o, lang) else "") + ((extra or {}).get(lang, {}).get("c", {}).get(o["handle"], "")) + live_js + topic_js + css)
             ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "@id": purl(BASE, "en", "c", o["handle"]) + "#profile", "url": u, "name": o["name"], "inLanguage": lang, "dateModified": TODAY, "mainEntity": org_ld(BASE, o, pb)}]
@@ -520,7 +523,8 @@ def build(g, people, orgs, extra=None):
             if kind == "companies": partners = partner_block(lang, lst)
             else: partners = ""
             _prec = [o["rec"] for o in __import__("site_sponsorships").active_sponsor_orgs(__import__("site_sponsorships")._state()["today"], ENTS)] if partners else []
-            b = shell(lang, f'<h1>{esc(title)}</h1><p class="mut">{esc(intro)}</p>{partners}<p><a class="btn main" href="{croot}">{esc(s["join"])}</a>{(" <a class=\"btn\" href=\"" + croot + "blog/\">Blog</a>") if lang in BLOGLANGS else ""}</p><div role="group" aria-label="{esc(s["filter"])}">{fb}</div><ul class="mb-list">{cards}</ul>{feed}{fjs}{live_js}{css}')
+            join = PROVIDERS.link(BASE, lang, primary=True) if kind == "companies" else f'<a class="btn main" href="{croot}">{esc(s["join"])}</a>'
+            b = shell(lang, f'<h1>{esc(title)}</h1><p class="mut">{esc(intro)}</p>{partners}<p>{join}{(" <a class=\"btn\" href=\"" + croot + "blog/\">Blog</a>") if lang in BLOGLANGS else ""}</p><div role="group" aria-label="{esc(s["filter"])}">{fb}</div><ul class="mb-list">{cards}</ul>{feed}{fjs}{live_js}{css}')
             ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": ru, "description": intro, "mainEntity": {"@type": "ItemList", "numberOfItems": len(lst), "itemListElement":
                    [{"@type": "ListItem", "position": i + 1, "item": {"@id": f"{purl(BASE, 'en', pk, it['handle'])}#{'person' if pk == 'u' else 'org'}"}} for i, it in enumerate(lst)]}}]
             if __import__("site_sponsorships").ld(_prec):   # Partner-Block ist als Anzeige gekennzeichnet (nur bezahlte Eintraege; neutrale Partner ohne sponsor): Sponsor auch im JSON-LD der Seite (check_schema: Kennzeichnung <-> sponsor)

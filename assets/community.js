@@ -82,6 +82,10 @@
   var AUTH_KEY = "m365_auth";
   function authHint(on) { try { if (on) localStorage.setItem(AUTH_KEY, "1"); else localStorage.removeItem(AUTH_KEY); } catch (e) { /* ignore */ } }
   function me(force) { if (!mePromise || force) mePromise = firebaseRestore.then(function () { return api("/api/me"); }).then(function (r) { var u = r.j.user || null; if (r.s === 200 || r.s === 401) authHint(!!u); attributeRef(u); return u; }); return mePromise; }
+  // The provider page shares the existing account, including optional
+  // client-side session restoration, sign-in interception and sign-out.
+  var providerPortal = document.getElementById("provider-portal");
+  if (providerPortal) providerPortal.account = { me: me, signOut: signOut };
   function hideAll(sel) { document.querySelectorAll(sel).forEach(function (e) { e.hidden = true; }); }
   function date(ts) { try { return new Date(ts * 1000).toLocaleDateString(LANG); } catch (e) { return ""; } }
 

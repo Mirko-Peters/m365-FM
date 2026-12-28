@@ -445,11 +445,24 @@ test("schema: Migrationen sind idempotent und enthalten jede zur Laufzeit angele
   const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
   assert.ok(files.length >= 1 && files[0] === "0001_baseline.sql");
   const prefixes = files.map((f) => /^\d+/.exec(f)?.[0]);
+  // Provider cleanup triggers contain internal statement delimiters. Only
+  // accept their scoped deletes/invalidations until the matching END.
+  let inProviderCleanup = false;
   assert.ok(prefixes.every(Boolean), "jede Migration braucht ein numerisches Präfix");
   assert.equal(new Set(prefixes).size, prefixes.length, "Migrationsnummern müssen eindeutig sein");
   const sql = files.map((f) => readFileSync(new URL(f, dir), "utf-8")).join("\n");
   const stmts = sql.replace(/--[^\n]*/g, "").split(";").map((s) => s.trim()).filter(Boolean);
   for (const s of stmts) {
+    if (/^CREATE TRIGGER IF NOT EXISTS provider_\w+ AFTER (?:UPDATE|DELETE) ON (?:orgs|users|org_entity|org_members)\s+(?:WHEN [^\n;]+ )?BEGIN\s+DELETE FROM org_provider(?:_check)? WHERE (?:org_id|user_id)=OLD\.(?:org_id|id)(?: AND user_id=OLD.user_id)?$/i.test(s)) {
+      assert.equal(inProviderCleanup, false);
+      inProviderCleanup = true;
+      continue;
+    }
+    if (inProviderCleanup) {
+      if (s === "END") inProviderCleanup = false;
+      else assert.match(s, /^(?:DELETE FROM org_provider_check WHERE org_id=OLD\.id|DELETE FROM org_provider WHERE org_id=OLD\.id AND NEW\.unclaimed=1|UPDATE org_provider SET answers=NULL, published_eid='', published_at=0, revision=revision\+1 WHERE org_id=OLD\.org_id)$/);
+      continue;
+    }
     if (/^ALTER TABLE search_doc ADD COLUMN (?:grp|title_norm) TEXT NOT NULL DEFAULT ''$/i.test(s)
       || /^ALTER TABLE (?:push_subs ADD COLUMN digest INTEGER NOT NULL DEFAULT 1|events ADD COLUMN tz TEXT NOT NULL DEFAULT 'Europe\/Berlin')$/i.test(s)) continue;
     if (/^ALTER TABLE (?:expert_requests ADD COLUMN (?:hide_outlet INTEGER NOT NULL DEFAULT 0|reach TEXT NOT NULL DEFAULT ''|audience TEXT NOT NULL DEFAULT 'all'|mode TEXT NOT NULL DEFAULT 'match'|held_reason TEXT NOT NULL DEFAULT '')|expert_request_replies ADD COLUMN (?:kind TEXT NOT NULL DEFAULT 'match'|status TEXT NOT NULL DEFAULT 'pending')|contributions ADD COLUMN expert_request_id INTEGER)$/i.test(s)) continue;
@@ -495,6 +508,7 @@ test("schema: Migrationen sind idempotent und enthalten jede zur Laufzeit angele
       || /^DELETE FROM mail_topic_follows WHERE eid IN \(SELECT eid FROM person_entity WHERE user_id = 0\)$/i.test(s)) continue;
     assert.match(s, /^CREATE (TABLE|INDEX|UNIQUE INDEX) IF NOT EXISTS /i, "nur idempotente Anweisungen: " + s.slice(0, 60));
   }
+  assert.equal(inProviderCleanup, false, "provider trigger must end");
   const inMig = new Set([...sql.matchAll(/CREATE (?:TABLE|UNIQUE INDEX|INDEX) IF NOT EXISTS (\w+)/gi)].map((m) => m[1]));
   const src = new URL("../src/", import.meta.url);
   for (const f of readdirSync(src).filter((f) => f.endsWith(".js"))) {

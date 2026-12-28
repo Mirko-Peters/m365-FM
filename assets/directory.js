@@ -18,6 +18,7 @@
     items.forEach(function (item) { if (item[key]) found.add(item[key]); });
     if (key === "topic") items.forEach(function (item) { (item.topics || []).forEach(function (x) { found.add(x); }); });
     if (key === "program") items.forEach(function (item) { (item.programs || []).forEach(function (x) { found.add(x); }); });
+    if (key === "lang") items.forEach(function (item) { ((item.provider || {}).languages || []).forEach(function (x) { found.add(x); }); });
     return Array.from(found).sort();
   }
   function options() {
@@ -39,6 +40,8 @@
     a.href = item.url; a.textContent = ""; a.appendChild(strong); li.appendChild(a);
     if (item.online) li.appendChild(node("span", "dir-badge", labels.online_badge));
     li.appendChild(node("p", "", item.headline || [item.city, item.country].filter(Boolean).join(", ")));
+    var summary = (item.provider || {}).summary;
+    if (Array.isArray(summary) && summary.length === 2) li.appendChild(node("p", "mut", summary[D.lang === "de" ? 0 : 1]));
     return li;
   }
   function render(rows, append) {

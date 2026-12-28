@@ -1,4 +1,5 @@
 import { rawDb } from "./d1meter.js";
+import { directoryChoices, directoryMatches } from "./provider_fields.js";
 const now = () => Math.floor(Date.now() / 1000);
 const EID = /^[a-z0-9-]{2,48}$/;
 const LANG = /^[a-z]{2}$/;
@@ -130,7 +131,10 @@ async function allDirectoryItems(env) {
       FROM profiles p JOIN users u ON u.id=p.user_id AND u.banned=0
       LEFT JOIN profile_private pp ON pp.user_id=p.user_id
       WHERE p.public=1 AND p.handle IS NOT NULL ORDER BY p.updated DESC LIMIT ${MAX_ROWS}`).all(),
-    db.prepare(`SELECT id,handle,name,tagline,country,public FROM orgs WHERE public=1 AND unclaimed=0 ORDER BY created DESC LIMIT ${MAX_ROWS}`).all(),
+    db.prepare(`SELECT o.id,o.handle,o.name,o.tagline,o.country,o.public,p.answers FROM orgs o
+      LEFT JOIN org_entity e ON e.org_id=o.id AND e.confirmed=1
+      LEFT JOIN org_provider p ON p.org_id=o.id AND p.published_eid=e.eid
+      WHERE o.public=1 AND o.unclaimed=0 ORDER BY o.created DESC LIMIT ${MAX_ROWS}`).all(),
     db.prepare(`SELECT id,handle,title,summary,start,end,mode,location,country,url,lang,topics,city,lat,lng,geo_precision
       FROM events WHERE public=1 AND COALESCE(NULLIF(end,''),start)>=? ORDER BY start LIMIT ${MAX_ROWS}`).bind(new Date().toISOString().slice(0, 10)).all(),
   ]);
@@ -159,11 +163,13 @@ async function allDirectoryItems(env) {
   for (const row of orgTopics) (topicsByOrg.get(row.owner_id) || topicsByOrg.set(row.owner_id, []).get(row.owner_id)).push(row.eid);
   for (const row of orgPrograms) (programsByOrg.get(row.owner_id) || programsByOrg.set(row.owner_id, []).get(row.owner_id)).push(row.program);
   for (const org of orgRows) {
+    const provider = directoryChoices(org.answers);
     const locations = locationsByOrg.get(org.id) || [];
     const listingLocations = locations.length ? locations : [{ country: org.country, city: "", address: "", lat: null, lng: null, geo_precision: "" }];
     for (const location of listingLocations) result.push({
       id: `o:${org.handle}:${location.id || "main"}`, type: "company", name: org.name, headline: org.tagline || "", url: `${env.SITE}/community/c/${org.handle}/`,
       country: location.country || org.country, city: location.city || "", lang: "", topics: topicsByOrg.get(org.id) || [], programs: programsByOrg.get(org.id) || [],
+      ...(provider ? { provider } : {}),
       lat: finite(location.lat), lng: finite(location.lng), geo_precision: location.geo_precision || "", mode: "", address: location.address || "",
     });
   }
@@ -181,7 +187,8 @@ export function directoryFacets(items) {
   const facets = {};
   for (const key of ["country", "city", "topic", "program", "lang"]) {
     const seen = new Map();
-    for (const item of items) for (const raw of key === "topic" ? item.topics || [] : key === "program" ? item.programs || [] : [item[key]]) {
+    for (const item of items) for (const raw of key === "topic" ? item.topics || [] : key === "program" ? item.programs || [] :
+      key === "lang" && item.provider ? item.provider.languages : [item[key]]) {
       const value = text(raw), id = value.toLocaleLowerCase();
       if (value && !seen.has(id)) seen.set(id, value);
     }
@@ -210,9 +217,10 @@ function filterDirectory(result, filters = {}) {
   const country = text(filters.country).toLocaleLowerCase(), city = text(filters.city).toLocaleLowerCase();
   const filtered = result.filter((item) =>
     (!type || item.type === type) && (!topic || item.topics.includes(topic)) && (!program || item.programs.includes(program)) &&
-    (!lang || item.lang === lang) && (!country || item.country.toLocaleLowerCase() === country) &&
-    (!city || item.city.toLocaleLowerCase() === city) && (!mode || (item.type === "event" && (mode === "onsite" ? item.mode !== "online" : item.mode === mode))) &&
-    (!q || `${item.name} ${item.headline} ${item.city} ${item.country} ${item.topics.join(" ")} ${item.programs.join(" ")}`.toLocaleLowerCase().includes(q)) &&
+    (!lang || item.lang === lang || item.provider?.languages.includes(lang)) && (!country || item.country.toLocaleLowerCase() === country) &&
+    (!city || item.city.toLocaleLowerCase() === city) && (!mode || item.provider?.delivery.includes(mode) ||
+      (item.type === "event" && (mode === "onsite" ? item.mode !== "online" : item.mode === mode))) &&
+    directoryMatches(item, q) &&
     inBbox(item, bbox));
   filtered.sort((a, b) => (a.type === "event" && b.type === "event" ? String(a.start).localeCompare(String(b.start)) : a.name.localeCompare(b.name)));
   return filtered;
