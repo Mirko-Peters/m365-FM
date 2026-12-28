@@ -21,6 +21,36 @@ POST = dict(handle="mirko-p", title="Original headline", slug=SLUG, lang="de", t
 
 
 class PortalTest(unittest.TestCase):
+    def test_citation_feed_only_contains_public_answers_and_matches_visible_copy(self):
+        english = dict(POST, lang="en", tr_of=None)
+        other = dict(POST, handle="other")
+        posts = list(guides.enrich([english, POST, other, dict(POST, tr_index=False)]))
+        current = guides.export(BASE, posts, lambda url: "/de/" in url)
+        self.assertEqual(current["count"], 1)
+        row, = current["guides"]
+        self.assertEqual(row["url"], f"{BASE}/de/community/u/mirko-p/blog/{SLUG}/")
+        self.assertEqual(row["title"], posts[1]["title"])
+        rendered, _ = guides.render(posts[1], "", "", "", lambda _: None)
+        for value in (row["answer"], row["firstStep"], row["source"]["url"], row["source"]["title"], row["reviewed"]):
+            self.assertIn(escape(value), rendered)
+        self.assertEqual(guides.export(BASE, posts, lambda url: False)["guides"], [])
+        self.assertEqual(guides.export(BASE, [], lambda url: True)["guides"], [])
+
+    def test_related_links_preserve_topic_weight_language_order_and_author_identity(self):
+        import site_topics as topics
+        current = dict(POST, published=11, topics=["entra-id", "teams"])
+        rows = [current, dict(current), dict(current, lang="en", slug="english"),
+                dict(current, slug="tie-b"), dict(current, slug="tie-a"),
+                dict(current, handle="other"), dict(current, slug="newest", published=12),
+                dict(current, slug="none", topics=[]),
+                dict(current, slug="only-teams", topics=["teams"], published=100),
+                dict(current, slug="main", topics=["entra-id"], published=1)]
+        index = topics.related_index(rows)
+        related = topics.related(rows, current, index=index)
+        self.assertEqual(related, [rows[n] for n in (6, 3, 4, 5, 9, 8)])
+        self.assertEqual(topics.related(rows, current, k=2), related[:2])
+        self.assertEqual(topics.related(rows, rows[7], index=index), [])
+
     def test_calendar_dates_follow_the_home_language_and_keep_the_same_iso_day(self):
         for lang, visible in (("de", "09.01.2027"), ("en", "Jan 9, 2027"), ("ja", "2027年1月9日")):
             self.assertEqual(portal.publication_date("2027-01-09", lang),

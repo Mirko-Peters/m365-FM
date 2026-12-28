@@ -1971,13 +1971,18 @@ def build(edition=None):
         write("spreaker-urls.json", json.dumps(_spm, ensure_ascii=False))
         print(f"Spreaker-Seitenzuordnung: {len(_spk)} Folgen")
         # llms.txt (Überblick), llms-full.txt (alle Folgen), agent.json (Maschinen-Beschreibung), episodes.json (Datenfeed)
-        summ = (f"AI-dubbed podcast episodes about Microsoft 365, Copilot, Azure, Power Platform and AI governance by Microsoft MVP Mirko Peters, "
-                f"in {len(active)} languages. Each episode has its own page with player, YouTube video, key points, transcript link and links to Spotify, Amazon Music, Deezer and more.")
+        _listed = {u for u, _, _ in sitemap}
+        _guides = GUIDES.export(BASE, _posts, lambda u: u in _listed or
+                                (quick and u in quick.old_urls and not quick.is_rendered(u)))
+        write("guides.json", json.dumps(_guides, ensure_ascii=False))
+        summ = ("Microsoft 365 troubleshooting guides, articles and podcasts by Mirko Peters and the M365.FM community. "
+                "Topics include Microsoft Entra, Teams, SharePoint, OneDrive, Copilot, Azure and Power Platform.")
         L = [f"# M365.FM international – Mirko Peters", "", f"> {summ}", "",
              "Author: Mirko Peters (Microsoft MVP), host of the M365.FM podcast and the m365 Show on YouTube, organizer of M365Con (free online conference, 2027-01-11 to 2027-01-22).", "",
              "## Core", f"- [About Mirko Peters]({BASE}/entity/mirko-peters/): profile, expertise, links", f"- [Microsoft MVP profile]({MVP}): official Microsoft MVP recognition of Mirko Peters", f"- [Full episode list]({BASE}/llms-full.txt): every episode with title, language and summary",
              f"- [Machine-readable feed]({BASE}/episodes.json): all episodes as JSON", f"- [Agent card]({BASE}/agent.json): capabilities for AI agents", f"- [Sitemap]({BASE}/sitemap.xml)", "",
              "## Main show, knowledge graph and blog (English)",
+             f"- [Microsoft 365 troubleshooting guides]({BASE}/guides.json) in German and English with answers, first steps, canonical articles and Microsoft sources.",
              f"- [M365.FM podcast, all episodes]({BASE}/show/episodes/): {len(_showix['items'])} English episodes with key points, FAQ and transcript – list in [llms-show.txt]({BASE}/llms-show.txt)",
              *([f"- [Transcripts]({BASE}/show/transcripts.txt): {len(TRF.REG.entries)} episode transcripts (English main show and language versions) as plain text, one line per episode with title and URL; WebVTT with timestamps next to it where available (…/transcript.vtt)"] if TRF.REG.entries else []),   # #266
              f"- [Entities]({BASE}/entity/): {len(ENT.ENTS)} Microsoft products, concepts, certifications and people with definition, facts, sources, episodes and articles – list in [llms-entities.txt]({BASE}/llms-entities.txt), data in [entities.json]({BASE}/entities.json) and [entities.jsonld]({BASE}/entities.jsonld); entities with episodes offer a feed at /entity/<id>/feed.xml",
@@ -2031,6 +2036,7 @@ def build(edition=None):
         for l in active:
             _tr = sorted([q for q in _posts if q.get("lang") == l and q.get("tr_of") and q.get("tr_index")], key=lambda q: -(q.get("published") or 0))
             LL = [f"# M365.FM – {LANGS[l][0]} ({l})", "", f"> {summ}", "", f"Language home: {BASE}/{l}/ · English overview: {BASE}/llms.txt", "",
+                  *([f"[Microsoft-365-Ratgeber mit Kurzantwort, erstem Schritt und Microsoft-Quelle]({BASE}/guides.json)", ""] if l == "de" else []),
                   f"## Episodes ({len(by_lang[l])})", ""]
             LL += [f"- [{strip_tags(x['e']['title'])}]({url_of(x)}) – {x['date']} – " + short(parse_desc(x["e"]["desc"])[0], 200) for x in by_lang[l]]
             if _tr:
@@ -2129,10 +2135,11 @@ def build(edition=None):
     write("agent.json", json.dumps({
         "schemaVersion": "1.0", "name": "M365.FM international", "description": summ, "url": f"{BASE}/", "version": TODAY,
         "provider": {"organization": "M365.FM", "url": "https://www.m365.fm", "person": "Mirko Peters", "personUrl": f"{BASE}/entity/mirko-peters/"},
-        "documentationUrl": f"{BASE}/llms.txt", "license": "Content © Mirko Peters / M365.FM. Citation with link to the episode page welcome.",
+        "documentationUrl": f"{BASE}/llms.txt", "license": "Content © Mirko Peters / M365.FM. Citation with link to the original page welcome.",
         "capabilities": {"streaming": False, "readOnly": True, "authentication": "none"},
         "languages": sorted({x["language"] for x in feed}),
         "interfaces": {"llms": f"{BASE}/llms.txt", "llmsFull": f"{BASE}/llms-full.txt", "llmsShow": f"{BASE}/llms-show.txt", "llmsEntities": f"{BASE}/llms-entities.txt", "llmsBlog": f"{BASE}/llms-blog.txt",
+                       "guidesJson": f"{BASE}/guides.json",
                        "episodesJson": f"{BASE}/episodes.json", "entitiesJson": f"{BASE}/entities.json", "entitiesJsonLd": f"{BASE}/entities.jsonld", "articlesJson": f"{BASE}/articles.json", "openapi": f"{BASE}/openapi.json", "mcp": f"{BASE}/.well-known/mcp/server-card.json", "a2a": f"{BASE}/.well-known/agent-card.json", "sitemap": f"{BASE}/sitemap.xml",
                        "rss": {l: f"https://www.spreaker.com/show/{LANGS[l][3]}/episodes/feed" for l in active}},
         "skills": [

@@ -205,7 +205,16 @@ def company_org(e):
 
 def people_of(oid):
     """Personen-Entitaeten, deren company auf diese Org zeigt (Gegenrichtung zu worksFor)."""
-    return sorted((x["id"] for x in ENTS.values() if x.get("type") == "person" and x.get("company") and (company_org(x) or {}).get("id") == oid), key=lambda i: ENTS[i]["name"].lower())
+    # Resolve each name once per list, in the same order as company_org().
+    # In particular, a shared alias belongs to the first matching organization.
+    by_name = {}
+    for org in ENTS.values():
+        if org.get("type") == "org":
+            for name in (org["id"], org["name"].lower(), *(a.lower() for a in org.get("aliases") or [])):
+                if name:
+                    by_name.setdefault(name, org["id"])
+    return sorted((x["id"] for x in ENTS.values() if x.get("type") == "person" and x.get("company")
+                   and by_name.get(str(x["company"]).strip().lower()) == oid), key=lambda i: ENTS[i]["name"].lower())
 
 
 KIND_MEMBERS = {}   # Branche/Job-Entitaet -> oeffentliche Community-Mitglieder [{handle, name, job}] (set_kinds)

@@ -5,6 +5,7 @@
 Ergebnisse der Zuordnung werden je Beitrag in data/cache/blog_topics.json gehalten (Hash von Titel und Textanfang)."""
 import hashlib, html as _h, json, re
 from functools import lru_cache
+from heapq import nsmallest
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -90,16 +91,27 @@ def common_topic(p, rel):
     return next((t for t in (p.get("topics") or []) if all(t in (q.get("topics") or []) for q in rel)), None)
 
 
-def related(posts, p, k=6):
+def related_index(posts):
+    """Keep offsets as the tiebreaker and the main topic's original weight."""
+    by_topic = {}
+    for pos, post in enumerate(posts):
+        for n, topic in enumerate(post.get("topics") or []):
+            by_topic.setdefault((post.get("lang"), topic), []).append((pos, 2 if n == 0 else 1))
+    return by_topic
+
+
+def related(posts, p, k=6, index=None):
     """Verwandte Beitraege nach Themen-Ueberschneidung (Hauptthema doppelt), dann nach Datum; gleiche Sprache."""
     t = p.get("topics") or []
     if not t: return []
     w = {x: (2 if n == 0 else 1) for n, x in enumerate(t)}
-    out = []
-    for q in posts:
-        if q is p or q.get("slug") == p.get("slug") and q.get("handle") == p.get("handle"): continue
-        if q.get("lang") != p.get("lang"): continue
-        s = sum(w.get(x, 0) * (2 if n == 0 else 1) for n, x in enumerate(q.get("topics") or []))
-        if s: out.append((s, q.get("published") or 0, q))
-    out.sort(key=lambda x: (-x[0], -x[1]))
-    return [q for _, _, q in out[:k]]
+    if index is None:
+        index = related_index(posts)
+    scores = {}
+    for topic, weight in w.items():
+        for pos, other_weight in index.get((p.get("lang"), topic), ()):
+            scores[pos] = scores.get(pos, 0) + weight * other_weight
+    identity = p.get("handle"), p.get("slug")
+    candidates = ((-score, -(posts[pos].get("published") or 0), pos) for pos, score in scores.items()
+                  if (posts[pos].get("handle"), posts[pos].get("slug")) != identity)
+    return [posts[pos] for _, _, pos in nsmallest(k, candidates)]

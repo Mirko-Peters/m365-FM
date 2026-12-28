@@ -31,6 +31,25 @@ def entry(post):
     return None
 
 
+def export(base, posts, is_public):
+    """A small citation feed with the same text and sources as the visible answers."""
+    items = []
+    for post in posts:
+        guide = entry(post)
+        if not guide or (post.get("tr_of") and not post.get("tr_index")):
+            continue
+        lang = post["lang"]
+        url = f"{base}{pfx(lang)}/community/u/mirko-p/blog/{post['slug']}/"
+        if not is_public(url):
+            continue
+        copy = guide[lang]
+        items.append({"lang": lang, "topic": guide["topic"], "title": copy["title"], "url": url,
+                      "answer": copy["answer"], "firstStep": copy["step"], "reviewed": REVIEW_DATE,
+                      "source": {"title": copy["label"], "url": guide["source"]}})
+    items.sort(key=lambda row: (row["lang"], row["topic"], row["url"]))
+    return {"publisher": "M365.FM", "count": len(items), "guides": items}
+
+
 def enrich(posts):
     """Apply display copy after checking the original titles against the approved translations."""
     posts = list(posts)

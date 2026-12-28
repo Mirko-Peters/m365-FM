@@ -212,6 +212,7 @@ def build(g, posts, people, api):
         for q in sorted(mine, key=lambda q: (q.get("published") or 0, q["slug"]), reverse=True): _seq.setdefault(_sk(q), []).append(q)
         _pos = {(q["handle"], q["slug"]): i for h, s_ in _seq.items() for i, q in enumerate(s_)}
         _content = [q for q in mine if not MST.is_milestone(q)]
+        _related_index = TOP.related_index(_content)
         _running = SPM.running()   # laufende Sponsorings inkl. Karenzzeit (einmal je Sprache)
         for p in mine:
             a = pb[p["handle"]]; au = f"{BASE}/community/u/{a['handle']}/"
@@ -245,7 +246,7 @@ def build(g, posts, people, api):
             _own_txt = IR.plain_text(body_html)   # Haupttext vor den Anhoeren-Karten (die zeigen Folgentitel, keinen Beitragstext)
             _ms = MST.is_milestone(p)
             if not _ms: body_html = LST.apply(BASE, body_html, p, lang, ENTS)   # "Anhoeren"-Karten (site_listen): 1-2 passende Folgen und "Show folgen", nur bei guter Uebereinstimmung
-            _rel = [] if _ms else TOP.related(_content, p, k=6)
+            _rel = [] if _ms else TOP.related(_content, p, k=6, index=_related_index)
             _rt = TOP.common_topic(p, _rel)   # gemeinsames Thema aller verwandten Artikel: "Weitere Artikel zu {Thema}", sonst "zu verwandten Themen"
             _rin = LC.intro(lang, "post.more", t=EN.label(ENTS[_rt], lang)) if _rt in ENTS else LC.intro(lang, "post.more0")
             relbox = MST.more_box(lang, BASE, posts, p) if _ms else (f'<section class="bl-rel"><h2>{esc(T(lang, "Related articles", "Verwandte Artikel"))}</h2>{_rin}<ul class="bl-list">' + "".join(

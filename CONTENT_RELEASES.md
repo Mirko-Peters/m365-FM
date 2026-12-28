@@ -46,6 +46,12 @@ Der Teilbau und der vollständige Bau verwenden für Medien einen festen UTC-Sti
 | Fehlerhafte Inhalte | Im Ursprung korrigieren bzw. zurückziehen, erneut freigeben, HTTP-Status und Suche prüfen. Eine Rücknahme muss auch im Wochenstand ankommen. |
 | Teilbauten anhalten | GitHub-Variable `CONTENT_RELEASES` auf `0` setzen. Den Minutenlauf bei Bedarf separat über die gleichnamige Worker-Variable stoppen. Die zuletzt freigegebene Fassung bleibt aktiv. Den Site-Worker erst nach einem überprüften vollständigen Neuabgleich auf den Wochenstand zurückschalten, damit gesperrte Seiten gesperrt bleiben. |
 
+## Ratgeber pflegen und prüfen
+
+Für einen veröffentlichten Ratgeber enthält `data/guide_answers.json` die Kurzantwort mit erstem Schritt, Überschrift, Suchbeschreibung und Primärquelle. Eine neue Zeile gibt keinen Beitrag frei. Die deutsche Fassung wartet auf das zugehörige freigegebene Original. Auf den Themenseiten und in `/guides.json` erscheinen nur verfügbare Fassungen. Die Einträge im Feed enthalten dieselben Antworten, Schritte, Quellen und Prüfdaten wie auf den Artikelseiten. Die Verweise in `/llms.txt` und `/agent.json` machen den Feed auffindbar. Eine Aufnahme in Antworten einzelner Suchdienste lässt sich daraus nicht ableiten.
+
+Für die Sichtprüfung eine URL in `/guides.json` öffnen, die Kurzantwort und die Microsoft-Quelle abgleichen und anschließend in der internen Suche nach dem Thema suchen. Bei einer Rücknahme muss der Eintrag auch aus dem Feed verschwinden. `data/article_metadata.json` enthält davon unabhängig die Suchergebnistitel gleichnamiger Beiträge und Ersatztexte für leere Übersetzungsfelder. Vorhandene Überschriften und Kurzbeschreibungen haben Vorrang vor den Ersatztexten.
+
 ## Sucherfolg und Ladezeit prüfen
 
 `team-analytics.yml` legt `organic.md` im verschlüsselten Artefakt `team-analytics` ab. Google-Webklicks und Bing-Webklicks werden auf gleichen, vollständigen 28-Tage-Zeiträumen verglichen. Ziel nach 90 Tagen sind 25 Prozent mehr gemeinsame Suchklicks gegenüber den 28 Tagen vor dem Start. Google-KI-Impressionen, Zitate bei Bing und Copilot sowie tatsächliche Einstiege über Assistenten stehen getrennt. Fehlende Daten bleiben offen. Die KI-Berichte stammen aus `data/stats/ai_performance.json` und brauchen regelmäßige Aktualisierung aus den jeweiligen Konsolen.
