@@ -173,12 +173,13 @@ def check(rec, lang, slug, ents):
     return item, []
 
 
-def collect(ents):
+def collect(ents, slugs=None):
     """-> (freigegebene Eintraege, Bericht). Gleicher Slug beim selben Autor in zwei Sprachen ist ein Fehler (Datenbank: UNIQUE user_id, slug)."""
     items, rep, seen = [], {"approved": 0, "review": 0, "errors": []}, {}
     if not DIR.exists(): return items, rep
     for f in sorted(DIR.glob("*/*.md")):
         lang, slug = f.parent.name, f.stem
+        if slugs is not None and slug not in slugs: continue
         if lang not in LANGS or slug.startswith("_"): continue
         rec = SNS.parse_file(f)
         st = str(rec["meta"].get("status") or "review").lower()
@@ -217,10 +218,11 @@ class _AnyTopic:
     def __contains__(self, x): return True
 
 
-def tr_sources(ents=None):
+def tr_sources(ents=None, slugs=None):
     """Freigegebene, fehlerfreie englische Pakete als Quelle fuer translate_blog.py, mit denselben Feldern wie die frueheren Beitraege
     (title, desc, html, faq im schema.org-Format, iso). HTML genau wie im Index fuer den Worker (render). Ohne ents keine Themen-Pruefung."""
-    items, _ = collect(_AnyTopic() if ents is None else ents)
+    args = (_AnyTopic() if ents is None else ents,)
+    items, _ = collect(*args) if slugs is None else collect(*args, slugs=slugs)
     return [{"slug": TR_PREFIX + it["slug"], "cp_slug": it["slug"], "author": it["author"], "title": it["title"], "desc": it["summary"], "html": it["html"],
              "faq": [{"name": q["q"], "acceptedAnswer": {"text": q["a"]}} for q in it["faq"]],
              "iso": datetime.fromtimestamp(it["published"], timezone.utc).isoformat()} for it in items if it["lang"] == "en"]
@@ -229,14 +231,14 @@ def tr_sources(ents=None):
 COPY = ("id", "handle", "name", "slug", "topics", "published", "created", "updated", "coauthors")   # vom englischen Original (Datenbank) uebernommen
 
 
-def translations(BASE, posts, ents):
+def translations(BASE, posts, ents, slugs=None):
     """Sprachfassungen der englischen Pakete aus data/blog_i18n, derselbe Weg wie bei den frueheren Beitraegen (site_legacy_blog.translations):
     tr_of='en', ai_tr (KI-Hinweis + Link aufs Original), tr_index je Sprache aus data/blog_tr.json (Index, Sitemap, hreflang).
     Nur vollstaendige, zum aktuellen Paket passende Fassungen (translate_blog.assemble) und nur, wenn das englische Original live in der
     Datenbank steht (sonst zeigte 'Englisches Original lesen' ins Leere). Statisch wie die frueheren Beitraege (legacy: keine Stimmen/Kommentare)."""
     import site_legacy_blog as LBL
     build, index = LBL.tr_config()
-    srcs = tr_sources(ents) if build else []
+    srcs = (tr_sources(ents) if slugs is None else tr_sources(ents, slugs)) if build else []
     if not srcs: return []
     import translate_blog as TB
     old = {p.get("slug") for p in LBL.P.load("blog_posts")}   # Slug eines frueheren Beitrags: der Worker uebernimmt das Paket dann nicht, das Original waere der alte Beitrag
@@ -252,7 +254,8 @@ def translations(BASE, posts, ents):
     out = []
     for lang in build:
         import site_i18n_overrides as OVR
-        data = TB.load_lang(lang); n = 0   # Handtexte der Redaktion legt nur TB.assemble(..., lang) darueber (i18n_overrides); OVR liefert der Redaktion nur zu
+        data = TB.load_lang(lang) if slugs is None else TB.load_lang(lang, {s["slug"] for s in srcs})
+        n = 0
         for s in srcs:
             o = orig.get((s["author"], s["cp_slug"]))
             if o: OVR.note_blog(lang, s["slug"], s, data.get(s["slug"]))

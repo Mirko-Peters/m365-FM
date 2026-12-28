@@ -323,11 +323,20 @@ def build_learn(ctx):
         _gm = MM.glossary_meta(lang, len(terms)) or (f'{t["glossary"]} – M365.FM', t["glossary_intro"])
         write(f"{rel}/index.html", page(lang, _gm[0], _gm[1], gb, body, None, gloss_ld(lang, gb), og_type="website", extra_head=LCSS))
         sitemap.append((gb, TODAY, None))
+        # A course/quiz edit cannot alter thousands of retired glossary links.
+        edition = g.get("edition")
+        if edition and edition.fast and not edition.changed_any("entity") and not edition.changed.get("learn"):
+            continue
+        if edition:
+            edition.start("glossary-redirects")
         for x in terms:   # Einzelne Glossarseiten gibt es nicht mehr: Hinweisseite mit Verknuepfung zur Entitaet
             u = f"{gb}{x['id']}/"; tgt = f"{BASE}/{'de/' if lang == 'de' else ''}entity/{x['id']}/"
             tl = ("Seite ausgemustert", "Dieser Glossareintrag ist jetzt die Entität:", "Glossar") if lang == "de" else ("Page retired", "This glossary entry is now the entity:", "Glossary")
             bb = f'<main class="wrap"><h1>{tl[0]}</h1><p>{tl[1]} <a class="btn main" href="{tgt}">{esc(x["name"])}</a></p><p><a class="btn" href="{gb}">{tl[2]}</a></p></main>'
             (g.get("write_r2") or write)(f"{rel}/{x['id']}/index.html", page(lang, tl[0], tl[1], u, bb, None, [], noindex=True))   # noindex-Hinweisseiten (je ~12 kB, ~44 MB): R2 statt GitHub Pages (Groessenlimit docs/)
+
+        if edition:
+            edition.start("learn")
 
     for lang in langs_all:
         t = T(lang)

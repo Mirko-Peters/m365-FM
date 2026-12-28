@@ -1,0 +1,269 @@
+import gzip
+import io
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from tools import content_release as release
+from tools import release_feeds
+import site_publish as pub
+from site_i18n import ALL_COMM_LANGS
+
+
+class Missing(Exception):
+    response = {"Error": {"Code": "NoSuchKey"}}
+
+
+class FakeR2:
+    """Reject stale or unconditional pointer writes like the production store."""
+    def __init__(self):
+        self.items = {}
+        self.count = 0
+        self.fail = None
+
+    def get_object(self, *, Key, Bucket):
+        if Key not in self.items:
+            raise Missing()
+        body, tag = self.items[Key]
+        return {"Body": io.BytesIO(body), "ETag": tag}
+
+    def put_object(self, *, Key, Body, Bucket, IfMatch=None, IfNoneMatch=None, **kw):
+        if self.fail and self.fail in Key:
+            raise IOError("upload failed")
+        if IfNoneMatch == "*" and Key in self.items:
+            raise RuntimeError("PreconditionFailed")
+        if Key == release.HEAD:
+            if IfMatch:
+                if self.items[Key][1] != IfMatch:
+                    raise RuntimeError("PreconditionFailed")
+            elif IfNoneMatch != "*" or Key in self.items:
+                raise RuntimeError("PreconditionFailed")
+        self.count += 1
+        self.items[Key] = (Body, f'"v{self.count}"')
+
+
+class PublishTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.state = self.root / "state.json.gz"
+        self.store = release.Store(FakeR2(), "private")
+        self.base = dict(format=pub.VERSION, base=release.SITE, languages=list(ALL_COMM_LANGS),
+                         fetched="2026-12-28T07:00:00+00:00", outputs={"index.html": ["home", "abc"]},
+                         sitemap=[[release.SITE + "/", "2026-12-28", None]])
+        pub.write_state(self.state, self.base)
+        self.env = patch.dict(os.environ, GITHUB_RUN_ID="125", GITHUB_RUN_ATTEMPT="1")
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        release.stage_weekly(self.store, release.reserve(self.store), self.state)
+        self.assertTrue(release.complete_weekly(self.store, self.store.read(release.candidate_path())[0]))
+
+    def delta(self, name):
+        item = pub.Edition(self.state, self.base)
+        item.state.update(fetched="2026-12-28T08:00:00+00:00")
+        page = self.root / name
+        page.write_text(name)
+        item.new = {name + "/index.html": page}
+        item.dropped = {"gone/index.html"}
+        item.notifications = [release.SITE + "/" + name + "/"]
+        item.search = {"docs": [{"id": "en:/" + name + "/"}], "remove": ["en:/gone/"]}
+        return item
+
+    def test_partial_upload_does_not_change_live_pointer(self):
+        before = self.store.head()
+        self.store.client.fail = "routes.json"
+        with self.assertRaises(IOError):
+            release.stage_delta(self.store, release.reserve(self.store), self.delta("probe"))
+        self.assertEqual(self.store.head(), before)
+        self.assertTrue(all(path.startswith(release.PREFIX) for path in self.store.client.items))
+
+    def test_concurrent_releases_and_weekly_finish(self):
+        self.store.put(release.QUEUE, {"token": "1" * 24})
+        weekly, ticket = release.reserve(self.store), release.reserve(self.store)
+        release.stage_weekly(self.store, weekly, self.state)
+        self.store.put(release.QUEUE, {"token": "2" * 24})
+        winner = release.stage_delta(self.store, ticket, self.delta("new"))
+        self.assertEqual(winner["token"], "1" * 24)
+        self.assertNotEqual(winner["token"], release.reserve(self.store)["queue"]["token"])
+        self.assertFalse(release.complete_weekly(self.store, self.store.read(release.candidate_path())[0]))
+        with self.assertRaisesRegex(RuntimeError, "PreconditionFailed"):
+            release.stage_delta(self.store, ticket, self.delta("stale"))
+        self.assertEqual(self.store.head()[0], winner)
+        live = release.stage_delta(self.store, release.reserve(self.store), self.delta("next"))
+        self.assertEqual(live["token"], "2" * 24)
+        root = release.directory(live["id"])
+        routes = self.store.read(root + "routes.json")[0]
+        self.assertEqual(routes, {"new/index.html": winner["id"], "next/index.html": live["id"], "gone/index.html": "-"})
+        self.assertEqual(len(self.store.read(root + "notify.json")[0]["submit"]), 2)
+        search = json.loads(gzip.decompress(self.store.get(root + "search.json.gz")[0]))
+        self.assertEqual(set(search), {"en:/new/", "en:/next/", "en:/gone/"})
+        self.assertEqual(self.store.read(root + "search-1.json")[0]["rows"][0]["remove"], "en:/gone/")
+        self.assertFalse(any(key.startswith("pages/") for key in self.store.client.items))
+
+    def test_timing_history_is_private_and_deduplicated_across_weeklies(self):
+        then = 1798500000
+        self.store.put(release.QUEUE, {"token": "3" * 24, "available": then - 164})
+        with patch("tools.content_release.time.time", return_value=then):
+            release.stage_delta(self.store, release.reserve(self.store), self.delta("probe"))
+            release.stage_delta(self.store, release.reserve(self.store), self.delta("other"))
+            ticket = release.reserve(self.store)
+            release.stage_weekly(self.store, ticket, self.state)
+            with self.assertRaisesRegex(RuntimeError, "PreconditionFailed"):
+                release.stage_weekly(self.store, ticket, self.state)
+            release.complete_weekly(self.store, self.store.read(release.candidate_path())[0])
+        current = self.store.head()[0]
+        self.assertEqual(release.recent_timings(self.store, current, then), [[then, 164]])
+        self.assertFalse(release.recent_timings(self.store, current, then + 90 * 86400))
+
+    def test_purge_and_indexnow_receipt_can_retry(self):
+        import purge_changed
+        record = release.stage_delta(self.store, release.reserve(self.store), self.delta("new"))
+        with patch.dict(os.environ, CLOUDFLARE_API_TOKEN="test", INDEXNOW_KEY="example"), \
+             patch.object(purge_changed, "zone_id", return_value="site"), \
+             patch.object(purge_changed, "cf", return_value={"success": True}) as purge, \
+             patch("urllib.request.urlopen") as post:
+            post.return_value.__enter__.return_value.status = 429
+            with self.assertRaisesRegex(RuntimeError, "429"):
+                release.notify(self.store, record)
+            post.return_value.__enter__.return_value.status = 202
+            release.notify(self.store, record)
+            release.notify(self.store, record)
+            self.assertEqual(post.call_count, 2)
+            self.assertEqual(purge.call_count, 2)
+            self.assertEqual(json.loads(post.call_args.args[0].data)["urlList"], [release.SITE + "/new/"])
+            self.assertIn(release.SITE + "/gone/", purge.call_args.args[1]["files"])
+            self.assertNotIn("purge_everything", purge.call_args.args[1])
+
+    def test_only_complete_live_baseline_and_public_keys(self):
+        for key in ("../abc", "foo/%2e%2e/a", "/abs", "search/part-1.json", "meta/state", "admin/file", "a\\b", "foo//b"):
+            self.assertFalse(pub.safe_relative(key), key)
+        self.assertTrue(pub.safe_relative("de/themen/gerät/index.html"))
+        pub.write_state(self.state, {**self.base, "languages": ["en", "de"]})
+        with self.assertRaises(RuntimeError):
+            release.stage_weekly(self.store, release.reserve(self.store), self.state)
+        with self.assertRaises(ValueError):
+            self.store.put("pages/anything", b"unsafe")
+
+    def test_only_touched_owners_can_remove_urls(self):
+        old = {**self.base, "outputs": {"de/old.html": ["post:a", "old"], "en/other.html": ["post:b", "unchanged"]}}
+        item = pub.Edition(self.state, old)
+        item.start("post:a")
+        item.track(lambda rel, raw: (self.root / rel).write_text(raw))("index.html", "neu")
+        item.collect([self.root])
+        self.assertEqual(item.dropped, {"de/old.html"})
+        self.assertIn("en/other.html", item.state["outputs"])
+        self.assertEqual(list(item.new), ["index.html"])
+
+    def test_rebuild_keeps_noindex_people_searchable_and_retires_old_rows(self):
+        base = release.SITE
+        out = self.root / "docs"
+        out.mkdir()
+        indexed = base + "/de/entity/expert/"
+        thin = base + "/de/entity/guest/"
+        dropped = base + "/de/entity/retired/"
+        previous = dict(self.base, redirects={}, paths=[pub.rel_of(u) for u in (indexed, thin, dropped)],
+                        outputs={pub.rel_of(u): ["entity:people", "old"] for u in (indexed, thin, dropped)},
+                        sitemap=[[u, "2026-12-27", None] for u in (indexed, thin)])
+        edit = pub.Edition(self.state, previous)
+        edit.base, edit.api = base, "https://example.test"
+        def save(rel, data):
+            dest = out / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(data, encoding="utf-8")
+        write = edit.track(save)
+        edit.start("entity:people")
+        for u in (indexed, thin, base + "/fr/entity/guest/", base + "/de/entity/second/"):
+            robots = "index,follow" if u == indexed else "noindex,follow"
+            write(pub.rel_of(u), f'<html><title>Test</title><link rel="canonical" href="{u}">'
+                  f'<meta name="robots" content="{robots}"><h1>Test</h1></html>')
+        with patch("site_fetch.states", return_value={}):
+            edit.finish([out], [(indexed, "2026-12-28", None)], "2026-12-28", ["de", "fr", "en"],
+                        write, [], lambda roots: (0, 0, {}))
+        self.assertEqual({d["url"] for d in edit.search["docs"]}, {indexed, thin, base + "/de/entity/second/"})
+        self.assertEqual(edit.search["remove"], ["de:/de/entity/retired/"])
+        self.assertEqual(set(edit.notifications), {thin, indexed})  # lost indexability, never new noindex pages
+        self.assertEqual({r[0] for r in pub.load_state(self.state)["sitemap"]}, {indexed})
+
+    def test_live_archive_cannot_retire_a_different_section(self):
+        wrong = "de/bildlizenz/index.html"
+        previous = dict(self.base, outputs={wrong: ["live", "old"]})
+        edit = pub.Edition(self.state, previous)
+        edit.start("live")
+        with self.assertRaisesRegex(ValueError, "Fremde Datei"):
+            edit.collect([self.root])
+        self.assertNotIn(wrong, edit.dropped)
+
+    def test_episode_navigation_tracks_removed_and_new_topics(self):
+        state = dict(self.base, ep_about={"old": ["teams"], "other": ["sharepoint"]},
+                     dub_order={"de": ["a", "removed", "b", "c"]}, dub_about={"removed": ["security"]})
+        edit = pub.Edition(self.state, state)
+        edit.dubs.add("removed")
+        edit.shows.update(["old", "new"])
+        edit.dub_dependencies({"de": [{"vid": k} for k in ("a", "b", "c")]}, lambda lang, item: ["entra-id"])
+        edit.show_dependencies({"new": ["azure"], "other": ["sharepoint"]})
+        self.assertEqual(edit.entities, {"security", "entra-id", "teams", "azure"})
+        self.assertEqual(edit.dubs, {"a", "b", "removed"})
+        self.assertEqual(edit.shows, {"old", "new"})
+        self.assertNotIn("removed", edit.state["dub_about"])
+        self.assertIn("entity:teams", edit.touched)
+
+    def test_bucket_diff_selects_one_translation(self):
+        path = self.root / "data/blog_i18n/de/ab.json.gz"
+        path.parent.mkdir(parents=True)
+        records = {"first": {"title": "Eins"}, "second": {"title": "Zwei"}}
+        path.write_bytes(gzip.compress(pub.packed(records)))
+        buckets, before = pub.translation_files(["de"], {}, self.root)
+        with patch("gzip.open", side_effect=AssertionError("unchanged partition")):
+            self.assertEqual(pub.translation_files(["de"], buckets, self.root)[1], before)
+        records["second"] = {"title": "Neu"}
+        path.write_bytes(gzip.compress(pub.packed(records)))
+        _, after = pub.translation_files(["de"], buckets, self.root)
+        self.assertEqual(pub.differences(before, after), {"de:second"})
+
+    def test_youtube_live_feed_preserves_urls_and_can_survive_a_provider_outage(self):
+        source = self.root / "data/live.json"
+        channel = "UC" + "1" * 22
+        record = {"id": "abcdefghijk", "title": "Original", "published": "2026-01-01T00:00:00", "views": 10}
+        archive = {"channel": channel, "streams": [record]}
+        release_feeds.save(source, archive)
+        now = datetime(2026, 12, 28, 12, tzinfo=timezone.utc)
+        entries = "".join(f"<entry><yt:videoId>{vid}</yt:videoId><title>Teams {vid}</title>"
+                          f"<published>{year}-01-01T00:00:00+00:00</published></entry>"
+                          for vid, year in (("abcdefghijk", 2026), ("new_record1", 2026), ("tomorrow_12", 2027)))
+        xml = ('<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">'
+               + entries + '</feed>')
+        diff = release_feeds.live({}, self.root, lambda _: xml, now)
+        self.assertEqual(set(diff), {"abcdefghijk", "new_record1"})
+        self.assertEqual(diff["abcdefghijk"]["row"]["slug"], "abcdefghijk-original")
+        self.assertEqual(diff["abcdefghijk"]["row"]["views"], 10)
+        release_feeds.save(source, archive)
+        def offline(_):
+            raise TimeoutError("offline")
+        self.assertEqual(release_feeds.live({"live_inputs": diff}, self.root, offline, now), diff)
+        record["title"] = "Edited by publisher"
+        release_feeds.save(source, archive)
+        self.assertEqual(set(release_feeds.live({"live_inputs": diff}, self.root, offline, now)), {"new_record1"})
+
+    def test_public_rss_discards_future_and_thin_episodes_and_preserves_known_slug(self):
+        root = self.root
+        release_feeds.save(root / "config.json", {"show_map": {"en": 1234}})
+        items = []
+        for sid, year, description in (("100000001", "2026", "Kurz erklärt"), ("100000002", "2027", "Morgen"), ("100000003", "2026", "")):
+            items.append(f"<item><title>Office {sid}</title><guid>{sid}</guid><pubDate>Mon, 28 Dec {year} 09:00:00 GMT</pubDate>"
+                         f'<enclosure url="https://example.test/episodes/{sid}/audio"/><description>{description}</description></item>')
+        xml = "<rss><channel>" + "".join(items) + "</channel></rss>"
+        now = datetime(2026, 12, 28, 12, tzinfo=timezone.utc)
+        bundle = release_feeds.refresh({}, root, lambda _: xml, now)
+        self.assertEqual(list(bundle["main"]), ["100000001"])
+        self.assertEqual(list(bundle["notes"]["en"]), ["100000001"])
+        for name in ("en_episodes.json", "show_notes/en.json"):
+            (root / "data" / name).unlink()
+        prev = {"inputs": {"main": {"fixed-slug": ["signature", "100000001", []]}}, "feed_inputs": bundle}
+        with patch("tools.release_feeds.feed", side_effect=IOError("offline")) as offline:
+            self.assertEqual(release_feeds.refresh(prev, root, offline, now), bundle)
+        self.assertEqual(release_feeds.read(root / "data/episode_slugs.json")["100000001"], "fixed-slug")

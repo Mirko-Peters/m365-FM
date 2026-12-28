@@ -126,8 +126,9 @@ def _block(lang, slot, pub, base=""):
 
 
 def con_running(today=None):
-    from datetime import date
-    return (today or date.today().isoformat()) <= CON_UNTIL
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return (today or datetime.now(ZoneInfo("Europe/Berlin")).date().isoformat()) <= CON_UNTIL
 
 
 def css_needed(base, today=None):
@@ -308,6 +309,8 @@ def slot_eligible(base, body, canonical, noindex=False):
     if noindex:
         return False
     sc = slot_cfg()
+    if 'class="portal"' in body:
+        return False  # Themenlinks machen die Startseite nicht zur Artikelseite.
     path = canonical.replace(base, "") or "/"
     if path in ("/", ""):
         return False
@@ -463,7 +466,15 @@ def inject_slots(base, body, lang, canonical, today=None):
     if on.get("mid"):
         con = con_running(today)
         early = _house(base, lang, today) if con else _adv_house(base, lang)
-        new = _place_intro(body, _slot("mid", lang, pt, topics, early, house_key="m365con" if con else adv_key, slug=slug))
+        mid = _slot("mid", lang, pt, topics, early, house_key="m365con" if con else adv_key, slug=slug)
+        if con:
+            # Fallback für HTML aus dem letzten Wochenbau. Der Site-Worker
+            # schaltet um, der Browser übernimmt bereits geöffnete Seiten.
+            after = _track(_adv_house(base, lang), adv_key, "mid", pt, lang, topics[0] if topics else "", slug)
+            if adv_key != "sponsor":
+                mid = mid.replace('data-house="m365con"', f'data-house="m365con" data-after-house="{adv_key}"')
+            mid = mid.replace("</div></aside>", f'<div data-after-con="{adv_key}" hidden>{after}</div></div></aside>')
+        new = _place_intro(body, mid)
         placed = new != body
         body = new
     if long_page and on.get("mid2"):
@@ -509,6 +520,13 @@ def _place_intro(body, block):
     if a < 0:
         return body
     region = body[a:z]
+    if '<article class="wk-body" data-guide' in region:
+        # Never use the byline, disclosure or heading as the first solution.
+        # A short article without a safe break simply has no mid slot.
+        marker = "<!--guide-ad-break-->"
+        if marker not in region:
+            return body
+        return body[:a] + region.replace(marker, block, 1) + body[z:]
     start = 0
     m = re.search(r"</h1>", region)
     if m:
@@ -551,6 +569,11 @@ def _place_mid(body, block):
         return body
     a, z = _region(body)
     if a >= 0:
+        if '<article class="wk-body" data-guide' in body[a:z]:
+            start = re.search(r'data-ad-slot="mid".*?</aside>', body[a:z], re.S)
+            if not start:
+                return body
+            a += start.end()
         region = body[a:z]; parts = re.split(r"(?=<h2\b)", region)
         if len(parts) > 3:
             parts.insert(3, block)

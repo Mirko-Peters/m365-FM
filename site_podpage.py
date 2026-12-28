@@ -686,6 +686,10 @@ def build(g):
     _anc = lambda h, l, ref=None: ANC.improve(h, l, _ATT, ref=ref, area="shownotes-" + ("en" if l == "en" else "tr"))
     _MPU = MP.Uniq(); _MPL = MP.Uniq()   # einmalige SEO-Titel: englische Folgen, Sprachfassungen
     for k, e in enumerate(eps):
+        if g.get("edition"):
+            if not g["edition"].needs("show", e["slug"]):
+                continue
+            g["edition"].start("episode:" + e["slug"])
         r, tr = tr_for(e)
         nrec = SNT.get("en", title=e["name"])   # Spreaker-Show-Notes (oder im Editor bearbeitete Fassung) statt Podpage-Sicherung
         nkp, nnotes, nfaq, nld = SNT.blocks(nrec, "en")
@@ -816,6 +820,8 @@ def build(g):
         print(f"Show Notes neu geschrieben: {_RWC.get('used', 0)} von {_RWC.get('thin', 0)} duennen Folgen ersetzt; unveraendert: {_RWC.get('long', 0)} ausfuehrlich, {_RWC.get('edited', 0)} im Editor bearbeitet, "
               f"{_RWC.get('full', 0)} mit Vollfassung" + (f", {_RWC['unknown']} duenn, aber Editor-Export nicht abrufbar" if _RWC.get("unknown") else ""))
 
+    if g.get("edition"):
+        g["edition"].start("show-pages")
     # Listen (paginiert)
     _list_langs = [l for l in TRL if any(TRL[l].get(e["slug"]) and TRL[l][e["slug"]][0] for e in eps)]
     _list_alts = {"en": f"{root}episodes/", **{l: loc_url(l, "episodes/") for l in _list_langs}}   # T42: englische Liste und Sprachlisten gegenseitig

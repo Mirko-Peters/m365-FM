@@ -256,16 +256,50 @@ def fix_href(href, res):
     return None, st, f"https://{h}{p}"
 
 
+_ARTICLE = re.compile(r"/(?:[a-z]{2}/)?community/u/[\w-]+/blog/[\w-]+/?$", re.I)
+_ANCHOR = re.compile(r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<a\b([^>]*)>((?:(?!<a\b).)*?)</a\s*>', re.I | re.S)
+
+
+def article_path(href):
+    dest = split_internal(href)
+    if dest and _ARTICLE.fullmatch(dest[2]):
+        return dest[2].rstrip("/") + "/"
+    return ""
+
+
 def rewrite_html(html, res, stats=None, page=""):
-    """Alle href-Attribute einer Seite pruefen; nur weiterleitende interne Links werden ersetzt. stats sammelt Zahlen und Fundstellen."""
+    """Defekte Artikelanker als Text ausgeben. Die Quelldatei bleibt unverändert.
+
+    Die Prüfung läuft nach dem Rendern beider Ausgabebäume. Ein Eintrag in
+    imports/blog oder in der Freigabeliste ist kein Beweis für eine Live-URL.
+    """
     if "href" not in html:
         return html
+    unavailable = set()
+    track_links = isinstance(stats, Stats) and _ARTICLE.fullmatch(page)
     def rep(m):
         new, st, tgt = fix_href(m.group(3), res)
+        if track_links and "/blog/" in (new or m[3]):
+            target = article_path(new or m[3])
+            if target and target != page:
+                stats.linked.setdefault(target, set()).add(page)
+        if st in ("broken", "missing") and article_path(m.group(3)):
+            unavailable.add(m.group(3))
         if stats is not None and st not in ("external", "ok"):
             stats.add(page, m.group(3), st, tgt)
         return f"{m.group(1)}{m.group(2)}{new}{m.group(2)}" if new is not None else m.group(0)
-    return _HREF.sub(rep, html)
+    html = _HREF.sub(rep, html)
+    if not unavailable:
+        return html
+
+    def defer(m):
+        href = _HREF.search(m[1] or "")
+        if not href or href[3] not in unavailable:
+            return m[0]
+        if isinstance(stats, Stats):
+            stats.deferred.setdefault(article_path(href[3]), set()).add(page)
+        return m[2]  # Inline-Auszeichnungen im Linktext behalten
+    return _ANCHOR.sub(defer, html)
 
 
 _LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
@@ -350,6 +384,8 @@ class Stats:
         self.pages = {}    # Seite -> Anzahl umgeschriebener Links
         self.examples = {}   # status -> {alt: ziel}
         self.unfixed = {}   # status -> {href: [seiten]}
+        self.deferred = {}  # fehlendes Artikelziel -> bei Veröffentlichung erneut rendern
+        self.linked = {}    # bei Rückzug auch verweisende Beiträge aktualisieren
 
     def add(self, page, href, st, tgt):
         self.n[st] = self.n.get(st, 0) + 1
@@ -375,7 +411,9 @@ class Stats:
         for p, n in self.pages.items():   # Bereich der Seite (Sprachpfad zusammengefasst): wo stecken die alten Links?
             a = sec.setdefault(section(p), [0, 0]); a[0] += 1; a[1] += n
         return {"counts": self.n, "pages_fixed": len(self.pages), "by_section": dict(sorted(sec.items(), key=lambda x: -x[1][1])),
-                "top_pages": top[:300], "examples": self.examples, "unfixed": self.unfixed}
+                "top_pages": top[:300], "examples": self.examples, "unfixed": self.unfixed,
+                "deferred_articles": {k: sorted(v) for k, v in self.deferred.items()},
+                "linked_articles": {k: sorted(v) for k, v in self.linked.items()}}
 
 
 def _files(root):
@@ -394,7 +432,8 @@ def verify_tree(roots, res, limit=200):
     class _S(Stats):
         def add(self, page, href, s_, tgt):
             st.add(page, href, s_, tgt)
-            if s_ in BLOCKING and len(bad) < limit: bad.append((page, href, s_, tgt))
+            if (s_ in BLOCKING or (s_ in ("broken", "missing") and article_path(href))) and len(bad) < limit:
+                bad.append((page, href, s_, tgt))
     rec = _S()
     for root in roots:
         root = Path(root)

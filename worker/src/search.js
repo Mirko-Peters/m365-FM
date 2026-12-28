@@ -125,6 +125,101 @@ async function backfillSearchTitleNorm(db) {
   return rows.length;
 }
 
+// An edition can overtake a multi-part weekly import. Keep the guard in SQL
+// so an older importer between its SELECT and its write cannot undo an edit.
+const guard = "NOT EXISTS (SELECT 1 FROM edition_search e WHERE e.id=search_doc.id AND e.fetched>=?)";
+const newer = "NOT EXISTS (SELECT 1 FROM edition_search e WHERE e.id=search_doc.id AND e.revision>?)";
+const validTime = (iso) => Number.isFinite(Date.parse(iso)) ? Date.parse(iso) : 0;
+async function writeSearchDocs(db, docs, { weekly, release, removals = [] }) {
+  const existing = await currentRows(db, docs.map((doc) => doc.id));
+  const pending = [];
+  const timestamp = now();
+  let changed = 0;
+  const cutoff = release ? release.revision : weekly != null ? validTime(weekly) : null;
+  const condition = release ? " AND " + newer : cutoff != null ? " AND " + guard : "";
+  const args = cutoff != null ? [cutoff] : [];
+  function mark(id) {
+    if (release) pending.push(db.prepare(
+      "INSERT INTO edition_search(id,fetched,revision) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET fetched=excluded.fetched,revision=excluded.revision WHERE excluded.revision>edition_search.revision",
+    ).bind(id, validTime(release.fetched), release.revision));
+  }
+  async function flush() {
+    if (pending.length) await db.batch(pending.splice(0));
+  }
+  for (const id of removals) {
+    if (pending.length > 95) await flush();
+    mark(id);
+    pending.push(db.prepare("UPDATE search_doc SET gone=1 WHERE id=? AND gone=0" + condition).bind(id, ...args));
+    pending.push(db.prepare("DELETE FROM search_fts WHERE rowid=(SELECT rowid FROM search_doc WHERE id=? AND gone=1)").bind(id));
+  }
+  for (const doc of docs) {
+    if (pending.length > (release ? 95 : 96)) await flush();
+    mark(doc.id);
+    const h = hash(JSON.stringify(doc));
+    const titleNorm = normalizeTitle(doc.title);
+    const old = existing.get(doc.id);
+    if (old?.h === h && !old.gone) {
+      if (old.title_norm !== titleNorm) {
+        pending.push(db.prepare("UPDATE search_doc SET title_norm=? WHERE id=? AND title_norm<>?" + condition)
+          .bind(titleNorm, doc.id, titleNorm, ...args));
+      }
+      continue;
+    }
+    pending.push(db.prepare(
+      "INSERT INTO search_doc(id,url,lang,type,title,title_norm,summary,keywords,entities,date,image,h,gone,updated,grp) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,0,?,? WHERE 1" + condition.replace("search_doc.id", "?") + " " +
+      "ON CONFLICT(id) DO UPDATE SET url=excluded.url,lang=excluded.lang,type=excluded.type,title=excluded.title,title_norm=excluded.title_norm,summary=excluded.summary,keywords=excluded.keywords,entities=excluded.entities,date=excluded.date,image=excluded.image,h=excluded.h,gone=0,updated=excluded.updated,grp=excluded.grp " +
+      "WHERE (search_doc.h<>excluded.h OR search_doc.gone=1)" + condition,
+    ).bind(doc.id, doc.url, doc.lang, doc.type, doc.title, titleNorm, doc.summary, doc.keywords, doc.entities, doc.date, doc.image, h, timestamp, doc.grp, ...(args.length ? [doc.id, ...args, ...args] : [])));
+    // FTS must reflect the winning row, including when a stale upsert was ignored.
+    pending.push(db.prepare("DELETE FROM search_fts WHERE rowid=(SELECT rowid FROM search_doc WHERE id=?)").bind(doc.id));
+    pending.push(db.prepare("INSERT INTO search_fts(rowid,title,keywords,summary) SELECT rowid,title,keywords,summary FROM search_doc WHERE id=? AND gone=0").bind(doc.id));
+    changed++;
+  }
+  await flush();
+  if (changed || removals.length) await wakeVectors(db);
+  return changed;
+}
+
+export async function importEditionSearch(env, head, limit = 3) {
+  const db = env.DB;
+  if (!head || !head.parts) return { parts: 0 };
+  if (!/^[0-9a-f]{24}$/.test(head.id) || !Number.isSafeInteger(head.revision) || head.revision <= 0 ||
+      !Number.isInteger(head.parts) || head.parts < 0 || head.parts > 10000) throw new Error("Invalid search edition");
+  const cursor = JSON.parse((await meta(db, "edition_cursor"))?.v || "{}");
+  if (cursor.revision > head.revision) return { parts: 0 };
+  const start = head.id === cursor.id ? cursor.part : 0;
+  if (start >= head.parts) return { parts: 0 };
+  await ensureSearchFts(db);
+  const siteOrigin = new URL(env.SITE).origin;
+  let parts = 0;
+  for (let part = start + 1; part <= Math.min(start + limit, head.parts); part++) {
+    const obj = await env.PAGES.get("meta/editions/" + head.id + "/search-" + part + ".json");
+    const chunk = await obj?.json();
+    if (chunk?.id !== head.id || !Array.isArray(chunk.rows) || chunk.rows.length > 100) throw new Error("Missing search part " + part);
+    const grouped = new Map();
+    for (const row of chunk.rows) {
+      if (!validTime(row.fetched)) throw new Error("Missing search timestamp");
+      const batch = grouped.get(row.fetched) || { docs: [], removals: [] };
+      if (typeof row.remove === "string" && /^[a-z]{2}:\/[^?#]*$/.test(row.remove)) batch.removals.push(row.remove);
+      else {
+        const doc = normalizeDoc(row.doc, siteOrigin);
+        if (!doc || doc.id !== doc.lang + ":" + decodeURI(new URL(doc.url).pathname)) throw new Error("Invalid search document");
+        batch.docs.push(doc);
+      }
+      grouped.set(row.fetched, batch);
+    }
+    for (const [fetched, { docs, removals }] of grouped) {
+      const current = await withoutBlockedEntities(db, await withoutHiddenPeople(db, docs), { fetched }, head.id);
+      const visible = new Set(current.map((doc) => doc.id));
+      for (const doc of docs) if (!visible.has(doc.id)) removals.push(doc.id);
+      await writeSearchDocs(db, current, { release: { fetched, revision: head.revision }, removals });
+    }
+    await setMeta(db, "edition_cursor", JSON.stringify({ id: head.id, revision: head.revision, part }));
+    parts++;
+  }
+  return { parts };
+}
+
 export async function importSearchIndex(env) {
   const db = env.DB;
   const manifest = await getJson(env, "/search/manifest.json");
@@ -150,33 +245,8 @@ export async function importSearchIndex(env) {
 
   const siteOrigin = new URL(env.SITE).origin;
   const docs = await withoutBlockedEntities(db, await withoutHiddenPeople(db, json.docs.map((doc) => normalizeDoc(doc, siteOrigin)).filter(Boolean)), manifest, cycle);
-  const existing = await currentRows(db, docs.map((doc) => doc.id));
-  const statements = [];
-  const timestamp = now();
-  let changed = 0;
-  for (const doc of docs) {
-    const h = hash(JSON.stringify(doc));
-    const titleNorm = normalizeTitle(doc.title);
-    const old = existing.get(doc.id);
-    if (old?.h === h && !old.gone) {
-      if (old.title_norm !== titleNorm) {
-        statements.push(db.prepare("UPDATE search_doc SET title_norm=? WHERE id=? AND title_norm<>?")
-          .bind(titleNorm, doc.id, titleNorm));
-      }
-      continue;
-    }
-    statements.push(db.prepare(
-      "INSERT INTO search_doc(id,url,lang,type,title,title_norm,summary,keywords,entities,date,image,h,gone,updated,grp) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,0,?,?) " +
-      "ON CONFLICT(id) DO UPDATE SET url=excluded.url,lang=excluded.lang,type=excluded.type,title=excluded.title,title_norm=excluded.title_norm,summary=excluded.summary,keywords=excluded.keywords,entities=excluded.entities,date=excluded.date,image=excluded.image,h=excluded.h,gone=0,updated=excluded.updated,grp=excluded.grp " +
-      "WHERE search_doc.h<>excluded.h OR search_doc.gone=1",
-    ).bind(doc.id, doc.url, doc.lang, doc.type, doc.title, titleNorm, doc.summary, doc.keywords, doc.entities, doc.date, doc.image, h, timestamp, doc.grp));
-    statements.push(db.prepare("DELETE FROM search_fts WHERE rowid=(SELECT rowid FROM search_doc WHERE id=?)").bind(doc.id));
-    statements.push(db.prepare("INSERT INTO search_fts(rowid,title,keywords,summary) SELECT rowid,?,?,? FROM search_doc WHERE id=?").bind(doc.title, doc.keywords, doc.summary, doc.id));
-    changed++;
-  }
-  for (let i = 0; i < statements.length; i += 99) await db.batch(statements.slice(i, i + 99));
-
-  if (changed) await wakeVectors(db);   // geaenderte Dokumente: Vektor-Abgleich wieder aufnehmen
+  const weekly = env.CONTENT_RELEASES === "1" ? manifest.fetched || "" : null;
+  const changed = await writeSearchDocs(db, docs, { weekly });
   const ids = [...new Set(docs.map((doc) => doc.id))];
   await setMeta(db, `search_ids_part_${part}`, JSON.stringify({ cycle, ids }));
   await setMeta(db, "search_import_cycle", cycle);
@@ -192,7 +262,8 @@ export async function importSearchIndex(env) {
     }
     const indexed = (await db.prepare("SELECT id FROM search_doc WHERE gone=0").all()).results || [];
     const missing = indexed.filter((row) => !seen.has(row.id)).map((row) => row.id);
-    const gone = missing.map((id) => db.prepare("UPDATE search_doc SET gone=1 WHERE id=? AND gone=0").bind(id));
+    const gone = missing.map((id) => db.prepare("UPDATE search_doc SET gone=1 WHERE id=? AND gone=0" +
+      (weekly == null ? "" : " AND " + guard)).bind(id, ...(weekly == null ? [] : [validTime(weekly)])));
     for (let i = 0; i < gone.length; i += 100) await db.batch(gone.slice(i, i + 100));
     if (missing.length) await wakeVectors(db);   // entfernte Dokumente: Vektoren loeschen
     await setMeta(db, "search_complete_cycle", cycle);
@@ -609,6 +680,20 @@ function dedupeLanguages(rows, pref) {
   return [...byPath.values()].sort((a, b) => b.rank - a.rank || a.title.localeCompare(b.title));   // Seitensprache wirkt ueber den Rang, nicht als harte Sortierung
 }
 
+// AADSTS error numbers identify different problems. A single shared trigram
+// such as "aad" or a similar vector is not evidence for the requested code.
+export function exactErrorResults(rows, q, pref) {
+  const codes = [...q.matchAll(/\bAADSTS[\s-]?(\d{4,9})\b/gi)];
+  if (codes.length !== 1) return rows;
+  const code = new RegExp("\\bAADSTS[\\s-]?" + codes[0][1] + "\\b", "i");
+  return rows.filter(row => {
+    const title = code.test(row.title);
+    if (!title && !code.test(row.summary) && !code.test(row.keywords)) return false;
+    row.rank += (title ? 1000 : 0) + (row.lang === pref ? 250 : 0);
+    return true;
+  }).sort((a, b) => b.rank - a.rank);
+}
+
 function countFacet(rows, scope, field) {
   const counts = {};
   for (const row of rows) {
@@ -692,9 +777,9 @@ export async function handleSearch(env, request, url, J, ctx) {
       return [];
     }),
   ]);
-  const ranked = vectorRows.length
+  const ranked = exactErrorResults(vectorRows.length
     ? mergeHybridCandidates(rawRows, vectorRows, q, pref, filters)
-    : rankCandidates(rawRows, q, pref);
+    : rankCandidates(rawRows, q, pref), q, filters.lang || pref);
   const rowsFor = (scope) => {
     const rows = ranked.filter((row) => row[`in_${scope}`]);
     return filters.lang && scope !== "lang" ? rows : dedupeLanguages(rows, pref);
@@ -720,5 +805,5 @@ export async function handleSearch(env, request, url, J, ctx) {
     const put = globalThis.caches.default.put(shortKey, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } })).catch(() => 0);
     if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
   }
-  return J(body, 200, { "cache-control": "public, max-age=300" });
+  return J(body, 200, { "cache-control": env.CONTENT_RELEASES === "1" && !shortKey ? "public, max-age=30" : "public, max-age=300" });
 }

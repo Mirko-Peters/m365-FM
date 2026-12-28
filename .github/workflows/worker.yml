@@ -83,6 +83,7 @@ jobs:
           # D1-Kosten: der taegliche Zeitplan erneuert nur die Tokens (secret put rollt die laufende Fassung mit dem neuen Wert aus). Push und
           # Handlauf wie bisher; setup.mjs sichert D1 dort nur, wenn Migrationen ausstehen (bei unklarem Stand immer).
           TOKEN_ONLY: ${{ github.event_name == 'schedule' && '1' || '' }}
+          CONTENT_DISPATCH_TOKEN: ${{ github.ref == 'refs/heads/main' && vars.CONTENT_RELEASES == '1' && secrets.CONTENT_DISPATCH_TOKEN || '' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}

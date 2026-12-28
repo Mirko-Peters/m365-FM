@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from site_i18n import COMM_LANGS, pfx, pfx2, T
 from site_learn import ENTS, esc, _fetch_json, LCSS, WT, wiki_render, wiki_images, WCSS
 import site_notes as SNT
+import site_guides as GUIDES
 import site_members as MEM
 import site_topics as TOP
 import site_linkctx as LC   # Beziehungskontext der Linklisten: Einleitungssatz je Liste (data/link_context.json)
@@ -55,11 +56,15 @@ def faq_in_html(p):
     return norm(qs[0]) in norm(text)
 
 
-def fetch_posts(api):
+def fetch_posts(api, selected=None):
     items = (_fetch_json(f"{api}/api/blog/export", timeout=120) or {}).get("items", [])
+    if selected is not None:
+        selected.post_selection(items)
+        items = [dict(p) for p in items]
     if any(p.get("has_html") for p in items):   # uebernommene Beitraege: HTML seitenweise nachladen
         html = {}
-        wanted = list(dict.fromkeys(p["id"] for p in items if p.get("has_html")))
+        wanted = list(dict.fromkeys(p["id"] for p in items if p.get("has_html") and
+                                   (selected is None or selected.needs("blog", p["handle"] + "/" + p["slug"]))))
         for off in range(0, len(wanted), 40):
             ids = wanted[off:off + 40]
             query = ",".join(str(i) for i in ids)
@@ -73,7 +78,7 @@ def fetch_posts(api):
             if missing:
                 raise RuntimeError(f"Blog-HTML fehlt fuer {len(missing)} exportierte Beitraege")
         for p in items:
-            if p.get("has_html"): p["html"] = html[p["id"]]
+            if p.get("has_html") and p["id"] in html: p["html"] = html[p["id"]]
     return items
 
 
@@ -140,6 +145,12 @@ def iso(ts):
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
 
 
+def modified(post):
+    """Redaktionsarbeit vor der Veröffentlichung ist keine spätere Aktualisierung."""
+    changed = iso(max(post["published"], post.get("updated") or 0))
+    return max(changed, GUIDES.REVIEW_DATE) if GUIDES.entry(post) else changed
+
+
 VOTEJS = ('(function(){var A="%API%",H="%H%",bs=[].slice.call(document.querySelectorAll(".bl-vote"));if(!bs.length)return;'
           'function f(p,o){o=o||{};o.credentials="include";o.headers=Object.assign(/^(GET)?$/i.test(o.method||"")?{}:{"x-requested-with":"m365"},o.headers||{});return fetch(A+p,o).then(function(r){return r.json()})}'
           'f("/api/blog/votes?handle="+H).then(function(d){bs.forEach(function(b){var s=b.dataset.s;b.querySelector(".n").textContent=(d.votes||{})[s]||0;if((d.mine||[]).indexOf(s)>-1)b.setAttribute("aria-pressed","true")})}).catch(function(){});'
@@ -157,6 +168,7 @@ CSS = ('<style>.bl-list{padding:0}.bl-list li{list-style:none;padding:.8em 0;bor
 
 
 def build(g, posts, people, api):
+    edition = g.get("edition")
     BASE, write, page, header, footer, footer_en, LANGS = g["BASE"], g["write"], g["page"], g["header"], g["footer"], g["footer_en"], g["LANGS"]
     ctags = g.get("community_tags")
     sitemap, TODAY = g["sitemap"], g["TODAY"]
@@ -177,6 +189,11 @@ def build(g, posts, people, api):
     _en_title = {(p["handle"], p["slug"]): p["title"] for p in posts if p.get("lang") == "en" and not is_translation(p)}   # Themen-Brotkrumen: Sprachfassungen waehlen das Hauptthema nach dem Titel des Originals (gleiches Thema in allen Sprachen)
     _written = set()   # (Sprache, Autor) mit eigener Blog-Uebersicht; fehlt die englische, baut der Rueckfall am Ende sie (Kanal-Link im Profil zeigt dorthin)
     for lang in COMM_LANGS:
+        if edition:
+            if edition.fast and lang not in edition.locales:
+                _written.update((lang, p["handle"]) for p in posts if p["lang"] == lang)
+                continue
+            edition.start("blogs:" + lang)
         mine = [p for p in posts if p["lang"] == lang]
         if not mine:
             croot = f"{BASE}{pfx(lang)}/community/"; t0 = T(lang, "Blog", "Blog"); ru = f"{croot}blog/"
@@ -199,11 +216,18 @@ def build(g, posts, people, api):
         for p in mine:
             a = pb[p["handle"]]; au = f"{BASE}/community/u/{a['handle']}/"
             u = f"{croot}u/{p['handle']}/blog/{p['slug']}/"
+            if edition:
+                key = p["handle"] + "/" + p["slug"]
+                if not edition.needs("blog", key):
+                    if u in edition.old_urls:
+                        _idx_keys.add((p["handle"], p["slug"]))
+                    continue
+                edition.start("article:" + key)
             body_html, refs = (p["html"], []) if p.get("html") else wiki_render(p["body"], links_l, w)   # uebernommene fruehere Blogbeitraege: HTML bleibt vollstaendig erhalten
             if p.get("html") and p["handle"] == "mirko-p":   # fruehere Podpage-Beitraege samt Sprachfassungen: allgemeine Linktexte ("here", "hier") -> Zieltitel (site_anchor)
                 import site_legacy_blog as LBL
                 body_html = LBL.better_links(p, body_html, lang, BASE)
-            body_html = one_h1(body_html, p["title"])   # Bing-SEO-Bericht: nur die Seitenueberschrift ist <h1>; <h1> im Beitragstext wird <h2>, eine Wiederholung des Titels entfaellt
+            body_html = one_h1(body_html, p.get("_original_title", p["title"]))   # Bing-SEO-Bericht: nur die Seitenueberschrift ist <h1>; <h1> im Beitragstext wird <h2>, eine Wiederholung des Titels entfaellt
             _kp, _fq, _fld = SNT.sections(p.get("keypoints"), p.get("faq"), lang)   # Kernpunkte und FAQ aus eigenen Feldern
             # Kontext-Links (site_entmatch): erste Nennung jeder Entitaet auf der Seite (Kernpunkte, dann Text), ohne Obergrenze, in allen Sprachen und fuer
             # alle Beitragsarten (fruehere Podpage-Beitraege, Content-Pakete, Sponsor-/Partnerartikel, Community-Beitraege); Kontext = Themen des Beitrags
@@ -236,11 +260,14 @@ def build(g, posts, people, api):
             if p.get("html") and faq_in_html(p): _fq = ""   # FAQ steht schon im Text des Beitrags; nur das Schema (FAQPage) bleibt
             cos = [c for c in (p.get("coauthors") or []) if c.get("handle") in pb and c["handle"] != p["handle"]]
             co_html = "".join(f' {esc(T(lang, "and", "und"))} <a href="{croot}u/{c["handle"]}/" rel="author">{esc(pb[c["handle"]]["name"])}</a>' for c in cos) if len(cos) == 1 else "".join(f', <a href="{croot}u/{c["handle"]}/" rel="author">{esc(pb[c["handle"]]["name"])}</a>' for c in cos)
-            upd_html = f' · {esc(T(lang, "Updated", "Aktualisiert"))} <time datetime="{iso(p["updated"])}">{iso(p["updated"])}</time>' if p.get("updated") and iso(p["updated"]) != iso(p["published"]) else ""
+            changed = modified(p)
+            upd_html = f' · {esc(T(lang, "Updated", "Aktualisiert"))} <time datetime="{changed}">{changed}</time>' if changed > iso(p["published"]) else ""
             _disc = "".join(f'<p class="en-disc" role="note" style="{SPM.NOTE_STYLE}">{esc(d)}</p>' for d in disclosures(p, body_html, lang, skip=_spr_skip))
-            b = shell(lang, f'{WCSS}{CSS}<p class="mut"><a href="{croot}blog/">{esc(title_blog)}</a> · <a href="{croot}u/{p["handle"]}/blog/">{esc(a["name"])}</a></p><article class="wk-body"><h1>{esc(p["title"])}</h1>{SPM.note(lang, _spr, "post")}{_disc}'
+            article, citations = GUIDES.render(p, body_html, _aitr(p, lang, BASE), _kp, _lu)
+            refs = [*refs, *citations]
+            b = shell(lang, f'{WCSS}{CSS}<p class="mut guide-crumb"><a href="{croot}blog/">{esc(title_blog)}</a> · <a href="{croot}u/{p["handle"]}/blog/">{esc(a["name"])}</a></p><article class="wk-body" data-guide><h1>{esc(p["title"])}</h1>{SPM.note(lang, _spr, "post")}{_disc}'
                             f'<p class="mut">{esc(T(lang, "By", "Von"))} <a href="{croot}u/{p["handle"]}/" rel="author">{esc(a["name"])}</a>{co_html}{esc(" · ")}<time datetime="{iso(p["published"])}">{iso(p["published"])}</time>{upd_html}</p>'
-                            f'{("<p>" + esc(p["summary"]) + "</p>") if p.get("summary") else ""}{_aitr(p, lang, BASE)}{_kp}{body_html}{IMG.CSS if IMG.needs_responsive_css(body_html) else ""}{_fq}{SNT.CSS if (_kp or _fq) else ""}</article>{tl}{relbox}{PIL.article_box(p, lang, BASE)}{vote}'
+                            f'{article}{IMG.CSS if IMG.needs_responsive_css(body_html) else ""}{_fq}{SNT.CSS if (_kp or _fq) else ""}</article>{tl}{relbox}{PIL.article_box(p, lang, BASE)}{vote}'
                             f'<p>{("" if p.get("legacy") else "<button type=" + chr(34) + "button" + chr(34) + " class=" + chr(34) + "bl-vote bl-follow" + chr(34) + " data-h=" + chr(34) + esc(p["handle"]) + chr(34) + " aria-pressed=" + chr(34) + "false" + chr(34) + "><span class=" + chr(34) + "t" + chr(34) + ">" + esc(T(lang, "Follow this blog", "Blog abonnieren")) + "</span></button> ")}<a href="{croot}u/{p["handle"]}/blog/feed.xml">RSS</a></p>'
                             + ((g.get("author_box")(lang) if g.get("author_box") and p["handle"] == "mirko-p" and lang in ("en", "de") else ""))
                             + PG(lang, *[(f'{croot}u/{x["handle"]}/blog/{x["slug"]}/', x["title"]) if x else None for x in NB(_seq[_sk(p)], _pos[(p["handle"], p["slug"])])], kind="article")
@@ -248,7 +275,7 @@ def build(g, posts, people, api):
                             f'<script>{VOTEJS.replace("%API%", api).replace("%H%", p["handle"])}</script><script>{FOLLOWJS.replace("%API%", api).replace("%FOLLOW%", esc(T(lang, "Follow this blog", "Blog abonnieren"))).replace("%FOLLOWING%", esc(T(lang, "Following", "Abonniert")))}</script>'
                             + (ctags(lang, "blog%d" % p["id"]) if ctags else ""))))   # fruehere Blogbeitraege: keine Verbindung zur Community-Datenbank (kein Upvote, Abo, Kommentar)
             ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "@id": u + "#post", "mainEntityOfPage": u, "headline": p["title"], "description": p.get("summary") or "",
-                   "inLanguage": lang, **({"image": p["images"][:6]} if p.get("html") and p.get("images") else ({"image": [i["url"] for i in wiki_images(p["body"])]} if wiki_images(p["body"]) else {})), "datePublished": iso(p["published"]), "dateModified": iso(p.get("updated") or p["published"]),
+                   "inLanguage": lang, **({"image": p["images"][:6]} if p.get("html") and p.get("images") else ({"image": [i["url"] for i in wiki_images(p["body"])]} if wiki_images(p["body"]) else {})), "datePublished": iso(p["published"]), "dateModified": changed,
                    "author": [_author_node(BASE, a, au)] + [{"@type": "Person", "@id": f"{BASE}/community/u/{c['handle']}/#person", "name": pb[c["handle"]]["name"], "url": f"{BASE}/community/u/{c['handle']}/"} for c in cos],
                    "about": [{"@id": f"{BASE}/entity/{t}/#entity"} for t in topics], **({"mentions": EM.mentions(BASE, _ment, topics)} if EM.mentions(BASE, _ment, topics) else {}), "citation": [{"@type": "CreativeWork", "name": r["title"], "url": r["url"]} for r in refs],
                    "publisher": {"@id": f"{BASE}/#org"}}] + _fld + [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [   # T4: Verlag und Brotkrumen
@@ -276,10 +303,17 @@ def build(g, posts, people, api):
                 _alt = {"en": f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/", **{l: f"{BASE}{pfx(l)}/community/u/{p['handle']}/blog/{p['slug']}/" for l in tr_langs[(p["slug"], p["handle"])]}}
                 if noidx or len(_alt) < 2: _alt = None
             _og = f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/" if p.get("tr_of") else None   # Sprachfassungen teilen das Teilen-Bild des Originals (sonst Tausende neue Bilder)
-            (g.get("write_r2") if (p.get("tr_of") and g.get("write_r2")) else write)(f"{pfx2(lang)}community/u/{p['handle']}/blog/{p['slug']}/index.html", page(lang, f'{p["title"]} – {a["name"]} | M365.FM', (p.get("summary") or "")[:155], u, b, _alt, ld, xdefault=(_alt or {}).get("en"), og_type="article", extra_head=LCSS, noindex=noidx, og_of=_og, **_igkw, side=(g["side"](lang, p["title"] + " " + (p.get("summary") or ""), ids=topics, topics_h=LC.plain(lang, "side.post") if topics else "", key=f"blog:{p['handle']}/{p['slug']}") if g.get("side") else "")))   # Sprachfassungen liegen im R2-Bucket
+            curated = GUIDES.entry(p)
+            page_title = p["title"] if curated else f'{p["title"]} – {a["name"]} | M365.FM'
+            description = p.get("summary") or ""
+            if not curated:
+                description = description[:155]
+            (g.get("write_r2") if (p.get("tr_of") and g.get("write_r2")) else write)(f"{pfx2(lang)}community/u/{p['handle']}/blog/{p['slug']}/index.html", page(lang, page_title, description, u, b, _alt, ld, xdefault=(_alt or {}).get("en"), og_type="article", extra_head=LCSS, noindex=noidx, og_of=_og, **_igkw, side=(g["side"](lang, p["title"] + " " + (p.get("summary") or ""), ids=topics, topics_h=LC.plain(lang, "side.post") if topics else "", key=f"blog:{p['handle']}/{p['slug']}") if g.get("side") else "")))   # Sprachfassungen liegen im R2-Bucket
             if not noidx:
-                sitemap.append((u, iso(p.get("updated") or p["published"]), _alt))
+                sitemap.append((u, changed, _alt))
         if _lifted: print(f"Blog {lang}: {_lifted} Sprachfassungen ab {IR.MIN_CHARS} Zeichen Text auf index")
+        if edition:
+            edition.start("blogs:" + lang)
         # Verzeichnisse: je Autor und gesamt
         def lst(items):
             return '<ul class="bl-list">' + "".join(f'<li><a href="{croot}u/{p["handle"]}/blog/{p["slug"]}/"><b>{esc(p["title"])}</b></a> <span class="mut">· {esc(pb[p["handle"]]["name"])} · {iso(p["published"])}</span>'
@@ -314,6 +348,8 @@ def build(g, posts, people, api):
                "blogPost": [{"@id": f"{croot}u/{p['handle']}/blog/{p['slug']}/#post"} for p in it[:50]]}]
         write(f"{pfx2(lang)}community/blog/feed.xml", rss("M365.FM " + title_blog, ru, it, croot, pb, lang))
         paged(it, ru, "community/blog/", f'<h1>{esc(title_blog)}</h1><p class="mut">{esc(intro)}</p>', f'{title_blog} – M365.FM', intro, noidx, ld, first_html=top_block(lang, mine, croot, api))
+    if edition:
+        edition.start("blogs:fallback")
     _fallback_en_index(g, posts, pb, _written, shell)
 
 

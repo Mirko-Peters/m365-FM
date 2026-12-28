@@ -493,14 +493,15 @@ def duration_minutes(seconds, iso=""):
     return max(1, round(sec / 60)) if sec > 0 else 0
 
 
-def build_catalog(base):
+def build_catalog(base, full=None):
     """Katalog aus den Folgen der Hauptshow (site_podpage.episode_index), den Shownotes-Vollfassungen (Hook, Takeaways) und der QA-gepruefte Extraktion."""
     import site_extract as SX
     import site_podpage as PP
     import site_shownotes as SNS
     idx = PP.episode_index(base)
-    full = SNS.load_all()
-    recs = {e["slug"]: e for e in PP.load("episodes")}
+    if full is None:
+        full = SNS.load_all()
+    recs = {e["slug"]: e for e in idx["eps"]}
     elinks = _json("episode_links.json")
     rss = {str(v.get("spreaker_id")): v for v in _json("en_episodes.json").values() if isinstance(v, dict)}   # Dauer laut RSS in Sekunden (Folgen ohne Extraktion)
     eps = []
@@ -536,7 +537,7 @@ def configure(g):
     """Im Seitenbau aufrufen (nach orig_alts und yt_of, vor Beitraegen und Entitaetsseiten): baut Katalog und Site einmal. Fehler brechen den Bau nicht ab, es gibt dann keine Karten."""
     base = g["BASE"]
     try:
-        cat = build_catalog(base)
+        cat = build_catalog(base, g.get("shownotes"))
         yt = g.get("yt_of")
         if yt:   # YouTube-Video der Folge (Schluessel der Dub-Links "<video>:<sprache>")
             for e in cat.eps.values():

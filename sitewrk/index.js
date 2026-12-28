@@ -482,10 +482,33 @@ async function searchIndex(request, env, ctx, url, p, st = {}) {
 // r2 (Bucket bzw. Kanten-Cache), origin (GitHub Pages), rdy (Bau-Kennung ermitteln), rmap (show/redirects.json, null = nicht gebraucht), rmapsrc
 // (mem/fetch/err), w (Gesamtzeit im Worker bis zu den Kopfzeilen); Rechenzentrum (colo) und Land (country). Keine Query, keine IP, kein User-Agent,
 // kein zusaetzlicher Abruf. Dazu Server-Timing "rmap;dur=…" (wenn gebraucht) und "w;dur=…" auf denselben Antworten.
+// Classify a top-level navigation, never store the referrer, prompt or UTM
+// text. Google Search and Bing can mix AI and classic results on one URL.
+// Treat their general search pages as unattributed, not as assistant visits.
+const ASSISTANTS = new Map([
+  ["chatgpt.com", "chatgpt"], ["chat.openai.com", "chatgpt"],
+  ["copilot.microsoft.com", "copilot"], ["copilot.cloud.microsoft", "copilot"],
+  ["gemini.google.com", "gemini"], ["perplexity.ai", "perplexity"], ["claude.ai", "claude"],
+]);
+export function assistantReferral(request, status) {
+  const h = request.headers, ref = h.get("referer");
+  if (!ref || request.method !== "GET" || status !== 200 || isBot(h.get("user-agent")) ||
+      /prefetch|prerender/i.test((h.get("sec-purpose") || "") + (h.get("purpose") || "")) ||
+      (h.has("sec-fetch-dest") && h.get("sec-fetch-dest") !== "document")) return "";
+  try {
+    const url = new URL(ref);
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    const host = url.hostname.replace(/^www\./, "");
+    if (host === "bing.com" && /^\/(?:chat|copilot)(?:\/|$)/.test(url.pathname)) return "copilot";
+    return ASSISTANTS.get(host) || "";
+  } catch { return ""; }
+}
 function logPage(request, m, res, w) {
   try {
     const cf = request.cf || {};
+    const ai = assistantReferral(request, res.status);
     console.log(JSON.stringify({ m: m.r2only ? "r2page" : "page", p: m.p, src: m.src, ready: m.ready, st: res.status, cache: res.headers.get("x-m365-cache") || "",
+      ...(ai ? { ai } : {}),
       edge: res.headers.get("cf-cache-status") || "", r2: m.r2 ?? null, origin: m.origin ?? null, rdy: m.rdy ?? null, rmap: m.rmap ?? null,
       rmapsrc: m.rmapSrc || "", w, colo: cf.colo || "", country: cf.country || "" }));
   } catch { /* Messung darf nie eine Antwort verhindern */ }
@@ -912,11 +935,100 @@ async function outage(request, url, p) {
   return new Response(head ? null : body || OUTAGE_HTML, { status: 503, headers: h });
 }
 
+// A release is visible through a single conditional pointer swap. The routed
+// path and version are both validated: a URL can never address an R2 admin key.
+// Keep only parsed routes across requests, never a request-bound body/promise.
+const EDITION_ID = /^[a-f0-9]{24}$/;
+const editions = new WeakMap();
+const EDITION_TTL = 12000;
+export function resetEditions(bucket) { editions.delete(bucket); }
+async function editionRoutes(bucket, at) {
+  const prior = editions.get(bucket);
+  if (prior && prior.until > at) return prior;
+  const obj = await bucket.get("meta/editions/current.json");
+  if (!obj) {
+    if (prior?.id) throw Error("missing release pointer");
+    const empty = { until: at + EDITION_TTL, routes: {} };
+    editions.set(bucket, empty);
+    return empty;
+  }
+  const pointer = await obj.json();
+  if (pointer.format !== 1 || !EDITION_ID.test(pointer.id)) throw Error("invalid release pointer");
+  let routes;
+  if (prior?.id === pointer.id) routes = prior.routes;
+  else {
+    const file = await bucket.get("meta/editions/" + pointer.id + "/routes.json");
+    if (!file) throw Error("missing release routes");
+    routes = await file.json();
+    if (!routes || typeof routes !== "object" || Array.isArray(routes)) throw Error("invalid routes");
+  }
+  const next = { id: pointer.id, routes, until: at + EDITION_TTL };
+  // An older concurrent read can finish after a more recent one.
+  if ((editions.get(bucket)?.until || 0) <= next.until) editions.set(bucket, next);
+  return next;
+}
+
+export async function publishedResponse(request, env, url, meas = {}, at = Date.now()) {
+  if (env.CONTENT_RELEASES !== "1" || !env.PAGES || !["GET", "HEAD"].includes(request.method)) return null;
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch { return null; }
+  if (/[\x00-\x1f\\%?#]|\/\/|\/\.{1,2}(?:\/|$)/.test(p) ||
+      /^\/(?:__|meta\/|admin\/|search\/|blog-(?:import|content)\/)/.test(p) || IMG.test(p)) return null;
+  const key = r2Key(p) || (!extOf(p) && r2Key(p + "/"));
+  if (!key || !r2KeyOk(key)) return null;
+  const rel = key.slice(6);
+  const closed = status => new Response(request.method === "HEAD" ? null : status === 410 ? "Gone" : "Temporarily unavailable", {
+    status, headers: { ...SEC, "content-type": "text/plain; charset=utf-8", "cache-control": "no-store",
+                       ...(status === 410 ? { "x-robots-tag": "noindex" } : { "retry-after": "30" }) }
+  });
+  try {
+    const { routes } = await editionRoutes(env.PAGES, at);
+    if (!Object.hasOwn(routes, rel)) return null;
+    const version = routes[rel];
+    meas.src = "edition";
+    if (version === "-") return closed(410);
+    if (!EDITION_ID.test(version) || !CT[extOf(rel)]) return closed(503);
+    if (!p.endsWith("/") && !extOf(p)) return redirect(request, url.origin, url.pathname + "/", url.search);
+    const obj = await env.PAGES.get("meta/editions/" + version + "/public/" + rel);
+    // Never resurrect a retracted page from the weekly copy on an R2 failure.
+    if (!obj) return closed(503);
+    const h = new Headers({ "content-type": CT[extOf(rel)], "x-m365-edition": version });
+    finishHeaders(h, p);
+    if (!HASHED.test(p)) h.set("cache-control", "public, max-age=0, must-revalidate");
+    if (obj.httpEtag) h.set("etag", obj.httpEtag);
+    if (obj.uploaded) h.set("last-modified", obj.uploaded.toUTCString());
+    const same = notModified(request, h.get("etag"), h.get("last-modified"));
+    return new Response(same || request.method === "HEAD" ? null : obj.body, { status: same ? 304 : 200, headers: h });
+  } catch {
+    return closed(503);
+  }
+}
+
+// Strip time-sensitive promotion *after* reading the shared cache. Never touch
+// event archives or ads sold to third parties. The conference ends in Berlin.
+const CON_END = Date.parse("2027-01-23T00:00:00+01:00");
+export function expireCampaign(res, at = Date.now()) {
+  if (at < CON_END || res.status !== 200 || !res.body ||
+      !/^text\/html\b/i.test(res.headers.get("content-type") || "") || typeof HTMLRewriter === "undefined") return res;
+  const remove = { element(el) { el.remove(); } };
+  const rw = new HTMLRewriter()
+    .on(".mbar", remove).on("section.sb-con", remove)
+    .on('section[aria-label="M365Con 2027"]', remove)
+    .on(".ad-house.ad-con", remove)
+    .on("script[data-con-event]", remove)
+    .on('aside[data-house="m365con"]', { element(el) { el.setAttribute("data-house", el.getAttribute("data-after-house") || "sponsor"); } })
+    .on("[data-after-con]", { element(el) { el.removeAndKeepContent(); } });
+  const out = rw.transform(res);
+  out.headers.delete("etag");
+  out.headers.delete("content-length");
+  return out;
+}
+
 const worker = {
   async fetch(request, env, ctx) {
     const t0 = Date.now(), meas = {};   // Messung dieser Anfrage (site.fetch fuellt sie, s. logPage)
     const res = withSpeculation(request, env, await withPreload(request, env, markR2All(request, env, await site.fetch(request, env, ctx, meas))));
-    return finishPage(request, meas, res, Date.now() - t0);
+    return finishPage(request, meas, meas.page ? expireCampaign(res) : res, Date.now() - t0);
   },
 };
 // Auslieferung ohne den Vorabruf-Header (partnerRequest ruft sie direkt auf: partner.m365.fm bekommt ihn nie)
@@ -979,6 +1091,10 @@ const site = {
     const r2only = page && R2_ONLY_PAGE.test(p);   // nur im Bucket (s. R2_ONLY_PAGE): im kalten Zustand gleich aus R2, Messzeile im Log
     const r2file = !page && r2OnlyFile(p);   // Datei nur im Bucket (s. r2OnlyFile): im kalten Zustand gleich aus R2
     meas.page = page; meas.r2only = r2only; meas.p = p;   // Messung (logPage): src/ready/Dauern werden unten am jeweiligen Weg gesetzt
+    if (WWW_HOSTS.has(url.hostname) && !request.headers.has("x-partner-rewrite")) {
+      const current = await publishedResponse(request, env, url, meas);
+      if (current) return current;
+    }
     if (env.R2_PRIMARY === "1" && env.PAGES && !isImg && (request.method === "GET" || request.method === "HEAD") && !p.startsWith("/search/") && p !== "/r2-build.txt" && (page || all || !request.headers.has("range"))) {
       let dp = p; try { dp = decodeURIComponent(p); } catch { /* ungueltige Kodierung: wie angefragt */ }   // Schluessel im Bucket sind UTF-8 (z. B. /ru/tag/облако/)
       const key = r2Key(dp);

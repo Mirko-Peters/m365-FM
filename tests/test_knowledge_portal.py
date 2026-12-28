@@ -1,0 +1,152 @@
+from html import escape, unescape
+import json
+from pathlib import Path
+import re
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+from urllib.parse import urlsplit
+
+import site_ads
+import site_guides as guides
+from site_i18n import ALL_COMM_LANGS
+import site_portal as portal
+from site_titles import Titles
+
+
+BASE = "https://www.m365.fm"
+SLUG = portal.SOLUTIONS[0][1]
+POST = dict(handle="mirko-p", title="Original headline", slug=SLUG, lang="de", tr_of="en", tr_index=True)
+
+
+class PortalTest(unittest.TestCase):
+    @patch.dict("sys.modules", site_learn=SimpleNamespace(esc=escape, ENTS={}, _fetch_json=None),
+                site_podpage=SimpleNamespace(D=None, episode_index=None))
+    def test_podcast_links_follow_the_localized_show_and_dub_urls(self):
+        import site_home
+        import site_podpage
+        items = [dict(date="2026-12-01", url=f"{BASE}/show/episodes/{slug}/", slug=slug,
+                      e={"title": slug}) for slug in ("english", "localized", "dub")]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / "podpage_i18n").mkdir()
+            (path / "podpage_i18n/de.json").write_text(json.dumps({"localized": ["Titel"], "dub": ["Alt"]}))
+            with patch.object(site_podpage, "D", path), patch.object(site_podpage, "episode_index", return_value={"items": items}), \
+                    patch("i18n_overrides.apply_show", side_effect=lambda lang, x: x):
+                actual = site_home.show_items(BASE, "de", {"dub": {"de": (BASE + "/de/neuer-ton/", "Ton")}})
+                self.assertEqual([(u, t) for _, u, t in actual],
+                                 [(BASE + "/de/show/episodes/localized/", "Titel"), (BASE + "/de/neuer-ton/", "Ton")])
+                self.assertEqual(len(site_home.show_items(BASE, "en", {}, limit=2)), 2)
+
+    @patch.dict("sys.modules", site_learn=SimpleNamespace(esc=escape, ENTS={}))
+    def test_homepage_only_lists_available_live_recordings(self):
+        import site_live
+        with tempfile.TemporaryDirectory() as directory, patch.object(site_live, "D", Path(directory)):
+            self.assertEqual(site_live.recordings("2026-12-28"), [])
+            record = {"id": "VID-A", "title": "Teams Webinar", "published": "2026-12-28T01:00:00Z"}
+            future = dict(record, id="B", published="2026-12-29")
+            upcoming = dict(record, id="C", live_status="is_upcoming")
+            (Path(directory) / "live.json").write_text(json.dumps({"streams": [record, future, upcoming, {}]}))
+            result = site_live.recordings("2026-12-28")
+            self.assertEqual([x["recording"] for x in result], ["vid-a-teams-webinar"])
+            from sync_live import existing
+            renamed = dict(existing([record])["VID-A"], title="Updated title")
+            self.assertEqual(site_live.stream_slug(renamed), result[0]["recording"])
+            self.assertEqual(site_live.stream_slug(record, {"VID-A": "../index.html"}), result[0]["recording"])
+            self.assertEqual(site_live.recordings("2026-12-28", known={"VID-A": "vid-a-original"})[0]["recording"],
+                             "vid-a-original")
+
+    def test_native_search_and_available_solution_links_in_each_locale(self):
+        for lang in ALL_COMM_LANGS:
+            with self.subTest(lang=lang):
+                page = portal.intro(BASE, lang, [dict(POST, lang="en")])
+                self.assertIn(f'action="{BASE}{"" if lang == "en" else "/" + lang}/search/"', page)
+                self.assertIn('name="q"', page)
+                self.assertIn('type="submit"', page)
+                self.assertEqual(page.count("<h1>"), 1)
+                self.assertEqual(page.count('class="solve-'), 3)
+                self.assertIn(f'{BASE}/community/u/mirko-p/blog/{SLUG}/', page)
+                self.assertNotIn(portal.SOLUTIONS[1][1], page)
+                self.assertEqual("hreflang=" in page, lang != "en")
+                self.assertNotIn("undefined", page)
+        self.assertIn(f"{BASE}/de/community/u/mirko-p/blog/{SLUG}/", portal.intro(BASE, "de", [POST]))
+
+    def test_collection_contains_only_visible_article_targets(self):
+        self.assertNotIn("mainEntity", portal.collection(BASE, "en", "Home", "Help", []))
+        page = portal.collection(BASE, "de", "Start", "Hilfe", [POST])
+        self.assertEqual(page["mainEntity"]["numberOfItems"], 1)
+        link = page["mainEntity"]["itemListElement"][0]
+        self.assertIn("AADSTS53003", link["name"])
+        self.assertIn(f'href="{link["url"]}"', portal.intro(BASE, "de", [POST]))
+        self.assertNotIn("search/", link["url"])
+
+    def test_only_approved_existing_guides_and_available_languages(self):
+        self.assertFalse(guides.hubs(BASE, []))
+        self.assertFalse(guides.hubs(BASE, [dict(POST, tr_index=False)]))
+        self.assertIn(("de", "entra-id"), guides.hubs(BASE, [POST]))
+        other = dict(POST, handle="someone-else")
+        self.assertIs(next(guides.enrich([other])), other)
+        self.assertIsNone(guides.entry(dict(POST, lang="ja")))
+        for slug, guide in guides.ANSWERS.items():
+            self.assertIn(urlsplit(guide["source"]).hostname, ("learn.microsoft.com", "support.microsoft.com"))
+            for lang in ("de", "en"):
+                p, = guides.enrich([dict(POST, slug=slug, lang=lang)])
+                self.assertEqual(p["title"], guide[lang]["title"])
+                self.assertEqual(p["summary"], guide[lang]["answer"])
+                self.assertEqual(p["_original_title"], POST["title"])
+                self.assertEqual(p["topics"][0], guide["topic"])
+                html, sources = guides.render(p, "<p>Body</p>", "", "", lambda key: BASE + "/entity/" + key + "/")
+                self.assertIn(guide["source"], unescape(html))
+                self.assertEqual(sources[0]["url"], guide["source"])
+                self.assertIn(guide[lang]["step"], unescape(html))
+                self.assertLess(html.index("guide-source"), html.index(guides.AD_BREAK))
+
+    def test_heading_ids_are_preserved_unique_and_safe(self):
+        html = '<h2 id="history">A &amp; B</h2><h2><em>C</em> &lt;D&gt;</h2><h2>Ende</h2>'
+        toc, body = guides.outline(html, "de")
+        self.assertIn('href="#history"', toc)
+        self.assertIn('id="history"', body)
+        self.assertIn("A &amp; B", toc)
+        self.assertIn("&lt;D&gt;", toc)
+        self.assertNotIn("<em>", toc)
+        ids = re.findall(r'href="#([^"]+)"', toc)
+        self.assertEqual(len(set(ids)), 3)
+        for anchor in ids:
+            self.assertEqual(body.count('id="' + anchor + '"'), 1)
+        self.assertEqual(guides.outline("<h2>Only one</h2>", "en")[0], "")
+
+    def test_ad_after_first_solution_and_source_even_with_old_cache(self):
+        p, = guides.enrich([POST])
+        article, _ = guides.render(p, "<p>" + "x" * 3200 + "</p>", "", "", lambda key: BASE + "/entity/" + key + "/")
+        html = '<header></header><main class="wrap"><article class="wk-body" data-guide><h1>A</h1><p>By</p>' + article + "</article></main><footer></footer>"
+        url = f"{BASE}/de/community/u/mirko-p/blog/{SLUG}/"
+        for day in ("2027-01-22", "2027-01-23"):
+            out = site_ads.inject(BASE, html, "de", url, today=day)
+            markers = ['data-ad-slot="top"', "<h1>A", "Kurzantwort", "Erster Schritt", "guide-source",
+                       'data-ad-slot="mid"', 'data-ad-slot="bottom"']
+            self.assertEqual([out.index(x) for x in markers], sorted(out.index(x) for x in markers))
+            self.assertEqual('data-house="m365con"' in out, day == "2027-01-22")
+            self.assertEqual("data-after-con=" in out, day == "2027-01-22")
+        short = html.replace(guides.AD_BREAK, "")
+        self.assertNotIn('data-ad-slot="mid"', site_ads.inject(BASE, short, "de", url, today="2026-12-01"))
+
+    def test_intro_does_not_split_lists(self):
+        html = "<h2>First</h2><ul><li><p>" + "a" * 90 + "</p></li></ul>" + "<p>" + "b" * 60 + "</p>" + "z" * 300
+        result = guides.break_after_intro(html)
+        self.assertGreater(result.index(guides.AD_BREAK), result.index("</ul>"))
+
+    def test_format_and_date_identify_search_listings_across_editions(self):
+        registry = Titles()
+        name = "Microsoft Entra ID and account management"
+        video = registry.choose("en", BASE + "/live/a/", name, "")
+        podcast = registry.choose("en", BASE + "/show/episodes/example/", name, "")
+        self.assertIn("Video", video)
+        self.assertNotEqual(podcast, video)
+        titles = Titles(registry.items)
+        self.assertEqual(video, titles.choose("en", BASE + "/live/a/", name, ""))
+        for day in ("20270129", "20270205"):
+            event = titles.choose("de", BASE + "/community/events/ppa-x-" + day + "/", name, "")
+            self.assertLessEqual(len(event), 70)
+            self.assertIn("2027", event)
+        self.assertEqual(len({t for l, t in titles.items.values()}), 4)

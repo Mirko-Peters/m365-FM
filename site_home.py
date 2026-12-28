@@ -9,56 +9,79 @@ _C = {}
 
 def _load(api):
     if not _C:
-        import site_blog, site_podcast, site_events, site_video, site_library, site_updates
+        import site_podcast, site_events, site_video, site_library, site_updates
         site_updates.load(api)
-        _C["cv"] = site_video.fetch_videos(api); _C["posts"] = site_blog.fetch_posts(api); _C["eps"] = site_podcast.fetch_eps(api); _C["events"] = site_events.fetch_events(api)
+        _C["cv"] = site_video.fetch_videos(api); _C["posts"] = (_fetch_json(f"{api}/api/blog/export") or {}).get("items", [])
+        _C["eps"] = site_podcast.fetch_eps(api); _C["events"] = site_events.fetch_events(api)
         _C["lib"] = site_library.fetch_items(api); _C["feed"] = (_fetch_json(f"{api}/api/feed/export") or {}).get("items", [])
     return _C
 
 
-CSS = ('<style>.hub-f{font:inherit;cursor:pointer;border:1px solid var(--bd);border-radius:2em;padding:.4em 1em;margin:.2em .3em .2em 0;background:var(--card);color:inherit}'
-       '.hub-f[aria-pressed=true]{border-color:var(--ac);font-weight:700}.hub-card .kicker{margin-bottom:.3em}.hub-card{border:1px solid var(--bd);border-radius:.6em;padding:.9em 1em;background:var(--card)}'
-       '.hub-card a{text-decoration:none}.hub-card h3{margin:.1em 0 .3em}.hub-ctl{display:flex;flex-wrap:wrap;gap:.5em;margin:.6em 0}.hub-ctl input,.hub-ctl select{font:inherit;padding:.4em .7em;border:1px solid var(--bd);border-radius:.4em;background:var(--card);color:inherit;max-width:100%}.hub-card[hidden],.thumb[hidden]{display:none}</style>')
-# Nur die ersten N Karten stehen im HTML. Neue Clients laden einen versionierten Snapshot;
-# hub-more.json bleibt fuer alte Clients. Entfernte Snapshots wechseln auf die HTML-Seite.
+CSS = '<style>.hub-card{border:1px solid var(--bd);border-radius:.6em;padding:.9em 1em}.hub-card a{text-decoration:none}.hub-card h3{margin:.1em 0 .3em}.hub-card .kicker{margin:0}.hub-card[hidden],.thumb[hidden]{display:none}</style>'
+# The first mixed page and a real next link work without JS. A tab fetches only
+# its own first 24 cards. A late response may fill a cache, never change the tab.
 JS = '''<script>(function(){
-  var H=document.getElementById("hub"),b=[].slice.call(document.querySelectorAll(".hub-f")),N=%N%,NM=%NAMES%,
-      q=document.getElementById("hub-q"),sa=document.getElementById("hub-a"),st=document.getElementById("hub-t"),
-      sel=document.getElementById("hub-sel"),mb=document.getElementById("hub-more"),S={k:"all",ts:[]},L=null,
-      F=!H.dataset.more,A=0,next=H.dataset.next;
-  function cs(){return [].slice.call(H.querySelectorAll("[data-k]"))}
-  function busy(on){H.setAttribute("aria-busy",on?"true":"false");if(mb)mb.setAttribute("aria-disabled",on?"true":"false")}
-  function stale(){var e=Error("Hub snapshot expired");e.stale=true;return e}
-  function more(cb,all){
-    // The pending request calls ap() after completion, using the latest filter state.
-    if(L)return;
-    if(F){if(cb)cb();return}
-    var full=all||!next,url=full?H.dataset.more:next;
-    busy(true);
-    L=fetch(url).then(function(r){if(r.status===404||r.status===410)throw stale();if(!r.ok)throw Error("Hub HTTP "+r.status);return r.json()}).then(function(j){
-      if(j.version!==H.dataset.version)throw stale();
-      if(!Array.isArray(j.cards))throw Error("Invalid hub page");
-      var cards=full?j.cards.slice(A):j.cards,t=document.createElement("template");
-      t.innerHTML=cards.join("");H.appendChild(t.content);A+=cards.length;
-      N=full?1e9:N+cards.length;F=full||!j.next;next=full?null:j.next;
-      if(mb){mb.hidden=F;if(j.href&&!full)mb.href=j.href}
-      L=null;busy(false);if(cb)cb();return true;
-    }).catch(function(e){L=null;busy(false);if(e.stale)location.assign(full?H.dataset.home:mb.href);return false});
+  const H=document.getElementById("hub"), buttons=Array.from(document.querySelectorAll(".hub-f"));
+  const more=document.getElementById("hub-more"), status=document.getElementById("hub-status");
+  const mixed={nodes:Array.from(H.children),next:H.dataset.next,href:more&&more.href};
+  const pages=new Map([["all",mixed]]);
+  let tab="all",visible="all";
+  function busy(value){
+    H.setAttribute("aria-busy",String(value));
+    if(more)more.setAttribute("aria-disabled",String(value));
   }
-  function ap(){
-    var n=0,ql=q?q.value.trim().toLowerCase():"",a=sa?sa.value:"",f=S.k!=="all"||ql||a||S.ts.length;
-    if(f&&!F){more(ap,true);return}
-    b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===S.k?"true":"false")});
-    cs().forEach(function(e){
-      var t=(e.dataset.t||"").split(" "),ok=(S.k==="all"||e.dataset.k===S.k)&&(!a||e.dataset.a===a)&&(!ql||(e.dataset.q||"").indexOf(ql)>-1||(e.dataset.a||"").toLowerCase().indexOf(ql)>-1)&&S.ts.every(function(x){return t.indexOf(x)>-1});
-      if(ok&&!f){ok=n<N;n++}e.hidden=!ok;
+  function show(){
+    const page=pages.get(tab);
+    if(!page.nodes.length)return;
+    H.replaceChildren(...page.nodes);
+    visible=tab;
+    if(more){more.hidden=!page.next;more.href=page.href||H.dataset.home}
+    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===tab)));
+  }
+  async function load(){
+    const key=tab,page=pages.get(key);
+    if(!page.next||page.loading)return;
+    page.loading=true;busy(true);
+    if(status)status.textContent="";
+    try{
+      const response=await fetch(page.next);
+      const data=response.ok?await response.json():null;
+      if(response.status===404||response.status===410||(data&&data.version!==H.dataset.version)){
+        if(key===tab){busy(false);location.assign(page.href||H.dataset.home)}
+        return;
+      }
+      if(!data||!Array.isArray(data.cards)||!data.cards.length||data.cards.length>%N%)throw Error("Invalid page");
+      const temp=document.createElement("template");
+      temp.innerHTML=data.cards.join("");
+      page.nodes.push(...temp.content.children);
+      page.next=data.next;page.href=data.href;
+      if(key===tab)show();
+    }catch(error){
+      if(key===tab){
+        tab=visible;
+        if(status)status.textContent=status.dataset.retry;
+      }
+    }finally{
+      page.loading=false;
+      busy(!!pages.get(tab).loading);
+    }
+  }
+  buttons.forEach(b=>{
+    const key=b.dataset.k;
+    if(key!=="all"){
+      const local=mixed.nodes.filter(n=>n.dataset.k===key||(key==="video"&&n.dataset.k==="creatorvideo"));
+      pages.set(key,b.dataset.first?{nodes:[],next:b.dataset.first}:{nodes:local});
+    }
+    b.addEventListener("click",()=>{
+      tab=key;
+      if(status)status.textContent="";
+      const page=pages.get(key);
+      if(page.nodes.length)show();else load();
+      busy(!!page.loading);
     });
-    if(sel){sel.textContent="";S.ts.forEach(function(x){var s=document.createElement("button");s.type="button";s.className="hub-f";s.textContent=NM[x]+" ✕";s.title="%RM%";s.onclick=function(){S.ts=S.ts.filter(function(y){return y!==x});ap()};sel.appendChild(s)})}
-  }
-  b.forEach(function(x){x.addEventListener("click",function(){S.k=x.dataset.k;ap()})});
-  if(mb)mb.addEventListener("click",function(e){e.preventDefault();more(ap)});
-  if(q)q.addEventListener("input",ap);if(sa)sa.addEventListener("change",ap);
-  if(st)st.addEventListener("change",function(){if(st.value&&S.ts.indexOf(st.value)<0)S.ts.push(st.value);st.value="";ap()});ap();
+    b.hidden=false;
+  });
+  if(more)more.addEventListener("click",e=>{e.preventDefault();if(visible===tab)load()});
 })();</script>'''
 MORE = {}      # Schluessel ("root" oder Sprache) -> Karten jenseits der ersten N (schreibt generate_site als hub-more.json und als Seiten /page/N/)
 PAGES = {}     # Schluessel -> Sprache und Pfad-Praefix der Hub-Seite
@@ -73,6 +96,29 @@ def order_cards(cards):
     dieselbe zeitlich aufsteigende Reihenfolge. Keine Karte geht verloren.
     """
     content = sorted((c for c in cards if c[1] != "event"), key=lambda c: c[0], reverse=True)
+    # A busy imported feed can otherwise occupy the whole first page. Start
+    # with a local article, then alternate local and imported results by date.
+    own, other = [], []
+    for card in content:
+        imported = card[1] in ("feed", "update") or "/community/feed/" in card[2]
+        (other if imported else own).append(card)
+    # Daily timestamps tie. A batch of articles on the same day should not
+    # push a new show or recording off the crawlable first page.
+    if own:
+        first = own[0][0]
+        at = 1
+        for kind in ("podcast", "video"):
+            for i, (day, k, html) in enumerate(own):
+                if day != first:
+                    break
+                if k == kind and (kind == "video" or 'data-show="main"' in html):
+                    if i > at:
+                        own.insert(at, own.pop(i))
+                    if i:
+                        at += 1
+                    break
+    n = min(len(own), len(other))
+    content = [c for pair in zip(own, other) for c in pair] + own[n:] + other[n:]
     events = sorted((c for c in cards if c[1] == "event"), key=lambda c: c[0])
     mixed = []
     for i in range(0, len(content), 5):
@@ -90,7 +136,7 @@ def hub_version(cards, base, prefix, rewrite=None):
     eines vorhandenen Dateinamens auch bei einer Protokollaenderung nicht aendert.
     """
     import hashlib, json
-    data = json.dumps({"format": 1, "size": N_FIRST, "base": base, "prefix": prefix, "cards": cards}, ensure_ascii=False, separators=(",", ":"))
+    data = json.dumps({"format": 2, "size": N_FIRST, "base": base, "prefix": prefix, "cards": cards}, ensure_ascii=False, separators=(",", ":"))
     if rewrite:
         data = rewrite(data)   # gleiche Bild-URL-Umschreibung wie beim Schreiben der JSON-Dateien
     return hashlib.sha256(data.encode("utf-8")).hexdigest()[:16]
@@ -127,8 +173,9 @@ EN_WORD = {"de": "Englisch", "fr": "Anglais", "es": "Inglés", "it": "Inglese", 
 
 
 def pick(items, lang, root=False, n=FB_N):
-    """-> (Eintraege fuer die Startseite der Sprache, englischer Rueckfall?)."""
-    if root: return list(items), False
+    """Choose one language. Legacy callers may explicitly request the global feed."""
+    if root:
+        return items, False
     own = [x for x in items if (x.get("lang") or "en") == lang]
     if own or lang == "en": return own, False
     return [x for x in items if (x.get("lang") or "en") == "en"][:n], True
@@ -141,7 +188,33 @@ def _fb(h, lang, kicker):
     return h.replace("<a href=", '<a hreflang="en" href=', 1)
 
 
-def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
+def show_items(base, lang, originals, limit=24):
+    """Use the show list's language and canonical URL rules, including dubs."""
+    import json
+    import i18n_overrides
+    import site_podpage as show
+    localized = show.D / "podpage_i18n" / (lang + ".json")
+    names = (i18n_overrides.apply_show(lang, json.loads(localized.read_bytes()))
+             if lang != "en" and localized.is_file() else {})
+    out = []
+    for row in show.episode_index(base)["items"]:
+        slug = row["slug"]
+        dub = originals.get(slug, {}).get(lang)
+        if lang == "en":
+            url, title = row["url"], row["e"]["title"]
+        elif dub:
+            url, title = dub
+        elif names.get(slug) and names[slug][0]:
+            url, title = f"{base}/{lang}/show/episodes/{slug}/", names[slug][0]
+        else:
+            continue
+        out.append((row["date"], url, title))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=()):
     """videos: Liste von Episoden-Items (mit "date"), vid_html(item) -> HTML-Karte. posts: Blogbeitraege inkl. Sprachfassungen (sonst die
     Datenbank-Beitraege). Rückgabe: HTML-Block."""
     C = _load(api); today = date.today().isoformat(); cards = []
@@ -151,16 +224,28 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
         cards[-1] = (dd, kk, hh)
     croot = f"{base}{pfx(lang)}/community/"
     _posts = sorted(C["posts"] if posts is None else posts, key=lambda p: -(p.get("published") or 0))
-    _sel, _fbk = pick(_posts, lang, root, n=10**9 if root else 60)
+    # The canonical root speaks English. Do not mix other locales into its cards.
+    _sel, _fbk = pick(_posts, lang, n=60)
     if not root and not _fbk: _sel = _sel[:BLOG_MAX_OWN]   # Sprachfassungen: hoechstens BLOG_MAX_OWN neueste Beitraege (der Rest steht im Blog-Verzeichnis der Sprache)
-    _kb = esc(T(lang, "Blog", "Blog"))
+    from site_portal import UI
+    _kb = esc(UI[lang]["articles"])
     for p in _sel:
         d = __import__("datetime").datetime.fromtimestamp(p["published"]).strftime("%Y-%m-%d")
-        h = f'<div class="hub-card" data-k="blog"><a href="{base}{pfx(p.get("lang") or "en")}/community/u/{p["handle"]}/blog/{p["slug"]}/"><div class="kicker">{_kb}</div><h3>{esc(p["title"])}</h3></a><p class="mut">{esc(p.get("summary") or "")} {esc(p["name"])} · {d}</p></div>'
-        cards.append((d, "blog", _fb(h, lang, _kb) if _fbk else h))
+        topic = next((t for t in (p.get("topics") or []) if t in ENTS), None)
+        subject = EN.ename(ENTS[topic], lang) if topic else ""
+        if subject.startswith("Microsoft Certified: ") and "(" in subject:
+            subject = subject.rsplit("(", 1)[-1].rstrip(")")
+        label = _kb + (" · " + esc(subject) if 0 < len(subject) < 30 else "")
+        h = f'<div class="hub-card" data-k="blog"><a href="{base}{pfx(p.get("lang") or "en")}/community/u/{p["handle"]}/blog/{p["slug"]}/"><div class="kicker">{label}</div><h3>{esc(p["title"])}</h3></a><p class="mut">{esc(p["name"])} · <time datetime="{d}">{d}</time></p></div>'
+        cards.append((d, "blog", _fb(h, lang, label) if _fbk else h))
         tag(p["name"], p.get("topics"), p["title"])
-    _sel, _fbk = pick(C["eps"], lang, root, n=10**9 if root else FB_N)
+    _sel, _fbk = pick(C["eps"], lang)
     _kp = esc(T(lang, "Podcast", "Podcast"))
+    for d, url, title in episodes:
+        h = (f'<div class="hub-card" data-k="podcast" data-show="main"><a href="{esc(url)}"><div class="kicker">{_kp} · M365.FM</div>'
+             f'<h3>{esc(title)}</h3></a><p class="mut">Mirko Peters · <time datetime="{esc(d)}">{esc(d)}</time></p></div>')
+        cards.append((d, "podcast", h))
+        tag("Mirko Peters", [], title)
     for e in _sel:
         d = __import__("datetime").datetime.fromtimestamp(e["published"]).strftime("%Y-%m-%d")
         h = f'<div class="hub-card" data-k="podcast"><a href="{base}{pfx(e["lang"])}/community/podcast/{e["slug"]}/"><div class="kicker">{_kp}</div><h3>{esc(e["title"])}</h3></a><p class="mut">{esc(e["name"])} · {d}</p></div>'
@@ -172,7 +257,7 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
             cards.append((d, "event", f'<div class="hub-card" data-k="event"><a href="{croot}events/{ev["handle"]}/"><div class="kicker">{esc(T(lang, "Event", "Event"))}</div><h3>{esc(ev["title"])}</h3></a><p class="mut">{esc(d)}{(" · " + esc(ev["summary"][:110])) if ev.get("summary") else ""}</p></div>'))
             tag("", ev.get("topics"), ev["title"])
     import site_library as SL
-    _sel, _fbk = pick(C["lib"], lang, root, n=10**9 if root else FB_N)
+    _sel, _fbk = pick(C["lib"], lang)
     for it in _sel:
         d = __import__("datetime").datetime.fromtimestamp(it["published"]).strftime("%Y-%m-%d")
         _kl = f'{esc(T(lang, "Library", "Bibliothek"))} · {esc(SL.kl(lang, it["kind"]))}'
@@ -181,10 +266,24 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
         tag(it["name"], it.get("topics"), it["title"])
     # Linktexte F1: Plattform mit eigenem Namen (Marke oder Domain) statt der Art ("Web"), wie site_feed.plat_of
     import site_feed
+    from urllib.parse import urlsplit
     for f in site_feed.public_items(C["feed"]):   # T6: GitHub-Aktivitaet (Commits, Stars) gehoert nicht in den oeffentlichen Feed
+        # Only trust explicit locale segments. Do not guess the language from
+        # a title, an author or a country-code domain.
+        src = urlsplit(f["url"])
+        locale = f.get("lang") or src.path.strip("/").split("/")[0]
+        if locale in UI and locale != lang:
+            continue
         d = __import__("datetime").datetime.fromtimestamp(f["published"]).strftime("%Y-%m-%d")
         who = f'{base}/community/{"c" if f["type"] == "o" else "u"}/{f["handle"]}/'
         cards.append((d, "feed", f'<div class="hub-card" data-k="feed"><div class="kicker">{esc(T(lang, "From the creators", "Von den Creatorn"))} · {esc(site_feed.plat_of(f))}</div><h3><a href="{(base + ("/de" if lang == "de" else "") + "/" + site_feed.path_of(f)) if f.get("id") else esc(f["url"])}">{esc(f["title"])}</a></h3><p class="mut"><a href="{who}">{esc(f["name"])}</a> · {d}</p></div>'))
+        # Include audio and video from the creators' public feeds in the same
+        # filters as uploaded episodes. Retain the source and attribution.
+        host = (src.hostname or "").removeprefix("www.")
+        media = ("podcast" if f.get("kind") == "podcast" or (host == "spreaker.com" and src.path.startswith("/episode/"))
+                 else "creatorvideo" if f.get("kind") == "youtube" or host in ("youtube.com", "youtu.be") else "")
+        if media:
+            cards[-1] = (d, media, cards[-1][2].replace('data-k="feed"', f'data-k="{media}"'))
         tag(f["name"], f.get("topics"), f["title"])
     import site_updates as SU
     seen_u = set()
@@ -195,7 +294,7 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
         eurl = f'{base}{"/de" if lang == "de" else ""}/entity/{u["eids"][0]}/'
         cards.append((u["modified"], "update", f'<div class="hub-card" data-k="update"><div class="kicker">{esc(T(lang, "Update", "Update"))} · {esc(u["src"])}</div><h3><a href="{esc(eurl)}">{esc(u["title"])}</a></h3><p class="mut">{SU.day(u["modified"], lang)}</p></div>'))
         tag("Microsoft", u["eids"], u["title"])
-    _sel, _fbk = pick(C["cv"], lang, root, n=10**9 if root else FB_N)
+    _sel, _fbk = pick(C["cv"], lang)
     for e in _sel:
         d = __import__("datetime").datetime.fromtimestamp(e["published"]).strftime("%Y-%m-%d")
         h = f'<div class="thumb" data-k="creatorvideo"><a href="{base}{pfx(e["lang"])}/community/video/{e["slug"]}/"><figure class="cover" style="margin-inline:0"><img src="https://i.ytimg.com/vi/{e["video_id"]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></figure><h3>{esc(e["title"])}</h3></a><p>{esc(e["name"])} · {d}</p></div>'
@@ -213,32 +312,49 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None):
         if _key in _seen_t: continue
         _seen_t.add(_key); _dedup.append(c_)
     cards = order_cards(_dedup)
-    counts = {}
-    for _, k, _h in cards: counts[k] = counts.get(k, 0) + 1
-    labels = [("all", T(lang, "All", "Alle")), ("blog", "Blog"), ("podcast", "Podcast"), ("event", T(lang, "Events", "Events")), ("library", T(lang, "Library", "Bibliothek")), ("feed", T(lang, "From the creators", "Von den Creatorn")), ("update", T(lang, "Microsoft updates", "Microsoft-Updates")), ("creatorvideo", T(lang, "Creator videos", "Creator-Videos")), ("video", T(lang, "Stick-man videos", "Stick-Man-Videos"))]
-    chips = "".join(f'<button type="button" class="hub-f" data-k="{k}" aria-pressed="false">{esc(l)}{"" if k == "all" else " · " + str(counts.get(k, 0))}</button>' for k, l in labels if k == "all" or counts.get(k))
-    cta = (f'<p><a class="btn main" href="{croot}">{esc(T(lang, "Your profile", "Zum Profil"))}</a> '
-           f'<a class="btn" href="{croot}blog/">Blog</a> <a class="btn" href="{croot}podcast/">Podcast</a> <a class="btn" href="{croot}events/">Events</a> <a class="btn" href="{croot}library/">{esc(T(lang, "Library", "Bibliothek"))}</a> <a class="btn" href="{croot}guests/">{esc(T(lang, "Guest exchange", "Gäste-Börse"))}</a></p>')
-    import re as _re
-    auth, tcount = {}, {}
-    for _, _k, h in cards:
-        a = _re.search(r'data-a="([^"]*)"', h); t = _re.search(r'data-t="([^"]*)"', h)
-        if a and a.group(1): auth[a.group(1)] = auth.get(a.group(1), 0) + 1
-        for x in (t.group(1).split() if t else []): tcount[x] = tcount.get(x, 0) + 1
-    aopts = "".join(f'<option value="{a}">{a} ({n})</option>' for a, n in sorted(auth.items(), key=lambda x: x[0].lower()))
-    topts = "".join(f'<option value="{i}">{esc(EN.ename(ENTS[i], lang))} ({n})</option>' for i, n in sorted(tcount.items(), key=lambda x: EN.ename(ENTS[x[0]], lang).lower()))
-    ctl = (f'<div class="hub-ctl"><input type="search" id="hub-q" placeholder="{esc(T(lang, "Search title or creator", "Titel oder Creator suchen"))}" aria-label="{esc(T(lang, "Search", "Suche"))}">'
-           f'<select id="hub-a" aria-label="{esc(T(lang, "Creator", "Creator"))}"><option value="">{esc(T(lang, "All creators", "Alle Creator"))}</option>{aopts}</select>'
-           f'<select id="hub-t" aria-label="{esc(T(lang, "Topic", "Thema"))}"><option value="">{esc(T(lang, "Add topic filter", "Thema hinzufügen"))}</option>{topts}</select></div><div id="hub-sel" aria-live="polite"></div>') if (auth or tcount) else ""
+    labels = [("all", T(lang, "All", "Alle")), ("blog", UI[lang]["articles"]), ("podcast", UI[lang]["podcasts"]),
+              ("video", UI[lang]["videos"]), ("event", T(lang, "Events", "Events"))]
     _key = "root" if root else lang
     MORE[_key] = [h for _, _k, h in cards[N_FIRST:]]
     _prefix = "" if root else lang + "/"
     _version = hub_version([h for _, _k, h in cards], base, _prefix, rewrite=__import__("site_r2").rewrite)
-    _more_url = f"{base}/{_prefix}hub-{_version}-more.json"
-    PAGES[_key] = {"lang": "en" if root else lang, "prefix": _prefix, "version": _version}
-    _p2 = f"{base}/{PAGES[_key]['prefix']}page/2/"   # eigene Adresse je Seite: Karten jenseits der ersten N stehen auf /page/2/, /page/3/ ... (generate_site)
-    _mb = f'<p><a class="btn" id="hub-more" href="{_p2}" rel=next>{esc(T(lang, "Load more", "Mehr laden"))} ({len(cards) - N_FIRST})</a></p>' if len(cards) > N_FIRST else ""
-    _next_url = f"{base}/{_prefix}hub-{_version}-2.json"
-    _data = f' data-more="{_more_url}" data-next="{_next_url}" data-version="{_version}" data-home="{base}/{_prefix}"' if MORE[_key] else ""
-    return (CSS + f'<div role="group" aria-label="{esc(T(lang, "Filter", "Filter"))}">{chips}</div>{ctl}<div id="hub" class="thumbs"{_data}>' + "".join(h for _, _k, h in cards[:N_FIRST]) + "</div>" + _mb + cta + JS.replace("%N%", str(N_FIRST)).replace("%NAMES%", __import__("json").dumps({i: EN.ename(ENTS[i], lang) for i in tcount}, ensure_ascii=False)).replace("%RM%", esc(T(lang, "remove", "entfernen"))))
+    _home = f"{base}/{_prefix}"
+    _stem = f"{_home}hub-{_version}"
+    tabs = {}
+    chips = []
+    for k, label in labels:
+        first = ""
+        if k != "all":
+            rows = [h for _, kind, h in cards if kind == k or (k == "video" and kind == "creatorvideo")]
+            if k == "podcast":
+                # The community feeds may publish hundreds of entries between
+                # two local episodes. Keep both sources on page one.
+                own = [h for h in rows if 'data-show="main"' in h]
+                rest = [h for h in rows if 'data-show="main"' not in h]
+                n = min(len(own), len(rest))
+                rows = [h for pair in zip(own, rest) for h in pair] + own[n:] + rest[n:]
+            if not rows:
+                continue
+            if MORE[_key]:
+                tabs[k] = rows
+                first = f' data-first="{_stem}-{k}-1.json"'
+        chips.append(f'<button hidden type="button" class="hub-f" data-k="{k}"{first} aria-controls="hub" aria-pressed="{str(k == "all").lower()}">{esc(label)}</button>')
+    PAGES[_key] = {"lang": lang, "prefix": _prefix, "version": _version, "tabs": tabs}
+    _mb = f'<p><a class="btn" id="hub-more" href="{_home}page/2/" rel=next>{esc(T(lang, "Load more", "Mehr laden"))}</a></p>' if MORE[_key] else ""
+    _data = f' data-more="{_stem}-more.json" data-next="{_stem}-2.json" data-version="{_version}" data-home="{_home}"' if MORE[_key] else ""
+    retry = esc(T(lang, "Could not load. Please try again.", "Laden fehlgeschlagen. Bitte erneut versuchen."))
+    return (CSS + f'<div class="hub-tabs" role="group" aria-label="{esc(T(lang, "Filter", "Filter"))}">{"".join(chips)}</div>'
+            f'<div id="hub-status" role="status" data-retry="{retry}"></div><div id="hub" class="thumbs"{_data}>'
+            + "".join(h for _, _k, h in cards[:N_FIRST]) + "</div>" + _mb + JS.replace("%N%", str(N_FIRST)))
 
+
+def tab_pages(page, base):
+    """Filterseiten enthalten auch die ersten Treffer, damit sie eigenstaendig und klein bleiben."""
+    for kind, cards in page["tabs"].items():
+        stem = f'{page["prefix"]}hub-{page["version"]}-{kind}'
+        for i in range(0, len(cards), N_FIRST):
+            n = i // N_FIRST + 1
+            yield f"{stem}-{n}.json", {
+                "version": page["version"], "cards": cards[i:i + N_FIRST],
+                "next": f"{base}/{stem}-{n + 1}.json" if i + N_FIRST < len(cards) else None,
+            }

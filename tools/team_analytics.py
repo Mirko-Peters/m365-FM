@@ -3,10 +3,11 @@
 Google Search Console (Dienstkonto), YouTube Analytics + Data API (OAuth des Kanals m365 Show), Bing Webmaster API.
 
 Ausgabe in einen Ordner (Standard reports/analytics/), je Quelle eine JSON-Datei plus summary.md:
-  gsc.json      28 Tage: Summen und Vorperiode, Tagesreihe 90 Tage, Top-Suchanfragen, Top-Seiten, Laender, Geraete,
+  gsc.json      28 Tage: Summen und Vorperiode, Tagesreihe 180 Tage, Top-Suchanfragen, Top-Seiten, Laender, Geraete,
                 Quick-Wins (Position 4–20 mit vielen Impressionen) und CTR-Luecken (Position <= 5, CTR unter Erwartung)
   youtube.json  28 Tage: Kanal-Summen und Vorperiode, Tagesreihe, Top-Videos (mit Titel), Traffic-Quellen, Laender, Suchbegriffe auf YouTube
-  bing.json     Bing Webmaster: Klicks/Impressionen 28 Tage, Wochenreihe, Top-Suchanfragen, Top-Seiten
+  bing.json     Bing Webmaster: Klicks/Impressionen 28 Tage, Tagesreihe bis 180 Tage, Wochenreihe, Top-Suchanfragen, Top-Seiten
+  organic.md    organische Klicks, KI-Impressionen, Zitate und separate Anzeigen für Aufrufe und Freigabezeiten
 Fehlt ein Zugang, steht in der Datei {"status": "..."} und die anderen Quellen laufen weiter.
 Umgebung: GSC_SERVICE_ACCOUNT_JSON, GSC_SITE (Standard sc-domain:m365.fm), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, BING_WEBMASTER_API_KEY.
 Die Werte sind Arbeitsdaten fuer die Routinen (Workflow team-analytics.yml legt sie als Artefakt "team-analytics" ab), keine Seiteninhalte."""
@@ -76,7 +77,7 @@ def gsc(site=None):
             return {"clicks": int(c), "impressions": int(i), "ctr": round(c / i * 100, 2) if i else 0}
 
         cur, prev = q(START, END, ["date"]), q(PREV_START, PREV_END, ["date"])
-        series = q(END - dt.timedelta(days=89), END, ["date"])
+        series = q(END - dt.timedelta(days=179), END, ["date"])
         row = lambda r, k: {k: r["keys"][0], "clicks": int(r.get("clicks", 0)), "impressions": int(r.get("impressions", 0)),
                             "ctr": round(r.get("ctr", 0) * 100, 2), "position": round(r.get("position", 0), 1)}
         queries = [row(r, "query") for r in q(START, END, ["query"], 1000)]
@@ -190,6 +191,7 @@ def bing(site_url="https://m365.fm/"):
         return {"status": "ok", "site": site_url, "period": {"from": since.isoformat(), "to": TODAY.isoformat()},
                 "totals": {"clicks": sum(r[1] for r in rows if r[0] >= since), "impressions": sum(r[2] for r in rows if r[0] >= since)},
                 "weekly": [[k, v[0], v[1]] for k, v in sorted(wk.items())],
+                "daily": [[d.isoformat(), c, i] for d, c, i in rows if END - dt.timedelta(days=179) <= d <= END],
                 "queries": agg("GetQueryStats", "Query")[:300], "pages": agg("GetPageStats", "Query")[:200],
                 "note": "AI Performance (Copilot-Zitate) hat keine API: data/stats/ai_performance.json (monatlich per Workflow ai-stats.yml)."}
     except Exception as e:   # noqa: BLE001
@@ -281,6 +283,11 @@ def main():
         (out / f"bing_{name}.json").write_text(json.dumps({**meta, **data}, ensure_ascii=False, indent=1), "utf-8")
         print("bing_" + name, data.get("status"))
     (out / "summary.md").write_text(summary(g, y, b) + "\n" + summary_extra(gx, bx), "utf-8")
+    from tools.content_metrics import report, load, AI_FILE
+    launch = os.environ.get("CONTENT_LAUNCH") or ""
+    timings = load(out / "latencies.json") if (out / "latencies.json").is_file() else []
+    (out / "organic.md").write_text(report(g, b, load(AI_FILE), dt.date.fromisoformat(launch) if launch else None,
+                                          latencies=timings), "utf-8")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,17 @@ exec(compile(ast.Module(body=[n for n in TREE.body if isinstance(n, ast.Function
 
 
 class HubOrderingTest(unittest.TestCase):
+    def test_batch_of_articles_does_not_hide_a_new_show(self):
+        day = "2026-12-28"
+        articles = [(day, "blog", str(i)) for i in range(40)]
+        imports = [(day, "feed", str(i)) for i in range(40)]
+        episode = (day, "podcast", '<a data-show="main">Folge</a>')
+        video = (day, "video", "Video")
+        cards = articles + imports + [episode, video]
+        result = NS["order_cards"](cards)
+        self.assertEqual(result[0:5:2], [articles[0], episode, video])
+        self.assertCountEqual(result, cards)
+
     def test_new_posts_and_nearest_events_share_first_page(self):
         posts = [(f"2026-12-{n:02}", "blog", f"post-{n}") for n in range(1, 25)]
         events = [(f"2027-01-{n:02}", "event", f"event-{n}") for n in range(31, 0, -1)]

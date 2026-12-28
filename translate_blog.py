@@ -141,10 +141,16 @@ def bucket(slug): return int(hashlib.sha1(slug.encode()).hexdigest()[:2], 16) % 
 
 
 # ---------- Speicher ----------
-def load_lang(lang):
+def load_lang(lang, slugs=None):
     d = OUT / lang; res = {}
     if d.exists():
-        for f in sorted(d.glob("*.json.gz")): res.update(json.loads(gzip.open(f, "rt", encoding="utf-8").read()))
+        partitions = {f"{bucket(s):02x}.json.gz" for s in slugs} if slugs is not None else None
+        for f in sorted(d.glob("*.json.gz")):
+            if partitions is not None and f.name not in partitions:
+                continue
+            with gzip.open(f, "rt", encoding="utf-8") as src:
+                rows = json.load(src)
+            res.update(rows if slugs is None else {k: v for k, v in rows.items() if k in slugs})
     return res
 
 

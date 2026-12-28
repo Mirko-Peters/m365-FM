@@ -1,8 +1,14 @@
 # Website (GitHub Pages) – Einrichtung & Betrieb
 
-Die Seite wird **automatisch** aus `episodes/*.json` + `data/published.json` gebaut (`generate_site.py`) und per GitHub Actions veröffentlicht
-(nächtlich 01:07 UTC voll, bei Pushes nur für Code/Vorlagen, bei neu veröffentlichten Folgen per Frische-Bau aus
-`spreaker-feed-check.yml`, Kopf von `.github/workflows/site.yml`). Daten-Commits warten auf den nächtlichen Bau; sofort: **Run workflow**. Nichts von Hand pflegen.
+Der vollständige Seitenbau startet mittwochs um 13:07 UTC über `.github/workflows/site.yml`.
+Er kombiniert die freigegebenen Community-Exporte mit den Inhaltsdateien und den Episodendaten.
+Für redaktionelle Freigaben gibt es einen getrennten [Teilbau mit Versionswechsel](CONTENT_RELEASES.md).
+Er wird einmalig aktiviert und verwendet dieselben Vorlagen, URLs und Freigabeprüfungen wie der Wochenbau.
+Ohne Aktivierung bleibt der Wochenrhythmus erhalten. Ein vollständiger Lauf lässt sich auch über **Run workflow** starten.
+
+Für eine lokale Vorschau nach dem Seitenbau `node tools/portal_preview.mjs . 3000` mit Node 24 starten.
+Die Vorschau liefert `docs/` und `r2out/` gemeinsam aus. Die lokale Suche liest den gebauten Suchindex.
+Anmeldung, Anzeigenbuchung und KI-Vektorsuche benötigen die entsprechenden Live-Dienste.
 
 ## Auslieferung seit dem R2-Vollumzug (16.12.2026)
 GitHub Pages ist nicht mehr der Hauptweg. Der Site-Worker liefert die Seite aus dem R2-Bucket (`R2_PRIMARY`, ab `R2_ALL = "1"` ohne Bau-Kennung; `PAGES_FALLBACK = "1"` erlaubt GitHub Pages mit nur dem Rückfall-Satz). Die Repo-Variable `PAGES_MODE` steuert, was GitHub Pages bekommt:

@@ -1,0 +1,102 @@
+name: Freigegebene Inhalte veröffentlichen
+# Only public editorial exports and the trusted main checkout are read. The
+# versioned change set never enters the full Pages/R2 sync or its deletion pass.
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Nur rendern und prüfen"
+        required: true
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - "episodes/**"
+      - "imports/**"
+      - "shownotes/**"
+      - "transcripts/**"
+      - "data/blog_i18n/**"
+      - "data/podpage*/**"
+      - "data/show_notes/**"
+      - "data/episode_*.json"
+      - "data/episode_sections/**"
+      - "data/course*/**"
+      - "data/en_episodes.json"
+      - "data/published.json"
+      - "data/course*.json"
+      - "data/pillar*.json"
+      - "data/pillars_i18n/**"
+      - "data/articles/**"
+      - "data/covers/**"
+      - "data/learn*.json"
+      - "data/glossary.json"
+      - "data/live.json"
+      - "data/guide_answers.json"
+      - "data/video_seo_live.json"
+      - "data/video_seo/**"
+      - "data/videos.json"
+  # GITHUB_TOKEN pushes do not trigger another push workflow.
+  workflow_run:
+    branches: [main]
+    types: [completed]
+    workflows:
+      - "Blog-Index nach R2 (taeglich nach der Freigabe)"
+      - "Podpage-Blog holen"
+      - "Blog uebersetzen (Uebersetzer-Team, 14 Sprachen)"
+      - "YouTube-Dubs zu Spreaker"
+      - "Shownotes nach Spreaker schreiben (T25)"
+      - "Shownotes SEO (woechentlich)"
+      - "Show uebersetzen komplett (Titel + Zusammenfassungen + Show Notes Top 150)"
+      - "Show uebersetzen (Haiku, Batch)"
+      - "Show Notes uebersetzen (Haiku, Batch, meistgehoert)"
+      - "Pillar-Leitfaeden uebersetzen (Haiku, Batch)"
+      - "Vorbereitungskurse - Testfragen erzeugen (Sonnet + Haiku, Batch)"
+      - "Lernpfad-Abschlusstest - Fragen erzeugen (Sonnet + Haiku, Batch)"
+      - "Video-SEO der Sticky-Man-Videoseiten (Sonnet schreibt, Haiku übersetzt)"
+      - "Transkripte lesbar setzen (Absätze + h3/h4, Text bleibt Original)"
+  schedule:
+    - cron: "*/5 * * * *"  # optionaler Ausfallpfad bei fehlendem Dispatch-Secret
+permissions:
+  contents: read
+concurrency:
+  group: m365-content-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'Mirko-Peters/m365-FM' && github.ref == 'refs/heads/main' &&
+      vars.CONTENT_RELEASES == '1' &&
+      (github.event_name != 'schedule' || vars.CONTENT_POLL == '1') &&
+      (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: python -m pip install -q "boto3>=1.38" requests cryptography pyyaml pillow reportlab
+      - name: Freigaben prüfen, Inhalte rendern und zusammen umschalten
+        env:
+          CONTENT_COMMAND: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && 'check' || github.event_name == 'schedule' && 'poll' || 'delta' }}
+          SIDEBAR_RELATED: ${{ vars.SIDEBAR_RELATED }}
+          GO_BASE: ${{ vars.GO_BASE }}
+          PARTNER_BASE: ${{ vars.PARTNER_BASE }}
+          ADMIN_BASE: ${{ vars.ADMIN_BASE }}
+          PROFILE_BASE: ${{ vars.PROFILE_BASE }}
+          GOOGLE_MAPS_API_KEY: ${{ vars.GOOGLE_MAPS_API_KEY || secrets.GOOGLE_MAPS_API_KEY }}
+          PAGES_MODE: ${{ vars.PAGES_MODE || 'full' }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          INDEXNOW_KEY: 0348df8af6514d5bae4d9f9a5ba51f57
+          PORTAL_R2: "1"
+        run: python -u tools/content_release.py "$CONTENT_COMMAND"

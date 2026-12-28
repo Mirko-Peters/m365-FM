@@ -1,4 +1,5 @@
 name: Website bauen und veröffentlichen
+# Freigegebene Inhalte können unabhängig per content-release.yml erscheinen (CONTENT_RELEASES.md).
 # Wann gebaut wird - seit 26.11.2026 (Mirko: "dann immer nur mittwoch seite neu bauen, alles so lange sammeln"):
 # - nur noch einmal pro Woche voll, MITTWOCH 13:07 UTC (nach dem Deploy-Tag am Vormittag: gesammelte PRs sind gemergt).
 #   Code-Pushes (Merges) bauen standardmaessig nicht mehr sofort (SITE_PUSH_BUILD Standard jetzt "0"), Frische-Baus fuer neue Folgen
@@ -60,6 +61,16 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
+      - name: Ausgangsstand vor der ersten Datenabfrage merken
+        if: vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install -q "boto3>=1.38"
+          python tools/content_release.py reserve
       - name: Ontologie pruefen (Zyklen, tote Verweise, Dubletten; Bericht in der Zusammenfassung, nicht blockierend - blockierend ist tests/test_ontology.py im PR)
         continue-on-error: true
         run: python3 tools/ontology_check.py | tee -a "$GITHUB_STEP_SUMMARY"
@@ -309,6 +320,9 @@ jobs:
         run: git fetch -q origin main && git checkout origin/main -- data/sidebar_related.json 2>/dev/null || echo "data/sidebar_related.json noch nicht auf main (erster Bau legt sie an)"
       - run: python generate_site.py
         env:
+          PORTAL_R2: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
+          CONTENT_STATE: ${{ vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main' && 'work/content-state.json.gz' || '' }}
+          CONTENT_FRESH: ${{ vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main' && '1' || '0' }}
           # Notschalter feste "Aehnliche Folgen" der Seitenleiste (site_related.py): Repo-Variable SIDEBAR_RELATED=0 = keine Folgen-Karte. Leer = an.
           SIDEBAR_RELATED: ${{ vars.SIDEBAR_RELATED }}
           # Kurzlink-Basis fuer Sponsor-Links und Hausanzeigen (https://c.m365.fm). Leer = alte Adresse api-dub.m365.fm/go/<code>.
@@ -447,6 +461,7 @@ jobs:
         run: |
           pip install -q boto3
           python tools/r2_og_upload.py r2img
+          python tools/content_release.py assets
       # R2-Vollumzug (16.12.2026): Modus der Auslieferung. fallback nur, wenn die Repo-Variable PAGES_MODE=fallback gesetzt ist, der Bau auf main laeuft UND der
       # Site-Worker mit einem GitHub Pages zurechtkommt, das nur den Rueckfall-Satz hat (Merker x-m365-pages-fallback: 1 auf /sitemap.xml, sitewrk/index.js
       # PAGES_FALLBACK="1"; seit der Gegenpruefung 15.12.2026 dieser Merker statt x-m365-r2all: mit PAGES_FALLBACK ist R2_ALL="0" ein sicherer Notschalter, die
@@ -612,6 +627,16 @@ jobs:
       # upload-pages-artifact laesst ab v4 Punkt-Dateien weg; docs/.well-known/ (security.txt, Agent- und MCP-Karten, api-catalog)
       # und .nojekyll muessen ins Pages-Artefakt (und damit in den R2-Spiegel), deshalb include-hidden-files.
       # Modus fallback: nur der Rueckfall-Satz (.pages, tools/pages_fallback.py), sonst docs/ wie bisher.
+      - name: Geprüften Stand für Teilveröffentlichungen privat ablegen
+        if: vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install -q "boto3>=1.38"
+          python tools/content_release.py stage-weekly
       - uses: actions/upload-pages-artifact@v5
         with: { path: "${{ steps.mode.outputs.mode == 'fallback' && '.pages' || 'docs' }}", include-hidden-files: true }
   deploy:
@@ -809,3 +834,13 @@ jobs:
             echo "::error::R2-Spiegel fehlgeschlagen (Log des Schritts 'Website in den R2-Bucket spiegeln'). GitHub Pages ist aktuell und liefert; R2 wird erst wieder genutzt, wenn ein Spiegel fehlerfrei durchlaeuft."
           fi
           exit 1
+      - name: Wochenstand aktivieren, sofern keine neuere Freigabe vorliegt
+        if: vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install -q "boto3>=1.38"
+          python tools/content_release.py complete-weekly

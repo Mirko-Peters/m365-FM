@@ -15,6 +15,7 @@ import { sendMail } from "./mailer.js";
 import { handleEntity, handlePersonRelease, importEntitiesFromSite } from "./entities.js";
 import { importLegacyBlog } from "./legacyblog.js";
 import { importContentBlog } from "./contentblog.js";
+import { contentTick } from "./contentrelease.js";
 import { handleA2a } from "./a2a.js";
 import { handleAdminPanel } from "./adminpanel.js";
 import { handleEditor, decide, deleteUserEditorial } from "./editor.js";
@@ -787,6 +788,10 @@ const handlers = {
     }
   },
   async scheduled(event, env, ctx) {
+    if (event.cron === "* * * * *") {
+      ctx.waitUntil(contentTick(env));
+      return;
+    }
     // Jede Aufgabe mit Protokoll (cron_runs: Start, Ende, ok, Fehlertext, gelesene/geschriebene D1-Zeilen) statt verschluckter Fehler.
     const scheduledAt = event.scheduledTime || Date.now();
     const tick = new Date(scheduledAt);
