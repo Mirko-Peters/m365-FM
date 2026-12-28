@@ -307,6 +307,19 @@ test("static domain bindings require the exact handle and confirmed entity, incl
   assert.equal((await check()).verify_domain,"");
 });
 
+test("a new directory firm can verify its reviewed domain before the next static entity export",async t=>{
+  const {raw,call}=setup(t);
+  raw.exec("UPDATE orgs SET handle='nemoura', website='https://nemoura.com/'");
+  const check=()=>call(root+"?handle=nemoura",1);
+  assert.equal((await check()).verify_domain,"");
+  raw.exec("UPDATE org_entity SET eid='nemoura', confirmed=1");
+  assert.equal((await check()).verify_domain,"nemoura.com");
+  raw.exec("UPDATE orgs SET website='https://example.org/'");
+  assert.equal((await check()).verify_domain,"");
+  raw.exec("UPDATE orgs SET website='https://nemoura.com/'; UPDATE org_entity SET confirmed=0");
+  assert.equal((await check()).verify_domain,"");
+});
+
 test("the provider migration can be retried on an active database without losing rows",async t=>{
   const {raw,get,post,verify}=setup(t);
   await post(await get(),"draft",valid);
