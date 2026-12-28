@@ -138,6 +138,31 @@ ART = """<svg class="pv-art" viewBox="0 0 310 184" aria-hidden="true" focusable=
 <path d="m211 115 13 13 25-28" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/></g></svg>"""
 
 
+_PROOF_SCRIPT = r"""<script>(function(){
+  function capture(event) {
+    if (!location.hash.startsWith("#verify=")) return;
+    var match=/^#verify=([\w-]{43})$/.exec(location.hash);
+    var handle=new URLSearchParams(location.search).get("company");
+    history.replaceState(null,"",location.pathname+location.search);
+    if (event) event.stopImmediatePropagation();
+    window.pvLinkError="";
+    try {
+      if (!handle || !/^[a-z0-9][a-z0-9-]{2,29}$/.test(handle)) {
+        window.pvLinkError="invalid_token";
+      } else if (!match) {
+        sessionStorage.removeItem("pv.proof."+handle);
+        window.pvLinkError="invalid_token";
+      } else {
+        sessionStorage.setItem("pv.proof."+handle,JSON.stringify([match[1],Date.now()]));
+      }
+    } catch (e) { window.pvLinkError="storage"; }
+    if (event) window.dispatchEvent(new Event("pv-proof-change"));
+  }
+  capture();
+  window.addEventListener("hashchange", capture, true);
+})();</script>"""
+
+
 def build(g):
     base = g["BASE"]
     for lang in ("de", "en"):
@@ -171,10 +196,6 @@ def build(g):
         # Remove fragments before any analytics/share scripts. OAuth receives
         # only the canonical path and a public company handle. No GET redeems a link.
         head = (f'<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="{base}{SA.path("provider.css")}">'
-                '<script>(function(){var m=/^#verify=([\\w-]{43})$/.exec(location.hash);if(!m)return;'
-                'var h=new URLSearchParams(location.search).get("company");history.replaceState(null,"",location.pathname+location.search);'
-                'if(!h||!/^[a-z0-9][a-z0-9-]{2,29}$/.test(h))return;'
-                'try{sessionStorage.setItem("pv.proof."+h,JSON.stringify([m[1],Date.now()]));}'
-                'catch(e){window.pvStorageBlocked=true;}})();</script>')
+                + _PROOF_SCRIPT)
         g["write"](current + "/index.html", g["page"](lang, title + " – M365.FM", desc, entry, html, noindex=True,
                    og_type="website", share=False, extra_head=head))

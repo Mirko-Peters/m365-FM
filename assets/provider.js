@@ -565,9 +565,27 @@
       await dashboard(true);
       if (me.admin===true) invitations();
     }
-    if (window.pvStorageBlocked) announce(t("Öffne den Link erneut in einem Browser, der Sitzungsspeicher erlaubt.",
-      "Open the link again in a browser with session storage enabled."),true);
+    linkError();
   }
+  function linkError() {
+    if (window.pvLinkError==="storage") announce(t("Öffne den Link erneut in einem Browser, der Sitzungsspeicher erlaubt.",
+      "Open the link again in a browser with session storage enabled."),true);
+    if (window.pvLinkError==="invalid_token") announce(messages.invalid_token,true);
+  }
+  // Pasting a link into an already open company changes only the fragment.
+  // Keep the form and unsaved edits intact. A separate click is still required.
+  window.addEventListener("pv-proof-change",()=>{
+    const old=root.querySelector(".pv-proof");
+    if (state && old) {
+      const card=verifyCard();
+      old.replaceWith(card);
+      if (!window.pvLinkError) {
+        announce();
+        card.querySelector("button.pv-primary:not(details *)")?.focus();
+      }
+    }
+    linkError();
+  });
   window.addEventListener("beforeunload",e=>{ if (dirty) { e.preventDefault(); e.returnValue=""; }});
   window.addEventListener("pageshow",e=>{ if (e.persisted) { dirty=false; location.reload(); } });
   run(async()=>{

@@ -142,6 +142,26 @@ class ProviderBrowser(unittest.TestCase):
         self.assertFalse(p.evaluate("sessionStorage.getItem('pv.proof.example')"))
         self.assertNotIn(TOKEN,p.content())
 
+    def test_fragment_only_navigation_keeps_unsaved_inputs_and_needs_a_click(self):
+        p=self.page
+        url=BASE+"/de/anbieter/?company=example"
+        p.goto(url)
+        p.locator("#pv-name").fill("Noch ungespeichert")
+        p.goto(url+"#verify=short")
+        p.wait_for_selector("#pv-alert:not(:empty)")
+        self.assertEqual(p.url,url)
+        self.assertFalse(self.posts)
+        p.goto(url+"#verify="+TOKEN)
+        p.wait_for_selector(".pv-proof > div > .pv-primary")
+        self.assertEqual(p.url,url)
+        self.assertNotIn(TOKEN,p.content())
+        self.assertEqual(p.locator("#pv-name").input_value(),"Noch ungespeichert")
+        self.assertFalse(self.posts)
+        p.locator(".pv-proof .pv-primary").click()
+        p.wait_for_selector(".pv-proof .pv-ok")
+        self.assertEqual(self.posts,[("/api/org/provider/confirm",{"handle":"example","token":TOKEN})])
+        self.assertEqual(p.locator("#pv-name").input_value(),"Noch ungespeichert")
+
     def test_draft_preview_consent_and_mobile_editor(self):
         p=self.page
         p.goto(BASE+"/de/anbieter/")
