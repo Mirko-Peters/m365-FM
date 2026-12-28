@@ -5,7 +5,8 @@ import { DatabaseSync } from "node:sqlite";
 import { handleProfiles, refreshProfilesExport } from "../src/profiles.js";
 import { providerInvitations } from "../src/provider_invites.js";
 import { directoryItems, handleDirectory } from "../src/directory.js";
-import { sha256hex } from "../src/util.js";
+import { makeSession, sha256hex } from "../src/util.js";
+import worker from "../src/index.js";
 
 const route = "/api/org/provider/", root = route + "profile";
 const valid = { name:"Beispiel GmbH", website:"https://beispiel.de/", tagline:"Wir helfen bei der Migration.",
@@ -69,6 +70,19 @@ function setup(t) {
   const token = () => mails.at(-1).text.match(/#verify=([\w-]+)/)[1];
   return {raw,db,env,registry,mails,call,get,post,verify,confirm,token};
 }
+
+test("the Community account can retrieve its own company suggestions through the Worker router", async t => {
+  const {env,registry}=setup(t);
+  registry.push({id:"unpaired",type:"org",name:"Firma"});
+  const suggest=async uid=>worker.fetch(new Request(env.API+"/api/entity/suggest",{
+    headers:uid?{cookie:"m365s="+await makeSession(env,uid)}:{}
+  }),env,{waitUntil(){}});
+  assert.equal((await suggest()).status,401);
+  const owner=await suggest(1);
+  assert.equal(owner.status,200);
+  assert.deepEqual((await owner.json()).suggestions.map(x=>x.eid),["unpaired"]);
+  assert.deepEqual((await (await suggest(6)).json()).suggestions,[]);
+});
 
 test("login, active roles, firm scope and public consent are separate checks", async t => {
   const {raw,get,call,post,verify} = setup(t);

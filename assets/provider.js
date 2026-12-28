@@ -223,9 +223,18 @@
     find.className="pv-search";
     return block("pv-panel",heading(2,t("Firma finden","Find a company")),find,results,newCompany());
   }
+  // A freshly adopted listing is private. The public search knows only its
+  // entity, while the signed-in member's company list has the confirmed pair.
+  function editablePairs(eid) {
+    return firms.filter(f=>mayEdit(f) && f.org?.eid_ok && f.org.eid===eid);
+  }
   function searchResults(r) {
-    return [...r.items.map(access), ...r.entities.map(f=>block("pv-row",el("strong",{},f.name),
-      btn(t("Zuständigkeit nachweisen","Verify authority"),()=>claim(f.eid,f.name))))];
+    return [...r.items.map(access), ...r.entities.flatMap(f=>{
+      const mine=editablePairs(f.eid);
+      if (mine.length) return mine.map(owned);
+      return [block("pv-row",el("strong",{},f.name),
+        btn(t("Zuständigkeit nachweisen","Verify authority"),()=>claim(f.eid,f.name)))];
+    })];
   }
   async function dashboard(special=false) {
     state=null; data=null; dirty=false;
@@ -242,6 +251,8 @@
         } catch { top.push(hint(messages.not_found)); }
       }
     } else if (special && entity) {
+      const mine=editablePairs(entity);
+      if (mine.length===1) return select(mine[0].handle);
       const match=await api("/api/orgs/search?provider=1&eid="+encodeURIComponent(entity));
       const connected=match.items.find(i=>firms.some(f=>f.handle===i.handle && mayEdit(f)));
       if (connected) return select(connected.handle);

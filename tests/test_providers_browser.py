@@ -91,7 +91,10 @@ class ProviderBrowser(unittest.TestCase):
         if path=="/api/providers":
             return respond({"providers":["google","microsoft"]})
         if path=="/api/org/mine":
-            return respond({"orgs":[{"name":"Firma","handle":"example","role":self.state["role"],"status":"active"}]})
+            pair={"eid":self.state["eid"],"eid_ok":self.state["linked"],"public":self.state["public"]}
+            return respond({"orgs":[{"name":"Firma","handle":"example","role":self.state["role"],"status":"active","org":pair}]})
+        if path=="/api/orgs/search":
+            return respond({"items":[],"entities":[{"name":"Beispiel GmbH","eid":"example"}]})
         if path=="/api/org/provider/confirm":
             self.state["domain_verified"]=True
             return respond({"ok":True})
@@ -183,6 +186,26 @@ class ProviderBrowser(unittest.TestCase):
         self.assertEqual(len(self.posts),1)
         p.evaluate("location.hash='c-orgs/other'")
         self.assertFalse(p.locator("#c-orgs > section > details").first.evaluate("d => d.open"))
+
+    def test_new_owner_can_reopen_a_confirmed_private_listing_from_the_entity(self):
+        self.state["public"]=False
+        p=self.page
+        p.goto(BASE+"/de/anbieter/?entity=example")
+        p.wait_for_selector("#pv-name")
+        self.assertIn("?company=example",p.url)
+        self.assertFalse(any("/api/orgs/search" in url for url in self.requests))
+        p.locator(".pv-heading button").click()
+        p.locator(".pv-search input[name=q]").fill("Beispiel")
+        p.locator(".pv-search button").click()
+        self.assertEqual(p.locator(".pv-results button").inner_text(),"Profil bearbeiten")
+        p.locator(".pv-results button").click()
+        p.wait_for_selector("#pv-name")
+        self.assertFalse(self.posts)
+        self.state["linked"]=False
+        p.goto(BASE+"/de/anbieter/?entity=example")
+        p.wait_for_selector(".pv-search")
+        self.assertFalse(p.locator("#pv-name").count())
+        self.assertEqual(p.locator(".pv-row button").first.inner_text(),"Zuständigkeit nachweisen")
 
     def test_fragment_survives_login_in_the_same_tab_and_only_a_click_confirms(self):
         self.current_user=None
