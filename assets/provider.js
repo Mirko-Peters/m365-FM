@@ -30,7 +30,8 @@
     t("Profil vor der Freigabe prüfen","Review your profile")];
   const route = (name,value) => location.origin + location.pathname + (value ? "?" + new URLSearchParams({[name]:value}) : "");
   const contact = () => link(t("Redaktion kontaktieren","Contact the editors"),"mailto:"+cfg.support);
-  const advanced = () => link(t("Logo, Standorte und Team verwalten","Manage logo, locations and team"),cfg.community+"#c-orgs");
+  const advanced = () => link(t("Logo, Standorte und Team verwalten","Manage logo, locations and team"),
+    cfg.community+"#c-orgs"+(state?.handle?"/"+encodeURIComponent(state.handle):""));
   let firms=[], state, data, step=0, dirty=false, busy=false;
   const el = (tag,attrs,...items) => {
     const node=document.createElement(tag);

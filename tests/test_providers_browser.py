@@ -121,6 +121,44 @@ class ProviderBrowser(unittest.TestCase):
         self.assertEqual(self.issues,[])
         self.assertNotIn(TOKEN,str(self.requests))
 
+    def test_locations_open_the_right_company_and_keep_its_confirmed_non_org_link(self):
+        p=self.page
+        p.goto(BASE+"/de/anbieter/?company=example")
+        advanced=p.get_by_role("link",name="Logo, Standorte und Team verwalten")
+        self.assertEqual(advanced.get_attribute("href"),BASE+"/de/community/#c-orgs/example")
+        config=json.dumps(dict(base=BASE,api=BASE,lang="de"))
+        html=('<!doctype html><meta charset="utf-8"><div id="c-page"></div><div id="c-expert"></div>'
+              '<script>window.M365X='+config+'</script><script src="/assets/profile.js"></script>')
+        org=dict(self.state["profile"],handle="example",eid="radio",eid_ok=True,public=True)
+        p.route(BASE+"/de/community/",lambda r:r.fulfill(body=html,content_type="text/html; charset=utf-8"))
+        p.route(BASE+"/entities.json",lambda r:r.fulfill(json={"entities":[
+            {"id":"radio","name":"Radio","type":"media"},{"id":"expo","name":"Expo","type":"event"}]}))
+        p.route(BASE+"/api/org/mine",lambda r:r.fulfill(json={"orgs":[
+            {"name":"Andere","handle":"other","role":"member","status":"pending"},
+            {"name":org["name"],"handle":"example","role":"owner","status":"active","org":org}]}))
+        advanced.click()
+        panel=p.locator("#c-orgs > section > details[open]")
+        panel.wait_for()
+        self.assertIn(org["name"],panel.locator("summary").first.inner_text())
+        self.assertTrue(panel.locator("summary").first.evaluate("s => document.activeElement===s"))
+        self.assertEqual(panel.locator('a[href*="?company="]').get_attribute("href"),BASE+"/de/anbieter/?company=example")
+        panel.get_by_role("button",name="+ Standort",exact=True).click()
+        panel.get_by_label("Stadt",exact=True).fill("Berlin")
+        save=panel.get_by_role("button",name="Profil speichern",exact=True)
+        with p.expect_response(BASE+"/api/org"):
+            save.click()
+        path,body=self.posts[-1]
+        self.assertEqual((path,body["handle"]),("/api/org","example"))
+        self.assertNotIn("eid",body)
+        self.assertEqual(body["locations"][0]["city"],"Berlin")
+        self.assertFalse(body["locations"][0]["public"])
+        # A pre-existing media binding does not authorize creating an event binding.
+        panel.get_by_label("Verknüpfte Firmen-Entität",exact=True).fill("Expo")
+        save.click()
+        self.assertEqual(len(self.posts),1)
+        p.evaluate("location.hash='c-orgs/other'")
+        self.assertFalse(p.locator("#c-orgs > section > details").first.evaluate("d => d.open"))
+
     def test_fragment_survives_login_in_the_same_tab_and_only_a_click_confirms(self):
         self.current_user=None
         p=self.page

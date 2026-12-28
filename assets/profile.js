@@ -20,8 +20,9 @@
   })();
   var de = X.lang === "de";
   // Keep the Companies tab useful before sign-in as well as after it.
+  var providerUrl = X.base + (de ? "/de/anbieter/" : "/providers/");
   orgHost.appendChild(h("p", {}, [h("a", { class: "btn main", rel: "nofollow",
-    href: X.base + (de ? "/de/anbieter/" : "/providers/"),
+    href: providerUrl,
     text: de ? "Firmenprofil kostenlos pflegen" : "Manage your company profile for free" })]));
   var Q = M365L(de, "profile.Q", { bad_email: "Die E-Mail-Adresse ist ungültig.", h: "Öffentliches Experten-Profil", intro: "Freiwillig: Mit einem öffentlichen Profil erscheinst du im Mitgliederverzeichnis, bei deinen Themen und mit Verknüpfung zu den Schema.org-Entitäten. Programme und Expertise werden vom Redaktionsteam bestätigt oder von Mitgliedern gegengezeichnet.", pub: "Profil öffentlich anzeigen", handle: "Profil-Adresse (a-z, 0-9, -)", headline: "Kurzzeile (z. B. Power BI Berater, MVP)", about: "Über mich (Bio, ohne Links)", company: "Firma (Freitext)", job: "Position", country: "Land", showorg: "Firmenzugehörigkeit öffentlich zeigen", prog: "Microsoft-Programme", year: "Seit (Jahr)", proof: "Nachweis-Link (https)", exp: "Themen und Expertise", addexp: "Thema hinzufügen", lvl: ["Lernt", "Praxis", "Experte", "Evangelist", "Master", "Master Evangelist"], exp_auto: "Deine Themen und Stufen belegt das System: Blog-Beiträge, bestätigte Sessions, Podcast-Folgen, Videos, Bibliotheks-Einträge, Wiki- und Entitäts-Änderungen, geprüfte Zertifikate, angenommene Antworten und Bestätigungen anderer Mitglieder. Stufen: Lernt, Praxis (3 Punkte), Experte (10 Punkte oder Redaktion), Evangelist (Experte + 100 Bestätigungen), Master (1000), Master Evangelist (1000 Bestätigungen von Evangelisten im selben Thema). Neu berechnet alle 30 Minuten.", exp_none: "Noch keine belegten Themen – veröffentliche einen Beitrag oder sprich auf einer Session.", points: "Punkte", endorsed_n: "Bestätigungen", ev: { blog: "Beiträge", coauthor: "Co-Autor", session: "Sessions", podcast: "Folgen", video: "Videos", guest: "Gast", library: "Bibliothek", listing: "Gäste-Börse", wiki: "Wiki", entity: "Entität", cert: "Zertifikate", answer: "Antworten", self: "frühere Selbstangabe" }, certs: "Zertifizierungen", addcert: "Zertifizierung hinzufügen", chan: "Kanäle und Links", addch: "Kanal hinzufügen", feedurl: "Feed-URL (RSS/Atom, optional)", save: "Profil speichern", saved: "Gespeichert.", err: "Etwas ist schiefgelaufen. Bitte prüfe deine Angaben.", rm: "Entfernen", pick: "Thema suchen…", url: "https://…", orgs: "Firmen", neworg: "Firma anlegen", orgname: "Firmenname", tagline: "Kurzbeschreibung", site: "Webseite", size: "Mitarbeitende", join: "Einer Firma beitreten", search: "Firma suchen…", req: "Beitritt anfragen", pending: "Offene Anfragen", team: "Team", approve: "Freigeben", remove: "Entfernen", pend_me: "Anfrage wartet auf Freigabe", leave: "Verlassen", edit: "Bearbeiten", open: "Öffentliche Seite", handle_taken: "Diese Adresse ist schon vergeben.", bad_handle: "Bitte eine Adresse mit 3–30 Zeichen (a-z, 0-9, -) angeben.", bad_channel: "Ein Kanal ist ungültig (https, passende Domain).", bad_expertise: "Ein Thema gibt es nicht.", bad_url: "Eine Adresse ist ungültig.", bad_cert: "Eine Zertifizierung ist ungültig.", rate_limit: "Zu viele Änderungen – bitte später erneut.", bad_entity: "Diese Firmen-Entität gibt es nicht (nur Firmen aus der Entitäten-Datenbank).", entity_claim_required: "Bitte beanspruche die Entität zuerst (Knopf „Entität beanspruchen“); nach der Prüfung durch die Redaktion erneut speichern.", forbidden: "Das dürfen nur Inhaber und Admins der Firma.", note: "Die öffentliche Seite erscheint nach dem nächsten Seitenbau (stündlich)." }, { bad_email: "The email address is invalid.", h: "Public expert profile", intro: "Optional: with a public profile you appear in the member directory, on your topics and linked to the Schema.org entities. Programs and expertise are confirmed by the editorial team or endorsed by members.", pub: "Show my profile publicly", handle: "Profile address (a-z, 0-9, -)", headline: "Headline (e.g. Power BI consultant, MVP)", about: "About me (bio, no links)", company: "Company (free text)", job: "Job title", country: "Country", showorg: "Show company membership publicly", prog: "Microsoft programs", year: "Since (year)", proof: "Proof link (https)", exp: "Topics and expertise", addexp: "Add topic", lvl: ["Learning", "Practitioner", "Expert", "Evangelist", "Master", "Master Evangelist"], exp_auto: "Your topics and levels are derived by the system: blog posts, confirmed sessions, podcast episodes, videos, library items, wiki and entity edits, verified certifications, accepted answers and endorsements by other members. Levels: learning, practitioner (3 points), expert (10 points or editorial confirmation), evangelist (expert + 100 endorsements), master (1000), master evangelist (1000 endorsements by evangelists of the same topic). Recalculated every 30 minutes.", exp_none: "No evidenced topics yet – publish a post or speak at a session.", points: "points", endorsed_n: "endorsements", ev: { blog: "posts", coauthor: "co-author", session: "sessions", podcast: "episodes", video: "videos", guest: "guest", library: "library", listing: "guest exchange", wiki: "wiki", entity: "entity", cert: "certifications", answer: "answers", self: "former self-declaration" }, certs: "Certifications", addcert: "Add certification", chan: "Channels and links", addch: "Add channel", feedurl: "Feed URL (RSS/Atom, optional)", save: "Save profile", saved: "Saved.", err: "Something went wrong. Please check your entries.", rm: "Remove", pick: "Search topic…", url: "https://…", orgs: "Companies", neworg: "Create a company", orgname: "Company name", tagline: "Tagline", site: "Website", size: "Employees", join: "Join a company", search: "Search company…", req: "Request to join", pending: "Open requests", team: "Team", approve: "Approve", remove: "Remove", pend_me: "Request awaiting approval", leave: "Leave", edit: "Edit", open: "Public page", handle_taken: "That address is already taken.", bad_handle: "Please use an address with 3–30 characters (a-z, 0-9, -).", bad_channel: "A channel is invalid (https, matching domain).", bad_expertise: "A topic does not exist.", bad_url: "An address is invalid.", bad_cert: "A certification is invalid.", rate_limit: "Too many changes – please try again later.", bad_entity: "This company entity does not exist (only companies from the entity database).", entity_claim_required: "Please claim the entity first (button “Claim this entity”); save again once the editors have approved it.", forbidden: "Only owners and admins of the company can do this.", note: "The public page appears after the next site build (hourly)." });
   var PROG = [["mvp", "Microsoft MVP"], ["mct", "Microsoft Certified Trainer (MCT)"], ["rd", "Microsoft Regional Director"], ["msa", "Microsoft Student Ambassador"], ["ms_employee", de ? "Microsoft-Mitarbeiter:in" : "Microsoft employee"], ["partner", "Microsoft Partner"], ["gde", "Google Developer Expert (GDE)"]];
@@ -316,7 +317,9 @@
     var EL = M365L(de, "profile.EL", { h: "Verknüpfte Firmen-Entität", hint: "Wähle die Firma in der Entitäten-Datenbank. Nach der Bestätigung erscheinen alle Mitglieder mit öffentlichem Profil (und sichtbarer Firmenzugehörigkeit) auf der Entitätsseite unter „Personen“ – ab dem nächsten Seitenbau. Bestätigen können Inhaber/Admins der Firma, die die Entität beansprucht haben, oder die Redaktion.", pick: "Firma suchen (Name aus der Entitäten-Datenbank)…", ok: "✔ bestätigt", wait: "⏳ noch nicht bestätigt – erst die Entität beanspruchen", none: "Keine Entität verknüpft.", page: "Entitätsseite", nf: "Diese Firma gibt es in der Entitäten-Datenbank nicht – bitte einen Namen aus der Liste wählen.", claim: "Entität beanspruchen", sent: "Anspruch gesendet – die Bestätigung erfolgt automatisch.", nope: "Nicht möglich (schon beansprucht oder Limit erreicht)." }, { h: "Linked company entity", hint: "Pick the company in the entity database. Once confirmed, every member with a public profile (and visible company membership) appears on the entity page under “People” – from the next site build. Owners/admins of the company who have claimed the entity, or the editors, can confirm it.", pick: "Search company (name from the entity database)…", ok: "✔ confirmed", wait: "⏳ not confirmed yet – claim the entity first", none: "No entity linked.", page: "Entity page", nf: "This company is not in the entity database – please pick a name from the list.", claim: "Claim this entity", sent: "Claim sent – confirmation happens automatically.", nope: "Not possible (already claimed or limit reached)." });
     var orgs = all.filter(function (x) { return x.type === "org"; }), dl = h("datalist", { id: "pdl" + (++uid) });
     orgs.forEach(function (x) { dl.appendChild(h("option", { value: x.name })); });
-    var cur = orgs.filter(function (x) { return x.id === o.eid; })[0], inp0 = h("input", { type: "text", list: dl.id, maxlength: 80, placeholder: EL.pick, "aria-label": EL.h });
+    // Ein bestehender, bestätigter Eintrag kann auch eine Sendung oder ein
+    // Event sein. Neue Verknüpfungen bleiben auf Firmen beschränkt.
+    var cur = (o.eid_ok ? all : orgs).filter(function (x) { return x.id === o.eid; })[0], inp0 = h("input", { type: "text", list: dl.id, maxlength: 80, placeholder: EL.pick, "aria-label": EL.h });
     inp0.value = cur ? cur.name : (o.eid || "");
     var st = h("p", { class: "cmut" }, o.eid ? [h("a", { href: X.base + (de ? "/de" : "") + "/entity/" + o.eid + "/", target: "_blank", text: EL.page + ": " + (cur ? cur.name : o.eid) }), " · " + (o.eid_ok ? EL.ok : EL.wait)] : [EL.none]);
     var cm = h("span", { class: "cmut", role: "status", "aria-live": "polite" });
@@ -343,7 +346,12 @@
     }
     var w = h("div", {}, [h("h4", { text: EL.h }), h("p", { class: "cmut", text: EL.hint }), dl, inp0, sug, st, h("p", {}, [cb, cm]), claimHost]);
     // null = ungueltig, undefined = nichts senden (neue Firma ohne Wahl), "" = loesen, sonst die Entitaets-ID
-    w.get = function () { var v = inp0.value.trim(); if (!v) return o.handle ? "" : undefined; return resolve(v); };
+    w.get = function () {
+      var v = inp0.value.trim();
+      if (!v) return o.handle ? "" : undefined;
+      if (o.eid_ok && o.eid && v === (cur ? cur.name : o.eid)) return o.eid;
+      return resolve(v);
+    };
     // Vorschlag aus Firmenname/Website der Community-Firma (nur wenn noch nichts gewaehlt ist)
     w.hint = function (name, site) {
       lastSite = site || ""; if (dismissed || !EM || (inp0.value.trim() && inp0.value !== picked)) return;
@@ -386,7 +394,7 @@
       var le = link ? link.get() : undefined; if (le === null) { msg.textContent = link.nf; return Promise.resolve(null); }
       var isNew = !o.handle; o.handle = handle.value.trim().toLowerCase();
       var bd = { handle: handle.value.trim().toLowerCase(), name: name.value, tagline: tag.value, about: about.value, website: site.value.trim(), country: country.value, size: size.value, public: pub.c.checked, programs: prog.get(), expertise: e, industries: io.map(function (x) { return x.e; }), channels: ch.get(), locations: locations.get() };
-      if (le !== undefined) bd.eid = le;
+      if (le !== undefined && !(o.eid_ok && o.eid && le === o.eid)) bd.eid = le;
       return api("/api/org", { method: "POST", body: bd }).then(function (r) { if (r.s === 200 && (r.j || {}).claim_required) { if (isNew) o.handle = ""; claimReq((r.j || {}).eid); return null; }   // nichts angelegt: Firma ohne Inhaber uebernehmen
         if (r.s !== 200 && isNew) o.handle = ""; if (r.s === 200 && (onDone || (link && le !== undefined && (le !== (o.eid || "") || (le && !o.eid_ok))))) setTimeout(function () { location.reload(); }, 600); return r; });
     }, msg); f.appendChild(h("div", { class: "btns" }, [mainSave])); f.appendChild(msg);
@@ -425,9 +433,16 @@
     root.appendChild(sec); if (p.handle) { root.insertBefore(suggestUI(), root.firstChild); root.appendChild(recInbox()); root.appendChild(editorApplyUI()); }
     // ---- Firmen ----
     var os = h("section", { class: "ccard" }, [h("h2", { text: Q.orgs })]);
+    var editable = Object.create(null);
     orgs.forEach(function (o) {
       var d = h("details", { class: "wk-edit" }, [h("summary", { text: o.name + " · " + (RL[o.role] || o.role) + (o.status === "pending" ? " · " + Q.pend_me : "") })]);
       if (o.status === "active") {
+        if (o.org && ["owner", "admin", "editor"].indexOf(o.role) > -1) {
+          editable[o.handle] = d;
+          d.appendChild(h("p", {}, [h("a", { class: "btn main", rel: "nofollow",
+            href: providerUrl + "?company=" + encodeURIComponent(o.handle),
+            text: de ? "Angebot im Fragebogen bearbeiten" : "Edit services in the questionnaire" })]));
+        }
         d.appendChild(h("p", {}, [h("a", { href: X.base + (de ? "/de" : "") + "/community/c/" + o.handle + "/", text: Q.open })]));
         if (o.org && o.role === "editor") { d.appendChild(orgForm(all, o.org, null)); }
         if (o.org && (o.role === "owner" || o.role === "admin")) {
@@ -474,6 +489,17 @@
     q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(search, 300); });
     [h("p", { class: "cmut", text: CS.hint }), lab(CS.lab, q), res, jm].forEach(function (x) { st1.appendChild(x); }); sd.appendChild(st1); sd.appendChild(ff); os.appendChild(sd); os.appendChild(bizUI(all));
     (orgHost || root).appendChild(os);
+    function openCompany() {
+      var match = /^#c-orgs\/([a-z0-9][a-z0-9-]{2,29})$/.exec(location.hash);
+      var panel = match && editable[match[1]];
+      if (!panel || orgHost.hidden) return;
+      panel.open = true;
+      var summary = panel.querySelector("summary");
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: "center" });
+    }
+    window.addEventListener("hashchange", openCompany);
+    openCompany();
   }).catch(function () {});
   (function claimLink() {   // Link aus der Bestaetigungs-Mail: ?claimverify=<token>
     var t = ""; try { t = new URLSearchParams(location.search).get("claimverify") || ""; } catch (e) {} if (!t) return;
