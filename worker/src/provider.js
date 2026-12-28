@@ -17,7 +17,7 @@ const handlePattern = /^[a-z0-9][a-z0-9-]{2,29}$/;
 // a binding needs review of all three values in the repository. No values
 // from the editable profile, member directory or overlay can add a domain.
 const verifiedSites = new Map([
-  ["nemoura/nemoura", "nemoura.com"], // https://nemoura.com/mentions-legales
+  ["nemoura/nemoura", "nemoura.com"],
   ["bonusai/bonusai", "bonusai.de"],
   ["reliqio-com/reliqio-2", "reliqio.com"],
   ["m365show/m365show", "m365.show"],
