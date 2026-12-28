@@ -182,6 +182,27 @@ class CommunityFirstView(unittest.TestCase):
                 self.assertTrue(self.visible(pg, "#c-tabs"))   # Reiterleiste steht ebenfalls schon im HTML (profile.js fuegt sie nicht mehr ein)
                 self.close(pg)
 
+    def test_streamed_desktop_menu_is_visible_in_its_final_position_without_js(self):
+        prefix, end_nav, controls = self.html["de"].partition("</nav>")
+        self.assertIn('class="menu"', prefix)
+        controls = controls.split("</header>", 1)[0].removesuffix("</div></div>")
+        self.assertIn('class="mm"', controls)
+        # Stop just before the right-hand controls arrive, as happens when
+        # the header spans more than one network chunk.
+        partial = prefix + end_nav + "</div></div></header></body></html>"
+        with patch.dict(self.html, {"de":partial}):
+            pg = self.open(viewport={"width":1350,"height":940}, no_js=True, wait=50)
+        try:
+            self.assertFalse(self.visible(pg, ".sh nav.menu"))
+            pg.evaluate('html => document.querySelector(".sh nav.menu").insertAdjacentHTML("afterend",html)', controls)
+            self.assertTrue(self.visible(pg, ".sh nav.menu"))
+            self.assertTrue(self.visible(pg, ".sh .srch-l"))
+            # Revealing the menu starts font requests. Let the test server
+            # answer them before the browser context is closed.
+            pg.evaluate("document.fonts.ready.then(() => true)")
+        finally:
+            self.close(pg)
+
     def test_logged_out_no_layout_shift(self):
         for vp in ({"width": 412, "height": 823}, {"width": 1350, "height": 940}):   # Lighthouse mobil und desktop
             for prov in (("google", "microsoft", "linkedin", "github"), ("google", "microsoft"), ("google",)):

@@ -97,6 +97,10 @@ footer{margin-top:80px}
 .top .wrap{display:flex;align-items:center;gap:22px;flex-wrap:nowrap}
 .top .brand{white-space:nowrap}
 .menu{display:flex;gap:22px;margin-inline-start:auto;align-items:center}
+/* A streamed header can paint the desktop menu before the language, account
+   and search controls arrive. The mobile menu is the final sibling in every
+   header. Reveal the links in their final positions without waiting for JS. */
+.sh .top>.wrap:not(:has(>details.mm)) .menu{visibility:hidden}
 .srch-l{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:inherit;border-radius:6px;flex:none}.srch-l:hover{color:var(--ac)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .menu a{font:500 .88rem "Barlow Condensed","Barlow Condensed FB0","Barlow Condensed FB1","Barlow Condensed FB2",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--fg);padding:4px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-color:var(--ac);color:var(--ac)}
