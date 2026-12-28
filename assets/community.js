@@ -269,6 +269,9 @@
     return h("li", {}, [h("span", { class: "cr", text: String(i + 1) }), h("a", { href: C.communityUrl + "?u=" + u.id, text: u.name }), roleChip(u.role, u.scope), badgeEls(u.badges), h("span", { class: "cmut", text: u.points + " " + tt("points") })]);
   }
   function mountCurator(root, full) {
+    // The monthly curator table covers the 14 dubbed languages. Returning
+    // from an English ownership email must not request an unsupported board.
+    if (LANG === "en") { root.hidden = true; return Promise.resolve(); }
     return api("/api/curator?lang=" + LANG).then(function (r) {
       if (r.s !== 200) throw 0;
       root.appendChild(h("h2", { text: "🏆 " + tt(full ? "leaderboard" : "curator_title") }));
