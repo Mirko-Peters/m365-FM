@@ -47,6 +47,17 @@ def digest_file(p):
         return sha256(file.read()).hexdigest()[:24]
 
 
+def output_digest(path, owner):
+    """Compare the public payload without the calendar writer's wall clock."""
+    if owner == "events" and path.name == "event.ics":
+        # ics_for emits a fresh UTC DTSTAMP per VEVENT on every build. Keep the
+        # published file (including its original timestamp) until a real field
+        # changes. This only affects comparison, never the bytes sent to R2.
+        data = re.sub(rb"(?m)^DTSTAMP:[0-9]{8}T[0-9]{6}Z(?=\r?$)", b"DTSTAMP:", path.read_bytes())
+        return sha256(data).hexdigest()[:24]
+    return digest_file(path)
+
+
 def differences(before, after):
     return {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
 
@@ -555,7 +566,7 @@ class Edition:
                 self.dropped.add(rel)
         for rel, owner in self.writes.items():
             f = self.file(roots, rel)
-            digest = digest_file(f)
+            digest = output_digest(f, owner)
             if self.fast and (rel not in outputs or outputs[rel][1] != digest):
                 self.new[rel] = f
             outputs[rel] = [owner, digest]

@@ -388,6 +388,31 @@ class PublishTest(unittest.TestCase):
             self.assertIn("<strong>Next step</strong>", page)
             self.assertEqual(state["inbound"]["user/pending"], ["user/source"])
 
+    def test_calendar_creation_clock_does_not_replace_unchanged_events(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            name = "de/community/events/konferenz/event.ics"
+            file = root / name
+            file.parent.mkdir(parents=True)
+
+            def render(stamp, title, previous=None):
+                event = "BEGIN:VEVENT\r\nUID:{}\r\nDTSTAMP:" + stamp + "\r\nSUMMARY:{}\r\nEND:VEVENT\r\n"
+                payload = event.format(1, "Konferenz") + event.format(2, title)
+                file.write_bytes(payload.encode())
+                run = pub.Edition(root / "state", previous)
+                run.writes[name] = "events"
+                run.collect([root])
+                self.assertEqual(file.read_bytes(), payload.encode())
+                return run
+
+            first = render("20261201T080000Z", "Teams")
+            later = render("20261201T110001Z", "Teams", first.state)
+            self.assertEqual(later.new, {})
+            changed = render("20261201T120000Z", "Neue Session", later.state)
+            self.assertEqual(changed.new, {name: file})
+            self.assertEqual(pub.output_digest(file, "library"), pub.digest_file(file))
+            self.assertNotEqual(pub.output_digest(file, "events"), pub.digest_file(file))
+
     def test_reuse_only_identical_published_sitemaps_with_stable_destinations(self):
         import site_links
         out = self.root / "docs"
