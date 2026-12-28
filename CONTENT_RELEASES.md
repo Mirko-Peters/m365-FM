@@ -37,6 +37,10 @@ Der Teilbau und der vollständige Bau verwenden für Medien einen festen UTC-Sti
 
 ## Fehlerbehandlung
 
+Im Teilbau werden alle Sitemap-Dateien aus dem zusammengeführten Bestand erzeugt. Nur für bereits geprüfte, bytegleiche Sprach-Sitemaps entfällt der erneute Linkdurchlauf. Ändert sich die Weiterleitungstabelle oder wird eine Seite entfernt, werden wieder alle Sitemaps geprüft. Der Sitemap-Index und die RSS-Feeds werden bei jedem Teilbau geprüft, der sie erzeugt.
+
+Bei großen Sammeländerungen können viele Tausend verlinkte Seiten betroffen sein. GitHub beendet einen Lauf nach spätestens 60 Minuten. Ein abgebrochener Lauf vor dem Versionswechsel lässt die letzte veröffentlichte Fassung aktiv. Die Übernahme umfangreicher Änderungen an Vorlagen und Übersetzungsarchiven sollte mit dem vollständigen Wochenbau erfolgen.
+
 | Beobachtung | Prüfung und Vorgehen |
 |---|---|
 | Keine Wochenbasis | Vollständigen autorisierten `site.yml`-Lauf prüfen. Ohne Basis bleibt die bisherige Website aktiv. |

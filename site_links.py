@@ -418,16 +418,18 @@ class Stats:
                 "linked_articles": {k: sorted(v) for k, v in self.linked.items()}}
 
 
-def _files(root):
+def _files(root, verified_sitemaps=()):
     """HTML-Seiten und XML-Dateien (Sitemaps, Feeds) eines Baus."""
     yield from root.rglob("*.html")
-    yield from root.rglob("*.xml")
+    for path in root.rglob("*.xml"):
+        if path not in verified_sitemaps:
+            yield path
 
 
 BLOCKING = ("redirect", "soft", "loop", "long")   # nach fix_tree darf kein interner Link mehr ueber eine Weiterleitung laufen
 
 
-def verify_tree(roots, res, limit=200):
+def verify_tree(roots, res, limit=200, *, verified_sitemaps=()):
     """Pruefung nach fix_tree (check_redirect_links.py, blockierend im Seitenbau): jede interne Adresse in href, JSON-LD, Sitemaps und Feeds
     muss ohne Weiterleitung ankommen. Rueckgabe (Stats, [(datei, url, status, ziel)] der blockierenden Funde, hoechstens limit)."""
     st, bad = Stats(), []
@@ -441,7 +443,7 @@ def verify_tree(roots, res, limit=200):
         root = Path(root)
         if not root.is_dir():
             continue
-        for f in _files(root):
+        for f in _files(root, verified_sitemaps):
             try:
                 h = f.read_text("utf-8")
             except (OSError, UnicodeDecodeError):
@@ -453,7 +455,7 @@ def verify_tree(roots, res, limit=200):
     return st, bad
 
 
-def fix_tree(roots, res, stats=None, rel_of=None):
+def fix_tree(roots, res, stats=None, rel_of=None, *, verified_sitemaps=()):
     """Alle HTML-Dateien unter roots umschreiben (nur geaenderte Dateien werden neu geschrieben). Gibt die Zahl geaenderter Dateien zurueck."""
     stats = stats if stats is not None else Stats()
     changed = 0
@@ -461,7 +463,7 @@ def fix_tree(roots, res, stats=None, rel_of=None):
         root = Path(root)
         if not root.is_dir():
             continue
-        for f in _files(root):
+        for f in _files(root, verified_sitemaps):
             try:
                 h = f.read_text("utf-8")
             except (OSError, UnicodeDecodeError):

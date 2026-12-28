@@ -223,7 +223,7 @@ def load():
     return eps, pub, seo
 
 
-def finish_hreflang(roots):
+def finish_hreflang(roots, *, rendered=None):
     """T42: Abschluss des Baus. (1) Seiten ohne eigene Alternates, die es unter gleichem Pfad in mehreren Sprachen gibt, bekommen
     hreflang (gegenseitig; x-default nur, wenn es eine englische Fassung gibt) - nur indexierbare, selbstkanonische Seiten, keine
     Folgeseiten /page/N/. (2) Der Sprachumschalter jeder Seite zeigt auf die vorhandene Fassung derselben Seite in der anderen
@@ -239,7 +239,9 @@ def finish_hreflang(roots):
         members.setdefault(base_of(u), {}).setdefault(lg, u)
         if auto: indexable.setdefault(base_of(u), {})[lg] = u
     n_hl = n_sw = 0; clusters = {}
-    for lang, u, noidx, auto, alts, sw in SW_REG:
+    # Retained translations take part in the language groups above. Only
+    # this build's pages can need their HTML adjusted on disk.
+    for lang, u, noidx, auto, alts, sw in (SW_REG if rendered is None else SW_REG[:rendered]):
         b = base_of(u)
         grp = members.get(page1(b), {}) if page1(b) != b else members.get(b, {})   # Folgeseite N: Umschalter auf Seite 1 der anderen Sprachen
         target = {**grp, **(alts or {}), **(sw or {}), (lang if lang in LANGS else "en"): u}   # die eigene Sprache zeigt immer auf diese Seite

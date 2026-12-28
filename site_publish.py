@@ -654,6 +654,28 @@ class Edition:
         self.store()
         print("Ausgangsfassung für Teilbauten", len(self.writes), "Dateien")
 
+    def verified_sitemaps(self, roots, removed, redirects):
+        """Only reuse a published sitemap when its bytes and link targets are stable.
+
+        A retired page or a new redirect can invalidate an unchanged XML link.
+        Day-to-day changes to JSON pagination chunks cannot affect sitemap URLs.
+        Always scan the index, feeds and changed files.
+        """
+        from site_size import sitemap_lang
+
+        if redirects != self.old["redirects"] or any(not p.endswith(".json") for p in removed):
+            return set()
+        verified = set()
+        for rel, owner in self.writes.items():
+            if owner != "sitemaps" or not sitemap_lang(rel):
+                continue
+            previous = self.old["outputs"].get(rel)
+            if previous and previous[0] == owner:
+                path = self.file(roots, rel)
+                if digest_file(path) == previous[1]:
+                    verified.add(path)
+        return verified
+
     def finish(self, roots, sitemap, today, langs, write, switches, finish_hreflang, *, cards=()):
         """Merge only rebuilt paths into the complete sitemap. Derive search from
         the exact HTML being switched live. No incomplete tree reaches R2."""
@@ -672,7 +694,7 @@ class Edition:
         n = len(switches)
         switches.extend((lg, u, False, True, None, None) for lg, u in known)
         try:
-            _, _, clusters = finish_hreflang(roots)
+            _, _, clusters = finish_hreflang(roots, rendered=n)
         finally:
             del switches[n:]
         delta_rows = [(u, lm, a or clusters.get(u)) for u, lm, a in sitemap if self.is_rendered(u)]
@@ -698,16 +720,17 @@ class Edition:
                 return rel in present
         resolver = site_links.Resolver(table, PublishedSite())
         stats = site_links.Stats()
-        site_links.fix_tree(roots, resolver, stats)
+        verified = self.verified_sitemaps(roots, removed, table)
+        site_links.fix_tree(roots, resolver, stats, verified_sitemaps=verified)
         self.remember_links(stats.report())
         self.collect(roots)
-        self.validate(roots, langs, resolver)
+        self.validate(roots, langs, resolver, verified_sitemaps=verified)
         self.store()
         print(f"Teilbau geprüft, {len(self.new)} Dateien geändert, {len(self.dropped)} entfernt, "
               f"{len(self.search['docs'])} Suchdokumente, Dauer {time.time() - self.started:.1f} s")
         return self
 
-    def validate(self, roots, langs, resolver):
+    def validate(self, roots, langs, resolver, *, verified_sitemaps=()):
         from xml.etree import ElementTree as ET
         import site_links
         import site_search
@@ -778,7 +801,7 @@ class Edition:
         for url in sorted(retired):
             lang, _ = site_sitemaps.classify(urlsplit(url).path, langs)
             self.search["remove"].append(f"{lang}:{urlsplit(url).path}")
-        _, bad = site_links.verify_tree(roots, resolver)
+        _, bad = site_links.verify_tree(roots, resolver, verified_sitemaps=verified_sitemaps)
         if bad:
             raise ValueError(f"Teilbau enthält ungültige Navigationsziele {bad[:3]}")
         self.notifications = sorted(pending)

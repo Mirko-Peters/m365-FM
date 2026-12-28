@@ -328,11 +328,35 @@ class PublishTest(unittest.TestCase):
                   f'<meta name="robots" content="{robots}"><h1>Test</h1></html>')
         with patch("site_fetch.states", return_value={}):
             edit.finish([out], [(indexed, "2026-12-28", None)], "2026-12-28", ["de", "fr", "en"],
-                        write, [], lambda roots: (0, 0, {}))
+                        write, [], lambda roots, *, rendered: (0, 0, {}))
         self.assertEqual({d["url"] for d in edit.search["docs"]}, {indexed, thin, base + "/de/entity/second/"})
         self.assertEqual(edit.search["remove"], ["de:/de/entity/retired/"])
         self.assertEqual(set(edit.notifications), {thin, indexed})  # lost indexability, never new noindex pages
         self.assertEqual({r[0] for r in pub.load_state(self.state)["sitemap"]}, {indexed})
+
+    def test_reuse_only_identical_published_sitemaps_with_stable_destinations(self):
+        import site_links
+        out = self.root / "docs"
+        out.mkdir()
+        names = ["sitemap.xml", "sitemap-en-blog.xml", "sitemap-fr-blog.xml",
+                 "sitemap-de-other.xml", "rss.xml", "sitemap-en-events.xml"]
+        outputs = {}
+        for name in names:
+            path = out / name
+            path.write_text("<urlset/>", encoding="utf-8")
+            outputs[name] = ["sitemaps", pub.digest_file(path)]
+        outputs.pop(names[-1])
+        outputs["sitemap-de-other.xml"][0] = "feed"
+        edited = out / "sitemap-fr-blog.xml"
+        edited.write_text("<urlset><url><loc>https://www.m365.fm/fr/</loc></url></urlset>", encoding="utf-8")
+        previous = dict(self.base, redirects={}, outputs=outputs)
+        edit = pub.Edition(self.state, previous)
+        edit.writes = {name: "sitemaps" for name in names}
+        safe = edit.verified_sitemaps([out], {"home/old.json"}, {})
+        self.assertEqual(safe, {out / "sitemap-en-blog.xml"})
+        self.assertEqual(set(site_links._files(out, safe)), {out / n for n in names} - safe)
+        self.assertFalse(edit.verified_sitemaps([out], {"retired/index.html"}, {}))
+        self.assertFalse(edit.verified_sitemaps([out], set(), {"/old/": "/new/"}))
 
     def test_live_archive_cannot_retire_a_different_section(self):
         wrong = "de/bildlizenz/index.html"

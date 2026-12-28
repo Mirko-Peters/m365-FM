@@ -161,7 +161,9 @@ class InPage(unittest.TestCase):
 
     def page(self, side=""):
         G = self.G
-        with patch.object(G, "css_link", return_value=""), patch.object(G, "SW_REG", []), patch.object(G, "OGLIST", []):
+        # Render the real stylesheet link without writing assets to a build tree.
+        with (patch.object(G.SA, "_DIRS", []), patch.object(G.SA, "_DONE", {}),
+              patch.object(G, "_CSSF", {}), patch.object(G, "SW_REG", []), patch.object(G, "OGLIST", [])):
             return G.page("en", "Titel", "Beschreibung", G.BASE + "/entity/x/", '<main class="wrap"><h1>T</h1></main><footer></footer>', side=side)
 
     def test_preload_only_with_r2_card(self):
@@ -170,7 +172,8 @@ class InPage(unittest.TestCase):
             head = h.split("</head>", 1)[0]
             self.assertEqual(head.count('rel="preload" as="image"'), 1)
             self.assertIn('media="(min-width: 62.01rem)" fetchpriority="high"', head)
-            self.assertLess(head.index('as="image"'), head.index("<style>"))
+            self.assertIn("data-sbar", head)
+            self.assertLess(head.index('as="image"'), head.index('<link rel="stylesheet"'))
             self.assertNotIn('as="image"', self.page())   # ohne Seitenleiste kein Preload
         with patch.dict(R2.MAP, {}, clear=True):
             self.assertNotIn('as="image"', self.page(side()))   # Rueckfall: bisheriges Bild, kein Preload

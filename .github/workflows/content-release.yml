@@ -73,7 +73,9 @@ jobs:
       (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # A bulk translation import can invalidate thousands of linked pages.
+    # This is a hard stop, not a publication interval.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
