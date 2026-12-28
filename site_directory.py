@@ -68,6 +68,17 @@ def _schema_item(BASE, item):
     return schema
 
 
+def _item_href(item, lang):
+    # Keep the canonical URL in the feed and ItemList. Follow the reader's
+    # language when navigating to a company from the list or map.
+    url = item["url"]
+    if item.get("type") == "company" and lang in COMM_LANGS:
+        match = re.fullmatch(r"(https://(?:www\.)?m365\.fm)?(/community/c/[a-z0-9][a-z0-9-]{2,29}/)", url)
+        if match:
+            return (match[1] or "") + pfx(lang) + match[2]
+    return url
+
+
 def _list(items, lang, s):
     rows = []
     for item in items:
@@ -75,7 +86,7 @@ def _list(items, lang, s):
         badge = f' <span class="dir-badge">{esc(s["online_badge"])}</span>' if item.get("online") else ""
         summary = (item.get("provider") or {}).get("summary") or []
         brief = f'<p class="mut">{esc(summary[0 if lang == "de" else 1])}</p>' if isinstance(summary, list) and len(summary) == 2 else ""
-        rows.append(f'<li class="dir-item"><a href="{esc(item["url"])}"><strong>{esc(item["name"])}</strong></a>{badge}<p>{esc(details)}</p>{brief}</li>')
+        rows.append(f'<li class="dir-item"><a href="{esc(_item_href(item, lang))}"><strong>{esc(item["name"])}</strong></a>{badge}<p>{esc(details)}</p>{brief}</li>')
     empty = f'<li>{esc(s["none"])}</li>'
     return f'<ul class="dir-items">{"".join(rows) or empty}</ul>'
 
@@ -139,7 +150,7 @@ def _facts_sections(entries, place, lang, s):
     tn = lambda t: (ENTS.get(t) or {}).get("name") or t   # Entitaetsname statt Kennung
     topic_html = "".join(f'<li>{esc(tn(name))} <span class="mut">({count})</span></li>' for name, count in sorted(topics.items(), key=lambda row: (-row[1], row[0]))[:5])
     event_html = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["name"])}</a> <time>{esc(item.get("start", ""))}</time></li>' for item in sorted(events, key=lambda x: x.get("start", ""))[:5])
-    company_html = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["name"])}</a></li>' for item in companies[:5])
+    company_html = "".join(f'<li><a href="{esc(_item_href(item, lang))}">{esc(item["name"])}</a></li>' for item in companies[:5])
     out = []
     if topic_html:
         out.append(f'<section><h2>{esc(s["popular_topics"])}</h2><ul>{topic_html}</ul></section>')

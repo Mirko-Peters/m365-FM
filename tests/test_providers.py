@@ -81,6 +81,9 @@ class ProviderTest(unittest.TestCase):
             self.assertNotIn("invented",body)
             self.assertNotRegex(body,"confidential|private-token|secret@")
             self.assertIn("Firmendomain" if lang=="de" else "Company domain",body)
+            schema = site_members.org_ld(BASE, COMPANY, {}, lang)
+            self.assertEqual(schema["makesOffer"][0]["itemOffered"]["name"], label)
+            self.assertIn("SharePoint und OneDrive" if lang=="de" else "SharePoint and OneDrive", schema["knowsAbout"])
         node=site_members.org_ld(BASE,COMPANY,{})
         self.assertEqual(node["areaServed"],"DE & AT")
         self.assertEqual(node["makesOffer"][0]["itemOffered"]["name"],"Training")
@@ -123,6 +126,10 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(site_directory._facets([item])["lang"], ["de","en","pl"])
         self.assertIn("Schulung &amp; Beratung",site_directory._list([item],"de",{"none":"-"}))
         self.assertIn("Training",site_directory._list([item],"en",{"none":"-"}))
+        self.assertIn(BASE+"/de/community/c/muster/", site_directory._list([item],"de",{"none":"-"}))
+        self.assertEqual(site_directory._item_href(item, "en"), item["url"])
+        for alternate in [BASE+"/de/community/c/muster/", "https://extern.de/community/c/muster/", "/events/example/"]:
+            self.assertEqual(site_directory._item_href({**item,"url":alternate},"de"), alternate)
 
 
 if __name__=="__main__":

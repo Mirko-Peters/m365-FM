@@ -40,9 +40,15 @@ WHEN NEW.role NOT IN ('owner','admin') OR NEW.status!='active' OR NEW.org_id!=OL
   DELETE FROM org_provider_check WHERE org_id=OLD.org_id AND user_id=OLD.user_id;
 END;
 CREATE TRIGGER IF NOT EXISTS provider_site_update AFTER UPDATE ON orgs
-WHEN OLD.website IS NOT NEW.website OR NEW.unclaimed=1 BEGIN
+WHEN rtrim(OLD.website,'/') IS NOT rtrim(NEW.website,'/') OR NEW.unclaimed=1 BEGIN
   DELETE FROM org_provider_check WHERE org_id=OLD.id;
   DELETE FROM org_provider WHERE org_id=OLD.id AND NEW.unclaimed=1;
+END;
+-- Losing the last domain proof also changes the public profile. Use the
+-- normal org update path so selective releases see membership changes.
+CREATE TRIGGER IF NOT EXISTS provider_proof_removed AFTER DELETE ON org_provider_check
+WHEN OLD.confirmed_at>0 BEGIN
+  UPDATE orgs SET public=public WHERE id=OLD.org_id AND public=1;
 END;
 CREATE TRIGGER IF NOT EXISTS provider_link_update AFTER UPDATE ON org_entity
 WHEN OLD.eid IS NOT NEW.eid OR NEW.confirmed=0 BEGIN

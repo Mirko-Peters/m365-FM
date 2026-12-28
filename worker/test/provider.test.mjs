@@ -206,6 +206,20 @@ test("owner proves a domain with the same account, one-time fragment and no addr
   assert.equal(raw.prepare("SELECT COUNT(*) n FROM org_provider_check").get().n,0);
 });
 
+test("publishing normalised URLs preserves domain proof and revoking a manager refreshes public output",async t=>{
+  const {raw,get,post,verify,token,confirm}=setup(t);
+  raw.exec("UPDATE orgs SET website='https://beispiel.de'");
+  await verify();
+  assert.equal((await confirm(token())).ok,true);
+  const saved=await post(await get(),"publish",{...valid,services:["events","media","software"],clients:["professionals"]},1,true);
+  assert.equal(saved.domain_verified,true);
+  assert.equal((await get()).domain_verified,true);
+  raw.exec("CREATE TABLE public_changes (org_id INTEGER); CREATE TRIGGER count_public AFTER UPDATE ON orgs BEGIN INSERT INTO public_changes VALUES (NEW.id); END");
+  raw.exec("DELETE FROM org_members WHERE user_id=1 AND org_id=5");
+  assert.equal((await get(2)).domain_verified,false);
+  assert.equal(raw.prepare("SELECT COUNT(*) n FROM public_changes WHERE org_id=5").get().n,1);
+});
+
 test("source, website, expiry, identity, revoked and high-use shared domains are rechecked",async t=>{
   const {raw,get,verify,token,confirm,registry,mails}=setup(t);
   await verify();

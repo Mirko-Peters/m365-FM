@@ -100,17 +100,18 @@ def public_html(o, lang):
     return f'<div class="provider-public" lang="{"de" if ix == 0 else "en"}" dir="ltr">{"".join(parts)}</div>'
 
 
-def public_ld(node, o):
+def public_ld(node, o, lang="en"):
     p = _published(o)
     if not p:
         return
+    ix = 0 if lang == "de" else 1
     if p.get("regions"):
         node["areaServed"] = p["regions"]
     if p.get("products"):
-        node.setdefault("knowsAbout", []).extend(_labels(p, "products", 1))
+        node.setdefault("knowsAbout", []).extend(_labels(p, "products", ix))
     if p.get("services"):
         node["makesOffer"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": label}}
-                              for label in _labels(p, "services", 1)]
+                              for label in _labels(p, "services", ix)]
     if p.get("contact"):
         node["contactPoint"] = {"@type": "ContactPoint", "url": p["contact"],
                                 "contactType": "customer service", **({"availableLanguage": p["languages"]} if p["languages"] else {})}

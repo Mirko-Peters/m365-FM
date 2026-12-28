@@ -312,7 +312,7 @@ def person_ld(BASE, p, orgs_by_handle):
     return n
 
 
-def org_ld(BASE, o, people_by_handle):
+def org_ld(BASE, o, people_by_handle, lang="en"):
     n = {"@type": "Organization", "@id": f"{purl(BASE, 'en', 'c', o['handle'])}#org", "name": o["name"], "url": o.get("website") or purl(BASE, "en", "c", o["handle"]), "mainEntityOfPage": {"@id": purl(BASE, "en", "c", o["handle"]) + "#profile"}}
     if img_url("o", o):
         n["logo"] = n["image"] = img_url("o", o)
@@ -336,7 +336,7 @@ def org_ld(BASE, o, people_by_handle):
         same.append(eurl(BASE, "en", o["eid"]))
     if same:
         n["sameAs"] = same
-    PROVIDERS.public_ld(n, o)
+    PROVIDERS.public_ld(n, o, lang)
     return n
 
 
@@ -507,7 +507,7 @@ def build(g, people, orgs, extra=None):
                           + PROVIDERS.public_html(o, lang) + f'<p>{PROVIDERS.link(BASE, lang, o["handle"])}</p>'
                           + (f'<h2>{esc(s["expertise"])}</h2>{LC.intro(lang, "org.expertise", s=o["name"])}{exp_ul(o, lang, li, s)}' if o.get("expertise") else "") + (f'<h2>{esc(s["team"])}</h2>{LC.intro(lang, "org.team", s=o["name"])}{mem}' if mem else "")
                           + (f'<h2>{esc(s["latest"])}</h2>{LC.intro(lang, "prof.posts", s=o["name"])}{items_ul(o)}' if items_ul(o) else "") + (f'<h2>{esc(s["channels"])}</h2>{LC.intro(lang, "prof.channels", s=o["name"])}{chan_ul(o, lang)}' if chan_ul(o, lang) else "") + ((extra or {}).get(lang, {}).get("c", {}).get(o["handle"], "")) + live_js + topic_js + css)
-            ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "@id": purl(BASE, "en", "c", o["handle"]) + "#profile", "url": u, "name": o["name"], "inLanguage": lang, "dateModified": TODAY, "mainEntity": org_ld(BASE, o, pb)}]
+            ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "@id": purl(BASE, "en", "c", o["handle"]) + "#profile", "url": u, "name": o["name"], "inLanguage": lang, "dateModified": TODAY, "mainEntity": org_ld(BASE, o, pb, lang)}]
             write(f"{pfx2(lang)}community/c/{o['handle']}/index.html", page(lang, *(PM.company_meta(lang, o, _topic_name) or (f'{o["name"]} – {o.get("tagline") or s["companies"]} | M365.FM', (o.get("tagline") or o.get("about") or "")[:155])), u, b, None, ld, og_type="profile", extra_head=LCSS, noindex=noidx, side=(g["side"](lang, (o.get("tagline") or "") + " " + (o.get("about") or "")[:1500], ids=[x["e"] for x in o.get("expertise", [])], key=f"c:{o['handle']}") if g.get("side") else "")))
             if not noidx:
                 sitemap.append((u, TODAY, None))
