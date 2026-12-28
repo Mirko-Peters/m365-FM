@@ -74,6 +74,38 @@ class PublishTest(unittest.TestCase):
         item.search = {"docs": [{"id": "en:/" + name + "/"}], "remove": ["en:/gone/"]}
         return item
 
+    def test_first_search_chunk_prioritises_withdrawals_and_new_articles(self):
+        edit = self.delta("new")
+        for n in range(140):
+            url = release.SITE + f"/entity/topic-{n}/"
+            edit.old_urls.add(url)
+            edit.search["docs"].append({"id": f"en:/entity/topic-{n}/", "type": "entity", "url": url})
+        edit.search["docs"].append({"id": "de:/de/neuer-artikel/", "type": "blog", "url": release.SITE + "/de/neuer-artikel/"})
+        record = release.stage_delta(self.store, release.reserve(self.store), edit)
+        self.assertEqual(record["parts"], 2)
+        first = self.store.read(release.directory(record["id"]) + "search-1.json")[0]["rows"]
+        self.assertEqual(first[0]["remove"], "en:/gone/")
+        self.assertEqual(first[1]["doc"]["id"], "de:/de/neuer-artikel/")
+
+    def test_update_does_not_expand_to_neighbours_of_referring_articles(self):
+        rows = [dict(handle="mirko-p", slug=f"p{n}", lang="en", topics=[f"topic-{n}"], published=n)
+                for n in range(1, 8)]
+        edit = pub.Edition(self.state, dict(self.base, posts=rows))
+        edit.changed = {k: set() for k in ("packages", "translations", "lblog-edits", "blog")}
+        edit.primary_articles = {"mirko-p/p2"}
+        edit.articles = {"mirko-p/p2", "mirko-p/p6"}
+        self.assertEqual(edit.post_selection(rows), {"p1", "p2", "p3", "p6"})
+        edit.remember(rows)
+        self.assertEqual(edit.entities, {"topic-2"})
+
+    def test_inserted_translation_updates_both_local_neighbours(self):
+        rows = [dict(handle="author", slug=f"p{n}", lang="en", published=n) for n in range(1, 8)]
+        de = [dict(rows[i], lang="de", tr_of=i + 1, legacy=True) for i in (0, 5)]
+        edit = pub.Edition(self.state, dict(self.base, posts=rows + de))
+        edit.changed = {"packages": set(), "translations": {"de:content/p3"}, "lblog-edits": set()}
+        self.assertEqual(edit.post_selection(rows), {"p1", "p2", "p3", "p4", "p6"})
+        self.assertIn("de", edit.locales)
+
     def test_partial_upload_does_not_change_live_pointer(self):
         before = self.store.head()
         self.store.client.fail = "routes.json"

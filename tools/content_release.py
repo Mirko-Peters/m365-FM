@@ -191,7 +191,14 @@ def stage_delta(store, ticket, edition, workers=12):
     # Cumulative history since the preceding complete edition. Even an importer
     # that missed several pointers can rebuild its overlay from the latest one.
     parts = 0
-    values = sorted(search.values(), key=lambda row: (row["fetched"], "remove" in row), reverse=True)
+    def priority(row):
+        # Process withdrawals, new articles and new language versions before
+        # related topic/listing updates that can fill several minutes of batches.
+        doc = row.get("doc", {})
+        url = doc.get("url")
+        return (row["fetched"], "remove" in row, bool(url and url not in edition.old_urls),
+                doc.get("type") in ("blog", "episode", "dub_episode", "event"))
+    values = sorted(search.values(), key=priority, reverse=True)
     for i in range(0, len(values), PART):
         parts += 1
         store.put(prefix + f"search-{parts}.json", {"id": version, "rows": values[i:i + PART]})

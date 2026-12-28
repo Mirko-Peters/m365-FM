@@ -249,6 +249,7 @@ class Edition:
         self.writes = {}
         self.scope = ""
         self.articles, self.entities, self.shows, self.dubs = set(), set(), set(), set()
+        self.primary_articles = set()
         self.locales, self.authors = set(), set()
         self.rebuild = set()
         self.dropped = set()
@@ -337,6 +338,9 @@ class Edition:
             self.rebuild.update(("events", "podcast", "library", "feed", "video", "show", "guests", "profiles"))
             self.articles.update(post_key(p) for p in self.old["posts"]
                                  if p["handle"] in self.authors or any(c.get("handle") in self.authors for c in p.get("coauthors") or []))
+        # A neighbour or referring article needs its own body refreshed, but
+        # does not change all its topics or its neighbours in turn.
+        self.primary_articles = self.articles.copy()
         # Formerly missing cross-links and removed targets invalidate the sources as well.
         for slug in tuple(self.articles):
             self.articles.update(self.old.get("inbound", {}).get(slug, ()))
@@ -444,23 +448,44 @@ class Edition:
             return None
         import site_milestones
         old_posts = self.old["posts"]
-        translated = {k.split(":", 1)[1].removeprefix("content/") for group in ("packages", "translations", "lblog-edits")
-                      for k in self.changed[group]}
-        for seq in (old_posts, rows):
+        language_changes = {tuple(k.split(":", 1)) for group in ("packages", "translations", "lblog-edits")
+                            for k in self.changed[group]}
+        translated = {slug.removeprefix("content/") for _, slug in language_changes}
+        # The public API only contains community originals. Merge the archive
+        # into the new ordering and project new translations onto their
+        # original's date so both adjacent pages are available for rendering.
+        current = {(p["lang"], post_key(p)): p for p in rows}
+        for p in old_posts:
+            if p.get("legacy"):
+                key = post_key(p)
+                if p.get("tr_of") and ("en", key) in current:
+                    p = dict(p, published=current["en", key].get("published"))
+                current.setdefault((p["lang"], key), p)
+        originals = defaultdict(list)
+        for (lang, key), p in current.items():
+            if lang == "en" and p["slug"] in translated:
+                originals[p["slug"]].append(key)
+        for lang, slug in language_changes:
+            for key in originals[slug.removeprefix("content/")]:
+                current.setdefault((lang, key), dict(current["en", key], lang=lang))
+        for p in (*old_posts, *rows):
+            if p["slug"] in translated:
+                self.primary_articles.add(post_key(p))
+        self.articles.update(self.primary_articles)
+        for seq in (old_posts, current.values()):
             groups = defaultdict(list)
             for p in seq:
                 key = post_key(p)
-                if p["slug"] in translated:
-                    self.articles.add(key)
                 groups[(p.get("lang", "en"), p["handle"], site_milestones.is_milestone(p))].append(p)
                 if key in self.articles:
                     self.locales.add(p["lang"])
+                if key in self.primary_articles:
                     self.entities.update(p.get("topics") or [])
                     self.authors.add(p["handle"])
             affected = set()
             for group in groups.values():
                 keys = [post_key(p) for p in sorted(group, key=lambda x: (x.get("published") or 0, x["slug"]), reverse=True)]
-                affected.update(neighbors(keys, self.articles))
+                affected.update(neighbors(keys, self.primary_articles))
             self.articles.update(affected)
         return {key.split("/", 1)[1] for key in self.articles}
 
@@ -471,6 +496,7 @@ class Edition:
             for p in posts:
                 if post_key(p) in self.articles:
                     self.locales.add(p["lang"])
+                if post_key(p) in self.primary_articles:
                     self.entities.update(p.get("topics") or [])
             # New English content can displace an English fallback on any home.
             if any((p["lang"], post_key(p)) not in keys for p in self.old["posts"]) or self.changed["blog"]:
