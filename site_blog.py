@@ -341,12 +341,12 @@ def build(g, posts, people, api):
                     sitemap.append((pu, (iso(part[0]["published"]) if part else TODAY), None))
         for h in sorted({p["handle"] for p in mine} | {c["handle"] for p in mine for c in (p.get("coauthors") or []) if c.get("handle") in pb}):
             noidx = not any(is_by(p, h) and _pub(p) for p in mine)
-            it = sorted([p for p in mine if is_by(p, h)], key=lambda x: -x["published"]); ru = f"{croot}u/{h}/blog/"
+            it = sorted([p for p in mine if is_by(p, h)], key=lambda x: (x["published"], x.get("created") or 0), reverse=True); ru = f"{croot}u/{h}/blog/"
             nm = pb[h]["name"]; _written.add((lang, h))
             paged(it, ru, f"community/u/{h}/blog/", f'<h1>{esc(title_blog)} – {esc(nm)}</h1><p><a href="{croot}u/{h}/">{esc(nm)}</a></p>', f'{title_blog} – {nm} | M365.FM', nm, noidx)
             write(f"{pfx2(lang)}community/u/{h}/blog/feed.xml", rss(f"{title_blog} – {nm}", ru, it, croot, pb, lang))
         noidx = not any(_pub(p) for p in mine)
-        it = sorted(mine, key=lambda x: -x["published"]); ru = f"{croot}blog/"
+        it = sorted(mine, key=lambda x: (x["published"], x.get("created") or 0), reverse=True); ru = f"{croot}blog/"
         intro = T(lang, "Blog posts from members of the Microsoft community.", "Blogbeiträge von Mitgliedern der Microsoft-Community.")
         ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "M365.FM " + title_blog, "url": ru, "inLanguage": lang,
                "blogPost": [{"@id": f"{croot}u/{p['handle']}/blog/{p['slug']}/#post"} for p in it[:50]]}]
@@ -372,7 +372,7 @@ def _fallback_en_index(g, posts, pb, written, shell):
             if ("en", h) not in written:
                 by.setdefault(h, []).append(p)
     for h, items in sorted(by.items()):
-        items = sorted(items, key=lambda x: -(x.get("published") or 0)); nm = pb[h]["name"]
+        items = sorted(items, key=lambda x: (x.get("published") or 0, x.get("created") or 0), reverse=True); nm = pb[h]["name"]
         ru = f"{BASE}/community/u/{h}/blog/"
         li = "".join(f'<li><a href="{BASE}{pfx(p["lang"])}/community/u/{p["handle"]}/blog/{p["slug"]}/" hreflang="{p["lang"]}" lang="{p["lang"]}"><b>{esc(p["title"])}</b></a> '
                      f'<span class="mut">· {esc(pb[p["handle"]]["name"])} · {iso(p["published"])}</span>{("<br><span lang=" + chr(34) + p["lang"] + chr(34) + ">" + esc(p["summary"]) + "</span>") if p.get("summary") else ""}</li>' for p in items)

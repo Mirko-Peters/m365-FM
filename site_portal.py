@@ -1,5 +1,6 @@
 """Shared, server-rendered front page. No content or search requires a UI library."""
 from html import escape as esc
+from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,6 +11,29 @@ import site_search
 
 UI = json.loads((Path(__file__).parent / "data/home_i18n.json").read_text("utf-8"))
 ART = ("find-guide", "guide-row", "feed-row", "audio-row", "event-row", "video-row")
+
+
+def publication_date(value, lang):
+    """Localize the visible day without changing ISO dates in markup and sorting."""
+    try:
+        day = date.fromisoformat(value)
+    except (ValueError, TypeError):
+        return esc(value or "")
+    text = day.isoformat()
+    if lang in ("de", "pl", "ru", "uk", "he"):
+        text = f"{day:%d.%m.%Y}"
+    elif lang == "en":
+        month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[day.month - 1]
+        text = f"{month} {day.day}, {day.year}"
+    elif lang in ("fr", "it", "es", "pt", "id", "ar"):
+        text = f"{day:%d/%m/%Y}"
+    elif lang == "nl":
+        text = f"{day:%d-%m-%Y}"
+    elif lang == "ja":
+        text = f"{day.year}年{day.month}月{day.day}日"
+    elif lang == "ko":
+        text = f"{day.year}년 {day.month}월 {day.day}일"
+    return f'<time datetime="{day.isoformat()}">{text}</time>'
 
 
 def illustrations():

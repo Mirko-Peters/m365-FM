@@ -12,7 +12,7 @@ import site_ads
 import site_guides as guides
 from site_i18n import ALL_COMM_LANGS
 import site_portal as portal
-from site_titles import Titles
+from site_titles import ARTICLE_METADATA, Titles
 
 
 BASE = "https://www.m365.fm"
@@ -21,6 +21,30 @@ POST = dict(handle="mirko-p", title="Original headline", slug=SLUG, lang="de", t
 
 
 class PortalTest(unittest.TestCase):
+    def test_calendar_dates_follow_the_home_language_and_keep_the_same_iso_day(self):
+        for lang, visible in (("de", "09.01.2027"), ("en", "Jan 9, 2027"), ("ja", "2027年1月9日")):
+            self.assertEqual(portal.publication_date("2027-01-09", lang),
+                             f'<time datetime="2027-01-09">{visible}</time>')
+        self.assertEqual(portal.publication_date("<a>", "de"), "&lt;a&gt;")
+
+    def test_translated_metadata_repairs_empty_fields_without_masking_editor_edits(self):
+        for slug, versions in ARTICLE_METADATA.items():
+            for lang, row in versions.items():
+                self.assertIn(lang, ALL_COMM_LANGS)
+                for key, text in row.items():
+                    self.assertIn(key, {"title", "listing", "summary"})
+                    self.assertGreater(len(text.strip()), 10)
+                    self.assertLessEqual(len(text), 155 if key == "summary" else 85)
+        p = dict(POST, slug="private-equity-rollups-business-central-to-fo", lang="ja", title=" ", summary="")
+        fixed, = guides.enrich([p])
+        self.assertIn("Business Central", fixed["title"])
+        self.assertIn("連結決算", fixed["summary"])
+        current = dict(p, title="新しいタイトル", summary="編集者による要約")
+        author = dict(p, handle="other")
+        self.assertEqual(list(guides.enrich([current, author])), [current, author])
+        url = BASE + "/fr/community/u/mirko-p/blog/voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins-1/"
+        self.assertIn("Administrer", Titles().choose("fr", url, "Téléphonie", ""))
+
     def test_localized_share_cards_have_no_remote_dependencies(self):
         import generate_og
         for lang in ALL_COMM_LANGS:

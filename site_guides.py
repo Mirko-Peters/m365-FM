@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from site_i18n import pfx
+from site_titles import fill_missing
 
 ANSWERS = json.loads((Path(__file__).parent / "data/guide_answers.json").read_text("utf-8"))
 REVIEW_DATE = "2026-12-28"
@@ -37,7 +38,7 @@ def enrich(posts):
     for p in posts:
         guide = entry(p)
         if not guide:
-            yield p
+            yield fill_missing(p)
             continue
         copy = guide[p["lang"]]
         topics = list(dict.fromkeys([guide["topic"], *(p.get("topics") or [])]))

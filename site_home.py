@@ -214,7 +214,7 @@ def show_items(base, lang, originals, limit=24):
     return out
 
 
-def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=()):
+def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(), episode_langs=None):
     """videos: Liste von Episoden-Items (mit "date"), vid_html(item) -> HTML-Karte. posts: Blogbeitraege inkl. Sprachfassungen (sonst die
     Datenbank-Beitraege). Rückgabe: HTML-Block."""
     C = _load(api); today = date.today().isoformat(); cards = []
@@ -223,11 +223,14 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
         hh = hh.replace(f'data-k="{kk}"', f'data-k="{kk}" data-a="{esc(author or "")}" data-t="{esc(" ".join(t for t in (topics or []) if t in ENTS))}" data-q="{esc((title or "").lower())}"', 1)
         cards[-1] = (dd, kk, hh)
     croot = f"{base}{pfx(lang)}/community/"
-    _posts = sorted(C["posts"] if posts is None else posts, key=lambda p: -(p.get("published") or 0))
+    # Imports use midnight as the editorial date. Later arrivals from the
+    # same date must stay visible even when translations are loaded by slug.
+    _posts = sorted(C["posts"] if posts is None else posts,
+                    key=lambda p: (p.get("published") or 0, p.get("created") or 0), reverse=True)
     # The canonical root speaks English. Do not mix other locales into its cards.
     _sel, _fbk = pick(_posts, lang, n=60)
     if not root and not _fbk: _sel = _sel[:BLOG_MAX_OWN]   # Sprachfassungen: hoechstens BLOG_MAX_OWN neueste Beitraege (der Rest steht im Blog-Verzeichnis der Sprache)
-    from site_portal import UI
+    from site_portal import UI, publication_date
     _kb = esc(UI[lang]["articles"])
     for p in _sel:
         d = __import__("datetime").datetime.fromtimestamp(p["published"]).strftime("%Y-%m-%d")
@@ -236,32 +239,38 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
         if subject.startswith("Microsoft Certified: ") and "(" in subject:
             subject = subject.rsplit("(", 1)[-1].rstrip(")")
         label = _kb + (" · " + esc(subject) if 0 < len(subject) < 30 else "")
-        h = f'<div class="hub-card" data-k="blog"><a href="{base}{pfx(p.get("lang") or "en")}/community/u/{p["handle"]}/blog/{p["slug"]}/"><div class="kicker">{label}</div><h3>{esc(p["title"])}</h3></a><p class="mut">{esc(p["name"])} · <time datetime="{d}">{d}</time></p></div>'
+        h = f'<div class="hub-card" data-k="blog"><a href="{base}{pfx(p.get("lang") or "en")}/community/u/{p["handle"]}/blog/{p["slug"]}/"><div class="kicker">{label}</div><h3>{esc(p["title"])}</h3></a><p class="mut">{esc(p["name"])} · {publication_date(d, lang)}</p></div>'
         cards.append((d, "blog", _fb(h, lang, label) if _fbk else h))
         tag(p["name"], p.get("topics"), p["title"])
     _sel, _fbk = pick(C["eps"], lang)
     _kp = esc(T(lang, "Podcast", "Podcast"))
     for d, url, title in episodes:
         h = (f'<div class="hub-card" data-k="podcast" data-show="main"><a href="{esc(url)}"><div class="kicker">{_kp} · M365.FM</div>'
-             f'<h3>{esc(title)}</h3></a><p class="mut">Mirko Peters · <time datetime="{esc(d)}">{esc(d)}</time></p></div>')
+             f'<h3>{esc(title)}</h3></a><p class="mut">Mirko Peters · {publication_date(d, lang)}</p></div>')
         cards.append((d, "podcast", h))
         tag("Mirko Peters", [], title)
     for e in _sel:
         d = __import__("datetime").datetime.fromtimestamp(e["published"]).strftime("%Y-%m-%d")
-        h = f'<div class="hub-card" data-k="podcast"><a href="{base}{pfx(e["lang"])}/community/podcast/{e["slug"]}/"><div class="kicker">{_kp}</div><h3>{esc(e["title"])}</h3></a><p class="mut">{esc(e["name"])} · {d}</p></div>'
+        h = f'<div class="hub-card" data-k="podcast"><a href="{base}{pfx(e["lang"])}/community/podcast/{e["slug"]}/"><div class="kicker">{_kp}</div><h3>{esc(e["title"])}</h3></a><p class="mut">{esc(e["name"])} · {publication_date(d, lang)}</p></div>'
         cards.append((d, "podcast", _fb(h, lang, _kp) if _fbk else h))
         tag(e["name"], e.get("topics"), e["title"])
     for ev in C["events"]:
         d = (ev.get("start") or "")[:10]
         if d and d >= today:
-            cards.append((d, "event", f'<div class="hub-card" data-k="event"><a href="{croot}events/{ev["handle"]}/"><div class="kicker">{esc(T(lang, "Event", "Event"))}</div><h3>{esc(ev["title"])}</h3></a><p class="mut">{esc(d)}{(" · " + esc(ev["summary"][:110])) if ev.get("summary") else ""}</p></div>'))
+            end = (ev.get("end") or "")[:10]
+            dates = publication_date(d, lang)
+            if end > d:
+                dates += " – " + publication_date(end, lang)
+            if ev.get("mode") == "online" and lang in ("de", "en"):
+                dates += " · Online"
+            cards.append((d, "event", f'<div class="hub-card" data-k="event"><a href="{croot}events/{ev["handle"]}/"><div class="kicker">{esc(T(lang, "Event", "Event"))}</div><h3>{esc(ev["title"])}</h3></a><p class="mut">{dates}</p></div>'))
             tag("", ev.get("topics"), ev["title"])
     import site_library as SL
     _sel, _fbk = pick(C["lib"], lang)
     for it in _sel:
         d = __import__("datetime").datetime.fromtimestamp(it["published"]).strftime("%Y-%m-%d")
         _kl = f'{esc(T(lang, "Library", "Bibliothek"))} · {esc(SL.kl(lang, it["kind"]))}'
-        h = f'<div class="hub-card" data-k="library"><a href="{base}{pfx(it["lang"])}/community/library/{it["handle"]}-{it["slug"]}/"><div class="kicker">{_kl}</div><h3>{esc(it["title"])}</h3></a><p class="mut">{esc(it.get("summary") or "")} {esc(it["name"])} · {d}</p></div>'
+        h = f'<div class="hub-card" data-k="library"><a href="{base}{pfx(it["lang"])}/community/library/{it["handle"]}-{it["slug"]}/"><div class="kicker">{_kl}</div><h3>{esc(it["title"])}</h3></a><p class="mut">{esc(it.get("summary") or "")} {esc(it["name"])} · {publication_date(d, lang)}</p></div>'
         cards.append((d, "library", _fb(h, lang, _kl) if _fbk else h))
         tag(it["name"], it.get("topics"), it["title"])
     # Linktexte F1: Plattform mit eigenem Namen (Marke oder Domain) statt der Art ("Web"), wie site_feed.plat_of
@@ -272,15 +281,24 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
         # a title, an author or a country-code domain.
         src = urlsplit(f["url"])
         locale = f.get("lang") or src.path.strip("/").split("/")[0]
+        host = (src.hostname or "").removeprefix("www.")
+        is_show = host == "spreaker.com" and src.path.startswith("/episode/")
+        if is_show and episode_langs is not None:
+            sid = src.path.rstrip("/").rsplit("--", 1)[-1]
+            locale = episode_langs.get(sid, locale)
+            if locale not in UI and (f.get("type"), f.get("handle")) == ("o", "m365fm"):
+                # The organisation also mirrors its show as a feed. Wait for
+                # a verified language in the episode index on localized homes.
+                if lang != "en":
+                    continue
         if locale in UI and locale != lang:
             continue
         d = __import__("datetime").datetime.fromtimestamp(f["published"]).strftime("%Y-%m-%d")
         who = f'{base}/community/{"c" if f["type"] == "o" else "u"}/{f["handle"]}/'
-        cards.append((d, "feed", f'<div class="hub-card" data-k="feed"><div class="kicker">{esc(T(lang, "From the creators", "Von den Creatorn"))} · {esc(site_feed.plat_of(f))}</div><h3><a href="{(base + ("/de" if lang == "de" else "") + "/" + site_feed.path_of(f)) if f.get("id") else esc(f["url"])}">{esc(f["title"])}</a></h3><p class="mut"><a href="{who}">{esc(f["name"])}</a> · {d}</p></div>'))
+        cards.append((d, "feed", f'<div class="hub-card" data-k="feed"><div class="kicker"><span class="creator-label">{esc(T(lang, "From the creators", "Von den Creatorn"))} · </span>{esc(site_feed.plat_of(f))}</div><h3><a href="{(base + ("/de" if lang == "de" else "") + "/" + site_feed.path_of(f)) if f.get("id") else esc(f["url"])}">{esc(f["title"])}</a></h3><p class="mut"><a href="{who}">{esc(f["name"])}</a> · {publication_date(d, lang)}</p></div>'))
         # Include audio and video from the creators' public feeds in the same
         # filters as uploaded episodes. Retain the source and attribution.
-        host = (src.hostname or "").removeprefix("www.")
-        media = ("podcast" if f.get("kind") == "podcast" or (host == "spreaker.com" and src.path.startswith("/episode/"))
+        media = ("podcast" if f.get("kind") == "podcast" or is_show
                  else "creatorvideo" if f.get("kind") == "youtube" or host in ("youtube.com", "youtu.be") else "")
         if media:
             cards[-1] = (d, media, cards[-1][2].replace('data-k="feed"', f'data-k="{media}"'))
@@ -292,12 +310,12 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
         if u["id"] in seen_u: continue
         seen_u.add(u["id"])
         eurl = f'{base}{"/de" if lang == "de" else ""}/entity/{u["eids"][0]}/'
-        cards.append((u["modified"], "update", f'<div class="hub-card" data-k="update"><div class="kicker">{esc(T(lang, "Update", "Update"))} · {esc(u["src"])}</div><h3><a href="{esc(eurl)}">{esc(u["title"])}</a></h3><p class="mut">{SU.day(u["modified"], lang)}</p></div>'))
+        cards.append((u["modified"], "update", f'<div class="hub-card" data-k="update"><div class="kicker">{esc(T(lang, "Update", "Update"))} · {esc(u["src"])}</div><h3><a href="{esc(eurl)}">{esc(u["title"])}</a></h3><p class="mut">{publication_date(u["modified"][:10], lang)}</p></div>'))
         tag("Microsoft", u["eids"], u["title"])
     _sel, _fbk = pick(C["cv"], lang)
     for e in _sel:
         d = __import__("datetime").datetime.fromtimestamp(e["published"]).strftime("%Y-%m-%d")
-        h = f'<div class="thumb" data-k="creatorvideo"><a href="{base}{pfx(e["lang"])}/community/video/{e["slug"]}/"><figure class="cover" style="margin-inline:0"><img src="https://i.ytimg.com/vi/{e["video_id"]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></figure><h3>{esc(e["title"])}</h3></a><p>{esc(e["name"])} · {d}</p></div>'
+        h = f'<div class="thumb" data-k="creatorvideo"><a href="{base}{pfx(e["lang"])}/community/video/{e["slug"]}/"><figure class="cover" style="margin-inline:0"><img src="https://i.ytimg.com/vi/{e["video_id"]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></figure><h3>{esc(e["title"])}</h3></a><p>{esc(e["name"])} · {publication_date(d, lang)}</p></div>'
         if _fbk: h = _fb(h, lang, "").replace("</h3></a><p>", f'</h3></a><p>{esc(EN_WORD.get(lang, "English"))} · ', 1)
         cards.append((d, "creatorvideo", h))
         tag(e["name"], e.get("topics"), e["title"])

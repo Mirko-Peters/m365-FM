@@ -127,6 +127,24 @@ class HubJsonTest(unittest.TestCase):
         pages = list(env["more_pages"](env["MORE"]["de"], "https://www.m365.fm", "de/", version))
         self.assertEqual([len(p["cards"]) for _, p in pages], [55, 24, 24, 7])
 
+        # A translation bucket can iterate alphabetically. Equal editorial
+        # dates must still put the last created post on page one.
+        posts = [dict(p, published=1797800000, created=1797800000 + i) for i, p in enumerate(exports["posts"])]
+        fresh = dict(posts[0], title="New guide", slug="guide", created=1797900000)
+        exports["posts"] = posts + [fresh]
+        exports["feed"] = [dict(published=1797800000, id=i, name="Show", handle="m365fm", type="o", title=f"Episode {i}",
+                                url=f"https://www.spreaker.com/episode/test--{i}") for i in [31, 32, 33]]
+        feed = SimpleNamespace(public_items=lambda a: a, plat_of=lambda a: "Spreaker",
+                               path_of=lambda a: f'community/feed/{a["id"]}/')
+        with patch.dict("sys.modules", {"site_feed": feed, "site_library": SimpleNamespace(), "site_updates": SimpleNamespace(ALL=[])}):
+            page = env["hub"](None, "de", "https://www.m365.fm", "unused", [], lambda item: "",
+                              episode_langs={"31": "de", "32": "en"})
+        self.assertIn("New guide", page)
+        self.assertLess(page.index("New guide"), page.index("Post 47"))
+        self.assertIn("Episode 31", page)
+        self.assertNotIn("Episode 32", page)
+        self.assertNotIn("Episode 33", page)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,31 +1,24 @@
 """Distinguish search listings without changing canonical URLs or the article heading."""
 from html import unescape
+import json
+from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-# Different articles with the same imported headline. Each promise follows
-# the corresponding article's sections. Never manufacture a numbered variant.
-EDGE = "overcoming-the-latency-wall-why-your-cloud-strategy-needs-the-edge"
-LEGAL = "ediscovery-complete-guide-for-legal-teams"
-FOCUS = {
-    "en": {
-        LEGAL: "Microsoft Purview eDiscovery for legal teams and the EDRM",
-        "what-is-microsoft-entra-tenant-governance": "What is Microsoft Entra tenant governance?",
-        EDGE + "-1": "Edge computing for low-latency cloud workloads",
-        EDGE + "-2": "How cloud latency affects business performance",
-        "decoding-the-cross-tenant-domino-effect-in-microsoft-entra-b2b-1": "Cross-tenant access in Microsoft Entra B2B",
-        "mastering-data-sovereignty-with-private-lora-in-enterprise-ai-1": "Private LoRA for secure enterprise AI",
-        "how-to-secure-microsoft-365-copilot-1": "Microsoft 365 Copilot security and compliance",
-        "why-report-only-differs-from-enforced-in-content-security-policy-1": "CSP reporting with Report-URI and Report-To",
-        "copilot-and-information-protection-strategy-for-microsoft-366": "Protect Microsoft 365 data before deploying Copilot",
-        "site-structure-case-studies-best-practices-and-real-world-examples-1": "Site structure for case studies and customer stories",
-    },
-    "de": {
-        LEGAL: "Microsoft Purview eDiscovery für Rechtsteams und das EDRM",
-        EDGE + "-1": "Edge Computing für Cloud-Anwendungen mit geringer Latenz",
-        EDGE + "-2": "Wie sich Cloud-Latenz auf Geschäftsprozesse auswirkt",
-    },
-}
+# Editorial listing titles describe the specific sections in each page.
+# Missing translation fields are repaired separately, before building feeds.
+ARTICLE_METADATA = json.loads((Path(__file__).parent / "data/article_metadata.json").read_text("utf-8"))
+
+
+def fill_missing(post):
+    """Use the localized fallback only for empty fields on its own published article."""
+    if post.get("handle") != "mirko-p":
+        return post
+    row = ARTICLE_METADATA.get(post.get("slug"), {}).get(post.get("lang"), {})
+    updates = {k: row[k] for k in ("title", "summary") if k in row and not (post.get(k) or "").strip()}
+    return {**post, **updates} if updates else post
+
+
 _MARKUP = re.compile(r"<[^>]*>")
 _HEADING = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.I | re.S)
 _DAY = re.compile(r"(\d{4})(\d\d)(\d\d)$")
@@ -49,7 +42,7 @@ class Titles:
         path = urlsplit(url).path
         slug = path.rstrip("/").split("/")[-1]
         if "/community/u/mirko-p/blog/" in path:
-            title = FOCUS.get(lang, {}).get(slug, title)
+            title = ARTICLE_METADATA.get(slug, {}).get(lang, {}).get("listing", title)
         if re.search(r"/live/[^/]+/$", path) and not re.search(r"\bvideo\b", title, re.I):
             title = labelled(title, "Video")
         if "/community/events/" in path or "/entity/ppa-" in path:

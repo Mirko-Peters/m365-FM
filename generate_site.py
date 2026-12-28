@@ -1507,6 +1507,8 @@ def build(edition=None):
         if _p["handle"] == "mirko-p" and _p.get("html") and _p["slug"] in LBL.TOPICS:
             _p["topics"] = LBL.TOPICS[_p["slug"]]
     _posts = list(GUIDES.enrich(_posts))
+    _episode_langs = {str(sid): "en" for sid in _PPs.episode_index(BASE)["by_sid"]}
+    _episode_langs.update({str(it["eid"]): it["lang"] for it in items.values()})
     if edition:
         edition.remember(_posts)
     # Sprach-Startseiten (Wunsch Mirko 6.11.2026: "Behandle die Startseite als komplett eigene"): /<sprache>/ ist die Startseite von "/" in der
@@ -1541,7 +1543,7 @@ def build(edition=None):
                "publisher": {"@id": f"{BASE}/#org"}, "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}},
               PORTAL.collection(BASE, l, bare_title(title), d, _posts), faq_ld(l), person_ld(), org_ld()]
         hub = HUB.hub(globals_ctx, l, BASE, COMMUNITY_API, newest, thumb_html, posts=_posts,
-                      episodes=HUB.show_items(BASE, l, ORIG_ALTS))
+                      episodes=HUB.show_items(BASE, l, ORIG_ALTS), episode_langs=_episode_langs)
         body = f"""{header(l, lang_switch(l, alts_home, active))}
 <main class="portal">{PORTAL.intro(BASE, l, _posts)}{PORTAL.news(BASE, l, hub)}
 <div class="wrap portal-more">
@@ -1575,7 +1577,8 @@ def build(edition=None):
                 f'<figure class="cover" style="margin-inline:0">{yt_thumb(i["vid"], "")}</figure><h3>{esc(anchor_title(i["e"]["title"]))}</h3></a>'
                 f'<p>{esc(LANGS[i["lang"]][0])}</p></div>')
     hub = HUB.hub(None, "en", BASE, COMMUNITY_API, latest, dub_card, root=True,
-                  posts=[p for p in _posts if not p.get("tr_of")], episodes=HUB.show_items(BASE, "en", ORIG_ALTS))
+                  posts=[p for p in _posts if not p.get("tr_of")], episodes=HUB.show_items(BASE, "en", ORIG_ALTS),
+                  episode_langs=_episode_langs)
     root_body = f"""{header("en", "")}
 <main class="portal">{PORTAL.intro(BASE, "en", _posts)}{PORTAL.news(BASE, "en", hub)}
 <div class="wrap portal-more">

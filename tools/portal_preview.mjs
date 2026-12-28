@@ -62,6 +62,7 @@ function index() {
 
 const env = { DB: index(), SITE, RL_SEARCH: { limit: async () => ({ success: true }) } };
 const localize = (body) => body.replaceAll(SITE + "/", "/").replaceAll("https://api-dub.m365.fm", "")
+  .replaceAll("https://img.m365.fm/release-share/", "/release-share/")
   .replace(/https:\/\/img\.m365\.fm\/ui\/portal\/([a-z-]+)\.[0-9a-f]{12}\.svg/g, "/assets/$1.svg");
 createServer(async (req, res) => {
   function send(status, mime, body) {

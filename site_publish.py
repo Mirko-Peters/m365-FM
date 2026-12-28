@@ -167,7 +167,11 @@ def repository_inputs(languages, previous, root=ROOT):
     files, trans = translation_files(languages, previous, root)
     guide_file = root / "data/guide_answers.json"
     guides = json.loads(guide_file.read_bytes()) if guide_file.is_file() else {}
+    metadata_file = root / "data/article_metadata.json"
+    metadata = json.loads(metadata_file.read_bytes()) if metadata_file.is_file() else {}
     src = {"translations": trans, "guides": {slug: fingerprint(row) for slug, row in guides.items()}, "legacy": {}}
+    src["metadata"] = {slug: fingerprint({lang: row for lang, row in rows.items() if lang in languages})
+                       for slug, rows in metadata.items() if any(lang in languages for lang in rows)}
     # The archive is a single compressed file with thousands of independent posts.
     # Use the same plain/gzip precedence as site_podpage.load.
     for file in (root / "data/podpage/blog_posts.json", root / "data/podpage/blog_posts.json.gz"):
@@ -330,7 +334,7 @@ class Edition:
                 lang, slug = key.split(":", 1)
                 self.articles.add("mirko-p/" + slug.removeprefix("content/"))
                 self.locales.add(lang)
-        for slug in self.changed["guides"] | self.changed["legacy"]:
+        for slug in self.changed["guides"] | self.changed["legacy"] | self.changed["metadata"]:
             self.articles.add("mirko-p/" + slug)
         if self.changed["blog-config"]:
             self.articles.update(post_key(p) for p in self.old["posts"] if p["handle"] == "mirko-p")
