@@ -67,6 +67,9 @@ class ProviderTest(unittest.TestCase):
             self.assertEqual(conf["lang"],doc["lang"])
             self.assertEqual(set(conf["fields"]),set(providers.LABELS))
             self.assertIn('id="provider-portal"',body)
+            # generate_site.single_main adds id="main" during final assembly.
+            self.assertIn('<main class="pv">',body)
+            self.assertNotIn('id="main"',body)
             self.assertIn('id="pv-alert"',body)
 
     def test_public_page_and_schema_use_only_released_answers(self):

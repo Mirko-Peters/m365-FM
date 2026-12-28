@@ -121,6 +121,31 @@ class ProviderBrowser(unittest.TestCase):
         self.assertEqual(self.issues,[])
         self.assertNotIn(TOKEN,str(self.requests))
 
+    def test_slow_session_keeps_footer_below_view_and_account_controls_in_one_row(self):
+        p=self.page
+        markup=self.docs["/de/anbieter/"].replace("</body>","<footer>Footer</footer></body>")
+        p.route(BASE+"/de/anbieter/",lambda r:r.fulfill(body=markup,content_type="text/html; charset=utf-8"))
+        p.add_init_script("""
+          const nativeFetch=window.fetch;
+          const ready=new Promise(resolve=>window.releaseSession=resolve);
+          window.fetch=(url,opts)=>new URL(url,location.href).pathname==="/api/me" ?
+            ready.then(()=>nativeFetch(url,opts)) : nativeFetch(url,opts);
+        """)
+        for width,logged_in in [(320,True),(390,False),(1350,False)]:
+            with self.subTest(width=width,logged_in=logged_in):
+                self.current_user={"id":1,"name":"Alexandra mit einem langen Nachnamen"} if logged_in else None
+                p.set_viewport_size({"width":width,"height":823})
+                p.goto(BASE+"/de/anbieter/")
+                p.locator("#provider-portal > h1").wait_for()
+                before=p.locator("#provider-portal").bounding_box()["y"]
+                self.assertGreaterEqual(p.locator("footer").bounding_box()["y"],823)
+                p.evaluate("window.releaseSession()")
+                p.locator(".pv-main" if logged_in else ".pv-splash").wait_for()
+                self.assertAlmostEqual(p.locator("#provider-portal").bounding_box()["y"],before,delta=1)
+                self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                if logged_in:
+                    self.assertTrue(p.get_by_role("button",name="Abmelden").is_visible())
+
     def test_locations_open_the_right_company_and_keep_its_confirmed_non_org_link(self):
         p=self.page
         p.goto(BASE+"/de/anbieter/?company=example")

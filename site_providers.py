@@ -188,7 +188,8 @@ def build(g):
         loading = "Anmeldung wird geprüft …" if de else "Checking sign-in …"
         disabled = ("Bitte aktiviere JavaScript, um dich anzumelden und dein Profil zu bearbeiten."
                     if de else "Please enable JavaScript to sign in and edit your profile.")
-        html = (f'{g["header"](lang, "")}<main class="pv" id="main"><div class="pv-width">'
+        # The site-wide page wrapper assigns the skip link's main ID.
+        html = (f'{g["header"](lang, "")}<main class="pv"><div class="pv-width">'
                 f'<nav class="pv-nav" aria-label="{"Bereich" if de else "Section"}"><a href="{company_root}companies/">'
                 f'<span aria-hidden="true">←</span> {company_label}</a><div id="pv-account"></div></nav>'
                 f'<div id="pv-status" tabindex="-1" role="status" aria-live="polite"></div>'

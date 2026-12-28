@@ -3,7 +3,7 @@
   --p-ink:#0b1936;--p-muted:#455c79;--p-line:#c6d6ef;--p-card:#fff;--p-sky:#eaf4ff;
   --p-ac:#0549c7;--p-teal:#076958;--p-good:#d9f7ee;--p-err:#9c253a;--p-warn:#fff1f4;
   --p-shadow:0 12px 32px rgb(22 61 117/.07);
-  margin:0;padding:0 0 64px;min-height:77vh;
+  margin:0;padding:0 0 64px;
   color:var(--p-ink);font:500 1.05rem/1.48 var(--ui,"Barlow",system-ui,sans-serif);
   background:linear-gradient(to bottom,var(--p-sky),var(--bg,#fff) 580px);overflow-wrap:anywhere;
 }
@@ -19,6 +19,9 @@
 }
 .pv *,.pv *::before,.pv *::after{box-sizing:border-box}
 .pv-width{max-width:1156px;margin:auto;padding:0 24px}
+/* Keep the footer below the initial viewport while the account and available
+   sign-in methods load. The first card's margin must stay inside the portal. */
+.pv #provider-portal{display:flow-root;min-height:calc(100vh - 58px)}
 .pv :is(h1,h2,h3,p,form,details,fieldset,dl){margin:0;padding:0}
 .pv :is(h1,h2,h3){font-family:inherit;text-transform:none;line-height:1.13;color:var(--p-ink);letter-spacing:-.032em;font-weight:750}
 .pv h1{font-size:clamp(2rem,4vw,3rem);font-weight:800}
@@ -36,12 +39,13 @@
 .pv .pv-kicker{display:block;color:var(--p-ac);font-size:.86rem;font-weight:750;letter-spacing:.065em;text-transform:uppercase}
 .pv .pv-nav,.pv .pv-row,.pv .pv-title,.pv #pv-account,.pv .pv-actions{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
 .pv .pv-nav,.pv .pv-row{justify-content:space-between}
-.pv .pv-nav{min-height:76px;padding:12px 0;font-size:1rem}
+.pv .pv-nav{min-height:76px;padding:12px 0;font-size:1rem;flex-wrap:nowrap}
 .pv .pv-nav>a{display:inline-flex;align-items:center;min-height:44px;gap:8px;text-decoration:none}
 .pv .pv-nav>a:hover{text-decoration:underline}
 .pv .pv-nav>a span{font-size:1.32rem}
-.pv #pv-account{gap:4px 18px}
-.pv #pv-account>span{max-width:20em}
+.pv #pv-account{gap:4px 18px;flex:1 1 0;justify-content:flex-end;min-width:0;flex-wrap:nowrap}
+.pv #pv-account>span{max-width:20em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv #pv-account .pv-btn{flex:none}
 .pv .pv-panel,.pv .pv-proof,.pv .pv-more{background:var(--p-card);border:1px solid var(--p-line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:var(--p-shadow);min-width:0}
 .pv :is(.pv-panel,form,.pv-proof,.pv-more,.pv-narrow,.pv-summary,.pv-stack)>*+*{margin-top:16px}
 .pv .pv-btn,.pv a.pv-login-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;max-width:100%;
