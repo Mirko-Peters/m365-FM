@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-11
 topics: [microsoft-365-sprawl, sharepoint-site-lifecycle, sharepoint-governance, sharepoint-reporting]
+video: MuhaOsBkBI0
+video_title: "Stop SharePoint Sprawl: Clean Your M365 Landfill with Automation"
+video_date: 2026-12-29
 keypoints:
   - "Measure sprawl with a baseline from the Active sites export: total sites, inactive sites, sites with too few owners and storage used by sites nobody opens."
   - "Microsoft documents a limit of 2 million sites per organization, so the real cost of sprawl is findability, orphaned content and oversharing, not a hard stop."
