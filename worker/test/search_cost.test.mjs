@@ -174,6 +174,7 @@ test("web facets narrow one bounded set, count translations once per option and 
   }
   const filters = {};
   let data = await search();
+  const firstSearch = data;
   const initial = data.total;
   assert.equal(data.unfilteredTotal, initial);
   assert.deepEqual(data.withoutFacet, {});
@@ -195,11 +196,63 @@ test("web facets narrow one bounded set, count translations once per option and 
   assert.equal(data.results[0].title, "Zusammenarbeit im Büro");
   assert.equal(vectors, 1, "all five web searches for the same public topic share one vector ranking");
   const scans = sql.filter(q => q.includes("eligible AS"));
-  assert.equal(scans.length, 5);
+  assert.equal(scans.length, 1, "the four filter clicks need no new full-text scan");
   assert.ok(scans.every(q => (q.match(/search_fts MATCH/g) || []).length === 1),
     "the preferred language uses the same full-text matches as the main ranking");
   assert.equal(sql.filter(q => q.includes("candidates_1 AS MATERIALIZED")).length, 0,
     "one candidate set plus the locale boost, never a scan per facet");
+  assert.equal(sql.filter(q => q.includes("JOIN search_vector sv")).length, 1);
+  const saved = () => raw.prepare("SELECT v FROM meta WHERE k GLOB 'search_pool:*'").all();
+  assert.equal(saved().length, 1);
+  const pool = JSON.parse(saved()[0].v);
+  assert.ok(pool.rows.length > 100 && pool.rows.every(a => a.length === 3 && a.every(Number.isSafeInteger)),
+    "the snapshot only retains numerical references, versions and translation groups");
+  assert.doesNotMatch(saved()[0].v, /teams|https:|Zusammenarbeit/i);
+  const warmSql = sql.find(q => q.includes("JOIN json_each(m.v,'$.rows')"));
+  const plan = raw.prepare("EXPLAIN QUERY PLAN " + warmSql).all("example", 1, 90).map(row => row.detail);
+  assert.ok(plan.some(line => /SEARCH d USING INTEGER PRIMARY KEY/.test(line)), "verify visibility via rowid");
+  assert.ok(plan.some(line => /SEARCH m USING INDEX/.test(line)), "one indexed membership lookup");
+  assert.ok(!plan.some(line => /SCAN [md]\b/.test(line)));
+  const again = await search();
+  assert.equal(again.total, initial);
+  assert.deepEqual(again.results.slice(1, 3), (await search({ size: "1", page: "2" })).results.concat(
+    (await search({ size: "1", page: "3" })).results));
+  assert.deepEqual(again, firstSearch, "warm results keep the ranking, language and metadata");
+  raw.exec("UPDATE search_doc SET title='Überarbeiteter Artikel',updated=updated+1 WHERE id='semantic'");
+  assert.equal((await search(filters)).results[0].title, "Überarbeiteter Artikel");
+  raw.exec("UPDATE search_doc SET gone=1 WHERE id='semantic'");
+  assert.equal((await search(filters)).total, 0, "withdrawn hits are also removed from facet counts");
+  raw.exec("UPDATE search_doc SET gone=0 WHERE id='semantic'");
+  raw.exec("UPDATE meta SET v=json_set(v,'$.expires',1) WHERE k GLOB 'search_pool:*'");
+  assert.equal((await search(filters)).total, 1, "expired pools rebuild from the live index");
+  raw.exec("UPDATE meta SET v='invalid' WHERE k GLOB 'search_pool:*'");
+  assert.equal((await search(filters)).total, 1);
+  assert.ok(JSON.parse(saved()[0].v).rows.length > 100);
+  for (const extra of [{pref:"unknown"}, {faceted:"0"}]) await search(extra);
+  await search({}, "Teams private query");
+  assert.equal(saved().length, 1, "unsupported locales, free text and other clients cannot create entries");
+  const entries = new Map(), old = globalThis.caches;
+  globalThis.caches = { default: {
+    async match(key) { const data = entries.get(key.url); return data && new Response(data); },
+    async put(key, r) { entries.set(key.url, await r.text()); },
+  } };
+  try {
+    const first = await search({}, "Teams private query");
+    const before = sql.length;
+    const second = await search({ lang: "de" }, "Teams private query");
+    assert.equal(first.facets.lang.de, second.total);
+    assert.ok(!sql.slice(before).some(q => q.includes("search_fts MATCH")), "free text also filters without a second FTS scan");
+    assert.equal(entries.size, 2, "ranking and ordered references only");
+    assert.doesNotMatch(JSON.stringify([...entries]), /private query|Teams lernen|Zusammenarbeit|en-1/);
+    assert.equal(saved().length, 1);
+    await search({}, "Teams user@example.com");
+    assert.equal(entries.size, 2, "no snapshot for a private query");
+  } finally { globalThis.caches = old; }
+  assert.deepEqual((await search({ pref: "en" })).results[0].lang, "en");
+  assert.equal(saved().length, 2, "one slot per supported language");
+  raw.exec("DELETE FROM meta WHERE k GLOB 'search_pool:*'");
+  raw.exec("CREATE TRIGGER fail_pool BEFORE INSERT ON meta WHEN NEW.k GLOB 'search_pool:*' BEGIN SELECT RAISE(ABORT,'storage unavailable'); END");
+  assert.equal((await search(filters)).total, 1, "failed cache writes never take the search offline");
   delete env.AI;
   const lexical = await search();
   assert.equal(lexical.facets.entity.remote, undefined);

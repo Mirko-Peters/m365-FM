@@ -1,6 +1,6 @@
 import { hiddenPersonEids } from "./privacy.js";
 import { rawDb } from "./d1meter.js";
-import { rateLimit, sha256hex } from "./util.js";
+import { LANGS, rateLimit, sha256hex } from "./util.js";
 import { embed, queryVectors, rrf, upsertVectors, vectorId } from "./vectors.js";
 import { countSearch, searchTerm } from "./search_demand.js";
 import { isImpressionBot } from "./botcheck.js";
@@ -536,16 +536,12 @@ async function vectorCandidates(env, query, topK = 50, pref = "", minimumScore, 
     }
   }
   const lookup = env.DB.prepare(
-    "SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,sv.vid " +
+    "SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,sv.vid,d.rowid rid,d.updated " +
     "FROM json_each(?) j CROSS JOIN search_vector sv ON sv.vid=j.value CROSS JOIN search_doc d ON d.id=sv.id WHERE d.gone=0 " +
-    "UNION SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,NULL AS vid FROM search_doc d " +
+    "UNION SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,NULL AS vid,d.rowid rid,d.updated FROM search_doc d " +
     "WHERE d.gone=0 AND ?<>'' AND d.lang=? AND d.grp IN (SELECT value FROM json_each(?))",
   ).bind(JSON.stringify(ids), pref, pref, JSON.stringify([...groups.keys()]));
-  const rows = (await lookup.all().catch(error => {
-    // Retry only this read-only lookup once, never a rate limit, write or AI call.
-    if (!faceted || !/network connection lost|connection reset|database is locked|database was reset/i.test(String(error?.message))) throw error;
-    return lookup.all();
-  })).results || [];
+  const rows = await searchRows(lookup, faceted);
   const byVectorId = new Map(topMatches.map((match, index) =>
     [match.id, { vectorScore: match.score, vectorRank: index + 1 }]));
   const candidates = new Map();
@@ -721,7 +717,7 @@ function candidateQuery(tokenizer, query, normalizedQuery, filters, pref) {
     FACETS.map((facet, index) => `MAX(scope & ${1 << index}) ${facet}`).join(",") +
     " FROM eligible GROUP BY rowid)",
   );
-  const sql = `WITH ${ctes.join(",")} SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,r.score,r.main AS in_main,r.type AS in_type,r.lang AS in_lang,r.entity AS in_entity,r.year AS in_year FROM ranked r INNER JOIN search_doc d ON d.rowid=r.rowid`;
+  const sql = `WITH ${ctes.join(",")} SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,r.score,r.main AS in_main,r.type AS in_type,r.lang AS in_lang,r.entity AS in_entity,r.year AS in_year,d.rowid rid,d.updated FROM ranked r INNER JOIN search_doc d ON d.rowid=r.rowid`;
   return { sql, params };
 }
 
@@ -908,6 +904,90 @@ async function searchAllowed(env, ipHash) {
   return rateLimit(env.DB, `search:${ipHash}`, 60, 60);
 }
 
+async function searchRows(statement, faceted) {
+  try { return (await statement.all()).results || []; }
+  catch (error) {
+    // Retry only interrupted reads once, never rate limits, writes or AI calls.
+    if (!faceted || !/network connection lost|connection reset|database is locked|database was reset/i.test(String(error?.message))) throw error;
+    return (await statement.all()).results || [];
+  }
+}
+
+// Filter clicks and pagination reuse the order of the first search. Only
+// catalogue labels and supported site languages can allocate a D1 slot.
+// Other eligible terms can use a short-lived, opaque edge key only.
+const poolLanguages = new Set(["en", ...LANGS]);
+async function poolKey(env, query, pref) {
+  if (!env.AI || !env.VEC || !poolLanguages.has(pref) || Array.from(query).length < 3) return null;
+  const topic = topicLabels.get(query.toLowerCase());
+  if (topic) return `search_pool:${cacheEnv(env)}:v1:${topic.key}:${pref}`;
+  if (!globalThis.caches?.default || !env.SESSION_SECRET || !searchTerm(query)) return null;
+  const id = await sha256hex(JSON.stringify([env.SESSION_SECRET, query, pref]));
+  return new Request("https://api-dub.m365.fm/" + cacheEnv(env) + "/search-pool/v1/" + id);
+}
+
+async function savePool(db, key, ranked, ttl) {
+  if (ranked.length < 50 || ranked.length > 1800) return;
+  const groups = new Map(), rows = [];
+  for (const row of ranked) {
+    if (!Number.isSafeInteger(row.rid) || !Number.isSafeInteger(row.updated)) return;
+    const path = resultPath(row);
+    if (!groups.has(path)) groups.set(path, groups.size + 1);
+    rows.push([row.rid, row.updated, groups.get(path)]);
+  }
+  const data = JSON.stringify({ expires: now() + ttl, rows });
+  if (typeof key === "string") return setMeta(db, key, data);
+  return globalThis.caches.default.put(key, new Response(data, {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=" + ttl },
+  }));
+}
+
+async function readPool(db, key) {
+  const shared = typeof key === "string";
+  const input = shared ? key : await (await globalThis.caches.default.match(key))?.text();
+  if (!input) return null;
+  const time = now();
+  // A single indexed lookup per row. A withdrawn or updated document
+  // invalidates the snapshot before anything can be counted or rendered.
+  const rows = await searchRows(db.prepare(
+    "SELECT d.rowid rid,d.lang,d.type,d.entities,substr(d.date,1,4) date," +
+    "json_extract(j.value,'$[2]') grp,-j.key AS rank " +
+    (shared ? "FROM meta m " : "FROM (SELECT ? AS v) m ") +
+    "CROSS JOIN json_each(m.v,'$.rows') j " +
+    "LEFT JOIN search_doc d ON d.rowid=json_extract(j.value,'$[0]') " +
+    "AND d.updated=json_extract(j.value,'$[1]') AND d.gone=0 " +
+    "WHERE " + (shared ? "m.k=? AND " : "") +
+    "json_extract(m.v,'$.expires') BETWEEN ? AND ? ORDER BY j.key",
+  ).bind(input, time + 1, time + 90), true);
+  return rows.length && rows.every(row => row.rid && row.grp) ? rows : null;
+}
+
+async function pageDetails(db, selected) {
+  if (!selected.length) return [];
+  return searchRows(db.prepare(
+    "SELECT d.url,d.lang,d.type,d.title,d.summary,d.date,d.image " +
+    "FROM json_each(?) j CROSS JOIN search_doc d ON d.rowid=j.value WHERE d.gone=0 ORDER BY j.key",
+  ).bind(JSON.stringify(selected.map(row => row.rid))), true);
+}
+
+async function searchCandidates(env, q, normalizedQuery, filters, pref, faceted, key) {
+  const tokenizer = await ensureSearchFts(env.DB);
+  const queryFilters = faceted ? { lang: "", type: "", entity: "", year: "" } : filters;
+  const candidates = candidateQuery(tokenizer, q, normalizedQuery, queryFilters, pref);
+  const [rawRows, vectorRows] = await Promise.all([
+    searchRows(env.DB.prepare(candidates.sql).bind(...candidates.params), faceted),
+    vectorCandidates(env, q, 50, pref, undefined, faceted).catch((error) => {
+      console.warn("Semantische Suche fehlgeschlagen:", String(error?.message || error));
+      return [];
+    }),
+  ]);
+  const ranked = currentBlogPosts(exactErrorResults(vectorRows.length
+    ? mergeHybridCandidates(rawRows, vectorRows, q, pref, filters)
+    : rankCandidates(rawRows, q, pref), q, filters.lang || pref));
+  if (key) await savePool(env.DB, key, ranked, env.CONTENT_RELEASES === "1" || !vectorRows.length ? 30 : 90).catch(() => {});
+  return ranked;
+}
+
 export async function handleSearch(env, request, url, J, ctx) {
   if (request.method !== "GET") return J({ error: "bad_request" }, 405);
   const q = (url.searchParams.get("q") || "").replace(/\p{Cc}/gu, "").trim().replace(/\s+/g, " ");
@@ -954,19 +1034,9 @@ export async function handleSearch(env, request, url, J, ctx) {
     return J({ q, total: 0, page, results: [], facets: empty.facets, ...(faceted && empty.totals) }, 200, { "cache-control": "public, max-age=300" });
   }
 
-  const tokenizer = await ensureSearchFts(env.DB);
-  const queryFilters = faceted ? { lang: "", type: "", entity: "", year: "" } : filters;
-  const candidates = candidateQuery(tokenizer, q, normalizedQuery, queryFilters, pref);
-  const [rawRows, vectorRows] = await Promise.all([
-    env.DB.prepare(candidates.sql).bind(...candidates.params).all().then((result) => result.results || []),
-    vectorCandidates(env, q, 50, pref, undefined, faceted).catch((error) => {
-      console.warn("Semantische Suche fehlgeschlagen:", String(error?.message || error));
-      return [];
-    }),
-  ]);
-  const ranked = currentBlogPosts(exactErrorResults(vectorRows.length
-    ? mergeHybridCandidates(rawRows, vectorRows, q, pref, filters)
-    : rankCandidates(rawRows, q, pref), q, filters.lang || pref));
+  const key = faceted && await poolKey(env, q, pref);
+  const pool = key && await readPool(env.DB, key).catch(() => null);
+  const ranked = pool || await searchCandidates(env, q, normalizedQuery, filters, pref, faceted, key);
   const rowsFor = (scope) => {
     const rows = ranked.filter((row) => row[`in_${scope}`]);
     return filters.lang && scope !== "lang" ? rows : dedupeLanguages(rows, pref);
@@ -977,7 +1047,8 @@ export async function handleSearch(env, request, url, J, ctx) {
     ctx.waitUntil(countSearch(env, { q, lang: pref, zero: resultRows.length === 0, origin: url.origin })
       .catch((error) => console.warn("Suchbegriff nicht gezaehlt:", String(error?.message || error))));
   }
-  const results = resultRows.slice((page - 1) * size, page * size)
+  const selected = resultRows.slice((page - 1) * size, page * size);
+  const results = (pool ? await pageDetails(env.DB, selected) : selected)
     .map(({ url, title, summary, type, lang, date, image }) => ({ url, title, summary, type, lang, date, image, ...(pref && lang !== pref ? { other_lang: true } : {}) }));
   const body = {
     q, total: resultRows.length, page,
