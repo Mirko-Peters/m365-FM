@@ -135,6 +135,46 @@ BLOG_ALIAS = {
 }
 
 
+# Alte Artikel verlinken diese Beiträge unter einem früheren Titel und einige
+# Folgen irrtümlich unter /blog/. Nur belegte Links und veröffentlichte Ziele
+# berücksichtigen. Ein echter Podpage-Beitrag hat immer Vorrang.
+LINKED_ARTICLES = {
+    "how-to-build-a-microsoft-365-governance-framework-1": "microsoft-365-governance-framework-1",
+    "how-to-connect-copilot-to-salesforce-service-now-and-internal-apis": "connect-copilot-to-salesforce-and-servicenow",
+    "microsoft-365-copilot-prompts-for-knowledge-management-strategies-best-practices-and-examples":
+        "copilot-prompts-for-knowledge-management-strategies-best-practices-and-examples",
+    "microsoft-365-copilot-sensitivity-labels-with-microsoft-purview":
+        "copilot-and-sensitivity-labels-in-microsoft-365-a-complete-guide",
+    "microsoft-copilot-explained-everything-you-need-to-know":
+        "microsoft-365-copilot-explained-everything-you-need-to-know",
+    "microsoft-copilot-training-advice": "copilot-training-for-employees-by-role",
+    "microsoft-copilot-usage-reporting-and-monitoring-in-microsoft-365":
+        "copilot-reporting-and-monitoring-key-strategies-for-microsoft-environments",
+    "microsoft-teams-a-complete-guide": "what-is-microsoft-teams-complete-guide",
+    "understanding-the-governance-maturity-model-for-microsoft":
+        "understanding-the-governance-maturity-model-for-microsoft-",
+}
+LINKED_EPISODES = {
+    "advanced-teams-meeting-extensibility-with-apps-bots",
+    "copilot-efficiency-numbers-that-shock-managers",
+    "how-teams-governance-drives-collaboration-and-success",
+    "how-to-set-up-and-use-microsoft-copilot-in-teams",
+    "integrating-dynamics-365-sales-data-into-microsoft-teams",
+    "master-internal-newsletters-with-outlook",
+    "microsoft-places-exposes-the-hybrid-work-mess",
+    "microsoft-teams-governance-illusion-control",
+    "step-by-step-guide-to-organizing-projects-in-teams",
+    "teams-private-channels-vs-shared-channels-stop-guessing",
+    "teams-security-hardening-best-practices",
+    "teams-sprawl-fixed-by-this-hidden-mechanic",
+    "transforming-project-management-with-microsoft-teams-a-practical-guide",
+    "why-copilot-fails-most-businesses",
+    "why-microsoft-365-copilot-pays-for-itself",
+    "your-teams-notifications-are-dumb-fix-them-with-adaptive-cards",
+    "youre-probably-using-teams-channels-wrong",
+}
+
+
 def blog_aliases(slugs):
     """BLOG_ALIAS ohne Eintraege, deren Alias selbst ein Beitrag ist oder deren Ziel fehlt (slugs: Slugs der frueheren Beitraege)."""
     return {a: s for a, s in BLOG_ALIAS.items() if s in slugs and a not in slugs}
@@ -504,7 +544,8 @@ def localized_episode_redirects(eps, translations, orig_alts, base):
     return result
 
 
-def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None, *, episode_redirects=None, blog_redirects=None):
+def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None, *, episode_redirects=None, blog_redirects=None,
+                   live_blog_slugs=()):
     """Weiterleitungstabelle show/redirects.json (alte Adresse ohne "/" am Ende -> Ziel), die der Site-Worker liest. Eigene Funktion, damit
     tests/test_redirect_hops.py dieselbe Tabelle aus dem Datenstand bauen und jede alte Adresse durch den Worker schicken kann.
     Ketten werden am Ende auf einen Schritt gekuerzt (site_links.collapse). Rueckgabe: (Tabelle, Konflikte, gekuerzte Ketten, entfernte Eintraege)."""
@@ -532,8 +573,14 @@ def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None, *
             rd[f"/m365-fm-podcast/blog/{slug}"] = target
             rd["/m365-fm-podcast/blog"] = "/community/u/mirko-p/blog/"
     if bposts: rd["/show/blog"] = "/community/u/mirko-p/blog/"
-    for a, s in blog_aliases({p["slug"] for p in bposts}).items():   # verlinkter Slug des vollen Titels -> Beitrag mit "-"-Slug (BLOG_ALIAS)
+    blog_slugs = {p["slug"] for p in bposts}
+    for a, s in blog_aliases(blog_slugs).items():   # verlinkter Slug des vollen Titels -> Beitrag mit "-"-Slug (BLOG_ALIAS)
         for pre in ("/blog/", "/show/blog/", "/community/u/mirko-p/blog/"): rd[pre + a] = f"/community/u/mirko-p/blog/{s}/"
+    for old, slug in LINKED_ARTICLES.items():
+        if slug in blog_slugs or slug in live_blog_slugs:
+            rd.setdefault(f"/blog/{old}", f"/community/u/mirko-p/blog/{slug}/")
+    for slug in sorted(LINKED_EPISODES.intersection(e["slug"] for e in eps)):
+        rd.setdefault(f"/blog/{slug}", f"/show/episodes/{slug}/")
     # T12: umbenannte Folgen (data/slug_renames.json): alte Folgenadresse in allen Sprachen per 301 auf die neue (der Site-Worker
     # fragt die Tabelle fuer /show/episodes/... erst, wenn die Seite fehlt); die fruehere Podpage-Adresse /mirko-peters zeigt auf die Person
     _ren = (json.loads((D / "slug_renames.json").read_text("utf-8")).get("episodes") or {}) if (D / "slug_renames.json").exists() else {}
@@ -950,7 +997,8 @@ def build(g):
     pub("", NAME, plain(pod.get("description")) or NAME, hub, ld, seo=MP.show_home_meta(NAME, pod.get("description")))
     episode_redirects = localized_episode_redirects(eps, TRL, g.get("orig_alts") or {}, BASE)
     rd, clash, _chains, _dropped = redirect_table(eps, [sl for sl, _ in plist], guests, bposts, gmerge, baseids, LG,
-                                                  episode_redirects=episode_redirects, blog_redirects=blog_redirects)
+                                                  episode_redirects=episode_redirects, blog_redirects=blog_redirects,
+                                                  live_blog_slugs=g.get("live_blog_slugs", ()))
     print(f"Show: {len(episode_redirects)} Sprachfassungen per 301 zur vertonten Folge")
     if _chains or _dropped: print(f"Weiterleitungen: {len(_chains)} Ketten auf einen Schritt gekuerzt, {len(_dropped)} Eintraege im Kreis/auf sich selbst entfernt")
     write("show/redirects.json", json.dumps(rd))
