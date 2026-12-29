@@ -29,6 +29,32 @@ TABLE, CLASH, CHAINS, DROPPED = PP.redirect_table(*INPUTS, LG=LG, docs=Path(temp
 
 
 class CanonicalTest(unittest.TestCase):
+    def test_every_archived_article_address_ends_at_its_current_post(self):
+        from urllib.parse import urlsplit
+        posts = INPUTS[3]
+        self.assertGreater(len(posts), 2000)
+        for article in posts:
+            url = urlsplit(article["url"])
+            self.assertIn(url.hostname, (SL.WWW, "m365.fm"))
+            slug = article["slug"]
+            target = LBL.url_of("", LBL.DUPLICATE_POSTS.get(slug, slug))
+            for path in {url.path.rstrip("/"), "/blog/" + slug, "/show/blog/" + slug}:
+                self.assertEqual(TABLE.get(path), target, path)
+                self.assertEqual(SL.rule_target(path + "/index.html", TABLE), target, path)
+                self.assertFalse(SL.rule_target(target, TABLE))
+
+    def test_legacy_show_prefix_only_for_documented_blog_urls(self):
+        prefix = "/m365-fm-podcast/blog/"
+        self.assertEqual(SL.rule_target(prefix, TABLE), "/community/u/mirko-p/blog/")
+        for slug in ("microsoft-graph-http-status-codes-troubleshooting", "unmasking-the-latency-myth-local-process-vs-enterprise-http"):
+            self.assertEqual(SL.rule_target(prefix + slug + "/", TABLE), LBL.url_of("", slug))
+        self.assertFalse(SL.rule_target(prefix + "unknown/", TABLE))
+        self.assertEqual(SL.rule_target("/m365-fm-podcast/foo/", TABLE), "/show/episodes/foo/")
+        fake = [{"slug": "one", "url": "https://example.com" + prefix + "one/"},
+                {"slug": "two", "url": BASE + prefix + "three/"}]
+        table = PP.redirect_table([], [], [], fake, {}, set(), LG=("de",), docs=Path(tempfile.mkdtemp()))[0]
+        self.assertFalse(any(key.startswith(prefix) for key in table))
+
     def test_only_localized_copies_with_a_matching_published_dub(self):
         names = ["test-original", "foreign", "language", "params", "missing", "empty", "no-dub", "file"]
         translations = {"de": {s: [s] for s in names if s != "missing"}, "en": {"test-original": ["Title"]}}

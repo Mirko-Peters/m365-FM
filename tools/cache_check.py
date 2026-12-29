@@ -159,6 +159,15 @@ st, d = cf(f"/zones/{zone}/rulesets/phases/http_request_cache_settings/entrypoin
 rules = (d.get("result") or {}).get("rules") or []
 print(f"- Cache Rules: HTTP {st}, {len(rules)} Regeln" + ("" if st in (200, 404) else f" {err(d)}"))
 for r in rules: print(f"  - {r.get('description') or '-'}: `{r.get('expression', '')[:140]}` -> {json.dumps(r.get('action_parameters', {}))[:200]}")
+# Single Redirects können vor dem Worker bereits von m365.fm auf www.m365.fm
+# antworten. Im öffentlichen Bericht nur Anzahlen, nie Regeltexte oder IDs.
+st, d = cf(f"/zones/{zone}/rulesets/phases/http_request_dynamic_redirect/entrypoint")
+if st == 200:
+    active = [r for r in (d.get("result") or {}).get("rules", []) if r.get("enabled", True) and r.get("action") == "redirect"]
+    apex = [r for r in active if '"m365.fm"' in (r.get("expression") or "") and "www.m365.fm" in json.dumps(r.get("action_parameters"))]
+    print(f"- Single Redirects: HTTP 200, {len(active)} aktiv, davon {len(apex)} mit m365.fm und Ziel www.m365.fm")
+else:
+    print(f"- Single Redirects: HTTP {st}, " + ("kein Regelsatz" if st == 404 else "nicht lesbar"))
 st, d = cf(f"/zones/{zone}/pagerules")
 pr = d.get("result") or []
 print(f"- Page Rules: HTTP {st}, {len(pr)} Regeln" + ("" if st == 200 else f" {err(d)}"))
