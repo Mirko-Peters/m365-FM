@@ -2,7 +2,6 @@
    and the same hybrid /api/search endpoint. Preview requests never increment analytics. */
 const C = /*CONFIG*/{};
 const keys = ["type", "entity", "lang", "year"];
-const patterns = { type: /^[a-z_]{1,30}$/, entity: /^[a-z0-9-]{1,100}$/, lang: /^[a-z]{2}$/, year: /^\d{4}$/ };
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -15,13 +14,7 @@ function button(cls, text, run) {
   node.addEventListener("click", run);
   return node;
 }
-function name(key, value) {
-  const names = { type: C.types, lang: C.langs, entity: C.topics };
-  const labels = names[key];
-  if (labels && Object.hasOwn(labels, value)) return labels[value];
-  return key === "entity" ? value.replace(/-/g, " ").replace(/\b\w/g, x => x.toUpperCase()) : value;
-}
-function result(row, origin) {
+function result(row, origin, name) {
   if (!row?.title || typeof row.url !== "string" || !row.url) return null;
   let url;
   try { url = new URL(row.url, origin); } catch { return null; }
@@ -111,76 +104,45 @@ export async function mount(link, home, api) {
   const message = el("h2");
   message.setAttribute("aria-live", "polite");
   message.setAttribute("aria-atomic", "true");
-  const reset = button("find-reset", C.clear, () => {
-    for (const select of Object.values(selects)) select.value = "";
-    input.focus({ preventScroll: true });
-    update(0);
-  });
+  const rail = el("div", "filter-rail");
+  rail.hidden = true;
+  const results = el("div", "find-column");
+  const active = el("div", "filter-active");
   const list = el("div", "find-list");
   const all = el("a", "find-all", C.view);
-  status.append(message, reset, all);
-  panel.append(status, list);
+  status.append(message, all);
+  results.append(status, active, list);
+  panel.append(rail, results);
   input.setAttribute("aria-controls", panel.id);
 
   let timer, controller, seq = 0, composing = false, counted = "";
-  const selects = {};
-  const defaults = {
-    type: Object.keys(C.types), lang: Object.keys(C.langs), entity: Object.keys(C.topics), year: C.years,
-  };
-  for (const key of keys) {
-    const select = selects[key] = form.elements.namedItem(key);
-    select.addEventListener("change", () => update(0));
-  }
-  function options(counts) {
-    for (const key of keys) {
-      const select = selects[key], current = select.value;
-      const data = counts?.[key];
-      const choices = data ? Object.keys(data).filter(v => patterns[key].test(v) && data[v] > 0)
-        .sort((a, b) => key === "year" ? b.localeCompare(a) : data[b] - data[a]) : [...defaults[key]];
-      if (current && !choices.includes(current)) choices.unshift(current);
-      select.replaceChildren(new Option(C.h[key], ""));
-      for (const value of choices) {
-        const n = data?.[value];
-        const suffix = Number.isInteger(n) ? " (" + n.toLocaleString(C.lang) + ")" : "";
-        select.add(new Option(name(key, value) + suffix, value));
-      }
-      select.disabled = !choices.length;
-      select.value = current;
-      select.title = C.h[key] + (current ? " · " + name(key, current) : "");
-    }
-  }
+  const filters = createSearchFilters(C, form, panel, (_, hint) => update(0, hint));
   function cancel() {
     seq++;
     clearTimeout(timer);
     controller?.abort();
     controller = null;
   }
-  function update(delay = 320) {
+  function update(delay = 320, hint = "") {
     cancel();
     const id = seq;
     const dest = new URL(page);
     const q = input.value.trim().slice(0, 100);
     dest.search = "";
     dest.searchParams.set("q", q);
-    let active = false;
-    for (const [key, select] of Object.entries(selects)) {
-      select.parentElement.toggleAttribute("data-active", !!select.value);
-      if (select.value) {
-        active = true;
-        dest.searchParams.set(key, select.value);
-      }
-    }
-    reset.hidden = !active;
+    const selected = filters.values();
+    for (const [k, v] of Object.entries(selected)) dest.searchParams.set(k, v);
     const short = Array.from(q).length < 2;
     all.hidden = true;
-    panel.hidden = short && !active;
+    panel.hidden = short && !Object.keys(selected).length;
     list.replaceChildren();
     list.setAttribute("aria-busy", String(!short));
-    message.textContent = short ? "" : C.busy;
+    message.textContent = short ? "" : hint || C.busy;
     if (short) {
-      options();
+      filters.reset();
       return;
     }
+    filters.pending();
     all.href = dest.href;
     const params = dest.searchParams;
     params.set("pref", C.lang);
@@ -197,7 +159,7 @@ export async function mount(link, home, api) {
         const data = await response.json();
         if (id !== seq) return;
         if (!Array.isArray(data.results) || !Number.isInteger(data.total)) throw new Error("results");
-        const hits = data.results.slice(0, 5).map(row => result(row, page.origin)).filter(Boolean);
+        const hits = data.results.slice(0, 5).map(row => result(row, page.origin, filters.name)).filter(Boolean);
         // Opening a result confirms the search. Keystrokes, filter changes and
         // previews never increment demand. The full page counts its own visits.
         function confirm(event) {
@@ -213,12 +175,14 @@ export async function mount(link, home, api) {
           hit.addEventListener("click", confirm);
           hit.addEventListener("auxclick", confirm);
         }
-        options(data.facets || {});
-        message.textContent = hits.length ? C.count.replace("{n}", data.total.toLocaleString(C.lang)) : C.none;
+        filters.render(data);
+        message.textContent = hits.length || Object.keys(selected).length ? filters.count(data.total, data.unfilteredTotal) : C.none;
+        if (!hits.length && Object.keys(selected).length) hits.push(el("p", "find-empty", C.none));
         list.replaceChildren(...hits);
-        all.hidden = !hits.length;
+        all.hidden = !data.total;
       } catch {
         if (id !== seq) return;
+        filters.reset();
         message.textContent = C.err;
         list.replaceChildren(button("find-retry", "↻ " + C.submit, () => {
           input.focus({ preventScroll: true });
@@ -237,6 +201,7 @@ export async function mount(link, home, api) {
     if (strip.hidden) {
       cancel();
       panel.hidden = true;
+      filters.reset();
       link.focus();
     } else {
       input.focus();
@@ -251,6 +216,7 @@ export async function mount(link, home, api) {
       else {
         cancel();
         panel.hidden = true;
+        filters.reset();
         input.focus();
       }
       return;
@@ -274,7 +240,7 @@ export async function mount(link, home, api) {
   form.addEventListener("submit", cancel);
   (strip || form).addEventListener("keydown", navigate);
   panel.addEventListener("keydown", navigate);
-  if (strip) options();
-  else if (input.value || Object.values(selects).some(select => select.value)) update();
+  filters.reset();
+  if (!strip && (input.value || Object.keys(filters.values()).length)) update();
   return { toggle };
 }

@@ -174,6 +174,9 @@ test("web facets narrow one bounded set, count translations once per option and 
   }
   const filters = {};
   let data = await search();
+  const initial = data.total;
+  assert.equal(data.unfilteredTotal, initial);
+  assert.deepEqual(data.withoutFacet, {});
   assert.equal(data.facets.entity.teams, data.total);
   assert.equal(data.facets.entity.remote, 1);
   assert.equal(data.facets.year["2026"], 1);
@@ -183,6 +186,8 @@ test("web facets narrow one bounded set, count translations once per option and 
     filters[k] = v;
     data = await search(filters);
     assert.ok(data.total <= prev.total);
+    assert.equal(data.unfilteredTotal, initial);
+    assert.equal(data.withoutFacet[k], prev.total, k + " predicts the count after removing this filter");
     assert.equal(data.total, prev.facets[k][v], k + " predicts the next result count");
     assert.equal(data.total, data.facets[k][v]);
   }
@@ -195,6 +200,18 @@ test("web facets narrow one bounded set, count translations once per option and 
   const lexical = await search();
   assert.equal(lexical.facets.entity.remote, undefined);
   assert.equal((await search({ lang: "en" })).total, lexical.facets.lang.en);
-  assert.equal((await search(filters)).total, 0);
+  const empty = await search(filters);
+  assert.equal(empty.total, 0);
+  assert.equal(empty.unfilteredTotal, lexical.total);
+  assert.ok(empty.withoutFacet.year > 0);
+  for (const k of Object.keys(filters)) {
+    const remaining = { ...filters };
+    delete remaining[k];
+    assert.equal(empty.withoutFacet[k], (await search(remaining)).total);
+  }
+  const punctuation = await search(filters, "...");
+  assert.equal(punctuation.unfilteredTotal, 0);
+  assert.deepEqual(punctuation.withoutFacet, { type: 0, lang: 0, year: 0, entity: 0 });
+  assert.equal((await search({ faceted: "0" })).unfilteredTotal, undefined);
   assert.equal((await search({}, "AI")).total, 1);
 });

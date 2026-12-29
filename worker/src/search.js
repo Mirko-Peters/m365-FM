@@ -744,12 +744,18 @@ function countEntityFacet(rows) {
 function webFacets(ranked, filters) {
   const counts = { type: new Map(), lang: new Map(), entity: new Map(), year: new Map() };
   const scopes = Object.keys(counts).map(key => [key, filtersForFacet(filters, key)]);
+  // Adding the option counts would count multilingual or multi-topic articles
+  // twice and lose undated ones. Carry distinct paths in the same pass instead.
+  const all = new Set();
+  const without = new Map(scopes.filter(([key]) => filters[key]).map(([key]) => [key, new Set()]));
   const matches = [];
   for (const row of ranked) {
     if (matchesFilters(row, filters)) matches.push(row);
     const path = resultPath(row);
+    all.add(path);
     for (const [key, others] of scopes) {
       if (!matchesFilters(row, others)) continue;
+      without.get(key)?.add(path);
       const values = key === "entity" ? (row.entities || "").split(",")
         : [key === "year" ? row.date?.slice(0, 4) : row[key]];
       for (const value of values) {
@@ -768,7 +774,8 @@ function webFacets(ranked, filters) {
     }
     facets[key] = Object.fromEntries(pairs);
   }
-  return { matches, facets };
+  const withoutFacet = Object.fromEntries([...without].map(([key, paths]) => [key, paths.size]));
+  return { matches, facets, totals: { unfilteredTotal: all.size, withoutFacet } };
 }
 
 // ctx (nur die Suche der Website, nicht MCP): zaehlt den Begriff anonym nach der Antwort (search_demand.js countSearch, Issue #156), aber nur mit c=1:
@@ -827,7 +834,8 @@ export async function handleSearch(env, request, url, J, ctx) {
   if (!(await searchAllowed(env, ipHash))) return J({ error: "rate_limit" }, 429);
   const normalizedQuery = normalizeSearchText(q);
   if (!/[\p{L}\p{N}]/u.test(q) || !normalizedQuery) {
-    return J({ q, total: 0, page, results: [], facets: { type: {}, lang: {}, entity: {}, year: {} } }, 200, { "cache-control": "public, max-age=300" });
+    const empty = webFacets([], filters);
+    return J({ q, total: 0, page, results: [], facets: empty.facets, ...(faceted && empty.totals) }, 200, { "cache-control": "public, max-age=300" });
   }
 
   const tokenizer = await ensureSearchFts(env.DB);
@@ -857,6 +865,7 @@ export async function handleSearch(env, request, url, J, ctx) {
     .map(({ url, title, summary, type, lang, date, image }) => ({ url, title, summary, type, lang, date, image, ...(pref && lang !== pref ? { other_lang: true } : {}) }));
   const body = {
     q, total: resultRows.length, page,
+    ...(web && web.totals),
     results,
     facets: web ? web.facets : {
       type: countFacet(rowsFor("type"), "type", "type"),

@@ -210,17 +210,6 @@ OTHER_LANG = {
 }
 FILTER_LABELS = dict(en="Filters", de="Filter", fr="Filtres", es="Filtros", it="Filtri", nl="Filters", pt="Filtros",
                      pl="Filtry", id="Filter", ru="Фильтры", uk="Фільтри", ar="عوامل التصفية", he="מסננים", ja="絞り込み", ko="필터")
-CSS = (".srch-f{display:flex;gap:8px;margin:12px 0 18px}.srch-f input{flex:1;min-width:0;font:inherit;color:inherit;background:var(--card);border:1px solid var(--mut);border-radius:8px;padding:.65em}"
-       ".srch{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}.srch-panel summary{cursor:pointer;min-height:44px;font-weight:600;line-height:44px}"
-       ".srch-active{display:flex;flex-wrap:wrap;gap:6px}.srch-active button{font:inherit;font-size:.95rem;background:var(--card);border:1px solid var(--bd);color:var(--ac);border-radius:20px;padding:0 12px;min-height:44px;cursor:pointer}"
-       ".srch-panel[hidden]+div{grid-column:1/-1}.srch-r li a{font-size:1.2rem;line-height:1.35}.srch-r li{overflow-wrap:anywhere}.srch-r[aria-busy=true]{opacity:.7}.srch .srch-c{margin-top:0}"
-       "@media(max-width:760px){.srch{grid-template-columns:minmax(0,1fr);gap:8px}.srch-panel{border-bottom:1px solid var(--bd)}.srch .srch-fa button{min-height:44px;align-items:center}.srch-f{margin-bottom:4px}}"
-       ".srch-fa h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px;color:var(--mut,#667)}"
-       ".srch-fa button{display:flex;justify-content:space-between;width:100%;gap:8px;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:3px 0;cursor:pointer}"
-       ".srch-fa button[aria-pressed=true]{font-weight:700;color:var(--ac,#2b4bee)}.srch-fa button span{color:var(--mut,#667);font-variant-numeric:tabular-nums}"
-       ".srch-r ol{list-style:none;padding:0;margin:0}.srch-r li{padding:12px 0;border-bottom:1px solid var(--line,#e4e6ee)}.srch-r a{font-weight:600}"
-       ".srch-r .m{font-size:.82rem;color:var(--mut,#667);margin:2px 0}.srch-r p{margin:4px 0 0}.srch-c{font-size:.9rem;color:var(--mut,#667)}"
-       ".srch-r li{display:flow-root}.srch-r .result-pic{float:inline-start;margin:4px 0 8px;margin-inline-end:16px;width:min(30%,160px);height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--sky2);border-radius:8px}")
 
 
 def ui(lang):
@@ -273,9 +262,33 @@ def trend_links(base, lang, posts=()):
             + row("top", top, tips, samples) + '</div>')
 
 
+# Number of matches after filtering and the original size of the result set.
+_FILTER_UI = {
+    "de": ("{n} von {total} Treffern", "{n} weitere", "Weniger"),
+    "en": ("{n} of {total} results", "{n} more", "Less"),
+    "fr": ("{n} résultats sur {total}", "Plus ({n})", "Moins"),
+    "es": ("{n} de {total} resultados", "Más ({n})", "Menos"),
+    "it": ("{n} risultati su {total}", "Altro ({n})", "Meno"),
+    "nl": ("{n} van {total} resultaten", "Meer ({n})", "Minder"),
+    "pt": ("{n} de {total} resultados", "Mais ({n})", "Menos"),
+    "pl": ("Wyniki {n} z {total}", "Więcej ({n})", "Mniej"),
+    "id": ("{n} dari {total} hasil", "Lainnya ({n})", "Ringkas"),
+    "ru": ("Найдено {n} из {total}", "Ещё ({n})", "Свернуть"),
+    "uk": ("Знайдено {n} із {total}", "Більше ({n})", "Згорнути"),
+    "ar": ("{n} من أصل {total} نتيجة", "المزيد ({n})", "أقل"),
+    "he": ("{n} מתוך {total} תוצאות", "עוד ({n})", "פחות"),
+    "ja": ("全{total}件中{n}件", "もっと見る ({n})", "閉じる"),
+    "ko": ("전체 {total}개 중 {n}개", "더 보기 ({n})", "접기"),
+}
+
+
 def search_config(lang, lang_names):
+    import site_portal as portal
     t = ui(lang)
+    narrowed, expand, fewer = _FILTER_UI[lang]
     return {"lang": lang, "count": t[3], "none": t[4], "err": t[11], "more": t[10], "clear": t[12], "all": t[9],
+            "narrowed": narrowed, "expand": expand, "fewer": fewer, "filters": FILTER_LABELS[lang],
+            "topics": dict(portal.TOPICS), "years": list(facet_choices(lang, lang_names)["year"]), "busy": _FINDER[lang][2],
             "h": {"type": t[5], "lang": t[6], "entity": t[7], "year": t[8]}, "types": dict(zip(TYPES, t[13])), "langs": lang_names,
             "other": OTHER_LANG.get(lang, OTHER_LANG["en"])}
 
@@ -310,7 +323,7 @@ def facet_choices(lang, lang_names):
 def facet_controls(lang, lang_names=None):
     """Native GET controls on the home page work even before scripts have loaded."""
     lang_names = lang_names or {key: key.upper() for key in UI}
-    labels = search_config(lang, lang_names)["h"]
+    labels = dict(zip(("type", "lang", "entity", "year"), ui(lang)[5:9]))
     fields = []
     for key, choices in facet_choices(lang, lang_names).items():
         label = _h.escape(labels[key])
@@ -324,14 +337,15 @@ def write_finder_assets(lang_names):
     """One cacheable, on-demand module per locale. No translations repeated in the page HTML."""
     import site_assets as assets
     import site_portal as portal
-    code = (assets.SRC / "finder.js").read_text("utf-8")
+    # Keep the header lazy-loaded in one module. The full search page uses the
+    # same filter controller as a deferred script before search.js.
+    code = (assets.SRC / "search_filters.js").read_text("utf-8") + "\n" + (assets.SRC / "finder.js").read_text("utf-8")
     css = assets.path("finder.css")
     for lang in lang_names:
         t, home = ui(lang), portal.UI[lang]
-        close, view, busy = _FINDER[lang]
+        close, view, _ = _FINDER[lang]
         cfg = dict(search_config(lang, lang_names), css=css, title=t[0], submit=t[2],
-                   prompt=home["prompt"], topics=dict(portal.TOPICS), years=list(facet_choices(lang, lang_names)["year"]),
-                   filters=FILTER_LABELS[lang], close=close, view=view, busy=busy)
+                   prompt=home["prompt"], close=close, view=view)
         assets.put(f"finder-{lang}.js", code.replace("/*CONFIG*/{}", json.dumps(cfg, ensure_ascii=False, separators=(",", ":"))))
 
 
@@ -339,12 +353,14 @@ def page_body(lang, api, base, lang_names, posts=()):
     import site_assets
     t = ui(lang)
     data = dict(search_config(lang, lang_names), api=api)
-    return (f'<style>{CSS}</style><h1>{_h.escape(t[0])}</h1>'
+    return (f'<link rel="stylesheet" href="{base}{site_assets.path("finder.css")}"><h1>{_h.escape(t[0])}</h1>'
             f'<form class="srch-f" role="search" method="get"><label class="sr-only" for="srch-q">{_h.escape(t[0])}</label>'
-            f'<input id="srch-q" type="search" name="q" dir="auto" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" enterkeyhint="search">'
-            f'<button class="btn main" type="submit">{_h.escape(t[2])}</button></form>'
+            f'<input id="srch-q" type="search" name="q" dir="auto" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" enterkeyhint="search" aria-controls="srch">'
+            f'<button class="btn main" type="submit">{_h.escape(t[2])}</button>{facet_controls(lang, lang_names)}</form>'
             f'<div class="srch" id="srch" data-cfg="{_h.escape(json.dumps(data, ensure_ascii=False))}">'
-            f'<details class="srch-panel" hidden><summary>{FILTER_LABELS.get(lang, "Filters")}</summary><div class="srch-fa"></div></details>'
-            f'<div><div class="srch-active"></div><div class="srch-r" aria-live="polite"></div></div></div>'
+            f'<div class="srch-panel filter-rail" hidden></div>'
+            f'<div class="srch-r"><div class="find-meta"><h2 class="srch-c" aria-live="polite" aria-atomic="true"></h2></div>'
+            f'<div class="srch-active filter-active"></div><div class="srch-items"></div></div></div>'
             f'{trend_links(base, lang, posts)}'
+            f'<script defer src="{base}{site_assets.path("search_filters.js")}"></script>'
             f'<script defer src="{base}{site_assets.path("search.js")}"></script>')
