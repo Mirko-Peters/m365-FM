@@ -110,7 +110,7 @@ class PublishTest(unittest.TestCase):
         import site_blog
         rows = [dict(id=n, handle="mirko-p", slug=f"p{n}", lang="en", published=n,
                      has_html=True, topics=["source"]) for n in range(1, 5)]
-        previous = [dict(p, topics=[f"scored-{p['id']}"]) for p in rows]
+        previous = [dict(p, topics=[f"scored-{p['id']}"], post_thumb=f"https://img.m365.fm/i/{p['id']}.webp") for p in rows]
         previous.append(dict(previous[0], lang="de", topics=["de"]))
         edit = pub.Edition(self.state, dict(self.base, posts=previous))
         edit.changed = {k: set() for k in ("packages", "translations", "lblog-edits", "blog")}
@@ -122,6 +122,8 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(http.call_args.args[0], "https://example.test/api/blog/html?ids=3,4")
         self.assertEqual([p["topics"] for p in posts], [["scored-1"], ["scored-2"], ["source"], ["source"]])
         self.assertEqual([p.get("html") for p in posts], [None, None, "<p>3</p>", "<p>4</p>"])
+        self.assertEqual([p.get("post_thumb") for p in posts],
+                         ["https://img.m365.fm/i/1.webp", "https://img.m365.fm/i/2.webp", None, None])
         self.assertEqual(rows[0]["topics"], ["source"])
 
     def test_cards_share_the_public_visibility_window_with_their_articles(self):
@@ -136,11 +138,15 @@ class PublishTest(unittest.TestCase):
         img = "https://img.m365.fm/og/de/article.png"
         body = f'<meta property="og:image" content="{img}"><script>{{"image":"{img}"}}</script>'
         html.write_text(body)
+        hub = "de/hub-0123456789abcdef-blog-1.json"
+        (self.root / hub).write_text(json.dumps({"cards": [f'<img class="hub-pic" src="{img}">']}))
+        edit.writes[hub] = "home:de"
         edit.state["sitemap"] = [*state["sitemap"], [url, "2026-12-28", None]]
         edit.writes[rel] = "article:publisher/article"
         edit.share_cards([item, private], [self.root])
         self.assertEqual(edit.cards, {item["path"]: item})
         self.assertEqual(html.read_text().count("https://img.m365.fm/release-share/de/article.png"), 2)
+        self.assertIn('src="https://img.m365.fm/release-share/de/article.png"', json.loads((self.root / hub).read_text())["cards"][0])
         again = pub.Edition(self.state, edit.state)
         again.state.update(edit.state)
         again.writes[rel] = "article:publisher/article"

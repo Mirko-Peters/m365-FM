@@ -10,7 +10,7 @@ from site_i18n import pfx
 import site_search
 
 UI = json.loads((Path(__file__).parent / "data/home_i18n.json").read_text("utf-8"))
-ART = ("find-guide", "guide-row", "feed-row", "audio-row", "event-row", "video-row")
+ART = ("find-guide",)
 
 
 def publication_date(value, lang):
@@ -94,15 +94,14 @@ def collection(base, lang, title, description, posts):
     return page
 
 
-def intro(base, lang, posts):
+def intro(base, lang, posts, lang_names=None):
     t = UI[lang]
     home = base + pfx(lang) + "/"
     search = site_search.ui(lang)[2]
     title = esc(t["help"]).replace("Microsoft 365", '<em dir="ltr">Microsoft 365</em>')
-    chips, links = [], []
+    links = []
     for kind, term, shape, target, article in solution_targets(base, lang, posts):
         query = home + "search/?" + urlencode({"q": term})
-        chips.append(f'<a href="{query}"><bdi>{term}</bdi></a>')
         foreign = target and target != lang
         url = article or query
         code = '<bdi>AADSTS53003</bdi><br>' if kind == "blocked" else ""
@@ -112,11 +111,12 @@ def intro(base, lang, posts):
                      f'<strong>{code}{esc(t[kind])}{note}</strong><i aria-hidden="true">→</i></a>')
     return f"""<section class="help"><div class="wrap"><div class="help-content">
 <h1>{title}</h1>
-<form role="search" method="get" action="{home}search/">
+<form role="search" method="get" action="{home}search/" class="help-search"><div class="help-input">
 <label for="help-q" class="sr-only">{esc(t["prompt"])}</label>{icon(SEARCH)}
-<input type="search" id="help-q" name="q" dir="auto" placeholder="{esc(t["prompt"])}" required minlength="2" maxlength="100" enterkeyhint="search">
-<button aria-label="{esc(search)}" type="submit"><span>{esc(search)}</span>{icon(SEARCH)}</button></form>
-<div class="often"><strong>{esc(t["common"])}</strong>{"".join(chips)}</div></div>
+<input type="search" id="help-q" name="q" dir="auto" placeholder="{esc(t["prompt"])}" required minlength="2" maxlength="100" enterkeyhint="search" autocomplete="off">
+<button aria-label="{esc(search)}" type="submit"><span>{esc(search)}</span>{icon(SEARCH)}</button></div>
+{site_search.facet_controls(lang, lang_names)}</form>
+{site_search.trend_links(base, lang, posts)}</div>
 <div class="help-art" aria-hidden="true"></div></div></section>
 <section class="wrap solutions"><h2>{esc(t["solutions"])}</h2><div class="solve">{"".join(links)}</div></section>"""
 
@@ -126,6 +126,15 @@ def topic_links(base, lang):
     from site_learn import ENTS
     link = url_in(base, lang)
     return "".join(f'<a class="chip" href="{esc(link(key))}">{esc(label)}</a>' for key, label in TOPICS if key in ENTS)
+
+
+def topic_section(base, lang):
+    """Keep canonical topic destinations reachable even without search JavaScript."""
+    links = topic_links(base, lang)
+    if not links:
+        return ""
+    return (f'<section class="topic-links"><h2>{esc(UI[lang]["sec_topics"])}</h2>'
+            f'<div class="chips">{links}</div></section>')
 
 
 def news(base, lang, content):
@@ -138,7 +147,7 @@ def news(base, lang, content):
 def community(base, lang, n_langs, youtube):
     t = UI[lang]
     home = base + pfx(lang)
-    return (f'<section><h2>{esc(t["sec_topics"])}</h2><div class="chips">{topic_links(base, lang)}</div></section>'
+    return (topic_section(base, lang) +
             f'<section><h2>{esc(t["h1a"])} <em>{esc(t["h1b"])}</em></h2><p>{esc(t["lede"].format(n=n_langs))}</p>'
             f'<div class="btns"><a class="btn main" href="{home}/community/">{esc(t["join"])}</a>'
             f'<a class="btn" href="#languages">{esc(t["choose"])}</a>'

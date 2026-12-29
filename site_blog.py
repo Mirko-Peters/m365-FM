@@ -14,6 +14,7 @@ import site_entmatch as EM   # JSON-LD mentions der Kontext-Links
 import site_topic_crumbs as TC   # zweite BreadcrumbList nach dem Hauptthema (M365.FM > Oberbegriffe > Thema > Beitrag)
 import site_sponsorships as SPM   # T37 Sponsor: Kennzeichnung bezahlter Beitraege (data/sponsorships.json)
 import site_img_dims as IMG
+import site_post_media as POST_MEDIA
 import site_pillars as PIL   # Kasten "Teil des Lernpfads" unter zugeordneten Beitraegen (nur en/de)
 import site_infographics as IG   # Kopfbild, Infografiken und og:image je Beitrag (nur mit Freigabe data/infographics_live.json)
 import site_listen as LST   # Anhoeren-Karten (Stoerer) in den Beitraegen
@@ -64,13 +65,15 @@ def fetch_posts(api, selected=None):
         # A full build scores imported articles from their HTML. The API only
         # carries the original tags. Retain the published ranking when that
         # HTML is deliberately omitted, so unrelated cards stay identical.
-        ranked = {(p["lang"], p["handle"], p["slug"]): p["topics"] for p in selected.old["posts"]
-                  if "topics" in p and not p.get("legacy")}
+        ranked = {(p["lang"], p["handle"], p["slug"]): p for p in selected.old["posts"] if not p.get("legacy")}
         for p in items:
             if p.get("has_html") and not selected.needs("blog", p["handle"] + "/" + p["slug"]):
                 key = (p["lang"], p["handle"], p["slug"])
-                if key in ranked:
-                    p["topics"] = list(ranked[key] or [])
+                old = ranked.get(key, {})
+                if "topics" in old:
+                    p["topics"] = list(old["topics"] or [])
+                if old.get("post_thumb"):
+                    p["post_thumb"] = old["post_thumb"]
     if any(p.get("has_html") for p in items):   # uebernommene Beitraege: HTML seitenweise nachladen
         html = {}
         wanted = list(dict.fromkeys(p["id"] for p in items if p.get("has_html") and
@@ -314,10 +317,10 @@ def build(g, posts, people, api):
             if p.get("html") and (p["slug"], p["handle"]) in tr_langs:   # hreflang nur zwischen indexierbaren Fassungen (Original + freigegebene Sprachen)
                 _alt = {"en": f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/", **{l: f"{BASE}{pfx(l)}/community/u/{p['handle']}/blog/{p['slug']}/" for l in tr_langs[(p["slug"], p["handle"])]}}
                 if noidx or len(_alt) < 2: _alt = None
-            _og = f"{BASE}/community/u/{p['handle']}/blog/{p['slug']}/" if p.get("tr_of") else None   # Sprachfassungen teilen das Teilen-Bild des Originals (sonst Tausende neue Bilder)
+            _og = BASE + POST_MEDIA.share_origin(p) if p.get("tr_of") else None
             curated = GUIDES.entry(p)
-            if curated:
-                _og = None  # Give each editorial language its own share title.
+            if _og == u:
+                _og = None  # Render the localized share card instead of borrowing the original.
             page_title = p["title"] if curated else f'{p["title"]} – {a["name"]} | M365.FM'
             description = p.get("summary") or ""
             if curated:

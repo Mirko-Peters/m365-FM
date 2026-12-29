@@ -73,9 +73,16 @@ test("Zaehlung: ueber den echten Worker-Einstieg in waitUntil, die Antwort warte
   globalThis.caches = { default: { match: async (k) => store.get(String(k)), put: async (k, v) => { store.set(String(k), v); } } };
   try {
     const pending = [], ctx = { waitUntil: (p) => pending.push(p) };
-    const get = (qs, ip = "198.51.100.1") => worker.fetch(new Request(`https://api-dub.m365.fm/api/search?${qs}`, { headers: { "cf-connecting-ip": ip } }), env, ctx);
+    const get = (qs, ip = "198.51.100.1", headers = {}) => worker.fetch(new Request(`https://api-dub.m365.fm/api/search?${qs}`, {
+      headers: { "cf-connecting-ip": ip, "user-agent": "Mozilla/5.0", ...headers },
+    }), env, ctx);
     await get("q=copilot+stu&pref=de"); await get("q=copilot+studi&pref=de&page=1");
     assert.equal(pending.length, 0, "ohne c=1 (Zwischenstaende beim Tippen) wird nichts gezaehlt");
+    for (const headers of [{ "user-agent": "Googlebot/2.1" }, { "user-agent": "bingbot/2.0" }, { "sec-purpose": "prefetch" }]) {
+      const bot = await get("q=Copilot+Studio&pref=de&faceted=1&c=1", undefined, headers);
+      assert.equal((await bot.json()).total, 1);
+      assert.equal(pending.length, 0, "Crawler und Vorabrufe beeinflussen keine Suchlisten");
+    }
     const r = await get("q=Copilot+Studio&pref=de&c=1");
     assert.equal(r.status, 200);
     assert.equal(pending.length, 1, "Zaehlung als waitUntil angemeldet");
@@ -258,7 +265,12 @@ test("Rechte: Auswertung nur fuer Editoren und Admin (Route und MCP), Inhaltslue
   assert.equal(JSON.parse((await call("search_report", {})).result.content[0].text).error, "token_required");
   const gaps = JSON.parse((await call("search_content_gaps", { lang: "de" })).result.content[0].text);
   assert.deepEqual(gaps.gaps, [{ q: "copilot", searches: 8, days: 2 }], "oeffentlich, wie GET /api/search/gaps");
+  addQ(raw, day(), "de", "nicht freigegeben", 50);
+  addQ(raw, day(1), "de", "nicht freigegeben", 50);
+  const trends = JSON.parse((await call("search_trends", {})).result.content[0].text);
+  assert.deepEqual(trends, { latest: ["copilot"], top: ["copilot"] }, "nur öffentliche Themen-IDs, keine Eingaben oder Zähler");
   const listed = (await mcp({ jsonrpc: "2.0", id: 2, method: "tools/list" })).result.tools.map((t) => t.name);
+  assert.ok(listed.includes("search_trends"));
   assert.ok(listed.includes("search_content_gaps") && !listed.includes("search_report"), "Auswertung nur fuer die Redaktion sichtbar");
   raw.close();
 });

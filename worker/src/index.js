@@ -33,7 +33,8 @@ import { importQuotesFromSite, handleQuotes } from "./quotes.js";
 import { importEpisodeUrls } from "./episode_urls.js";
 import { importEpisodes, importTranslations, handleRegister } from "./register.js";
 import { importSearchIndex, syncSearchVectors, handleSearch } from "./search.js";
-import { handleSearchDemand, classifySearches, aggregateDemand, purgeSearchStats, deleteUserSearchDemand } from "./search_demand.js";
+import { handleSearchDemand, classifySearches, aggregateDemand, purgeSearchStats, deleteUserSearchDemand, demandMin } from "./search_demand.js";
+import { handleSearchTrends } from "./search_trends.js";
 import { entityMap, tickEnv } from "./entities.js";
 import { track } from "./track.js";   // Cron-Protokoll (cron_runs), D1-Messung je Aufgabe
 import { createTaskQueue } from "./cronqueue.js";
@@ -442,6 +443,7 @@ async function api(env, request, url, path, asUser, ctx) {
     await ensureDirectoryCols(db);
     return (await handleDirectory(env, request, url, J)) || J({ error: "not_found" }, 404);
   }
+  if (path === "/api/search/trends") return handleSearchTrends(db, request, demandMin(env), J);
   if (path === "/api/search") return handleSearch(env, request, url, J, asUser === undefined ? ctx : undefined);   // nur Suchen der Website zaehlen (#156), keine MCP-Aufrufe
   if (path === "/api/search/report" || path === "/api/search/gaps" || path === "/api/search/demand-export") return await handleSearchDemand(env, request, url, path, user, J);   // #156
   if (path === "/api/providers") return J({ providers: Object.keys(PROVIDERS).filter((k) => PROVIDERS[k].id(env) && PROVIDERS[k].secret(env)) }, 200, { "cache-control": "public, max-age=300" });

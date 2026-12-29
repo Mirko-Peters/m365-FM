@@ -616,7 +616,7 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
 <body>
 {ext_links(body)}
 {a11y_tags(lang)}
-<script defer src="{BASE}{SA.path("page.js")}"></script>
+<script defer src="{BASE}{SA.path("page.js")}" data-finder="{SA.path('finder-' + (lang if lang in LANGS else 'en') + '.js')}" data-api="{esc(COMMUNITY_API)}"></script>
 <script defer src="{BASE}{SA.path("attend.js")}"></script>
 <script defer src="{BASE}{SA.path("fx.js")}"></script>
 {('<script defer src="' + BASE + SA.path("viz.js") + '"></script>') if 'class="viz"' in body else ""}{('<script defer src="' + BASE + SA.path("learnprogress.js") + '"></script>') if ' data-lpx="' in body else ""}
@@ -1153,6 +1153,9 @@ def build(edition=None):
         from site_i18n import write_ui_js
         write_ui_js(OUT)
     SA.setup([OUT, ROOT / "r2out"])   # gehashte Skripte und Stylesheet (site_assets) ab hier in docs/ und r2out/
+    import site_search as SRCH
+    _ln = {"en": "English", **{x: LANGS[x][0] for x in LANGS}}
+    SRCH.write_finder_assets(_ln)
 
     # veröffentlichte Folgen je Sprache sammeln
     items = {}  # (vid, lang) -> dict
@@ -1564,9 +1567,9 @@ def build(edition=None):
                "publisher": {"@id": f"{BASE}/#org"}, "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}},
               PORTAL.collection(BASE, l, bare_title(title), d, _posts), faq_ld(l), person_ld(), org_ld()]
         hub = HUB.hub(globals_ctx, l, BASE, COMMUNITY_API, newest, thumb_html, posts=_posts,
-                      episodes=HUB.show_items(BASE, l, ORIG_ALTS), episode_langs=_episode_langs)
+                      episodes=HUB.show_items(BASE, l, ORIG_ALTS, with_images=True), episode_langs=_episode_langs)
         body = f"""{header(l, lang_switch(l, alts_home, active))}
-<main class="portal">{PORTAL.intro(BASE, l, _posts)}{PORTAL.news(BASE, l, hub)}
+<main class="portal">{PORTAL.intro(BASE, l, _posts, _ln)}{PORTAL.news(BASE, l, hub)}
 <div class="wrap portal-more">
 {PORTAL.community(BASE, l, n_langs, YT_CHANNEL)}
 {section(1, HT(l, "podcast_in"), pod_sec, "podcast")}
@@ -1598,10 +1601,10 @@ def build(edition=None):
                 f'<figure class="cover" style="margin-inline:0">{yt_thumb(i["vid"], "")}</figure><h3>{esc(anchor_title(i["e"]["title"]))}</h3></a>'
                 f'<p>{esc(LANGS[i["lang"]][0])}</p></div>')
     hub = HUB.hub(None, "en", BASE, COMMUNITY_API, latest, dub_card, root=True,
-                  posts=[p for p in _posts if not p.get("tr_of")], episodes=HUB.show_items(BASE, "en", ORIG_ALTS),
+                  posts=[p for p in _posts if not p.get("tr_of")], episodes=HUB.show_items(BASE, "en", ORIG_ALTS, with_images=True),
                   episode_langs=_episode_langs)
     root_body = f"""{header("en", "")}
-<main class="portal">{PORTAL.intro(BASE, "en", _posts)}{PORTAL.news(BASE, "en", hub)}
+<main class="portal">{PORTAL.intro(BASE, "en", _posts, _ln)}{PORTAL.news(BASE, "en", hub)}
 <div class="wrap portal-more">
 {PORTAL.community(BASE, "en", n_langs, YT_CHANNEL)}
 {section(1, "Languages", f'<div class="lgrid">{lang_tiles("en")}</div>', "languages")}
@@ -2142,14 +2145,13 @@ def build(edition=None):
     begin("")
     print(f"Sitemaps: {len(files)} Dateien, {len(sitemap)} URLs; Bild-Sitemaps: {len(_imgf)} Dateien, {sum(x[2] for x in _imgf)} Seiten mit Bildern")
     # T37 Seitensuche: Index aus allen indexierbaren Seiten (alle Sprachen) nach r2out/search/, Suchseite je Sprache (noindex)
-    import site_search as SRCH
     _sdocs = SRCH.build_index(sitemap, [OUT, R2OUT], write_r2, BASE, LANGS)
-    _ln = {"en": "English", **{x: LANGS[x][0] for x in LANGS}}
     _sw_search = {x: (f"{BASE}/search/" if x == "en" else f"{BASE}/{x}/search/") for x in ["en"] + list(active)}   # T42: Umschalter auf die Suchseite der Sprache (entsteht nach finish_hreflang)
     for _l in ["en"] + list(active):
         _su, _st = _sw_search[_l], SRCH.ui(_l)
         write(("search" if _l == "en" else f"{_l}/search") + "/index.html", page(_l, _st[0] + " – M365.FM", _st[1], _su,
-              f'{header(_l, "")}<main class="wrap">{SRCH.page_body(_l, COMMUNITY_API, BASE, _ln)}</main>{footer(_l)}', None, [], og_type="website", noindex=True, switch=_sw_search))
+              f'{header(_l, "")}<main class="wrap">{SRCH.page_body(_l, COMMUNITY_API, BASE, _ln, _posts)}'
+              f'{PORTAL.topic_section(BASE, _l)}</main>{footer(_l)}', None, [], og_type="website", noindex=True, switch=_sw_search))
     print(f"Suche: {len(_sdocs)} Dokumente im Index, {len(_sdocs) // SRCH.PART + 1} Teile")
     phase("Sitemaps")
     import site_quotes as _SQ

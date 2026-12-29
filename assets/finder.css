@@ -1,0 +1,53 @@
+/* Search in document flow. No overlay, page dimming or scroll lock. */
+.find-strip,.find-output {color:var(--fg);font:500 1rem/1.35 var(--ui)}
+.find-strip[hidden],.find-output[hidden],.find-output [hidden] {display:none!important}
+.find-strip {background:var(--sky2);border-bottom:1px solid var(--bd)}
+.find-strip>.wrap {display:flex;align-items:flex-start;gap:12px;padding-block:20px;max-width:980px}
+.find-strip .help-search {flex:1;min-width:0}
+.find-strip .help-input input {height:48px;font-size:1.13rem}
+.find-strip .help-input button {min-height:48px;padding:8px 18px;font-size:1.08rem;flex:none}
+.find-close,.find-output button {
+  background:none;color:var(--ac);font:600 1rem/1.3 var(--ui);border:none;cursor:pointer;min-height:44px;padding:5px 0
+}
+.find-strip .find-close {width:44px;flex:none;margin-top:3px;font:400 1.65rem/1 system-ui;border-radius:8px}
+.find-close:hover,.find-output .find-retry:hover {background:var(--sky)}
+.find-strip :is(button,input,select):focus-visible,.find-output :focus-visible {outline:3px solid var(--ac);outline-offset:2px}
+.find-strip .help-input input:focus-visible,.find-strip .find-filter select:focus-visible {outline:0}
+.find-strip .help-input button:focus-visible {outline:3px solid white;outline-offset:-6px}
+.find-output.wrap {max-width:980px;padding-block:14px 20px}
+.portal .find-output.wrap {max-width:1176px}
+.find-meta {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 22px;min-height:52px}
+.find-output .find-meta h2 {flex:1 1 11rem;margin:0;overflow-wrap:anywhere;font:700 1.38rem/1.2 var(--ui);letter-spacing:-.02em;text-transform:none}
+.find-output .find-meta h2:empty {display:none}
+.find-output .find-meta h2:only-child {font-size:1.2rem}
+.find-output .find-reset {font-weight:500}
+.find-output .find-reset:hover,.find-output .find-all:hover {text-decoration:underline}
+.find-list {margin:4px 0 0}
+.find-list[aria-busy=true] {border-top:2px solid var(--ac)}
+.find-list:not(:empty) {border-bottom:1px solid var(--bd)}
+.find-output .find-retry {border-radius:8px;padding:8px 13px;background:var(--sky2)}
+.find-output a.find-hit {
+  display:flex;align-items:center;gap:18px;padding:13px 10px;min-height:54px;color:var(--fg);
+  text-decoration:none;border-top:1px solid var(--bd);font:500 1rem/1.25 var(--ui)
+}
+.find-output a.find-hit:is(:hover,:focus-visible) {background:var(--sky2);color:var(--ac);border-radius:6px}
+.find-hit .result-pic {display:block;flex:none;width:clamp(74px,17%,126px);height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--sky2);border-radius:6px}
+.find-text strong {display:block;overflow-wrap:anywhere;font-weight:600;font-size:1.2rem}
+.find-text small {display:block;color:var(--mut);font-size:.94rem;margin-top:4px;overflow-wrap:anywhere}
+.find-output a.find-all {display:flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;color:var(--ac);font-weight:600}
+.find-output a.find-all:after,.find-output .find-hit:after {content:"→";font:500 1.32rem system-ui;color:var(--ac)}
+.find-output .find-hit:after {margin-inline-start:auto}
+[dir=rtl] .find-output a.find-all:after,[dir=rtl] .find-output .find-hit:after {content:"←"}
+@media(max-width:680px) {
+  .find-strip>.wrap {gap:4px;padding-block:12px;padding-inline:12px 4px}
+  .find-strip .help-input input {font-size:1rem}
+  .find-strip .help-input button {padding-inline:10px;max-width:42%;overflow-wrap:anywhere}
+  .find-strip .find-facets {margin-inline-end:-40px}
+  .find-output.wrap {padding-block:10px}
+  .find-meta {gap:0 12px}
+  .find-output .find-meta h2 {flex-basis:7rem;font-size:1.19rem}
+  .find-output a.find-hit {gap:10px;padding:12px 0}
+  .find-text strong {font-size:1.04rem}
+  .find-text small {font-size:.86rem}
+  .find-output a.find-hit:after {display:none}
+}

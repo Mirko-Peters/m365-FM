@@ -143,6 +143,10 @@ class BuildOutput(unittest.TestCase):
             self.assertEqual(G._CSSF["css"].count(fragment.removeprefix("<style>").removesuffix("</style>")), 1)
         self.assertNotIn("<style>" + G.FXCSS + "</style>", page)
         self.assertIn(G.FXCSS, G._CSSF["css"])
+        # A stripped descendant combinator would indent text-only results
+        # into the missing image column and break RTL placeholders.
+        self.assertIn("#hub>div:not(:has(.hub-pic,.cover)) *:is(.kicker,h3,p)", G._CSSF["css"])
+        self.assertIn("html[dir=rtl] *:is(#help-q,#srch-q)", G._CSSF["css"])
         self.assertNotIn("<style>", G._CSSF["css"])
 
     def test_preload_sources_before_jsonld(self):

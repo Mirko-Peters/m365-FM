@@ -56,6 +56,18 @@ Für einen veröffentlichten Ratgeber enthält `data/guide_answers.json` die Kur
 
 Für die Sichtprüfung eine URL in `/guides.json` öffnen, die Kurzantwort und die Microsoft-Quelle abgleichen und anschließend in der internen Suche nach dem Thema suchen. Bei einer Rücknahme muss der Eintrag auch aus dem Feed verschwinden. `data/article_metadata.json` enthält davon unabhängig die Suchergebnistitel gleichnamiger Beiträge und Ersatztexte für leere Übersetzungsfelder. Vorhandene Überschriften und Kurzbeschreibungen haben Vorrang vor den Ersatztexten.
 
+## Interne Suche und öffentliche Suchlisten
+
+Auf Start- und Suchseiten stehen die Links zu Suchanfragen und Themen bereits im HTML. Die Suchseiten (`/search/` und `/<sprache>/search/`) liefern auch mit Parametern `noindex,follow` im HTML und als HTTP-Header. Sie bleiben für Crawler erreichbar und fehlen in der Sitemap. Die Themenseiten haben eigene Adressen.
+
+Der Site-Worker holt die beiden Listen über `GET /api/search/trends` und speichert sie je Standort zehn Minuten zwischen. Die API gibt nur IDs aus `data/search_topics.json` zurück. Die erste Schreibweise jedes Eintrags ist die sichtbare Bezeichnung. Nur exakte, normalisierte Treffer der aufgeführten Varianten zählen, über alle Sprachen zusammen. Für Änderungen an dieser Datei beide Worker und die Website veröffentlichen.
+
+- „Häufig gesucht“ zeigt bis zu drei Themen der letzten 28 UTC-Tage, sortiert nach Häufigkeit. Die Schwelle liegt bei mindestens drei gezählten Suchen an mindestens zwei Tagen. Ein höherer Wert von `SEARCH_DEMAND_MIN` hebt die Schwelle an.
+- „Zuletzt gesucht“ verwendet dieselbe Schwelle und verlangt einen Treffer innerhalb der letzten sieben UTC-Tage. Das Datum der letzten Suche entscheidet, bei gleichem Tag die Häufigkeit.
+- Fehlen genügend Daten oder ist die API nicht erreichbar, bleiben die Links zu aktuellen Beitragsthemen bzw. die Suchtipps sichtbar. Eine Vorschau beim Tippen zählt erst beim Öffnen eines Treffers. Erkannte Crawler und Vorabrufe beeinflussen die Zähler nicht.
+
+Die Website nutzt `faceted=1` für die Vorschau und die vollständige Suche. Filter und Zahlen beziehen sich auf dieselbe begrenzte Treffermenge aus Text- und Vektorsuche. Übersetzungen einer Seite zählen pro Filterwert einmal. Bei einem Ausfall der Vektorsuche bleibt die Textsuche verfügbar. Zum Prüfen ohne Einfluss auf die Zähler den Parameter `c` weglassen.
+
 ## Sucherfolg und Ladezeit prüfen
 
 `team-analytics.yml` legt `organic.md` im verschlüsselten Artefakt `team-analytics` ab. Google-Webklicks und Bing-Webklicks werden auf gleichen, vollständigen 28-Tage-Zeiträumen verglichen. Ziel nach 90 Tagen sind 25 Prozent mehr gemeinsame Suchklicks gegenüber den 28 Tagen vor dem Start. Google-KI-Impressionen, Zitate bei Bing und Copilot sowie tatsächliche Einstiege über Assistenten stehen getrennt. Fehlende Daten bleiben offen. Die KI-Berichte stammen aus `data/stats/ai_performance.json` und brauchen regelmäßige Aktualisierung aus den jeweiligen Konsolen.
