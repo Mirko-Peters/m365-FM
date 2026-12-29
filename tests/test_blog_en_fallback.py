@@ -18,7 +18,7 @@ def build(posts, people=None):
     files, pages, sitemap = {}, {}, []
 
     def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefault=None, noindex=False, **kw):
-        pages[canonical] = {"noindex": noindex, "ld": jsonld or [], "body": body}
+        pages[canonical] = {"noindex": noindex, "ld": jsonld or [], "body": body, "description": desc}
         return body
     g = {"BASE": BASE, "write": files.__setitem__, "write_r2": files.__setitem__, "page": page, "header": lambda lang, s: "", "footer": lambda lang: "",
          "footer_en": lambda: "", "LANGS": {}, "sitemap": sitemap, "TODAY": "2026-11-18"}
@@ -27,6 +27,12 @@ def build(posts, people=None):
 
 
 class EnglischeUebersicht(unittest.TestCase):
+    def test_blog_keeps_the_whole_intro_for_the_shared_description_formatter(self):
+        lead = "Microsoft Teams kann Nachrichten und Dateien in einem gemeinsamen Kanal für alle Mitglieder bereitstellen."
+        intro = lead + " Zusätzlich gibt es Einstellungen für den Gastzugriff und die Aufbewahrung von Nachrichten."
+        _, pages, _ = build([post("teams", summary=intro)])
+        self.assertEqual(pages[BASE + "/de/community/u/anna/blog/teams/"]["description"], intro)
+
     def test_nur_deutsch_ergibt_englische_uebersicht_mit_links_auf_de(self):
         files, pages, sitemap = build([post("eins"), post("zwei")])
         self.assertIn("community/u/anna/blog/index.html", files)
