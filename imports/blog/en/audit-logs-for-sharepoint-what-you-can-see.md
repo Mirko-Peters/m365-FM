@@ -1,8 +1,8 @@
 ---
 title: "Audit logs for SharePoint: what you can see"
 summary: "Audit logs show who did what and when in SharePoint. This guide explains what they record, how they support investigations and governance, and what they cannot tell you on their own."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-29
 topics: [audit-logs, sharepoint-governance]
