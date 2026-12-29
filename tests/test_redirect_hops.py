@@ -29,6 +29,40 @@ TABLE, CLASH, CHAINS, DROPPED = PP.redirect_table(*INPUTS, LG=LG, docs=Path(temp
 
 
 class CanonicalTest(unittest.TestCase):
+    def test_blog_links_to_episodes_and_current_articles(self):
+        # Diese zwei Ziele stammen aus dem Live-Blog, nicht aus dem Podpage-Archiv.
+        current = {"connect-copilot-to-salesforce-and-servicenow", "copilot-training-for-employees-by-role"}
+        table = PP.redirect_table(*INPUTS, LG=LG, docs=Path(tempfile.mkdtemp()), live_blog_slugs=current)[0]
+        self.assertEqual(len(PP.LINKED_ARTICLES), 9)
+        self.assertEqual(len(PP.LINKED_EPISODES), 17)
+        self.assertTrue(PP.LINKED_EPISODES.isdisjoint(PP.LINKED_ARTICLES))
+        for key, new in PP.LINKED_ARTICLES.items():
+            path = "/blog/" + key
+            target = LBL.url_of("", new)
+            self.assertEqual(table[path], target)
+            self.assertEqual(SL.rule_target(path + "/index.html", table), target)
+            self.assertFalse(SL.rule_target(target, table))
+            if new in current:
+                self.assertNotIn(path, TABLE)  # Kein Ziel aus einem noch unveröffentlichten Import
+        for key in PP.LINKED_EPISODES:
+            path = "/blog/" + key
+            target = "/show/episodes/" + key + "/"
+            self.assertEqual(table[path], target)
+            self.assertEqual(SL.rule_target(path + "/", table), target)
+            self.assertFalse(SL.rule_target(target, table))
+
+    def test_blog_links_require_published_target_and_preserve_originals(self):
+        real = "microsoft-copilot-training-advice"
+        episode = "teams-security-hardening-best-practices"
+        fake = [{"slug": real}, {"slug": episode}]
+        table = PP.redirect_table([{"slug": episode}, {"slug": "other"}], [], [], fake, {}, set(), LG=(),
+                                  docs=Path(tempfile.mkdtemp()), live_blog_slugs={"copilot-training-for-employees-by-role"})[0]
+        for slug in (real, episode):
+            self.assertEqual(table["/blog/" + slug], LBL.url_of("", slug))
+        self.assertNotIn("/blog/other", table)
+        self.assertNotIn("/blog/how-teams-governance-drives-collaboration-and-success", table)
+        self.assertNotIn("/blog/microsoft-teams-a-complete-guide", table)
+
     def test_every_archived_article_address_ends_at_its_current_post(self):
         from urllib.parse import urlsplit
         posts = INPUTS[3]
