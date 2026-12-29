@@ -68,6 +68,10 @@ Der Site-Worker holt die beiden Listen über `GET /api/search/trends` und speich
 
 Die Website nutzt `faceted=1` für die Vorschau und die vollständige Suche. Filter und Zahlen beziehen sich auf dieselbe begrenzte Treffermenge aus Text- und Vektorsuche. Übersetzungen einer Seite zählen pro Filterwert einmal. Bei einem Ausfall der Vektorsuche bleibt die Textsuche verfügbar. Zum Prüfen ohne Einfluss auf die Zähler den Parameter `c` weglassen.
 
+Jede Option zeigt die Anzahl der Treffer, die nach ihrer Auswahl bleiben. `unfilteredTotal` zählt alle Treffer für den Suchbegriff, `withoutFacet` die Treffer beim Entfernen eines aktiven Filters. Zum Prüfen einen Filter wählen, wechseln und entfernen. Die Zahl neben der Option muss jeweils mit der neuen Trefferzahl übereinstimmen. Auf dem Handy stehen die vier Auswahlfelder über der Liste.
+
+Für vorgegebene Schreibweisen aus `data/search_topics.json` teilen sich die Standorte fünf Minuten lang die Rangfolge der Vektortreffer. Bei einem Ausfall bleibt die reine Textsuche für 30 Sekunden bestehen. In `meta` gibt es je Schreibweise einen festen Platz mit Referenzen, Gewichtung, Übersetzungsgruppe und Ablaufzeit. Der nächste Abruf ersetzt einen abgelaufenen Eintrag. Freie Eingaben erzeugen dort keinen Eintrag. Sichtbarkeit und Inhalt jeder Seite werden bei jeder Vektorsuche neu geprüft.
+
 ## Sucherfolg und Ladezeit prüfen
 
 `team-analytics.yml` legt `organic.md` im verschlüsselten Artefakt `team-analytics` ab. Google-Webklicks und Bing-Webklicks werden auf gleichen, vollständigen 28-Tage-Zeiträumen verglichen. Ziel nach 90 Tagen sind 25 Prozent mehr gemeinsame Suchklicks gegenüber den 28 Tagen vor dem Start. Google-KI-Impressionen, Zitate bei Bing und Copilot sowie tatsächliche Einstiege über Assistenten stehen getrennt. Fehlende Daten bleiben offen. Die KI-Berichte stammen aus `data/stats/ai_performance.json` und brauchen regelmäßige Aktualisierung aus den jeweiligen Konsolen.
