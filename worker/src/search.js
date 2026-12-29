@@ -5,6 +5,7 @@ import { embed, queryVectors, rrf, upsertVectors, vectorId } from "./vectors.js"
 import { countSearch } from "./search_demand.js";
 import { isImpressionBot } from "./botcheck.js";
 import { cacheEnv } from "./staging.js";
+import duplicatePosts from "../../data/blog_duplicates.json" with { type: "json" };
 
 const TYPES = new Set(["episode", "dub_episode", "entity", "person", "glossary", "blog", "event", "show", "page"]);
 const VECTOR_BATCH_SIZE = 200;
@@ -678,6 +679,20 @@ function rankCandidates(rows, query, pref) {
   return rows;
 }
 
+// A multi-part index import can still return both versions of a migrated post.
+// Prefer the actual replacement (including its metadata) only if it is in the
+// same language and result pool. Never drop the only match or another author.
+function currentBlogPosts(rows) {
+  let present;
+  return rows.filter(row => {
+    if (row.type !== "blog") return true;
+    const m = /^(https:\/\/[^/?#]+\/(?:[a-z]{2}\/)?community\/u\/mirko-p\/blog\/)([a-z0-9-]+)\/$/.exec(row.url);
+    if (!m || !Object.hasOwn(duplicatePosts, m[2])) return true;
+    present ??= new Set(rows.filter(r => r.type === "blog").map(r => r.lang + "|" + r.url));
+    return !present.has(row.lang + "|" + m[1] + duplicatePosts[m[2]] + "/");
+  });
+}
+
 function dedupeLanguages(rows, pref) {
   const byPath = new Map();
   for (const row of rows) {
@@ -825,9 +840,9 @@ export async function handleSearch(env, request, url, J, ctx) {
       return [];
     }),
   ]);
-  const ranked = exactErrorResults(vectorRows.length
+  const ranked = currentBlogPosts(exactErrorResults(vectorRows.length
     ? mergeHybridCandidates(rawRows, vectorRows, q, pref, filters)
-    : rankCandidates(rawRows, q, pref), q, filters.lang || pref);
+    : rankCandidates(rawRows, q, pref), q, filters.lang || pref));
   const rowsFor = (scope) => {
     const rows = ranked.filter((row) => row[`in_${scope}`]);
     return filters.lang && scope !== "lang" ? rows : dedupeLanguages(rows, pref);

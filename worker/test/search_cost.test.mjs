@@ -92,6 +92,60 @@ test("Kurze Suche (< 3 Zeichen): zweiter Abruf aus dem Kanten-Cache ohne D1 und 
     assert.equal(store.size, 2, "Staging bekommt einen eigenen Eintrag (gleiche Zone wie live)");
   } finally { globalThis.caches = old; }
 });
+test("blog aliases count once before filtering and pagination, including a replacement found by vector search", async t => {
+  const { raw, env } = await setup();
+  t.after(() => raw.close());
+  env.RL_SEARCH = { limit: async () => ({ success: true }) };
+  const doc = raw.prepare("INSERT INTO search_doc(id,url,lang,type,title,title_norm,summary,keywords,entities,date,image,h,gone,updated,grp) VALUES(?,?,?,'blog',?,?,'','',?,?,'',?,0,1,?)");
+  const fts = raw.prepare("INSERT INTO search_fts(rowid,title,keywords,summary) VALUES(?,?,'','')");
+  const slug = "how-to-secure-microsoft-365-copilot";
+  function add(lang, who, name, topic, title = "Titelvergleich") {
+    const path = "/community/u/" + who + "/blog/" + name + "/";
+    const url = "https://www.m365.fm" + (lang === "en" ? "" : "/" + lang) + path;
+    const r = doc.run(url, url, lang, title, " " + title.toLowerCase() + " ", topic, "2026-03-01", url, path);
+    fts.run(r.lastInsertRowid, title);
+    return url;
+  }
+  const old = add("de", "mirko-p", slug, "retired");
+  const current = add("de", "mirko-p", slug + "-1", "current", "Datenschutz");
+  const en = add("en", "mirko-p", slug + "-1", "current");
+  const other = add("de", "other", slug, "independent");
+  const lone = add("fr", "mirko-p", slug, "solo");
+  const a = add("de", "mirko-p", "lesson", "independent");
+  const b = add("de", "mirko-p", "lesson-1", "independent");
+  async function find(args) {
+    const u = new URL("https://api-dub.m365.fm/api/search");
+    u.search = new URLSearchParams({ q: "Titelvergleich", pref: "de", type: "blog", ...args });
+    return handleSearch(env, new Request(u), u, data => data);
+  }
+  // Only the old German match before semantic candidates arrive. An English replacement is insufficient.
+  const partial = await find({ lang: "de", faceted: 1 });
+  assert.ok(partial.results.some(r => r.url === old));
+  assert.ok(!partial.results.some(r => r.url === current));
+  // Full text only. The canonical Teams article is the one without a numeric suffix.
+  const teams = "voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins";
+  add("nl", "mirko-p", teams + "-1", "oldvoice");
+  const revised = add("nl", "mirko-p", teams, "voicemail");
+  for (const faceted of [1, 0]) {
+    const response = await find({ lang: "nl", faceted });
+    assert.deepEqual(response.results.map(r => r.url), [revised]);
+    assert.equal(response.facets.entity.oldvoice, undefined);
+  }
+  raw.prepare("INSERT INTO search_vector(id,vid,h) VALUES(?,'v1','1')").run(current);
+  env.AI = { run: async () => ({ data: [Array(1024).fill(0.1)] }) };
+  env.VEC = { query: async () => ({ matches: [{ id: "v1", score: 0.9 }] }) };
+  for (const faceted of [1, 0]) {
+    const response = await find({ lang: "de", faceted });
+    assert.deepEqual(new Set(response.results.map(r => r.url)), new Set([current, other, a, b]));
+    assert.equal(response.total, 4);
+    assert.equal(response.facets.entity.current, 1);
+    assert.equal(response.facets.entity.retired, undefined);
+    assert.equal((await find({ lang: "de", faceted, size: 2, page: 3 })).results.length, 0);
+    assert.deepEqual((await find({ lang: "fr", faceted })).results.map(r => r.url), [lone]);
+    assert.deepEqual((await find({ lang: "en", faceted })).results.map(r => r.url), [en]);
+  }
+});
+
 test("web facets narrow one bounded set, count translations once per option and keep semantic hits", async t => {
   const { raw, env, sql } = await setup();
   t.after(() => raw.close());

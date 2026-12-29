@@ -3,6 +3,7 @@ Sie werden von site_blog.build wie echte Community-Beitraege ausgegeben (URL /co
 bleiben aber statisch (HTML mit Tabellen und Bildern bleibt vollstaendig erhalten; kein Datenbank-Eintrag, kein Laengenlimit des Wiki-Markups)."""
 import ast, json, re, zlib
 from datetime import datetime, timezone
+from pathlib import Path
 
 import site_anchor as ANC   # Linktexte im Altbestand beim Bau verbessern ("here" -> Zieltitel), Quelldaten bleiben unveraendert
 import site_index_rule as IR   # Index-Regel "ab 2500 Zeichen eigener Text" (13.11.2026)
@@ -46,12 +47,7 @@ def url_of(BASE, slug):
 # Beitrag. Bei Copilot und CSP ist der Inhalt identisch. Bei Teams Voicemail
 # enthält die Fassung ohne Nummer zusätzlich Kurzantwort, Checkliste und Links.
 # Kein allgemeines Entfernen von Nummern: andere "-1"-Beiträge sind eigenständig.
-DUPLICATE_POSTS = {
-    "how-to-secure-microsoft-365-copilot": "how-to-secure-microsoft-365-copilot-1",
-    "why-report-only-differs-from-enforced-in-content-security-policy": "why-report-only-differs-from-enforced-in-content-security-policy-1",
-    "voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins-1":
-        "voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins",
-}
+DUPLICATE_POSTS = json.loads((Path(__file__).parent / "data/blog_duplicates.json").read_text("utf-8"))
 
 
 def canonical_posts(posts):
@@ -74,8 +70,6 @@ def canonical_posts(posts):
 
 def tr_config():
     """data/blog_tr.json: build = Sprachen, die als Seiten entstehen; index = davon freigegebene (index + Sitemap + hreflang)."""
-    import json
-    from pathlib import Path
     f = Path(__file__).parent / "data" / "blog_tr.json"
     try:
         c = json.loads(f.read_text("utf-8")) if f.exists() else {}
@@ -95,7 +89,6 @@ def ep_title(lang, ep):
     if not ep:
         return ""
     if lang != "en" and lang not in _EPT:
-        from pathlib import Path
         f = Path(__file__).parent / "data" / "podpage_i18n" / f"{lang}.json"
         try:
             import i18n_overrides as _OV
@@ -242,8 +235,6 @@ PER = 100
 
 def publish(write, BASE):
     """Dateien fuer den Worker (worker/src/legacyblog.js): SITE/blog-import/index.json und part-N.json. Nur solange data/blog_import.json "enabled": true ist."""
-    import json
-    from pathlib import Path
     cfg = Path(__file__).parent / "data" / "blog_import.json"
     if not cfg.exists() or not json.loads(cfg.read_text("utf-8")).get("enabled"):
         return 0
