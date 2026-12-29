@@ -15,6 +15,7 @@ import { sendMail } from "./mailer.js";
 import { handleEntity, handlePersonRelease, importEntitiesFromSite } from "./entities.js";
 import { importLegacyBlog } from "./legacyblog.js";
 import { importContentBlog } from "./contentblog.js";
+import { contentTick } from "./contentrelease.js";
 import { handleA2a } from "./a2a.js";
 import { handleAdminPanel } from "./adminpanel.js";
 import { handleEditor, decide, deleteUserEditorial } from "./editor.js";
@@ -39,6 +40,7 @@ import { createTaskQueue } from "./cronqueue.js";
 import { handleProfiles, deleteUserData, refreshProfilesExportIfStale } from "./profiles.js";
 import { handleClaimVerify } from "./claimverify.js";
 import { handleOrgPair } from "./orgpair.js";
+import { providerInvitations } from "./provider_invites.js";
 import { handleEntFill } from "./entfill.js";
 import { handleEventImport, IMPORT_ROUTE, runEventImport } from "./eventimport.js";
 import { handleEventEntity, ENTITY_ROUTE, suggestEventEntities } from "./evententity.js";
@@ -555,10 +557,12 @@ async function api(env, request, url, path, asUser, ctx) {
   if (/^\/api\/points(\/|$)/.test(path) || path.startsWith("/api/admin/points/")) { const p = await handlePoints(env, request, url, path, user, J); if (p) return p; }
   if (/^\/api\/msg(\/|$)/.test(path)) { const p = await handleMessages(env, request, url, path, user, J); if (p) { if (user && method !== "GET") await evalBadges(env, user.id).catch(() => 0); return p; } }
   if (path === "/api/admin/org-pair") { const q = await handleOrgPair(env, request, url, path, user, J); if (q) return q; }
+  if (path === "/api/admin/provider-invitations")
+    return providerInvitations(env, request, user, J, asUser !== undefined);
   if (/^\/api\/entity\/claim\/(domains|domain|forward|confirm|evidence)$/.test(path)) return handleClaimVerify(env, request, url, path, user, J);
   if (ENTITY_ROUTE.test(path)) { const p = await handleEventEntity(env, request, url, path, user, J); if (p) return p; }   // Event <-> Event-Entitaet (evententity.js)
   if (IMPORT_ROUTE.test(path)) { const p = await handleEventImport(env, request, url, path, user, J); if (p) return p; }
-  if (/^\/api\/(events?|speaker)(\/|$)/.test(path) || /^\/api\/entity\/claims?(\/|$)/.test(path) || /^\/api\/admin\/entity\/claims?$/.test(path)) { const p = await handleEvents(env, request, url, path, user, J); if (p) { if (user && method !== "GET") await evalBadges(env, user.id).catch(() => 0); return p; } }
+  if (/^\/api\/(events?|speaker)(\/|$)/.test(path) || /^\/api\/entity\/claims?(\/|$)/.test(path) || path === "/api/entity/suggest" || /^\/api\/admin\/entity\/claims?$/.test(path)) { const p = await handleEvents(env, request, url, path, user, J); if (p) { if (user && method !== "GET") await evalBadges(env, user.id).catch(() => 0); return p; } }
   if (path === "/api/ui-i18n" && request.method === "GET") return J(await uiI18nExport(env), 200, { "cache-control": "public, max-age=300" });
   if (path === "/api/admin/translate" && user?.admin) {   // Status und Notaus der Auto-Uebersetzung
     if (request.method === "POST") { const b = await request.json().catch(() => ({})); await env.DB.prepare("INSERT INTO meta(k,v) VALUES('tr_off',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(b.off ? "1" : "0").run(); }
@@ -787,6 +791,10 @@ const handlers = {
     }
   },
   async scheduled(event, env, ctx) {
+    if (event.cron === "* * * * *") {
+      ctx.waitUntil(contentTick(env));
+      return;
+    }
     // Jede Aufgabe mit Protokoll (cron_runs: Start, Ende, ok, Fehlertext, gelesene/geschriebene D1-Zeilen) statt verschluckter Fehler.
     const scheduledAt = event.scheduledTime || Date.now();
     const tick = new Date(scheduledAt);

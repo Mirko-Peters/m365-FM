@@ -25,6 +25,7 @@ from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from datetime import datetime
+from site_availability import media, timestamp as _ts
 from site_learn import esc, ENTS
 from site_i18n import T
 from site_taxonomy import TOPICS
@@ -98,7 +99,12 @@ def load(name):
         if f.exists():
             data = json.loads((gzip.open(f, "rt", encoding="utf-8") if f.suffix == ".gz" else open(f, encoding="utf-8")).read())
             if name == "guests": return [_fix_name(g) for g in data]
-            return data + spreaker_extra(data) if name == "episodes" else data   # T28: neue Folgen aus Spreaker, die die Podpage-Sicherung nicht kennt
+            if name == "episodes":
+                # Keep the entire archive as the set of known IDs. A scheduled
+                # or hidden item cannot re-enter through an earlier RSS entry.
+                visible = [e for e in data if media.due(_ts(e.get("published")) or _ts(e.get("create_time")))]
+                return visible + spreaker_extra(data)
+            return data
     return []
 
 
@@ -178,7 +184,7 @@ def _build_extra(podpage):
     def ts(x):
         try: return datetime.fromisoformat(str(x)).timestamp()
         except (TypeError, ValueError): return 0
-    newest = max(ts(e.get("published")) or ts(e.get("create_time")) for e in podpage)
+    newest = max((t for e in podpage if (t := ts(e.get("published")) or ts(e.get("create_time"))) <= media.cutoff), default=0)
     known = {spreaker_id(e) for e in podpage} - {""}
     slugs = {e["slug"] for e in podpage}
     stored = json.loads(_SLUGS_F.read_text("utf-8")) if _SLUGS_F.exists() else {}
@@ -193,7 +199,7 @@ def _build_extra(podpage):
             pub = parsedate_to_datetime(v["pub"])
         except (KeyError, TypeError, ValueError):
             continue
-        if pub.timestamp() > newest: cands[sid] = (pub, v)
+        if pub.timestamp() > newest and media.due(_ts(v["pub"])): cands[sid] = (pub, v)
     for sid, (pub, v) in sorted(cands.items(), key=lambda kv: kv[1][0]):
         r = by_id.get(sid) or {}
         if not str(r.get("markup") or "").strip(): continue   # Show Notes noch nicht abgeglichen: Seite kommt mit dem naechsten Abgleich
@@ -272,20 +278,6 @@ _IDX = {}
 
 
 _SIDS = {}
-
-
-def _ts(s):
-    """Unix-Zeit aus ISO (Podpage), RFC 2822 (RSS) oder "JJJJ-MM-TT HH:MM:SS" (Spreaker-API, UTC); None, wenn unlesbar."""
-    from email.utils import parsedate_to_datetime
-    from datetime import timezone
-    s = str(s or "")
-    for f in (lambda v: datetime.fromisoformat(v), parsedate_to_datetime, lambda v: datetime.strptime(v[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)):
-        try:
-            d = f(s)
-            return int((d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp())
-        except (TypeError, ValueError, IndexError):
-            pass
-    return None
 
 
 def _pslug(t):
@@ -686,6 +678,10 @@ def build(g):
     _anc = lambda h, l, ref=None: ANC.improve(h, l, _ATT, ref=ref, area="shownotes-" + ("en" if l == "en" else "tr"))
     _MPU = MP.Uniq(); _MPL = MP.Uniq()   # einmalige SEO-Titel: englische Folgen, Sprachfassungen
     for k, e in enumerate(eps):
+        if g.get("edition"):
+            if not g["edition"].needs("show", e["slug"]):
+                continue
+            g["edition"].start("episode:" + e["slug"])
         r, tr = tr_for(e)
         nrec = SNT.get("en", title=e["name"])   # Spreaker-Show-Notes (oder im Editor bearbeitete Fassung) statt Podpage-Sicherung
         nkp, nnotes, nfaq, nld = SNT.blocks(nrec, "en")
@@ -816,6 +812,8 @@ def build(g):
         print(f"Show Notes neu geschrieben: {_RWC.get('used', 0)} von {_RWC.get('thin', 0)} duennen Folgen ersetzt; unveraendert: {_RWC.get('long', 0)} ausfuehrlich, {_RWC.get('edited', 0)} im Editor bearbeitet, "
               f"{_RWC.get('full', 0)} mit Vollfassung" + (f", {_RWC['unknown']} duenn, aber Editor-Export nicht abrufbar" if _RWC.get("unknown") else ""))
 
+    if g.get("edition"):
+        g["edition"].start("show-pages")
     # Listen (paginiert)
     _list_langs = [l for l in TRL if any(TRL[l].get(e["slug"]) and TRL[l][e["slug"]][0] for e in eps)]
     _list_alts = {"en": f"{root}episodes/", **{l: loc_url(l, "episodes/") for l in _list_langs}}   # T42: englische Liste und Sprachlisten gegenseitig

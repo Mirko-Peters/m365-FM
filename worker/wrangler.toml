@@ -31,11 +31,14 @@ binding = "VEC"
 index_name = "m365-search"
 
 [triggers]
-crons = ["0 6 * * *", "*/30 * * * *", "*/15 * * * *"]   # Push taeglich, Wochenmail plus Nachlauf und Feeds alle 30 Minuten, Themen-Benachrichtigungen und Session-Erinnerungen alle 15 Minuten
+crons = ["0 6 * * *", "*/30 * * * *", "*/15 * * * *", "* * * * *"]   # Minute nur für Freigaben, alle übrigen Aufgaben behalten ihren Takt
 
 [vars]
 MVP_GAME_SITE = "https://mvprush.m365.fm"
 SITE = "https://www.m365.fm"
+# Startet erst nach dem ersten erfolgreich aktivierten Wochenstand. GitHub-Dispatch mit Secret CONTENT_DISPATCH_TOKEN (Actions: write).
+CONTENT_RELEASES = "1"
+CONTENT_FEED = "1"
 API = "https://api-dub.m365.fm"
 # Sponsor-Dashboard auf eigener Subdomain: darf mit Cookie anfragen (CORS) und nach der Anmeldung zurueckkehren. Leer/entfernt = nur SITE. Das Cookie bleibt bei api-dub.m365.fm (gleiche Site m365.fm, SameSite=Lax).
 PARTNER_SITE = "https://partner.m365.fm"
@@ -92,7 +95,7 @@ LEARN_PROGRESS_SYNC = "1"
 [[send_email]]
 name = "EMAIL"
 
-# Seiten und Exporte des Seitenbaus (nur lesen): Rueckfall fuer Dateien, die nicht in GitHub Pages liegen (siteFetch in src/util.js)
+# Seiten und Exporte lesen (siteFetch). Einziges Schreibziel ist meta/editions/queue.json mit einem Freigabe-Token.
 [[r2_buckets]]
 binding = "PAGES"
 bucket_name = "m365-fm"
@@ -122,7 +125,7 @@ enabled = true   # Workers Logs (Fehler je Request und Cron im Dashboard sichtba
 # ================================================================ Testumgebung (Staging) - STAGING.md
 # Eigener Worker, eigene D1-Datenbank, eigene Adresse. Bindungen und Variablen werden von wrangler NICHT aus dem Live-Teil oben geerbt.
 # ACHTUNG: routes, workers_dev, triggers (Crons), main, compatibility_date und observability werden geerbt - darum stehen routes, workers_dev
-# und [env.staging.triggers] mit crons = [] hier ausdruecklich. Fehlt [env.staging.triggers], laufen die drei Live-Crons auch in Staging.
+# und [env.staging.triggers] mit crons = [] hier ausdruecklich. Fehlt [env.staging.triggers], laufen die Live-Crons auch in Staging.
 # Absichtlich NICHT vorhanden: [ai], [[vectorize]] (Live-Index m365-search), [[send_email]], [[r2_buckets]] und alle Secrets fuer
 # Mail, KI, LinkedIn, Spreaker, YouTube, Maps, HeySummit, Push. Zusaetzlich sperrt ENVIRONMENT="staging" diese Wege im Code (worker/src/staging.js).
 # Deploy ausschliesslich ueber .github/workflows/worker-staging.yml (wrangler deploy --env staging). tools/check_staging_isolation.py verbietet hier jeden Live-Namen.

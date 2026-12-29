@@ -15,7 +15,7 @@ class Element {
   setAttribute(k, v) { this.attrs[k] = v; }
   addEventListener(k, fn) { this.listeners[k] = fn; }
   click() { this.listeners.click?.({ preventDefault() {} }); }
-  querySelectorAll() { return this.children; }
+  replaceChildren(...nodes) { this.children = nodes; }
   appendChild(fragment) { this.children.push(...(fragment.children || [fragment])); }
   set innerHTML(html) { this.content = { children: [...html.matchAll(/data-id="(\d+)" data-k="([^"]+)" data-q="([^"]+)"/g)].map(m => new Element({ id: m[1], k: m[2], q: m[3] })) }; }
   set textContent(value) { this.children = []; }
@@ -25,8 +25,8 @@ function fixture() {
   const hub = new Element({ more: STEM + "-more.json", next: STEM + "-2.json", version: VERSION, home: "/de/" });
   const template = new Element(); template.innerHTML = Array.from({ length: 24 }, (_, i) => card(i)).join(""); hub.appendChild(template.content);
   const more = new Element(); more.href = "/page/2/";
-  const all = new Element({ k: "all" }), blog = new Element({ k: "blog" }), event = new Element({ k: "event" });
-  const nodes = { hub, "hub-more": more, "hub-q": new Element(), "hub-a": new Element(), "hub-t": new Element(), "hub-sel": new Element() };
+  const all = new Element({ k: "all" }), blog = new Element({ k: "blog", first: STEM + "-blog-1.json" }), event = new Element({ k: "event", first: STEM + "-event-1.json" });
+  const nodes = { hub, "hub-more": more, "hub-status": new Element({retry:"Retry"}) };
   const requests = [], navigation = [];
   const context = {
     document: { getElementById: id => nodes[id], querySelectorAll: () => [all, blog, event], createElement: () => new Element() },
@@ -56,30 +56,41 @@ test("load more requests only the next 24 cards and keeps the HTML fallback curr
   assert.equal(f.more.hidden, true);
 });
 
-test("filtering after a page load finds remaining cards without duplicating loaded cards", async () => {
+test("filters load only the active 24-card chunk and retain the mixed page", async () => {
   const f = fixture(); f.more.click();
   await f.respond(0, { cards: [card(24), card(25)], next: STEM + "-3.json", href: "/page/3/" });
   f.blog.click();
-  assert.equal(f.requests[1].url, STEM + "-more.json");
-  await f.respond(1, { cards: [card(24), card(25), card(26), card(27)] });
-  assert.equal(f.hub.children.length, 28);
-  assert.equal(new Set(f.hub.children.map(x => x.dataset.id)).size, 28);
-  assert(f.hub.children.filter(x => !x.hidden).every(x => x.dataset.k === "blog"));
-  assert(f.hub.children.find(x => x.dataset.id === "26") && !f.hub.children.find(x => x.dataset.id === "26").hidden);
+  assert.equal(f.requests[1].url, STEM + "-blog-1.json");
+  await f.respond(1, { cards: [card(0), card(26)], next: STEM + "-blog-2.json" });
+  assert.equal(f.hub.children.length, 2);
+  assert(f.hub.children.every(x => x.dataset.k === "blog"));
+  f.more.click();
+  assert.equal(f.requests[2].url, STEM + "-blog-2.json");
+  await f.respond(2, { cards: [card(28)], next: null });
+  assert.equal(f.hub.children.length, 3);
+  assert.equal(f.more.hidden, true);
   f.all.click();
-  assert.equal(f.hub.children.filter(x => !x.hidden).length, 28);
+  assert.equal(f.hub.children.length, 26);
+  assert.equal(new Set(f.hub.children.map(x => x.dataset.id)).size, 26);
+  assert.equal(f.more.href, "/page/3/");
+  assert(!f.more.hidden);
+  f.blog.click();
+  assert.equal(f.hub.children.length, 3);
+  assert.equal(f.requests.length, 3);
 });
 
-test("filter change during an in-flight page waits then applies the latest selection", async () => {
-  const f = fixture(); f.more.click(); f.blog.click(); f.event.click();
-  assert.equal(f.requests.length, 1);
+test("out of order requests cannot replace the last selected filter", async () => {
+  const f = fixture(); f.more.click(); f.blog.click(); f.event.click(); f.event.click();
+  assert.equal(f.requests.length, 3);
+  assert.equal(f.requests[2].url, STEM + "-event-1.json");
+  await f.respond(2, { cards: [card(1), card(25)] });
   await f.respond(0, { cards: [card(24)], next: STEM + "-3.json", href: "/page/3/" });
-  assert.equal(f.requests.length, 2);
-  assert.equal(f.requests[1].url, STEM + "-more.json");
-  await f.respond(1, { cards: [card(24), card(25)] });
-  assert.equal(f.hub.children.length, 26);
-  assert(f.hub.children.filter(x => !x.hidden).every(x => x.dataset.k === "event"));
+  await f.respond(1, { cards: [card(24), card(26)] });
+  assert(f.hub.children.every(x => x.dataset.k === "event"));
   assert.equal(f.hub.attrs["aria-busy"], "false");
+  assert.equal(f.event.attrs["aria-pressed"], "true");
+  f.all.click();
+  assert.equal(f.hub.children.length, 25);
 });
 
 test("HTTP or malformed response keeps cards and fallback link and permits retry", async () => {
@@ -97,14 +108,23 @@ test("HTTP or malformed response keeps cards and fallback link and permits retry
   }
 });
 
-test("clearing a queued filter does not download the full dataset", async () => {
+test("clearing a queued filter does not navigate away or download the full dataset", async () => {
   const f = fixture(); f.more.click(); f.blog.click(); f.all.click();
+  await f.respond(1, {}, 410);
   await f.respond(0, { cards: [card(24)], next: STEM + "-3.json", href: "/page/3/" });
-  assert.equal(f.requests.length, 1);
+  assert.equal(f.requests.length, 2);
+  assert(!f.requests.some(r => r.url.includes("-more.json")));
   assert.equal(f.hub.children.length, 25);
-  assert.equal(f.hub.children.filter(x => !x.hidden).length, 25);
   assert.equal(f.more.hidden, false);
   assert.deepEqual(f.navigation, []);
+});
+
+test("an oversized response cannot flood the page", async () => {
+  const f = fixture(); f.blog.click();
+  await f.respond(0, { cards: Array(25).fill(card(2)) });
+  assert.equal(f.hub.children.length, 24);
+  assert.equal(f.all.attrs["aria-pressed"], undefined);
+  assert.equal(f.more.attrs["aria-disabled"], "false");
 });
 
 test("a mismatched build never merges cards and uses the appropriate HTML fallback", async () => {

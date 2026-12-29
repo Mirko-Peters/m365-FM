@@ -47,7 +47,11 @@ class CommunityFirstView(unittest.TestCase):
     def setUpClass(cls):
         cls.G = G = load_generate_site()
         cls.BASE, cls.API = G.BASE, G.COMMUNITY_API
-        cls.site_css = G.SBAR_CSS + "\n" + G.CSS + "\n" + G.FORMS_CSS + "\n" + G.A11Y_CSS + "\n" + G.ROLE.CSS
+        # Use the same stylesheet as the published pages. In particular the
+        # new navigation and its mobile breakpoints are part of portal.css.
+        with patch.object(G, "_CSSF", {}), patch.object(G.SA, "put", return_value="/assets/site.css"):
+            G.css_link()
+            cls.site_css = G._CSSF["css"]
         cls.html = {}
         with patch.object(G, "css_link", return_value=f'<link rel="stylesheet" href="{G.BASE}/assets/site.css">'), patch.object(G, "SW_REG", []), \
                 patch.object(G, "OGLIST", []):
@@ -182,6 +186,28 @@ class CommunityFirstView(unittest.TestCase):
                 self.assertTrue(self.visible(pg, "#c-tabs"))   # Reiterleiste steht ebenfalls schon im HTML (profile.js fuegt sie nicht mehr ein)
                 self.close(pg)
 
+    def test_streamed_desktop_menu_is_visible_in_its_final_position_without_js(self):
+        prefix, end_nav, controls = self.html["de"].partition("</nav>")
+        self.assertIn('class="menu"', prefix)
+        controls = controls.split("</header>", 1)[0].removesuffix("</div></div>")
+        self.assertIn('class="mm"', controls)
+        # Stop just before the right-hand controls arrive, as happens when
+        # the header spans more than one network chunk.
+        partial = prefix + end_nav + "</div></div></header></body></html>"
+        with patch.dict(self.html, {"de":partial}):
+            pg = self.open(viewport={"width":1350,"height":940}, no_js=True, wait=50)
+        try:
+            self.assertFalse(self.visible(pg, ".sh nav.menu"))
+            pg.evaluate('html => document.querySelector(".sh nav.menu").insertAdjacentHTML("afterend",html)', controls)
+            self.assertTrue(self.visible(pg, ".sh nav.menu"))
+            self.assertTrue(self.visible(pg, ".sh .srch-l"))
+            # Revealing the menu also starts requests for fonts and icons.
+            pg.evaluate("document.fonts.ready.then(() => true)")
+            pg.wait_for_load_state("networkidle", timeout=5000)
+            pg.ctx.unroute_all(behavior="wait")
+        finally:
+            self.close(pg)
+
     def test_logged_out_no_layout_shift(self):
         for vp in ({"width": 412, "height": 823}, {"width": 1350, "height": 940}):   # Lighthouse mobil und desktop
             for prov in (("google", "microsoft", "linkedin", "github"), ("google", "microsoft"), ("google",)):
@@ -208,6 +234,18 @@ class CommunityFirstView(unittest.TestCase):
         self.assertEqual([x for x in paths if x[0] == "OPTIONS"], [], paths)   # kein Preflight, auch nicht fuer andere GETs
         self.assertTrue(all(x is None for m, _p, x in pg.reqs if m == "GET"), pg.reqs)
         self.close(pg)
+
+    def test_company_claim_return_only_loads_supported_leaderboards(self):
+        for lang, path in (("en", "/community/"), ("de", "/de/community/")):
+            with self.subTest(lang=lang):
+                pg = self.open(path=path+"#c-expert", lang=lang, user=USER)
+                try:
+                    pg.wait_for_selector("#c-page .cprof", state="attached", timeout=4000)
+                    gets = [p for m, p, _x in pg.reqs if m == "GET"]
+                    self.assertIn("/api/me", gets)
+                    self.assertEqual("/api/curator" in gets, lang == "de")
+                finally:
+                    self.close(pg)
 
     def test_login_links_return_to_current_address(self):
         pg = self.open(path="/de/community/?claim=ev-1#c-events-import")

@@ -43,7 +43,13 @@ def block(pid, lang, ep_url):
     return f'{css}<section class="en-quotes"><h2>{esc(t[0])}</h2>{lc}{"".join(out)}</section>'
 
 
-def ld(base, pid, lang, ep_url):
+def _about(base, quote, ents):
+    """Keep the original quotation if an extracted topic has no public page."""
+    return [{"@id": f"{base}/entity/{key}/#entity"} for key in quote.get("about") or []
+            if ents is None or key in ents]
+
+
+def ld(base, pid, lang, ep_url, ents=None):
     """Quotation-Knoten (creator = Personen-Entitaet)."""
     out = []
     for q in for_person(pid, lang):
@@ -51,7 +57,8 @@ def ld(base, pid, lang, ep_url):
         n = {"@context": "https://schema.org", "@type": "Quotation", "@id": f"{base}/entity/{pid}/#quote-{q['id']}", "text": q["text"], "inLanguage": q["lang"],
              "creator": {"@id": f"{base}/entity/{pid}/#entity"}}
         if u: n["isPartOf"] = {"@id": u.rstrip("/") + "/#episode"}   # Folgenseiten (Hauptshow und Dub) definieren den Knoten #episode
-        if q.get("about"): n["about"] = [{"@id": f"{base}/entity/{x}/#entity"} for x in q["about"]]
+        if about := _about(base, q, ents):
+            n["about"] = about
         out.append(n)
     return out
 
@@ -81,7 +88,8 @@ def episode_block(eid, lang, base, ents=None):
                    f'<a href="{base}{_pfx(lang)}/entity/{esc(pid)}/">{esc(name)}</a>{(" · " + ts) if ts else ""}</figcaption></figure>')
         n = {"@context": "https://schema.org", "@type": "Quotation", "@id": f"{base}/entity/{pid}/#quote-{q['id']}", "text": q["text"], "inLanguage": q["lang"],
              "creator": {"@id": f"{base}/entity/{pid}/#entity"}}
-        if q.get("about"): n["about"] = [{"@id": f"{base}/entity/{x}/#entity"} for x in q["about"]]
+        if about := _about(base, q, ents):
+            n["about"] = about
         ld.append(n)
     css = "<style>.en-quote{margin:1em 0;border-inline-start:4px solid var(--ac);padding:.2em 1em}.en-quote blockquote{margin:0;font-size:1.05em}.en-quote figcaption{font-size:.9em}</style>"
     return f'{css}<section class="en-quotes sn-quotes"><h2>{esc(head)}</h2>{"".join(out)}</section>', ld

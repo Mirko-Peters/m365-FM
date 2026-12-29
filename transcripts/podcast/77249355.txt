@@ -1,0 +1,1549 @@
+Microsoft Graph and PowerShell Automation for Microsoft 365 Admins
+
+You've got a portal. A folder of scripts.
+
+And somewhere along the way, you decided that's automation.
+
+But in reality... it's just a person with shortcuts. Microsoft Graph PowerShell only works safely when you treat it as an identity and permission model first, and a scripting tool second.
+
+Let me show you what that looks like when it goes wrong.
+
+Picture an admin. Call him Dan. Mid-size company, about eight thousand users, and a licensing change on the calendar. Finance wants a certain add-on license removed from everyone in one department, and added for another.
+
+Dan knows PowerShell. He's good at it. So he skips the portal — clicking through eight hundred accounts sounds miserable — and writes a script.
+
+He opens a session. Signs in with his own admin account, the one with Global Administrator, because that's the account that always works. Pulls the users, loops through them, and calls the license assignment cmdlet for each one.
+
+It runs. It's fast. For the first two hundred users, everything looks fine.
+
+Then the console starts throwing errors. Too many requests. The service is pushing back, and Dan's script wasn't built for that. So he does what most of us would do at four PM on a Thursday. Hits Ctrl+C, adds a short sleep to the loop, and runs it again from the top.
+
+Here's the problem. The script wasn't safe to run twice.
+
+The first run already changed two hundred accounts. The second run starts over, working from a filter Dan wrote quickly, matching on a department name. But part of that department field had been edited by HR the day before. A few contractors carried the same department text. Two shared mailboxes had it too. And a handful of executive assistants — who sit in that department but were meant to keep their licenses — matched as well.
+
+The script didn't care. It had no way to care. It borrowed Dan's identity, and Dan's identity can change any user in the tenant. So it changed all of them.
+
+Nobody stopped it, because nobody was watching. Dan went to get coffee while the loop ran. By the time he came back, the wrong users had lost their licenses, and a few mailboxes had gone into a grace period.
+
+Monday morning, the executive assistants had no Teams, no Outlook sync, nothing. And the first question from the CIO was simple.
+
+Who did this?
+
+The audit log had one answer. Dan. Under his own name, indistinguishable from a manual click.
+
+Now look at what actually failed. It wasn't the loop. It wasn't the throttle, either. The throttle was just the moment things got messy.
+
+Three structural choices caused it. The script ran under an identity with far more rights than the job needed. It had no preview mode, so nobody saw the list before it changed. And it wasn't safe to rerun, so a failure halfway through left the tenant in a state nobody could describe.
+
+None of those are scripting skills. They're design decisions. And they were made by default, because nobody made them on purpose.
+
+So that's what this episode is about. Not how to write a loop faster. How to decide, before the first line runs, what the script is allowed to be.
+
+And here's a way to hold that in your head. Before any script touches your tenant, it has to pass a spoken checklist. Six questions. If you can't answer all six out loud, the script isn't ready.
+
+One. Which identity runs this, and is it the right one?
+
+Two. What is the smallest permission that gets the job done?
+
+Three. Can I see exactly what it will change before it changes anything?
+
+Four. If it stops halfway, can I run it again safely?
+
+Five. Where does the record of what it did go?
+
+Six. Who owns it when I'm not here?
+
+Dan could answer none of those. Not one. And he's not careless. He's the person who got everyone's printer working in 2015. He just worked inside a model where the answers never had to exist.
+
+That's the point. The portal never asked those questions, because a person was standing in the way. Automation asks them every time, whether you answer them or not. If you don't, the defaults answer for you.
+
+So here's where we're going. The SDK. Authentication. Permissions. Bulk work. Throttling. Reporting. Safe patterns.
+
+And notice the order. It isn't a tool tour. It's a progression.
+
+We start with the old model, where trust comes from a person who's present, authorized, and watching. Then we look at what Graph actually is, so you can see why one API replaced five dialects. After that, identity, because every call needs an answer to who's asking. Then permissions, because identity without limits is just a bigger risk. Then ownership and governance, so the automation doesn't outlive the people who understand it. And only after all that foundation do we get to the work itself: reading data, changing it in bulk, surviving throttling, and building reports people use.
+
+By the end, you won't have a folder of scripts. You'll have a different trust model, where the safety is built into the design, not carried around in someone's head.
+
+And if you want your Microsoft 365 operations to run without you clicking, subscribe. Because before any of the technical layer, we need the model that sits underneath it.
+
+Quick word from today's sponsor, and it connects to this topic more than you'd think.
+
+Migrations create bulk problems. Thousands of mailboxes move, and afterward someone has to fix licenses, groups, and permissions at the same scale. That cleanup is where Graph automation usually gets its first real workout.
+
+Stellar Migrator for Exchange is built for the move itself. It handles mailbox migrations between Exchange environments, including to Microsoft 365, and it's designed to keep the cutover simple. You map the mailboxes, run the migration, and track progress without scripting the whole thing by hand.
+
+That means less improvised scripting during the part of the project where mistakes cost the most.
+
+And if you want to sponsor this podcast, or work with me on thought leadership, reach out to Mirko Peters directly. The details are in the description.
+
+Now, back to the model behind every script.
+
+In most organizations, admin work is just a sequence of clicks.
+
+Entra admin center. Exchange admin center. Teams admin center. SharePoint. Intune.
+
+Five portals. Five navigation trees. One person moving between them. You open a user, change a setting, close the tab, and open the next one. It works. It feels productive. And it hides an assumption nobody ever wrote down.
+
+A human is always present.
+
+Always authorized.
+
+Always watching.
+
+Think about what that means. Every click happens under your own account, with your own rights, while you look at the screen. If something looks wrong, you stop. If a result surprises you, you notice. The portal gives you a safety net, and the safety net is you.
+
+That's the model. And at small scale, it holds.
+
+Let's put real numbers on it, because the numbers are what break it.
+
+Say the change is simple. Remove one license from a user, add a different one, and update a department field. In the portal, that's about ninety seconds per user if you're fast. Open the user. Click Licenses. Uncheck one box. Check another. Save. Wait for the green banner. Go back to the list. Find the next name.
+
+Fifty users. That's seventy-five minutes of clicking. Call it an afternoon task, with a coffee break. And here's what matters... you're looking at the screen the whole time. By user twelve, you notice the department field has a typo in it. You stop. You fix the filter. You go back and correct the first twelve. Nothing reaches user thirteen. The safety net is your own attention, and at fifty users, your attention holds.
+
+Now five thousand users. Same ninety seconds each. That's seven thousand five hundred minutes. One hundred twenty-five hours. Over three full work weeks for one person, with no meetings and no email.
+
+So nobody does it that way. You split it. Four admins, a shared spreadsheet, a column called "done." Each person takes twelve hundred rows. And now the model starts to bend.
+
+Admin one assigns the license. Admin two reads the same row an hour later, doesn't see the "done" mark because the sheet hadn't refreshed, and toggles it again. The user loses the license they just received. Admin three is tired on day four and clicks the wrong row, so a user in Legal ends up with a Finance license. Nobody catches any of it, because nobody is checking the work of the other three.
+
+Mistakes still get caught. But only when someone happens to look. At this size, correctness depends on luck and on how well four people stay in sync for days on end.
+
+And then fifty thousand users.
+
+One hundred twenty-five thousand minutes. That's over two thousand hours. More than a year of full-time clicking for one person. Even with a team of ten, every one of them clicks full time for more than five weeks. People rotate off. New people rotate on. The spreadsheet has a hundred tabs. The instructions get passed along by memory, and memory drifts.
+
+At that point, nobody watches every change. Nobody can. If the logic is wrong, it's wrong in thousands of places before anyone sees the first symptom.
+
+So the portal model doesn't fail because clicking is slow. It fails because the safety net is a human eye, and a human eye doesn't scale. It sees one screen at a time.
+
+So you write a script. Sensible move. But here's the problem.
+
+Most admins write that script the way they work in the portal. They sign in as themselves, or as a shared admin account, and they run it. The script inherits every right that account has. Global Administrator, mailbox access, everything.
+
+Nobody chose that. It just happened, because the script borrowed the identity of the person who wrote it.
+
+And so the old assumption travels straight into the automation. The script acts as a human who's present, authorized, and watching... except now there's no human watching. Maybe it's running at 2 a.m. Maybe it's a scheduled task that someone set up three years ago and left the company a year later.
+
+The account still works. The password never expires. The script keeps running with full rights and no oversight.
+
+That's not automation. That's a privileged account on autopilot.
+
+Let me show you what that looks like, step by step, because it doesn't feel dramatic while it's happening.
+
+Picture a company with about thirty thousand mailboxes. An admin is asked to disable sign-in for accounts belonging to a team that was just divested. About three hundred people. Clean, simple request.
+
+Step one. The admin writes a script. It signs in as the admin's own Global Administrator account, because that account never gets blocked by anything. The script pulls users and filters on the company name field.
+
+Step two. The filter reads: company name contains "Contoso." Sounds precise. But that exact word sits in the company name of the divested team... and also in the name of the parent group, the holding company, and half of the shared mailboxes. It's a substring match, not an exact match.
+
+Step three. The script runs. There's no preview, so there's no list to read first. It loops through the matches and calls the cmdlet that blocks sign-in, then moves to the next one.
+
+Step four. The first two hundred accounts are the right ones. Everything looks normal in the console. Output scrolls by. No errors.
+
+Step five. At about account three hundred, the script keeps going. Because the filter matched far more than three hundred. It's quietly working through the finance department, the sales floor, the service desk.
+
+Step six. The admin has stepped away. The job takes about forty minutes. And forty minutes is long enough for two thousand accounts to be disabled.
+
+Step seven. The first calls come in at the start of the next shift. People can't sign in. Phones go to voicemail, because the voicemail integration depends on those accounts. The service desk is flooded, and it can't even reset passwords for the affected users, because the accounts are blocked, not locked out.
+
+Step eight. The CIO asks who did this. The audit log answers. One name. The admin. No hint that a script was involved, no flag that this was a bulk change, and no way to tell the mistake from a deliberate act.
+
+Now look at what failed. It wasn't the loop, and it wasn't the filter, not really. A bad filter is a normal mistake. Everyone writes one eventually.
+
+What failed is that nothing stood between the mistake and the tenant. No preview. No ceiling on how many accounts one run may change. No identity limited to the few accounts in scope. And no snapshot of the state before the change, so even the cleanup took days.
+
+A person clicking would have noticed by account ten. The script noticed nothing, because noticing was never built into it.
+
+So here's a way to know whether your own tenant has reached this edge. Say these out loud. If you nod to two or more, the portal model is already costing you.
+
+One. A change request lands, and your first thought is how many days it will take, not how many minutes.
+
+Two. You keep a spreadsheet to track which users you've already handled.
+
+Three. More than one person works the same list at the same time.
+
+Four. You've finished a bulk change and couldn't prove, from a log, exactly which objects you touched.
+
+Five. A mistake in the middle of a batch means someone starts over, because nobody can say where it stopped.
+
+Six. You have a script that works, but it runs under your own admin account, and nobody else has ever read it.
+
+Seven. You've said the words "I'll just do it quickly in the portal" for something that affects hundreds of objects.
+
+If that list feels uncomfortably familiar, nothing's wrong with you. You've outgrown the model. The model never promised to scale, and you've asked it to.
+
+So the shift isn't about speed. Automation is not faster clicking. If you treat it that way, you just make the same mistakes quicker and at larger scale.
+
+Automation is a different trust model.
+
+In the portal, trust comes from the person. In automation, trust has to come from the design. Which identity runs the code. What that identity is allowed to touch. How long its credential lives. What gets logged when it acts. Who owns it when you're gone.
+
+Those are structural questions, not scripting questions. And you can't answer them by writing better loops.
+
+So let me put the two models side by side, plainly.
+
+In the old model, you trust the person. You trust that they read the screen. You trust that they noticed the odd result. You trust that their account only does what they intend, because they're the one holding it. The rights are broad, because a broad account is convenient. And the proof of what happened lives in their memory and in a shared log with their name on it.
+
+In the new model, you trust the design. The identity is narrow, so even a bad run can only reach what it was given. The preview mode shows the list before a single object changes. The ceiling stops a runaway job at a number you chose in advance. The credential is a certificate or a managed identity, so there's no password to share. The log records every object, tied to a named app with a named owner. And the snapshot says what used to be there.
+
+Notice what changed. Nothing about the person got better. Nobody became more careful, more focused, or more talented. The safety moved out of the human and into the structure.
+
+That's the whole shift. The old model asks, "Do I trust this admin?" The new model asks, "What can this identity possibly do wrong?" And it makes the answer small on purpose.
+
+That trust model has one front door. It's the same door the portals use behind the scenes, and it's called Graph.
+
+Most admins look at Microsoft 365 and see a stack of products.
+
+Exchange. Teams. SharePoint. Intune. Entra ID.
+
+Each one has its own portal. Its own admin habits. And for years, its own way of being automated. Exchange had remote PowerShell. Entra had the MSOnline module. Teams had its own module. SharePoint had another. Five products, five scripting dialects, five ways to log in.
+
+Graph removes that split.
+
+Microsoft Graph is one API surface that sits in front of all of it. Same host, same authentication system, same request pattern. You send a request to graph.microsoft.com, and what you reach depends on the path you ask for.
+
+Let me make that concrete with one small task. Read the mail folders in a single user's mailbox. That's it. Folder names, how many items in each.
+
+Here's how it went in the old world.
+
+You open a PowerShell window. You run Connect-ExchangeOnline, or back in the day, you built a remote session with New-PSSession against a connection URI and imported it. That session pulled down a whole set of Exchange cmdlets and loaded them into your window. Then you ran Get-MailboxFolderStatistics, passed the mailbox identity, and got back a table.
+
+Now look at what that required. A session to Exchange specifically. A module or imported session that only knows Exchange. An Exchange admin role on your account, because the remote session ran with your rights. And the output was Exchange's own shape, with property names and size formats that nothing else in Microsoft 365 uses.
+
+Now say your boss asks a follow-up. Which groups is this same user in, and which devices do they own?
+
+Different question, different product. Groups meant the Entra module. Devices meant Intune, or the Entra module again, depending on which kind. So you opened another connection, with another module, and another sign-in. And each one returned objects in a slightly different style, so stitching the answers together meant writing glue code just to line up the names.
+
+Here's the same task through Graph.
+
+You connect once, with the scope that covers mail read access. Then you ask for the path /users/{id}/mailFolders. Graph checks your token, checks the permission, and returns a list of folders as JSON. Folder name, total item count, unread count, child folder count.
+
+And the follow-up? Same connection. You change the path. /users/{id}/memberOf for groups. /users/{id}/ownedDevices for devices. You don't open a new session. You don't load a new module. You add a permission to your token, if it's not there yet, and the results come back in the same consistent style.
+
+Same task. One session instead of three. One shape of output instead of three. And a permission model you can actually read, because the permission is named in the request path's documentation, instead of buried in a role assignment on a mailbox somewhere.
+
+That's the practical difference. Not a new feature. A new shape.
+
+And that's the real shift. Graph doesn't think in products. It thinks in resources.
+
+A user is a resource. A group is a resource. A device, a mailbox message, a Teams channel, a SharePoint site. Each one has an address, and you read or change it the same way every time. You get it, you list it, you create it, you update it, you delete it. The verbs don't change just because the workload does.
+
+So when you ask for a user's mail folders, and then that same user's managed devices, and then their group memberships, you're not switching tools. You're changing the path.
+
+That matters more than it sounds. Once you learn the shape of one request, you can read the shape of all of them.
+
+So let me show you how to build one of these from nothing. Because a Graph URL isn't something you memorize. It's something you assemble, one piece at a time.
+
+Here's the scenario. A manager leaves. HR wants a list of that manager's direct reports, and for each of them, the folders in their mailbox, so the team can check that nothing important is stranded in a personal folder before handover.
+
+Two questions, then. Who reports to this manager? And what's in each of their mailboxes?
+
+Step one. Start with the host and the version.
+
+https://graph.microsoft.com/v1.0
+
+That's the front of every request. The host says it's Graph. The version says you want the stable contract. Everything else hangs off that.
+
+Step two. Name the resource you're starting from. The manager is a user, so you add the users collection.
+
+/users
+
+And you need to point at one specific person. You can use their object ID, or their user principal name. So the path grows.
+
+/users/anna.keller@contoso.com
+
+Step three. Ask for the relationship. Direct reports are a relationship on a user, and Graph names it plainly.
+
+/users/anna.keller@contoso.com/directReports
+
+Now stop and read that out loud. Users, Anna, direct reports. It reads like a sentence. That's the design.
+
+Step four. Trim what comes back. By default, you'd get a pile of properties for each report. You only want a few, so you add a query option.
+
+?$select=id,displayName,userPrincipalName
+
+Now the full request reads:
+
+https://graph.microsoft.com/v1.0/users/anna.keller@contoso.com/directReports?$select=id,displayName,userPrincipalName
+
+That's your first answer. A short list of people, each with an ID you can reuse.
+
+Step five. Now the second question. For each of those people, ask for mail folders. You take the ID from the first result, and build a second path from the same start.
+
+https://graph.microsoft.com/v1.0/users/{id}/mailFolders?$select=displayName,totalItemCount
+
+Same host. Same version. Users collection, one specific user, then the mail folders relationship. The pattern didn't change. Only the middle part did.
+
+Step six. Check the permissions before you run any of it. The directory side needs a permission that can read user relationships, like User.Read.All. The mailbox side needs Mail.Read, or the narrower Mail.ReadBasic.All if folder names are all you need. You look both up in the permissions reference, pick the lowest that works, and give the script only those.
+
+And here's the catch worth planning for. Mail.Read as an application permission covers every mailbox in the tenant. So before this runs unattended, you'd scope it with an access policy, so the app can only reach the mailboxes of that team. We'll come back to that. For now, notice what just happened.
+
+You built two questions out of the same five parts. Host. Version. Resource. Relationship. Options. Once you see those parts, you can build the URL for almost any task, even one you've never run before.
+
+In PowerShell, that whole thing is two cmdlets. Get-MgUserDirectReport for the first question. Get-MgUserMailFolder in a loop for the second. And now you know exactly what each one is doing underneath, because you built the path by hand.
+
+Now, Graph comes in two versions. The v1.0 endpoint and the beta endpoint.
+
+V1.0 is a contract. Microsoft commits to keeping those resources and properties stable. Scripts you write against it should still work next year.
+
+Beta is a preview. New features show up there first, but the shape can change, and things can disappear without much warning. Microsoft says plainly that you shouldn't depend on beta in production.
+
+And that makes the choice a risk decision, not a convenience decision. If a script runs on a schedule and nobody's watching, a property that quietly changes shape can break it, or worse, make it do something you didn't intend. Use beta to explore. Use v1.0 to run.
+
+Let me show you what that looks like when it's ignored, because it doesn't announce itself.
+
+Picture an admin named Priya. She needs a report of risky sign-ins, and the feature she wants only exists on beta. So she builds the script against the beta endpoint. It works. She schedules it for every morning, pipes the output to a spreadsheet, and the security team starts reading that spreadsheet as part of their daily check.
+
+Step one. For three months, nothing happens. The report lands every morning. The numbers look right.
+
+Step two. Microsoft updates the beta endpoint. A property that was called one thing gets renamed. It might be a risk level field, or a state field. It's a normal change on a preview surface, and nobody sends Priya a notice.
+
+Step three. Her script runs that night. It asks for the old property name. The API doesn't throw an error. It just doesn't include that property in the response anymore. So the field in her output is empty.
+
+Step four. Her script was written to filter on that field. Rows where the risk level equals "high." With the property missing, nothing equals "high." The filter matches zero rows.
+
+Step five. The report goes out. It's clean. It says there are no high-risk sign-ins today. And it says the same thing the next day, and the day after.
+
+Step six. For nineteen days, the security team reads a report that says everything is fine. Nobody questions it, because it's always been quiet, and quiet is what a healthy tenant looks like. Meanwhile, real risky sign-ins are happening, and they aren't reaching anyone's screen.
+
+Step seven. Someone finally cross-checks against the portal and finds a list that doesn't match.
+
+Look at what failed. Not the script's logic. Not the schedule. The contract. The script depended on something that was never promised to stay put. And because Graph returned an empty field instead of an error, the failure looked exactly like success.
+
+That's the dangerous kind. A loud failure gets fixed in an hour. A silent one gets trusted for weeks.
+
+So the defense isn't just "avoid beta." It's two habits. If you must use beta for a feature that isn't stable yet, treat that script as temporary, put a review date on it, and watch for the stable version. And in every script that makes a decision from data, check that the data is actually there. If the property you filter on is empty for every single row, stop and raise an alert, because a field that's null everywhere is far more likely to be a change than a coincidence.
+
+Which brings us to the pressure behind all of this. The old tools are going away.
+
+The MSOnline module and the AzureAD module are retired. Microsoft pointed everyone toward Graph, and anything still using those modules is running on borrowed time. Parts of the older Exchange tooling are following the same road, with legacy authentication and basic-style connections being shut off.
+
+So the pattern is clear. Microsoft isn't maintaining five automation systems anymore. It's maintaining one.
+
+And that changes how you should think about your own scripts. Let me give you a spoken checklist of the mental shifts. Say these out loud, because if any of them still feels wrong, you're carrying the old model.
+
+One. Products become resources. You stop asking "which admin center is this in?" and start asking "what is the thing, and what's its address?"
+
+Two. Portals become an API. The portal is just one client of Graph. Your script is another client of the same thing, with the same rules.
+
+Three. Modules become one SDK. Instead of five modules with five sign-ins, you have one connection and the parts you choose to install.
+
+Four. Roles become permissions. You stop asking "which admin role do I need?" and start asking "which permission does this exact call require?"
+
+Five. Passwords become tokens. A person's password never goes near the request. A token goes out, and it says who's asking and what they're allowed to do.
+
+Six. Stable becomes a choice. You pick v1.0 or beta on purpose, knowing which one you can trust unattended.
+
+If you can say all six without hesitating, you've made the shift. If you stumble on number four, that's normal. It's the one that takes the longest, and the next few sections are mostly about it.
+
+And that forces something on you.
+
+You can't just swap one cmdlet name for another and call it migrated. The old modules signed in as an admin and inherited admin rights. Graph doesn't work that way. Every call has to carry proof of identity and a permission that covers the exact thing you're touching.
+
+So here's the flow — hold this in your head, because everything later in this episode hangs on it.
+
+A request goes out. It carries a token. That token says who is asking and what they've been granted. Graph checks the permission against the resource. And then, only then, it sends back a response.
+
+Request. Token. Permission check. Response.
+
+If the token is wrong, you get nothing. If the permission is missing, you get an error. If the permission is too broad, you get your answer... and a tenant that's exposed more than it should be.
+
+That last case is the dangerous one. It doesn't look like a failure. It looks like success.
+
+Now step back and look at what one API surface actually gives you. It connects straight to the trust model from the last section.
+
+In the portal model, trust lived in the person. You trusted the admin to be present, careful, and watching. Five portals meant five places where that trust had to hold, and five different sets of rights quietly stacked up on one account.
+
+With Graph, there's one door. Every request goes through the same check. Who's asking. What are they allowed to do. What are they touching. That single checkpoint is the first time all of Microsoft 365 answers those questions in the same way.
+
+And that matters. A rule you can't state in one sentence is a rule you can't enforce. Now you can state it. Every call carries a token. Every token carries a permission. Every permission names a resource.
+
+That's the structure the old model never had. And it's why the next few sections matter. A single door only helps if you decide who gets a key, and how big that key is.
+
+First, though, you need a way to walk through that door.
+
+You can talk to this API with plain web requests. Plenty of developers do. But most admins want something that feels like the tools they already know.
+
+And that's PowerShell. It's the one most of you already use every day, and Microsoft built an SDK so you can speak to Graph from it.
+
+Here's the first thing to understand about the SDK.
+
+It isn't a separate system. It's a wrapper.
+
+Every cmdlet you run turns into a web request to a Graph endpoint. Get-MgUser sends a GET to the users path. New-MgGroup sends a POST to the groups path. There's no hidden logic behind the curtain, and no second set of rules. If you know the endpoint, you can predict the cmdlet. If you know the cmdlet, you can predict the endpoint.
+
+That matters when something breaks. An error from a cmdlet is an error from the API, passed along with a PowerShell accent. So when a call fails, you read it as a Graph problem, because that's what it is.
+
+Now, the install. And this is where people hit the first wall.
+
+The SDK ships in two families. Microsoft.Graph targets v1.0, the stable contract. Microsoft.Graph.Beta targets the beta endpoint. Same idea we covered earlier, just packaged as modules. And you can install both side by side, because the beta cmdlets carry Beta in their names, like Get-MgBetaUser.
+
+But here's the catch. Microsoft.Graph isn't one module. It's a parent that pulls in around forty submodules. Users. Groups. Mail. Teams. Identity governance. Device management. Each workload gets its own piece, and the full set is big.
+
+Install the whole thing and you get a slow import, a long download, and more surface area for version conflicts. Some of those submodules depend on a shared authentication module, and if two of them land on different versions, you get errors that have nothing to do with your script.
+
+Let me make that concrete, because the difference is bigger than people expect.
+
+Say you've got a fresh build agent. Clean machine, nothing installed. Your script needs to read users and groups, and that's it.
+
+Path one. You run Install-Module Microsoft.Graph.
+
+PowerShell goes to the gallery and pulls the parent module. Then it pulls every submodule it depends on. Dozens of packages, hundreds of megabytes on disk once they're unpacked. On a decent connection, that's several minutes. On a locked-down build agent behind a proxy, it can be a lot longer.
+
+And then the import. When your script runs Import-Module, or when a cmdlet auto-loads the module on first use, PowerShell has to read all of that. The first call can take a long time to even start. On a small VM, the session also holds a large chunk of memory just for module metadata. You haven't made a single request yet, and the session is already heavy.
+
+Path two. You run Install-Module Microsoft.Graph.Authentication, then Microsoft.Graph.Users, then Microsoft.Graph.Groups.
+
+Three installs. The authentication module is the shared base, so it's small. Users and Groups are two slices of the larger set. The download is a fraction of the size. The import takes a few seconds. And memory stays light, because only the cmdlets you actually need are in the session.
+
+Same script. Same result. One path finishes before your coffee cools. The other makes you wait, and then asks you to carry the weight on every run.
+
+On a laptop, that's an annoyance. On an agent that spins up fresh for every job, it's a tax you pay every single time. Multiply four minutes of install by a nightly job, and you've burned about a full day of compute per year for no reason.
+
+So install only what you use.
+
+If your script reads users and groups, you install Microsoft.Graph.Users and Microsoft.Graph.Groups. The authentication module comes along automatically. Your session loads in seconds instead of minutes, and you've reduced what can go wrong. A reporting script has no business carrying the Teams module around.
+
+And there's a second benefit that people miss. A smaller install makes the script honest about what it does. When someone reads the requirements and sees Users, Groups, and Mail, they know the scope of the job before they open a single line of code. When they see the whole parent module, they know nothing.
+
+And then there's the part that bites people months later. Version pinning.
+
+On your own laptop, running the latest version is fine. You're there. If a new release changes behavior, you notice, and you fix it.
+
+On a schedule, nobody notices.
+
+Say your runbook installs the newest module every time it starts. One day Microsoft ships a release with a changed default, a renamed parameter, or a fixed bug that your script quietly depended on. Nothing in your code changed. The behavior did. And the first sign of trouble is a report that's wrong, or a job that failed overnight.
+
+So in automation, you pin the version. You name the exact one you tested, install that, and import that. You move forward on purpose, in a test run, with someone looking at the result. "Latest" is a fine default for exploring. It's a bad default for anything unattended.
+
+Let me show you what happens when nobody pins it.
+
+Picture an admin named Marcus. He's built a nightly job that disables stale guest accounts. It runs in a scheduled task on a utility server. At the top of the script, there's a line he copied from a tutorial years ago.
+
+Install-Module Microsoft.Graph -Force
+
+The Force switch means "don't ask, just do it." And without a version named, "just do it" means "get whatever is newest."
+
+Step one. For months, nothing changes. Each night the task starts, the line runs, the gallery says the module is already current, and the script moves on. Marcus forgets the line is even there.
+
+Step two. Microsoft ships a new major release. It's well documented. The release notes mention that a default changed, and that some output objects now come back with different property names. For most people, this is a minor migration note.
+
+Step three. That night, the task starts. The install line sees a newer version on the gallery and pulls it down, replacing the one Marcus tested. Nobody approved this. Nobody was awake. The change happened because the script asked for "latest," and the gallery answered honestly.
+
+Step four. The script runs. It asks for users with a filter and reads a property to decide who's stale. But in the new version, that property is shaped differently. It still exists, but the value comes back empty for guests who never signed in. The script's check is written like this: if the last sign-in is older than ninety days, disable. An empty value isn't older than anything. The comparison quietly returns false for every row.
+
+Step five. The job finishes with a green status. No error. No warning. Zero accounts changed. The log says "processed 412 users, disabled 0."
+
+Step six. For weeks, nothing gets disabled. The stale guest list grows. Nobody notices, because a quiet job looks like a healthy one. A quarterly access review finally asks why there are guests with no sign-in for two years, and someone checks the job history. The log says the same thing every night.
+
+Look at what failed. Not the logic. Not the schedule. Not even the new release, which did exactly what its notes said. What failed was an unpinned dependency on an unattended machine. The behavior moved, and nothing in the script was built to notice.
+
+Now the fix is small, and it has three parts.
+
+First, name the version. Install-Module Microsoft.Graph.Users with RequiredVersion set to the one you tested. Or better, install it once, during a controlled change, and remove the install line from the script entirely. A runtime script has no business shopping at the gallery.
+
+Second, check what you got. At the start of the run, read the loaded module version and compare it to the expected one. If it doesn't match, stop and alert. A script that refuses to run on an untested version is annoying once, and cheap forever.
+
+Third, make a zero result suspicious. If a job that normally disables a handful of accounts disables none for a week, that deserves a flag. Silence is data, too.
+
+Marcus didn't write a bad script. He wrote a script that trusted the future.
+
+Now, how do you find the right cmdlet? The SDK has well over a thousand of them, and the names are long.
+
+You start from the endpoint. Say the documentation shows a request to the mail folders path for a user. You hand that URI to Find-MgGraphCommand, and it tells you which cmdlet maps to it, which module it lives in, and which permissions it needs. You can also search the other direction, from a keyword to a list of matching commands.
+
+Let me walk through it, because the first time feels like magic and the tenth time feels like muscle memory.
+
+The task. A colleague sends you a documentation page. It shows a request like this.
+
+GET https://graph.microsoft.com/v1.0/users/{id}/mailFolders
+
+And a note says it lists the mail folders in a user's mailbox. You want to run it in PowerShell. You don't know the cmdlet name.
+
+Step one. Install the command finder. It lives in the authentication module, so you've probably got it already. If not, install Microsoft.Graph.Authentication.
+
+Step two. Run Find-MgGraphCommand with the Uri parameter. You give it the path as it appears in the docs, with the placeholder in curly braces. For example, the Uri value is "/users/{id}/mailFolders" and you add the Method as GET.
+
+Step three. Read the answer. It comes back as an object. It names the command, something like Get-MgUserMailFolder. It names the module, Microsoft.Graph.Mail. It names the API version, v1.0. And it lists the permissions that endpoint accepts, from least to most privileged.
+
+Step four. Look at the permissions. For mail folders, you'll see a short list. Mail.ReadBasic, Mail.Read, Mail.ReadWrite. The narrowest one that works comes first. If you only want folder names and counts, the narrowest one is enough.
+
+Step five. Install only the module it named. Install-Module Microsoft.Graph.Mail. Not the parent. Just the one slice.
+
+Step six. Connect with only that scope, and run the cmdlet.
+
+Notice what you just did. You went from a documentation page to a cmdlet name, a module name, and a minimum permission, in one command. And you picked the install and the scope from the answer, not from a guess.
+
+Now the other direction. Say you don't have a URL. You only have an idea. "I want to do something with licenses." You run Find-MgGraphCommand with a Command parameter and a wildcard, like "*License*". You get a list of every cmdlet that has License in the name. Assign a license. Get license details. Get subscribed SKUs. Each one comes with its module and its permissions.
+
+And one more search, which saves hours. Say you know the cmdlet but not the permission. You pass the cmdlet name, and the answer tells you what the call needs before you even run it. That's how you build a permission list for a whole script without trial and error.
+
+That one command turns the documentation into something you can run. REST examples become cmdlet names. And you learn to read the module structure, because the mapping is consistent.
+
+Still, sometimes there's no cmdlet. A brand new endpoint, a beta feature, or something the SDK hasn't generated yet.
+
+For that, you have Invoke-MgGraphRequest.
+
+It sends a raw request through your current connection. You give it a method and a URI, and optionally a body. It reuses the same token, the same permissions, and the same retry behavior. You get back plain objects, which are dictionaries rather than typed ones, so the output looks a little rougher. But nothing is out of reach anymore. If Graph can do it, PowerShell can ask for it.
+
+So the toolbox is simple. Cmdlets for the common work. Find-MgGraphCommand to locate them. Invoke-MgGraphRequest for everything else.
+
+Now let me give you the install decisions as a spoken checklist. Say these out loud before you write the install line for any new script.
+
+One. Full or selective? Only the submodules this script calls. If you can't list them, you haven't read the script yet.
+
+Two. Stable or beta? Stable for anything that runs on a schedule. Beta only for exploring, and with a review date if it stays.
+
+Three. Pinned or latest? Pinned for anything unattended. Latest only on your own laptop, while you're watching.
+
+Four. Where does the install happen? In a controlled step, once. Not inside the script every night.
+
+Five. What happens if the version doesn't match? The script should check, stop, and tell someone.
+
+Six. How will I know if the result is wrong but quiet? A count. A threshold. A comparison against yesterday. Something has to notice silence.
+
+If you can answer all six, the install line is a decision. If you can't, it's a habit. And habits are where unpinned jobs come from.
+
+Here's the idea underneath all of it. The SDK is a wrapper. It doesn't add rules. It doesn't hide the API. Every cmdlet is an endpoint with a PowerShell name, and every parameter is a query option with a friendlier label. So the same thinking you used to build a URL by hand applies to the module you install. Know the resource. Know the permission. Know the version. The SDK just saves you typing.
+
+That's why this section matters before authentication. If you treat the SDK as a magic box, you'll trust it the way Marcus trusted "latest." If you treat it as a thin layer over a contract, you'll know what it's doing, what it needs, and where it can quietly change underneath you.
+
+But the SDK is installed now, and it still can't do anything. Every one of those requests needs a token. And a token needs an answer to one question.
+
+Who are you?
+
+Graph asks that question in two different ways.
+
+And the way you answer it decides almost everything that follows. What the script can touch. What shows up in the logs. Who gets blamed when something changes.
+
+The first answer is delegated.
+
+In delegated mode, the script acts on behalf of a signed-in person. You run Connect-MgGraph, a sign-in window opens, you enter your credentials, you pass MFA, and the SDK gets a token that represents you. The script isn't a separate actor. It's you, with a faster keyboard.
+
+Now here's the part people miss. A delegated token doesn't carry all of your rights. It carries the overlap between two things.
+
+What you're allowed to do as a user.
+
+And what the app was granted, which Graph calls scopes.
+
+So if you're a Global Administrator, but you only consent to User.Read.All, the script can read users and nothing else. And if you consent to a broad scope but your account is a plain helpdesk role, the script still can't do what the role can't do. The result is the smaller of the two. The intersection.
+
+That's a useful limit. It means a delegated script can never exceed the person running it.
+
+Let me show you the intersection working, because it's easier to see than to explain.
+
+Take two admins. Call them Lena and Tomas. Lena is a Global Administrator. Tomas is a helpdesk operator who can reset passwords and read basic user info, nothing more.
+
+Both run the same line. Connect-MgGraph with the scope User.ReadWrite.All.
+
+Step one. Lena signs in. The consent screen appears, she accepts, and the token comes back. It holds the scope, and her role is more than enough to back it up.
+
+Step two. Lena runs a command to update a user's job title. It works.
+
+Step three. Tomas signs in and gets the same consent screen. He accepts. The token holds the same scope.
+
+Step four. Tomas runs the same command to update a job title. And it fails. Authorization_RequestDenied. The scope says yes. His role says no.
+
+Step five. Tomas isn't blocked because the script is wrong. He's blocked because the token only carries what both sides agree on. The app asked for write access. His account can't give it.
+
+Same script. Same scope. Two different outcomes. That's the intersection at work, and it's the quiet safety feature of delegated mode.
+
+Now flip it. Take the exact same job and run it as app-only, with User.ReadWrite.All granted as an application role.
+
+Step one. The script connects. No person, no role check.
+
+Step two. It runs the same title update. It works, for any user, in any department, including the CEO.
+
+Step three. Nobody's rights are in the way, because nobody's rights are in the picture. The grant is the whole story.
+
+That's the trade. Delegated borrows a ceiling from a person. App-only has no ceiling except the one you build.
+
+The second answer is app-only.
+
+Here, no person is involved at all. The script runs as itself, under an identity of its own. And it gets exactly the application permissions someone granted to that identity. Not an overlap with a user. Just the grant, nothing more, nothing less.
+
+So if the app was given User.Read.All as an application permission, it can read every user in the tenant, whether or not any human is signed in. Nobody enters a password. Nobody approves a prompt. The script asks, Graph checks the grant, and the data comes back.
+
+That's powerful. It's also why app-only deserves more care. Nobody's rights limit it, because no one's rights are involved.
+
+Now, a lot of admins hear this and ask a fair question. Which one should I use?
+
+Start with what interactive sign-in is good for. When you're exploring, Connect-MgGraph with a few scopes is exactly right. You're at the keyboard. You want to try a query, look at the shape of the output, and see what a property is called. The prompt is a feature there. It confirms that a human is present and that the access is deliberate.
+
+But take that same pattern and put it on a schedule, and it falls apart.
+
+A scheduled task can't click through a sign-in window. So someone does the workaround. They store a username and password in the script, or in a file next to it, or they sign in once and let a cached token keep going. Now there's a real person's credential sitting on a server, tied to a real person's rights, running jobs nobody watches.
+
+And when that person changes roles, or leaves, or has their password reset, the job fails. Or worse, it keeps running under rights it should have lost.
+
+Let me show you what that looks like in practice, because the difference is easy to say and easy to miss.
+
+Here's the interactive version. You open a PowerShell window on your laptop. You run Connect-MgGraph and ask for one scope, User.Read.All.
+
+A browser window opens. You pick your account. You type your password, or you tap an approval in the authenticator app. Then a consent screen appears, listing exactly what the app wants to read. You accept it.
+
+The window closes. The console says "Welcome to Microsoft Graph." And you run Get-MgUser, and the list comes back.
+
+Count what just happened. A window. A password. An MFA check. A consent screen. Four moments where a human had to be there, awake, with a phone in hand.
+
+Now try the same thing on a schedule.
+
+You save the script. You open Task Scheduler on a server, point it at the file, and set it to run at 2 a.m. every night.
+
+At 2 a.m., the task starts. It reaches the Connect-MgGraph line. And the SDK tries to open a browser window... on a server, in a session nobody's logged into.
+
+There's no screen to show it. There's no person to type a password. There's no phone to tap. The sign-in has nowhere to go.
+
+So one of two things happens. The script hangs, waiting for a window that will never be answered. Or it fails with an error, and the task history records a failure that nobody reads.
+
+That's the moment people reach for a workaround. And the workaround is where the real trouble starts.
+
+Let me walk through the most common one, step by step, because it doesn't feel risky while you're doing it.
+
+Step one. You sign in once, by hand, on that server, using your own admin account. The SDK caches a token on disk, so the next connection can reuse it without asking again.
+
+Step two. You schedule the task under your own account. It runs, finds the cached token, and connects without a prompt. It works. You test it twice. You go home.
+
+Step three. For a few weeks, it runs every night. The reports land. Nobody thinks about it.
+
+Step four. The token has a limited life. An access token lasts roughly an hour, and the refresh token behind it can quietly renew it for a while. But refresh tokens don't live forever. A password change can end one. So can a Conditional Access policy that asks for a fresh sign-in, a sign-in risk event, or a security reset.
+
+Step five. At 2 a.m. on a Tuesday, the refresh fails. The cached token is dead. The SDK now needs a human to sign in again, and there isn't one.
+
+Step six. The script throws an error at the connect line. But the rest of the script was written with a loose error setting, or the task wrapper swallows the exit code. So the task finishes and Task Scheduler marks it as successful.
+
+Step seven. The report file is never written. Or worse, an old file from last week sits in the folder, with a timestamp that nobody checks. Downstream, a dashboard reads it and shows stale numbers.
+
+Step eight. For eleven days, the job reports success and does nothing. A finance manager asks why the license count hasn't changed since the first of the month. Someone opens the task history, sees "completed," and spends an hour confused.
+
+Now look at what failed. It wasn't the script's logic. It wasn't the query. The job was built on a credential that belonged to a person, and a person's credential is built to expire when the person's situation changes. The failure was silent because the task reported on whether the script started, not on whether the work got done.
+
+That's the trap of delegated access on a schedule. It works right up until the one night it doesn't, and it gives you no warning. And it stays quiet, which is the worst way to fail.
+
+So let me put the same script in both modes, side by side, so you can see what changes and what doesn't.
+
+The job is simple. It reads the list of users who haven't signed in for ninety days, and writes it to a file.
+
+Run it as delegated first.
+
+Step one. You run the script yourself, at your desk. It connects with the User.Read.All and AuditLog.Read.All scopes. You sign in as yourself.
+
+Step two. Graph builds a token for you. It checks your role. You're a Reports Reader, so you're allowed to see sign-in data. The scope and the role overlap, so the call goes through.
+
+Step three. The data comes back. The script writes the file. It takes a minute.
+
+Step four. Now open the audit and sign-in logs. The sign-in shows your name, your device, your IP address, and the app that asked. The data access is tied to you as a person.
+
+Now run the identical script as app-only.
+
+Step one. The script runs from a server, with no human involved. It connects with a client ID, a tenant ID, and a certificate thumbprint.
+
+Step two. Graph builds a token for the app. There's no role to check, because the app isn't a person. Graph looks at the application permissions granted to it. If the app holds User.Read.All and AuditLog.Read.All as app roles, the call goes through.
+
+Step three. The same data comes back. The same file gets written. The output is identical.
+
+Step four. Open the logs again. This time, the sign-in appears under service principal sign-ins, a separate log. It shows the app's name, its client ID, and the IP address of the server. No person's name appears anywhere.
+
+Same script. Same data. Same file. But two very different records of who asked.
+
+And that difference matters most when something changes, not when something is read.
+
+Say the job doesn't just read. Say it removes a license. Run as delegated, and the audit log entry reads like this: user Dan, Update user. It looks the same as if Dan had opened the portal and clicked. Six months later, an investigator can't tell whether Dan did it by hand or whether a script did it for him.
+
+Run as app-only, the entry reads: application "License Cleanup Job," Update user. The initiator is the app. Anyone reading the log can see this was automated, which one, and with which identity. And if the app has a clear name and an owner, the investigator knows who to call.
+
+So app-only gives you cleaner evidence. It separates what people did from what the automation did. And that separation is exactly what the portal model never had.
+
+Now, the decision. I'll give it to you as a spoken checklist, because it's something you should be able to say out loud before you write a connect line.
+
+Say these in order. Stop at the first one you answer yes to.
+
+One. Am I at the keyboard, right now, watching the output? If yes, delegated is fine.
+
+Two. Is this a one-off, where I'm exploring or fixing something once? If yes, delegated is fine.
+
+Three. Will this run when nobody is signed in, on a timer or a trigger? If yes, app-only. No exceptions.
+
+Four. Will anyone else need to run it, or depend on its result? If yes, app-only. A job other people rely on can't depend on one person's session.
+
+Five. Does the change need to be clearly traceable as automation in the audit log? If yes, app-only.
+
+Six. Would the script break if my password changed tomorrow, or if I left the company? If yes, it's built on the wrong identity, and it needs to move to app-only.
+
+If you reach the end and still said yes to the first two only, you're in the delegated zone, and that's a fine place to be. Exploration is what it's for. But the moment a schedule appears in the picture, the answer flips.
+
+And there's a second failure on the other side of this choice. It's the one that happens when people hear "use app-only for automation" and stop listening there.
+
+Picture an admin named Sofia. She's told to automate a weekly report that counts users by department. Simple job. She does the right thing and moves to app-only.
+
+Step one. She registers the app. She needs to read users, so she looks for a permission.
+
+Step two. The portal lists a lot of options. She sees User.ReadWrite.All near the top, and it sounds like the safe, complete choice. Read and write. Why limit yourself?
+
+Step three. She grants it, gets admin consent, and the script runs. The report is perfect.
+
+Step four. Months later, a colleague borrows that app's client ID and certificate for a different job, because it already works. It can write users, so he adds a bulk update to it.
+
+Step five. His filter is wrong. The update hits users it shouldn't, and because the app has write access to the entire directory, nothing stops it.
+
+Look at what failed. Not app-only. The choice was right. The grant was wrong. A reporting job was given the rights of a remediation job, and the next person to touch it had no reason to question that.
+
+So moving to app-only isn't the finish line. It's the point where permission choices start to matter, because now the grant is the only fence there is.
+
+So the decision rule is short.
+
+If a human is present, use delegated.
+
+If a schedule runs it, use app-only. Exploration, one-off fixes, a quick check while you're on a call... delegated. Nightly reports, license cleanup jobs, anything triggered by a timer or a pipeline... app-only. If you can't say who's sitting at the keyboard, the script shouldn't be pretending someone is.
+
+There's one more difference, and it shows up later, usually at a bad moment. The audit logs.
+
+When a delegated script changes something, the log records the user. Your name is on it. That's accurate, in a sense, but it blurs two different things together. Was that you clicking in the portal, or was that a script you wrote last spring? The entry looks nearly the same.
+
+When an app-only script changes something, the log records the application. The app's name and ID are on the entry, and no person is attached. So when someone asks who deleted those forty groups, the answer is a specific, named identity with a defined purpose.
+
+That separation is a gift for investigations. It tells you what was automated and what was manual. But it only works if the app has a clear name and a clear owner, which is a problem we'll come back to.
+
+Now step back, because this choice is bigger than a connect line. It's the same question we started with in the trust model.
+
+Who's watching?
+
+With delegated access, a person is watching. Or at least, a person is assumed to be present, because their identity is the one doing the work. The rights are theirs. The prompt is theirs. The responsibility lands on their name. That's the old model, carried into a script, and it only holds while the person is actually there.
+
+With app-only access, no person is watching. So the design has to do the watching. The permissions are narrow because no human will notice if they're wide. The logs name a specific app because no human will remember what ran. The credential is a certificate or a managed identity because no human will be around to type a password. The checks, the ceilings, the alerts, they all move into the structure.
+
+That's the real meaning of the choice. Delegated says, "I trust the person at the keyboard." App-only says, "I trust the design I built." And a scheduled job that depends on the first one is a job that depends on luck.
+
+So here's a short recap you can say out loud.
+
+Delegated acts as a person, and the person's rights set the ceiling.
+
+App-only acts as itself, and the grant sets the ceiling.
+
+Delegated is for exploring, while you watch.
+
+App-only is for anything that runs without you.
+
+The logs show a person in one case and an app in the other.
+
+And the moment you pick app-only, you've accepted the job of choosing the grant carefully, because no one else will.
+
+Because here's what app-only actually requires.
+
+Your script needs an identity that isn't a person. Something that exists on its own, holds its own credential, and carries its own permissions. In Microsoft's world, that identity has a name.
+
+An app registration.
+
+An app registration is a record in Entra ID. It says this piece of software exists, and it's allowed to ask for tokens.
+
+That's all it is. But for your script, it becomes a real identity.
+
+Let me walk through creating one, because the first time feels heavier than it is.
+
+Open the Entra admin center and go to App registrations. Click New registration.
+
+Give it a name. And this matters more than people think. Not "Script1." Not "Test." A name that says what it does. "Nightly Guest Report, Read Only." Six months from now, someone will see that name in a sign-in log and need to decide whether it's safe to delete.
+
+Pick the account type. For an internal script, choose single tenant. That means only your directory can use this app. A multi-tenant app is for software you sell to other companies, and your reporting job isn't that.
+
+Skip the redirect URI. That field is for apps with a sign-in window, and a scheduled script has no window. Click Register.
+
+The overview page now shows two values you'll copy. The Application client ID, and the Directory tenant ID. Both are GUIDs. Both are safe to write down.
+
+That took about two minutes. And you now have an identity with a name, an ID, and no way to prove it yet.
+
+So it has three things you'll use every time.
+
+A client ID. That's the public name of the app, a GUID that says which app is asking.
+
+A tenant ID. That's the directory the app belongs to, so Graph knows where to check the grant.
+
+And a credential. The proof. Without it, the first two values are just a name and an address that anyone could type in.
+
+So the first two are not secrets. You can put them in a config file, and it's fine. The third one is where the risk lives.
+
+Think about what each value does on its own. The client ID says which app is asking. The tenant ID says which directory to ask. If someone steals both, they can knock on the door. They can't walk through it. Only the credential opens it.
+
+Entra gives you two kinds of credential for an app. A client secret and a certificate.
+
+Start with the secret, because it's what most tutorials show. You click "new client secret," copy the value, and paste it into a script. It works in about a minute. That speed is exactly the problem.
+
+A secret is a string. Just text. And text moves easily. It lands in a script file, then in a repo, then in a chat message when someone asks how the job works. It shows up in a screenshot, in a log, in a ticket. The portal only shows you the value once, so people save it somewhere, and that somewhere is rarely a vault.
+
+Secrets also expire, usually in six months to two years, and that sounds safe. But in practice it means someone creates a new one, and the old one lingers because nobody's sure what still uses it.
+
+That's the quiet breach. Not a dramatic attack. Just a valid secret in a place it shouldn't be, tied to an app with broad permissions, and nobody looking at sign-ins for that app. Anyone holding that string is the app. Graph can't tell the difference.
+
+Let me put the two credentials side by side, one step at a time, so you can see exactly where the secret leaks and the certificate doesn't.
+
+Start with the secret.
+
+You create it in the portal. A value appears on screen, a long string of letters and symbols.
+
+You copy it. It now exists in your clipboard, and in your clipboard history if that's turned on.
+
+You paste it into your script, or into a settings file beside it, so the job can sign in.
+
+You send the script to a teammate for a review. The secret travels with it, inside a chat message or an email attachment.
+
+The script lands on a shared drive, or a server, or a laptop. Now the secret exists in five places, and you can only name three of them.
+
+At sign-in, the script sends that secret across the wire to Entra. The secret itself is the proof. Whoever holds the string, holds the identity.
+
+Now the certificate.
+
+You generate a key pair on the machine that will run the job. The private half is created there, and it never leaves.
+
+You export only the public half, a small file with a .cer ending. This file is safe to email. On its own, it can't sign anything.
+
+You upload the public half to the app registration.
+
+At sign-in, the script uses the private key to sign a short message. Only the signature travels. Entra checks it against the public half and says yes or no.
+
+If someone intercepts that message, they hold a signature that works once, for a short window. They can't reuse it, and they can't work backward to the key.
+
+That's the whole difference. A secret is proof you carry around. A certificate is proof you make on the spot, from something that stays put.
+
+And that's why the secret leaks. It has to be copied to be used. Every copy is a new place to lose it.
+
+Before the certificate, let me show you what the secret looks like when it goes wrong. Because it never goes wrong on day one.
+
+Picture an admin named Jonas. He's asked to automate a weekly report of external guests. He does the right things at first. He registers an app, names it clearly, and grants a read-only permission.
+
+He creates a client secret, because it's the fast path. He copies the value.
+
+He pastes it into his script, in a line near the top. A variable called ClientSecret, set to the string. He tells himself it's temporary. He'll move it to a vault later.
+
+The script works. The report arrives every Monday. Nobody asks about the secret, so he never moves it.
+
+The team decides scripts belong in source control. Good idea. Jonas creates a repository, commits the script, and pushes it to the company's code platform. The secret goes with it, in plain text, in the very first commit.
+
+A few weeks later, he notices the line. He's a careful person, so he deletes it and replaces it with a vault call. He commits again. The current version is clean.
+
+But the repository keeps history. The first commit still holds the secret, and anyone with read access can open it in two clicks. Deleting a line from a file doesn't delete it from the past.
+
+Months later, a contractor gets read access to that repository for an unrelated project. Or the repository is switched to a wider audience. Or a laptop with a local clone is stolen. Pick any one. The secret is now outside the walls.
+
+Nobody notices. The app signs in from a new address once or twice a day. Those sign-ins land in the service principal log, which nobody reads. The app can read every guest and group member in the directory, and someone is quietly doing it.
+
+The secret finally expires, two years after it was created, and Jonas creates a new one. By then, nobody remembers that the old value was ever copied anywhere.
+
+Look at what failed. Not Jonas. He did most things right. The weak point was the credential itself. A secret has to be written down to be used, so it will be written down somewhere. And once it's written down, you can't tell who else has a copy.
+
+Now think about that same story with a certificate. The repository holds the script and the thumbprint. The thumbprint isn't a secret. It's a label. The private key lives in a certificate store on one server, marked non-exportable. Someone who clones the repository gets a script that can't sign in from anywhere else.
+
+Same mistake, different outcome. The structure caught it.
+
+Many teams add one more layer now. A secret scanner in the repository, which flags anything that looks like a credential before it's pushed. It's a good safety net. But notice what it does. It treats the symptom. The certificate removes the problem.
+
+So use a certificate.
+
+Here's why it's stronger. With a certificate, there are two halves. The public half goes into the app registration. The private half stays with your script. When the script signs in, it uses the private key to sign a request, and Entra checks that signature against the public half. The private key never travels. Nobody sees it in transit, and nobody can read it off the portal.
+
+To use one, you create it, upload the public part, and keep the private part safe.
+
+Creating it is simple. Let me walk through it for a test setup, step by step.
+
+On the machine that will run the job, open PowerShell. Run New-SelfSignedCertificate. Give it a subject name that matches the app, something like "CN=NightlyGuestReport." Set the certificate store location to the current user, or the local machine if the job runs under a service account. Choose a key length of at least two thousand forty-eight bits, and set the validity to one year, not ten.
+
+The command returns an object with a thumbprint. A long string of hex characters. Copy that. It's the label for this certificate, and you'll use it at sign-in.
+
+Export the public half. Use Export-Certificate with the certificate object, and give it a file path ending in .cer. This file contains only the public part. It's safe to send to the portal.
+
+Check the private key's permissions. If the job runs under a service account, make sure only that account can read the key. Not Everyone. Not Users. One account.
+
+Open the app registration in the portal. Go to Certificates and secrets, and choose the Certificates tab. Click Upload certificate, pick the .cer file, and add a short description with the date.
+
+Entra shows the thumbprint of what you uploaded. Compare it with the one from step two. They should match, character for character. If they don't, you uploaded the wrong file.
+
+That's it. About ten minutes the first time, and less each time after.
+
+And a note on the self-signed part. A self-signed certificate is fine for a test, and for many internal jobs, because Entra doesn't need to trust an authority. It only needs to match the public half you gave it. In a bigger environment, you'd issue it from your own certificate authority, so it follows your normal policy for key length, lifetime, and renewal.
+
+Then you upload that .cer file under the app's Certificates and secrets page. Entra shows you the thumbprint, a short hash that identifies it. You'll need that in a moment.
+
+Rotation works by overlap. You can attach more than one certificate to the same app. So you create the new one, upload it, switch the script to use it, confirm the job runs, and only then remove the old one. No gap, no outage, no rushed change at the last minute.
+
+Let me walk through a rotation, because it's the step most teams skip until it hurts.
+
+Sixty days before the old certificate expires, you create a new one on the same machine. New thumbprint, new public file.
+
+You upload the new public half to the app registration. Now the app has two valid certificates. Either can sign in.
+
+You change the script to point at the new thumbprint. Only that one line changes.
+
+You run the job once by hand, and read the sign-in log. It should show the new certificate was used. If it did, you're safe.
+
+You let the job run on its normal schedule for a week. If something odd turns up, the old certificate is still there as a fallback.
+
+You delete the old certificate from the app registration, and then remove its private key from the machine.
+
+Six steps, no downtime. And notice the order. The old one goes last, never first.
+
+Now, where does the private key live? This is the question that decides whether any of this was worth the effort.
+
+Not in a script folder. Not next to the code. Not in a shared drive with a nice name like "certs."
+
+On a single machine, the private key belongs in the certificate store, marked as non-exportable, with permissions limited to the account that runs the job. For anything shared or hosted in Azure, it belongs in Key Vault, where access is controlled by identity and every retrieval is logged. The point is the same in both: the key sits in a place built to guard it, and the script asks for it only when it needs it.
+
+If the key sits in the same folder as the script, you've rebuilt the secret problem with extra steps.
+
+Once the certificate is in place, signing in is one line.
+
+You call Connect-MgGraph and give it three values: the ClientId, the TenantId, and the CertificateThumbprint. The SDK finds the certificate in the store, signs the request, and gets an app-only token. No prompt. No password. And the connection runs as that app, with exactly the permissions granted to it.
+
+Now the operational part, because this is where good designs quietly fail.
+
+Every certificate has an end date. When it passes, the sign-in stops working. Not gradually. Instantly. And it happens at whatever hour the clock says, usually when the job runs at 2 a.m. and nobody's awake to see the error.
+
+So treat expiry as a tracked risk. Keep a list of every app, its credential, and its end date. Query it on a schedule, since Graph can read the credentials on every app registration, and alert when anything is thirty or sixty days out. A credential you know about is a calendar entry. A credential you forgot is an outage.
+
+Here's how that tracking job works, in plain steps.
+
+Step one. A small script connects to Graph with its own read-only app. It needs one permission, Application.Read.All.
+
+Step two. It lists every app registration in the tenant, along with each app's password credentials and key credentials. Those hold the end dates.
+
+Step three. It calculates the days remaining for every credential, and sorts the list by the shortest.
+
+Step four. Anything under sixty days gets flagged. Anything under thirty gets a louder flag. Anything already expired gets reported as a finding, because it's a dead credential someone forgot to remove.
+
+Step five. The output goes somewhere people read it. An email to the owners. A ticket. A message in a team channel.
+
+Step six. The same job also lists apps with no owner, and apps with a client secret instead of a certificate. Those become next quarter's cleanup list.
+
+It runs once a day, takes under a minute, and it's the cheapest outage prevention you'll ever build.
+
+Now let me give you the credential rules as a spoken checklist. Say these out loud, because if you can't, the credential isn't managed. It's just sitting there.
+
+One. Is it a certificate, or a secret? If it's a secret, write down why, and set a date to replace it.
+
+Two. Where does the private key live? A certificate store with tight permissions, or Key Vault. Never a folder next to the script.
+
+Three. Is it marked non-exportable? If someone with access to the machine can copy the key out, it's only half protected.
+
+Four. When does it expire? You should be able to say the date from memory, or find it in a list in under a minute.
+
+Five. Who gets the warning? A named person, plus a backup. Not a shared mailbox nobody reads.
+
+Six. What's the rotation plan? New certificate first, switch the script, confirm, then remove the old one.
+
+Seven. Does every credential on this app have a purpose? Old ones from a past test, or a past owner, get removed.
+
+If you can answer all seven, the credential is under control. If you stumble on three, four, or five, that's where the outage is waiting.
+
+And look at what this really is. Not a certificate tutorial. It's the trust model again, one layer down.
+
+In the old model, the credential was a person's password. Trust lived in the human, and the human carried it everywhere. In the new model, the credential belongs to the design. A secret asks you to trust everyone who ever saw it. A certificate asks you to trust one machine and one key store. A managed identity, which we'll get to, asks you to trust nothing you have to hold.
+
+So choosing a certificate isn't a technical preference. It's a decision about where trust lives. Move it out of strings that can be copied, and into places built to guard it.
+
+The script can now prove who it is.
+
+But proof of identity isn't permission. Graph knows the app is real, and still hasn't decided what it's allowed to touch.
+
+Certificates fix the leaking problem. But they still leave you holding something.
+
+A private key is something you have to protect, renew, and replace. So the better question is whether the script needs to hold anything at all.
+
+For code that runs in Azure, it doesn't. That's what a managed identity is.
+
+Azure Automation runbooks, Azure Functions, and virtual machines can each get an identity that Azure creates and manages on its own. You flip the switch. Azure registers a service principal in Entra ID for that resource, and the platform hands out tokens to the code running there. Inside the script, you call Connect-MgGraph with the Identity switch, and that's the whole sign-in.
+
+No client secret. No certificate. No thumbprint. No file anywhere that someone could copy.
+
+And that's the structural improvement. A secret or a certificate protects a credential that exists. A managed identity removes the credential from the design entirely. There's nothing to store, nothing to rotate on a calendar, and nothing to paste into a ticket. If the resource gets deleted, the identity goes with it.
+
+Let me walk through it on a real runbook, because it's shorter than you'd expect.
+
+Say you've got a nightly job that reports on stale guest accounts. It lives in an Azure Automation account.
+
+Step one. Open the Automation account in the Azure portal. In the left menu, find Identity.
+
+Step two. Under System assigned, flip the status to On and save. Azure asks you to confirm. That's the whole creation step.
+
+Step three. Azure registers a service principal in Entra ID with the same name as your Automation account. It also shows you an object ID. Copy that. You'll need it for the permission grant in a moment.
+
+Step four. Open your runbook. The sign-in line is one command. Connect-MgGraph with the Identity switch.
+
+Step five. Read what's missing from that line. No client ID. No tenant ID. No thumbprint. The platform already knows who this code is, so it hands over a token on request.
+
+Step six. Add your query. Get-MgUser with a filter on user type equal to Guest, and a property list that includes sign-in activity.
+
+Step seven. Before you publish, check the modules. The runbook environment needs Microsoft.Graph.Authentication and Microsoft.Graph.Users imported into the Automation account, at a version you chose. Same pinning rule as before.
+
+Step eight. Publish it, link it to a schedule, and run it once by hand.
+
+Now count what you stored. Nothing. No variable holding a secret. No certificate asset. No credential object. The script contains a connect line, and the connect line contains nothing a thief could use.
+
+And here's what that changes when something goes wrong. Say someone exports the runbook and emails it to a vendor. The vendor gets code. The code can't sign in from anywhere else, because the token only comes from inside that Automation account. Same mistake we saw with Jonas and his repository. Different outcome. The structure caught it.
+
+So let me put the three options side by side, by where the code runs. Because the answer isn't a preference. It follows from the location.
+
+Start with the on-prem server.
+
+The job runs as a scheduled task on a Windows server in your own data center. Azure doesn't host it, so Azure can't hand it an identity. A managed identity isn't available here. That leaves a certificate.
+
+Step one. Generate the certificate on that server, with the private key marked non-exportable.
+
+Step two. Upload the public half to the app registration.
+
+Step three. Limit the key's permissions to the one service account that runs the task.
+
+Step four. Connect with the client ID, tenant ID, and thumbprint.
+
+Step five. Track the expiry date, because on this path, you're the one holding something.
+
+So the cost on the on-prem path is real. One key, one machine, one expiry date to watch. It's the best credential available there, and it still asks you to look after it.
+
+Now the Azure resource. A runbook, a Function, or a virtual machine.
+
+Here you hold nothing. The platform issues the identity, rotates the underlying credential for you, and deletes it when the resource goes away. Step one is a toggle. Step two is a permission grant. Step three is a connect line with the Identity switch. That's the whole setup.
+
+So the cost on the Azure path is close to zero. And that's why it wins whenever it's available.
+
+Last, the pipeline. A GitHub Actions workflow or an Azure DevOps job.
+
+These run outside Azure, so there's no managed identity. But you still don't need a stored secret.
+
+Step one. In the app registration, add a federated credential. You tell Entra which issuer to trust, which repository, and which branch or environment.
+
+Step two. In the workflow, you give it permission to request an identity token from its own platform.
+
+Step three. A login step trades that token for a Graph token. Short-lived, tied to that one run.
+
+Step four. The Graph calls run with that token. When the job ends, the token is worthless.
+
+And look at what's stored in the pipeline settings. A client ID and a tenant ID. Both are public values. No secret anywhere, so there's nothing to leak and nothing to rotate.
+
+Now the catch I mentioned earlier. It trips up almost everyone, so let me show you how it actually plays out.
+
+Picture an admin named Elena. She's moved her guest report to an Automation runbook, and she's done everything right so far. She enabled the managed identity. She wrote the connect line. She's ready to run it.
+
+Step one. She runs the job. It connects fine. Then the first query fails. Insufficient privileges to complete the operation. Of course. The identity exists, but nobody granted it anything.
+
+Step two. She opens the Entra admin center, goes to App registrations, and searches for her Automation account by name. Nothing. No results.
+
+Step three. She switches the filter to All applications. Still nothing. A managed identity isn't an app registration, so it never appears in that list.
+
+Step four. She goes to Enterprise applications instead. She finds it, but only after she changes the filter to show managed identities. There it is. She opens it and looks through the menu for an API permissions page.
+
+Step five. There isn't one. The Permissions page here only shows what's been consented to, and it has no button to add a Graph permission. Nothing on the screen lets her pick User.Read.All.
+
+Step six. She goes back to the Azure portal, opens the Automation account's Identity page, and looks for a permissions link. There's an Azure role assignments button. That's for Azure resources, like storage or Key Vault. It has nothing to say about Graph.
+
+Step seven. Forty minutes in, she searches the web and finds a forum post. The post says to add Directory.ReadWrite.All, using a different method, and she doesn't understand why. She nearly does it, because it's the first answer that works.
+
+Look at what almost happened. The portal has no screen for this grant, so a person went hunting, got frustrated, and reached for the loudest answer on the page. Missing UI turned into a missing boundary. The real fix is five lines.
+
+So here's what she should do instead. Step by step.
+
+Step one. Connect to Graph as a person with the right to grant app roles, using the scope Application.ReadWrite.All and AppRoleAssignment.ReadWrite.All.
+
+Step two. Read the managed identity's service principal using its object ID, the one she copied earlier.
+
+Step three. Read the Microsoft Graph service principal itself. You find it by its well-known app ID, 00000003-0000-0000-c000-000000000000.
+
+Step four. In that service principal's app roles list, find the one called User.Read.All, and note its ID.
+
+Step five. Call New-MgServicePrincipalAppRoleAssignment on the managed identity. You pass the managed identity's ID as the principal, the Graph service principal's ID as the resource, and the app role ID you found.
+
+Step six. Check the result by listing the identity's app role assignments. User.Read.All should appear, and nothing else.
+
+Step seven. Rerun the runbook. The query works.
+
+That's the whole grant. You'll run it once per permission, per identity. Save it as a small script in your repository, so the next person doesn't repeat Elena's forty minutes. And write down in that script which permission was granted, and why.
+
+Notice the lesson. The grant lives in code because the portal never built a screen for it. But code can be reviewed. A grant made in a script goes through a pull request. A grant clicked into a portal goes nowhere. So the awkward path is also the more auditable one.
+
+Now let me give you a spoken decision tree. Say it out loud, in order, and stop at the first yes.
+
+One. Does the code run on an Azure resource that supports a managed identity? A runbook, a Function, a VM, a container. If yes, use a managed identity. Stop.
+
+Two. Does it run in GitHub Actions or Azure DevOps? If yes, use workload identity federation. Stop.
+
+Three. Does it run on a server you own, outside Azure? If yes, use a certificate in the certificate store, non-exportable, with tight permissions. Stop.
+
+Four. Does it run on a laptop, while you watch? If yes, delegated sign-in is fine. Stop.
+
+Five. Did you reach this line and still want a client secret? Then write down who approved it, when it expires, and what replaces it. A secret is the last resort, not the default.
+
+Six. After you pick, ask one more question. Which permission does it need, and is it the smallest one? The sign-in method decides how the script proves itself. It says nothing about how much that script is allowed to do.
+
+If you can walk down that list in under thirty seconds, you've made the choice on purpose.
+
+Now the part that ties it together. Look at what each option asks you to hold.
+
+A client secret asks you to hold a string, and trust everyone who ever sees it. A certificate asks you to hold a key, on one machine, and watch one date. Federation asks you to hold a trust rule, which lives in the app registration and says which pipeline is allowed. And a managed identity asks you to hold nothing.
+
+That's the ladder. Secret, certificate, federation, managed identity. Each step down holds less, leaks less, and expires less. So the rule is short. Prefer the option where you hold the least.
+
+And notice what that rule really is. It's the trust model one more time. In the old model, trust lived in a person who carried a password. In the new model, trust moves out of anything you can copy, and into the platform that runs the code. The less you carry, the less anyone can take.
+
+Now, what about pipelines? GitHub Actions and Azure DevOps run outside Azure, so they can't use a managed identity. They used to need a stored secret, and those secrets ended up in repository settings where plenty of people could reach them.
+
+Workload identity federation changes that. You set up a trust relationship in Entra: tokens issued by this GitHub repository, for this branch or environment, are accepted as this app. When the pipeline runs, it gets a short-lived token from its own platform and trades it for a Graph token. Nothing long-lived is saved in the pipeline at all. The trust is tied to where the code runs, so a copied token from somewhere else is worthless.
+
+So which one do you pick?
+
+Short version, for the record.
+
+If the job runs on a server in your own data center, with a Windows scheduled task, you use a certificate, kept in the certificate store with tight permissions. That's the best credential available there.
+
+If it runs in an Azure Automation runbook, a Function, or a VM, you use a managed identity. Nothing else comes close.
+
+If it runs from a pipeline, you use federation, so the pipeline never owns a secret.
+
+And if you're choosing for a new job, work down the list in that order. Prefer the option where you hold the least.
+
+Now, one catch trips up almost everyone.
+
+You can create a managed identity in the Azure portal in seconds. But when you try to give it Graph permissions... the portal has no screen for it.
+
+The app permission picker works on app registrations. And a managed identity isn't one.
+
+So the grant happens in code.
+
+You find the Microsoft Graph service principal. Pick the app role you want. Assign it to the managed identity with New-MgServicePrincipalAppRoleAssignment.
+
+It's a few lines. You'll run it once. But it's easy to miss — and that's why people think managed identities can't call Graph.
+
+They can. The grant just lives somewhere unexpected.
+
+And that grant is the real decision. Everything before it only proved who the script is.
+
+Which means we've reached the part where most tenants fail.
+
+Graph has two kinds of permission, and the names look almost the same.
+
+Delegated permissions are called scopes. User.Read.All, Group.ReadWrite.All, Mail.Send. Application permissions are called app roles, and they use the very same names. User.Read.All exists in both lists.
+
+But they behave differently. A delegated scope is a request to act as a person, and the person's own rights cap it. An application role is a standing grant to the app itself, and nothing caps it. Same name, same label in the portal. One is a ceiling you can't exceed, the other is the full width of the door.
+
+So when you read "User.Read.All," ask which kind it is. The answer changes how much risk you just accepted.
+
+Let me show you the same name doing two different jobs, because it's easier to see than to explain.
+
+Take one task. Read the display name and department of every user in the tenant.
+
+First, run it as a delegated scope.
+
+Step one. Dana, a helpdesk lead, runs Connect-MgGraph and asks for the scope User.Read.All. She signs in as herself.
+
+Step two. A consent screen appears. It says the app wants to read all users' full profiles on her behalf. She accepts.
+
+Step three. Graph builds a token. It holds the scope, and it holds Dana's identity. Graph checks both. Her role allows directory reads, so the call goes through.
+
+Step four. She runs Get-MgUser. The list comes back.
+
+Step five. Now a colleague with a restricted role, scoped to one administrative unit, runs the exact same line. Same scope. Same consent screen. But when he reads users outside his unit, the results come back thin or empty. His role caps the token. The scope said yes, and his account said not that far.
+
+Now the same name as an application role.
+
+Step one. A server runs a scheduled script. The app registration holds User.Read.All as an application permission, and an admin granted consent for the whole tenant.
+
+Step two. The script connects with a certificate. No person signs in. No role gets checked.
+
+Step three. Graph builds a token with the app role inside it. There's no second party to compare against. The grant is the whole answer.
+
+Step four. The script runs Get-MgUser. Every user in the tenant comes back. Every unit, every department, every executive.
+
+Step five. Nobody restricted it, because there was nothing to restrict it with. Unless you add a boundary on purpose, the role means all.
+
+Same name. Same label in the portal. One is capped by a person. The other is capped by nothing. That's why a permission list without the word "delegated" or "application" next to each line tells you almost nothing.
+
+Now, who turns these on? Admin consent.
+
+Most application permissions can't be used until an administrator grants consent for the whole tenant. A Privileged Role Administrator or a Global Administrator clicks the button. And that click is bigger than it looks. It doesn't mean "this script may run." It means "this app may read or change this data for the entire organization, at any hour, without a person present." One click, tenant-wide, standing access.
+
+That's why the grant deserves a review, not a reflex.
+
+And here's where tenants go wrong. A script fails with "Insufficient privileges to complete the operation." Someone searches the error, finds a forum answer, and the answer says to add Directory.ReadWrite.All. So they add it. They grant consent. The error disappears.
+
+The script works, so everyone moves on.
+
+But look at what happened. The problem was one missing permission for one endpoint. The fix was a broad write permission over directory objects across the whole tenant. The error went away, and so did the boundary. Now a reporting script that only needed to read group names can also change users, groups, and apps. If that app's credential ever leaks, an attacker gets all of it.
+
+It looks like success. That's what makes it so dangerous.
+
+Let me walk through that moment slowly, because it never feels like a decision while it's happening.
+
+Step one. An admin named Rafael runs a script that lists group names and their owners. It's an app-only job, and it fails. The error reads: Insufficient privileges to complete the operation.
+
+Step two. He copies the error text into a search engine. The first result is a forum thread with a green checkmark. The accepted answer says to grant Directory.ReadWrite.All.
+
+Step three. He opens the app registration, goes to API permissions, and adds it. The button for admin consent sits right there, so he clicks it, or he asks someone with the right role to click it.
+
+Step four. He reruns the script. It works. The group list appears. He closes the ticket.
+
+Step five. Nobody asks what the permission actually covers. Directory.ReadWrite.All doesn't mean "read groups." It means read and write directory data across the tenant. Users. Groups. Applications. Devices. Roles. Almost everything in Entra ID.
+
+Step six. The job needed one read permission, Group.Read.All. It now holds a permission that can create users, change group membership, and edit other app registrations.
+
+Step seven. The script still only reads groups. So nothing looks different. The logs look the same. The report looks the same. The risk went up by an order of magnitude, and no screen shows it.
+
+Look at what happened. The error was a signal, a precise one. It said a single permission was missing. The fix replaced that signal with a blanket. And the blanket worked, which is exactly why nobody questioned it.
+
+Now see how that grows into a real incident.
+
+Picture a tenant with a weekly report that counts group members by department. The app was built read-only, and it was built well. Then one week, the report starts failing on a new endpoint, because someone added a call to read a group's owners. The error is the same one. Insufficient privileges.
+
+Step one. The person on call isn't the person who built it. They don't have time. The report is due to a director in an hour.
+
+Step two. They grant the broad write permission, because a colleague mentioned it "fixes everything." Admin consent goes in the same afternoon.
+
+Step three. The report runs. The director gets the numbers. Everyone moves on.
+
+Step four. Six months later, the certificate for that app is copied to a second server, because the original was being retired. Nobody removes it from the old one. Two machines now hold the key.
+
+Step five. A contractor with access to the retired server finds the certificate. It signs in as the app. And the app can write to the directory, because someone, once, fixed an error.
+
+Step six. The contractor doesn't need to break anything clever. They just add themselves to a privileged group, or create a user, or add a credential to another app. The sign-ins show up as the reporting app, from a new address, in the service principal log nobody reads.
+
+Step seven. The incident review asks why a reporting app had write access to the directory. The honest answer is that nobody remembers deciding it. A forum post decided it, on a Thursday, under deadline.
+
+Look at what failed. Not the script, and not the certificate, at least not first. The failure was a fix that widened the fence to make an error go away. Each step was small and sounded reasonable. Together they turned a read-only job into one of the most powerful identities in the tenant.
+
+So work the other way around. Least privilege is a process, not a mood.
+
+First, write the script and get it working in a test setup. Second, list every endpoint it calls. Not roughly, exactly. Each cmdlet, each raw request. Third, for each endpoint, find the lowest permission that allows it. Then grant those and nothing else. If the script reads users and sends one email, you end up with two small permissions instead of one giant one.
+
+You don't have to guess at the mapping. The Graph permissions reference lists every endpoint with the permissions it accepts, ordered from least to most privileged. The docs even say which one to pick first.
+
+And the SDK helps from the command line. Find-MgGraphPermission searches the permission catalog by keyword, so you can type "mail" and see every related scope and role with a description. Pair it with Find-MgGraphCommand, which gives you the permissions each cmdlet needs, and the whole list builds itself in a few minutes.
+
+Do it once, and you'll never again grant a permission just because an error told you to.
+
+Here's that process as a spoken checklist. Say it out loud before you click a single consent button.
+
+One. Can I list every endpoint this script calls? Each cmdlet, each raw request. If I can't, I haven't finished reading my own script.
+
+Two. For each endpoint, what's the lowest permission that works? Check the permissions reference. The list is sorted from least to most privileged, so the first entry that fits is usually the answer.
+
+Three. Is it delegated or application? I should be able to say which, and why.
+
+Four. Do I grant only those? Not the next one up. Not the one that "covers everything." Only the ones on my list.
+
+Five. Does the permission reach further than the job needs? If yes, what narrows it? An access policy, Sites.Selected, a group scope.
+
+Six. When an error says a permission is missing, do I add the one named, or do I search for a bigger one? I add the one named, then check the reference first.
+
+Seven. Who approved the consent, and where is that written down? If the answer is "I don't know," the grant isn't governed yet.
+
+Eight. When do I look at this list again? Permissions drift upward, because adding one is easy and removing one feels risky. So I put a review on the calendar.
+
+If you can answer all eight, the permission list is a design. If not, it's a pile of whatever made the errors stop.
+
+Still, a permission is a coarse tool. Some of them cover far more than the script needs, even when you picked the smallest one.
+
+Take Mail.Read as an application role. Granted tenant-wide, it lets the app read every mailbox in the organization. Your script may only need one shared mailbox. The permission can't say that. So the platforms add narrower controls on top.
+
+For Exchange Online, you use application access policies, or the newer RBAC for applications. You tell Exchange that this specific app may only touch mailboxes in this specific group. The Graph permission stays the same, but Exchange enforces the boundary underneath it. Everything outside that group returns access denied, even though the permission says "all."
+
+SharePoint has its own answer. Sites.Selected. Instead of granting access to every site in the tenant, you grant the app nothing by default, and then give it rights on individual sites, one by one. The permission is a shell, and the real access list lives on the sites themselves.
+
+That's the pattern worth remembering. Pick the smallest permission, then shrink its reach with a scope.
+
+Let me show you what that looks like for one common job, so the pattern sticks.
+
+The task. A script needs to read one shared mailbox, the one the finance team uses for invoices, and save any attachments to a folder.
+
+Step one. List the endpoints. The script reads messages from one mailbox, and it reads attachments from those messages. That's two paths, both under the mailbox.
+
+Step two. Find the lowest permission. For reading messages, Mail.Read is the least privileged application role that fits.
+
+Step three. Read what that role actually covers. As an application permission, Mail.Read reaches every mailbox in the tenant. The CEO's. HR's. Legal's. All of them. For a job that needs one shared mailbox, that's a lot of door.
+
+Step four. Create a mail-enabled security group in Exchange, and put only the invoice mailbox in it.
+
+Step five. Create an access policy, or an RBAC assignment for applications, that ties the app's client ID to that group. Now Exchange enforces the boundary.
+
+Step six. Test it. Ask the app to read the invoice mailbox, and it works. Ask it to read any other mailbox, and Exchange answers with access denied, even though the Graph permission says "all."
+
+Step seven. Write down the group name and the policy next to the app's description, so the next person can see why the permission is wider than the reach.
+
+Same permission. Two very different outcomes. The first leaves a tenant-wide key in a script. The second leaves a key that opens exactly one door. Nothing about the script changed. Only the structure around it did.
+
+And that's the point of this whole section. A permission is a decision about trust, written in a single line. In the old model, trust lived in a person. You trusted the admin to behave, so their rights could be wide, because the person was the limit. In the new model, no person is the limit, so the grant has to be. Every extra permission is trust you extended to code that can't use judgment. Every narrowed scope is trust you took back.
+
+So least privilege isn't a security slogan. It's the way the safety moves out of the human and into the design. The smaller the grant, the smaller the worst day.
+
+So now you know what a script is allowed to do. And that's half of it.
+
+The other half is knowing what it actually did, and who's responsible for it.
+
+Open your access review tool and look at what's in scope.
+
+Users. Admin roles. Guest accounts. Maybe a few groups.
+
+Now look for the app registrations. They're almost never there. And yet one of them holds Mail.Read across every mailbox, another can write to the directory, and a third has a certificate that three people know about. Each of those is a privileged account. It just doesn't have a name, a manager, or a quarterly review attached to it.
+
+That's the gap. Your review process was built for people, so the identities that do the most work in your tenant sit outside of it.
+
+So start with ownership. Every automation identity needs a named owner, a real person, not a team alias. And it needs a documented purpose, written in one plain sentence. "Nightly license report for finance." "Removes expired guests from project groups." If nobody can write that sentence, nobody should be running the app.
+
+Entra gives you a place for this. App registrations have an owners list, and you can add a description and notes. Use them. Then add a second owner, because the first one will change jobs. An app with no owner is an app nobody is allowed to delete, because nobody knows what breaks.
+
+Next, restrict where the identity can sign in from. That's what Conditional Access for workload identities is for. You can write a policy that says this service principal may only get tokens from these IP ranges, and block everything else. For a job that runs from one server or one Azure region, that's a strong rule. A stolen certificate used from a laptop in another country simply fails.
+
+But know the limits. This works for single-tenant apps and service principals you own. It does not cover managed identities. It can't ask for MFA, because there's no person to prompt. And it needs the right license. So it's a location and risk control, not a full replacement for the other measures.
+
+Then watch what these identities do. Entra keeps a separate log for service principal sign-ins, apart from the one for users. Most teams never open it. Open it. For each app, you'll see where it signs in from, how often, and which resource it asks for.
+
+Now you can define normal. A report job signs in once a night, from one address, to Graph. So the unusual events stand out: a sign-in at noon, a new IP, a spike in failures, a token request for a service the app never used before. Send those logs to a workspace, write alert rules on them, and let a quiet identity trigger a loud alert the moment it changes its habits.
+
+Finally, review them on a schedule. Quarterly works for most teams. Each pass asks four questions. Does this app still run? Does it still need every permission it holds? Is any credential expired or close to it? And does it still have an owner who answers when you ask?
+
+You'll find permissions nobody uses anymore, which you can remove. You'll find expired certificates on apps that died a year ago. You'll find orphaned apps whose owner left, and the list will be longer than you expect. Disable first, wait a few weeks, and delete once nobody complains.
+
+Governance sounds like paperwork. In practice, it's the difference between an automation identity you control and one that controls you.
+
+So now the identity is real, the permissions are narrow, and someone owns it. That's the foundation. And on top of it, the scripts can finally do real work.
+
+Start with the command everyone types first.
+
+Get-MgUser with the All switch.
+
+It looks harmless. One word, and you get every user back. But that word hides a loop. Graph never returns a whole directory in one response. It sends a page, usually a hundred or so objects, plus a link to the next page. The All switch tells the SDK to keep following those links until nothing is left. Fifty thousand users means hundreds of round trips, and every one of them counts against your limits.
+
+And there's a memory cost. The SDK collects all those objects before it hands them to you. Each one carries a full set of default properties. On a big tenant, that's a lot of data sitting in your session, just so you can look at three columns.
+
+So "all" isn't a free word. It's a promise to fetch everything, and you should only make that promise when you mean it.
+
+Now the first fix. Ask for less on the server.
+
+Say you want users in one department. You can pull everyone and pipe the result into Where-Object. It works. But look at what happened. Graph sent every user across the network, your machine downloaded them, and then PowerShell threw most of them away.
+
+The better way is the Filter parameter. You write the condition in the query, something like department eq 'Finance', and Graph does the matching before anything leaves the service. Only the matching users come back. Fewer pages, less memory, less time, and fewer calls against your quota.
+
+That's the cost difference. Client-side filtering pays for the whole directory and keeps a slice. Server-side filtering pays for the slice.
+
+Not every property supports every operator, though. Some filters only work on certain fields, and when they don't, Graph tells you with an error. In that case, narrow the set as far as the server allows, then finish the job locally.
+
+The second fix is about width, not rows.
+
+By default, a user object comes back with a standard set of properties. You probably need four. Display name, user principal name, account status, and maybe a license count. Use the Property parameter to name them, and Graph returns only those. The payload shrinks, the response gets faster, and your script stops carrying fields it never reads.
+
+Some properties don't come back unless you ask for them by name, like sign-in activity or employee hire date. That's another reason to be explicit. You get what you need, and nothing you don't.
+
+Now, some queries need more than a filter.
+
+Graph treats certain requests as advanced. If you filter on properties like a membership count, use operators such as "not" or "endsWith," or sort in combination with a filter, the service needs a different index to answer. To use it, you add a header called ConsistencyLevel and set it to eventual.
+
+In the SDK, that's the ConsistencyLevel parameter. And if you also want a total count of matches, you add the CountVariable parameter, which stores the count in a variable you name.
+
+Here's how you know you need them. You run a query that looks correct, and Graph answers with an error about an unsupported query or a missing header. The message usually says so directly. Add the header, add the count variable if you want the total, and the same query works.
+
+One trade-off comes with it. Eventual consistency means the results can lag slightly behind very recent changes. A user created a minute ago may not appear yet. For reports, that's fine. For a check that must reflect the last few seconds, it isn't.
+
+Last, related objects.
+
+You've got a user and you want their manager. Or a group and its members. You can make a second call for each one, which turns a hundred users into a hundred and one requests. Or you use Expand, which asks Graph to include the related object in the same response.
+
+It saves calls. But it has limits. Most endpoints let you expand only one relationship at a time. Expanded collections often return a capped number of items, so a group with thousands of members won't show them all. And expanded objects carry fewer properties than a direct request would give you.
+
+So Expand is good for small, known relationships. For big ones, you page through the dedicated endpoint.
+
+All of this is reading. It's cheap, and it's safe. A bad query costs you time, and nothing in the tenant changes.
+
+Writing at scale is neither cheap nor safe.
+
+Every safe bulk change follows the same five steps.
+
+An input source. Validation. A dry run. Execution. A result record.
+
+Most scripts only have the fourth one. They read a list, loop over it, and change things. The other four are what separate a tool from a gamble, so let's go through them.
+
+Start with the input. In most tenants, that's a CSV file. Someone in HR or the service desk exports a spreadsheet, hands it over, and says "apply this." It feels simple, and it's where most bulk mistakes begin.
+
+Because the loop is the easy part. The loop does exactly what the data tells it to do. If the data is wrong, the loop applies the wrong thing perfectly, ten thousand times.
+
+So validate before anything else runs. Check that the file has the columns you expect, with the exact names. Check that no required field is empty. Check that every user principal name actually exists in the tenant, and that it matches only one account. Look for duplicates, stray spaces, and the invisible character Excel likes to add at the start of a file.
+
+And decide up front what happens when a row fails the check. The safe answer is that the whole run stops, and you get a list of the bad rows. A script that silently skips broken lines will happily process half your input and report success.
+
+Once the data is clean, you need a dry run. And PowerShell already has a habit built for it.
+
+WhatIf.
+
+Built-in cmdlets support it. Run Remove-Item with WhatIf and it tells you what would be deleted without deleting it. The Graph cmdlets support it too, on most write operations. But your own functions won't, unless you add it.
+
+It takes two things. You put CmdletBinding with SupportsShouldProcess at the top of your function. Then, right before the line that changes something, you wrap it in a ShouldProcess check. Now your function accepts WhatIf and Confirm like any native cmdlet. With WhatIf on, it prints "would add user X to group Y" for each row, and touches nothing.
+
+Run it on the full file first. Read the output. If it says it will change nine thousand users and you expected nine hundred, you found the mistake for free.
+
+Make that habit automatic. Every function that writes gets the preview mode, and every first run uses it.
+
+Now execution. And here, the number of calls matters.
+
+One request per user is simple, but slow. Five thousand changes means five thousand round trips, each with its own overhead. Graph has an answer for that, called the batch endpoint. You send one request to the batch path, and inside its body you put a list of individual requests. Each has its own ID, method, and URL. Graph runs them and returns one response with a result for each.
+
+The limit is twenty requests per batch. So five thousand changes becomes two hundred and fifty calls instead of five thousand. Far less network time, and far less pressure on your quota.
+
+Two details to know. Each request inside a batch still counts for throttling, so batching speeds up transport but doesn't remove the limits. And the batch returns an overall success even when individual items fail, so you always read the status code on every item inside the response. A batch that says 200 can still contain nineteen failures.
+
+You can send it with Invoke-MgGraphRequest, since there's no friendly cmdlet for it. Build the list in chunks of twenty, post each chunk, and read the results back.
+
+Which brings up the property that makes all of this safe to rerun. Idempotency.
+
+An idempotent script gives the same end state whether it runs once or five times. Instead of "add this user to the group," it asks "is this user already in the group?" and acts only if the answer is no. Instead of blindly setting a value, it reads the current one and skips matching rows.
+
+Why does that matter? Because bulk runs get interrupted. A token expires, a laptop sleeps, a network drops at row 3,000. If the script isn't idempotent, restarting it means duplicates, errors, or double changes. If it is, you just run it again and it picks up where reality stands.
+
+That's also why the last step, the result record, isn't optional. Each row gets an outcome: changed, skipped, or failed, with a reason. Write that to a file as you go, not at the end. When something breaks halfway, that file is how you know exactly where you are.
+
+Build it this way and the script becomes repeatable. But repeatable also means fast, and the bigger the batch, the sooner Graph pushes back.
+
+At some point, your script gets back a 429.
+
+Too Many Requests.
+
+Most admins read that as an error and go hunting for a bug. But look at what the number actually says. Nothing is wrong with your query, your token, or your permissions. The service is telling you it has taken in as much as it will take for now, and it needs you to slow down.
+
+That's the service protecting itself. A shared platform serves millions of tenants, so it can't let one script drain capacity from everyone else. A 429 is a limit doing its job. Your script isn't failing. It's being told to wait.
+
+And Graph tells you how long. Every 429 response carries a header called Retry-After, with a number of seconds. That number is the service's own estimate of when it's ready for you again.
+
+Which is why the usual workaround is the wrong one. Someone hits throttling, so they add a sleep of five seconds after every call. Now the script is slower all the time, even when nothing is wrong. And when a real throttle arrives, with a Retry-After of sixty seconds, the fixed sleep is far too short. The script retries too early, gets throttled again, and the penalty can grow.
+
+So read the header. If it says thirty, wait thirty. If a call succeeds, don't wait at all. The service sets the pace, and the script follows.
+
+Now, you don't have to build all of that by hand. The SDK already has retry handling baked in. When a call gets a 429, or certain temporary server errors, the SDK reads Retry-After, waits, and tries again, up to a set number of attempts. For most scripts, that covers the common case without a line of your code.
+
+But it has edges. The retry count is finite. If the service keeps pushing back, the SDK eventually gives up and the cmdlet throws the error. And the built-in logic works one call at a time. It knows nothing about your batch, your loop, or the fifty-minute job around it.
+
+So you still need your own layer. Catch the failure after the SDK gives up. Decide whether to wait longer, slow the whole loop down, or park that item for later. The SDK handles the single request. You handle the run.
+
+One more thing to expect. Limits aren't one number. They differ by workload, and they apply at different levels, per app, per tenant, or per mailbox, depending on the service. Directory reads, Exchange mail operations, and SharePoint calls each follow their own rules.
+
+So a slow Exchange call isn't proof that your whole script has a problem. Another service may run at full speed in the same loop. Before you rewrite anything, check which endpoint is pushing back. The answer is usually in the response, and it points at one workload, not all of them.
+
+Better still, avoid the throttle in the first place. And most of that comes from design.
+
+Make fewer calls. If you can get the data in one query instead of a hundred, do that. Select only the properties you need, so each response is lighter. Use the batch endpoint, so twenty changes travel together. And cache what doesn't change during the run, like a lookup of group IDs, instead of asking again for every row.
+
+Then there's timing. Throttling responds to load, and load follows the clock. Run heavy jobs at night or on weekends, away from the hours when your own users and every other app hammer the tenant. The same script that struggles at ten in the morning may finish cleanly at three.
+
+Finally, plan for failure that isn't total. In a big run, some items will fail, and that's normal. A user was deleted halfway through. A mailbox was locked. A request timed out.
+
+The bad design aborts everything on the first error. Now you've got half a run, no clear record, and a restart that starts over.
+
+The better design keeps going. Catch the error on that item, write it to the log with the reason, and move on to the next. At the end, you hold a list of exactly what failed. Then you retry only that subset, maybe after a pause, maybe with more care. You don't repeat the thousands that already worked.
+
+That's what resilience means here. Not a script that never fails, but one that fails small, records it, and recovers on its own terms.
+
+And a script built this way finishes. It leaves behind clean data, a log, and a result for every object it touched. Which is exactly what you need for the next job, because results are what people ask to see.
+
+Results become reports.
+
+Ask ten admins which reports they run, and the same five keep coming back.
+
+Inactive users. License assignment and waste. MFA registration state. Guest accounts. Stale devices.
+
+Each one maps to a question someone in the business already asks. Who hasn't signed in for ninety days? Which paid licenses sit on accounts that never use them? Who still has no second factor registered? Which guests got invited two years ago and never left? Which laptops haven't checked in since spring?
+
+Graph can answer all five. Sign-in activity lives on the user object, as long as you ask for it by name. Assigned licenses come back with the user, and the subscribed SKUs endpoint tells you how many you bought. MFA registration has its own report endpoint. Guests are users with a type you can filter on. And Intune keeps a last sync time on every managed device.
+
+Now, there's one family of reports with its own rules. The usage reports.
+
+These are the endpoints behind the Microsoft 365 admin center usage pages. Email activity, Teams activity, SharePoint site usage, OneDrive, Office activations. You call them with a period, like thirty days or one hundred eighty, and they hand back a CSV.
+
+Two behaviors surprise people the first time. The data is delayed. Usage reports run a day or two behind, so a report that looks wrong at nine a.m. may just be waiting on yesterday. Don't build a job that treats today's gap as a real drop.
+
+And by default, the user details come back concealed. Names are replaced with hashed identifiers, because a tenant setting hides identifiable information in reports. If your output is full of strange strings where people should be, that's why. An admin can turn the setting off in the admin center, but it's a privacy choice, so make it on purpose, and make it with whoever owns that decision. Graph simply honors what the tenant says.
+
+Next, how you shape the output. And this is where good reports and throwaway ones part ways.
+
+Collect objects first. Format last.
+
+The common mistake is to build a nicely padded table with Format-Table, or to stitch strings together for an email body, right inside the data loop. It looks good on screen. Then someone asks for the same data in Excel, and then in a dashboard, and the script has to be rewritten, because formatting turned your data into text.
+
+So let the script produce clean objects, with named properties and real types. A date stays a date. A count stays a number. Then, at the very end, one line decides where it goes. Export-Csv for a spreadsheet. ConvertTo-Json for another system. Or hand the objects to something that draws a chart. Same data, three destinations, no rework.
+
+Once you have the output, it needs to reach people without you.
+
+Three routes work well. The first is a scheduled export to a SharePoint document library. The script writes a dated file, and the people who care open it from a place they already use. You get history for free, since each run leaves a new file.
+
+The second is email through Graph itself. The SendMail endpoint lets the same app identity send the report, with the file attached, to a named list. It needs the Mail.Send permission, so scope that with an application access policy, as we covered earlier, so the app can only send as one mailbox.
+
+The third is Power BI. Land the data somewhere it can read, a SharePoint folder or a storage account, and refresh on a schedule. Now managers see a live view and never ask you for a file again.
+
+But delivery isn't the real test. Use is.
+
+A report nobody acts on is just storage. So before you write one, ask what decision it supports. Inactive users report: the answer is disable or remove, and the owner is the identity team. License waste: reclaim licenses, and the owner is whoever signs the Microsoft invoice. Guest list: review access with the group owners.
+
+One report, one question, one named person who acts on it. If you can't fill in all three, don't build it yet. A short report with an owner beats a dashboard with forty tiles.
+
+All of these reports share one trait, though. They only read. Nothing in the tenant changes when they run, so the worst outcome is a wrong number.
+
+The next layer is where a wrong number turns into a wrong change. And that's where the safety patterns stop being optional.
+
+Start with the cheapest control you have. Split the identities.
+
+A reporting job needs to read. A remediation job needs to write. Those are two different jobs, so they get two different app registrations. The reporting app holds read permissions only, and if its certificate ever leaks, the damage is a data exposure, not a tenant rewrite. The remediation app holds the write permissions, runs less often, and gets watched closer. One identity doing both means your lowest-risk script carries your highest-risk rights.
+
+Next, where the credentials live. In Key Vault.
+
+Not in the script. Not in a config file beside it. And never in source control, because a repository remembers everything. Delete a secret from a file and it's still sitting in the commit history, readable by anyone with access to the repo. So the script holds no credential at all. It asks Key Vault for the certificate at run time, using its own identity, and Key Vault records every request. Access is granted by role, so you can see who can retrieve what, and take it away in one place.
+
+Now, logging. Every run leaves a record.
+
+Not a vague line saying the job completed. A real record. Who ran it, meaning which identity. What it was supposed to do. When it started and when it ended. How many objects it changed, how many it skipped, and what failed, with the reason for each failure. Write it as structured data, one entry per object, so you can search it later. When someone asks what happened to those forty groups, you open the log and answer in a minute, instead of reconstructing it from memory and guesses.
+
+Then add a safeguard that most scripts never get. A threshold.
+
+Every bulk job has an expected size. The nightly cleanup normally touches about a dozen accounts. So you write that into the script. If the query comes back with two thousand, the script stops before changing anything, logs the number, and alerts a human. Maybe a filter broke. Maybe a source system sent bad data. Maybe something real happened. The script doesn't need to know which. It only needs to know that this is not normal, and that guessing is the wrong move. A ceiling on change turns a disaster into a notification.
+
+Write scripts get a different standard of review, too. Put them in source control. Every change goes through a pull request, and a second person reads it before it merges. That reader catches the filter that matches too much, the permission that's wider than needed, the loop with no limit. For the scripts that matter most, add signing, or an approval step in the pipeline, so only reviewed versions can run against production. The script on the server is then the script someone approved, not the one somebody edited last Friday afternoon.
+
+Before any of it touches the whole tenant, test it somewhere smaller.
+
+A separate non-production tenant is best. Microsoft offers developer tenants, and many teams keep a test tenant with sample users. If that isn't realistic, use a pilot group. Point the script at twenty users who know it's coming, run it, and check the result against what you expected. The first run on real data should never be the run on all of it.
+
+And think about the way back before you go forward.
+
+Rollback isn't a button Graph gives you. There's no undo for a deleted group membership or an overwritten attribute. So the script makes its own. Before it changes anything, it captures the previous state: the old value, the old license list, the old membership. It writes that to a file next to the result log. Now a bad change has an answer. You read the snapshot, and you restore the values from it. A script that can't describe how to reverse itself isn't ready to run.
+
+Put these pieces together and look at what you've built.
+
+Separate identities. Credentials in a vault. A log for every run. A ceiling on change. Reviewed code, tested first, with a snapshot of what used to be there. None of it is exotic. Each piece is small. But together they stop being a collection of scripts and become something else entirely.
+
+They become a different way of running the tenant.
+
+Go back to where we started.
+
+An admin, a browser, and five portals. A shared account with a password everyone half remembers. A script that runs as whoever last signed in. Work that depends on a person being present, authorized, and watching.
+
+That was the old model.
+
+And what replaced it isn't a faster version of the same thing. Each piece changed its nature. The shared admin account became a scoped identity, one app with one purpose. The password became a certificate, or better, nothing to hold at all. The click became a script that runs with a preview, a ceiling, and a snapshot. And the memory of what happened became a log, one entry per object.
+
+Same tenant. Different trust model.
+
+Now, a word for the people who sign off on budgets and risk. Automation doesn't reduce either one by default. A script with broad write rights, no owner, and no log doesn't save you money. It moves the cost to a day you can't predict, and it makes that day bigger. The savings are real: hours not spent on clicking, licenses reclaimed, offboarding done on time. But they arrive only when governance travels with the automation. Owners, reviews, narrow permissions, tracked expiry dates. That's the part that turns a time saver into a control.
+
+So where do you begin?
+
+Not with a program. Not with a six-month plan.
+
+Pick one report. Something small that answers one question, like which guests haven't signed in for a year. Create one app registration for it, read-only, with the smallest permission that works. Create one certificate, store the private key where it belongs, and set a calendar reminder for the expiry date. Write the script, give it to a second person to read, and schedule it.
+
+That's four things and maybe a day of work. But now you have the whole pattern running, end to end, with nothing at stake if you get a detail wrong. Every later job copies that shape, and only the permission and the purpose change.
+
+Skip that, and the tenant keeps growing the other way. More portals, more one-off fixes, more accounts that can do more than anyone remembers granting.
+
+And here's where that ends up. Eventually someone asks a plain question. What changed in this tenant last night, and who changed it? If your work happens through clicks and shared credentials, the honest answer is a guess. If it happens through named identities and logged runs, the answer is a file you can open.
+
+The tenant you can't script is the tenant you can't audit.
+
+If this changed how you think about Graph and PowerShell… leave a review for this podcast. It helps more admins find automation done safely.
+
+Connect with me — Mirko Peters — on LinkedIn. Tell me what you want covered next. I read every suggestion.
+
+Share this episode with the admin team dealing with this right now.
+
+And if you want to reach IT pros and decision-makers… sponsorship and thought leadership work with this podcast is open. Get in touch.
+
+Open your app registrations tonight. Count how many have no owner.

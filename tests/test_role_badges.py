@@ -105,6 +105,30 @@ class RoleBadges(unittest.TestCase):
             b = ROLE.about_page_body(BASE, lang)
             self.assertIn('id="editor"', b)
             self.assertIn('id="moderator"', b)
+            for icon in ROLE.ICON.values():
+                self.assertIn(re.search(r'<path[^>]+>', icon)[0], b)
+
+    def test_only_public_badge_explanations_have_sitemap_entries(self):
+        written, sitemap, pages = {}, [], {}
+
+        def page(lang, title, desc, url, body, alternates, **options):
+            self.assertFalse(options.get("noindex"))
+            self.assertEqual(options["xdefault"], BASE + "/rollen/")
+            self.assertEqual(alternates[lang], url)
+            self.assertNotEqual(title, desc)
+            self.assertLessEqual(len(desc), 160)
+            for text in ROLE.ABOUT[lang]:
+                self.assertIn(ROLE.esc(text), body)
+            pages[url] = alternates
+            return body
+
+        ROLE.about_pages(dict(BASE=BASE, langs=ROLE.TT, page=page, header=lambda *_: "", footer=lambda *_: "",
+                              write=written.__setitem__, sitemap=sitemap))
+        self.assertEqual(ROLE.ABOUT.keys(), ROLE.TT.keys())
+        self.assertEqual(set(written), {ROLE.pfx_for(l) + "rollen/index.html" for l in ROLE.TT})
+        self.assertEqual(len(sitemap), len(ROLE.TT))
+        self.assertEqual({url: alts for url, _, alts in sitemap}, pages)
+        self.assertEqual(set(pages[BASE + "/rollen/"]), set(ROLE.TT))
 
 
 if __name__ == "__main__":

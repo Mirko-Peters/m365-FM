@@ -92,7 +92,14 @@ def extract(url, html, lang_default, typ, allow_noindex=False):
     _xd = re.search(r'<link rel="alternate" hreflang="x-default" href="([^"]+)"', html[:20000])   # Cluster der Sprachfassungen (auch Dub-Folgen mit eigenen Slugs)
     return {"id": f"{g('lang') or lang_default}:{path}", "url": url, "lang": g("lang") or lang_default, "type": _type(path, typ, types),
             "title": title, "summary": _txt(g("desc"), 300), "keywords": kw[:500], "entities": ents,
-            "date": date, "image": img if img.startswith("https://img.m365.fm/") and not img.startswith("https://img.m365.fm/og/") else "", "group": _xd.group(1) if _xd else ""}
+            "date": date, "image": img if img.startswith("https://img.m365.fm/") and not img.startswith(
+                ("https://img.m365.fm/og/", "https://img.m365.fm/release-share/")) else "", "group": _xd.group(1) if _xd else ""}
+
+
+def entity_languages(urls, langs):
+    """Only languages with indexable entities get supplementary people in site search."""
+    return {lang for u in urls if "/entity/" in u
+            for lang, typ in [SMAP.classify(urlsplit(u).path, langs)] if typ == "entity"}
 
 
 def build_index(sitemap, roots, write_r2, base, langs):
@@ -110,7 +117,7 @@ def build_index(sitemap, roots, write_r2, base, langs):
         if d: docs.append(d)
     # Entitaetsseiten ausserhalb der Sitemap (noindex,follow): Personen wie Sprecher sollen auffindbar sein (T40: "Aron Soller")
     # nur Sprachen, die ueberhaupt indexierbare Entitaetsseiten haben (sonst sind es unuebersetzte Kopien der englischen Seite)
-    ent_langs = {SMAP.classify(urlsplit(u).path, langs)[0] for u, _lm, _a in sitemap if "/entity/" in u and SMAP.classify(urlsplit(u).path, langs)[1] == "entity"}
+    ent_langs = entity_languages(seen, langs)
     ent_dirs = [("/entity/" if l == "en" else f"/{l}/entity/", l) for l in sorted(ent_langs)]
     for root in roots:
         for prefix, lang in ent_dirs:
@@ -186,8 +193,13 @@ UI = {   # Oberflaeche der Suchseite (15 Sprachen); Typ-Namen in derselben Reihe
 OTHER_LANG = {
     lang: "{lang}" for lang in ("en", "de", "fr", "es", "it", "nl", "pt", "pl", "id", "ru", "uk", "ar", "he", "ja", "ko")
 }
-CSS = (".srch-f{display:flex;gap:8px;margin:12px 0 18px}.srch-f input{flex:1;min-width:0}"
-       ".srch{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}@media(max-width:760px){.srch{grid-template-columns:1fr}}"
+FILTER_LABELS = dict(en="Filters", de="Filter", fr="Filtres", es="Filtros", it="Filtri", nl="Filters", pt="Filtros",
+                     pl="Filtry", id="Filter", ru="Фильтры", uk="Фільтри", ar="عوامل التصفية", he="מסננים", ja="絞り込み", ko="필터")
+CSS = (".srch-f{display:flex;gap:8px;margin:12px 0 18px}.srch-f input{flex:1;min-width:0;font:inherit;color:inherit;background:var(--card);border:1px solid var(--mut);border-radius:8px;padding:.65em}"
+       ".srch{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}.srch-panel summary{cursor:pointer;min-height:44px;font-weight:600;line-height:44px}"
+       ".srch-active{display:flex;flex-wrap:wrap;gap:6px}.srch-active button{font:inherit;font-size:.95rem;background:var(--card);border:1px solid var(--bd);color:var(--ac);border-radius:20px;padding:0 12px;min-height:44px;cursor:pointer}"
+       ".srch-panel[hidden]+div{grid-column:1/-1}.srch-r li a{font-size:1.2rem;line-height:1.35}.srch-r li{overflow-wrap:anywhere}.srch-r[aria-busy=true]{opacity:.7}.srch .srch-c{margin-top:0}"
+       "@media(max-width:760px){.srch{grid-template-columns:minmax(0,1fr);gap:8px}.srch-panel{border-bottom:1px solid var(--bd)}.srch .srch-fa button{min-height:44px;align-items:center}.srch-f{margin-bottom:4px}}"
        ".srch-fa h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px;color:var(--mut,#667)}"
        ".srch-fa button{display:flex;justify-content:space-between;width:100%;gap:8px;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:3px 0;cursor:pointer}"
        ".srch-fa button[aria-pressed=true]{font-weight:700;color:var(--ac,#2b4bee)}.srch-fa button span{color:var(--mut,#667);font-variant-numeric:tabular-nums}"
@@ -200,14 +212,16 @@ def ui(lang):
 
 
 def page_body(lang, api, base, lang_names):
+    import site_assets
     t = ui(lang)
     data = {"api": api, "lang": lang, "count": t[3], "none": t[4], "err": t[11], "more": t[10], "clear": t[12], "all": t[9],
             "h": {"type": t[5], "lang": t[6], "entity": t[7], "year": t[8]}, "types": dict(zip(TYPES, t[13])), "langs": lang_names,
             "other": OTHER_LANG.get(lang, OTHER_LANG["en"])}
     return (f'<style>{CSS}</style><h1>{_h.escape(t[0])}</h1>'
             f'<form class="srch-f" role="search" method="get"><label class="sr-only" for="srch-q">{_h.escape(t[0])}</label>'
-            f'<input id="srch-q" type="search" name="q" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" autofocus>'
+            f'<input id="srch-q" type="search" name="q" dir="auto" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" enterkeyhint="search">'
             f'<button class="btn main" type="submit">{_h.escape(t[2])}</button></form>'
-            f'<div class="srch" id="srch" data-cfg="{_h.escape(json.dumps(data, ensure_ascii=False))}"><aside class="srch-fa" aria-label="Filter"></aside>'
-            f'<div class="srch-r" aria-live="polite"></div></div>'
-            f'<script defer src="{base}/assets/search.js"></script>')
+            f'<div class="srch" id="srch" data-cfg="{_h.escape(json.dumps(data, ensure_ascii=False))}">'
+            f'<details class="srch-panel" hidden><summary>{FILTER_LABELS.get(lang, "Filters")}</summary><div class="srch-fa"></div></details>'
+            f'<div><div class="srch-active"></div><div class="srch-r" aria-live="polite"></div></div></div>'
+            f'<script defer src="{base}{site_assets.path("search.js")}"></script>')

@@ -445,11 +445,34 @@ test("schema: Migrationen sind idempotent und enthalten jede zur Laufzeit angele
   const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
   assert.ok(files.length >= 1 && files[0] === "0001_baseline.sql");
   const prefixes = files.map((f) => /^\d+/.exec(f)?.[0]);
+  // Provider cleanup triggers contain internal statement delimiters. Only
+  // accept their scoped deletes/invalidations until the matching END.
+  let inProviderCleanup = false;
   assert.ok(prefixes.every(Boolean), "jede Migration braucht ein numerisches Präfix");
   assert.equal(new Set(prefixes).size, prefixes.length, "Migrationsnummern müssen eindeutig sein");
   const sql = files.map((f) => readFileSync(new URL(f, dir), "utf-8")).join("\n");
-  const stmts = sql.replace(/--[^\n]*/g, "").split(";").map((s) => s.trim()).filter(Boolean);
+  // Recognise only the idempotent one-statement publication triggers. Their
+  // body contains a semicolon that must stay with BEGIN ... END.
+  const stmts = sql.replace(/--[^\n]*/g, "")
+    .replace(/CREATE TRIGGER IF NOT EXISTS edition_\w+ AFTER (?:UPDATE|INSERT|DELETE) ON \w+[^\n]*\nBEGIN\s+INSERT INTO meta\(k,v\) VALUES\('edition_pending',[^;]+\)\s+ON CONFLICT\(k\) DO UPDATE SET v=excluded\.v;\s+END;/gi, "")
+    .split(";").map((s) => s.trim()).filter(Boolean);
   for (const s of stmts) {
+    if (/^CREATE TRIGGER IF NOT EXISTS provider_\w+ AFTER (?:UPDATE|DELETE) ON (?:orgs|users|org_entity|org_members)\s+(?:WHEN [^\n;]+ )?BEGIN\s+DELETE FROM org_provider(?:_check)? WHERE (?:org_id|user_id)=OLD\.(?:org_id|id)(?: AND user_id=OLD.user_id)?$/i.test(s)) {
+      assert.equal(inProviderCleanup, false);
+      inProviderCleanup = true;
+      continue;
+    }
+    if (/^CREATE TRIGGER IF NOT EXISTS provider_proof_removed AFTER DELETE ON org_provider_check\s+WHEN OLD\.confirmed_at>0 BEGIN\s+UPDATE orgs SET public=public WHERE id=OLD\.org_id AND public=1$/.test(s)) {
+      assert.equal(inProviderCleanup, false);
+      inProviderCleanup = "proof";
+      continue;
+    }
+    if (inProviderCleanup) {
+      if (inProviderCleanup === "proof") assert.equal(s, "END", "proof removal only refreshes its own public profile");
+      if (s === "END") inProviderCleanup = false;
+      else assert.match(s, /^(?:DELETE FROM org_provider_check WHERE org_id=OLD\.id|DELETE FROM org_provider WHERE org_id=OLD\.id AND NEW\.unclaimed=1|UPDATE org_provider SET answers=NULL, published_eid='', published_at=0, revision=revision\+1 WHERE org_id=OLD\.org_id)$/);
+      continue;
+    }
     if (/^ALTER TABLE search_doc ADD COLUMN (?:grp|title_norm) TEXT NOT NULL DEFAULT ''$/i.test(s)
       || /^ALTER TABLE (?:push_subs ADD COLUMN digest INTEGER NOT NULL DEFAULT 1|events ADD COLUMN tz TEXT NOT NULL DEFAULT 'Europe\/Berlin')$/i.test(s)) continue;
     if (/^ALTER TABLE (?:expert_requests ADD COLUMN (?:hide_outlet INTEGER NOT NULL DEFAULT 0|reach TEXT NOT NULL DEFAULT ''|audience TEXT NOT NULL DEFAULT 'all'|mode TEXT NOT NULL DEFAULT 'match'|held_reason TEXT NOT NULL DEFAULT '')|expert_request_replies ADD COLUMN (?:kind TEXT NOT NULL DEFAULT 'match'|status TEXT NOT NULL DEFAULT 'pending')|contributions ADD COLUMN expert_request_id INTEGER)$/i.test(s)) continue;
@@ -495,6 +518,7 @@ test("schema: Migrationen sind idempotent und enthalten jede zur Laufzeit angele
       || /^DELETE FROM mail_topic_follows WHERE eid IN \(SELECT eid FROM person_entity WHERE user_id = 0\)$/i.test(s)) continue;
     assert.match(s, /^CREATE (TABLE|INDEX|UNIQUE INDEX) IF NOT EXISTS /i, "nur idempotente Anweisungen: " + s.slice(0, 60));
   }
+  assert.equal(inProviderCleanup, false, "provider trigger must end");
   const inMig = new Set([...sql.matchAll(/CREATE (?:TABLE|UNIQUE INDEX|INDEX) IF NOT EXISTS (\w+)/gi)].map((m) => m[1]));
   const src = new URL("../src/", import.meta.url);
   for (const f of readdirSync(src).filter((f) => f.endsWith(".js"))) {
@@ -642,6 +666,12 @@ test("contentblog: importContentBlog legt Pakete pending/live an, erneuert nur u
     clock = 3000; file = { items: [P({ slug: "b-post", publish: true, title: "B noch neuer", hash: "h4" })] };
     await importContentBlog({ DB: db, SITE: "https://x" }, now);
     assert.equal(st("b-post").title, "Im Editor", "Schutz bleibt dauerhaft");
+    file = { items: [P({ slug: "scheduled", publish: true, published: 4000 })] };
+    await importContentBlog({ DB: db, SITE: "https://x" }, now);
+    assert.equal(st("scheduled"), undefined);
+    clock = 4000;
+    await importContentBlog({ DB: db, SITE: "https://x" }, now);
+    assert.equal(st("scheduled").status, "live");
   } finally { globalThis.fetch = old; }
 });
 
@@ -1663,4 +1693,148 @@ test("contentblog: ein Artikel nur im R2-Index wird vor dem naechsten Seitenbau 
     const again = await importContentBlog(env, () => 2000);
     assert.deepEqual([again.created, again.updated], [0, 0], "zweiter Lauf: nichts doppelt");
   } finally { globalThis.fetch = old; }
+});
+test("content release: neue Folgen und Videos melden, Termine respektieren und Zähler ignorieren", async () => {
+  const { watchMainFeed, watchVideoFeed } = await import("../src/contentrelease.js");
+  const { db: DB, raw } = await searchDb();
+  const original = globalThis.fetch;
+  const channel = "UC" + "k".repeat(22);
+  const now = Date.parse("2026-12-28T14:00:02Z") / 1000;
+  let views = 12, title = "Teams und Copilot", calls = 0;
+  const token = () => raw.prepare("SELECT v FROM meta WHERE k='edition_pending'").get()?.v;
+  try {
+    globalThis.fetch = async (url, opts) => {
+      calls++;
+      assert.equal(opts.headers.Range, "bytes=0-65535");
+      if (url.startsWith("https://www.youtube.com/")) {
+        return new Response("<entry><yt:videoId>vid-id12345</yt:videoId><published>2026-12-28T14:00:02Z</published>" +
+          "<title>" + title + "</title><media:statistics views='" + views + "'/></entry>");
+      }
+      assert.equal(url, "https://www.spreaker.com/show/7393187/episodes/feed");
+      return new Response("<item><guid isPermaLink='false'>episode/12345678</guid><pubDate>Mon, 28 Dec 2026 14:00:02 +0000</pubDate>" +
+        "<title>" + title + "</title><description><![CDATA[Text]]></description><counter>" + views + "</counter></item>");
+    };
+    await watchMainFeed({ DB }, now, "../foreign");
+    await watchVideoFeed({ DB }, now, "https://example.test");
+    assert.equal(calls, 0);
+    await watchMainFeed({ DB }, now - 1, 7393187);
+    await watchVideoFeed({ DB }, now - 1, channel);
+    assert.equal(token(), undefined);
+    await watchMainFeed({ DB }, now, 7393187);
+    const audio = token();
+    assert.match(audio, /^\d+:[a-f0-9]{24}$/);
+    await watchVideoFeed({ DB }, now, channel);
+    const video = token();
+    assert.notEqual(video, audio);
+    views++;
+    await watchMainFeed({ DB }, now + 60, 7393187);
+    await watchVideoFeed({ DB }, now + 60, channel);
+    assert.equal(token(), video);
+    title = "Neue Folge";
+    await watchMainFeed({ DB }, now + 120, 7393187);
+    assert.notEqual(token(), video);
+    assert.ok(!JSON.stringify(raw.prepare("SELECT * FROM meta").all()).includes(title));
+  } finally { globalThis.fetch = original; raw.close(); }
+});
+test("content release: nur sichtbare Änderungen, Aufträge zusammenfassen und bis zur Bestätigung wiederholen", async () => {
+  const { contentTick, dispatchPending } = await import("../src/contentrelease.js");
+  const { db: DB, raw } = await searchDb();
+  const original = globalThis.fetch;
+  try {
+    // Reapplying the queue migration is safe and cannot re-queue a draft.
+    raw.exec(readFileSync(new URL("../migrations/0068_content_queue.sql", import.meta.url), "utf-8"));
+    const pending = () => raw.prepare("SELECT v FROM meta WHERE k='edition_pending'").get()?.v;
+    raw.exec("INSERT INTO blog_posts(user_id,slug,title,created,updated,status) VALUES(1,'probe','Entwurf',1,1,'pending')");
+    assert.equal(pending(), undefined);
+    raw.exec("UPDATE blog_posts SET title='Geprüft',status='live'");
+    const first = pending();
+    assert.match(first, /^\d+:[a-f0-9]{24}$/);
+    const head = { format: 1, parts: 0, id: "c".repeat(24) };
+    let written, called = 0;
+    const env = {
+      DB, CONTENT_DISPATCH_TOKEN: "test", CONTENT_RELEASES: "1",
+      PAGES: {
+        get: async (k) => { assert.equal(k, "meta/editions/current.json"); return { json: async () => head }; },
+        head: async () => null,
+        put: async (k, v) => { assert.equal(k, "meta/editions/queue.json"); written = JSON.parse(v); },
+      },
+    };
+    globalThis.fetch = async (url, opts) => {
+      called++;
+      assert.equal(url, "https://api.github.com/repos/Mirko-Peters/m365-FM/actions/workflows/content-release.yml/dispatches");
+      assert.equal(opts.redirect, "manual");
+      assert.deepEqual(JSON.parse(opts.body), { ref: "main", inputs: { dry: "false" } });
+      return new Response(null, { status: 204 });
+    };
+    assert.equal(await contentTick({ ...env, CONTENT_RELEASES: "0" }), undefined);
+    assert.equal(await contentTick(env, 1000), "dispatched");
+    assert.deepEqual(written, { available: +first.split(":")[0], token: first.split(":")[1] });
+    assert.equal(await contentTick(env, 1010), "pending");
+    assert.equal(await contentTick(env, 1300), "dispatched");
+    assert.equal(called, 2);
+    head.token = written.token;
+    assert.equal(await contentTick(env, 1400), "acknowledged");
+    head.watch = { nextDue: 1459 };
+    assert.equal(await contentTick(env, 1458), "acknowledged");
+    assert.equal(await contentTick(env, 1460), "dispatched");
+    assert.equal(written.available, 1459);
+    assert.notEqual(written.token, head.token);
+    head.token = written.token;
+    assert.equal(await contentTick(env, 1462), "acknowledged");
+    raw.exec("UPDATE blog_posts SET status='pending'");
+    assert.notEqual(pending(), first);
+    globalThis.fetch = async () => Response.redirect("https://example.test/moved", 307);
+    await assert.rejects(() => dispatchPending(env, head, 1499), /307/);
+    globalThis.fetch = async () => new Response(null, { status: 503 });
+    await assert.rejects(() => dispatchPending(env, head, 1500), /503/);
+    const next = pending();
+    assert.equal(await dispatchPending({ ...env, CONTENT_DISPATCH_TOKEN: "" }, head, 1505), "queued");
+    assert.equal(written.token, next.split(":")[1]);
+    raw.exec("DELETE FROM blog_posts");
+    assert.equal(pending(), next);
+  } finally { raw.close(); globalThis.fetch = original; }
+});
+
+test("content release: Teilindex gewinnt gegen veraltete Wochenimporte, auch nach Rückzug und bei fehlender Zeile", async () => {
+  const { importEditionSearch, importSearchIndex } = await import("../src/search.js");
+  const { db: DB, raw, maxBatch } = await searchDb();
+  const original = globalThis.fetch;
+  try {
+    const SITE = "https://www.m365.fm";
+    const doc = (n, title) => ({ id: "en:/test-" + n + "/", url: SITE + "/test-" + n + "/", lang: "en", title, type: "episode" });
+    let head = { id: "a".repeat(24), revision: 1, parts: 2 };
+    const fetched = "2026-12-28T13:00:00Z";
+    const parts = [[{ doc: doc(1, "Neue Fassung"), fetched }, { remove: "en:/test-3/", fetched }],
+      [{ doc: doc(2, "Sofort auffindbar"), fetched }]];
+    const env = { DB, SITE, CONTENT_RELEASES: "1", PAGES: { get: async (key) => {
+      const part = +key.match(/search-(\d+)\.json/)[1];
+      assert.ok(key.startsWith("meta/editions/" + head.id + "/"));
+      return { json: async () => ({ id: head.id, rows: parts[part - 1] }) };
+    } } };
+    let manifest = { generated: "2026-12-28", fetched: "2026-12-28T11:00:00Z", parts: 1 };
+    globalThis.fetch = async (url) => new Response(JSON.stringify(url.endsWith("manifest.json")
+      ? manifest : { part: 1, docs: [doc(1, "Alter Stand"), doc(3, "Nie sichtbar")] }));
+    assert.deepEqual(await importEditionSearch(env, head, 1), { parts: 1 });
+    assert.deepEqual(await importEditionSearch(env, head), { parts: 1 });
+    assert.deepEqual(await importEditionSearch(env, head), { parts: 0 });
+    await importSearchIndex(env);
+    const titles = () => raw.prepare("SELECT title FROM search_doc WHERE gone=0 ORDER BY id").all().map((r) => r.title);
+    const fts = () => raw.prepare("SELECT title FROM search_fts ORDER BY rowid").all().map((r) => r.title);
+    assert.deepEqual(titles(), ["Neue Fassung", "Sofort auffindbar"]);
+    assert.deepEqual(fts(), titles());
+    head = { ...head, id: "b".repeat(24), revision: 2, parts: 1 };
+    parts[0] = [{ remove: doc(1, "").id, fetched }];
+    await importEditionSearch(env, head);
+    await importSearchIndex(env);
+    assert.deepEqual(titles(), ["Sofort auffindbar"]);
+    assert.deepEqual(fts(), titles());
+    manifest = { ...manifest, fetched: "2026-12-29T11:00:00Z" };
+    await importSearchIndex(env);
+    assert.deepEqual(titles(), ["Alter Stand", "Nie sichtbar"]);
+    assert.ok(maxBatch() <= 99);
+    head = { ...head, id: "f".repeat(24), revision: 3 };
+    parts[0] = [{ doc: { ...doc(4, "Fremd"), url: "https://example.com/test-4/" }, fetched }];
+    await assert.rejects(() => importEditionSearch(env, head), /Invalid search document/);
+    assert.deepEqual(titles(), ["Alter Stand", "Nie sichtbar"]);
+  } finally { raw.close(); globalThis.fetch = original; }
 });

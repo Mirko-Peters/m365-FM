@@ -42,6 +42,17 @@ class Team(unittest.TestCase):
         for x in self.p:
             x.stop()
 
+    def test_company_names_and_aliases_follow_the_order_of_works_for(self):
+        extra = {
+            "other-co": dict(FAKE["other-co"], aliases=["Acme"]),
+            "a-new": dict(FAKE["jane-entity"], id="a-new", name="Anna", company="  ACME GMBH  "),
+            "b-new": dict(FAKE["jane-entity"], id="b-new", name="Ben", company="OTHER-CO"),
+        }
+        with mock.patch.dict(E.ENTS, extra):
+            for oid in ("acme", "other-co"):
+                people = [x for x in E.ENTS.values() if x["type"] == "person" and (E.company_org(x) or {}).get("id") == oid]
+                self.assertEqual(E.people_of(oid), [x["id"] for x in sorted(people, key=lambda x: x["name"].lower())])
+
     def test_nur_bestaetigte_firmen_entitaeten_und_oeffentliche_mitglieder(self):
         self.assertEqual(set(E.TEAMS), {"acme"})
         self.assertEqual(E.TEAM_ORG, {"acme": "acme-community"})

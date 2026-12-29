@@ -3,7 +3,7 @@
 canonical, hreflang), JSON-LD, Sitemaps und Feeds des gebauten Stands (docs/ + r2out/) muss direkt eine Seite treffen. Grundlage ist der
 Python-Nachbau des Site-Workers (site_links.py, dieselbe Fallliste wie sitewrk/test/legacy.test.mjs). generate_site.py setzt solche Links am
 Ende des Baus selbst auf das Ziel (site_links.fix_tree); bleibt danach eine Weiterleitung, Schleife oder zu lange Kette uebrig, Exit 1.
-Links auf Adressen, die es im Bau nicht gibt (404, Ziel fehlt), meldet check_links.py (nicht blockierend) - hier nur als Hinweis gezaehlt.
+Fehlende Artikelziele blockieren ebenfalls. Andere fehlende Ziele bleiben Hinweise.
 Aufruf: python check_redirect_links.py [docs] [r2out]"""
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ def main(argv):
     for page, href, s, tgt in bad[:60]:
         print(f"FEHLER {s}: {page} -> {href} (Ziel {tgt})")
     if bad:
-        print(f"{len(bad)}{'+' if len(bad) >= 200 else ''} interne Links laufen ueber eine Weiterleitung, Schleife oder zu lange Kette"); return 1
+        print(f"{len(bad)}{'+' if len(bad) >= 200 else ''} interne Links mit Weiterleitung, Schleife, zu langer Kette oder fehlendem Artikelziel"); return 1
     print("OK: kein interner Link laeuft ueber eine Weiterleitung")
     return 0
 

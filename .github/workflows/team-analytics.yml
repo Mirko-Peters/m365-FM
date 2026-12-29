@@ -5,7 +5,7 @@ name: Team-Analytics (GSC, YouTube, Bing per API)
 #   gh run download -R Mirko-Peters/m365-dub-downloader -n team-analytics -D analytics \
 #     $(gh run list -R Mirko-Peters/m365-dub-downloader -w team-analytics.yml -s success -L 1 --json databaseId -q '.[0].databaseId')
 #   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in analytics/team-analytics.tar.gz.enc -pass env:TEAM_ANALYTICS_KEY | tar xz -C analytics
-# Inhalt: gsc.json, youtube.json, bing.json, summary.md, ai_performance.json (tools/team_analytics.py). Nicht im Repo (das Repo ist oeffentlich).
+# Inhalt: gsc.json, youtube.json, bing.json, summary.md, organic.md, ai_performance.json, optional latencies.json.
 # Auch Artefakte eines oeffentlichen Repos kann jedes angemeldete GitHub-Konto laden. Suchanfragen, Seiten und Kanalzahlen werden deshalb
 # nur verschluesselt hochgeladen (Secret TEAM_ANALYTICS_KEY, AES-256 mit PBKDF2 wie die D1-Sicherung). Ohne Secret laeuft der Abruf nicht.
 on:
@@ -50,11 +50,23 @@ jobs:
           if [ -f data/yt_auth.enc ] && [ -n "$YT_CLIENT_SECRET" ]; then
             python yt_auth.py env || echo "YouTube-Token nicht verfuegbar; Quelle wird uebersprungen."
           fi
+      - name: Freigabezeiten der letzten 90 Tage
+        if: env.skip != '1' && vars.CONTENT_RELEASES == '1' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python -m pip install -q "boto3>=1.38"
+          python tools/content_release.py timings --state out/latencies.json
       - name: Daten abrufen
         if: env.skip != '1'
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_SITE: ${{ vars.GSC_SITE }}
+          CONTENT_LAUNCH: ${{ vars.CONTENT_LAUNCH }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID || secrets.GOOGLE_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET || secrets.GOOGLE_CLIENT_SECRET }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}

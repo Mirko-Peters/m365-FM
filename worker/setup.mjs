@@ -112,6 +112,12 @@ try { have = JSON.parse(run(["secret", "list", "--format", "json"]).stdout).map(
 const put = (k, v) => { const r = run(["secret", "put", k], v); console.log(k, r.status === 0 ? "gesetzt" : "FEHLER " + maskAccount(r.stderr.slice(0, 200))); };
 
 // Public Auth configuration from GitHub variables (worker.yml supplies safe defaults).
+// Optional, repository-scoped GitHub Actions dispatch key. Avoid rolling a
+// second deployment on the daily run that only refreshes provider tokens.
+if (process.env.CONTENT_DISPATCH_TOKEN && process.env.TOKEN_ONLY !== "1") {
+  put("CONTENT_DISPATCH_TOKEN", process.env.CONTENT_DISPATCH_TOKEN);
+}
+
 // Follow the existing optional put convention; never print the configured values.
 for (const k of ["FIREBASE_AUTH_MODE", "FIREBASE_PROJECT_ID", "FIREBASE_API_KEY", "FIREBASE_ALLOW_SIGNUP", "FIREBASE_MICROSOFT_ENABLED"]) if (process.env[k]) put(k, process.env[k]);
 

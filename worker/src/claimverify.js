@@ -252,10 +252,12 @@ export async function handleClaimVerify(env, request, url, path, user, J) {
     const review = domainUses(row.domain, tmap) > SHARED_MAX || (await db.prepare("SELECT 1 x FROM entity_claims WHERE eid=? AND verified_via='revoked'").bind(row.eid).first()) != null;
     const used = await db.prepare("UPDATE entity_claim_mail SET used=1 WHERE token_hash=? AND used=0 AND expires>?").bind(th, now()).run();
     if (Number(used.meta?.changes || 0) !== 1) return J({ error: "used" }, 410);
+    // D1 counts the edition_pending trigger in meta.changes. The returned
+    // eid identifies the single claim whose guarded update succeeded.
     const up = review   // geteilte Domain: Firmen-E-Mail ist Nachweis, die Redaktion entscheidet (Anfrage bleibt offen)
-      ? await db.prepare("UPDATE entity_claims SET user_id=?,status='pending',via='domain_email',verified_via=CASE WHEN verified_via='revoked' THEN 'revoked' ELSE '' END,verified_domain=?,fwd_mask='' WHERE eid=? AND user_id=? AND status IN ('pending','email_sent','forwarded')").bind(user.id, row.domain, row.eid, row.claim_user).run()
-      : await db.prepare("UPDATE entity_claims SET user_id=?,status='verified',via='domain_email',verified_via='domain_email',verified_domain=?,fwd_mask='' WHERE eid=? AND user_id=? AND status IN ('pending','email_sent','forwarded')").bind(user.id, row.domain, row.eid, row.claim_user).run();
-    if (Number(up.meta?.changes || 0) !== 1) return J({ error: "invalid" }, 404);
+      ? await db.prepare("UPDATE entity_claims SET user_id=?,status='pending',via='domain_email',verified_via=CASE WHEN verified_via='revoked' THEN 'revoked' ELSE '' END,verified_domain=?,fwd_mask='' WHERE eid=? AND user_id=? AND status IN ('pending','email_sent','forwarded') RETURNING eid").bind(user.id, row.domain, row.eid, row.claim_user).first()
+      : await db.prepare("UPDATE entity_claims SET user_id=?,status='verified',via='domain_email',verified_via='domain_email',verified_domain=?,fwd_mask='' WHERE eid=? AND user_id=? AND status IN ('pending','email_sent','forwarded') RETURNING eid").bind(user.id, row.domain, row.eid, row.claim_user).first();
+    if (!up) return J({ error: "invalid" }, 404);
     await db.prepare("UPDATE entity_claim_mail SET used=1 WHERE eid=?").bind(row.eid).run();
     if (row.kind === "forward") await recordInvite(env, { inviter: row.claim_user, invitee: user.id, source: "forward", ref: row.eid, since: row.created });   // #309: weitergeleitete Einladung an Kolleg:in
     if (review) return J({ ok: true, review: true, eid: row.eid, domain: row.domain, forwarded: row.kind === "forward" });

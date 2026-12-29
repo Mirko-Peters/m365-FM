@@ -41,9 +41,15 @@ def _name(url):
 
 def _http(url, timeout, tries):
     last = None
+    headers = {"user-agent": "m365-dub-build"}
+    if os.getenv("CONTENT_FRESH") == "1" and url.startswith(API + "/api/"):
+        # A just-approved record may still be missing from the five-minute
+        # public cache. Keep the stable key for in-process deduplication.
+        headers["cache-control"] = "no-cache"
+        url += ("&" if "?" in url else "?") + "__edition=" + str(time.time_ns())
     for n in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": "m365-dub-build"}), timeout=timeout) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8")), None
         except Exception as e:
             last = f"{type(e).__name__}: {str(e)[:120]}"

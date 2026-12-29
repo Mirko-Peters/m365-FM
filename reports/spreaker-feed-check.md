@@ -1,6 +1,6 @@
-# Spreaker-Feed gegen geschriebene Shownotes (2026-12-22T08:33Z)
+# Spreaker-Feed gegen geschriebene Shownotes (2026-12-29T08:53Z)
 
-Geschrieben: 643 · im Feed: 547 · Text gleich: 547 · alle m365-Links im Feed: 547
+Geschrieben: 643 · im Feed: 526 · Text gleich: 526 · alle m365-Links im Feed: 526
 
 | Folge | im Feed | Text gleich | Links Datei | Links Feed | HTML im Feed |
 |---|---|---|---|---|---|
@@ -100,27 +100,27 @@ Geschrieben: 643 · im Feed: 547 · Text gleich: 547 · alle m365-Links im Feed:
 | 68603657 | nein | nein |  |  | nein |
 | 68603887 | nein | nein |  |  | nein |
 | 68604156 | nein | nein |  |  | nein |
-| 68604308 | ja | ja | 6 | 6 | ja |
-| 68604476 | ja | ja | 6 | 6 | ja |
-| 68612821 | ja | ja | 7 | 7 | ja |
-| 68612907 | ja | ja | 7 | 7 | ja |
-| 68613313 | ja | ja | 8 | 8 | ja |
-| 68638335 | ja | ja | 7 | 7 | ja |
-| 68638393 | ja | ja | 7 | 7 | ja |
-| 68692481 | ja | ja | 7 | 7 | ja |
-| 68692533 | ja | ja | 7 | 7 | ja |
-| 68692696 | ja | ja | 6 | 6 | ja |
-| 68692737 | ja | ja | 7 | 7 | ja |
-| 68755705 | ja | ja | 8 | 8 | ja |
-| 68755851 | ja | ja | 8 | 8 | ja |
-| 68755969 | ja | ja | 7 | 7 | ja |
-| 68756252 | ja | ja | 6 | 6 | ja |
-| 68756837 | ja | ja | 7 | 7 | ja |
-| 68757235 | ja | ja | 7 | 7 | ja |
-| 68759162 | ja | ja | 6 | 6 | ja |
-| 68795891 | ja | ja | 7 | 7 | ja |
-| 68796299 | ja | ja | 7 | 7 | ja |
-| 68796771 | ja | ja | 7 | 7 | ja |
+| 68604308 | nein | nein |  |  | nein |
+| 68604476 | nein | nein |  |  | nein |
+| 68612821 | nein | nein |  |  | nein |
+| 68612907 | nein | nein |  |  | nein |
+| 68613313 | nein | nein |  |  | nein |
+| 68638335 | nein | nein |  |  | nein |
+| 68638393 | nein | nein |  |  | nein |
+| 68692481 | nein | nein |  |  | nein |
+| 68692533 | nein | nein |  |  | nein |
+| 68692696 | nein | nein |  |  | nein |
+| 68692737 | nein | nein |  |  | nein |
+| 68755705 | nein | nein |  |  | nein |
+| 68755851 | nein | nein |  |  | nein |
+| 68755969 | nein | nein |  |  | nein |
+| 68756252 | nein | nein |  |  | nein |
+| 68756837 | nein | nein |  |  | nein |
+| 68757235 | nein | nein |  |  | nein |
+| 68759162 | nein | nein |  |  | nein |
+| 68795891 | nein | nein |  |  | nein |
+| 68796299 | nein | nein |  |  | nein |
+| 68796771 | nein | nein |  |  | nein |
 | 68797119 | ja | ja | 7 | 7 | ja |
 | 68798042 | ja | ja | 6 | 6 | ja |
 | 68798472 | ja | ja | 6 | 6 | ja |

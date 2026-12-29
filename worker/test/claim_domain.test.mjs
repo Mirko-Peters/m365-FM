@@ -1,9 +1,10 @@
+import { d1Write } from "./fixtures/d1-write.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { allowedDomains, matchEmailDomain, registrable, maskEmail, handleClaimVerify, safeName, domainUses, SHARED_MAX } from "../src/claimverify.js";
 import { mergeStatements } from "../src/identities.js";
-import { handleEvents } from "../src/events.js";
+import { claimEntity, handleEvents } from "../src/events.js";
 
 const J = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 const entities = [
@@ -16,7 +17,7 @@ async function setup() {
   const { DatabaseSync } = await import("node:sqlite");
   const raw = new DatabaseSync(":memory:"), dir = new URL("../migrations/", import.meta.url);
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
-  const db = { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, all: async () => ({ results: raw.prepare(sql).all(...a) }), first: async () => raw.prepare(sql).get(...a) ?? null, run: async () => { const r = raw.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; } }; return o; }, async batch(s) { for (const x of s) await x.run(); } };
+  const db = { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, all: async () => ({ results: raw.prepare(sql).all(...a) }), first: async () => raw.prepare(sql).get(...a) ?? null, run: async () => { return d1Write(raw, sql, a); } }; return o; }, async batch(s) { for (const x of s) await x.run(); } };
   const mails = [], env = { DB: db, SITE: "https://site.test", API: "https://api.test", SESSION_SECRET: "s", MAIL_FROM: "M365 <no@m365.fm>", EMAIL: { send: async (m) => { mails.push(m); return { messageId: "m" + mails.length }; } } };
   for (const id of [1, 2, 3, 4]) { raw.prepare("INSERT INTO users(id,provider,sub,name,created) VALUES(?,'github',?,?,1)").run(id, "s" + id, "User " + id); raw.prepare("INSERT INTO profiles(user_id,public,handle,updated) VALUES(?,1,?,1)").run(id, "user" + id); }
   raw.prepare("UPDATE users SET role='admin' WHERE id=4").run();
@@ -45,6 +46,27 @@ test("Domain: Subdomain erlaubt, Freemail und fremde Domain abgelehnt, Produkte 
   assert.equal(matchEmailDomain("kaputt", d).error, "bad_email");
   assert.equal(registrable("a.b.example.co.uk"), "example.co.uk");
   assert.equal(maskEmail("max@acme.de"), "m***@acme.de");
+});
+
+test("A domain claim adopts the unclaimed profile even when the publication trigger also writes to D1", async () => {
+  const { raw, env, mails } = await setup(), restore = withEntities();
+  try {
+    raw.exec("INSERT INTO orgs(id,handle,name,created,public,unclaimed) VALUES(1,'acme-org','Acme',1,0,1)");
+    raw.exec("INSERT INTO org_entity(org_id,eid,confirmed) VALUES(1,'acme',1)");
+    assert.equal(await claimEntity(env.DB, "acme", 1, "manual"), true);
+    await call(env, "/api/entity/claim/domain", U(1), { eid: "acme", email: "someone@acme.de" });
+    const token = tokenOf(mails[0]);
+    const mark = () => raw.prepare("SELECT v FROM meta WHERE k='edition_pending'").get()?.v;
+    const before = mark();
+    assert.equal((await call(env, "/api/entity/claim/confirm", U(1), { t: token })).status, 200);
+    assert.notEqual(mark(), before);
+    assert.equal(raw.prepare("SELECT unclaimed FROM orgs WHERE id=1").get().unclaimed, 0);
+    assert.equal(raw.prepare("SELECT public FROM orgs WHERE id=1").get().public, 0);
+    assert.equal(raw.prepare("SELECT role FROM org_members WHERE org_id=1 AND user_id=1 AND status='active'").get().role, "owner");
+    assert.equal((await call(env, "/api/entity/claim/confirm", U(1), { t: token })).status, 410);
+    assert.equal(await claimEntity(env.DB, "acme", 2, "invite"), false);
+    assert.equal(await claimEntity(env.DB, "another", 2, "invite"), true);
+  } finally { restore(); raw.close(); }
 });
 
 test("Verify: Link einmalig, Token nur gehasht, Status verified_via=domain_email, Firmenverknüpfung bestätigt", async () => {

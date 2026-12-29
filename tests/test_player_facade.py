@@ -141,7 +141,7 @@ class LoadRules(unittest.TestCase):
         self.assertIsNone(re.search(r'<link rel="stylesheet" href="\{BASE\}/assets/sbar\.css">', (ROOT / "site_podpage.py").read_text("utf-8")))
         self.assertIn('SBAR_CSS = _mini_css("sbar.css")', src)
         self.assertIn("data-sbar", src)
-        self.assertIn("data-sbar", (ROOT / "assets" / "attend.js").read_text("utf-8"))   # Popup laedt sbar.css nicht doppelt
+        self.assertNotIn("sbar.css", (ROOT / "assets" / "attend.js").read_text("utf-8"))
 
     def test_community_css_not_blocking_on_episode_pages(self):
         src = (ROOT / "generate_site.py").read_text("utf-8")

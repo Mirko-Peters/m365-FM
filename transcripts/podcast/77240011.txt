@@ -1,0 +1,1475 @@
+Zero Trust for Microsoft 365: A Practical Roadmap, Not a Slogan
+
+"We're doing Zero Trust."
+
+You've heard it in meetings. Maybe you've said it yourself.
+
+Usually it comes right after someone asks about a breach in the news. A hospital. A manufacturer. A software vendor with a very good security page. And somebody at the table says it, calmly, like it settles the question.
+
+We're doing Zero Trust.
+
+And everyone nods... because nobody wants to be the person who asks what that means.
+
+So let's ask.
+
+When you look underneath, it usually means one Conditional Access policy... and a slide deck. Maybe MFA turned on for most people. Maybe a license upgrade that landed in the budget last spring. A project name. A steering committee. A logo on a status report.
+
+That's not a strategy. That's a slogan.
+
+And the difference isn't academic. A slogan describes how you want to feel. A strategy changes what happens at 2 a.m. when somebody in another country types a stolen password into your sign-in page.
+
+Think about the breaches you've actually read about. A help desk gets talked into resetting an MFA method. A contractor account with no owner gets used for months. A consent prompt gets clicked on a Tuesday, and an app quietly reads mail for half a year. A global admin signs in from the same laptop they use for browsing. None of those needed a clever exploit.
+
+They needed a gap between what the organization said and what the tenant enforced.
+
+That's the gap this episode is about.
+
+So this episode is the other thing. A 12-month roadmap for Microsoft 365, in the order that actually reduces risk. Identity first. Then devices. Then data, apps, network, admin access, and monitoring. With exit criteria at every step, so you know when you're actually done instead of when it feels done.
+
+You'll get examples. You'll get walkthroughs. You'll get spoken checklists you can pause on and steal.
+
+And if you want more of this, subscribe to the M365FM Podcast. Zero Trust gets a lot of airtime there, minus the slogans.
+
+But first, why the slogan fails.
+
+Here's the model most tenants still run on.
+
+Inside the network means trusted. Outside means suspicious.
+
+We said we left that behind when we moved to the cloud. But in reality... it came with us.
+
+Look at how people actually set things up. A "trusted location" that skips MFA. A VPN range that gets a pass. A service account that nobody questions because it's been there since 2017. The perimeter didn't disappear. It just moved inside the tenant, and it's wearing a different name.
+
+Here are four versions you've probably seen.
+
+The office IP range. Someone added it as a named location years ago, and a policy says "skip MFA when on the corporate network." Then the office added guest Wi-Fi on the same range. Now anyone sitting in the lobby inherits an exemption meant for employees.
+
+The VPN exit. Every remote worker comes out of the same handful of addresses, so those addresses got trusted. Which means one compromised laptop on the VPN looks exactly like a healthy one.
+
+The shared mailbox that someone can sign into directly, because "it's just a shared mailbox." Except it has a password, and nobody's ever rotated it.
+
+And the old app registration, from a project nobody remembers, with a client secret that never expires and permission to read every mailbox in the company.
+
+Four different objects. Same belief underneath. This is safe because of where it sits, or because it's always been there.
+
+That's the flaw. Not the product. The assumption that something is safe because of where it sits.
+
+Zero Trust replaces that assumption with three principles. Verify explicitly. Use least privilege. Assume breach.
+
+Verify explicitly means every request gets checked on everything you can see. Who is asking, from which device, from where, and how risky it looks right now. Not once at login. Every time it matters.
+
+What does that actually look like inside a tenant? Here's the spoken version. Pause on it if you want.
+
+Is the identity real, and is it the person it claims to be? That's the strength of the sign-in method.
+
+Is the device known, and is it healthy right now? That's compliance, checked today, not at enrollment.
+
+Is the sign-in behaving normally? That's risk, from the identity protection signals.
+
+Is the app the right app, and is the session limited to what the job needs? That's app controls and session rules.
+
+Is the data being touched labeled, and does the label match what's about to happen to it? That's the data side.
+
+And is the answer recorded somewhere you can search later? That's logging.
+
+Six questions. If your policies only ask the first one, you're verifying a password and calling it Zero Trust.
+
+Least privilege means people and apps get what the job needs, for as long as the job needs it. Nothing standing, nothing "just in case."
+
+Picture the typical version of this failing. Someone joins the finance team and gets added to a group that's already a member of eleven other groups. Two years later they move to marketing. They keep the finance access, because nobody removes access when a person moves. They only add it.
+
+So the tenant slowly fills with people who can reach things they've never needed and don't remember having. That's not a malicious insider. That's just drift... and drift is what an attacker inherits the day they take over that account.
+
+And assume breach means you design as if someone is already inside. So you limit how far they can go, and you build the visibility to see them move.
+
+That one feels strange at first. You've spent years trying to keep people out. Now you're asked to plan for the day they got in anyway.
+
+But it changes the questions you ask. Not "can they get in?" but "what can they reach once they have?" Not "did we block it?" but "would we know?" And not "is the password strong?" but "what happens when it isn't?"
+
+Three ideas. Simple to say.
+
+Hard to do, because none of them is a product.
+
+And that's where the first mistake happens. Organizations buy the license and call it done. They get E5, or they add Entra ID P2, or they turn on Defender, and somewhere in the steering committee the line item changes from "planned" to "delivered."
+
+But a license is not a control.
+
+A license is permission to build controls. The control is a policy that's enforced, scoped to real users, with exceptions someone owns. Until that exists, you've paid for a capability and you're getting nothing from it.
+
+So what typically happens is this.
+
+A team deploys a Conditional Access policy in report-only mode. Smart move. You see what would have been blocked, nobody gets locked out, everyone feels responsible.
+
+And then... nothing.
+
+The policy sits in report-only for six months. Then twelve. The report shows thousands of sign-ins that would fail, so nobody wants to flip the switch. A new project starts. The person who built it moves teams.
+
+Now the dashboard says the policy exists. The audit says the policy exists. The slide deck says the policy exists.
+
+But the policy has never stopped a single attack.
+
+Let me give you a version of this that I'd put in front of any steering committee. I'll call the company Northvale Logistics. It's a composite, but every detail in it is common.
+
+Northvale has about nine hundred people. In month one of their Zero Trust program, the identity team builds a policy: require MFA for all users on all cloud apps. They put it in report-only, because the finance director asked them to, and that's a reasonable request.
+
+The report comes back. Roughly eleven percent of sign-ins would have failed the MFA requirement. Some are service accounts. Some are people who never registered. Some are an old scanner nobody can find.
+
+So the team says, we'll clean those up first.
+
+Month two. Cleanup starts. A shared mailbox turns out to have a human password. Two service accounts need a rewrite by a vendor. The scanner is in a warehouse in another country.
+
+Month four. The identity lead gets pulled onto a migration. The policy stays in report-only. The ticket stays open.
+
+Month seven. An auditor asks if MFA is enforced. The answer, honestly, is that a policy exists. The policy is in the dashboard. The auditor sees it and ticks the box.
+
+Month ten. The company reports to the board that Zero Trust identity controls are deployed.
+
+Month fourteen. A finance clerk gets a convincing sign-in page in an email. She types her password. No MFA prompt appears, because the policy that would have raised one has never been switched on. Within an hour the attacker has set a forwarding rule, read two supplier threads, and sent a request to change bank details on a payment run.
+
+Fourteen months. A finance team that believed it was protected, because every report said so.
+
+Nothing in that story is exotic. No zero-day. No nation-state. Just a switch nobody flipped, and a status that said "deployed."
+
+That's the gap between a posture statement and an enforced decision. And it's where most Zero Trust programs quietly stall.
+
+Now let's slow down and walk through what that attack actually looked like, because the details matter.
+
+Step one. The clerk's password is entered on a fake page. The attacker now has a valid username and password.
+
+Step two. The attacker signs in to Microsoft 365 from a cloud server in another country. Entra ID evaluates Conditional Access. The MFA policy is in report-only. It logs "would have required MFA" and lets the sign-in through.
+
+Step three. The attacker is in the mailbox. They open the inbox, search for words like "invoice," "payment," and "bank." They read how this company talks about money.
+
+Step four. They create an inbox rule. Any message containing certain words gets moved to the RSS Subscriptions folder, which nobody ever opens. Now the real replies from suppliers never reach the clerk.
+
+Step five. They send a message from her account to a supplier contact. "We've changed banks. Please use these details from the next payment."
+
+Step six. Everyone involved believes the message is real. It came from the right address, in the right thread, with the right tone.
+
+And the only moment in that whole chain where one control could have stopped it cleanly was step two.
+
+The sign-in logs even said so. In plain text. "Report-only: would have failed."
+
+Nobody was reading them.
+
+So the lesson isn't that MFA is magic. It's that a control only counts once it's enforced, and enforcement is a decision somebody has to own.
+
+Here's a spoken checklist for that. Four questions, for every policy in your tenant.
+
+Is it enforced, or is it reporting?
+
+Who owns the date it stops reporting?
+
+What happens to the people who would fail?
+
+And what's the number we'd show someone to prove it's working?
+
+If you can't answer all four, the policy is a slide.
+
+So how do you fix it? Not with a bigger tool list.
+
+You sequence the work differently. Most roadmaps follow the product catalog. Identity this quarter, endpoints next quarter, data after that, because that's how the portals are organized, or how the licensing page reads.
+
+But attackers don't follow the catalog.
+
+They follow the shortest path to the most damage. So the right order is by blast radius. Ask one question for every control: if this fails, how much can be lost, and how fast?
+
+A stolen password with no MFA on a regular user is bad. A stolen password on a Global Administrator is a different category. A legacy protocol that bypasses every policy you wrote is worse than a missing label on one SharePoint site.
+
+So you start where one failure costs the most, and where one fix removes the most paths.
+
+Let me make that concrete with three questions you can ask about any control on your list.
+
+How much can be lost if this one fails? A single mailbox, or the whole tenant?
+
+How fast can it happen? Over weeks, or in the time it takes to make coffee?
+
+And how many other controls does it hold up? Does fixing it make five other things easier, or is it a standalone item?
+
+Run your own backlog through those. Legacy authentication scores high on all three. A missing sensitivity label on a single archive site scores low on all three. That doesn't make the label unimportant. It makes it later.
+
+Here's the recap, because it ties the rest of this episode together.
+
+The slogan fails because it treats Zero Trust as something you have. The roadmap works because it treats Zero Trust as something you enforce.
+
+The slogan lists tools. The roadmap lists decisions.
+
+The slogan says "we're on the journey." The roadmap says "by month three, legacy authentication is blocked, and here's who signed off."
+
+And the slogan is comfortable. The roadmap isn't, because it forces you to flip switches, name owners, and admit what's still open.
+
+So that's what the rest of this episode is. A sequence. In order of how much damage each step removes.
+
+And every one of those paths... starts in the same place.
+
+Identity.
+
+Before we go there, a quick word from today's sponsor, Stellar Migrator for Exchange.
+
+Here's why it fits this topic. Identity problems don't only grow slowly. A lot of them arrive all at once, during a tenant move.
+
+You merge two companies. You consolidate tenants. You migrate mailboxes from on-premises Exchange or from another cloud. And along with the data, you import everything attached to it. Old shared mailboxes. Forgotten accounts. Permissions nobody remembers granting.
+
+That's identity debt, and migrations are where it gets imported.
+
+Stellar Migrator for Exchange is built for those moves. It handles mailbox migrations between Exchange, Microsoft 365, and Google environments, and it gives you a chance to be deliberate about what comes across and what stays behind. Which means you can start the new tenant with a clean identity baseline... instead of inheriting the mess.
+
+There's a link in the description if you want to look at it.
+
+Now, back to the architecture.
+
+Microsoft describes Zero Trust as six pillars. Identities. Endpoints. Apps. Data. Infrastructure. Network.
+
+Six areas where trust gets decided. Six places where it can quietly go missing.
+
+Identities are the people, services, and workloads asking for access. Endpoints are the devices they're holding when they ask. Apps are what they're trying to reach. Data is what's inside those apps. Infrastructure is the platform underneath. And network is the path everything travels on.
+
+That's a useful list. It's also the kind of list that ends up on a slide and stays there, because it tells you what to cover but not how the parts talk to each other.
+
+So let's slow down on each one. Not with a definition. With the way it actually fails.
+
+Identities fail quietly. Picture a tenant with a contractor account that was created for a three-month project. The project ended in 2021. The account is still active, still has a password that never expires, and still sits in a group that grants access to a finance folder. Nobody uses it. Nobody owns it. And in March, someone who bought a list of leaked credentials tries it, and it works. No exploit. The pillar just had a hole in it that nobody was looking at.
+
+Endpoints fail through age. A laptop gets enrolled in management on day one. It passes every check that day. Then it sits in a bag for four months, skips three rounds of patches, and picks up a browser extension nobody approved. But the record in your portal still says managed. So when someone signs in from it, your policy trusts a photo of the device, not the device.
+
+Apps fail through permission. A team installs a handy note-taking add-in. It asks to read mail and files, someone clicks accept, and now a third-party service has standing access to a lot of company data. Months later, the vendor gets breached. Your tenant had nothing to do with it, and your tenant is still affected.
+
+Data fails through sharing. A manager creates a link that says anyone in the company can open it, because it's easier than picking names. The file inside holds salary bands. Nobody ever searches for it, so nobody ever notices. Then a new search tool arrives, and suddenly everyone can find it by asking a simple question.
+
+Infrastructure fails through drift. A virtual machine gets built for a test, never patched, never tagged, and never turned off. It sits in a subscription with a public address, and it quietly becomes the softest target in the environment.
+
+And network fails through assumption. Someone says the office is trusted. Then the office adds guest Wi-Fi on the same range, and the trust spreads to people nobody vetted.
+
+Six pillars. Six different ways to be wrong without noticing.
+
+So here's a different way to hold it. Use the pillars as a map, but run the whole thing on a simple flow.
+
+Signal. Decision. Enforcement.
+
+Signal is what you know about the request. Who's asking, which device, what location, how risky the sign-in looks, what the data is labeled.
+
+Decision is the moment someone, or something, weighs those facts and says allow, block, or ask for more.
+
+Enforcement is where that answer actually lands. The sign-in is blocked. The file is encrypted. The session is limited to browser only. The admin role never activates.
+
+And most failures sit in the gaps between those three. Strong signals with no decision. A decision that's never enforced. Or enforcement that has no good signal behind it, so it blocks the wrong people and gets switched off by Friday.
+
+Let me walk one request through the whole flow, because it's easier to see than to describe.
+
+A contractor named Daniel works for a design agency. Your company invited him as a guest eight months ago. On a Thursday afternoon, he opens a link to a SharePoint site that holds product pricing for next year. He's on his own laptop. A Mac he bought himself. No management, no company software on it.
+
+Step one is the signal. Daniel types his email and signs in. Right there, before anything is decided, Entra ID collects facts. He's a guest, not a member. The sign-in method was a password plus a text message code. The device has no record in Intune. It's not marked compliant, not joined, not registered. The location is a coffee shop in another city, and the IP address has no history with your tenant. Entra ID Protection scores the sign-in as low risk. And the site he's trying to open carries a Confidential label.
+
+That's six signals. Identity type, sign-in strength, device state, location, risk, and data sensitivity.
+
+Step two is the decision. Conditional Access takes those six facts and checks them against every policy that applies. One policy says guests need MFA. He passed that. Another says Confidential sites require a compliant device or a restricted browser session. He's on an unmanaged machine, so the compliant device grant fails. But the policy has a second option: allow access with app-enforced restrictions. The decision comes back as allow, but limited.
+
+Step three is the enforcement. SharePoint receives that answer and applies it. Daniel can open the site in his browser. He can read the pricing sheet. He can even edit it online. But the download button is gone. Printing is blocked. Sync is off. And if he tries to open the file in the desktop app, it won't launch.
+
+Daniel gets his work done. The file never lands on his laptop. And the whole thing takes about two seconds.
+
+Now change one variable. Same contractor, same laptop, same site, but the sign-in risk comes back high, because his credentials showed up in a leaked database last week. The signal changes. The decision changes. Conditional Access blocks the sign-in and forces a password reset. Daniel never sees the pricing sheet at all.
+
+Same flow. Different inputs. Different outcome. And that's the whole point of the model. You're not writing one rule for one situation. You're building a system that answers differently as the facts change.
+
+Now map that onto Microsoft 365.
+
+The decision point is Entra ID. Conditional Access lives there, and it's the engine that takes signals in and returns an answer. Nearly every access request to your tenant passes through it, which is exactly why it matters so much.
+
+But it can only decide on what it's told.
+
+That's where the other tools come in, and they work as signal sources. Intune tells Entra whether a device is compliant. Defender for Endpoint adds the device's threat level, so a machine with active malware can lose access in minutes. Entra ID Protection scores the risk of a sign-in and of the user. Defender for Cloud Apps watches session behavior. And Purview supplies the data side, the sensitivity labels that say how careful you need to be with a file.
+
+Notice what that does to the picture. These aren't separate products with separate projects. They're inputs feeding one decision engine.
+
+Which also tells you something about quality. A Conditional Access policy that checks device compliance is only as good as your compliance policies. A policy that reacts to risk is only as good as the identity data under it. If the signal is thin, or stale, or full of gaps, the decision is a guess... and enforcement turns into a coin flip.
+
+So this is where the 12-month plan comes from.
+
+It doesn't walk the pillars in order. It follows the flow. First, the identity signals and the decision engine, because everything else plugs into them. Then devices, because compliance is the next-strongest signal you can add. Then data, so the decision knows what it's protecting. After that, apps and network, where you narrow the paths in. Then admin access, where one failure costs the most. And running through all of it, monitoring, because assume breach means you have to be able to see.
+
+Each step adds a signal, tightens a decision, or extends enforcement. Never just one product turned on.
+
+Here's a spoken recap you can pause on. It maps the pillars back to the flow.
+
+Identities are your first and strongest signal, and they're also where the decision engine lives.
+
+Endpoints are the second signal. Is this device known, and is it healthy today?
+
+Data is the third. What is the thing being touched, and how careful should anyone be with it?
+
+Apps are where the decision lands, and where session limits get enforced.
+
+Network narrows the paths in, so a stolen token has fewer places to work.
+
+And infrastructure is the layer underneath that everything else runs on, which is why it gets its own hardening, outside the scope of this episode, but never outside your attention.
+
+Signal, decision, enforcement. If a control doesn't feed one of those three, ask why you bought it.
+
+So we start at the top of the chain. Not with policy.
+
+With the quality of the signal coming out of identity.
+
+Before you write a single policy, you need to know what you're protecting.
+
+Most tenants can't answer that. Ask how many accounts exist, and you get a number from the user count. Ask how many of those are real people who still work there, and the room goes quiet.
+
+So the first job is an inventory. Not a project. A list.
+
+Users, obviously. But also guests, because B2B invitations pile up for years and nobody removes them when the project ends. Service accounts, the ones with passwords that never expire and a name like "svc-backup" that nobody can trace to an owner. Workload identities, meaning app registrations and service principals, which now outnumber people in a lot of tenants and rarely get reviewed. And one more category that doesn't look like an identity at all: anything still signing in with legacy authentication.
+
+Pull that list from Entra ID and the sign-in logs. Then give every item an owner or a deletion date.
+
+That's the foundation. Everything after it depends on it.
+
+Let me show you what that looks like in a real tenant. I'll call the company Brightwater Manufacturing. It's a composite, but every number in it is the kind of thing you'd find on a Tuesday.
+
+Brightwater has about 1,200 employees. The IT team decides to run an identity inventory before touching any policy. Here's how they do it, step by step.
+
+Step one. They export all users from Entra ID, with the user type, creation date, last sign-in date, and account status. That's the raw list.
+
+Step two. They split it. Members in one tab. Guests in another. Anything that looks like a service account in a third, usually because the name starts with "svc," "admin," "scan," or "backup."
+
+Step three. They check last sign-in. Not creation date. Last sign-in. A guest created in 2019 who signed in yesterday is a different story from a guest created in 2019 who hasn't signed in since 2020.
+
+Step four. They pull app registrations and enterprise applications, with credential expiry dates and owner fields.
+
+Step five. They pull sign-in logs for the last thirty days and filter for non-interactive sign-ins and legacy client apps.
+
+And then they sit down with the numbers.
+
+340 guest accounts. Of those, 212 had not signed in for over a year. Ninety of them belonged to a partner organization that had been acquired and no longer existed under that name.
+
+47 service accounts with no assigned owner. Some had passwords set in 2016. Two had the Global Reader role. One had a name like "svc-sharepoint-migr" and nobody on the team could explain what migration it was for.
+
+And 12 workload identities that nobody recognized. App registrations with names like "TestApp2," "Integration-Old," and one literally called "Do Not Delete." Three of them had mail read permissions across the whole tenant. One had a client secret that expired in 2099.
+
+Think about what that list means. That's 340 doors, 47 keys with no owner, and 12 apps with permissions nobody remembers granting. None of it was malicious. All of it was reachable.
+
+So what did Brightwater do? They gave every item a decision. Delete, assign an owner, or document an exception.
+
+The 212 stale guests got a notice and a thirty-day window. If nobody objected, the accounts were disabled, then deleted after another thirty days. The 47 service accounts went to the team leads of the systems they supported. If a lead couldn't be found, the account was disabled for two weeks to see who complained. Nobody did on eleven of them. Those got deleted. The 12 workload identities went through the same test: find an owner, find a purpose, or remove it.
+
+Three weeks of work. And now, for the first time, the tenant matched what the company believed about itself.
+
+Here's the spoken checklist for that. Pause on it.
+
+Have you counted users, guests, service accounts, and workload identities separately?
+
+Does every one of them have a named owner?
+
+Is last sign-in date part of your review, not just creation date?
+
+Do you know which apps hold permissions to read mail or files across the whole tenant?
+
+And is there an expiry date on every exception?
+
+If any answer is no, you don't have an inventory yet. You have a hope.
+
+Next comes the sign-in itself. And here's where a lot of teams think they're done because MFA is "on."
+
+But MFA isn't one thing. SMS codes can be intercepted or redirected through a SIM swap. Push notifications can be abused: an attacker triggers the prompt again and again, at 2 a.m., until someone taps approve just to make it stop. That's push fatigue, and it works more often than anyone admits.
+
+Let me walk you through how it actually plays out, because it's less dramatic and more human than people expect.
+
+It's 2:07 in the morning. A project manager named Priya is asleep. Her phone is on the nightstand, face up, with notifications on.
+
+Somewhere else, an attacker has her password. Maybe from a phishing page. Maybe from a breach of some other site where she reused it. Either way, they have the first factor and nothing else.
+
+They sign in to her account. Entra ID accepts the password and asks for the second factor. A push notification goes to the Authenticator app on Priya's phone. "Approve sign-in?"
+
+The phone buzzes. Priya doesn't wake.
+
+The attacker tries again. Another prompt. Another buzz.
+
+Again. And again. Twelve prompts in about ten minutes.
+
+At 2:19, Priya wakes up. She's confused, she's half asleep, and her phone is lighting up the room. All she wants is for it to stop. The screen says approve or deny. Her thumb is closer to approve.
+
+She taps approve.
+
+That's it. The attacker is in. No exploit. No technical trick. Just persistence aimed at a tired person at a bad hour.
+
+Within the next twenty minutes, they check her mailbox, find a thread about an upcoming vendor payment, and add an inbox rule to hide replies. By morning, Priya's account is a tool.
+
+And in the sign-in logs, every one of those prompts is recorded. Twelve denied or unanswered attempts, then one approval. It's all there, if anyone looks.
+
+So what stops this? Three changes, all available in Entra.
+
+Number matching. Instead of just approve or deny, the sign-in page shows a two-digit number, and Priya has to type it into the app. If she isn't looking at the sign-in screen, she doesn't know the number, so she can't approve it. That turns a thumb tap into a deliberate act. Microsoft now enforces this by default for Authenticator, but verify it's on in your tenant.
+
+Additional context. The prompt also shows the app being accessed and the approximate location of the request. A sign-in from a city Priya has never visited, to an app she hasn't opened, is easier to refuse.
+
+And the real fix: stop using push as the strongest option at all. Move the people who carry the most risk to passkeys or FIDO2 keys, where there's no prompt to spam, because there's nothing to approve.
+
+The stronger option is phishing-resistant MFA. Passkeys. FIDO2 security keys. Windows Hello for Business. What they share is simple: the credential is tied to the real sign-in site, so a fake page can't collect it. There's no code to type, so there's no code to steal.
+
+You don't have to flip everyone at once. Start with administrators and anyone who handles finance or sensitive data. Then widen. And you can enforce it later with authentication strength in Conditional Access, which we'll get to.
+
+Now, a question that trips people up: security defaults or Conditional Access?
+
+Security defaults is a preconfigured bundle from Microsoft. It requires MFA registration, pushes admins to use MFA, and blocks legacy authentication. It's free, and it's the right call for a small tenant with no Conditional Access licensing and no one to maintain policies.
+
+But it's all or nothing. You can't scope it, you can't add exceptions, and you can't build anything on top of it. The moment you need device conditions, risk signals, or different rules for different groups, you've outgrown it. So you turn it off and replace it with Conditional Access policies that do the same job and more.
+
+The trap is doing that halfway. Disable security defaults, forget to rebuild the baseline, and you're less protected than before.
+
+That brings us to legacy authentication. And it's worth its own moment.
+
+Protocols like IMAP, POP, SMTP AUTH, and older Exchange ActiveSync can't do modern MFA. They send a username and password, and that's the whole conversation. So an attacker who has your password can walk straight past every policy you wrote.
+
+And it still shows up in sign-in logs. Why? An old multifunction printer that scans to email. A line-of-business app nobody updated. A mail client someone configured years ago. Nothing breaks loudly, so nothing gets noticed.
+
+So how do you actually find it? Here's the walkthrough.
+
+Step one. Open the Entra admin center and go to the sign-in logs. Set the time range to the last thirty days, or as far back as your retention allows.
+
+Step two. Add a filter for client app. Select the legacy options: IMAP4, POP3, SMTP, Authenticated SMTP, Exchange ActiveSync, Exchange Web Services, Other clients. Anything that isn't "Browser" or "Mobile apps and desktop clients" using modern authentication.
+
+Step three. Look at the results by user and by application. Sort by count. You're looking for patterns. One account signing in thousands of times a day is usually a device or a script. A hundred accounts each signing in a few times is usually people on old mail clients.
+
+Step four. Check the IP addresses. A single internal address hitting SMTP all day is probably a scanner. A cluster of external addresses trying IMAP against many accounts is probably someone attacking you. That's a different problem, and it's a reason to move faster.
+
+Step five. Group everything into sources. Printer in the warehouse. Accounting app that sends invoices. Marketing tool using SMTP AUTH. Executive who still uses an old mail setup on a tablet.
+
+Now, what to look for in the logs while you do that. The authentication requirement column tells you whether the sign-in used single-factor or multifactor. For legacy protocols, it's always single-factor. The Conditional Access column shows which policies applied, and for legacy sign-ins, many policies simply don't. And the status column may show success, which means the connection worked, with nothing standing in the way.
+
+Then fix each source. Here are the usual answers.
+
+For printers and scanners, switch to SMTP relay through a connector, restricted by IP, or use Exchange Online's direct send. That avoids a mailbox password entirely.
+
+For line-of-business apps, ask the vendor for a modern authentication version, or move to an app registration with scoped Graph permissions. If the vendor can't help, isolate the app to a dedicated account with a long random password, restricted by a named location, and document an expiry date.
+
+For old mail clients, update them. If a user can't, replace the client. A tablet that can't do modern authentication can't safely hold company mail anymore.
+
+Only after you've cleared or isolated the sources do you block the category. Make a Conditional Access policy that targets all users, all cloud apps, and the client app condition for legacy authentication clients, with a grant of block. Run it in report-only for two weeks first. Then enforce.
+
+That one change removes a path attackers rely on.
+
+Here's a quick spoken checklist for legacy authentication.
+
+Did you filter the sign-in logs by client app?
+
+Does every legacy source have an owner and a fix date?
+
+Are printers using relay, not mailbox passwords?
+
+Did you run the block in report-only first?
+
+And after enforcement, did you check the logs a week later for anything that quietly failed?
+
+If the answer to the last one is no, you'll hear about it from a warehouse manager at 7 a.m.
+
+One more piece, and it protects you from yourself.
+
+Break-glass accounts. These are emergency admin accounts for the day Conditional Access locks everyone out, and it will happen to someone. Create at least two. Cloud-only, long random passwords stored offline, permanent Global Administrator. Use a phishing-resistant method that doesn't depend on any single device or person.
+
+Exclude them from your lockout-prone policies, because that's the whole point. But don't leave them quiet. Alert on every sign-in. Two accounts that are excluded from everything and watched by no one are just a backdoor with a nice name.
+
+Why does this matter so much? Picture the day it goes wrong. A new policy gets enforced on a Monday. It requires a compliant device for all users, but the compliance data hasn't synced yet. Within minutes, every admin is locked out, including the person who built the policy. The help desk can't reset anything. The portal won't open. And the only way back is an account that sits outside the rule.
+
+If that account doesn't exist, you open a support case with Microsoft and wait. For hours. With a tenant that nobody can manage.
+
+So here's the setup checklist. Pause on it.
+
+Create two accounts, not one. Use a name that doesn't reveal its purpose, and don't use your company's naming pattern for admins.
+
+Make them cloud-only, on your onmicrosoft.com domain, so a federation or sync failure can't lock them out.
+
+Assign Global Administrator permanently. This is the one place where standing access is correct.
+
+Set a long random password, at least 24 characters. Split it into two halves, store each in a separate physical safe, held by two different people.
+
+Register a FIDO2 security key for each account, and store the keys in separate locations. If you can't, use certificate-based authentication. Avoid tying either account to a personal phone.
+
+Exclude them from Conditional Access policies that could cause a lockout. Not all of them. Leave at least one policy that does apply, such as blocking legacy authentication, so they stay protected without being dependent on device state.
+
+Create an alert rule that fires on every sign-in by either account. Send it to a monitored mailbox and a phone, not just a log.
+
+And test them. Every quarter, sign in with each one, confirm access, confirm the alert fired, and change the password. Write the date down.
+
+An untested break-glass account is a guess. And you don't want to find out it's broken during the outage.
+
+Inventory done. Strong sign-in in place. Legacy paths closed. Emergency access safe.
+
+Here's the recap, in the order you'd actually do it.
+
+First, count what exists, and give every identity an owner or an end date.
+
+Second, strengthen the sign-in, starting with the accounts that can do the most damage.
+
+Third, find the legacy protocols, fix the sources, and block the category.
+
+Fourth, build the emergency accounts, and test them before you need them.
+
+Four steps. None of them is glamorous. And every policy you write later depends on them being true.
+
+Now the signal coming out of identity is clean enough to trust... and policy can finally decide something real.
+
+Most tenants don't have a Conditional Access design.
+
+They have a pile. One policy from the original rollout, three from a consultant, a few someone built at midnight after an incident. Each one made sense on its own day. Together, nobody can explain what happens when a user signs in.
+
+That's the flaw. Policies built as events instead of a system.
+
+So start with architecture. Think in three layers.
+
+The first layer is the baseline. These are rules that apply to everyone, with almost no exceptions. Require MFA. Block legacy authentication. Block sign-ins from countries where you have no business. Keep this layer small and boring, because it's your floor.
+
+The second layer is persona-based. Different people carry different risk, so they get different rules. Administrators, finance, executives, frontline workers, guests, contractors. An admin might need a phishing-resistant method and a managed device. A guest might get browser-only access and a shorter session. You're not writing a rule for every person. You're writing a rule for every type of person.
+
+The third layer is workload-specific. Some applications deserve their own conditions. The Azure management portal. The Exchange admin center. A finance system holding payment data. Same principle: the more damage one app can do, the tighter its gate.
+
+And name every policy so the layer is obvious. Something like "CA001, Baseline, Require MFA, All Users." Boring names save you hours later.
+
+Here's a naming pattern that holds up. Policy number. Layer. Action. Target. So CA001 is baseline, require MFA, all users. CA010 is persona, require compliant device, finance. CA020 is workload, require phishing-resistant MFA, Azure management. Sort the list and the architecture reads like a table of contents.
+
+Now let me show you how the layers stack. Because it's easier to see with three real people than to describe in the abstract.
+
+Meet three users at a company I'll call Harlow Freight. It's a composite, but the pattern is common.
+
+Marta works in finance. She uses a managed laptop, signs in every morning, and opens Exchange, SharePoint, and a payments portal.
+
+Dev is a contractor from a design agency. He's a guest in the tenant. He uses his own Mac. He opens one SharePoint site and Teams.
+
+And Joyce is a Global Administrator. She uses a dedicated admin account, and she signs into the Entra admin center and the Exchange admin center a few times a week.
+
+Same tenant. Same Conditional Access engine. Three very different sign-ins.
+
+Let's start with Marta, and walk through what hits her, in order.
+
+Marta opens Outlook on Monday at 8:05. Entra ID evaluates every policy that applies to her. First, CA001, the baseline. Require MFA for all users. She does MFA, so that's satisfied. Next, CA002, the baseline block on legacy authentication. She's using modern auth, so it doesn't apply. Then CA003, block sign-ins from countries where the company has no staff. She's in the office, so it doesn't apply.
+
+Now the persona layer. CA010 says finance users need a compliant device. Her laptop is compliant, so that passes. And CA011 says finance users get a shorter sign-in frequency, every eight hours, instead of the default. She signed in this morning, so that's satisfied until 4 p.m.
+
+Then she opens the payments portal. That's a workload-specific policy. CA020 requires an authentication strength of phishing-resistant for that one app. Marta has a FIDO2 key, so she taps it, and she's through.
+
+Six policies touched her. Four applied and passed, two didn't apply at all. Total time: a few seconds.
+
+Now Dev, the contractor.
+
+He opens the pricing SharePoint site on Thursday afternoon. CA001 applies, because baseline hits everyone, guests included. He does MFA with his own authenticator. CA002 and CA003 don't apply.
+
+Then the persona layer. There's a policy for guests, CA030. It says guests can only reach approved apps, and sessions are limited. His device isn't compliant. It's not even enrolled. So CA030 doesn't demand compliance, because that would be impossible. Instead, it grants access with app-enforced restrictions, and a sign-in frequency of four hours.
+
+Then workload. The site is labeled Confidential, so the session is limited in the browser. He can view and edit. He can't download, print, or sync.
+
+Dev gets his work done. The pricing sheet stays in the tenant. Same engine, different answer, because the persona changed.
+
+Last, Joyce.
+
+She opens the Entra admin center at 10 a.m. CA001, the baseline, applies. She passes MFA. But she's an administrator, so the persona layer has a lot to say.
+
+CA040 requires phishing-resistant authentication strength for all admin roles. She has a passkey, so she's fine. CA041 requires a compliant device, plus a filter so only secure admin workstations qualify. She's on one, so she passes. CA042 limits her session to one hour, then forces a fresh sign-in. And CA043 blocks admin portals from anywhere except named locations and the secure workstation.
+
+Then the workload layer. The Azure management policy, CA050, wants all of the above plus a fresh authentication within the last hour. She had one, so she's through.
+
+Six policies. Joyce clears every one. If she'd tried the same portal from a hotel business center, with a correct password and a valid code, CA043 and CA041 would both have said no.
+
+That's the layered model. Baseline for everyone. Persona for the type of person. Workload for the type of damage. And if you add a fourth person who isn't any of these, the baseline still catches them.
+
+Now, how do you roll any of it out without locking people out?
+
+You've already seen report-only mode. It logs what a policy would have done without doing it. Use it. But here's the part most teams skip: report-only needs an end date and an owner. Two weeks, maybe four. Then you review the results and make a call.
+
+Let me tell you what happens when it doesn't have either. This is a composite, but the shape is real.
+
+A mid-sized company, about 1,500 people, builds a policy in January. Require a compliant device for all users on Exchange Online and SharePoint. It goes into report-only. The identity lead sets a reminder to review it in three weeks.
+
+Week three. The review shows that 14 percent of sign-ins would have failed. Mostly personal phones and a few unenrolled laptops. The lead says, we'll enroll those first, then flip it.
+
+March. Enrollment campaign starts. It's slower than planned, because half the affected users are in a division that reports to a different executive. The ticket sits.
+
+May. The identity lead leaves the company. The policy sits in report-only. Nobody inherits it, because it doesn't show up on anyone's task list.
+
+July. An auditor asks about device controls. The answer, again, is that a policy exists. It's in the portal. The auditor ticks the box.
+
+August. Eight months in. A new identity engineer joins, reads through the policy list, and notices CA014 has been in report-only since January. She asks why. Nobody knows. She runs the report one more time. Now it's 9 percent of sign-ins that would fail. She picks a date, sends a notice, and flips it on a Tuesday.
+
+And on that Tuesday, three things happen. Two hundred people can't open mail on personal phones. A warehouse team that uses a shared tablet loses access to the scheduling tool. And a vendor integration breaks, because it signs in as a user from an unmanaged server. The help desk gets sixty tickets by noon.
+
+Was the policy wrong? No. The policy was fine in January. The problem was eight months of a decision that nobody owned, followed by a flip day with no ring, no notice, and no plan for the exceptions.
+
+That's what the end date and owner are for. Not paperwork. Protection for the day you finally act.
+
+So here's the report-only discipline, spoken. Pause on it.
+
+Every report-only policy has a named owner.
+
+Every one has an enforcement date, written in the policy description.
+
+Every one has a review at the halfway point, with a count of who would fail.
+
+Every failure group has an answer: fix it, exclude it with an expiry, or accept it.
+
+And if the date passes with nothing decided, the policy goes to an escalation, not to the bottom of the list.
+
+Two tools help with that review. The sign-in logs show the report-only result for each policy, so you can filter for sign-ins that would have failed and ask why. And the What If tool lets you pick a user, an app, a device state, and a location, then shows exactly which policies would apply. Run it before you enforce anything. It catches the overlap you didn't plan for.
+
+Here's the What If walkthrough, step by step, because most people open the tool once and never go back.
+
+Step one. In the Entra admin center, go to Protection, then Conditional Access, then the What If tool.
+
+Step two. Pick the user. Not your own account. Pick a real person from the group you're about to enforce on. If you're rolling out to finance, pick someone in finance.
+
+Step three. Pick the cloud app. Start with Office 365, because it covers the common ones. Then repeat for the admin portals and any sensitive app.
+
+Step four. Set the conditions. Client app: browser, or mobile and desktop. Device platform: Windows, macOS, iOS, Android. Location: pick one of your named locations, then a country you don't operate in. Sign-in risk: try none, then medium, then high. User risk the same way.
+
+Step five. Select the device state if the tool offers it. Compliant, or not compliant. This one matters a lot, because it shows what happens to people on unmanaged machines.
+
+Step six. Run it. The result splits into two groups: policies that will apply, and policies that won't, with a reason for each.
+
+Step seven. For the ones that apply, read the grant controls. Do they combine with "and" or "or"? A policy that requires MFA and a compliant device is stricter than one that requires either. Many lockouts come from someone assuming "or" and getting "and."
+
+Step eight. Change one condition and run it again. Move the user to an unmanaged device. Raise the risk to high. See how the answer changes.
+
+You're not testing whether the policies exist. You're testing whether the system answers the way you meant.
+
+Then enforce in rings. Ring zero is the IT team, because they'll tell you what broke and they'll still be able to fix it. Ring one is a small pilot group from different departments. Ring two is a wider business unit. Then everyone else. Each ring runs for a week or two, with a clear rule: if help desk tickets spike, you pause.
+
+Next, signals that move with the situation. Entra ID Protection adds two kinds of risk.
+
+Sign-in risk asks whether this specific attempt looks wrong. Anonymous IP address, unfamiliar properties, a leaked-credential match. User risk asks whether the account itself looks compromised, based on what Microsoft has seen over time.
+
+You can wire both into policy. Medium or high sign-in risk gets an MFA challenge. High user risk forces a password change through self-service reset, or blocks access until someone looks. That makes your policies react instead of just sit there. These controls need Entra ID P2, so check licensing before you promise them to anyone.
+
+Let me show you how that plays out with a real-looking scenario.
+
+Tomás is a sales manager. He normally signs in from Lisbon, from a laptop that's compliant, between 8 and 6. At 3:12 on a Sunday morning, a sign-in appears for his account. The IP address belongs to a hosting provider in another country. The browser string is one Tomás has never used. And the password was entered correctly on the first try, with no typos, which is itself unusual for a human.
+
+Entra ID Protection scores that sign-in as high risk. Several signals stack up: anonymous IP, unfamiliar properties, and a pattern that matches a known attack tool.
+
+Now Conditional Access gets the risk value as a signal. A policy says: for sign-in risk of medium or high, require MFA and a compliant device. The attacker has the password, but no device, and no way to pass MFA. The sign-in fails.
+
+Then a second policy kicks in. Because the risk was high, the user risk for Tomás also rises. Entra ID Protection flags his account as at risk. A policy says: for high user risk, require a secure password change. The next time Tomás signs in, even from his real laptop, he's pushed to reset his password through self-service. And the attacker's stolen password stops working.
+
+Notice what happened. No analyst woke up. No ticket was opened. Two policies reacted to the situation, and the attacker hit a wall twice.
+
+But also notice the dependency. This only works if self-service password reset is set up, and if Tomás is registered for it. If he isn't, the policy has no way to let him fix it, and he's locked out until someone helps. So you check registration before you turn the policy on. Every time.
+
+Now, the failure modes. They're predictable.
+
+Exclusion sprawl comes first. Every policy starts with one exception for the CEO, then one for a vendor, then one for a legacy app, and eighteen months later the exclusion list is longer than the target list. Fix it with a rule. Every exclusion has an owner, a reason, and a review date. Better yet, use a dedicated exclusion group per policy, so you can audit it in one place.
+
+Let me make that concrete with a company I'll call Calder & Moss. About 800 employees. When the security team finally audited their Conditional Access policies, they found a pattern.
+
+Their MFA policy had 47 exclusions. Forty-seven users and groups, spread across one policy.
+
+So they went through them one at a time. Eleven were executives, excluded because "they travel and it was annoying." Nine were service accounts, which should have been fixed with workload identities long ago. Six belonged to a vendor that no longer had a contract. Five were people who had left the company, with accounts that were disabled but still sitting in the exclusion group. Four were from a project that ended in 2020. Three were test accounts. And nine had no reason anyone could find.
+
+Of those 47, the team could justify nine.
+
+The other 38 were doors. Open ones. Attached to a policy that the board had been told was enforced for everyone.
+
+And the worst part? One of the "mystery" exclusions was a group with 200 members. Nobody knew who had added it. The group had been created for a pilot, and the pilot had been completed three years earlier.
+
+So they fixed it in three moves. First, every exclusion got moved into a single dedicated group per policy, named so its purpose was obvious. Second, every member of every group got an owner and an expiry date. Third, a quarterly review was scheduled, with the default that expired exclusions are removed unless someone renews them by name.
+
+Six months later, the 47 had become nine. And three of those nine had expiry dates in the next quarter.
+
+Here's the spoken version of the exclusion rule. Pause on it.
+
+Does every exclusion live in a named group?
+
+Does every member have an owner?
+
+Does every member have a reason, written down?
+
+Does every member have an expiry date?
+
+Who removes them when the date passes?
+
+If you can't answer the last one, you'll still be talking about the same 47 next year.
+
+Overlapping policies come second. Conditional Access combines everything that applies, and the strictest result wins. So a policy you forgot can quietly block someone, and nobody can tell which one did it. The sign-in log's Conditional Access tab tells you. Check it before you blame the user.
+
+Here's how that looks in practice. A user calls the help desk and says, "I can't open SharePoint." The help desk pulls the sign-in log. The failure says, "Conditional Access: Failure." That's it. It doesn't say why.
+
+Open the Conditional Access tab inside that log entry. It lists every policy that was evaluated, and the result of each one. Applied and passed. Applied and failed. Not applied. Report-only, would have failed.
+
+So you find that CA014, the compliant device policy, failed. That's the one blocking her. Now you know where to look. And you know which owner to call.
+
+Skip that step, and the help desk adds an exclusion to fix the ticket. And that's how exclusion sprawl starts.
+
+And then lockouts. A policy aimed at "all users" and "all cloud apps" with no break-glass exclusion is how you lose the tenant for an afternoon. Always test with What If. Always keep those emergency accounts out of reach.
+
+Let me pull all of that into one spoken recap, because the section is dense.
+
+Build in three layers: baseline for everyone, persona for the type of person, workload for the type of damage.
+
+Name every policy so the layer is obvious.
+
+Every report-only policy has an owner and an end date.
+
+Run What If before you enforce, and change one condition at a time.
+
+Roll out in rings, and agree on the pause rule before you start.
+
+Wire in risk signals, and check that self-service reset is ready first.
+
+Keep exclusions in one group per policy, with an owner, a reason, and an expiry.
+
+And read the Conditional Access tab in the sign-in log before you blame the user, or add an exception.
+
+That's the system. A pile of policies is a record of what happened. A system is a record of what you decided.
+
+Once the system is steady, you can raise the quality of the sign-in itself.
+
+Authentication strength lets a policy demand a specific method instead of any MFA. You can require phishing-resistant credentials only, for admins and sensitive apps. The weak methods stop counting.
+
+And then token protection. Because attackers have figured out that stealing the password is hard, but stealing the session token after sign-in is easier. Token protection binds that token to the device it was issued on, so a copied token fails somewhere else. It's still maturing, with limited platform and app coverage, so you test it on a pilot first.
+
+But notice what all of this still tells you.
+
+Who is signing in. How strong the proof was. How risky the attempt looked.
+
+It doesn't tell you a single thing about what they're holding.
+
+A device claim sounds simple. "It's one of ours."
+
+But that sentence can mean three different things, and most teams treat them as one.
+
+Hybrid joined means the machine is joined to your on-premises Active Directory and also registered in Entra ID. What does that prove? That the device belongs to your domain. Nothing about its health.
+
+Managed means Intune, or another management tool, controls it. So you can push settings and wipe it. That proves you have a hand on the wheel. It doesn't prove the wheel is pointed anywhere safe.
+
+Compliant is the one that carries weight. It means the device was checked against rules you wrote, and it passed. Right now, today, not when someone enrolled it two years ago.
+
+So if you build policy on "managed" or "hybrid joined," you're trusting an ownership label. If you build it on "compliant," you're trusting a measurement.
+
+Let me show you why that difference isn't academic. It's a story about a laptop that left the building.
+
+I'll call the company Ashgrove Partners. About 600 people. A composite, but the details are ordinary.
+
+A senior account manager named Ruben has a company laptop. It was enrolled in Intune on his first day, three years ago. It's hybrid joined. It shows up in the portal as managed. The record is clean, green, and old.
+
+In June, Ruben leaves the laptop in a rental car at an airport. He realizes two hours later. He calls IT. The help desk logs a ticket, and says, "We'll wipe it."
+
+Here's the gap. The wipe command goes out, but the laptop is off. It's in a trunk, or a bag, or a stranger's apartment. The command waits. And while it waits, the device record in Entra says: managed, hybrid joined.
+
+Now picture what the finder does. He powers it on, connects to Wi-Fi, and the laptop wakes up. Ruben's cached credentials are still on it. A Windows Hello PIN protects the login screen, but let's say the finder gets past it, or the disk wasn't encrypted, or Ruben used a weak PIN.
+
+The laptop tries to sign in to Microsoft 365. It has a valid refresh token. Entra ID checks Conditional Access.
+
+If the policy says "require hybrid joined device," it passes. The laptop is hybrid joined.
+
+If the policy says "require managed device," it passes. Intune still lists it as managed.
+
+If the policy says "require compliant device," something different happens. Intune compliance policies run on a schedule. The laptop hasn't checked in since it went dark, so after the check-in window expires, the device is marked not compliant. Conditional Access reads that status. And the sign-in fails.
+
+Same laptop. Same stolen moment. Three different policies, three different results.
+
+And if Defender for Endpoint is connected, you get another layer. The moment the machine wakes up and connects, Defender sees unusual behavior, such as an unfamiliar user session. The machine risk score rises. Compliance fails again. Tokens stop flowing.
+
+So the "managed" label gave the finder a path. The "compliant" label closed it.
+
+That's why we build on measurement. A label tells you who bought the machine. A measurement tells you what it is doing right now.
+
+So here's the spoken version of the three states. Pause on it.
+
+Hybrid joined says this machine belongs to your domain. It says nothing about its health.
+
+Managed says you have a control channel to it. It says nothing about what's on it today.
+
+Compliant says it passed your rules, recently. That's the one that moves with reality.
+
+And the measurement comes from Intune compliance policies.
+
+Start with what's easy to defend. Require disk encryption, BitLocker on Windows and FileVault on Mac. Set a minimum OS version, so a laptop that hasn't patched since spring stops counting as healthy. Require a firewall, and a screen lock with a short timeout. On phones, block jailbroken and rooted devices.
+
+Then add the strongest signal. Connect Intune to Defender for Endpoint, and you can require a machine risk score of low or below. So a device with active malware fails compliance within minutes of detection, and Conditional Access stops handing it tokens.
+
+One setting people forget: the grace period. By default, a device with no compliance policy assigned can be treated as compliant. Change that, so a machine that hasn't been evaluated is a machine that hasn't been trusted. Also set a short window for devices to check in, or stale ones keep their green status long after they've gone dark.
+
+Here's the setup as a step-by-step checklist. You can work through it with the portal open.
+
+Step one. In the Intune admin center, go to Devices, then Compliance, then Compliance settings. Open the setting called "Mark devices with no compliance policy assigned as." Change it from compliant to not compliant. That's the grace-period fix.
+
+Step two. Create a Windows compliance policy. Name it plainly, with the platform in the name.
+
+Step three. Under device health, require BitLocker. Require Secure Boot. Require code integrity if your hardware supports it.
+
+Step four. Under system security, require a password, set a short inactivity lock, and require the firewall to be on. Require antivirus and anti-spyware, and make sure real-time protection is on.
+
+Step five. Under operating system version, set a minimum build. Pick a version that's recent enough to matter but not so new that half the fleet fails on day one. Many teams set it to the version from about three months ago, then raise it each quarter.
+
+Step six. Under Microsoft Defender for Endpoint, set the maximum allowed machine risk score. Low is a common choice for sensitive roles.
+
+Step seven. Set the actions for noncompliance. The default is "mark as noncompliant immediately." Add a grace window of a day or two before blocking, so people have time to fix a pending update. Add a notification email on day one. And a retire or block action later, if it never gets fixed.
+
+Step eight. Assign it to a pilot group first. Not all devices. A small ring.
+
+Step nine. Repeat for macOS, iOS, and Android, with the settings that fit each platform. FileVault, jailbreak detection, minimum OS, and a PIN requirement.
+
+Step ten. Wait a few days. Then check the compliance report. Look at the top reasons devices fail. Fix the biggest cause first.
+
+Now you have the signal. Time to enforce it.
+
+And this is where programs get burned. Someone writes one policy that says "require compliant device for all cloud apps," flips it on, and by 9 a.m. the help desk phone is melting.
+
+So phase it by workload. Start with Exchange Online and SharePoint for a pilot ring, because those are where the data is and where people feel the change least. Move to Teams and the Microsoft 365 apps. Then your finance and HR systems, where the pull is strongest. Admin portals get this early, actually, because the people using them are few and the stakes are high.
+
+Run each step in report-only first. Look at who would fail. Usually it's a handful of unenrolled machines and one team with a strange imaging process. Fix those, then enforce.
+
+Next problem: phones and personal devices.
+
+You can ask people to enroll their own phone in full device management. Some will. Many won't, and they're right to hesitate. You'd be asking them to hand over control of something that holds their family photos.
+
+So don't. Use app protection policies instead. These work at the app level, through Intune, without enrolling the device. You protect the Outlook app and the Teams app, not the phone. Require a PIN to open them. Block copy and paste into personal apps. Encrypt the company data inside them. And if someone leaves, you wipe the company data and nothing else.
+
+In Conditional Access, you pair this with a grant that says require approved client app, or require app protection policy. The person gets mail on their own phone. You get a boundary around the data. Nobody has to give up their device.
+
+Let me walk through a real BYOD scenario, because the details matter.
+
+Nadia is a regional sales lead. She has her own iPhone, with family photos, a banking app, and a few social apps. She doesn't want IT managing it. She's said so, politely, twice.
+
+She needs Outlook and Teams for work.
+
+Here's the setup. IT creates an app protection policy for iOS, scoped to Nadia's group. It targets Outlook, Teams, OneDrive, and Word, Excel, and PowerPoint.
+
+Under data protection, the policy blocks backing up company data to iCloud. It allows "save as" only to OneDrive for Business and SharePoint, not to local storage or personal cloud. It restricts cut, copy, and paste so company content can only move between protected apps. And it blocks opening company documents in unmanaged apps.
+
+Under access requirements, it requires a six-digit PIN to open any protected app. It requires Face ID in place of the PIN, if Nadia prefers. It blocks access if the device is jailbroken. And it requires a recent OS version.
+
+Under conditional launch, it sets a few consequences. If the app hasn't checked in with Intune for ten days, access is blocked. If the PIN is wrong five times, company data in the app is wiped. And if the device fails an integrity check, the app refuses to open.
+
+Now, on the Conditional Access side. A policy for mobile devices says: for iOS and Android, require an approved client app and an app protection policy. That's a grant control, and it means Outlook mobile is the only way in. The built-in Mail app on the iPhone doesn't qualify.
+
+Here's what Nadia sees. She installs Outlook from the App Store. She signs in with her work account. A prompt asks her to set up a PIN for company apps. She does. She opens her inbox. It works.
+
+She copies a paragraph from an email and tries to paste it into a personal note app. The paste fails. A small message says her organization doesn't allow this. She pastes into Teams instead. It works.
+
+Then Nadia leaves the company eight months later. IT triggers a selective wipe. The company data in Outlook, Teams, and OneDrive disappears from her phone. Her photos, her banking app, and her messages stay exactly where they were.
+
+That's the trade you're offering. She keeps her device. You keep a boundary around your data. And neither side has to pretend the phone belongs to someone else.
+
+And then there's the part every roadmap needs to admit exists. The exceptions.
+
+Contractors with their own laptops. Kiosks in a warehouse. A shared device on a nursing station that twelve people sign into every shift. Compliance rules written for a one-person, one-laptop world don't fit any of these cleanly.
+
+So handle each on purpose. Contractors get a virtual desktop or browser-only access with downloads blocked, and a shorter session. Kiosks and shared devices get their own enrollment profile, dedicated accounts, and a separate policy, instead of a hole in the main one. Everything else that can't be fixed goes on a written exception list, with an owner and an end date.
+
+Let me make each of those concrete.
+
+The contractor with a Mac. His name is Elias. He's an independent consultant, working with your team on a six-month project. He owns a MacBook, and he isn't going to enroll it in your Intune tenant. He has other clients. That laptop holds their work too.
+
+So don't force it. Give Elias a guest account, with MFA. Scope him to a single SharePoint site and a Teams channel. Use the app-enforced restrictions we covered, so he works in the browser with downloads blocked. Set a sign-in frequency of four hours. And put an expiry date on the guest account that matches the contract end, plus two weeks.
+
+If his work needs real files on a real machine, offer a cloud PC. Windows 365, or Azure Virtual Desktop, or a managed Citrix session. He opens a window to a machine you control. The data lives there. His Mac is just a screen.
+
+The warehouse kiosk. It's a rugged tablet bolted to a wall near the loading dock. Forty people use it across three shifts to scan inventory and check the schedule. Nobody signs in with a personal account. There's one shared login, and the password is written on a sticky note.
+
+That's the old model. Here's the fix. Enroll the tablet in Intune as a dedicated device, in kiosk mode. Lock it to the two apps it needs. Remove the browser, the settings menu, and the app store. Give it a device identity, not a person's identity. Then write a separate Conditional Access policy for it: allow only the inventory app, only from the warehouse named location, only from that device filter, and nothing else.
+
+Now the kiosk can't be used to reach mail, or SharePoint, or anything an attacker would want. If someone steals the tablet, it opens one app that's useless outside the building.
+
+The nursing station. Twelve nurses share one workstation across a shift. Each needs access to patient scheduling, and some need mail. They can't spend two minutes signing in every time they step to the bedside.
+
+So use shared device mode and fast sign-in. On Windows, that means a shared PC configuration with Windows Hello or a badge tap. On iPads, shared device mode with single sign-in and sign-out. Each nurse signs in with their own identity, so the audit log shows who did what. The session clears when they leave. And Conditional Access treats the device as compliant, because it's enrolled under a dedicated profile with its own rules.
+
+Three different people. Three different devices. And each one gets a path that fits, instead of a hole in the main policy.
+
+Here's the spoken exception checklist. Pause on it.
+
+Does every exception have an owner, by name?
+
+Does every one have a reason in writing?
+
+Does every one have an expiry date?
+
+Is there a separate policy for the exception, instead of an exclusion from the main one?
+
+And if the exception can't be controlled, is there a plan to replace the device or the process?
+
+Because an exception without an owner isn't an exception.
+
+It's a permanent door.
+
+Now, one recap for the whole section.
+
+Hybrid joined, managed, and compliant are three different claims. Build on compliant.
+
+Fix the grace-period setting, so unevaluated means untrusted.
+
+Connect Intune to Defender for Endpoint, so a device with active malware loses tokens in minutes.
+
+Phase enforcement by workload, with report-only first.
+
+Use app protection policies for personal phones, so you protect the data without taking the device.
+
+And give every exception its own policy, its own owner, and its own end date.
+
+That's device trust. A measurement you can check, not a label you inherited.
+
+Devices are covered, though. Which means the next question isn't who is asking, or what they're holding.
+
+It's what's inside the file.
+
+Everything so far controls the door. Who walks in, and with what.
+
+But once a file is open, the door doesn't matter anymore. Someone downloads it, emails it, drops it in a personal cloud folder, and your access policy has no idea where it went.
+
+That's the limit of access control. And it's why data needs a control that stays attached to the file itself.
+
+In Microsoft 365, that's a sensitivity label from Purview.
+
+A label is metadata that travels with the document. It can add encryption, so only certain people can open it, even outside your tenant. It can add a watermark or a header. It can restrict what someone does with the file once it's open: no printing, no forwarding, no copying out. You send it to a partner, it keeps its rules. You lose a laptop, the file stays locked.
+
+But here's where most label projects die. Someone designs a taxonomy with fourteen labels, sublabels, and a policy document nobody reads. Users face a dropdown they don't understand, so they pick whatever's first. Or nothing.
+
+So start small. Four labels.
+
+Public, for anything meant to be shared. General, for ordinary business content. Confidential, for things that would hurt if they leaked, like contracts, financials, and customer records. And Highly Confidential, for the small set that would cause real damage: merger plans, source code, board material.
+
+Only the top two get encryption at first. The rest are just markers. And you can set General as the default, so unlabeled content isn't a blank. People will actually use four. They won't use fourteen.
+
+Let me make those four feel real, because "Confidential" means nothing until someone can point at a file.
+
+Public is the press release. The product brochure. The job posting. The conference slide deck that's already on the stage screen. Anyone can see it, anyone can forward it, and nobody loses sleep.
+
+General is everything else people do all day. A meeting agenda. A project plan. The team's shared checklist. An internal newsletter. It's not secret, but it's not for the street either. That's why it's the default. Most files live here, and that's fine.
+
+Confidential is where it starts to sting. A signed customer contract. The budget spreadsheet for next year. A list of customers with their addresses and order history. HR performance reviews. If one of these leaked, you'd have a hard week and maybe a phone call from a lawyer. These get encryption, so only people inside the company, or named partners, can open them.
+
+And Highly Confidential is a short list. A merger or acquisition plan. Unreleased source code. Board minutes. A security assessment that lists your own weak spots. If one of these leaks, it's not a hard week. It's a hard year. These get encryption, tight permissions, and no forwarding, no printing, no copying out.
+
+Here's a test for any file you're unsure about. Ask one question: what happens if this lands in a stranger's inbox tomorrow? Embarrassment, that's General. A bad week, that's Confidential. Real damage, that's Highly Confidential.
+
+Now let me show you what a label actually does, because it's easier to see than to describe.
+
+Meet Sofia. She's a contracts manager at a company I'll call Fenwick Industrial. She's finishing a supplier agreement that includes pricing for the next three years. She saves it as a Word document and picks the Confidential label.
+
+Here's what happens in the next few seconds, and most of it is invisible.
+
+First, Purview stamps the label into the file's metadata. It's a small tag inside the document that says Confidential, with a label ID.
+
+Second, because this label has encryption turned on, the file gets wrapped. The content is scrambled, and the key to unscramble it lives in a Microsoft service, not in the file. The file also carries a list of who's allowed to ask for that key. Sofia's company, in this case, plus one named external domain: the supplier's.
+
+Third, a header appears at the top of every page. "Confidential. Fenwick Industrial." And a footer. And a watermark, if you chose one.
+
+Sofia emails the file to her contact at the supplier, a man named Jorge. She doesn't think about any of this. She just attaches it and hits send.
+
+Jorge gets the email. He opens the attachment. His Word app sees the label, and calls out to the Microsoft service to ask for the key. The service checks. Is Jorge signed in? Yes, with his work account. Is his domain on the list? Yes. Does his permission allow opening? Yes. So the key comes back, and the file opens.
+
+But the permission also says "view and edit, no print, no forward." So when Jorge looks at the toolbar, the print button is grayed out. He can't copy text into another app. If he tries to forward the file, it opens, but the next person gets a locked file that checks the same list.
+
+Now picture what happens when something goes wrong. Jorge's assistant, curious or careless, forwards the email to a personal Gmail account. The assistant on the other end tries to open the file. Word asks the Microsoft service for the key. The service checks the list. The Gmail address isn't on it. Request denied. The file stays scrambled.
+
+Or picture the laptop. Jorge leaves it on a train. A stranger finds it, copies the document to a USB stick, and takes it home. They try to open it on their own computer. Same story. The file calls out for a key, and nobody on the list is signed in. It's a locked box with no one to open it.
+
+And here's the part that surprises people. Sofia can change her mind. Two weeks later, the deal falls through. She goes into the file's sharing settings and revokes access for the supplier's domain. The next time anyone at that company tries to open a copy, wherever it is, the service says no. She didn't have to chase down every copy. The rule traveled with the file, so the change did too.
+
+That's what a label gives you. Not a wall around the building. A lock on the document itself.
+
+You can also turn on mandatory labeling for Office files, so saving a document forces a choice. Then add auto-labeling later, where Purview finds credit card numbers or national IDs and applies the label itself. That helps, because humans are inconsistent.
+
+Auto-labeling is worth a short walkthrough, because it solves a problem users can't.
+
+Say an accountant saves a spreadsheet with a column of 600 customer tax numbers. She doesn't label it, because she's rushing. Purview scans the file in the background and sees a pattern that matches national ID numbers, repeated hundreds of times. A rule says, "if a file contains more than ten of these, apply Confidential." So the label gets applied automatically, a notice shows up in her Office app, and the file gets encrypted.
+
+Nobody had to remember. And that's the point. Humans are good at some things. Consistency at 4:45 on a Friday isn't one of them.
+
+Next, enforcement beyond the file. That's data loss prevention.
+
+DLP policies look for sensitive content, either by label or by pattern, and then act. Warn the user. Require a business justification. Block the action outright. And they reach more places than people expect. Exchange, for mail leaving the company. SharePoint and OneDrive, for files being shared externally. Teams, for chat messages and shared files. And endpoints, where DLP can stop someone copying a labeled file to a USB drive or uploading it through a browser to a personal site.
+
+Run these in audit mode first. You'll find out what normal looks like, which policies are noisy, and which teams routinely send customer data to the wrong people. Then tighten.
+
+Here's a scenario, because DLP only makes sense once you've watched it work.
+
+Amira is a finance analyst at a company I'll call Dunmore Retail. She's working late on a quarterly report. It's 7:40 on a Wednesday evening. The file she needs is a spreadsheet of customer payment records, labeled Confidential. She wants to finish the work at home, where her desktop is faster, so she does the thing people do.
+
+She opens Outlook. She starts a new message. She types her own personal Gmail address in the To line. She attaches the spreadsheet. She hits send.
+
+Here's what happens, step by step.
+
+Step one. The moment she clicks send, Exchange Online scans the message before it leaves. It looks at the recipients, the subject, the body, and the attachment. It sees the Confidential label on the file. It also sees a pattern inside: sixteen-digit strings that match credit card numbers.
+
+Step two. A DLP policy is waiting. The policy says: if a message goes to an external address, and the attachment is labeled Confidential or contains more than five credit card numbers, take action.
+
+Step three. The policy has three levels of response, depending on how it's been tuned. Let me walk through each one, because the right choice depends on your culture.
+
+At the lightest level, it warns. A small banner pops up in Outlook before the message leaves. "This message contains sensitive information. Are you sure you want to send it?" Amira can click through. But the event is logged. A report goes to the security team, and her manager sees a weekly summary.
+
+At the middle level, it asks for a reason. The same banner appears, but now there's a dropdown. "This is part of my job." "My manager approved this." "This is a false positive." She has to pick one, and type a short note if she wants. Then it sends, and the justification is saved. That friction is useful. It makes people stop and think for ten seconds.
+
+At the strictest level, it blocks. The message won't leave. A notice says, "Your organization doesn't allow sending this content to external addresses." A copy of the event goes to the security team, along with Amira's name, the file name, and what rule triggered.
+
+Step four. Whatever the level, a few things happen behind the scenes. An alert gets created. The audit log records the attempt. If the policy is set to notify, the manager gets an email. And if this is the third attempt this month from the same person, the system raises the alert's severity.
+
+Now, what does Amira do next? She isn't a villain. She's tired. She tries a different route. She opens OneDrive in her browser, and tries to share the file with her personal address. The same DLP policy covers SharePoint and OneDrive, so that link request gets blocked too. She tries to copy the file to a USB stick. Endpoint DLP catches that. She tries to upload it to a personal Dropbox through her browser. Endpoint DLP catches that as well.
+
+Each time, she gets a plain message. Not a scary one. A message that says what she tried, why it was stopped, and what to do instead. "To work from home, use the company VPN, or ask IT about a managed laptop."
+
+That last line matters more than people think. A block with no alternative creates a workaround. A block with a path creates a habit.
+
+The first month, Amira's attempts show up in a report. The security team notices a pattern. Eleven people in finance tried the same thing, because there's no good way to work from home. So the team doesn't discipline anyone. They fix the real gap. They issue three laptops, set up a secure remote desktop, and the attempts drop to almost zero.
+
+That's what DLP is really for. Not catching bad people. Showing you where your process pushes good people to take shortcuts.
+
+Here's a quick spoken DLP checklist. Pause on it.
+
+Is every policy running in audit mode before it's enforced?
+
+Does each policy cover mail, SharePoint, OneDrive, Teams, and endpoints, not just email?
+
+Does every block message tell the user what to do instead?
+
+Does someone read the audit reports weekly, and look for patterns, not just names?
+
+And when a pattern shows up, do you fix the process before you punish the person?
+
+If the last answer is no, you'll have a compliance report and an unhappy workforce.
+
+Now, a problem that's about to get louder.
+
+SharePoint oversharing.
+
+Over the years, people have shared sites with "everyone except external users." Or created links that anyone in the company can open. Or added a group for a project, and never removed it. Nobody sees the problem, because search only surfaces what you already know to look for.
+
+Then Copilot arrives. And Copilot respects permissions, which sounds reassuring until you realize what it means. If a salary spreadsheet is technically open to everyone, Copilot will find it for anyone who asks the right question. The permissions were always wrong. Copilot just makes them visible.
+
+Let me show you how that goes wrong, because the story is usually quieter than you'd expect.
+
+A company I'll call Marlowe Health has about 2,000 employees. In 2021, someone in HR creates a SharePoint site to plan the annual pay review. They store a spreadsheet with salary bands for every role, plus a second one with individual salaries for the leadership team. To make collaboration easy, they share the site with "everyone except external users." That setting means every employee in the company can open it.
+
+Nobody notices, because nobody searches for it. The site has a plain name. It isn't linked from the intranet. It's just a folder, sitting in a corner of the tenant. And for three years, the permissions are technically wrong, and practically fine.
+
+Then Marlowe rolls out Copilot.
+
+On the first day, a junior analyst named Theo tries it. He asks, as a joke, "What's the highest salary in the company?" Copilot searches everything Theo is allowed to see. And because the HR site is open to everyone, Theo is allowed to see it. Copilot finds the leadership salary spreadsheet. It answers with the exact figure, and the name next to it.
+
+Theo stares at the screen. He tells two friends. By lunch, forty people have asked a version of the same question. By the afternoon, the CEO's phone is ringing.
+
+Was this a Copilot bug? No. Copilot did precisely what it was supposed to do. It respected permissions. The permissions were wrong all along. Copilot just made the mistake loud.
+
+And here's what makes it worse. The HR team didn't do anything unusual. They shared a site the way the default made easy. They moved on. The risk sat there for three years, until a new tool made it searchable by anyone who thought to ask.
+
+So how do you stop the next Marlowe? You find the problem before the tool does.
+
+Step one. Run the oversharing report. In SharePoint Advanced Management, the data access governance reports list sites by how widely they're shared. Look for the ones that show up as shared with "everyone" or "everyone except external users." Sort by file count and by sensitivity labels. Anything with a lot of files and no label goes to the top of the list.
+
+Step two. Find the owners. Each site has one, or it should. If the owner left the company, assign a replacement before you do anything else, because a site with no owner can't be reviewed by anyone.
+
+Step three. Send each owner a short note. Not a long policy. Just a plain request. "Your site is open to everyone in the company. Please review who needs access, and reply by this date." Give a deadline, and say what happens if they don't reply.
+
+Step four. Set a default. If the owner doesn't answer in thirty days, restrict the site to its current named members, and remove the broad group. People who lose access can ask for it back. That's far better than leaving a salary file open for another year.
+
+Step five. Apply a restricted access policy to the sensitive sites. HR, finance, legal, executive. Limit access to specific security groups, and block broad sharing links. Even if someone tries to open the site up later, the policy overrides it.
+
+Step six. Apply labels to the files inside, so the content carries its own rule. A salary spreadsheet labeled Highly Confidential stays protected even if somebody changes the site permissions by mistake.
+
+Step seven. Repeat. This isn't a one-time cleanup. New sites appear every week. So schedule the report to run monthly, and review the top ten.
+
+So clean up before you roll it out. Use SharePoint Advanced Management and the data access governance reports to find your most overshared sites. Set site-level controls: restrict who can create sharing links, limit access to specific groups, and mark sensitive sites as restricted. Then run access reviews, so site owners confirm who still needs in. Not the security team. The owners, because they know who belongs.
+
+Here's a spoken oversharing checklist. Pause on it.
+
+Do you know how many sites are shared with "everyone" or "everyone except external users"?
+
+Does every site have a named owner who still works here?
+
+Do your sensitive sites, HR, finance, legal, and executive, have restricted access policies?
+
+Do the files inside carry labels, so the content protects itself?
+
+And did you run this review before turning Copilot on, not after the first embarrassing question?
+
+If any answer is no, you've got a Marlowe in your tenant. You just haven't met it yet.
+
+One more piece closes a gap we left open earlier.
+
+What about the device you can't make compliant? A personal laptop, a contractor machine, an airport kiosk.
+
+Conditional Access can use app-enforced restrictions. When the session comes from an unmanaged device, SharePoint and Exchange Online limit what the browser allows. People can view and edit in the browser, but downloading, printing, and syncing are blocked. The file never lands on a machine you don't control. Work gets done. Data stays put.
+
+Labels, DLP, clean sharing, restricted sessions. That's data with rules attached.
+
+But a rule on the file still depends on who reaches it, and from where... which brings us to the paths in.
+
+Here's an old habit that survived the move to the cloud.
+
+"They're on the corporate network, so they're fine."
+
+That sentence is the perimeter again. It treats a location as proof. But an IP address tells you where a packet came from. It says nothing about who sent it, or whether that person's session was stolen ten minutes ago.
+
+So the goal here is a shift. Away from trusted location. Toward a verified session. Every request still gets checked, no matter which door it came through.
+
+Start with named locations in Conditional Access. You define your office ranges, your VPN exits, and your countries. And they're useful. But as a signal, not as an anchor.
+
+A named location is good for one thing: adding context. You can block sign-ins from countries where you have no staff. You can raise risk when someone appears from somewhere new. What you shouldn't do is write a policy that says "skip MFA from the office." Offices have guest Wi-Fi. VPN ranges get shared. An attacker who lands on one office machine now inherits every exemption you handed out to that address.
+
+So treat location as a hint. Never as a pass.
+
+Let me show you exactly how "trusted location" fails, because the story is almost always the same.
+
+A company I'll call Garrity Logistics has an office in Rotterdam. Years ago, someone added the office's public IP address as a named location, and marked it trusted. A policy says: "skip MFA when signing in from a trusted location." It made sense at the time. People in the office are people the company knows. Why make them type a code every morning?
+
+Then things change, slowly.
+
+In 2022, the office adds guest Wi-Fi so visitors can get online. The network team puts it on the same internet connection, so it shares the same public IP. Nobody tells the identity team, because why would they? It's a Wi-Fi password on a laminated card in the lobby.
+
+In 2023, a cleaning contractor starts working evenings. A few of the crew know the guest Wi-Fi password. So do a few delivery drivers. So do people from a neighboring tenant who share the building.
+
+Now picture a Tuesday evening. An attacker has stolen the password for a finance clerk named Lena. The stolen password came from a phishing page last week. The attacker would normally hit the MFA wall. But the attacker has a friend who knows someone in the building. A laptop gets connected to the guest Wi-Fi. A sign-in attempt goes to Entra ID.
+
+Entra ID looks at the request. Password correct. Source IP: the Rotterdam office, trusted location. The policy says skip MFA. The sign-in succeeds.
+
+No code. No push. No prompt. The attacker is in Lena's mailbox because of a Wi-Fi password on a laminated card.
+
+And nothing in the logs looks wrong. The sign-in came from a trusted location. The policy worked exactly as written. The assumption underneath it was the problem: that a place can vouch for a person.
+
+So here's the spoken version of what to do with named locations. Pause on it.
+
+Use them to add context, not to skip checks.
+
+Use them to block countries where you have no staff.
+
+Use them to raise risk when a sign-in appears from somewhere new.
+
+Never use them to waive MFA.
+
+And if you've got a policy that does, change it this quarter.
+
+Now, if you drop the old trust anchor, you need a better one. That's where Global Secure Access comes in.
+
+It's Microsoft's identity-aware network layer, part of Entra. Traffic to Microsoft 365 and other resources flows through a service that knows who the user is and what device they're on. And that unlocks one policy I like a lot: the compliant network check.
+
+Here's how it works. Instead of trusting a list of IP addresses, Conditional Access can require that the request arrived through your Global Secure Access tenant. The network itself becomes a verified path. It also enables something called strict enforcement, where a stolen token replayed from a different network gets rejected.
+
+So the "trusted location" stops being a guess about an address. It becomes a statement about a session that was actually authenticated. You'll need the right licensing and client rollout, so pilot it with a small group before you rely on it.
+
+Let me walk through it with a real request, so the difference is clear.
+
+Think back to Garrity Logistics, but now with Global Secure Access in place.
+
+Lena arrives at the office on Wednesday morning. Her managed laptop has the Global Secure Access client installed. It runs quietly in the background, and she never opens it. When she connects to Wi-Fi, the client sets up a secure tunnel to Microsoft's edge network. Her traffic to Microsoft 365 flows through that tunnel.
+
+Now she opens Outlook. Here's what Entra ID checks, in order.
+
+First, who is she? Her account, her sign-in method, her risk score.
+
+Second, what's she holding? Her laptop is enrolled and compliant.
+
+Third, and this is the new one: how did the request arrive? Entra ID looks for a signal from Global Secure Access that says, "This request came through our tenant's tunnel, from a device with the client." That's the compliant network check. It's not about an IP address. It's about whether the request traveled the verified path.
+
+Lena's request carries the signal. So the policy is satisfied. Access allowed.
+
+Now replay the attacker's move. The attacker, with a stolen password, joins the guest Wi-Fi. The request goes to Entra ID. The IP address looks like the office. But there's no signal from Global Secure Access, because the attacker's laptop doesn't have the client, and isn't enrolled in the tenant. The compliant network check fails.
+
+And here's the second layer. Imagine the attacker steals a session token from Lena's real laptop, through malware, and tries to replay it from somewhere else. Strict enforcement catches that. The token was issued for a session that came through the tunnel. A replay from outside the tunnel doesn't match, so it's rejected.
+
+So the same guest Wi-Fi that used to hand out MFA exemptions now hands out nothing. The IP address is no longer the credential. The verified path is.
+
+Here's the pilot walkthrough, because this isn't a switch you flip on a Friday.
+
+Step one. Confirm licensing. Global Secure Access for Microsoft 365 traffic has its own license requirements, so check before you promise anything.
+
+Step two. Enable the Microsoft 365 traffic profile in the Global Secure Access settings. Start with Exchange and SharePoint, because those are the workloads people use most.
+
+Step three. Deploy the client to a small pilot group through Intune. IT first, then a handful of volunteers from different departments.
+
+Step four. Write a Conditional Access policy that targets the pilot group, requires the compliant network, and starts in report-only mode.
+
+Step five. Watch the sign-in logs for two weeks. Look for people who would have failed, and ask why. Usually it's someone whose client didn't install, or a mobile device that can't run the client.
+
+Step six. Fix the gaps, widen the group, then enforce.
+
+And one more thing. Keep a fallback path for people who can't run the client, like contractors on their own devices. Give them browser-only access with session limits, the way we set up earlier. Don't punish them with a hole in the policy.
+
+That covers the path in. Now the destination. Apps.
+
+Because here's a quiet problem. A user doesn't have to give an attacker a password. They can give an app permission.
+
+It's called an OAuth consent grant. A user clicks "Accept" on a sign-in prompt for some handy-looking add-in. That app now has access to their mail, files, or contacts, with no password involved. MFA never fires, because nothing was signed into. And the access keeps working after the password changes.
+
+Let me walk through how this attack plays out, because it's quiet, and that's what makes it work.
+
+A company I'll call Pellam Associates has about 400 employees. A project coordinator named Diego gets an email on a Monday morning. The subject line says, "Shared document: Q3 vendor review." It looks like a normal notification. The sender name is a vendor contact he's worked with before. In truth, the vendor's account was compromised the week before.
+
+Diego clicks the link. He lands on a real Microsoft sign-in page. Not a fake one. That's the first trick. The page is genuine, hosted by Microsoft, because the attacker registered an app in their own tenant, and the link triggers a standard consent prompt.
+
+The prompt says: "PDF Viewer Pro wants permission to: read your mail, read and write your files, maintain access to data you've given it access to."
+
+Diego has seen prompts like this before. He's already signed in, so there's no password to type. There's no MFA code, because the sign-in already happened earlier that morning. There's just a blue button that says Accept.
+
+He clicks it.
+
+Here's what that click does. The app now holds a token. It's not Diego's password. It's not his session. It's a separate grant, tied to the app, that says "this app may read Diego's mail and files, for as long as the grant lasts." And with the "maintain access" permission, it may request new tokens in the background without Diego ever signing in again.
+
+Now follow the attacker. They don't need to guess a password. They don't need to bypass MFA. They don't need to phish a second time. They simply call the Microsoft Graph API with the app's token, and ask for Diego's inbox. The response comes back.
+
+Over the next few hours, a script reads every message in his mailbox. It searches for the words "invoice," "payment," "wire," and "contract." It builds a list of every supplier and customer Diego has emailed in the last year. It downloads the attachments that look useful. It copies a spreadsheet of vendor bank details from his OneDrive.
+
+And the sign-in logs? They show nothing unusual about Diego. He signed in normally. The app's activity shows up in a different place, in the service principal logs, which almost nobody reads.
+
+Three days later, Diego changes his password, because IT sends a reminder. The attacker doesn't care. The app's grant doesn't depend on his password. It keeps working.
+
+Three weeks later, the attacker sends a message from a lookalike domain to one of Pellam's biggest suppliers. "We've updated our banking details." The tone is right. The context is right. It references a real invoice number, which the attacker found in Diego's mail.
+
+And that's the attack. No malware. No exploit. No stolen credential. Just one click on a button that was designed to be clicked.
+
+Here's what would have stopped it. Four things, each at a different point.
+
+First, a consent policy that blocks unverified publishers. PDF Viewer Pro came from an unknown tenant, with no verified publisher badge. With the right policy, Diego never sees an Accept button. He sees a message that says, "Admin approval required."
+
+Second, an admin consent workflow. Diego clicks Request. The request goes to a named reviewer. The reviewer looks at the app, notices it's asking for broad mail and file permissions from an unknown publisher, and denies it. Total time: five minutes.
+
+Third, app governance in Defender for Cloud Apps. Even if the consent slipped through, the app starts reading thousands of messages in a short window. That pattern, a new app with high-risk permissions and an unusual volume of API calls, triggers an alert. Someone can revoke the grant the same day.
+
+Fourth, a regular review. Every quarter, someone lists the enterprise apps that hold mail or file permissions, and checks each one. An app named "PDF Viewer Pro" with mail read and write access, installed by one user, would not survive that review.
+
+So app governance starts with consent policy. Don't let users approve anything they like. Restrict user consent to verified publishers and low-risk permissions only, and send everything else through an admin consent workflow. Someone reviews the request. Someone owns the answer.
+
+Then clean up what's already there. Go through enterprise applications and app registrations. Look for apps with broad permissions like mail read-write or full file access. Look for apps nobody has signed into in months. Look for ones with expired credentials, or owners who left the company. Each of those is a standing grant that nobody is watching.
+
+Let me give you the cleanup as a step-by-step walkthrough, because the portal has more than one place to look.
+
+Step one. In the Entra admin center, open Enterprise applications. Filter by the last sign-in date, and sort the oldest first. Anything that hasn't been used in six months is a candidate for removal.
+
+Step two. Open each candidate's permissions page. Look at both delegated permissions, which act on behalf of a user, and application permissions, which act on their own. Application permissions with mail or file access across the whole tenant are the dangerous ones, because there's no user in the loop.
+
+Step three. Check who consented. If one user approved the app for themselves, the exposure is small. If an admin approved it for the entire organization, the exposure is the whole tenant.
+
+Step four. Open App registrations. Check credential expiry dates. A secret that expires in 2099 is a permanent key. Check owners. An app with no owner has nobody to ask.
+
+Step five. For each risky app, make a decision. Remove it. Reduce its permissions. Assign an owner and set a review date. Never leave it as "we'll look later."
+
+Step six. Write down what you decided. Next quarter, you'll need the record.
+
+Microsoft Defender for Cloud Apps adds app governance on top of that. It flags OAuth apps with unusual behavior, such as one that suddenly reads thousands of mailboxes. So you get detection, not just a periodic review.
+
+And then, for sessions you do allow, you can still limit what happens inside them.
+
+Defender for Cloud Apps connects to Conditional Access through session controls. Instead of a plain allow or block, you route the session through a reverse proxy. Now policy can act in real time. Block downloads of labeled files. Stop uploads to unsanctioned destinations. Force a label onto anything that leaves. Monitor an activity and alert on it.
+
+That's a different kind of answer. The decision isn't yes or no anymore. It's yes, but under these conditions.
+
+Let me show you what that looks like in a live session.
+
+Karim is a consultant from an outside firm. He's working with a company I'll call Westbrook Capital. He uses his own laptop, which Westbrook doesn't manage. He needs to read and comment on documents in a SharePoint site that holds client portfolios.
+
+Westbrook has a Conditional Access policy for guests on unmanaged devices. The grant is "allow, with session control." The session control is routed through Defender for Cloud Apps, with a policy attached.
+
+Karim signs in on a Tuesday morning. Entra ID evaluates the policy and sends him through the proxy. He doesn't notice. His browser address bar looks slightly different, with a long suffix on the domain, but the site works.
+
+He opens a portfolio summary. Fine. He reads it. He adds a comment. Fine.
+
+Now he tries to download the file to his laptop. The download button is grayed out. He tries right-click and save. Blocked. He tries the print command. Blocked. A small banner says, "Your organization doesn't allow downloading this file from an unmanaged device."
+
+So he tries a different route. He opens the file in the browser, selects all the text, and tries to copy it into a personal email draft in another tab. The proxy sees the file's label, Confidential, and the policy says block copy from labeled files in sessions like this. Nothing pastes.
+
+Then he tries to upload a file from his laptop into the site. The policy allows that, because uploading adds data to the company, it doesn't remove it. But the uploaded file is scanned. A policy says, "if an uploaded file has no label, apply General automatically." So the file gets labeled on the way in.
+
+Now suppose Karim's session starts behaving strangely. He opens forty files in two minutes, which is far faster than any human would read. The proxy sees the pattern. A policy says, "if one session touches more than thirty files in five minutes, alert the security team and end the session." The session terminates. Karim gets a message. The security team gets a ticket.
+
+Maybe Karim is a bot. Maybe his token was stolen. Maybe he's just impatient. The policy doesn't need to know which. It limits the damage while someone finds out.
+
+That's the real value. You don't have to choose between "give guests full access" and "give guests nothing." You can say yes, with limits that react to what's happening.
+
+Here's the spoken recap for this section. Pause on it.
+
+A location is a hint, not a pass.
+
+A verified network path beats a trusted IP address.
+
+Users shouldn't approve app permissions on their own, and every consent should have an owner.
+
+Old apps with broad permissions are standing grants. Review them every quarter.
+
+And for the sessions you allow, route them through session controls, so the answer is "yes, but under these conditions."
+
+So now networks have a verified path, apps have a consent gate, and sessions have limits.
+
+But look at what an attacker actually wants out of all this.
+
+Not a mailbox. Not a file.
+
+The accounts that can change the rules.
+
+Think about what an administrator account actually is.
+
+It's not a user with extra menu items. It's a key to the rules themselves.
+
+A Global Administrator can turn off Conditional Access. Delete the logs. Add a new federated domain. Create another admin. So when one of those accounts falls, every control we've built stops being a control and becomes a suggestion.
+
+That's why admin roles are the real blast radius of the tenant. A stolen regular account costs you a mailbox. A stolen admin account costs you the whole model.
+
+And yet, look at how admins usually work. Same account for reading email and managing the tenant. Signed in all day, on the same laptop that browses the web. Permanent roles, assigned years ago, never questioned.
+
+That's the exposure. Not weak tools. Admin access treated like a convenience.
+
+So start with the account itself. Every administrator gets two identities. One for daily work. One for admin tasks.
+
+The admin account is cloud-only, meaning it's created in Entra ID and not synced from on-premises Active Directory. That matters because a compromise of your local domain can't walk up into the cloud through a synced identity. It has no mailbox, so nobody can phish it with a message. It has no license for Teams, no browsing, no daily use. Nobody emails it, because nobody knows it exists.
+
+Name it so it's clear. And never use it to open a web page. When the account does nothing except administer, anything it does outside that pattern is easy to spot.
+
+Next, the part that removes the word "permanent."
+
+Privileged Identity Management, or PIM, changes how roles are held. Instead of someone being a Global Administrator all day, every day, they're eligible. The role sits in waiting. When they need it, they activate it.
+
+And activation has conditions. It's time-bound, so the role expires after an hour or two without anyone remembering to remove it. It can require a business justification, so you get a written reason for every use. For the high-risk roles, it can require approval from a second person, so one stolen credential can't quietly promote itself. And activation can demand fresh MFA, using the strong methods we set up earlier.
+
+So an attacker who gets in at 3 a.m. doesn't find a standing Global Administrator. They find an eligible one, behind a gate that pages somebody. That's the difference between standing privilege and just-in-time privilege. You're shrinking the window from years down to minutes.
+
+PIM requires Entra ID P2, so confirm licensing first. Then work through the role list. Most people holding Global Administrator don't need it. They need Exchange Administrator, or User Administrator, or Helpdesk. Use the narrowest role that fits the job, and keep Global Administrator to a handful of eligible people, plus the break-glass accounts.
+
+Now protect the place where those roles get used.
+
+An admin account on a compromised laptop is still a compromised account. So the strongest setups use privileged access workstations, or at minimum a secure admin device. A hardened machine, locked down, used only for administration. No email, no personal browsing, no random downloads. If that sounds heavy for your team, start smaller: a managed, compliant, dedicated device for the highest roles, and expand from there.
+
+Then make Conditional Access enforce it. Write policies aimed at your admin roles specifically. Require phishing-resistant authentication strength. Require a compliant device, and add a device filter so only the secure admin devices qualify. Cut the session length short. And block admin portals from anywhere else entirely.
+
+So even a correct password and a valid second factor can't open the admin center from a hotel business center.
+
+One more way to cut standing access, and it's often overlooked: scope.
+
+Administrative units let you divide the tenant into slices. Instead of a helpdesk person managing every user in the company, they manage only the users in their region or department. A password reset for the Berlin office stays in Berlin. And you can scope roles to those units, so a delegated admin can't touch accounts outside their slice.
+
+It's the same principle as everything else. Least privilege, applied to authority. Not just who can sign in, but how far their power reaches.
+
+Add it up. Separate accounts. No standing roles. Hardened devices. Gated sessions. Narrow scope.
+
+Now the controls are in place.
+
+But a control you can't observe is just a hope. Are any of them actually working? Is anyone testing them? And would you even know if they failed?
+
+That takes visibility.
+
+Assume breach is the third principle. It's also the one most teams skip, because it asks for something uncomfortable. It asks you to prove you'd notice.
+
+Start with the raw material. Three sources matter in Microsoft 365.
+
+Sign-in logs record every authentication attempt: who, from where, on what device, and which Conditional Access policies applied. Audit logs in Entra record changes to the tenant itself. A new role assignment. A policy edited. An app granted permissions. And the Unified Audit Log in Purview records activity inside the workloads: file access, mailbox actions, sharing events, admin changes in Exchange.
+
+Here's the problem. Retention is shorter than most people assume. Entra keeps sign-in and audit data for 30 days on P1 and P2, and only seven on the free tier. The Unified Audit Log defaults to 180 days on current licenses, and longer only with add-ons. And a breach that started in March is often discovered in August.
+
+So decide up front what you keep and for how long. Send Entra logs to a Log Analytics workspace through diagnostic settings, and keep at least a year. Confirm that auditing is on for mailboxes and that the Unified Audit Log is actually enabled. Logs you didn't keep can't be searched, and an investigation without them turns into guessing.
+
+Now, who reads all of it? Nobody can. That's where two tools come in, and they do different jobs.
+
+Defender XDR pulls signals from across Microsoft 365 into one place. Email threats from Defender for Office 365. Device alerts from Defender for Endpoint. Identity alerts. Cloud app activity. And instead of a hundred separate alerts, it stitches related ones into a single incident, so you see the phishing email, the click, the stolen session, and the inbox rule as one story. It can also act automatically: isolate a device, disable an account, pull a message out of every mailbox.
+
+Sentinel is your SIEM. It collects logs from Microsoft and from everything else, so you can run your own queries, build custom detections, and keep data for as long as you pay for it. Defender XDR gives you good detection out of the box, tuned for Microsoft. Sentinel gives you reach and control across the whole environment. Many teams run both, with XDR incidents flowing into Sentinel. Smaller teams can start with XDR alone and add Sentinel when they have someone to run it.
+
+Next, what you actually look for. Four detections earn their place early.
+
+Token theft. An attacker steals a session token, often through a fake sign-in page that proxies the real one, and replays it from somewhere else. The user did MFA. The attacker never needed to. Watch for a session whose IP address or device changes mid-flight, and for sign-ins Entra ID Protection flags as anomalous token or attacker in the middle.
+
+Impossible travel. A sign-in from Amsterdam, then Singapore twenty minutes later. It's noisy, because VPNs and mobile carriers break it constantly, so tune it. But paired with other signals, it's a good tripwire.
+
+Mailbox rule abuse. After compromising an account, attackers create inbox rules that forward mail outside, or move messages containing words like "invoice" or "payment" into a hidden folder so the victim never sees the replies. Alert on new rules that forward externally or delete mail.
+
+And consent grants. A new app suddenly receiving broad permissions, especially mail or file access, after a single user clicked accept. We closed part of that door earlier with consent policy, but you still want an alert when anything gets through.
+
+Then there's Secure Score. It's useful. It lists recommended actions, assigns points, and gives you a number to track over time. But the number isn't the goal. You can raise it by checking easy boxes while a standing Global Administrator sits untouched. Use it as a to-do list and a trend line. Never as proof that you're safe, and never as the thing someone gets a bonus for.
+
+And last, ownership, because detection without a person attached is just noise with a timestamp.
+
+Decide in writing who triages alerts, who has authority to disable an account, and who gets called at night. Decide how fast. Maybe high-severity incidents get a first response in fifteen minutes, medium in four hours. If you don't have a security operations team, name a person and a backup, or contract it out. An alert nobody owns does nothing.
+
+That covers the controls and the visibility. Now we put every piece in order, starting with the first 90 days.
+
+Here's the order. Not the product order. The blast radius order.
+
+Months one and two are about the baseline. You build the inventory we talked about: users, guests, service accounts, workload identities. Every item gets an owner or a deletion date. You create the two break-glass accounts, test them, and wire up the alert on every sign-in. Then you find the legacy authentication traffic in the sign-in logs, fix each source, and get ready to block it. And you push MFA registration hard, starting with admins and finance, then everyone else. Registration comes first, because you can't require something people haven't set up.
+
+What has to be true before you move on? The inventory exists and has owners. Break-glass sign-ins are monitored. Legacy authentication traffic is near zero, or isolated with a named reason. And a clear majority of users are registered, with every admin on a strong method. If you can't say that out loud, don't start month three.
+
+Months three and four are where policy finally decides something. You build the baseline layer: require MFA, block legacy authentication, block countries you don't operate in. Each one goes into report-only first, with an end date and an owner. You review the would-have-failed list, fix the real problems, then enforce through the rings. IT first, then a pilot, then a business unit, then everyone.
+
+And in the same window, you clean up admin roles. Not the full privileged access program yet. Just the first pass. List who holds Global Administrator, remove the ones who don't need it, and move people to narrower roles. Most tenants cut that list by more than half.
+
+The exit criteria here are plain. Baseline policies are enforced, not reporting. Every exclusion has an owner and a review date. The Global Administrator count is down to a handful. And the What If tool matches what the logs actually show. If a policy is still in report-only, it hasn't happened.
+
+Months five and six move to devices. You write the Intune compliance policies: encryption, OS version, firewall, screen lock, and the Defender for Endpoint risk score. You fix the grace period setting so an unevaluated device isn't trusted by default. Then you enforce compliant device by workload, starting with admin portals and Exchange Online and SharePoint for a pilot ring. Phones get app protection policies, not full enrollment. And the exceptions, the contractors, kiosks, and shared devices, each get a written path instead of a hole.
+
+To leave this phase, you need a measured compliance rate across managed devices, a known list of what can't comply, and device-based access enforced for at least the core workloads. Not all of them. The core ones.
+
+Now, the dependency map. Because this is where skipping a step costs you.
+
+Skip the inventory, and you'll block a service account nobody knew about, on a Monday morning, with a payroll run waiting behind it. Skip MFA registration, and your enforcement day turns into a lockout day. Skip the break-glass accounts, and one bad policy takes the whole tenant with it. Block legacy authentication before you've found its sources, and the printers stop scanning, the old line-of-business app stops sending mail, and suddenly security is the department that broke things.
+
+And skip the admin cleanup, and you've built strong policy around accounts that were already too powerful. Skip compliance tuning, and your device policy blocks healthy machines until someone turns it off by Friday.
+
+Each step feeds the one after it. Inventory feeds baseline. Registration feeds enforcement. Baseline feeds device policy, because compliance is a condition you add to a decision engine that already works.
+
+So after six months, access is the part that's finished. Who is signing in, how strongly they proved it, and what they're holding when they do.
+
+But look at what's still unprotected. The files. The sharing. The apps with consent. The admin roles that still stand all day. And any way to see an attacker once they're through.
+
+The second half shifts. From access, to data, and to detection.
+
+Month seven starts with data, and it starts small. You publish the four labels. Public, General, Confidential, Highly Confidential. General becomes the default, and only the top two get encryption. Then you turn on DLP, but in audit mode only. You're not blocking anything yet. You're learning what normal looks like, which policies are noisy, and which teams send customer data to the wrong inboxes every week.
+
+In the same window, the SharePoint cleanup begins. Run the oversharing reports, find the sites open to everyone, and hand each one to its owner with a deadline. Restrict who can create broad sharing links. Mark the sensitive sites as restricted. Month eight is mostly follow-up, because owners are slow, and the first deadline always slips.
+
+To leave this phase, you need labels applied to the content that matters, not just published. DLP audit results reviewed, with at least one policy ready to move from watching to warning. And the worst overshared sites fixed. If Copilot is coming, this is the gate it has to pass through.
+
+Months nine and ten go after standing power. You roll out PIM across the privileged roles, and this time it's the full program. Every admin becomes eligible instead of permanent. Activation gets a time limit, a justification, and approval for the roles that can hurt you most. The separate cloud-only admin accounts come online, and the admin-specific Conditional Access policy starts enforcing.
+
+Alongside that, access reviews begin. Guests first, because they pile up. Then groups that grant access to sensitive sites. Then privileged role assignments. Each review has a named owner and an end date, with a default that removes access if nobody answers. That default matters, because without it, silence means yes.
+
+And app governance finishes the job. Tighten user consent to verified publishers and low-risk permissions. Send everything else through the admin consent workflow. Then review every enterprise app and registration you already have, and remove the ones with broad permissions, dead credentials, or owners who left.
+
+Months eleven and twelve are about proving the thing works. You build detections for the four patterns we covered: token theft, impossible travel, mailbox rule abuse, and risky consent grants. You tune them against real logs, because a detection that fires fifty times a day gets ignored by day three. Then you run incident drills.
+
+Pick a scenario. A phished finance user. A stolen token. A rogue app with mail access. Walk through it with the people who'd actually respond. Who sees the alert? Who can disable the account? How long does it take? The first drill is usually embarrassing, and that's the point. You find the missing phone number, the unclear approval, the log you never kept.
+
+Network controls land last, because they depend on everything before them. Pilot Global Secure Access with a small group, test the compliant network check, and only then widen it.
+
+Now, how do you know any of this worked? Three numbers.
+
+Enforcement coverage is the share of users, apps, and devices actually covered by an enforced policy, not one sitting in report-only. Standing privilege count is how many people hold admin roles permanently. That number should be close to zero, with a short list of break-glass exceptions. And mean time to respond is how long it takes from alert to action. Measure it in your drills, then again in real incidents.
+
+Those three move when real work happens. A Secure Score can rise from easy checkboxes. These can't.
+
+And that changes how you report to executives. Skip the slide of green icons, because green tells a leader nothing about risk. Show the trend instead. Last quarter, forty percent of sign-ins were covered by enforced policy. Now it's eighty-five. Permanent Global Administrators went from fourteen to three. A drill that took four hours now takes forty minutes. Then name the open exceptions, who owns them, and when they expire.
+
+A leader can act on that. A green icon only reassures.
+
+So the plan is clear. Twelve months, in order, with exit criteria at every step.
+
+But a plan on paper is the easy part. And plans like this fail in predictable ways.
+
+Most Zero Trust programs don't fail on technology. They fail on a Tuesday afternoon, when a vice president can't open a file and calls someone senior.
+
+That's the first break. Exceptions that become permanent.
+
+It starts reasonably. One sales director travels constantly, so she gets excluded from the device policy "for now." Then a vendor. Then the team with the strange imaging process. Nobody writes a date next to any of it, because the deadline feels like an insult to someone's workload. A year later, the exclusion group has more members than the policy has targets, and your enforcement coverage number is quietly lying to you.
+
+The fix is boring. Every exception gets an owner, a reason, and an expiry date. When the date arrives, the exception either gets renewed by a named person or it ends. Silence doesn't renew it.
+
+The second break is people. Change fatigue is real, and it hits the help desk first.
+
+Think about what you're asking over twelve months. New sign-in methods. Device enrollment. Labels on every file. Admin accounts that feel clumsy. Each change is small, but a user feels all of them as one long stream of friction from IT. And when every rollout lands on the same week, the ticket queue doubles and security becomes the team that broke Monday.
+
+So pace it. Use the rollout rings we covered, and add communication to each ring. Tell people what's changing, when, and what to do if it fails. Brief the help desk before the users hear anything, with a short script and an escalation path. And agree on a pause rule in advance: if tickets spike past a set number, the rollout stops until the cause is fixed. Without that rule, the pause becomes a fight.
+
+Third, licensing. And this is where plans meet a budget.
+
+Microsoft 365 E3 gives you a solid base: Conditional Access through Entra ID P1, Intune, and core Purview labeling. That's enough for most of the first six months. E5, or the add-on suites, is where the signal-heavy pieces live. Entra ID P2 for risk-based policy and PIM. Defender for Endpoint P2, Defender for Office 365 P2, and Defender for Cloud Apps for the richer detection. And the higher Purview tiers for auto-labeling, advanced DLP, and longer audit retention.
+
+Licensing changes often, so verify the current bundles before you commit. But the principle holds. Map each roadmap step to the license it needs before you promise it, and phase the purchases to match the phases of the plan. Buying everything on day one gives you a lot of unused features and a lot of shelfware.
+
+Then there's ownership, which decides whether any of this survives a reorganization.
+
+Security owns policy: what the rules are, and what counts as an exception. IT operations owns the running of it: enrollment, patching, the help desk, the daily work of keeping devices compliant. And the business owns the data. The site owner decides who belongs in the site. The department head decides what's Confidential. Security can't answer those questions, and shouldn't try.
+
+When one team owns all three, nothing scales. When nobody owns one of them, that piece drifts. Usually it's the third.
+
+Which leads to the decision no tool can make for you.
+
+Every control in this roadmap trades friction for risk. A compliant-device rule blocks a personal laptop. Just-in-time admin access adds ninety seconds to a task. Labels add a step to saving a file. An executive has to decide, out loud, which one the company will tolerate. Because if nobody decides, the organization decides by default, one exception at a time, and the default always favors friction going away.
+
+So here's the one idea to take away.
+
+Zero Trust isn't a product you own. It's a set of decisions you've committed to enforcing.
+
+So pick one decision this quarter, and enforce it. Not report on it. Enforce it.
+
+If this was useful, leave a review of the M365 FM podcast. It's how more people find the Zero Trust work without hearing another slogan.
+
+And connect with me, Mirko Peters, on LinkedIn. Tell me which topic you want next.

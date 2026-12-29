@@ -123,8 +123,8 @@ export async function claimEntity(db, eid, uid, via, direct = true) {
     if (sure) await db.prepare("UPDATE entity_claims SET status='verified' WHERE eid=?").bind(eid).run();
     return true;
   }
-  const result = await db.prepare("INSERT INTO entity_claims(eid,user_id,status,via,created) VALUES(?,?,?,?,?) ON CONFLICT(eid) DO UPDATE SET user_id=excluded.user_id,status=excluded.status,via=excluded.via,created=excluded.created WHERE entity_claims.status='rejected'").bind(eid, uid, sure ? "verified" : "pending", via, now()).run();
-  return Number(result.meta?.changes || 0) === 1;
+  const result = await db.prepare("INSERT INTO entity_claims(eid,user_id,status,via,created) VALUES(?,?,?,?,?) ON CONFLICT(eid) DO UPDATE SET user_id=excluded.user_id,status=excluded.status,via=excluded.via,created=excluded.created WHERE entity_claims.status='rejected' RETURNING eid").bind(eid, uid, sure ? "verified" : "pending", via, now()).first();
+  return !!result;
 }
 const CLAIM_EMAIL = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,}$/i;
 const cleanEmail = (s) => typeof s === "string" && CLAIM_EMAIL.test(s.trim()) ? s.trim().toLowerCase() : "";
@@ -152,9 +152,9 @@ export async function claimLinkedinEntity(env, user, info, eid) {
   const email = info?.email_verified === true ? cleanEmail(info.email) : "";
   const verified = false;   // LinkedIn bestaetigt nicht mehr automatisch: nur die Redaktion entscheidet (Uebernahme sonst per Firmen-E-Mail)
   const status = "pending";
-  const result = await env.DB.prepare("INSERT INTO entity_claims(eid,user_id,status,via,created) VALUES(?,?,?,'linkedin',?) ON CONFLICT(eid) DO UPDATE SET user_id=excluded.user_id,status=excluded.status,via=excluded.via,created=excluded.created WHERE entity_claims.status='rejected'")
-    .bind(eid, user.id, status, now()).run();
-  if (Number(result.meta?.changes || 0) !== 1) return { error: "claimed" };
+  const result = await env.DB.prepare("INSERT INTO entity_claims(eid,user_id,status,via,created) VALUES(?,?,?,'linkedin',?) ON CONFLICT(eid) DO UPDATE SET user_id=excluded.user_id,status=excluded.status,via=excluded.via,created=excluded.created WHERE entity_claims.status='rejected' RETURNING eid")
+    .bind(eid, user.id, status, now()).first();
+  if (!result) return { error: "claimed" };
   if (verified) {
     await env.DB.prepare("UPDATE entity_claim_review SET email='',picture='' WHERE eid=?").bind(eid).run();
   } else {
@@ -785,6 +785,7 @@ export async function purgeEntityClaimReview(db) {
   const cutoff = now() - 30 * 86400;
   const result = await db.prepare("UPDATE entity_claim_review SET email='',picture='' WHERE created<? AND (email<>'' OR picture<>'')").bind(cutoff).run();
   await db.prepare("DELETE FROM entity_claim_mail WHERE expires<?").bind(now() - 7 * 86400).run().catch(() => 0);
+  await db.prepare("DELETE FROM org_provider_check WHERE confirmed_at=0 AND expires<=?").bind(now()).run();
   // Adress-Nachweise ohne offene Beanspruchung derselben Person (anders entschieden, zurueckgezogen) entfallen
   await db.prepare("DELETE FROM entity_claim_evidence WHERE NOT EXISTS (SELECT 1 FROM entity_claims c WHERE c.eid=entity_claim_evidence.eid AND c.user_id=entity_claim_evidence.user_id AND c.status IN ('pending','email_sent','forwarded'))").run().catch(() => 0);
   return { cleared: Number(result.meta?.changes || 0) };

@@ -7,6 +7,7 @@ from site_i18n import COMM_LANGS, pfx, pfx2, overlay
 from site_learn import esc, LCSS, ENTS
 import site_index_rule as IR   # Index-Regel "ab 2500 Zeichen eigener Text" (13.11.2026)
 import site_meta_entities as MM   # SEO-Titel und Meta-Descriptions nach Suchabsicht
+import site_providers as PROVIDERS
 
 ROOT = Path(__file__).parent
 
@@ -26,6 +27,31 @@ def _country_slug(value):
     key = str(value or "").strip().lower()
     codes = {"germany": "de", "deutschland": "de", "united states": "us", "usa": "us", "united kingdom": "gb", "uk": "gb", "great britain": "gb"}
     return codes.get(key, key if re.fullmatch(r"[a-z]{2}", key) else _slug(value))
+
+
+_COUNTRIES = {
+    # Named aliases share a route. A firm's place in the feed must not choose
+    # the title or the parent breadcrumb of every topic in the country.
+    "de": {"en": "Germany", "de": "Deutschland", "es": "Alemania", "fr": "Allemagne",
+           "it": "Germania", "pt": "Alemanha", "nl": "Duitsland", "pl": "Niemcy", "id": "Jerman",
+           "ru": "Германия", "uk": "Німеччина", "ar": "ألمانيا", "he": "גרמניה", "ja": "ドイツ", "ko": "독일"},
+    "us": {"en": "United States", "de": "USA", "es": "Estados Unidos", "fr": "États-Unis",
+           "it": "Stati Uniti", "pt": "Estados Unidos", "nl": "Verenigde Staten", "pl": "Stany Zjednoczone",
+           "id": "Amerika Serikat", "ru": "США", "uk": "США", "ar": "الولايات المتحدة",
+           "he": "ארצות הברית", "ja": "米国", "ko": "미국"},
+    "gb": {"en": "United Kingdom", "de": "Vereinigtes Königreich", "es": "Reino Unido", "fr": "Royaume-Uni",
+           "it": "Regno Unito", "pt": "Reino Unido", "nl": "Verenigd Koninkrijk", "pl": "Wielka Brytania",
+           "id": "Britania Raya", "ru": "Великобритания", "uk": "Велика Британія", "ar": "المملكة المتحدة",
+           "he": "הממלכה המאוחדת", "ja": "英国", "ko": "영국"},
+}
+
+
+def _country_labels(code, items):
+    names = _COUNTRIES.get(code)
+    if names:
+        return {lang: names.get(lang, names["en"]) for lang in COMM_LANGS}
+    labels = sorted({str(item.get("country") or "").strip() for item in items} - {""})
+    return dict.fromkeys(COMM_LANGS, labels[0] if labels else code)
 
 
 def fetch_directory(api):
@@ -67,12 +93,25 @@ def _schema_item(BASE, item):
     return schema
 
 
+def _item_href(item, lang):
+    # Keep the canonical URL in the feed and ItemList. Follow the reader's
+    # language when navigating to a company from the list or map.
+    url = item["url"]
+    if item.get("type") == "company" and lang in COMM_LANGS:
+        match = re.fullmatch(r"(https://(?:www\.)?m365\.fm)?(/community/c/[a-z0-9][a-z0-9-]{2,29}/)", url)
+        if match:
+            return (match[1] or "") + pfx(lang) + match[2]
+    return url
+
+
 def _list(items, lang, s):
     rows = []
     for item in items:
         details = item.get("headline") or item.get("city") or item.get("country") or ""
         badge = f' <span class="dir-badge">{esc(s["online_badge"])}</span>' if item.get("online") else ""
-        rows.append(f'<li class="dir-item"><a href="{esc(item["url"])}"><strong>{esc(item["name"])}</strong></a>{badge}<p>{esc(details)}</p></li>')
+        summary = (item.get("provider") or {}).get("summary") or []
+        brief = f'<p class="mut">{esc(summary[0 if lang == "de" else 1])}</p>' if isinstance(summary, list) and len(summary) == 2 else ""
+        rows.append(f'<li class="dir-item"><a href="{esc(_item_href(item, lang))}"><strong>{esc(item["name"])}</strong></a>{badge}<p>{esc(details)}</p>{brief}</li>')
     empty = f'<li>{esc(s["none"])}</li>'
     return f'<ul class="dir-items">{"".join(rows) or empty}</ul>'
 
@@ -136,7 +175,7 @@ def _facts_sections(entries, place, lang, s):
     tn = lambda t: (ENTS.get(t) or {}).get("name") or t   # Entitaetsname statt Kennung
     topic_html = "".join(f'<li>{esc(tn(name))} <span class="mut">({count})</span></li>' for name, count in sorted(topics.items(), key=lambda row: (-row[1], row[0]))[:5])
     event_html = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["name"])}</a> <time>{esc(item.get("start", ""))}</time></li>' for item in sorted(events, key=lambda x: x.get("start", ""))[:5])
-    company_html = "".join(f'<li><a href="{esc(item["url"])}">{esc(item["name"])}</a></li>' for item in companies[:5])
+    company_html = "".join(f'<li><a href="{esc(_item_href(item, lang))}">{esc(item["name"])}</a></li>' for item in companies[:5])
     out = []
     if topic_html:
         out.append(f'<section><h2>{esc(s["popular_topics"])}</h2><ul>{topic_html}</ul></section>')
@@ -165,6 +204,8 @@ def _facets(items):
         seen = {}
         for item in items:
             values = (item.get("topics") or []) if key == "topic" else (item.get("programs") or []) if key == "program" else [item.get(key)]
+            if key == "lang" and item.get("provider"):
+                values = item["provider"].get("languages") or []
             for raw in values:
                 value = str(raw or "").strip()
                 if value and value.lower() not in seen:
@@ -204,6 +245,7 @@ def build(g):
         hub_schema = [{"@context": "https://schema.org", "@type": "ItemList", "name": s["title"], "url": canonical, "numberOfItems": len(items),
                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": _schema_item(BASE, item)} for i, item in enumerate(items)]}]
         body = (f'{g["header"](lang, "")}<main class="wrap dir-wrap" style="padding-top:2em"><h1>{esc(s["title"])}</h1><p class="mut">{esc(s["intro"])}</p>'
+                f'<p>{PROVIDERS.link(BASE, lang)}</p>'
                 f'<form class="dir-filters" aria-label="{esc(s["search"])}">{filters}</form><div class="dir-view" role="group" aria-label="{map_aria}"><button class="btn" type="button" data-view="list" aria-pressed="true">{esc(s["list"])}</button>{map_view}</div><div class="dir-layout" data-view="list" data-map-available="{str(bool(maps_key)).lower()}"><section class="dir-list"><h2>{esc(s["list"])}</h2><p class="mut" data-count></p><div data-results>{_list(items[:30], lang, s)}</div><button class="btn" type="button" data-more hidden>{esc(s["more"])}</button></section>{map_panel}</div></main>'
                 f'<style>.dir-filters{{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:.6em;margin:1.2em 0}}.dir-filters label{{display:grid;gap:6px;font-weight:600}}.dir-filters input,.dir-filters select{{width:100%;min-width:0}}.dir-layout{{display:grid;grid-template-columns:minmax(0,1fr) minmax(20em,1fr);gap:1.2em}}.dir-layout[data-map-available=false]{{grid-template-columns:1fr}}.dir-list,.dir-map-panel{{min-width:0}}.dir-items{{list-style:none;padding:0}}.dir-item{{padding:.8em 0;border-bottom:1px solid var(--bd)}}.dir-item p{{margin:.2em 0;color:var(--mut)}}.dir-badge{{display:inline-block;border:1px solid var(--ac);padding:.05em .5em;font:600 .8em "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}}.dir-map-placeholder,.dir-map{{height:26em;border:1px solid var(--bd);overflow:hidden}}.dir-map-placeholder svg{{width:100%;height:100%}}.dir-map{{background:var(--card)}}.dir-wrap nav ol{{display:flex;flex-wrap:wrap;gap:.5em;list-style:none;padding:0;color:var(--mut)}}.dir-wrap nav li+li:before{{content:"/";margin-inline-end:.5em}}.dir-wrap section{{margin:2em 0}}@media(max-width:48em){{.dir-layout{{grid-template-columns:1fr}}.dir-layout[data-view=map] .dir-list{{display:none}}.dir-layout[data-view=list] .dir-map-panel{{display:none}}.dir-map-placeholder,.dir-map{{height:20em}}}}</style>'
                 f'<script>window.M365D={config}</script><script defer src="{BASE}/assets/directory.js"></script>'
@@ -213,7 +255,7 @@ def build(g):
         _hm = MM.directory_hub_meta(lang, *(sum(i.get("type") == k for i in items) for k in ("expert", "company", "event"))) or (s["title"], s["intro"])   # en/de: Inhalt + Zahlen aus den Eintraegen
         write(f"{pfx2(lang)}directory/index.html", page(lang, _hm[0], _hm[1], canonical, body, alternates, hub_schema, xdefault=alternates.get("en") if alternates else None, og_type="website", extra_head=LCSS + DIR_CSS, noindex=not hub_indexable))
         if hub_indexable:
-            g["sitemap"].append((canonical, today, None))
+            g["sitemap"].append((canonical, today, alternates))
 
     groups, city_names = {}, {}
     for item in items:
@@ -239,11 +281,21 @@ def build(g):
             return (ENTS.get(slug) or {}).get("name") or slug
         return ""
 
-    country_groups = {key[1]: value for key, value in groups.items() if key[0] == "country"}
+    places = {key[1]: _country_labels(key[1], value) for key, value in groups.items() if key[0] == "country"}
     cities_by_country = {}
     for kind, country, slug in groups:
         if kind == "city":
             cities_by_country.setdefault(country, []).append((slug, label_of(kind, country, slug)))
+    # Each geographic page and its translations are one unit. Hash a public
+    # listing once, even when it contributes to thousands of topic pages.
+    edition = g.get("edition")
+    if edition:
+        from site_publish import fingerprint
+        previous = edition.old.get("directory_pages", {})
+        pages = edition.state["directory_pages"] = {}
+        labels_hash = fingerprint([BASE, COMM_LANGS, S])
+        rows = {id(item): fingerprint([item, [label_of("topic", "", topic)
+                                            for topic in (item.get("topics") or [])]]) for item in items}
     for (kind, country, slug), entries in groups.items():
         label = label_of(kind, country, slug)
         if kind == "country":
@@ -261,10 +313,20 @@ def build(g):
         parent_copy = intros.get(f"country:{country}", {})
         if not parent_copy.get("eligible"):
             parent_copy = {}
+        if edition:
+            owner = "directory:" + rel
+            pages[rel] = fingerprint([labels_hash, places[country], label, copy, parent_copy,
+                                      sorted(cities_by_country.get(country, [])) if kind == "city" else [],
+                                      [rows[id(item)] for item in entries]])
+            if (previous.get(rel) == pages[rel] and all(
+                    edition.old.get("outputs", {}).get(f"{pfx2(lang)}{rel}index.html", [None])[0] == owner
+                    for lang in COMM_LANGS)):
+                continue
+            edition.start(owner)
         localized = {}
         for lang in COMM_LANGS:
             s = S[lang]
-            place = entries[0].get("country") or country
+            place = places[country][lang]
             title = s["experts_in"].format(place=place) if kind == "country" else s["city_in"].format(city=label, country=place) if kind == "city" else s["topic_in"].format(topic=label, country=place)
             canonical = f"{BASE}{pfx(lang)}/{rel}"
             intro_en, detail_en = copy.get("intro", ""), copy.get("detail", "")
@@ -287,8 +349,7 @@ def build(g):
             if kind == "country":
                 crumb_rows.append((title, canonical))
             else:
-                country_items = country_groups.get(country) or entries
-                country_title = s["experts_in"].format(place=country_items[0].get("country") or country)
+                country_title = s["experts_in"].format(place=place)
                 crumb_rows.append((country_title, f"{BASE}{pfx(lang)}/directory/{country}/"))
                 crumb_rows.append((title, canonical))
             breadcrumb = _breadcrumb(crumb_rows)
@@ -312,3 +373,9 @@ def build(g):
             write(f"{pfx2(lang)}{rel}index.html", page(lang, _mt, _md, canonical, body, alts, structured, xdefault=alts.get("en") if alts else None, og_type="website", extra_head=LCSS + DIR_CSS, noindex=not own_indexable))
             if own_indexable:
                 g["sitemap"].append((canonical, today, None))
+    if edition:
+        # Retire every language of places which lost their last public entry.
+        # Missing fingerprints on older baselines force a complete first pass.
+        for rel in previous.keys() - pages.keys():
+            edition.start("directory:" + rel)
+        edition.start("directory")

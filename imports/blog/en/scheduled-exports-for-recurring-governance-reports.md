@@ -1,8 +1,8 @@
 ---
 title: "Scheduled exports for recurring governance reports"
 summary: "Recurring governance reports are easier to keep up when you schedule the rhythm yourself. See what SharePoint's built-in reports cover, where they stop, and how Power Automate can help with the review cycle."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-28
 topics: [sharepoint-reporting, power-automate, sharepoint-governance]

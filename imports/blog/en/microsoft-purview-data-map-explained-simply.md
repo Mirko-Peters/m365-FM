@@ -6,6 +6,9 @@ publish: true
 author: mirko-p
 date: 2026-11-19
 topics: [purview-data-map, purview, purview-unified-catalog, data-governance]
+video: 8gQLZ60tKco
+video_title: "Microsoft Purview Data Map Simply Explained"
+video_date: 2026-12-05
 keypoints:
   - "The Data Map is the metadata layer of Purview data governance. It stores metadata about data sources, not the data itself."
   - "Scans connect to a source, capture technical metadata, extract schemas and apply classifications. Ingestion then loads the result into the Data Map."

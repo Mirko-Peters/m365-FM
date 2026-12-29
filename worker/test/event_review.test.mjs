@@ -1,6 +1,7 @@
 // Event-Pruefliste (Migration 0047): neue Events des Scrapers und von noch nicht bestaetigten Mitgliedern warten auf die Entscheidung eines Admins und sind bis dahin
 // nirgends oeffentlich; Events bestaetigter Mitglieder sind sofort sichtbar; "Uebernehmen" macht ein Event oeffentlich und zum LinkedIn-Vorschlag (ohne HeySummit),
 // "Ablehnen" merkt es sich, damit der Import es nicht noch einmal anlegt. Nur Fixtures, kein Netz.
+import { d1Write } from "./fixtures/d1-write.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -20,7 +21,7 @@ async function setup() {
   const raw = new DatabaseSync(":memory:"), dir = new URL("../migrations/", import.meta.url);
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
   const reads = (sql) => /^\s*(SELECT|WITH)\b/i.test(sql);
-  const db = { prepare(sql) { let args = []; const exec = () => { if (reads(sql)) return { results: raw.prepare(sql).all(...args), meta: { changes: 0, last_row_id: 0 } }; const r = raw.prepare(sql).run(...args); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
+  const db = { prepare(sql) { let args = []; const exec = () => { if (reads(sql)) return { results: raw.prepare(sql).all(...args), meta: { changes: 0, last_row_id: 0 } }; return d1Write(raw, sql, args); };
     const o = { bind(...a) { args = a; return o; }, exec: async () => exec(), all: async () => ({ results: raw.prepare(sql).all(...args) }), first: async () => raw.prepare(sql).get(...args) ?? null, run: async () => exec() }; return o; },
     async batch(s) { const out = []; for (const x of s) out.push(await x.exec()); return out; } };
   const pages = {}, fetch = async (url) => { const p = pages[String(url)]; return p === undefined ? new Response("nf", { status: 404 }) : new Response(String(p), { status: 200 }); };

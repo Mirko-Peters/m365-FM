@@ -8,7 +8,7 @@ _LR = {"latin": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC
        "latin-ext": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}
 FONT_CSS = "".join(
     f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(/assets/fonts/{fn}-{sub}-{w}-normal.woff2) format("woff2");unicode-range:{_LR[sub]}}}'
-    for fam, fn, ws in (("Barlow Condensed", "barlow-condensed", (500, 600, 700)), ("Barlow", "barlow", (400, 500, 600)))
+    for fam, fn, ws in (("Barlow Condensed", "barlow-condensed", (500, 600, 700)), ("Barlow", "barlow", (400, 500, 600, 700, 800)))
     for w in ws for sub in ("latin", "latin-ext")) + "\n"
 # Fallback-Schriften mit den Metriken von Barlow: waehrend die Webfont laedt, nimmt der Platzhaltertext (fast) dieselbe Breite und Zeilenhoehe ein -
 # beim Austausch verschiebt sich nichts (CLS). Je System eine Variante (Windows: Arial, Android: Roboto, Apple: Helvetica Neue); der Browser nimmt die erste
@@ -97,6 +97,10 @@ footer{margin-top:80px}
 .top .wrap{display:flex;align-items:center;gap:22px;flex-wrap:nowrap}
 .top .brand{white-space:nowrap}
 .menu{display:flex;gap:22px;margin-inline-start:auto;align-items:center}
+/* A streamed header can paint the desktop menu before the language, account
+   and search controls arrive. The mobile menu is the final sibling in every
+   header. Reveal the links in their final positions without waiting for JS. */
+.sh .top>.wrap:not(:has(>details.mm)) .menu{visibility:hidden}
 .srch-l{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:inherit;border-radius:6px;flex:none}.srch-l:hover{color:var(--ac)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .menu a{font:500 .88rem "Barlow Condensed","Barlow Condensed FB0","Barlow Condensed FB1","Barlow Condensed FB2",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--fg);padding:4px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-color:var(--ac);color:var(--ac)}
@@ -224,7 +228,9 @@ def lang_dropdown(cur, items, base):
     label = (cur_i[0] if cur_i else cur).upper()
     links = "".join(f'<a href="{_e(u)}" hreflang="{_e(h)}" lang="{_e(h)}"{" aria-current=page" if c == cur else ""}>{flag(c, base, n)}{_e(n)}</a>' for c, n, u, h in items)
     nm = f'{LANG_LBL.get(cur, "Language")}: {cur_i[1] if cur_i else cur}'   # T10: zugaenglicher Name der Sprachwahl
-    return f'<details class="lsw"><summary aria-label="{_e(nm)}">{flag(cur, base, cur_i[1] if cur_i else cur)}{_e(label)}</summary><div class="pn">{links}</div></details>'
+    globe = ('<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'
+             '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.25" ry="10"/><path d="M2.8 8.5h18.4M2.8 15.5h18.4"/></svg>')
+    return f'<details class="lsw"><summary aria-label="{_e(nm)}">{globe}{_e(label)}</summary><div class="pn">{links}</div></details>'
 
 
 def _search_link(home):
@@ -236,7 +242,7 @@ def _search_link(home):
             '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>')
 
 
-def site_header(home, brand_href, menu, lang_html, bar_html=""):
+def site_header(home, brand_href, menu, lang_html, bar_html="", profile=None):
     """menu: (label, href)"""
     def one(t, h, grp):
         if isinstance(h, (list, tuple)):
@@ -244,8 +250,15 @@ def site_header(home, brand_href, menu, lang_html, bar_html=""):
             return f'<span class="mgl">{_e(t)}</span>{sub}' if grp else f'<details class="mg"><summary>{_e(t)}</summary><div class="pn">{sub}</div></details>'
         return f'<a href="{_e(h)}">{_e(t)}</a>'
     m = "".join(one(t, h, False) for t, h in menu); mm = "".join(one(t, h, True) for t, h in menu)
-    return (f'<header class="sh">{bar_html}<div class="top"><div class="wrap"><a class="brand" href="{_e(brand_href)}">M365<i>.</i>FM <span class="dub">DUB</span></a>'
-            f'<nav class="menu" aria-label="Menu">{m}</nav>{_search_link(home)}{lang_html}<details class="mm"><summary aria-label="Menu">☰</summary><div class="pn">{mm}</div></details></div></div></header>')
+    account = ""
+    if profile:
+        name, href = map(_e, profile)
+        mm = one(*profile, True) + mm
+        account = (f'<a class="account" href="{href}" aria-label="{name}" title="{name}">'
+                   '<svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55">'
+                   '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3.15"/><path d="M5.5 19a6.9 6.9 0 0 1 13 0"/></svg></a>')
+    return (f'<header class="sh">{bar_html}<div class="top"><div class="wrap"><a class="brand" href="{_e(brand_href)}" dir="ltr">M365<i>.FM</i></a>'
+            f'<nav class="menu" aria-label="Menu">{m}</nav>{_search_link(home)}{lang_html}<span id="a11y-slot"></span>{account}<details class="mm"><summary aria-label="Menu">☰</summary><div class="pn">{mm}</div></details></div></div></header>')
 
 
 

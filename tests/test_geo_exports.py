@@ -26,14 +26,18 @@ class GeoExportsTest(unittest.TestCase):
             dict(title="Ada article", slug="ada-article", handle="ada", name="Ada Example", lang="en", published=2,
                  coauthors=[dict(handle="bob", name="Bob Example"), dict(handle="", name="No public profile")]),
             dict(title="Ada auf Deutsch", slug="ada-article", handle="ada", name="Ada Example", lang="de", published=2, tr_of="ada-article"),
+            dict(title="Gleicher Slug", slug="ada-article", handle="bob", name="Bob Example", lang="fr", published=3, tr_of="ada-article"),
         ]
         output = {}
         ns = dict(_posts=posts, BASE="https://www.m365.fm", TODAY="2026-12-21", BLG=SimpleNamespace(iso=lambda n: str(n)),
                   ENT=SimpleNamespace(ENTS={}), json=json, write=lambda path, value: output.update({path: value}),
                   LANGS={"de": ("Deutsch", "de")}, active=["de"],
                   feed=[dict(language="de", kind="dub"), dict(language="en", kind="show")])
-        loop = next(n for n in ast.walk(TREE) if isinstance(n, ast.For) and isinstance(n.iter, ast.Name) and n.iter.id == "_bp")
-        nodes = [assignment("_B"), assignment("_bp"), loop, write_statement("llms-blog.txt"), write_statement("articles.json")]
+        # Execute the entire block, including the shared (author, slug) translation index.
+        first, last = assignment("_B"), write_statement("articles.json")
+        statements = next(n.body for n in ast.walk(BUILD) if isinstance(getattr(n, "body", None), list)
+                          and first in n.body and last in n.body)
+        nodes = statements[statements.index(first):statements.index(last) + 1]
         exec(compile(ast.Module(body=nodes, type_ignores=[]), "generate_site.py", "exec"), ns)
         articles = json.loads(output["articles.json"])
         self.assertNotIn("author", articles)  # the publisher is not the author of every community post
@@ -43,6 +47,7 @@ class GeoExportsTest(unittest.TestCase):
         self.assertEqual(ada["author"], {"name": "Ada Example", "url": "https://www.m365.fm/community/u/ada/"})
         self.assertEqual(ada["coauthors"], [{"name": "Bob Example", "url": "https://www.m365.fm/community/u/bob/"}])
         self.assertEqual(mirko["author"]["name"], "Mirko Peters")
+        self.assertEqual(mirko["translations"], {})
         self.assertEqual(ada["url"], "https://www.m365.fm/community/u/ada/blog/ada-article/")
         self.assertEqual(ada["translations"], {"de": "https://www.m365.fm/de/community/u/ada/blog/ada-article/"})
         text = output["llms-blog.txt"]

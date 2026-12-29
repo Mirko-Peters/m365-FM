@@ -853,7 +853,7 @@ class ReportAndImages(Base):
 
     def test_site_build_reports_at_the_end(self):
         s = (ROOT / "generate_site.py").read_text("utf-8"); at = s.index("_OVR.report()")
-        for before in ("CBL.translations(", "LBL.items(BASE)", "PP.build(_ctx)", "REG.build(write"): self.assertLess(s.index(before), at, before)   # nach allen Lesern der Handtexte
+        for before in ("CBL.translations(", "LBL.items(BASE", "PP.build(_ctx)", "REG.build(write"): self.assertLess(s.index(before), at, before)   # nach allen Lesern der Handtexte
 
     def test_hand_text_keeps_only_images_of_the_bucket_or_of_the_post(self):
         own, src, evil = "https://img.m365.fm/blog/a.webp", "https://cdn.example.org/pic.png?a=1&b=2", "https://evil.example/x.png"

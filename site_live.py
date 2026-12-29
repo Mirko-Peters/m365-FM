@@ -4,6 +4,8 @@ import html as _h
 import json
 import re
 from pathlib import Path
+from sync_live import slugify, stream_slug
+from site_availability import media
 
 from site_learn import esc, ENTS
 import site_player as PL   # Player erst nach Klick (wie der Live-Player oben)
@@ -44,8 +46,20 @@ def thumb(vid):
     return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
 
 
-def slugify(t):
-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", re.sub(r"[^\x00-\x7f]", "", t.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")))).strip("-")[:60]
+def recordings(today, limit=24, known=None):
+    """Public English recordings for the homepage, in the same URLs as the archive."""
+    file = D / "live.json"
+    if not file.exists():
+        return []
+    rows = []
+    for item in json.loads(file.read_bytes()).get("streams", []):
+        day = (item.get("start") or item.get("published") or "")[:10]
+        if not item.get("id") or not item.get("title") or not day or day > today:
+            continue
+        if item.get("live_status") in ("is_upcoming", "is_live") or not media.recording(item):
+            continue
+        rows.append(dict(date=day, vid=item["id"], recording=stream_slug(item, known), e={"title": item["title"]}))
+    return sorted(rows, key=lambda x: x["date"], reverse=True)[:limit]
 
 
 def build(g):
@@ -53,13 +67,16 @@ def build(g):
     if not f.exists():
         return
     data = json.loads(f.read_text("utf-8"))
-    streams = [s for s in data.get("streams", []) if s.get("id") and s.get("title")]
+    streams = [s for s in data.get("streams", []) if s.get("id") and s.get("title") and media.recording(s)]
     if not streams:
         return
     BASE, write, page, header, footer, footer_en, LANGS, sitemap, TODAY = g["BASE"], g["write"], g["page"], g["header"], g["footer"], g["footer_en"], g["LANGS"], g["sitemap"], g["TODAY"]
     cid = data.get("channel", ""); handle = data.get("handle") or "@m365show"; yt = f"https://www.youtube.com/{handle}"
+    edition = g.get("edition")
     for s in streams:
-        s["slug"] = f'{s["id"].lower()}-{slugify(s["title"])}'.strip("-")[:72]
+        s["slug"] = stream_slug(s, edition.state.get("live_slugs") if edition else None)
+    if edition:
+        edition.state["live_slugs"] = {s["id"]: s["slug"] for s in streams}
     upcoming = sorted([s for s in streams if s.get("live_status") in ("is_upcoming", "is_live")], key=lambda s: s.get("start") or "")
     pastl = [s for s in streams if s.get("live_status") in ("was_live", "post_live")]
     arch = pastl or [s for s in streams if s not in upcoming]
