@@ -72,6 +72,39 @@ class Applied(unittest.TestCase):
         self.assertIn(f'<meta property="og:description" content="{d}">', h)
         self.assertIn(f'<meta name="twitter:description" content="{d}">', h)
 
+    def test_blog_description_ends_at_a_sentence_or_word_in_all_tags_and_search(self):
+        import site_search
+        url = G.BASE + BLOG + "description-length/"
+        lead = "Teams owners can add people outside the organization to a team and manage their access to files."
+        full = lead + " The guest must accept the invitation using the same account that the team owner invited."
+        doc = self.render(url, desc=full)
+        for tag in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            self.assertIn(f'<meta {tag} content="{lead}">', doc)
+        self.assertEqual(site_search.extract(url, doc, "en", "blog")["summary"], lead)
+        words = "Teams " * 24 + "Customer : " + "Configurer les applications dans le centre d’administration"
+        self.assertEqual(G.meta_desc(words), ("Teams " * 24) + "Customer…")
+        # A long run without spaces must not shrink to just the first product name.
+        japanese = "Teams " + "チャットの通知設定を確認する" * 16
+        self.assertGreater(len(G.meta_desc(japanese)), 100)
+        self.assertLessEqual(len(G.meta_desc(japanese)), 160)
+
+    def test_generic_podcast_greeting_cannot_become_the_entire_post_description(self):
+        greeting = "Willkommen zurück zum Podcast und zu unserem begleitenden Deep-Dive-Blog! "
+        topic = "Mit individuellen Teams-Richtlinien legen Sie fest, wer Besprechungen aufzeichnen darf."
+        intro = greeting + topic + " Diese Anleitung zeigt die Optionen für den Organisator und seine Gäste."
+        alternate = intro.replace("Teams-Richtlinien", "Teams-Einstellungen")
+        for raw, keyword in [(intro, "Teams-Richtlinien"), (alternate, "Teams-Einstellungen")]:
+            page = self.render(G.BASE + "/de" + BLOG + "greeting/", desc=raw)
+            desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', page).group(1))
+            self.assertIn(keyword, desc)
+            self.assertLessEqual(len(desc), 160)
+        longer = intro + " Darüber hinaus gibt es ein Beispiel."
+        self.assertEqual(G.meta_desc(longer, blog=True), intro.removeprefix(greeting))
+        self.assertEqual(G.meta_desc(intro, blog=True), intro.removeprefix(greeting))
+        self.assertIn("Teams-Richtlinien", G.meta_desc(greeting + topic + " Und mehr.", blog=True))
+        self.assertIn("Willkommen", G.meta_desc(longer))
+        self.assertEqual(G.meta_desc(greeting + "Teams für Gäste.", blog=True), greeting + "Teams für Gäste.")
+
     def test_visible_title_and_og_title_unchanged(self):
         k = next(iter(OV))
         h = self.render(G.BASE + k)

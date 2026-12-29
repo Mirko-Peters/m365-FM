@@ -333,14 +333,32 @@ def _load_seo_overrides():
 SEO_OVERRIDES = _load_seo_overrides()
 
 
-def meta_desc(s, n=160):
+def meta_desc(s, n=160, *, blog=False):
     """Beschreibung fuer meta/og/twitter: hoechstens n Zeichen, bevorzugt am Satzende, sonst an einer Wortgrenze."""
     s = re.sub(r"\s+", " ", strip_tags(s or "")).strip()
     if len(s) <= n: return s
+    floor = 70
+    if blog:
+        # A stock podcast welcome is shared by many posts. If there is enough
+        # text, start with the topic. Otherwise include part of the next sentence.
+        greeting = re.match(r"^[¡¿]*(?:welcome\b|willkommen\b|herzlich willkommen\b|bienvenid|bienvenue\b|"
+                            r"bem-vind|witamy\b|добро пожаловать\b|ласкаво просимо\b|selamat datang\b|"
+                            r"welkom\b|benvenut)[^?!]{0,132}?[.!?]\s+", s, re.I)
+        if greeting:
+            remaining = s[greeting.end():]
+            if len(remaining) >= n or (len(remaining) >= 100 and remaining.endswith((".", "!", "?", "…"))):
+                s = remaining
+                if len(s) <= n: return s
+            else:
+                floor = max(floor, greeting.end())
     cut = s[:n]
-    m = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind("。"))
-    if m >= 70: return cut[:m + 1].strip()
-    return cut[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–—-") + "…"
+    m = max(cut.rfind(end) for end in (". ", "! ", "? ", "؟ ", "。", "！", "？"))
+    if m >= floor: return cut[:m + 1].strip()
+    head = cut[: n - 1].rsplit(" ", 1)[0]
+    # In Japanese text a product name may be the only word followed by a space.
+    if len(head) < 70 and re.search(r"[ぁ-ヿ一-鿿]", cut):
+        head = cut[: n - 1]
+    return head.rstrip(" ,;:–—-،؛、，…") + "…"
 
 
 BRAND_ICONS = {
@@ -563,7 +581,8 @@ def page(lang, title, desc, canonical, body, alternates=None, jsonld=None, xdefa
         # A localized show page can point to the dubbed recording as its
         # canonical. It still needs its own browser title and registry key.
         title_text = _TITLES.choose(lang, _self, title_text, body)
-    desc = meta_desc(_ov["description"] if _ov else desc)   # T7: Beschreibung einheitlich begrenzt
+    desc = meta_desc(_ov["description"] if _ov else desc,
+                     blog=not _ov and "/community/u/" in canonical and "/blog/" in canonical)
     ogw, ogh = 1200, 630
     if canonical.endswith("404.html") or noindex:
         ogimg = f"{BASE}/assets/og-default.png"
