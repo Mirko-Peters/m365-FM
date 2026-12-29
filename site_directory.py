@@ -28,6 +28,31 @@ def _country_slug(value):
     return codes.get(key, key if re.fullmatch(r"[a-z]{2}", key) else _slug(value))
 
 
+_COUNTRIES = {
+    # Named aliases share a route. A firm's place in the feed must not choose
+    # the title or the parent breadcrumb of every topic in the country.
+    "de": {"en": "Germany", "de": "Deutschland", "es": "Alemania", "fr": "Allemagne",
+           "it": "Germania", "pt": "Alemanha", "nl": "Duitsland", "pl": "Niemcy", "id": "Jerman",
+           "ru": "Германия", "uk": "Німеччина", "ar": "ألمانيا", "he": "גרמניה", "ja": "ドイツ", "ko": "독일"},
+    "us": {"en": "United States", "de": "USA", "es": "Estados Unidos", "fr": "États-Unis",
+           "it": "Stati Uniti", "pt": "Estados Unidos", "nl": "Verenigde Staten", "pl": "Stany Zjednoczone",
+           "id": "Amerika Serikat", "ru": "США", "uk": "США", "ar": "الولايات المتحدة",
+           "he": "ארצות הברית", "ja": "米国", "ko": "미국"},
+    "gb": {"en": "United Kingdom", "de": "Vereinigtes Königreich", "es": "Reino Unido", "fr": "Royaume-Uni",
+           "it": "Regno Unito", "pt": "Reino Unido", "nl": "Verenigd Koninkrijk", "pl": "Wielka Brytania",
+           "id": "Britania Raya", "ru": "Великобритания", "uk": "Велика Британія", "ar": "المملكة المتحدة",
+           "he": "הממלכה המאוחדת", "ja": "英国", "ko": "영국"},
+}
+
+
+def _country_labels(code, items):
+    names = _COUNTRIES.get(code)
+    if names:
+        return {lang: names.get(lang, names["en"]) for lang in COMM_LANGS}
+    labels = sorted({str(item.get("country") or "").strip() for item in items} - {""})
+    return dict.fromkeys(COMM_LANGS, labels[0] if labels else code)
+
+
 def fetch_directory(api):
     """Liest nur öffentliche, paginierte Verzeichniseinträge für Seiteninhalt und SEO-Landingpages."""
     import site_fetch as SF
@@ -213,7 +238,7 @@ def build(g):
         _hm = MM.directory_hub_meta(lang, *(sum(i.get("type") == k for i in items) for k in ("expert", "company", "event"))) or (s["title"], s["intro"])   # en/de: Inhalt + Zahlen aus den Eintraegen
         write(f"{pfx2(lang)}directory/index.html", page(lang, _hm[0], _hm[1], canonical, body, alternates, hub_schema, xdefault=alternates.get("en") if alternates else None, og_type="website", extra_head=LCSS + DIR_CSS, noindex=not hub_indexable))
         if hub_indexable:
-            g["sitemap"].append((canonical, today, None))
+            g["sitemap"].append((canonical, today, alternates))
 
     groups, city_names = {}, {}
     for item in items:
@@ -239,11 +264,21 @@ def build(g):
             return (ENTS.get(slug) or {}).get("name") or slug
         return ""
 
-    country_groups = {key[1]: value for key, value in groups.items() if key[0] == "country"}
+    places = {key[1]: _country_labels(key[1], value) for key, value in groups.items() if key[0] == "country"}
     cities_by_country = {}
     for kind, country, slug in groups:
         if kind == "city":
             cities_by_country.setdefault(country, []).append((slug, label_of(kind, country, slug)))
+    # Each geographic page and its translations are one unit. Hash a public
+    # listing once, even when it contributes to thousands of topic pages.
+    edition = g.get("edition")
+    if edition:
+        from site_publish import fingerprint
+        previous = edition.old.get("directory_pages", {})
+        pages = edition.state["directory_pages"] = {}
+        labels_hash = fingerprint([BASE, COMM_LANGS, S])
+        rows = {id(item): fingerprint([item, [label_of("topic", "", topic)
+                                            for topic in (item.get("topics") or [])]]) for item in items}
     for (kind, country, slug), entries in groups.items():
         label = label_of(kind, country, slug)
         if kind == "country":
@@ -261,10 +296,20 @@ def build(g):
         parent_copy = intros.get(f"country:{country}", {})
         if not parent_copy.get("eligible"):
             parent_copy = {}
+        if edition:
+            owner = "directory:" + rel
+            pages[rel] = fingerprint([labels_hash, places[country], label, copy, parent_copy,
+                                      sorted(cities_by_country.get(country, [])) if kind == "city" else [],
+                                      [rows[id(item)] for item in entries]])
+            if (previous.get(rel) == pages[rel] and all(
+                    edition.old.get("outputs", {}).get(f"{pfx2(lang)}{rel}index.html", [None])[0] == owner
+                    for lang in COMM_LANGS)):
+                continue
+            edition.start(owner)
         localized = {}
         for lang in COMM_LANGS:
             s = S[lang]
-            place = entries[0].get("country") or country
+            place = places[country][lang]
             title = s["experts_in"].format(place=place) if kind == "country" else s["city_in"].format(city=label, country=place) if kind == "city" else s["topic_in"].format(topic=label, country=place)
             canonical = f"{BASE}{pfx(lang)}/{rel}"
             intro_en, detail_en = copy.get("intro", ""), copy.get("detail", "")
@@ -287,8 +332,7 @@ def build(g):
             if kind == "country":
                 crumb_rows.append((title, canonical))
             else:
-                country_items = country_groups.get(country) or entries
-                country_title = s["experts_in"].format(place=country_items[0].get("country") or country)
+                country_title = s["experts_in"].format(place=place)
                 crumb_rows.append((country_title, f"{BASE}{pfx(lang)}/directory/{country}/"))
                 crumb_rows.append((title, canonical))
             breadcrumb = _breadcrumb(crumb_rows)
@@ -312,3 +356,9 @@ def build(g):
             write(f"{pfx2(lang)}{rel}index.html", page(lang, _mt, _md, canonical, body, alts, structured, xdefault=alts.get("en") if alts else None, og_type="website", extra_head=LCSS + DIR_CSS, noindex=not own_indexable))
             if own_indexable:
                 g["sitemap"].append((canonical, today, None))
+    if edition:
+        # Retire every language of places which lost their last public entry.
+        # Missing fingerprints on older baselines force a complete first pass.
+        for rel in previous.keys() - pages.keys():
+            edition.start("directory:" + rel)
+        edition.start("directory")

@@ -104,11 +104,18 @@ def _wrap(entries):
             + "\n".join(entries) + "\n</urlset>")
 
 
-def build(sitemap, roots, base, langs, write, today):
+def build(sitemap, roots, base, langs, write, today, edition=None):
     """Schreibt die Bild-Sitemaps (write(name, text)) -> [(dateiname, lastmod, anzahl_urls)] fuer den Index; [] bei Notschalter."""
     if not enabled(): return []
     sitemap = list(sitemap)   # wird zweimal gelesen (collect, effective_lastmods)
-    groups = collect(sitemap, roots, base, langs)
+    selected = (row for row in sitemap if edition.is_rendered(row[0])) if edition and edition.fast else sitemap
+    groups = collect(selected, roots, base, langs)
+    if edition:
+        if edition.fast:
+            retained = {u for u, _, _ in sitemap if not edition.is_rendered(u)}
+            for lang, old in edition.old.get("images", {}).items():
+                groups.setdefault(lang, []).extend(row for row in old if row[0] in retained)
+        edition.state["images"] = groups
     eff = SMAP.effective_lastmods(sitemap, langs, today)   # dasselbe lastmod wie in den normalen Sitemaps (Hubs: juengster Inhalt)
     groups = {l: [(u, eff.get(u) or lm, imgs) for u, lm, imgs in g] for l, g in groups.items()}
     files = []

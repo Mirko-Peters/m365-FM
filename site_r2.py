@@ -11,7 +11,29 @@ from pathlib import Path
 _D = Path(__file__).parent / "data"
 _F = _D / "r2_map.json"
 MAP = json.loads(_F.read_text(encoding="utf-8")) if _F.exists() else {}
-_RX = re.compile("|".join(re.escape(u) for u in sorted(MAP, key=len, reverse=True))) if MAP else None
+
+
+def _literal_pattern(keys):
+    """Factor shared URL prefixes before compiling thousands of alternatives.
+
+    Only literals in the same bucket can match the same start, except short
+    keys, which come last. Preserve longest-match order within each bucket.
+    """
+    groups = {}
+    for key in sorted(keys, key=len, reverse=True):
+        groups.setdefault(key[:18], []).append(key)
+    alternatives = []
+    for group in groups.values():
+        if len(group) == 1:
+            alternatives.append(re.escape(group[0]))
+        else:
+            prefix = os.path.commonprefix(group)
+            suffixes = "|".join(re.escape(key[len(prefix):]) for key in group)
+            alternatives.append(re.escape(prefix) + "(?:" + suffixes + ")")
+    return "|".join(alternatives)
+
+
+_RX = re.compile(_literal_pattern(MAP)) if MAP else None
 
 
 def load_dead(f=_D / "r2_dead.json"):
@@ -44,7 +66,7 @@ _CAPTXT = r"((?:(?!</?fig(?:ure|caption)\b).)*?)"   # Bildunterschrift ohne eige
 def _rx_dead(urls):
     if not urls:
         return None
-    alt = "|".join(re.escape(u) for u in sorted(urls, key=len, reverse=True))
+    alt = _literal_pattern(urls)
     return {
         "any": re.compile(alt),
         "img": re.compile(r"<img\b[^>]*?\ssrc=(\\?[\"'])(?:" + alt + r")\1[^>]*>", re.I),

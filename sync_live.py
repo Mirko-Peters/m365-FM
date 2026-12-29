@@ -100,13 +100,30 @@ def ytdlp_streams(cid):
     return out
 
 
+def slugify(t):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", re.sub(r"[^\x00-\x7f]", "", t.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")))).strip("-")[:60]
+
+
+def stream_slug(stream, known=None):
+    previous = (known or {}).get(stream["id"]) or stream.get("slug")
+    if (previous and re.fullmatch(r"[a-z0-9_-]{1,72}", previous)
+            and previous.startswith(stream["id"].lower().lstrip("-") + "-")):
+        return previous
+    return f'{stream["id"].lower()}-{slugify(stream["title"])}'.strip("-")[:72]
+
+
+def existing(streams):
+    """Keep the original page address through YouTube title edits."""
+    return {s["id"]: dict(s, slug=stream_slug(s)) if s.get("title") else dict(s) for s in streams}
+
+
 def main():
     f = ROOT / "data" / "live.json"
     old = json.loads(f.read_text("utf-8")) if f.exists() else {}
     cid = channel_id(old.get("channel", ""))
     if not cid:
         sys.exit("Kein Kanal: data/live_config.json (handle) oder config.json (youtube_channel_url) eintragen")
-    streams = {s["id"]: s for s in old.get("streams", [])}
+    streams = existing(old.get("streams", []))
     try:
         for s in parse_rss(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")):
             streams.setdefault(s["id"], {}).update(s)

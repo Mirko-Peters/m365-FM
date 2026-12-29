@@ -19,6 +19,17 @@ exec(compile(ast.Module(body=[n for n in TREE.body if isinstance(n, ast.Function
 
 
 class HubOrderingTest(unittest.TestCase):
+    def test_batch_of_articles_does_not_hide_a_new_show(self):
+        day = "2026-12-28"
+        articles = [(day, "blog", str(i)) for i in range(40)]
+        imports = [(day, "feed", str(i)) for i in range(40)]
+        episode = (day, "podcast", '<a data-show="main">Folge</a>')
+        video = (day, "video", "Video")
+        cards = articles + imports + [episode, video]
+        result = NS["order_cards"](cards)
+        self.assertEqual(result[0:5:2], [articles[0], episode, video])
+        self.assertCountEqual(result, cards)
+
     def test_new_posts_and_nearest_events_share_first_page(self):
         posts = [(f"2026-12-{n:02}", "blog", f"post-{n}") for n in range(1, 25)]
         events = [(f"2027-01-{n:02}", "event", f"event-{n}") for n in range(31, 0, -1)]
@@ -115,6 +126,24 @@ class HubJsonTest(unittest.TestCase):
         self.assertEqual(len(env["MORE"]["de"]), 55)
         pages = list(env["more_pages"](env["MORE"]["de"], "https://www.m365.fm", "de/", version))
         self.assertEqual([len(p["cards"]) for _, p in pages], [55, 24, 24, 7])
+
+        # A translation bucket can iterate alphabetically. Equal editorial
+        # dates must still put the last created post on page one.
+        posts = [dict(p, published=1797800000, created=1797800000 + i) for i, p in enumerate(exports["posts"])]
+        fresh = dict(posts[0], title="New guide", slug="guide", created=1797900000)
+        exports["posts"] = posts + [fresh]
+        exports["feed"] = [dict(published=1797800000, id=i, name="Show", handle="m365fm", type="o", title=f"Episode {i}",
+                                url=f"https://www.spreaker.com/episode/test--{i}") for i in [31, 32, 33]]
+        feed = SimpleNamespace(public_items=lambda a: a, plat_of=lambda a: "Spreaker",
+                               path_of=lambda a: f'community/feed/{a["id"]}/')
+        with patch.dict("sys.modules", {"site_feed": feed, "site_library": SimpleNamespace(), "site_updates": SimpleNamespace(ALL=[])}):
+            page = env["hub"](None, "de", "https://www.m365.fm", "unused", [], lambda item: "",
+                              episode_langs={"31": "de", "32": "en"})
+        self.assertIn("New guide", page)
+        self.assertLess(page.index("New guide"), page.index("Post 47"))
+        self.assertIn("Episode 31", page)
+        self.assertNotIn("Episode 32", page)
+        self.assertNotIn("Episode 33", page)
 
 
 if __name__ == "__main__":

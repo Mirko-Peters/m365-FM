@@ -87,7 +87,7 @@ def hero_html(lang, slug, title, ep):
     return MED.hero_svg({"id": "blog-" + slug, "name": title, "type": "media"}, "Blog", T(lang, "Cover image: {t}", "Titelbild: {t}").replace("{t}", title))   # hero_svg bringt sein eigenes <figure> mit
 
 
-def translations(BASE, posts_by_slug, fixhtml):
+def translations(BASE, posts_by_slug, fixhtml, selected=False):
     """Sprachfassungen der frueheren Beitraege aus data/blog_i18n (translate_blog.assemble: nur vollstaendige, zum Original passende Fassungen).
     Jede Fassung ist ein Beitrag in der Zielsprache mit tr_of='en' und derselben URL-Struktur unter /<lang>/."""
     build, index = tr_config()
@@ -97,7 +97,8 @@ def translations(BASE, posts_by_slug, fixhtml):
     out = []
     for lang in build:
         import site_i18n_overrides as OVR
-        data = TB.load_lang(lang); n = 0   # Handtexte der Redaktion legt nur TB.assemble(..., lang) darueber (i18n_overrides); OVR liefert der Redaktion nur zu
+        data = TB.load_lang(lang, set(posts_by_slug)) if selected else TB.load_lang(lang)
+        n = 0
         for slug, p in posts_by_slug.items():
             OVR.note_blog(lang, slug, p["src"], data.get(slug))
             r = TB.assemble(p["src"], data.get(slug), lang)
@@ -119,8 +120,12 @@ def _rows(its):
     return json.loads(json.dumps(rows, ensure_ascii=False))
 
 
-def items(BASE):
+def items(BASE, slugs=None):
+    if slugs is not None and not slugs:
+        return []
     posts = [p for p in P.load("blog_posts") if p.get("title") and p.get("html")]
+    if slugs is not None and not any(p["slug"] in slugs for p in posts):
+        return []
     eslug = {e["slug"] for e in P.load("episodes") if e.get("published") not in (False, "False") and e.get("hidden") not in (True, "True")}
     eps_by_slug = {e["slug"]: e for e in P.load("episodes") if e["slug"] in eslug}
     bslug = {p["slug"] for p in posts}
@@ -142,6 +147,8 @@ def items(BASE):
 
     out = []
     for p in sorted(posts, key=lambda x: x.get("iso") or "", reverse=True):
+        if slugs is not None and p["slug"] not in slugs:
+            continue
         html = fix(P.san(p["html"]))
         EN_HTML[p["slug"]] = html; TITLES.setdefault(p["slug"], {})["en"] = p["title"]
         text = P.plain(html); _hero = ""
@@ -158,7 +165,7 @@ def items(BASE):
         _HERO_EP[p["slug"]] = _ep   # Folge des Titelbilds: die Sprachfassungen setzen Alt-Text und Folgentitel in ihrer Sprache
     TOP.save()
     by_slug = {x["slug"]: x for x in out}
-    out += translations(BASE, by_slug, fix)
+    out += translations(BASE, by_slug, fix, selected=slugs is not None) if by_slug else []
     for x in out:
         if x.get("tr_of"): TITLES.setdefault(x["slug"], {})[x["lang"]] = x["title"]
     for x in out: x.pop("src", None); x.pop("hero", None)

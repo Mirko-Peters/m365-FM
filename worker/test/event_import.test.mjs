@@ -1,3 +1,4 @@
+import { d1Write } from "./fixtures/d1-write.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -21,7 +22,7 @@ async function setup() {
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
   // wie D1: batch liefert je Anweisung ein Ergebnis ({ results, meta }); n.calls zaehlt die D1-Aufrufe (ein batch = ein Aufruf)
   const n = { calls: 0 }, reads = (sql) => /^\s*(SELECT|WITH)\b/i.test(sql);
-  const db = { prepare(sql) { let args = []; const exec = () => { if (reads(sql)) return { results: raw.prepare(sql).all(...args), meta: { changes: 0, last_row_id: 0 } }; const r = raw.prepare(sql).run(...args); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
+  const db = { prepare(sql) { let args = []; const exec = () => { if (reads(sql)) return { results: raw.prepare(sql).all(...args), meta: { changes: 0, last_row_id: 0 } }; return d1Write(raw, sql, args); };
     const o = { bind(...a) { args = a; return o; }, exec: async () => exec(), all: async () => { n.calls++; return { results: raw.prepare(sql).all(...args) }; }, first: async () => { n.calls++; return raw.prepare(sql).get(...args) ?? null; }, run: async () => { n.calls++; return exec(); } }; return o; }, async batch(s) { n.calls++; const out = []; for (const x of s) out.push(await x.exec()); return out; } };
   const calls = [];
   const pages = {};
@@ -117,6 +118,11 @@ test("Community Days: Probelauf schreibt nichts, Lauf legt herrenlose Events an,
   const again = await runCommunityDays(env, { ...opts, today: "2026-05-02" });
   assert.equal(again.created, 0); assert.equal(again.merged, 2); assert.equal(raw.prepare("SELECT COUNT(*) n FROM events").get().n, 2);
   assert.equal(raw.prepare("SELECT COUNT(*) n FROM merge_log").get().n, 0);   // derselbe Datensatz erneut gelesen ist keine Zusammenfuehrung
+  // Only the Hamburg event retires. Its publication trigger also changes meta.
+  accept(raw);
+  const past = await runCommunityDays(env, { ...opts, today: "2026-06-01" });
+  assert.equal(past.retired, 1);
+  assert.equal(raw.prepare("SELECT COUNT(*) n FROM events WHERE retired=1").get().n, 2);
   // robots verbietet die Seite -> nichts abgerufen
   const s2 = await setup(); s2.pages["https://communitydays.org/robots.txt"] = "User-agent: *\nDisallow: /"; s2.pages["https://communitydays.org/events"] = fx("communitydays_list.html");
   const r2 = await runCommunityDays(s2.env, { ...s2.opts, today: "2026-05-01" }); assert.equal(r2.found, 0); assert.ok(!s2.calls.some((c) => c.url.endsWith("/events")));

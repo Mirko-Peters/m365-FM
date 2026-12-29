@@ -1,4 +1,5 @@
 // Event <-> Event-Entitaet (Migration 0048, evententity.js): Namensvergleich, Vorschlaege per Cron, Zuordnung durch Veranstalter und Admin, oeffentlich nur bestaetigt.
+import { d1Write } from "./fixtures/d1-write.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -13,7 +14,7 @@ async function setup() {
   const raw = new DatabaseSync(":memory:"), dir = new URL("../migrations/", import.meta.url);
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
   const n = { calls: 0 }, reads = (sql) => /^\s*(SELECT|WITH)\b/i.test(sql);
-  const db = { prepare(sql) { let args = []; const exec = () => { if (reads(sql)) return { results: raw.prepare(sql).all(...args), meta: { changes: 0, last_row_id: 0 } }; const r = raw.prepare(sql).run(...args); return { results: [], meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; };
+  const db = { prepare(sql) { let args = []; const exec = () => { if (reads(sql)) return { results: raw.prepare(sql).all(...args), meta: { changes: 0, last_row_id: 0 } }; return d1Write(raw, sql, args); };
     const o = { bind(...a) { args = a; return o; }, exec: async () => exec(), all: async () => { n.calls++; return { results: raw.prepare(sql).all(...args) }; }, first: async () => { n.calls++; return raw.prepare(sql).get(...args) ?? null; }, run: async () => { n.calls++; return exec(); } }; return o; }, async batch(s) { n.calls++; const out = []; for (const x of s) out.push(await x.exec()); return out; } };
   raw.prepare("INSERT INTO meta(k,v) VALUES('entity_source','db')").run();   // Entitaeten nur aus der Datenbank
   const ent = (eid, data) => raw.prepare("INSERT INTO entity_rev(eid,data,summary,user_id,status,created) VALUES(?,?,?,0,'live',1)").run(eid, JSON.stringify(data), "t");

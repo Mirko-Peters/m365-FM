@@ -102,6 +102,32 @@ class ResolverTest(unittest.TestCase):
 
 
 class RenderTest(unittest.TestCase):
+    def test_release_links_depend_on_rendered_pages(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            docs, r2 = root / "docs", root / "r2out"
+            docs.mkdir()
+            path = "/de/community/u/mirko-p/blog/metadata/"
+            original = (f'<a href="{path}?x=2#q"><strong>Metadaten</strong></a>'
+                        f'<a href="https://elsewhere.test{path}">extern</a>'
+                        '<a href="#faq">FAQ</a>')
+            page = docs / "index.html"
+            page.write_text(original)
+            res = SL.Resolver.from_build(docs, r2)
+            self.assertEqual(len(SL.verify_tree([docs, r2], res)[1]), 1)
+            st = SL.Stats()
+            SL.fix_tree([docs, r2], res, st)
+            self.assertEqual(page.read_text(), "<strong>Metadaten</strong>" + original.split("</a>", 1)[1])
+            self.assertEqual(st.report()["deferred_articles"], {path: ["/"]})
+            self.assertEqual(st.report()["deferred_count"], 1)
+            self.assertEqual(SL.verify_tree([docs, r2], res)[1], [])
+            target = r2 / path.strip("/")
+            target.mkdir(parents=True)
+            (target / "index.html").write_text("ok")
+            page.write_text(original)
+            self.assertEqual(SL.fix_tree([docs, r2], SL.Resolver.from_build(docs, r2)), 0)
+            self.assertEqual(page.read_text(), original)
+
     def test_sample_article_and_tree(self):
         d = site({
             "docs/show/redirects.json": json.dumps({"/blog/post-a": "/community/u/mirko-p/blog/post-a/", "/teams-governance": "/show/episodes/teams-governance/"}),

@@ -12,6 +12,7 @@ workers_dev = false
 routes = [{ pattern = "dub.m365.fm/*", zone_name = "m365.fm" }, { pattern = "www.m365.fm/*", zone_name = "m365.fm" }, { pattern = "m365.fm/*", zone_name = "m365.fm" },
   # img.m365.fm/mediakit/*: die Mediadaten-PDFs und latest.json gibt es nur ueber das Formular (worker/src/mediakit.js, R2-Binding), nicht direkt aus dem Bucket (K14)
   { pattern = "img.m365.fm/pages/*", zone_name = "m365.fm" }, { pattern = "img.m365.fm/meta/*", zone_name = "m365.fm" }, { pattern = "img.m365.fm/mediakit/*", zone_name = "m365.fm" },
+  { pattern = "img.m365.fm/release-share/*", zone_name = "m365.fm" },
   { pattern = "partner.m365.fm", custom_domain = true, zone_name = "m365.fm" },
   # admin.m365.fm (Verwaltung) und profile.m365.fm (Konto und Profil): wie partner eigene Subdomains, noindex. Cloudflare legt die DNS-Eintraege "admin" und "profil"
   # selbst an; vorhandene Eintraege mit diesen Namen blockieren den Deploy (vorher im DNS loeschen).
@@ -36,6 +37,7 @@ PROFILE_REDIRECT = "0"
 # aber nur solange pages/r2-build.txt mit /r2-build.txt auf GitHub Pages uebereinstimmt - sonst automatisch GitHub Pages.
 # "0" = wie bisher (GitHub Pages zuerst, R2 nur fuer Seiten, die es nur dort gibt). Notschalter: hier auf "0" setzen und mergen.
 # Seit 16.11.2026 "1" (Wunsch Mirko): Spiegel und Bau-Kennung liefen im Bau 684 vollstaendig durch.
+CONTENT_RELEASES = "1"   # no pointer yet: use the weekly origin. Set to 0 for an emergency bypass.
 R2_PRIMARY = "1"
 # Vollumzug (Wunsch Mirko 15.12.2026 "alles umziehen", sitewrk/index.js r2All): "1" = alles ausser Bildern aus dem Bucket, ohne Bau-Kennung (r2-build.txt);
 # GitHub Pages nur noch fuer Bilder, /r2-build.txt und was im Bucket fehlt (404-Kette wie bisher). Wirkt nur zusammen mit R2_PRIMARY = "1".

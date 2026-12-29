@@ -46,8 +46,8 @@ class Naming(unittest.TestCase):
 
     def test_hashed_scripts_do_not_parse_own_plain_name(self):
         """Gegenpruefung 25.11.2026: attend.js leitete BASE aus /assets/attend.js im eigenen src ab; unter attend.<hash>.js wurde BASE die ganze
-        Skript-URL (Popup-Bild 404). Kein gehashtes Skript darf seinen ungehashten Namen als festes Muster suchen; attend.js: BASE fuer beide Namen."""
-        names = {"page", "a11y", "attend", "fx", "viz", "entity", "wiki"}
+        Skript-URL (Popup-Bild 404). Kein gehashtes Skript darf seinen ungehashten Namen als festes Muster suchen; attend.js kommt jetzt ohne Pfadbestimmung aus."""
+        names = {"page", "a11y", "attend", "search", "fx", "viz", "entity", "wiki"}
         for n in names:
             src = (ROOT / "assets" / f"{n}.js").read_text("utf-8")
             if "currentScript" not in src: continue
@@ -55,10 +55,9 @@ class Naming(unittest.TestCase):
                 rx = m.group(1)
                 if re.search(rf"\\/{re.escape(n)}\\\.js", rx): self.fail(f"{n}.js: Muster {rx} passt nur auf den ungehashten Namen")
         src = (ROOT / "assets" / "attend.js").read_text("utf-8")
-        line = next(l for l in src.splitlines() if "var BASE" in l)
-        rx = re.search(r"\.replace\(/(.+?)/i?, \"\"\)", line).group(1).replace("\\/", "/")
-        for u in ("https://www.m365.fm/assets/attend.cdd70231c0.js", "https://www.m365.fm/assets/attend.js", "https://www.m365.fm/assets/attend.js?v=2"):
-            self.assertEqual(re.sub(rx, "", u, flags=re.I), "https://www.m365.fm", u)
+        # Der Konferenzhinweis benötigt weder externes Popup-Bild noch eine Basis-URL.
+        self.assertNotIn("currentScript", src)
+        self.assertNotIn("var BASE", src)
 
     def test_no_plain_asset_name_is_immutable(self):
         """Kein ungehashter Name unter assets/ darf auf HASHED passen - sonst lieferte der Worker ihn ein Jahr unveraenderlich aus."""
@@ -131,6 +130,20 @@ class BuildOutput(unittest.TestCase):
         u = re.search(r'href="[^"]+(/assets/site\.[0-9a-f]{10}\.css)"', self.G.css_link()).group(1)
         a, b = (self.tmp / "docs" / u.lstrip("/")).read_bytes(), (self.tmp / "r2out" / u.lstrip("/")).read_bytes()
         self.assertEqual(a, b); self.assertEqual(u, "/assets/site." + hashlib.sha1(a).hexdigest()[:10] + ".css", "Name = Hash des Inhalts (wie vor dem 27.11.)")
+
+    def test_article_and_audio_styles_are_shared_by_the_versioned_site_sheet(self):
+        G = self.G
+        own = "<style>.sample{font-size:2rem}</style>"
+        body = "<main><h1>T</h1>" + "".join(G.component_styles()) + own + "</main><footer></footer>"
+        with patch.object(G, "SW_REG", []), patch.object(G, "OGLIST", []):
+            page = G.page("en", "Title", "Summary", G.BASE + "/x/", body, extra_head=G.LRN.LCSS)
+        self.assertIn(own, page)
+        for fragment in G.component_styles():
+            self.assertNotIn(fragment, page)
+            self.assertEqual(G._CSSF["css"].count(fragment.removeprefix("<style>").removesuffix("</style>")), 1)
+        self.assertNotIn("<style>" + G.FXCSS + "</style>", page)
+        self.assertIn(G.FXCSS, G._CSSF["css"])
+        self.assertNotIn("<style>", G._CSSF["css"])
 
     def test_preload_sources_before_jsonld(self):
         """Site-Worker (withPreload) liest den Kopf bis </head>, hoechstens 64 KiB; reicht der Kopf weiter (grosses JSON-LD), zaehlt das Gelesene.

@@ -113,7 +113,7 @@ def main(argv=None):
         base = base_listing(a.base, a.dir)
         if base is None:
             # kein Basiszweig vorhanden (z. B. flacher Checkout): das ist ein Fehler, sonst wuerde die Reihenfolge nie geprueft
-            errors.append(f"Basiszweig `{a.base}` nicht lesbar - Checkout mit fetch-depth: 0 und `git fetch origin main` noetig.")
+            errors.append(f"Basiszweig `{a.base}` nicht lesbar - den Vergleichsstand vor der Pruefung mit git fetch holen.")
         else:
             def base_text(n):
                 return git("show", f"{a.base}:{a.dir}/{n}").stdout

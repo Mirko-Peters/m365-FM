@@ -14,6 +14,7 @@ Worker) wird am Wortlaut verglichen. Was der Worker beim Speichern kuerzen wuerd
 Rangfolge beim Lesen: redaktioneller Text in data/entities.json / D1 (immer vorn) > diese Texte. Von Menschen bearbeitete Entitaeten
 (e["edited"] = D1-Fassung mit src human; seed/ai setzen es nicht) bekommen nie einen KI-Text. KI-Texte stehen zusaetzlich als KI-Entwurf in D1 (fill_entities.py push). Nur Lesen, keine Abhaengigkeit von site_*.py."""
 import hashlib, json, re
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -127,13 +128,26 @@ def effective_en(e, gen=None, fill=None):
     return src
 
 
-def stale_against(rec, src):
+@lru_cache(maxsize=8192)
+def _text_hash(value):
+    # All language variants compare against the same immutable English text.
+    # Mutable FAQ lists must always be checked against their current contents.
+    return src_hash(value)
+
+
+def stale_against(rec, src, fields=("desc", "long", "faq")):
     """Felder einer Uebersetzung (rec), deren englische Quelle (src = effective_en) sich seit dem Uebersetzen geaendert hat. Ohne sh (aeltere Eintraege) gilt
     nichts als veraltet; ein Feld ohne Quelle mehr gilt als veraltet."""
     sh = rec.get("sh") if isinstance(rec.get("sh"), dict) else None
     if not sh:
         return []
-    return [k for k in ("desc", "long", "faq") if rec.get(k) and k in sh and (k not in src or sh[k] != src_hash(src[k]))]
+    stale = []
+    for k in fields:
+        if not rec.get(k) or k not in sh:
+            continue
+        if k not in src or sh[k] != (_text_hash(src[k]) if isinstance(src[k], str) else src_hash(src[k])):
+            stale.append(k)
+    return stale
 
 
 def stale_fields(e, rec, gen=None, fill=None):
@@ -143,7 +157,7 @@ def stale_fields(e, rec, gen=None, fill=None):
 def _tr(e, lang, field):
     """Uebersetzung eines Felds, nur solange ihre englische Quelle aktuell ist (sonst '' - die Seite zeigt den englischen Text)."""
     r = _rec(e["id"], lang)
-    if not r.get(field) or field in stale_fields(e, r):
+    if not r.get(field) or (r.get("sh") and stale_against(r, effective_en(e), (field,))):
         return None
     return r[field]
 

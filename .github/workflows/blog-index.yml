@@ -1,9 +1,12 @@
 name: Blog-Index nach R2 (taeglich nach der Freigabe)
-# Der Seitenbau laeuft nur mittwochs (site.yml). Damit freigegebene Artikel nicht erst dann in den Index und danach in die Datenbank kommen,
-# schreibt dieser Lauf den Index nach jeder Freigabe in den Bucket (blog-index/index.json); der Worker-Cron importContentBlog (06:00 UTC) nimmt den
-# juengeren von diesem und dem Index des Seitenbaus. Die Seiten selbst entstehen weiter mit dem Seitenbau (hoechstens ~7 Tage statt ~14).
+# Freigegebene Pakete werden getrennt vom Wochenbau geprüft. Der Worker
+# übernimmt sie zum Fälligkeitstermin. Veröffentlichungen lösen den Teilbau aus.
 on:
+  push:
+    branches: [main]
+    paths: ["imports/blog/**"]
   workflow_run:
+    branches: [main]
     workflows: ["Blog-Queue freigeben (taeglich, Tagesbloecke)"]
     types: [completed]
   schedule:

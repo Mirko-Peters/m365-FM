@@ -32,6 +32,22 @@ def drop(h):
     return R2.drop_dead(h, DEAD, DEF)
 
 
+class PrefixGroups(unittest.TestCase):
+    def test_longest_literal_wins_even_with_short_keys_and_escaped_urls(self):
+        prefix = "https://example.test/a+b?"
+        keys = [prefix + "image.png", prefix + "image.png?w=10", prefix, "http",
+                "https://example.test/b(1)", "a", "a/" + "a" * 22, "a/" + "a" * 23]
+        text = ' '.join(reversed(keys)) + ' ' + prefix + "image.png?w=100"
+        expected = R2.re.compile("|".join(R2.re.escape(k) for k in sorted(keys, key=len, reverse=True)))
+        actual = R2.re.compile(R2._literal_pattern(keys))
+        self.assertEqual(expected.findall(text), actual.findall(text))
+
+    def test_all_current_cdn_keys_match_in_one_pass(self):
+        keys = list(R2.MAP)
+        if keys:
+            self.assertEqual(R2._RX.findall("\n".join(keys)), keys)
+
+
 class DropDead(unittest.TestCase):
     def test_img_in_p_removed_text_kept(self):
         h = f'<p>Vorher</p><p><img alt="Generated image" src="{D1}" style="display: block;"/></p><h2>Weiter</h2>'

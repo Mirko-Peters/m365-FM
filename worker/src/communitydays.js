@@ -198,7 +198,7 @@ export async function runCommunityDays(env, opts = {}) {
   if (opts.dry) return rep;
   for (const k of Object.keys(zero)) st[k] = (st[k] || 0) + rep[k];
   if (!rep.remaining) {   // Durchgang fertig: herrenlose Import-Events, deren Ende vorbei ist, als vergangen markieren (nie loeschen)
-    if (rep.found) rep.retired = Number((await db.prepare("UPDATE events SET retired=1 WHERE source='communitydays' AND unclaimed=1 AND retired=0 AND substr(CASE WHEN end<>'' THEN end ELSE start END,1,10)<?").bind(today).run()).meta?.changes || 0);
+    if (rep.found) rep.retired = (await db.prepare("UPDATE events SET retired=1 WHERE source='communitydays' AND unclaimed=1 AND retired=0 AND substr(CASE WHEN end<>'' THEN end ELSE start END,1,10)<? RETURNING id").bind(today).all()).results.length;
     st.done = true;
     await db.prepare("INSERT INTO meta(k,v) VALUES('communitydays_last',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(JSON.stringify({ at: Date.now(), day: st.day, found: rep.found, microsoft: rep.microsoft, skipped_non_ms: rep.skipped_non_ms, created: st.created, merged: st.merged, queued: st.queued, skipped: st.skipped, retired: rep.retired })).run();
   }

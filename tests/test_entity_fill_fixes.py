@@ -217,6 +217,23 @@ class SponsorAndClaim(Base):
 
 # ---------------- 326-3: KI-Text nach push weiter gekennzeichnet, Uebersetzung statt englischem KI-Text ----------------
 class AiAfterPush(Base):
+    def test_one_translation_field_does_not_hash_unrelated_text_or_cache_mutable_faq(self):
+        source = {"desc": "The original description.", "long": "A separate long article.",
+                  "faq": [{"q": "A question?", "a": "The original answer."}]}
+        row = dict(source, sh={k: FD.src_hash(v) for k, v in source.items()})
+        with mock.patch.object(FD, "_rec", return_value=row), mock.patch.object(FD, "effective_en", return_value=source):
+            with mock.patch.object(FD, "src_hash", wraps=FD.src_hash) as digest:
+                FD._text_hash.cache_clear()
+                for lang in ("de", "fr"):
+                    self.assertEqual(FD._tr({"id": "test"}, lang, "desc"), row["desc"])
+                digest.assert_called_once_with(source["desc"])
+            self.assertTrue(FD._tr({"id": "test"}, "de", "faq"))
+            source["faq"][0]["a"] = "New answer."
+            source["desc"] = "Changed."
+            self.assertIsNone(FD._tr({"id": "test"}, "fr", "desc"))
+            self.assertIsNone(FD._tr({"id": "test"}, "de", "faq"))
+            self.assertEqual(FD.stale_against(row, source), ["desc", "faq"])
+
     def test_pushed_ai_long_is_marked_and_translations_win(self):
         fr = {"long": "Contoso Hub est un produit.", "desc": "Contoso Hub est un service pour les documents.", "sh": {"long": FD.src_hash(LONG), "desc": FD.src_hash(GOOD["desc"])}}
         pushed = ent("hub", desc={"en": GOOD["desc"], "de": ""}, long={"en": LONG.replace(". ", ".  ")}, faq={"en": GOOD["faq"]}, dbrev=5)   # so steht er nach push in D1

@@ -83,7 +83,14 @@ export async function importContentBlog(env, now = () => Math.floor(Date.now() /
   // Ohne feste Obergrenze (Review #509): bis 18.11.2026 nur die ersten 500 Pakete des alphabetisch sortierten Index; ab Paket 501 (z. B. "using-…",
   // "windows-365-…") legte der Worker nie mehr etwas an. Unveraenderte bekannte Pakete kosten keine Abfrage, die Arbeit begrenzt BATCH.
   for (const p of items) {
-    if (res.created + res.updated >= BATCH) break;
+    if (res.created + res.updated >= BATCH) { res.more = true; break; }
+    // The nightly queue already contains tomorrow's releases. Never send
+    // future posts to public exports or update the current version early.
+    if (p.publish && Number(p.published) > now()) {
+      res.nextDue = Math.min(res.nextDue || Infinity, Number(p.published));
+      res.skipped++;
+      continue;
+    }
     const slug = String(p.slug || "").toLowerCase(), lang = String(p.lang || "");
     if (!SLUG.test(slug) || !LANG.test(lang) || !p.title || !p.html || /<\s*(script|iframe|style|form)/i.test(p.html) || !p.hash) { res.skipped++; continue; }
     const k = `${lang}/${slug}`, prev = known.get(k);

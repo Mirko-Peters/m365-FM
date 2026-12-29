@@ -205,7 +205,16 @@ def company_org(e):
 
 def people_of(oid):
     """Personen-Entitaeten, deren company auf diese Org zeigt (Gegenrichtung zu worksFor)."""
-    return sorted((x["id"] for x in ENTS.values() if x.get("type") == "person" and x.get("company") and (company_org(x) or {}).get("id") == oid), key=lambda i: ENTS[i]["name"].lower())
+    # Resolve each name once per list, in the same order as company_org().
+    # In particular, a shared alias belongs to the first matching organization.
+    by_name = {}
+    for org in ENTS.values():
+        if org.get("type") == "org":
+            for name in (org["id"], org["name"].lower(), *(a.lower() for a in org.get("aliases") or [])):
+                if name:
+                    by_name.setdefault(name, org["id"])
+    return sorted((x["id"] for x in ENTS.values() if x.get("type") == "person" and x.get("company")
+                   and by_name.get(str(x["company"]).strip().lower()) == oid), key=lambda i: ENTS[i]["name"].lower())
 
 
 KIND_MEMBERS = {}   # Branche/Job-Entitaet -> oeffentliche Community-Mitglieder [{handle, name, job}] (set_kinds)
@@ -437,13 +446,13 @@ def topic_index_langs(e):
     return r
 
 
-def ent_ld(BASE, e, lang, glossary_set=None, person_aka=None):
+def ent_ld(BASE, e, lang, glossary_set=None, person_aka=None, inverse=None):
     """Schema.org-Knoten einer Entitaet (sprachneutrale @id)."""
     person_aka = person_aka or {}
     t = e["type"]; i = e["id"]; d = FD.desc(e, lang)
     ref = lambda x: {"@id": eid_of(BASE, x)}
     rel = {}
-    _inv = inverse_index()
+    _inv = inverse_index() if inverse is None else inverse
     for p, to in e.get("rel", []):
         if to in ENTS:
             rel.setdefault(p, []).append(to)
@@ -747,6 +756,7 @@ def export_recs(recs):
 
 def build(g, wiki_links, experts_by_ent, ep_find):
     global BASE_
+    edition = g.get("edition")
     BASE_ = g["BASE"]
     posts_by_topic = g.get("posts_by_topic") or {}
     author_box = g.get("author_box")
@@ -790,7 +800,7 @@ def build(g, wiki_links, experts_by_ent, ep_find):
     write("entities.json", json.dumps({"version": 1, "generated": TODAY, "license": "CC BY 4.0, M365.FM community", "entities": export_recs(recs)}, ensure_ascii=False, indent=1))
     import site_learn as _SL   # T30: Repo-Fassung ohne D1 - Grundlage fuer den Abgleich im Worker (syncEntitiesFromSite)
     write("entities-src.json", json.dumps({"version": 1, "generated": TODAY, "entities": sorted(_SL.SRC_ENTS.values(), key=lambda e: e["id"])}, ensure_ascii=False))
-    entity_graph = [ent_ld(BASE, e, "en", gl_ids, person_aka) for e in recs]
+    entity_graph = [ent_ld(BASE, e, "en", gl_ids, person_aka, inv) for e in recs]
     if person_aka.get(MUSICGROUP_ID):
         entity_graph.append(musicgroup_ld(BASE))
     if any(e["type"] == "industry" for e in recs):
@@ -803,7 +813,10 @@ def build(g, wiki_links, experts_by_ent, ep_find):
 
     cfg_t = lambda lang: S[lang]
     _nf = MM.name_flags(recs)   # gleicher Name unter zwei Kennungen: Titel braucht die Kennung (site_meta_entities)
+    feeds = set()   # Only the English topic pages produce a feed. They are rendered first.
     for lang in COMM_LANGS:
+        if edition:
+            edition.start("entities")
         s = S[lang]; li = 1 if lang == "de" else 0
         _ui = lambda t, k: EN.wrap(lang, esc(t), lang != "en" and t == S["en"][k])   # Oberflaechentext ohne Uebersetzung (Rueckfall Englisch): lang="en" (A11Y-6), RTL in <bdi>
         stat = fetch_wiki(api, lang)
@@ -838,6 +851,10 @@ def build(g, wiki_links, experts_by_ent, ep_find):
 
         # Einzelseiten
         for e in recs:
+            if edition:
+                if not edition.needs("entity", e["id"]):
+                    continue
+                edition.start("entity:" + e["id"])
             u = f"{root}{e['id']}/"; d = FD.desc(e, lang)
             _en, _enh = EN.label(e, lang), EN.html_name(e, lang)   # Name der Seite in ihrer Sprache: Text (mit Merkmal englischer Rest) und HTML
             groups = {}
@@ -1054,7 +1071,11 @@ def build(g, wiki_links, experts_by_ent, ep_find):
             _qurl = lambda q: _epq.get(str(q.get("episode_id")), (None, None))
             qbox = SQ.block(e["id"], lang, _qurl) if e["type"] == "person" else ""   # Zitate der Person (Quotes sind an Personen-Entitaeten gebunden)
             wb = wiki_block(lang, e["id"], api, BASE, stat.get(e["id"]), wiki_links(lang))
+            guide_hub = g.get("guide_hubs", {}).get((lang, e["id"]), "")
             _arts = topic_posts(posts_by_topic, e["id"], lang)
+            if lang == "en" and (_arts or eps):
+                feeds.add(e["id"])
+            has_feed = e["id"] in feeds and bool(_arts or eps)
             artbox, arturls = articles_block(BASE, e, lang, _arts, lambda a, b_: T(lang, a, b_))
             # echtes Aenderungsdatum: Entitaet selbst (Hash), Community-Bearbeitung, juengster Artikel, juengste Folge, juengste Frage
             _mod = max([MOD.get(e["id"], TODAY), str(e.get("edited") or e.get("dbrev") or "")[:10], *[_iso(p.get("published")) for p in _arts[:1]], *[max((str(x.get("date", ""))[:10] for x in eps), default="")],
@@ -1068,7 +1089,7 @@ def build(g, wiki_links, experts_by_ent, ep_find):
             _sx = SOURCES.get(e["id"])   # belegte Quelle des Langtexts (data/entity_sources), zusaetzlich zu web/docs/wikipedia
             if _sx and _sx["url"] not in {u_ for _, u_ in _srl}: _srl = _srl + [(_sx["title"], _sx["url"])]
             srcbox = (f'<section class="en-src"><h2>{esc(T(lang, "Sources", "Quellen"))}</h2><ul>' + "".join(f'<li><a href="{esc(SPM.link_url(_spr, u_, "entity"))}" rel="{SPM.link_rel(_spr, u_, own=_spown and u_ == e.get("web"))}">{esc(t_)}</a>{LT.domain_note(u_)}</li>' for t_, u_ in _srl)
-                      + (f'<li><a href="{BASE}/entity/{e["id"]}/feed.xml" type="application/rss+xml">{esc(T(lang, "RSS feed: {name}", "RSS-Feed: {name}")).replace("{name}", _enh)}</a></li>' if (eps or _arts) else "")
+                      + (f'<li><a href="{BASE}/entity/{e["id"]}/feed.xml" type="application/rss+xml">{esc(T(lang, "RSS feed: {name}", "RSS-Feed: {name}")).replace("{name}", _enh)}</a></li>' if has_feed else "")
                       + (f'<li>{esc(T(lang, "M365.FM episodes on this topic", "M365.FM-Folgen zum Thema"))}: {len(eps)}</li>' if eps else "") + (f'<li>{esc(T(lang, "Articles on this topic", "Artikel zum Thema"))}: {len(_arts)}</li>' if _arts else "") + MEN.src_li(lang, e["id"]) + "</ul></section>") if (_src or eps or _arts or MEN.for_entity(e["id"])) else ""
             _dt = disclosure_of(e, lang)   # Transparenzhinweis (z. B. Arbeitgeber des Hosts), kein Sponsoring: keine rel=sponsored-Links
             _disc = f'<p class="en-disc" role="note" style="{SPM.NOTE_STYLE}">{esc(_dt)}</p>' if _dt else ""
@@ -1082,7 +1103,7 @@ def build(g, wiki_links, experts_by_ent, ep_find):
             _cra = list(reversed(ONT.ancestors(e["id"], ENTS)[:3]))   # Oberbegriffe von oben nach unten (part_of > broader > instance_of)
             _cr = [(EN.ename(ENTS[x], lang), f"{root}{x}/") for x in _cra]   # Name in der Sprache der Seite (sichtbar und BreadcrumbList gleich)
             _crh = [EN.html_name(ENTS[x], lang) for x in _cra]
-            b = shell(lang, f'<nav aria-label="breadcrumb"><a href="{root}">{_ui(s["entities"], "entities")}</a>' + "".join(f' › <a href="{cu}">{ch}</a>' for (cn, cu), ch in zip(_cr, _crh)) + f'</nav><h1>{_enh}</h1><button type="button" class="btn" data-topic-follow data-topic-kind="entity" data-topic-id="{esc(e["id"])}" data-topic-label="{esc(T(lang, "Follow", "Folgen"))}">🔔 {T(lang, "Follow", "Folgen")}</button>{SPM.note(lang, _spr, "entity")}{_disc}{_lead}<p class="mut">{esc(tlab(lang, e["type"]))}</p>{_defh}{_dnote}{oldbanner}{claim_html(e["id"], lang, e, api)}{FX.logo_html(lang, e)}{hero}{relsent}{longbox}{ft}{FX.sections(lang, e, root, ENTS)}{evl}{kpbox}{eb}{tline}{artbox}'
+            b = shell(lang, f'<nav aria-label="breadcrumb"><a href="{root}">{_ui(s["entities"], "entities")}</a>' + "".join(f' › <a href="{cu}">{ch}</a>' for (cn, cu), ch in zip(_cr, _crh)) + f'</nav><h1>{_enh}</h1><button type="button" class="btn" data-topic-follow data-topic-kind="entity" data-topic-id="{esc(e["id"])}" data-topic-label="{esc(T(lang, "Follow", "Folgen"))}">🔔 {T(lang, "Follow", "Folgen")}</button>{SPM.note(lang, _spr, "entity")}{_disc}{_lead}<p class="mut">{esc(tlab(lang, e["type"]))}</p>{_defh}{_dnote}{guide_hub}{oldbanner}{claim_html(e["id"], lang, e, api)}{FX.logo_html(lang, e)}{hero}{relsent}{longbox}{ft}{FX.sections(lang, e, root, ENTS)}{evl}{kpbox}{eb}{tline}{artbox}'
                           f'{qbox}{faqbox}{relmap}{relx}<div class="en-rel">{rb}</div>{gloss}{SU.block(lang, e["id"])}{wb}{("<h2>" + esc(s["experts"]) + "</h2>" + ehtml) if ehtml else ""}{srcbox}{updline}{edit}'
                           f'<script>window.M365E={{api:"{api}",lang:"{lang}",base:"{BASE}",s:{json.dumps({k: s[k] for k in ("edit_e",)}, ensure_ascii=False)}}};window.M365TopicConfig={{api:{json.dumps(api)},lang:{json.dumps(lang)}}};'
                           f'(function(){{var d=0,u="{BASE}{SA.path("entity.js")}";function go(){{if(d)return;d=1;var s=document.createElement("script");s.src=u;document.body.appendChild(s)}}'
@@ -1090,8 +1111,8 @@ def build(g, wiki_links, experts_by_ent, ep_find):
                           f'var o=new IntersectionObserver(function(x){{if(x.some(function(y){{return y.isIntersecting}})){{o.disconnect();go()}}}},{{rootMargin:"2500px 0px"}});o.observe(t)}})();</script><script defer src="{BASE}/assets/topic-follow.js"></script>')
             if _spr:   # T37 Sponsor: alle Links auf die Website des Sponsors als bezahlt kennzeichnen
                 b = SPM.mark(b, _spr, "entity")
-            node = ent_ld(BASE, e, lang, gl_ids, person_aka)
-            _qld = SQ.ld(BASE, e["id"], lang, _qurl) if e["type"] == "person" else []
+            node = ent_ld(BASE, e, lang, gl_ids, person_aka, inv)
+            _qld = SQ.ld(BASE, e["id"], lang, _qurl, ENTS) if e["type"] == "person" else []
             if arturls:
                 node["subjectOf"] = (node.get("subjectOf") or []) + [{"@id": x + "#post"} for x in arturls[:20]]   # Artikel ueber diese Entitaet (Gegenrichtung zu BlogPosting.about)
             if MEN.for_entity(e["id"]):   # Belege: Erwaehnungen in fremden Medien (z. B. Microsoft Tech Community)
@@ -1142,7 +1163,7 @@ def build(g, wiki_links, experts_by_ent, ep_find):
                 _items.sort(key=lambda t: -t[3])
                 write(f"entity/{e['id']}/feed.xml", '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>' + f"<title>{_x(e['name'])} – M365.FM</title><link>{u}</link><description>{_x(d[:300])}</description><language>en</language>"
                       + "".join(f"<item><title>{_x(t)}</title><link>{lnk}</link><guid>{lnk}</guid><pubDate>{_fd(ts)}</pubDate><category>{k}</category><description>{_x(sm[:400])}</description></item>" for k, t, lnk, ts, sm in _items[:40]) + "</channel></rss>")
-            _fhead = f'<link rel="alternate" type="application/rss+xml" title="{esc(e["name"])} – M365.FM" href="{_feedu}">' if (_arts or eps) else ""
+            _fhead = f'<link rel="alternate" type="application/rss+xml" title="{esc(e["name"])} – M365.FM" href="{_feedu}">' if has_feed else ""
             _w = g.get("write_r2") or write   # Entitaetsseiten ALLER Sprachen liegen im R2-Bucket, nicht in GitHub Pages (Site-Worker liefert sie unter derselben Adresse). Englisch (~114 MB) seit 9.11.2026: docs/ lag mit 982 MB ueber der Grenze von 980 MB, jeder Seitenbau brach ab; de seit #310, die anderen 13 Sprachen von Anfang an
             ld = ld + _qld   # Quotation-Knoten der Person
             ld = ld + IG.image_ld(BASE, "entity", e["id"], lang, u, title=e["name"])   # Urheber, Credit und Lizenz der Kopf- und Infografik-Bilder (nur mit Freigabe)

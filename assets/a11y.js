@@ -19,8 +19,12 @@
   function build() {
     var b = h("button", { type: "button", class: "a11yb", "aria-label": T.a11y, "aria-expanded": "false", "aria-controls": "a11yp", title: T.a11y, text: "♿" });
     var p = null;
-    var fs = document.querySelector(".fshare");
-    if (fs) { b.classList.add("inbar"); fs.appendChild(b); } else document.body.appendChild(b);
+    var fs = document.querySelector(".fshare:not(.inline-share)");
+    var slot = document.getElementById("a11y-slot");
+    if (slot) {
+      b.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1" fill="currentColor"/><path d="m6.8 10 5.2 1 5.2-1M12 11v3m-2.8 4 2.8-4 2.8 4"/></svg>';
+      slot.appendChild(b);
+    } else if (fs) { b.classList.add("inbar"); fs.appendChild(b); } else document.body.appendChild(b);
     b.addEventListener("click", function () { if (!p) p = panel(b, fs); show(p, b, p.hidden); });
     // T29: Panel im Leerlauf vorbauen (nicht beim Laden, nicht erst beim Klick - beides kostet eine Interaktion)
     (window.requestIdleCallback || function (f) { return setTimeout(f, 1500); })(function () { if (!p) p = panel(b, fs); }, { timeout: 4000 });

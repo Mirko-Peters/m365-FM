@@ -3,10 +3,11 @@
 Google Search Console (Dienstkonto), YouTube Analytics + Data API (OAuth des Kanals m365 Show), Bing Webmaster API.
 
 Ausgabe in einen Ordner (Standard reports/analytics/), je Quelle eine JSON-Datei plus summary.md:
-  gsc.json      28 Tage: Summen und Vorperiode, Tagesreihe 90 Tage, Top-Suchanfragen, Top-Seiten, Laender, Geraete,
+  gsc.json      28 Tage: Summen und Vorperiode, Tagesreihe 180 Tage, Top-Suchanfragen, Top-Seiten, Laender, Geraete,
                 Quick-Wins (Position 4–20 mit vielen Impressionen) und CTR-Luecken (Position <= 5, CTR unter Erwartung)
   youtube.json  28 Tage: Kanal-Summen und Vorperiode, Tagesreihe, Top-Videos (mit Titel), Traffic-Quellen, Laender, Suchbegriffe auf YouTube
-  bing.json     Bing Webmaster: Klicks/Impressionen 28 Tage, Wochenreihe, Top-Suchanfragen, Top-Seiten
+  bing.json     Bing Webmaster: Klicks/Impressionen 28 Tage, Tagesreihe bis 180 Tage, Wochenreihe, Top-Suchanfragen, Top-Seiten
+  organic.md    organische Klicks, KI-Impressionen, Zitate und separate Anzeigen für Aufrufe und Freigabezeiten
 Fehlt ein Zugang, steht in der Datei {"status": "..."} und die anderen Quellen laufen weiter.
 Umgebung: GSC_SERVICE_ACCOUNT_JSON, GSC_SITE (Standard sc-domain:m365.fm), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, BING_WEBMASTER_API_KEY.
 Die Werte sind Arbeitsdaten fuer die Routinen (Workflow team-analytics.yml legt sie als Artefakt "team-analytics" ab), keine Seiteninhalte."""
@@ -76,7 +77,7 @@ def gsc(site=None):
             return {"clicks": int(c), "impressions": int(i), "ctr": round(c / i * 100, 2) if i else 0}
 
         cur, prev = q(START, END, ["date"]), q(PREV_START, PREV_END, ["date"])
-        series = q(END - dt.timedelta(days=89), END, ["date"])
+        series = q(END - dt.timedelta(days=179), END, ["date"])
         row = lambda r, k: {k: r["keys"][0], "clicks": int(r.get("clicks", 0)), "impressions": int(r.get("impressions", 0)),
                             "ctr": round(r.get("ctr", 0) * 100, 2), "position": round(r.get("position", 0), 1)}
         queries = [row(r, "query") for r in q(START, END, ["query"], 1000)]
@@ -84,6 +85,17 @@ def gsc(site=None):
             pages = [row(r, "page") for r in q(START, END, ["page"], 500)]
         except Exception:   # noqa: BLE001
             pages = []
+        targets = {}
+        if site == "sc-domain:m365.fm" or site.rstrip("/") in ("https://www.m365.fm", "https://m365.fm"):
+            from tools.content_metrics import focus, focus_filter
+            def targeted(start, end):
+                group = {"filters": [{"dimension": "page", "operator": "includingRegex", "expression": focus_filter()}]}
+                return focus(row(r, "page") for r in q(start, end, ["page"], 500, dimensionFilterGroups=[group]))
+            try:
+                targets = {"start": START.isoformat(), "previous_start": PREV_START.isoformat(),
+                           "current": targeted(START, END), "previous": targeted(PREV_START, PREV_END)}
+            except Exception:
+                pass  # The supplementary breakdown must not hide an otherwise valid export.
         quick = sorted([x for x in queries if 4 <= x["position"] <= 20 and x["impressions"] >= 100], key=lambda x: -x["impressions"])[:50]
         expect = {1: 25, 2: 15, 3: 10, 4: 7, 5: 5}
         ctr_gap = sorted([x for x in queries if x["position"] <= 5 and x["impressions"] >= 300 and x["ctr"] < expect.get(max(1, round(x["position"])), 5) / 2],
@@ -91,7 +103,7 @@ def gsc(site=None):
         return {"status": "ok", "site": site, "period": {"from": START.isoformat(), "to": END.isoformat()},
                 "totals": tot(cur), "previous": {**tot(prev), "from": PREV_START.isoformat(), "to": PREV_END.isoformat()},
                 "daily": [[r["keys"][0], int(r.get("clicks", 0)), int(r.get("impressions", 0))] for r in series],
-                "queries": queries[:300], "pages": pages[:200],
+                "queries": queries[:300], "pages": pages[:200], "focus": targets,
                 "countries": [row(r, "country") for r in q(START, END, ["country"], 30)],
                 "devices": [row(r, "device") for r in q(START, END, ["device"], 5)],
                 "quick_wins": quick, "ctr_gaps": ctr_gap}
@@ -171,26 +183,35 @@ def bing(site_url="https://m365.fm/"):
     try:
         q = lambda m: get_json(base + m + "?" + urllib.parse.urlencode({"siteUrl": site_url, "apikey": key})).get("d") or []
         rows = sorted((day(r.get("Date")), int(r.get("Clicks") or 0), int(r.get("Impressions") or 0)) for r in q("GetRankAndTrafficStats") if day(r.get("Date")))
-        since = TODAY - dt.timedelta(days=28)
+        since = START
         wk = {}
         for d, c, i in rows:
             if d >= TODAY - dt.timedelta(days=7 * 13):
                 k = (d - dt.timedelta(days=d.weekday())).isoformat(); a = wk.setdefault(k, [0, 0]); a[0] += c; a[1] += i
 
-        def agg(method, key_name):
+        def agg(method, key_name, start=START, end=END):
             a = {}
-            for r in q(method):
+            for r in (page_rows if method == "GetPageStats" else q(method)):
                 d = day(r.get("Date"))
-                if d and d >= since:
-                    x = a.setdefault(r.get(key_name, ""), [0, 0, 0.0, 0]); x[0] += int(r.get("Clicks") or 0); x[1] += int(r.get("Impressions") or 0)
+                if d and start <= d <= end:
+                    key_field = (r.get("Page") or r.get("Url") or r.get("Query")) if key_name == "Page" else r.get(key_name)
+                    x = a.setdefault(key_field, [0, 0, 0.0, 0]); x[0] += int(r.get("Clicks") or 0); x[1] += int(r.get("Impressions") or 0)
                     x[2] += float(r.get("AvgImpressionPosition") or 0); x[3] += 1
             return [{key_name.lower(): k, "clicks": v[0], "impressions": v[1], "position": round(v[2] / v[3], 1) if v[3] else None}
                     for k, v in sorted(a.items(), key=lambda kv: -kv[1][1]) if k]
 
-        return {"status": "ok", "site": site_url, "period": {"from": since.isoformat(), "to": TODAY.isoformat()},
-                "totals": {"clicks": sum(r[1] for r in rows if r[0] >= since), "impressions": sum(r[2] for r in rows if r[0] >= since)},
+        from tools.content_metrics import focus
+        page_rows = q("GetPageStats")
+        pages = agg("GetPageStats", "Page")
+        targets = {"start": START.isoformat(), "previous_start": PREV_START.isoformat(),
+                   "current": focus(pages), "previous": focus(agg("GetPageStats", "Page", PREV_START, PREV_END))}
+        return {"status": "ok", "site": site_url, "period": {"from": since.isoformat(), "to": END.isoformat()},
+                "totals": {"clicks": sum(r[1] for r in rows if since <= r[0] <= END),
+                           "impressions": sum(r[2] for r in rows if since <= r[0] <= END)},
                 "weekly": [[k, v[0], v[1]] for k, v in sorted(wk.items())],
-                "queries": agg("GetQueryStats", "Query")[:300], "pages": agg("GetPageStats", "Query")[:200],
+                "daily": [[d.isoformat(), c, i] for d, c, i in rows if END - dt.timedelta(days=179) <= d <= END],
+                "queries": agg("GetQueryStats", "Query")[:300],
+                "pages": [dict(row, query=row["page"]) for row in pages[:200]], "focus": targets,
                 "note": "AI Performance (Copilot-Zitate) hat keine API: data/stats/ai_performance.json (monatlich per Workflow ai-stats.yml)."}
     except Exception as e:   # noqa: BLE001
         return {"status": f"Abruf fehlgeschlagen ({err(e)})"}
@@ -281,6 +302,11 @@ def main():
         (out / f"bing_{name}.json").write_text(json.dumps({**meta, **data}, ensure_ascii=False, indent=1), "utf-8")
         print("bing_" + name, data.get("status"))
     (out / "summary.md").write_text(summary(g, y, b) + "\n" + summary_extra(gx, bx), "utf-8")
+    from tools.content_metrics import report, load, AI_FILE
+    launch = os.environ.get("CONTENT_LAUNCH") or ""
+    timings = load(out / "latencies.json") if (out / "latencies.json").is_file() else []
+    (out / "organic.md").write_text(report(g, b, load(AI_FILE), dt.date.fromisoformat(launch) if launch else None,
+                                          latencies=timings), "utf-8")
 
 
 if __name__ == "__main__":

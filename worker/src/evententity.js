@@ -57,8 +57,8 @@ export function matchEntity(title, ents) {
 // 2) Events ohne Entscheidung: Namensvergleich mit den Event-Entitaeten -> entity_state='suggested' (nur eindeutige Treffer). Ein Lauf ohne neue Events/Entitaeten kostet zwei Abfragen.
 export async function suggestEventEntities(env) {
   const db = env.DB, out = { adopted: 0, scanned: 0, suggested: 0 };
-  const a = await db.prepare("UPDATE events SET entity=(SELECT m.entity FROM events m WHERE m.merged_into=events.id AND m.entity_state='confirmed' AND m.entity<>'' ORDER BY m.id LIMIT 1),entity_state='confirmed' WHERE merged_into=0 AND entity_state IN ('','suggested','proposed') AND EXISTS (SELECT 1 FROM events m WHERE m.merged_into=events.id AND m.entity_state='confirmed' AND m.entity<>'')").run();
-  out.adopted = Number(a.meta?.changes || 0);
+  const a = await db.prepare("UPDATE events SET entity=(SELECT m.entity FROM events m WHERE m.merged_into=events.id AND m.entity_state='confirmed' AND m.entity<>'' ORDER BY m.id LIMIT 1),entity_state='confirmed' WHERE merged_into=0 AND entity_state IN ('','suggested','proposed') AND EXISTS (SELECT 1 FROM events m WHERE m.merged_into=events.id AND m.entity_state='confirmed' AND m.entity<>'') RETURNING id").all();
+  out.adopted = a.results.length;
   const [ev, en] = await db.batch([
     db.prepare("SELECT COUNT(*) n, COALESCE(MAX(id),0) m, COALESCE(MAX(updated),0) u FROM events WHERE entity_state='' AND merged_into=0"),
     db.prepare("SELECT COUNT(*) n, COALESCE(MAX(id),0) m FROM entity_rev WHERE status='live' AND json_extract(data,'$.type')='event'"),
@@ -101,8 +101,8 @@ export async function handleEventEntity(env, request, url, path, user, J) {
     if (ev.entity_state === "confirmed" && !g.ok) return J({ error: "confirmed" }, 409);   // eine bestaetigte Zuordnung aendert nur ein Admin
     if (want && !(await eventEntities(env)).some((e) => e.id === want)) return J({ error: "bad_entity" }, 400);   // nur Event-Entitaeten
     const entity = want, state = want ? (g.ok ? "confirmed" : "proposed") : "none";
-    const r = await db.prepare("UPDATE events SET entity=?,entity_state=? WHERE id=? AND merged_into=0 AND entity=? AND entity_state=?").bind(entity, state, ev.id, ev.entity, ev.entity_state).run();
-    if (Number(r.meta?.changes || 0) !== 1) return J({ error: "changed" }, 409);
+    const r = await db.prepare("UPDATE events SET entity=?,entity_state=? WHERE id=? AND merged_into=0 AND entity=? AND entity_state=? RETURNING id").bind(entity, state, ev.id, ev.entity, ev.entity_state).first();
+    if (!r) return J({ error: "changed" }, 409);
     if (g.ok) await logEdit(db, g.actor, "review.approve", "event_entity", ev.id, { reason: entity ? "Event-Entität gesetzt (Event-Formular)" : "Event-Entität entfernt (Event-Formular)", before: { entity: ev.entity, state: ev.entity_state }, after: { entity, state, handle: ev.handle } });
     return J({ ok: true, entity, state });
   }
@@ -139,8 +139,8 @@ export async function handleEventEntity(env, request, url, path, user, J) {
     } else if (act === "clear") { entity = ""; state = "none"; }
     else return J({ error: "bad_action" }, 400);
     if (state === "confirmed" && !names.has(entity)) return J({ error: "bad_entity" }, 400);
-    const r = await db.prepare("UPDATE events SET entity=?,entity_state=? WHERE id=? AND merged_into=0 AND entity=? AND entity_state=?").bind(entity, state, ev.id, ev.entity, ev.entity_state).run();
-    if (Number(r.meta?.changes || 0) !== 1) return J({ error: "changed" }, 409);
+    const r = await db.prepare("UPDATE events SET entity=?,entity_state=? WHERE id=? AND merged_into=0 AND entity=? AND entity_state=? RETURNING id").bind(entity, state, ev.id, ev.entity, ev.entity_state).first();
+    if (!r) return J({ error: "changed" }, 409);
     await logEdit(db, g.actor, down ? "review.reject" : "review.approve", "event_entity", ev.id, { reason: { confirm: "Event-Entität bestätigt", set: "Event-Entität gesetzt", reject: "Event-Entität abgelehnt", clear: "Event-Entität entfernt" }[act], before: { entity: ev.entity, state: ev.entity_state }, after: { entity, state, handle: ev.handle, title: ev.title } });
     return J({ ok: true, entity, state });
   }
