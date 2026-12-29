@@ -268,6 +268,16 @@ def write_wk_js(write, lang, links):
     write(f"assets/wk-{lang}.js", c)   # ungehashter Name: wiki_block verweist darauf (s. dort)
 
 
+_HUB_CARD = re.compile(r'<a class="ln-card" href="([^"]+)"><b>(.*?)</b>', re.S)
+
+
+def hub_ld(url, name, desc, lang, body):
+    """CollectionPage mit ItemList der Karten des Lern-Hubs (SEO-Audit 29.12.2026, Befund 4: /learn/ hatte kein JSON-LD). Eintraege = die Karten "ln-card" der Seite, in ihrer Reihenfolge."""
+    items = [(u, html.unescape(re.sub(r"<[^>]+>", "", n)).strip()) for u, n in _HUB_CARD.findall(body)]
+    return [{"@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page", "name": name, "url": url, "description": desc, "inLanguage": lang,
+             "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u} for i, (u, n) in enumerate(items)]}}]
+
+
 def build_learn(ctx):
     """ctx: dict mit write, page, header, footer, footer_en, BASE, LANGS, active, by_lang, catidx, articles, url_of,
     cat_name, ORDER, strip_tags, anchor_title, parse_desc, sitemap, TODAY."""
@@ -399,7 +409,8 @@ def build_learn(ctx):
         import site_pillars as PIL   # Lernpfad Manufacturing Excellence (nur de)
         import site_courses as CRS   # Video-Vorbereitungskurse mit Zertifikat (en, de)
         b = shell(lang, f'<h1>{esc(t["learn"])}</h1><p class="mut">{esc(t["learn_intro"])}</p><h2>{esc(t["paths"])}</h2><div class="ln-grid">{PIL.hub_card(lang, BASE)}{pl}</div>{CRS.hub_html(lang, BASE)}<div class="ln-grid">{cards}</div>')
-        write(f"{lang}/learn/index.html", page(lang, *MM.learn_meta(lang), hu, b, None, None, og_type="website", extra_head=LCSS))
+        _lm = MM.learn_meta(lang)
+        write(f"{lang}/learn/index.html", page(lang, *_lm, hu, b, None, hub_ld(hu, t["learn"], _lm[1], LANGS[lang][1], b), og_type="website", extra_head=LCSS))
         sitemap.append((hu, TODAY, None))
     # Englischer Lern-Hub /learn/ (Menuepunkt "Learn" wie in allen Sprachen, Mirko 6.11.2026): Glossar, Entitaeten, Mitglieder, Firmen, Events.
     # Lernpfade und Trainer entstehen aus den Folgen der Dub-Sprachen und gibt es auf Englisch (noch) nicht.
@@ -413,7 +424,8 @@ def build_learn(ctx):
     import site_pillars as PIL   # Lernpfad Manufacturing Excellence (Pillar-Kompendien)
     import site_courses as CRS   # Video-Vorbereitungskurse mit Zertifikat
     b = shell("en", f'<h1>{esc(t["learn"])}</h1><p class="mut">{esc(_li)}</p>{PIL.hub_html("en", BASE)}{CRS.hub_html("en", BASE)}<div class="ln-grid">{cards}</div>')
-    write("learn/index.html", page("en", *MM.learn_en_meta(), hu, b, None, None, og_type="website", extra_head=LCSS))
+    _lm = MM.learn_en_meta()
+    write("learn/index.html", page("en", *_lm, hu, b, None, hub_ld(hu, t["learn"], _lm[1], "en", b), og_type="website", extra_head=LCSS))
     sitemap.append((hu, TODAY, None))
 
 

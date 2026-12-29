@@ -16,7 +16,7 @@ CATEGORIES = ("headset", "speaker", "mic", "camera", "rooms", "board", "pc", "th
 T = {
     "en": dict(
         title="Hardware Sponsorship & Product Reviews for Microsoft 365 | M365.FM",
-        desc="Send your Microsoft 365-ready hardware for an independent review on M365.FM. Optional: a giveaway with full tracking and participant data, plus a sponsored video and podcast episode.",
+        desc="Send Microsoft 365-ready hardware to M365.FM for an independent review: free test, fact check by the maker, optional giveaway and sponsored video or episode.",
         kicker="Hardware sponsorship", h1="Put your hardware in front of Microsoft 365 professionals",
         lede="Send us devices that work with Microsoft Teams, Copilot and Microsoft 365. We test them honestly and publish the review for free. If you want more reach, we turn the test into a giveaway that brings you real leads.",
         reach="Current reach figures with source and period are in our", reach_l="media kit",
@@ -65,7 +65,7 @@ T = {
         crumb="Hardware",
         # Bewertungsbogen
         t_title="How We Test Microsoft 365 Hardware: Our Scorecard | M365.FM",
-        t_desc="How M365.FM tests Microsoft 365 hardware: fixed scorecard with weighted criteria, real-use testing, independence rules and labels for sponsored content and test devices.",
+        t_desc="How M365.FM tests Microsoft 365 hardware: weighted scorecard, real-use testing, independence rules and labels for sponsored content and test devices.",
         t_kicker="Hardware sponsorship", t_h1="How we test Microsoft 365 hardware",
         t_lede="Every device is rated with the same scorecard, whether the manufacturer sent it for free or sponsors a video. Here is what we look at.",
         t_score_h="The scorecard", t_score_p="Each criterion is rated from 1 to 5. The overall score is the weighted average.",
@@ -86,7 +86,7 @@ T = {
     ),
     "de": dict(
         title="Hardware-Sponsoring & Produkttests für Microsoft 365 | M365.FM",
-        desc="Schick deine Microsoft-365-taugliche Hardware zum unabhängigen Test an M365.FM. Optional: Gewinnspiel mit vollem Tracking und Teilnehmerdaten, dazu gesponsertes Video und Podcast-Folge.",
+        desc="Schick Microsoft-365-taugliche Hardware zum unabhängigen Test an M365.FM: kostenloser Test, Faktencheck durch den Hersteller, optional Gewinnspiel.",
         kicker="Hardware-Sponsoring", h1="Bring deine Hardware vor Microsoft-365-Profis",
         lede="Schick uns Geräte, die mit Microsoft Teams, Copilot und Microsoft 365 funktionieren. Wir testen sie ehrlich und veröffentlichen den Test kostenlos. Wenn du mehr Reichweite willst, machen wir aus dem Test ein Gewinnspiel, das dir echte Leads bringt.",
         reach="Aktuelle Reichweite mit Quelle und Zeitraum steht in unseren", reach_l="Mediadaten",
@@ -134,7 +134,7 @@ T = {
         also="Auch interessant", sponsor="Sponsoring-Pakete", mediakit="Mediadaten",
         crumb="Hardware",
         t_title="So testen wir Microsoft-365-Hardware: unser Bewertungsbogen | M365.FM",
-        t_desc="So testet M365.FM Microsoft-365-Hardware: fester Bewertungsbogen mit gewichteten Kriterien, Test im echten Einsatz, Unabhängigkeitsregeln und Kennzeichnung von gesponserten Inhalten und Testgeräten.",
+        t_desc="So testet M365.FM Microsoft-365-Hardware: gewichteter Bewertungsbogen, Test im echten Einsatz, Unabhängigkeitsregeln und Kennzeichnung gesponserter Inhalte.",
         t_kicker="Hardware-Sponsoring", t_h1="So testen wir Microsoft-365-Hardware",
         t_lede="Jedes Gerät wird mit demselben Bewertungsbogen bewertet, egal ob der Hersteller es kostenlos geschickt hat oder ein Video sponsert. Hier steht, worauf wir achten.",
         t_score_h="Der Bewertungsbogen", t_score_p="Jedes Kriterium wird von 1 bis 5 bewertet. Die Gesamtnote ist der gewichtete Durchschnitt.",

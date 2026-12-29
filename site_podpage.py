@@ -20,7 +20,7 @@ import site_meta_podcast as MP   # suchintent-freundliche <title>/meta descripti
 import site_index_rule as IR   # Index-Regel "ab 2500 Zeichen eigener Text" (13.11.2026)
 import site_spreaker_img as SPI   # kleine Spreaker-Cover-Varianten fuer sichtbare <img> (Ladezeit)
 from site_episode_urls import episode_url, sid_owners   # kanonische Folgen-Adresse (eine Quelle); eine Spreaker-ID je Seite
-import gzip, json, re, unicodedata, html as _h
+import gzip, json, os, re, unicodedata, html as _h
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
@@ -248,6 +248,40 @@ def episode_noindex(e, nrec, has_full, rewritten, text_parts):
     englische Text der Seite (text_parts: Teaser, Kernpunkte, Show Notes, FAQ, Transkript im HTML) hat >= 2500 Zeichen. Alle anderen Folgen sind index (hier nie noindex)."""
     thin = e.get("source") == "spreaker" and not has_full and not rewritten and not plain(e.get("show_notes")) and not (nrec or {}).get("markup")
     return bool(thin and not IR.long_enough(*text_parts))
+
+
+# SEO-Audit 29.12.2026, Befund 1: Sprachfassungen unter /<sprache>/show/episodes/<slug>/ mit nur uebersetztem Titel und Teaser (ca. 13.500 von 15.700 Seiten,
+# je rund 150 bis 250 Woerter) sind auf noindex, stehen nicht in Sitemap und hreflang. Index bleibt: Fassung mit uebersetzten Show Notes (rund 150 je Sprache,
+# translate_notes.py) oder eigenem Text ab 2500 Zeichen (site_index_rule). Notschalter: Umgebungsvariable THIN_TR_NOINDEX=0 stellt den Stand davor her
+# (alle Sprachfassungen indexierbar). Die Entscheidung steht an einer Stelle (tr_index_sets), damit Folgenseite, Sitemap und hreflang der Dub-Seiten
+# (generate_site) nie auseinanderlaufen.
+THIN_TR_NOINDEX = os.environ.get("THIN_TR_NOINDEX", "1") != "0"
+
+
+def list_ld(url, name, desc, lang, urls, total, series_id):
+    """CollectionPage mit ItemList (SEO-Audit 29.12.2026, Befund 4): Uebersicht der Folgen; urls = Adressen der Folgen dieser Seite, total = alle Folgen, series_id = @id der PodcastSeries auf /show/."""
+    return [{"@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page", "name": name, "url": url, "description": desc, "inLanguage": lang,
+             "isPartOf": {"@id": series_id}, "mainEntity": {"@type": "ItemList", "numberOfItems": total, "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u} for i, u in enumerate(urls)]}}]
+
+
+def tr_indexable(notes, teaser):
+    """Sprachfassung einer Folge: indexierbar? notes = uebersetzte Show Notes (leer, wenn es keine gibt), teaser = uebersetzter Kurztext (nie der englische Rueckfall)."""
+    if not THIN_TR_NOINDEX: return True
+    return bool(plain(notes)) or IR.long_enough(teaser, notes)
+
+
+@lru_cache(maxsize=None)
+def tr_index_sets(langs):
+    """{Sprache: Menge der Folgen-Slugs}, deren uebersetzte Fassung indexierbar ist (nur Folgen mit uebersetztem Titel). Liest die Rohdaten data/podpage_i18n
+    ohne Redaktions-Ueberschreibungen (die aendern nur Wortlaut, nicht ob es Show Notes gibt)."""
+    out = {}
+    for l in langs:
+        f, fn = D / "podpage_i18n" / f"{l}.json", D / "podpage_i18n" / f"notes_{l}.json"
+        if not f.exists(): continue
+        tr = json.loads(f.read_text("utf-8"))
+        nt = json.loads(fn.read_text("utf-8")) if fn.exists() else {}
+        out[l] = {k for k, v in tr.items() if v and v[0] and tr_indexable(nt.get(k), v[1] if len(v) > 1 else "")}
+    return out
 
 
 def short_desc(e, nrec=None, n=180):
@@ -573,12 +607,12 @@ def build(g):
 
     sidebar = g["side"]   # die eine Sidebar aller Inhaltsseiten (generate_site.sidebar, site_sidebar.render)
 
-    def pub(rel, title, desc, body, ld=None, og="website", noindex=False, last=TODAY, alts=None, canon=None, seo=None, head="", ids=None, topics_h="", igkw=None, rkey=""):
+    def pub(rel, title, desc, body, ld=None, og="website", noindex=False, last=TODAY, alts=None, canon=None, seo=None, head="", ids=None, topics_h="", igkw=None, rkey="", switch=None):
         u = f"{root}{rel}"
         # rkey: Inhalts-Schluessel der festen "Aehnlichen Folgen" (site_related; Folge e:, Gast g:, Show-Seite p:); Uebersichten ohne rkey: keine Folgen-Karte
         side = sidebar("en", (title + " " + plain(body)[:8000]) if not noindex else "", ids=ids or None, topics_h=topics_h, key=rkey)   # ids: feste Themen der Seite (Folgen: about + im Text verlinkt); topics_h: Ueberschrift mit Beziehung
         _st, _sd = seo if seo else ((title if title == NAME else f"{title} – {NAME}"), desc[:300])   # seo = (Titel mit Marke, Description) aus site_meta_podcast
-        h = page("en", _st, _sd, u, shell(body, side), alts, ld, xdefault=u, og_type=og, noindex=noindex, extra_head=head, **(igkw or {}))
+        h = page("en", _st, _sd, u, shell(body, side), alts, ld, xdefault=u, og_type=og, noindex=noindex, extra_head=head, switch=switch, **(igkw or {}))   # switch: Sprachumschalter mit allen Fassungen, auch denen ohne hreflang
         if canon:   # T12: Seite bleibt erreichbar, die kanonische Adresse ist eine andere (z. B. Personen-Entitaet); nicht in die Sitemap
             h = h.replace(f'<link rel="canonical" href="{u}">', f'<link rel="canonical" href="{canon}">', 1)
         write(f"show/{rel}index.html", h)
@@ -655,6 +689,7 @@ def build(g):
     import i18n_overrides as _OVR   # im Editor bearbeitete Fassungen gewinnen gegen den Maschinentext
     TRL = {l: _OVR.apply_show(l, json.loads((I18 / f"{l}.json").read_text("utf-8"))) for l in LG if (I18 / f"{l}.json").exists()}
     NTL = {l: _OVR.apply_notes(l, json.loads((I18 / f"notes_{l}.json").read_text("utf-8"))) for l in LG if (I18 / f"notes_{l}.json").exists()}
+    TRI = tr_index_sets(tuple(LG))   # indexierbare Sprachfassungen je Sprache (Befund 1 des SEO-Audits vom 29.12.2026)
     import site_i18n_overrides as OVR
     OVR.note_podpage(eps, TRL, NTL)   # Daten fuer den Sprachfassungen-Editor (#319); angewendet wird nur ueber i18n_overrides (#315)
     loc_url = lambda l, rel: f"{BASE}/{l}/show/{rel}"
@@ -759,13 +794,15 @@ def build(g):
         if len(tr) > 200: ld["transcript"] = tr[:5000]
         if SPM.ld(_spr): ld["sponsor"] = SPM.ld(_spr)
         if _spr: body = SPM.mark(body, _spr, "episode")   # T37 Sponsor: PodcastEpisode.sponsor, Links zum Sponsor mit rel="sponsored"
-        # Alternates nur fuer Sprachfassungen mit uebersetzten Show Notes (150 je Sprache); die uebrigen ~14.000 Fassungen (nur Titel + Teaser) bleiben noindex und ausserhalb der Sitemap
-        alts = {"en": ep_url(e), **{l: loc_url(l, f"episodes/{e['slug']}/") for l in TRL if e["slug"] in TRL[l] and TRL[l][e["slug"]][0]}}   # alle Sprachfassungen (uebersetzte Titel/Teaser, teils Show Notes) sind indexierbar und verknuepft
-        for _dl, (_du, _) in oa.items(): alts[_dl] = _du   # T3: die Dub-Fassung (eigene Folge in der Sprache) ist die Sprachalternative, nicht die duenne Show-Kopie
+        # hreflang und Sitemap-Alternates nur fuer indexierbare Sprachfassungen (uebersetzte Show Notes oder eigener Text ab 2500 Zeichen, tr_indexable); die uebrigen
+        # (nur Titel + Teaser, ca. 13.500 Seiten) sind noindex und stehen ausserhalb von Sitemap und hreflang. Der Sprachumschalter (alts_all) zeigt weiter alle Fassungen.
+        alts_all = {"en": ep_url(e), **{l: loc_url(l, f"episodes/{e['slug']}/") for l in TRL if e["slug"] in TRL[l] and TRL[l][e["slug"]][0]}}
+        alts = {"en": ep_url(e), **{l: u for l, u in alts_all.items() if l != "en" and e["slug"] in TRI.get(l, ())}}
+        for _dl, (_du, _) in oa.items(): alts[_dl] = _du; alts_all[_dl] = _du   # T3: die Dub-Fassung (eigene Folge in der Sprache) ist die Sprachalternative, nicht die duenne Show-Kopie
         _seo = MP.en_episode_meta(e["name"], e.get("meta_title"), _rwm, e.get("summary"), short_desc(e, nrec, 600), uniq=_MPU, has_transcript=len(tr) > 200 or bool(_trf))   # Thema zuerst, Format und Marke hinten; Schablonen-Felder (X Explained | M365 FM) fallen weg
         pub(f"episodes/{e['slug']}/", e.get("meta_title") or e["name"], _rwm or short_desc(e, nrec, 155), body, ([ld] + list(nld or []) + IG.image_ld(BASE, "episode", e["slug"], "en", ep_url(e), title=e["name"], date=day(e.get("update_time")))) if (nld or IG.image_ld(BASE, "episode", e["slug"], "en", ep_url(e), title=e["name"], date=day(e.get("update_time")))) else ld, "article", last=day(e.get("update_time")) or TODAY, alts=alts if len(alts) > 1 else None, seo=_seo,
             noindex=episode_noindex(e, nrec, bool(snx), _rw, (short_desc(e, nrec, 300), nkp, nnotes, nfaq, tr if len(tr) > 200 else "")), head=_pc, igkw=IG.page_kw("episode", e["slug"], "en"),
-            ids=list(dict.fromkeys(_about + [i for i in _ment if ENTS_ALL[i].get("type") != "category"]))[:12], topics_h=LC.plain("en", "side.episode"), rkey=f"e:{e['slug']}")
+            ids=list(dict.fromkeys(_about + [i for i in _ment if ENTS_ALL[i].get("type") != "category"]))[:12], topics_h=LC.plain("en", "side.episode"), rkey=f"e:{e['slug']}", switch=alts_all)
         # lokalisierte Fassungen dieser Folge
         for l in TRL:
             tt = TRL[l].get(e["slug"])
@@ -801,13 +838,15 @@ def build(g):
             if _lment: lald["mentions"] = _lment   # im Text dieser Fassung verlinkte Entitaeten (Audit E7)
             if SPM.ld(_spr): lald["sponsor"] = SPM.ld(_spr)
             if _spr: lbody = SPM.mark(lbody, _spr, "episode")
-            # Sprachfassung (uebersetzter Titel und Teaser, bei 150 Folgen je Sprache auch Show Notes): indexierbar, in Sitemap und hreflang; liegt im R2-Bucket statt in GitHub Pages
-            _lalts = None if l in oa else alts   # T3: Sprache mit Dub-Fassung: diese Kopie bleibt ohne hreflang (ein Vertreter je Sprache im Cluster)
+            # Sprachfassung (uebersetzter Titel und Teaser, bei 150 Folgen je Sprache auch Show Notes): mit Show Notes oder langem Text indexierbar, in Sitemap und hreflang, sonst noindex
+            # (Befund 1 des SEO-Audits, tr_indexable); liegt im R2-Bucket statt in GitHub Pages
+            _lidx = e["slug"] in TRI.get(l, ())
+            _lalts = None if (l in oa or not _lidx) else alts   # T3: Sprache mit Dub-Fassung: diese Kopie bleibt ohne hreflang (ein Vertreter je Sprache im Cluster)
             _lcan = oa[l][0] if l in oa else lu   # T42: Kopie in einer Sprache mit Dub-Folge -> kanonisch (auch og:url, Teilen, JSON-LD) die Dub-Folge, nicht in die Sitemap
             if l in oa: lald["url"] = _lcan
-            _lh = g["page"](l, MP.episode_title(l, e["name"] if MP.junk(lt) else lt, uniq=_MPL), MP.episode_desc(l, ls) or MP.episode_desc("en", short_desc(e, nrec, 600)) or short_desc(e, nrec, 155), _lcan, f'{g["header"](l, "")}<main class="wrap">{lbody}{loc_pager(l, k)}</main>{g["footer"](l)}', _lalts, [lald] + IG.image_ld(BASE, "episode", e["slug"], l, lu), xdefault=ep_url(e), og_type="article", og_of=ep_url(e), switch=alts, self_url=lu, extra_head=_pc, **IG.page_kw("episode", e["slug"], l))   # generate_site.page: extra_head="" ist der Standard; page haengt fuer /community/, /entity/, /glossary/ ui-<lang>.js an eine Kopie an
+            _lh = g["page"](l, MP.episode_title(l, e["name"] if MP.junk(lt) else lt, uniq=_MPL), MP.episode_desc(l, ls) or MP.episode_desc("en", short_desc(e, nrec, 600)) or short_desc(e, nrec, 155), _lcan, f'{g["header"](l, "")}<main class="wrap">{lbody}{loc_pager(l, k)}</main>{g["footer"](l)}', _lalts, [lald] + IG.image_ld(BASE, "episode", e["slug"], l, lu), xdefault=ep_url(e), og_type="article", og_of=ep_url(e), switch=alts_all, self_url=lu, extra_head=_pc, noindex=(l not in oa and not _lidx), **IG.page_kw("episode", e["slug"], l))   # generate_site.page: extra_head="" ist der Standard; page haengt fuer /community/, /entity/, /glossary/ ui-<lang>.js an eine Kopie an
             (g.get("write_r2") or write)(f"{l}/show/episodes/{e['slug']}/index.html", _lh)
-            if l not in oa: sitemap.append((lu, day(e.get("update_time")) or TODAY, _lalts))
+            if l not in oa and _lidx: sitemap.append((lu, day(e.get("update_time")) or TODAY, _lalts))   # noindex-Fassungen nie in die Sitemap; eine Fassung mit Dub-Folge ist auf diese kanonisch (kein noindex neben dem Canonical)
     if _RWC.get("thin") or _RWC.get("unknown"):
         print(f"Show Notes neu geschrieben: {_RWC.get('used', 0)} von {_RWC.get('thin', 0)} duennen Folgen ersetzt; unveraendert: {_RWC.get('long', 0)} ausfuehrlich, {_RWC.get('edited', 0)} im Editor bearbeitet, "
               f"{_RWC.get('full', 0)} mit Vollfassung" + (f", {_RWC['unknown']} duenn, aber Editor-Export nicht abrufbar" if _RWC.get("unknown") else ""))
@@ -821,7 +860,7 @@ def build(g):
     for p in range(pages_n):
         part = eps[p * PER:(p + 1) * PER]
         pg = "".join(f'<a href="{root}episodes/{"" if q == 0 else f"page/{q + 1}/"}"{" style=font-weight:700 aria-current=page" if q == p else " rel=prev" if q == p - 1 else " rel=next" if q == p + 1 else ""}{pg_label("en", q + 1)}>{q + 1}</a> ' for q in range(pages_n))
-        pub("episodes/" if p == 0 else f"episodes/page/{p + 1}/", "All episodes" + (f" – page {p + 1}" if p else ""), f"All {len(eps)} episodes of the {NAME}.", f'<h1>All episodes</h1><ul style="list-style:none;padding:0">{"".join(card(e, eager=LIST_EAGER[i] if i < len(LIST_EAGER) else False) for i, e in enumerate(part))}</ul><p>{pg}</p>', noindex=bool(p), alts=(_list_alts if not p and len(_list_alts) > 1 else None), seo=MP.episodes_list_meta(len(eps)) if not p else None,
+        pub("episodes/" if p == 0 else f"episodes/page/{p + 1}/", "All episodes" + (f" – page {p + 1}" if p else ""), f"All {len(eps)} episodes of the {NAME}.", f'<h1>All episodes</h1><ul style="list-style:none;padding:0">{"".join(card(e, eager=LIST_EAGER[i] if i < len(LIST_EAGER) else False) for i, e in enumerate(part))}</ul><p>{pg}</p>', ld=(list_ld(f"{root}episodes/", "All episodes", f"All {len(eps)} episodes of the {NAME}.", "en", [ep_url(e) for e in part], len(eps), root + "#series") if not p else None), noindex=bool(p), alts=(_list_alts if not p and len(_list_alts) > 1 else None), seo=MP.episodes_list_meta(len(eps)) if not p else None,
             head=SPI.PRECONNECT if part and SPI.is_spreaker(thumb_of(part[0], SNT.get("en", title=part[0]["name"]))) else "")
 
     # Lokalisierte Folgenlisten (paginiert) je Sprache mit uebersetzten Titeln/Zusammenfassungen
@@ -840,7 +879,7 @@ def build(g):
             lal = _list_alts if p == 0 else None   # T3/T42: Folgenliste der Sprache im Cluster mit der englischen Liste und allen anderen Sprachlisten
             _lt, _ld = MP.episode_list_meta(l, len(les), LG[l][0]) if not p else (ttl, f"{NAME}: {len(les)} · {LG[l][0]}")   # Seite 2 ff. ist noindex und bleibt unveraendert
             write(f"{l}/show/{lrel}index.html", g["page"](l, _lt, _ld, lu, f'{g["header"](l, "")}<main class="wrap"><h1>{esc(ttl)}</h1><ul style="list-style:none;padding:0">{lis}</ul><p>{pg}</p></main>{g["footer"](l)}',
-                                                         lal, None, xdefault=lu if p else f"{root}episodes/", og_type="website", noindex=bool(p)))
+                                                         lal, (list_ld(lu, ttl, _ld, LG[l][1], [(_oa_l(e) or (None,))[0] or loc_url(l, "episodes/" + e["slug"] + "/") for e in part], len(les), root + "#series") if not p else None), xdefault=lu if p else f"{root}episodes/", og_type="website", noindex=bool(p)))
             if not p: sitemap.append((lu, TODAY, lal))   # T42: Alternates wie im HTML
 
     # Gaeste
@@ -908,7 +947,7 @@ def build(g):
            + '<h2>More from the show</h2><ul>' + "".join(f'<li><a href="{p_ if p_.startswith("https://") else root + p_}">{t_}</a></li>' for p_, t_ in showlinks) + "</ul>")
     ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "@id": root + "#series", "name": NAME, "url": root, "description": plain(pod.get("description"))[:500], "inLanguage": "en", "webFeed": "https://www.spreaker.com/show/6704921/episodes/feed",
           "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}, "publisher": {"@id": f"{BASE}/#org"}, **({"image": pod["image"]} if str(pod.get("image", "")).startswith("http") else {}), **({"sameAs": [shp[k] for k in ("apple_show", "spotify_show", "amazon_show", "deezer_show", "iheart_show", "youtube_show", "youtube_music_show", "castbox_show", "podcastaddict_show", "podchaser_show") if shp.get(k)]} if shp else {})}
-    pub("", NAME, plain(pod.get("description")) or NAME, hub, ld, seo=MP.show_home_meta(NAME, pod.get("description")))
+    pub("", NAME, plain(pod.get("description")) or NAME, hub, ld, seo=MP.show_home_meta(NAME, pod.get("description")), head=f'<link rel="alternate" type="application/rss+xml" title="{esc(NAME)}" href="{ld["webFeed"]}">')   # RSS-Auto-Discovery auf den Podcast-Feed (SEO-Audit 29.12.2026, Befund 8)
     rd, clash, _chains, _dropped = redirect_table(eps, [sl for sl, _ in plist], guests, bposts, gmerge, baseids, LG)
     if _chains or _dropped: print(f"Weiterleitungen: {len(_chains)} Ketten auf einen Schritt gekuerzt, {len(_dropped)} Eintraege im Kreis/auf sich selbst entfernt")
     write("show/redirects.json", json.dumps(rd))

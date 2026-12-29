@@ -26,6 +26,27 @@ from site_design import pager as PG, neighbours as NB   # Vor/Zurueck am Seitene
 _H1 = re.compile(r"<h1(\s[^>]*)?>(.*?)</h1\s*>", re.I | re.S)
 
 
+HUB_META = {   # SEO-Audit 29.12.2026, Befund 5: Blog-Zentrale (4.000+ Beitraege) hatte nur "Blog – M365.FM" (14 Zeichen) und 51 Zeichen Beschreibung; nur en/de, die anderen Sprachen behalten den bisherigen Text
+    "en": ("Microsoft 365 Blog: Guides, How-tos and Fixes",
+           "Practical articles on Microsoft 365, Copilot, Azure and the Power Platform: how-tos, fixes and explainers by Microsoft MVP Mirko Peters and community members."),
+    "de": ("Microsoft-365-Blog: Anleitungen und Erklärungen",
+           "Praxisartikel zu Microsoft 365, Copilot, Azure und Power Platform: Anleitungen, Fehlerbehebung und Erklärungen von Microsoft MVP Mirko Peters und der Community."),
+}
+
+
+def hub_meta(lang, title_blog, intro):
+    """(Titel, Beschreibung) der Blog-Zentrale /community/blog/: en/de mit Themen und Nutzen, sonst wie bisher."""
+    t, d = HUB_META.get(lang, (None, None))
+    return (f"{t} | M365.FM", d) if t else (f"{title_blog} – M365.FM", intro)
+
+
+def post_title(title, author, limit=62):
+    """<title> eines Beitrags: "Titel – Autor | M365.FM", wenn das in limit Zeichen passt; sonst nur der Titel (generate_site.seo_title setzt die Marke dazu, wenn Platz ist).
+    SEO-Audit 29.12.2026, Befund 5: 15 von 40 englischen Beitraegen hatten Titel ueber 65 Zeichen, fast immer wegen des Autorenanhangs (steht schon im Schema)."""
+    full = f"{title} – {author} | M365.FM"
+    return full if len(full) <= limit else title
+
+
 def one_h1(html, title=""):
     """Entfernt eine fuehrende <h1>, die nur den Titel wiederholt, und macht alle weiteren <h1> im Beitragstext zu <h2> (die Seite setzt den Titel selbst als einzige <h1>)."""
     if not html or "<h1" not in html.lower():
@@ -321,7 +342,7 @@ def build(g, posts, people, api):
             curated = GUIDES.entry(p)
             if _og == u:
                 _og = None  # Render the localized share card instead of borrowing the original.
-            page_title = p["title"] if curated else f'{p["title"]} – {a["name"]} | M365.FM'
+            page_title = p["title"] if curated else post_title(p["title"], a["name"])
             description = p.get("summary") or ""
             if curated:
                 description = curated[lang].get("description") or description
@@ -340,7 +361,7 @@ def build(g, posts, people, api):
         is_by = lambda p, h: p["handle"] == h or any(c.get("handle") == h for c in (p.get("coauthors") or []))   # Co-Autoren: der Beitrag steht auch in ihrer Blogliste
         _pub = lambda p: (p["handle"], p["slug"]) in _idx_keys   # zaehlt fuer den Index der Verzeichnisse: genau die Beitraege, die oben auf index stehen (alle Originalbeitraege, freigegebene oder lange Sprachfassungen)
         PER = 100   # T6: Verzeichnisse seitenweise (vorher alle ~2.300 Beitraege in einer Liste, ca. 1 MB)
-        def paged(items, ru, rel, head_html, title, desc, noidx, ld=None, first_html=""):   # first_html: nur auf Seite 1 (z. B. Top-Liste mit Skript), nicht auf /page/N/
+        def paged(items, ru, rel, head_html, title, desc, noidx, ld=None, first_html="", feed_title=""):   # first_html: nur auf Seite 1 (z. B. Top-Liste mit Skript), nicht auf /page/N/; feed_title: RSS-Auto-Discovery auf das feed.xml der Liste (SEO-Audit 29.12.2026, Befund 8)
             npg = max(1, (len(items) + PER - 1) // PER)
             for pno in range(npg):
                 part = items[pno * PER:(pno + 1) * PER]
@@ -351,14 +372,14 @@ def build(g, posts, people, api):
                     nav = f'<nav class="pages" aria-label="{esc(T(lang, "Pages", "Seiten"))}" style="margin:1em 0">{esc(T(lang, "Page", "Seite"))} {links}</nav>'
                 prev_next = ((f'<link rel="prev" href="{ru if pno == 1 else f"{ru}page/{pno}/"}">' if pno else "") + (f'<link rel="next" href="{ru}page/{pno + 2}/">' if pno + 1 < npg else ""))
                 b = shell(lang, f'{CSS}{head_html}{first_html if pno == 0 else ""}{nav}{lst(part)}{nav}')
-                write(f"{pfx2(lang)}{rel}{'' if pno == 0 else f'page/{pno + 1}/'}index.html", page(lang, title + (f" ({pno + 1})" if pno else ""), desc, pu, b, None, ld if pno == 0 else None, og_type="website", extra_head=LCSS + prev_next, noindex=noidx or pno > 0))   # Seite 2 ff. der Verzeichnisse: immer noindex,follow (Mirko 18.11.2026)
+                write(f"{pfx2(lang)}{rel}{'' if pno == 0 else f'page/{pno + 1}/'}index.html", page(lang, title + (f" ({pno + 1})" if pno else ""), desc, pu, b, None, ld if pno == 0 else None, og_type="website", extra_head=LCSS + prev_next + (f'<link rel="alternate" type="application/rss+xml" title="{esc(feed_title)}" href="{ru}feed.xml">' if feed_title else ""), noindex=noidx or pno > 0))   # Seite 2 ff. der Verzeichnisse: immer noindex,follow (Mirko 18.11.2026)
                 if not noidx and pno == 0:
                     sitemap.append((pu, (iso(part[0]["published"]) if part else TODAY), None))
         for h in sorted({p["handle"] for p in mine} | {c["handle"] for p in mine for c in (p.get("coauthors") or []) if c.get("handle") in pb}):
             noidx = not any(is_by(p, h) and _pub(p) for p in mine)
             it = sorted([p for p in mine if is_by(p, h)], key=lambda x: (x["published"], x.get("created") or 0), reverse=True); ru = f"{croot}u/{h}/blog/"
             nm = pb[h]["name"]; _written.add((lang, h))
-            paged(it, ru, f"community/u/{h}/blog/", f'<h1>{esc(title_blog)} – {esc(nm)}</h1><p><a href="{croot}u/{h}/">{esc(nm)}</a></p>', f'{title_blog} – {nm} | M365.FM', nm, noidx)
+            paged(it, ru, f"community/u/{h}/blog/", f'<h1>{esc(title_blog)} – {esc(nm)}</h1><p><a href="{croot}u/{h}/">{esc(nm)}</a></p>', f'{title_blog} – {nm} | M365.FM', nm, noidx, feed_title=f"{title_blog} – {nm}")
             write(f"{pfx2(lang)}community/u/{h}/blog/feed.xml", rss(f"{title_blog} – {nm}", ru, it, croot, pb, lang))
         noidx = not any(_pub(p) for p in mine)
         it = sorted(mine, key=lambda x: (x["published"], x.get("created") or 0), reverse=True); ru = f"{croot}blog/"
@@ -366,7 +387,8 @@ def build(g, posts, people, api):
         ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "M365.FM " + title_blog, "url": ru, "inLanguage": lang,
                "blogPost": [{"@id": f"{croot}u/{p['handle']}/blog/{p['slug']}/#post"} for p in it[:50]]}]
         write(f"{pfx2(lang)}community/blog/feed.xml", rss("M365.FM " + title_blog, ru, it, croot, pb, lang))
-        paged(it, ru, "community/blog/", f'<h1>{esc(title_blog)}</h1><p class="mut">{esc(intro)}</p>', f'{title_blog} – M365.FM', intro, noidx, ld, first_html=top_block(lang, mine, croot, api))
+        _ht, _hd = hub_meta(lang, title_blog, intro)
+        paged(it, ru, "community/blog/", f'<h1>{esc(title_blog)}</h1><p class="mut">{esc(intro)}</p>', _ht, _hd, noidx, ld, first_html=top_block(lang, mine, croot, api), feed_title="M365.FM " + title_blog)
     if edition:
         edition.start("blogs:fallback")
     _fallback_en_index(g, posts, pb, _written, shell)

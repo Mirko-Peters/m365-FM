@@ -666,7 +666,10 @@ def _defined(node, ids):
 
 def complete_ld(jsonld):
     """T4: Verweise auf die Organisation (/#org) und die Person Mirko Peters (#entity) werden auf jeder Seite durch die vollen Knoten
-    ergaenzt (eine Definition je @id, sonst nur Verweise), damit publisher/author nirgends ins Leere zeigen."""
+    ergaenzt (eine Definition je @id, sonst nur Verweise), damit publisher/author nirgends ins Leere zeigen.
+    SEO-Audit 29.12.2026: ein einzelnes Objekt (dict, z. B. PodcastSeries auf /show/) wird als ein Knoten behandelt; vorher lief die
+    Schleife ueber die Schluessel des dict und die Seite bekam statt des Knotens nur Zeichenketten ("@context", "@type" ...)."""
+    if isinstance(jsonld, dict): jsonld = [jsonld]
     lst = [node for node in (jsonld or []) if node is not None]
     if not lst: return lst
     txt = json.dumps(lst); have = set(); _defined(lst, have)
@@ -864,6 +867,25 @@ NAV_CL = {"en": ("Podcast", "Blog", "Videos", "Library", "Guests"), "de": ("Podc
           "ko": ("팟캐스트", "블로그", "동영상", "라이브러리", "게스트")}
 
 
+_COMM_LANGS_WITH = {}   # "podcast"/"video" -> Sprachen mit veroeffentlichten Community-Eintraegen (None = unbekannt)
+
+
+def community_has(kind, lang):
+    """Menuepunkt Community-Podcasts/-Videos nur, wenn es in der Sprache etwas gibt (SEO-Audit 29.12.2026, Befund 3): die Uebersicht ist sonst eine leere noindex-Seite
+    ("In dieser Sprache gibt es noch nichts"), auf die jeder Seitenkopf verlinkt. Gleiche Quelle wie site_podcast/site_video (einmal je Bau abgerufen); ist sie nicht lesbar
+    oder liefert sie gar nichts, bleibt der Menuepunkt wie bisher (nie wegen eines Ausfalls verstecken). Blog, Bibliothek und Gaeste sind nicht betroffen."""
+    if kind not in ("podcast", "video"): return True
+    if kind not in _COMM_LANGS_WITH:
+        try:
+            import site_podcast as _SP, site_video as _SV
+            items = _SP.fetch_eps(COMMUNITY_API) if kind == "podcast" else _SV.fetch_videos(COMMUNITY_API)
+            _COMM_LANGS_WITH[kind] = {x.get("lang") for x in items if not str(x.get("title") or "").startswith("[Test]")} or None
+        except Exception:
+            _COMM_LANGS_WITH[kind] = None
+    langs = _COMM_LANGS_WITH[kind]
+    return langs is None or lang in langs
+
+
 def header(lang, switch):
     """Ein Menü für alle Sprachen. Eigene Sendung und Community-Podcasts getrennt benennen."""
     L = lang if lang in LANGS else "en"
@@ -874,7 +896,7 @@ def header(lang, switch):
         home = f"{BASE}/{L}/"; pre = f"{BASE}/{L}"; all_eps = (f"{BASE}/{L}/podcast/", UI[L][3]); pod = f"{BASE}/{L}/podcast/"   # der gedubbte Podcast der Sprache (Spreaker-Show)
     cl = NAV_CL.get(L, NAV_CL["en"])
     community = [(HT(L, "creators") if i == 0 else cl[i], f"{pre}/community/{path}/")
-                 for i, path in enumerate(("podcast", "blog", "video", "library", "guests"))]
+                 for i, path in enumerate(("podcast", "blog", "video", "library", "guests")) if community_has(path, L)]
     if all_eps[0] != pod:
         community.append((all_eps[1], all_eps[0]))
     community.extend([(T(L, "Events", "Events"), f"{pre}/community/events/"), (DIR.S[L]["title"], f"{pre}/directory/")])
@@ -1319,7 +1341,9 @@ def build(edition=None):
     ORIG_ALTS = {}
     _I18 = ROOT / "data" / "podpage_i18n"   # T42: Sprachen, in denen die englische Folge eine lokalisierte Fassung hat (Titel uebersetzt)
     TRL_SLUGS = {l: {k for k, v in json.load(open(_I18 / f"{l}.json", encoding="utf-8")).items() if v and v[0]} for l in LANGS if (_I18 / f"{l}.json").exists()}
-    import site_podpage as _PPs   # T37 Sponsor: data/sponsorships.json pruefen (Entitaeten, Themen, Folgen, Daten, max. 3 je Thema) - Fehler brechen den Bau ab
+    import site_podpage as _PPs
+    TRL_IDX = _PPs.tr_index_sets(tuple(LANGS))   # Sprachfassungen der englischen Folgen, die indexierbar sind (Befund 1 SEO-Audit 29.12.2026): nur sie stehen im hreflang-Cluster der Dub-Seiten
+    # T37 Sponsor: data/sponsorships.json pruefen (Entitaeten, Themen, Folgen, Daten, max. 3 je Thema) - Fehler brechen den Bau ab
     SPM.init(TODAY, LRN.ENTS, episodes={e["slug"] for e in _PPs.load("episodes")}, dubs={(it["lang"], it["slug"]): it["vid"] for it in items.values()}, orig=ORIG)
     _go_offline = os.environ.get("SITE_OFFLINE") == "1"
     _go_data = {} if _go_offline else (LRN._fetch_json(f"{COMMUNITY_API}/api/sponsor/go-codes") or {})
@@ -1369,7 +1393,7 @@ def build(edition=None):
         if vid in ORIG:
             alts["en"] = f"{BASE}/show/episodes/{ORIG[vid]}/"   # T3: englisches Original gehoert zum Cluster der Dub-Fassungen
             for _l2, _sl in TRL_SLUGS.items():   # T42: Sprachen ohne Dub sind im Cluster mit ihrer lokalisierten Fassung (gegenseitig zur englischen Seite)
-                if _l2 not in alts and ORIG[vid] in _sl: alts[_l2] = f"{BASE}/{_l2}/show/episodes/{ORIG[vid]}/"
+                if _l2 not in alts and ORIG[vid] in _sl and ORIG[vid] in TRL_IDX.get(_l2, ()): alts[_l2] = f"{BASE}/{_l2}/show/episodes/{ORIG[vid]}/"
         canonical = url_of(it)
         _xids = [_s for _s, _ in (SX.BY_EPISODE.get(str(it["eid"])) or {}).get("entities", []) if _s in LRN.ENTS][:8]   # T27: Entitaeten aus der QA-geprueften Extraktion (nach score)
         _xab = [{"@id": f"{BASE}/entity/{_s}/#entity"} for _s in _xids]
