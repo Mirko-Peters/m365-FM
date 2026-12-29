@@ -194,6 +194,10 @@ test("web facets narrow one bounded set, count translations once per option and 
   assert.equal(data.total, 1);
   assert.equal(data.results[0].title, "Zusammenarbeit im Büro");
   assert.equal(vectors, 5);
+  const scans = sql.filter(q => q.includes("eligible AS"));
+  assert.equal(scans.length, 5);
+  assert.ok(scans.every(q => (q.match(/search_fts MATCH/g) || []).length === 1),
+    "the preferred language uses the same full-text matches as the main ranking");
   assert.equal(sql.filter(q => q.includes("candidates_1 AS MATERIALIZED")).length, 0,
     "one candidate set plus the locale boost, never a scan per facet");
   delete env.AI;
@@ -214,4 +218,62 @@ test("web facets narrow one bounded set, count translations once per option and 
   assert.deepEqual(punctuation.withoutFacet, { type: 0, lang: 0, year: 0, entity: 0 });
   assert.equal((await search({ faceted: "0" })).unfilteredTotal, undefined);
   assert.equal((await search({}, "AI")).total, 1);
+});
+
+test("web filtering reuses only the vector IDs and ranking, checks withdrawals and never stores the query", async t => {
+  const { raw, env } = await setup();
+  t.after(() => raw.close());
+  raw.exec("INSERT INTO search_vector(id,vid,h) VALUES('en:azure','v1','1')");
+  let calls = 0, limits = 0;
+  env.RL_SEARCH = { limit: async () => { limits++; return { success: true }; } };
+  env.AI = { run: async () => {
+    if (++calls > 1) throw Error("temporary model outage");
+    return { data: [Array(1024).fill(0.1)] };
+  } };
+  env.VEC = { query: async () => ({ matches: [
+    { id: "v1", score: 0.91, metadata: { grp: "lesson", doc: "do-not-store", url: "do-not-store" } },
+  ] }) };
+  const old = globalThis.caches, store = new Map(), writes = [];
+  t.after(() => { globalThis.caches = old; });
+  globalThis.caches = { default: {
+    async match(key) { const data = store.get(key.url); return data && new Response(data); },
+    async put(key, r) { writes.push(r.headers.get("cache-control")); store.set(key.url, await r.text()); },
+  } };
+  async function find(params = {}) {
+    const u = new URL("https://api-dub.m365.fm/api/search");
+    u.search = new URLSearchParams({ q: "agents", pref: "en", faceted: "1", ...params });
+    return handleSearch(env, new Request(u), u, (data, status, headers) => {
+      assert.equal(status, 200);
+      assert.equal(headers["cache-control"], params.faceted === "0" ? "public, max-age=300" : "public, max-age=30");
+      return data;
+    });
+  }
+  const both = await find();
+  assert.equal(both.total, 2);
+  assert.equal((await find({ lang: "en" })).total, both.facets.lang.en);
+  assert.equal((await find({ lang: "en", size: "1", page: "2" })).results.length, 1);
+  assert.equal(calls, 1);
+  assert.equal(limits, 3);
+  assert.equal(store.size, 1);
+  assert.ok(writes[0].includes("max-age=300"));
+  assert.doesNotMatch(JSON.stringify([...store]), /agents|do-not-store|Azure basics|AI agents/i);
+  raw.exec("UPDATE search_doc SET gone=1 WHERE id='en:azure'");
+  assert.equal((await find({ lang: "en" })).total, 1, "cache never restores a deleted result");
+  assert.equal((await find({ faceted: "0" })).total, 1, "other clients retain their original semantics");
+  assert.equal(calls, 2);
+  assert.equal(store.size, 1);
+  await find({ q: "user@example.com" });
+  assert.equal(store.size, 1, "no cache entry for a private query");
+  env.ENVIRONMENT = "staging";
+  assert.equal((await find()).total, 1);
+  assert.equal(calls, 4);
+  assert.equal((await find({ lang: "en" })).total, 1);
+  assert.equal(calls, 4, "a brief outage also keeps the counts steady");
+  assert.ok(writes.at(-1).includes("max-age=30"));
+  env.ENVIRONMENT = "";
+  globalThis.caches.default.match = async () => { throw Error("cache unavailable"); };
+  globalThis.caches.default.put = async () => { throw Error("cache unavailable"); };
+  calls = 0;
+  raw.exec("UPDATE search_doc SET gone=0 WHERE id='en:azure'");
+  assert.equal((await find()).total, 2, "cache failures do not block semantic matches");
 });

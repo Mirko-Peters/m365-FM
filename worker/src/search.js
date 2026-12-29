@@ -2,7 +2,7 @@ import { hiddenPersonEids } from "./privacy.js";
 import { rawDb } from "./d1meter.js";
 import { rateLimit, sha256hex } from "./util.js";
 import { embed, queryVectors, rrf, upsertVectors, vectorId } from "./vectors.js";
-import { countSearch } from "./search_demand.js";
+import { countSearch, searchTerm } from "./search_demand.js";
 import { isImpressionBot } from "./botcheck.js";
 import { cacheEnv } from "./staging.js";
 import duplicatePosts from "../../data/blog_duplicates.json" with { type: "json" };
@@ -418,21 +418,60 @@ export async function syncSearchVectors(env) {
   return { processed: docs.length, cursor: docs.at(-1).id };
 }
 
-async function vectorCandidates(env, query, topK = 50, pref = "", minimumScore) {
+// Reusing the vector ranking keeps facet counts stable across a burst of
+// filters even if a later embedding call times out. Cache no query text,
+// document bodies or user metadata. D1 still checks current visibility and
+// loads the latest version of every result on each request.
+async function vectorRanking(env, query, topK, faceted) {
+  const cache = faceted && globalThis.caches?.default;
+  let key;
+  if (cache && searchTerm(query)) {
+    const id = await sha256hex(JSON.stringify([env.SESSION_SECRET || "", query, topK]));
+    key = new Request("https://dedupe.m365.fm/" + cacheEnv(env) + "/search-vectors/v1/" + id);
+    try {
+      const hit = await cache.match(key);
+      const data = hit && await hit.json();
+      if (Array.isArray(data) && data.length <= topK &&
+          data.every(m => m && typeof m.id === "string" && Number.isFinite(m.score))) return data;
+    } catch { /* a cache miss or a corrupt entry is harmless */ }
+  }
+  let ranked, ttl = 300;
+  try {
+    const [values] = await embed(env, [query], { collectLog: false, cacheTtl: 3600, requestTimeoutMs: 1000 });
+    const matches = await queryVectors(env, values, { topK, filter: { type: { $in: [...TYPES] } } });
+    ranked = matches.slice(0, topK).map(({ id, score, metadata }) => ({ id, score, grp: metadata?.grp }));
+  } catch (error) {
+    if (!key) throw error;
+    // Keep a consistent text-only result set for a short interaction and
+    // retry semantic retrieval soon. A failure is not a permanent empty hit.
+    console.warn("Semantische Suche fehlgeschlagen:", String(error?.message || error));
+    ranked = [];
+    ttl = 30;
+  }
+  if (key) {
+    try {
+      await cache.put(key, new Response(JSON.stringify(ranked), {
+        headers: { "content-type": "application/json", "cache-control": "public, max-age=" + ttl },
+      }));
+    } catch { /* the live response still has all matches */ }
+  }
+  return ranked;
+}
+
+async function vectorCandidates(env, query, topK = 50, pref = "", minimumScore, faceted = false) {
   if (!env.AI || !env.VEC || Array.from(query).length < 3) return [];
-  const [values] = await embed(env, [query], { collectLog: false, cacheTtl: 3600, requestTimeoutMs: 1000 });
-  const matches = await queryVectors(env, values, { topK, filter: { type: { $in: [...TYPES] } } });
+  const matches = await vectorRanking(env, query, topK, faceted);
   if (!matches.length) return [];
   const configuredMinimum = Number(minimumScore ?? env.SEARCH_VECTOR_MIN_SCORE);
   const minimum = Number.isFinite(configuredMinimum) && configuredMinimum >= 0 && configuredMinimum <= 1
     ? configuredMinimum : 0.4;
-  const topMatches = matches.slice(0, topK).filter(({ id, score }) =>
+  const topMatches = matches.filter(({ id, score }) =>
     typeof id === "string" && Number.isFinite(score) && score >= minimum);
   const ids = topMatches.map(({ id }) => id);
   if (!ids.length) return [];
   const groups = new Map();
   for (const [index, match] of topMatches.entries()) {
-    const group = match.metadata?.grp;
+    const group = match.grp;
     if (pref && typeof group === "string" && group &&
         (!groups.has(group) || index + 1 < groups.get(group).vectorRank)) {
       groups.set(group, { vectorScore: match.score, vectorRank: index + 1 });
@@ -544,6 +583,7 @@ function candidateQuery(tokenizer, query, normalizedQuery, filters, pref) {
     if (existing) existing.mask |= 1 << index;
     else contexts.push({ key, filters: contextFilters, mask: 1 << index });
   }
+  const withPreferred = !short && pref && !filters.lang;
   const branches = [];
   for (const context of contexts) {
     const filter = filtersSql(context.filters);
@@ -569,10 +609,15 @@ function candidateQuery(tokenizer, query, normalizedQuery, filters, pref) {
         `) WHERE exact>=0 ORDER BY exact DESC,rowid LIMIT 1000)`,
       );
     } else if (tokenizer === "trigram") {
+      // The preferred-language pool is a subset of the main matches. Score
+      // once and keep only the row ID, language and rank for the two limits.
+      const share = withPreferred && branches.length === 0;
+      const match = `SELECT d.rowid AS rid,${share ? "d.lang," : ""}bm25(search_fts,10,5,1) score,CASE WHEN instr(lower(d.title),lower(?))>0 THEN 1 ELSE 0 END exact ` +
+        `FROM search_fts INNER JOIN search_doc d ON d.rowid=search_fts.rowid WHERE search_fts MATCH ? AND d.gone=0${filter.sql}`;
+      if (share) ctes.push(`main_matches AS MATERIALIZED (${match})`);
       ctes.push(
-        `${name} AS MATERIALIZED (SELECT d.rowid,bm25(search_fts,10,5,1) score,CASE WHEN instr(lower(d.title),lower(?))>0 THEN 1 ELSE 0 END exact ` +
-        `FROM search_fts INNER JOIN search_doc d ON d.rowid=search_fts.rowid WHERE search_fts MATCH ? AND d.gone=0${filter.sql} ` +
-        "ORDER BY exact DESC,score ASC LIMIT 1000)",
+        `${name} AS MATERIALIZED (SELECT rid AS rowid,score,exact FROM ${share ? "main_matches" : "(" + match + ")"} ` +
+        "ORDER BY exact DESC,score ASC,rid LIMIT 1000)",
       );
       params.push(query, expression, ...filter.values);
     } else {
@@ -583,27 +628,25 @@ function candidateQuery(tokenizer, query, normalizedQuery, filters, pref) {
       ctes.push(
         `${name} AS MATERIALIZED (SELECT d.rowid,COALESCE(m.score,0) score,CASE WHEN instr(lower(d.title),lower(?))>0 THEN 1 ELSE 0 END exact ` +
         `FROM search_doc d LEFT JOIN matched m ON m.rowid=d.rowid WHERE d.gone=0 AND (m.rowid IS NOT NULL OR instr(lower(d.title),lower(?))>0)${filter.sql} ` +
-        "ORDER BY exact DESC,score ASC LIMIT 1000)",
+        "ORDER BY exact DESC,score ASC,d.rowid LIMIT 1000)",
       );
       params.push(query, query, ...filter.values);
     }
     branches.push(`SELECT rowid,score,exact,${context.mask} scope FROM ${name}`);
   }
-  if (!short && pref && !filters.lang) {
-    const filter = filtersSql({ ...filters, lang: pref });
+  if (withPreferred) {
     const name = "candidates_pref";
     if (tokenizer === "trigram") {
       ctes.push(
-        `${name} AS MATERIALIZED (SELECT d.rowid,bm25(search_fts,10,5,1) score,CASE WHEN instr(lower(d.title),lower(?))>0 THEN 1 ELSE 0 END exact ` +
-        `FROM search_fts INNER JOIN search_doc d ON d.rowid=search_fts.rowid WHERE search_fts MATCH ? AND d.gone=0${filter.sql} ` +
-        "ORDER BY exact DESC,score ASC LIMIT 300)",
+        `${name} AS MATERIALIZED (SELECT rid AS rowid,score,exact FROM main_matches WHERE lang=? ` +
+        "ORDER BY exact DESC,score ASC,rid LIMIT 300)",
       );
-      params.push(query, expression, ...filter.values);
+      params.push(pref);
     } else {
       ctes.push(
         `${name} AS MATERIALIZED (SELECT d.rowid,COALESCE(m.score,0) score,CASE WHEN instr(lower(d.title),lower(?))>0 THEN 1 ELSE 0 END exact ` +
         `FROM search_doc d LEFT JOIN matched m ON m.rowid=d.rowid WHERE d.gone=0 AND d.lang=? AND (m.rowid IS NOT NULL OR instr(lower(d.title),lower(?))>0)${filtersSql(filters).sql} ` +
-        "ORDER BY exact DESC,score ASC LIMIT 300)",
+        "ORDER BY exact DESC,score ASC,d.rowid LIMIT 300)",
       );
       params.push(query, pref, query, ...filtersSql(filters).values);
     }
@@ -624,8 +667,9 @@ function normalizeWord(word) {
     .normalize("NFD").replace(/\p{M}/gu, "");
 }
 
-function trigrams(value, cache) {
-  const key = normalizeWord(value);
+// Both sides were normalized once before splitting into words. Repeating
+// Unicode folding inside each pair of words dominates long title matches.
+function trigrams(key, cache) {
   if (cache.has(key)) return cache.get(key);
   const chars = Array.from(`^${key}$`);
   const out = new Set();
@@ -635,9 +679,9 @@ function trigrams(value, cache) {
 }
 
 function dice(a, b, cache) {
-  const key = `${normalizeWord(a)}|${normalizeWord(b)}`;
+  if (a === b) return 1;
+  const key = `${a}|${b}`;
   if (cache.has(key)) return cache.get(key);
-  if (normalizeWord(a) === normalizeWord(b)) return 1;
   const left = trigrams(a, cache), right = trigrams(b, cache);
   let common = 0;
   for (const gram of left) if (right.has(gram)) common++;
@@ -646,12 +690,19 @@ function dice(a, b, cache) {
   return score;
 }
 
-function titleSimilarity(query, title, cache) {
-  const q = normalizeWord(query), titleText = normalizeWord(title);
-  const queryWords = (q.match(/[\p{L}\p{N}]+/gu) || [q]).slice(0, 8);
+function titleSimilarity(queryWords, title, cache) {
+  const titleText = normalizeWord(title);
   const titleWords = (titleText.match(/[\p{L}\p{N}]+/gu) || [titleText]).slice(0, 30);
-  const best = queryWords.map((word) => Math.max(...titleWords.map((candidate) => dice(word, candidate, cache))));
-  return best.reduce((sum, score) => sum + score, 0) / Math.max(1, best.length);
+  let total = 0;
+  for (const word of queryWords) {
+    let best = 0;
+    for (const candidate of titleWords) {
+      best = Math.max(best, dice(word, candidate, cache));
+      if (best === 1) break;
+    }
+    total += best;
+  }
+  return total / queryWords.length;
 }
 
 function resultPath(row) {
@@ -666,10 +717,12 @@ function resultPath(row) {
 
 function rankCandidates(rows, query, pref) {
   const similarityCache = new Map();
+  const q = normalizeWord(query);
+  const queryWords = (q.match(/[\p{L}\p{N}]+/gu) || [q]).slice(0, 8);
   const scores = rows.map((row) => Number(row.score) || 0);
   const min = Math.min(...scores, 0), max = Math.max(...scores, 0);
   for (const row of rows) {
-    const similarity = titleSimilarity(query, row.title, similarityCache);
+    const similarity = titleSimilarity(queryWords, row.title, similarityCache);
     const bm25 = max === min ? 1 : (max - Number(row.score || 0)) / (max - min);
     row.rank = similarity * 100 + bm25 * 10 +
       (similarity >= 0.4 && ["person", "entity"].includes(row.type) ? 16 : 0) +
@@ -843,7 +896,7 @@ export async function handleSearch(env, request, url, J, ctx) {
   const candidates = candidateQuery(tokenizer, q, normalizedQuery, queryFilters, pref);
   const [rawRows, vectorRows] = await Promise.all([
     env.DB.prepare(candidates.sql).bind(...candidates.params).all().then((result) => result.results || []),
-    vectorCandidates(env, q, 50, pref).catch((error) => {
+    vectorCandidates(env, q, 50, pref, undefined, faceted).catch((error) => {
       console.warn("Semantische Suche fehlgeschlagen:", String(error?.message || error));
       return [];
     }),
@@ -878,5 +931,7 @@ export async function handleSearch(env, request, url, J, ctx) {
     const put = globalThis.caches.default.put(shortKey, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } })).catch(() => 0);
     if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
   }
-  return J(body, 200, { "cache-control": env.CONTENT_RELEASES === "1" && !shortKey ? "public, max-age=30" : "public, max-age=300" });
+  // A browser must also retry a text-only fallback once its short TTL ends.
+  const fresh = !shortKey && (faceted || env.CONTENT_RELEASES === "1");
+  return J(body, 200, { "cache-control": fresh ? "public, max-age=30" : "public, max-age=300" });
 }
