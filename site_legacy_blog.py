@@ -42,12 +42,15 @@ def url_of(BASE, slug):
     return f"{BASE}/community/u/{HANDLE}/blog/{slug}/"
 
 
-# Diese beiden Podpage-Importe haben jeweils identische Originale (inkl. HTML,
-# FAQ und Links). Die später bearbeitete Fassung hat die neuen Metadaten.
+# Die später bearbeitete Fassung enthält jeweils den vollständigen alten
+# Beitrag. Bei Copilot und CSP ist der Inhalt identisch. Bei Teams Voicemail
+# enthält die Fassung ohne Nummer zusätzlich Kurzantwort, Checkliste und Links.
 # Kein allgemeines Entfernen von Nummern: andere "-1"-Beiträge sind eigenständig.
 DUPLICATE_POSTS = {
     "how-to-secure-microsoft-365-copilot": "how-to-secure-microsoft-365-copilot-1",
     "why-report-only-differs-from-enforced-in-content-security-policy": "why-report-only-differs-from-enforced-in-content-security-policy-1",
+    "voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins-1":
+        "voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins",
 }
 
 
