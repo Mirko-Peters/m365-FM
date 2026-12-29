@@ -5,7 +5,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["worker/**", ".github/workflows/worker.yml", "data/pillar_quiz_keys.enc", "data/course_quiz_keys.enc"]
+    # Beide Suchlisten werden beim Bundeln direkt in den Worker übernommen.
+    paths: ["worker/**", ".github/workflows/worker.yml", "data/pillar_quiz_keys.enc", "data/course_quiz_keys.enc",
+            "data/blog_duplicates.json", "data/search_topics.json"]
 concurrency: { group: worker, cancel-in-progress: false }
 permissions:
   contents: write
