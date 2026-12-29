@@ -160,6 +160,21 @@ class InlineSearchBrowser(unittest.TestCase):
         self.assertEqual(len([p for p, _ in self.requests if "c" in p]), 1)
         self.assertEqual(self.errors, [])
 
+    def test_long_topic_wraps_without_splitting_the_result_count(self):
+        pg = self.navigate("/de/search/?q=Teams", width=761, faceted=True)
+        choice = pg.locator(".filter-choice[data-k=entity]").first
+        choice.wait_for()
+        # A multi-line label beside a localized count on a narrow tablet.
+        choice.locator("bdi").evaluate("n => n.textContent = 'Microsoft 365 Copilot für Unternehmen'")
+        badge = choice.locator(".filter-number")
+        badge.evaluate("n => n.textContent = '1.147'")
+        self.assertEqual(badge.evaluate("""n => {
+            const r = document.createRange();
+            r.selectNodeContents(n);
+            return r.getClientRects().length;
+        }"""), 1)
+        self.assertTrue(choice.evaluate("n => n.scrollWidth <= n.clientWidth"))
+
     def test_more_options_keeps_selection_visible_and_zero_results_recover_without_a_modal(self):
         pg = self.navigate("/de/search/?q=Teams", faceted=True)
         pg.wait_for_selector(".srch-items li")
