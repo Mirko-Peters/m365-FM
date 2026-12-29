@@ -8,6 +8,9 @@ globalThis.fetch = async (req) => {
   if (u.pathname === "/show/redirects.json") return new Response("{}", { headers: { "content-type": "application/json" } });
   if (u.pathname === "/r2-build.txt") return globalThis.ORIGIN_BUILD ? new Response(globalThis.ORIGIN_BUILD + "\n", { headers: { "content-type": "text/plain" } }) : new Response("404", { status: 404 });
   const inm = r.headers.get("if-none-match"), ims = r.headers.get("if-modified-since");
+  if (/^\/(?:[a-z]{2}\/)?search\/(?:index\.html)?$/.test(u.pathname)) {
+    return new Response("<html>search</html>", { headers: { "content-type": "text/html" } });
+  }
   if (u.pathname === "/") { if (inm === 'W/"abc"' || (!inm && ims && Date.parse(ims) >= Date.parse(LM))) return new Response(null, { status: 304, headers: { etag: '"abc"', "last-modified": LM } }); return new Response("<html><body>gh</body></html>", { headers: { "content-type": "text/html; charset=utf-8", etag: '"abc"', "last-modified": LM } }); }
   if (u.pathname === "/nolm/") { if (ims && Date.parse(ims) >= Date.parse(LM)) return new Response(null, { status: 304 }); return new Response("<html>x</html>", { headers: { "content-type": "text/html; charset=utf-8", "last-modified": LM } }); }
   if (u.pathname === "/feed.json") { if (ims) return new Response(null, { status: 304, headers: { "last-modified": LM } }); return new Response("{}", { headers: { "content-type": "application/json", etag: '"j1"', "last-modified": LM } }); }
@@ -29,6 +32,14 @@ const req = (path, c, h = {}, method = "GET") => { const r = new Request("https:
 const run = async (r) => { const w = []; const res = await W.fetch(r, env, { waitUntil: (p) => w.push(p) }); await Promise.all(w); return res; };
 
 const HTML_CC = "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";
+test("search URLs including queries and facets are crawlable but noindex, follow", async () => {
+  for (const path of ["/search/", "/de/search/?q=Copilot&type=blog&lang=de", "/fr/search/?q=Teams", "/ja/search/index.html"]) {
+    const response = await run(req(path, "DE"));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("x-robots-tag"), "noindex, follow");
+  }
+  assert.equal((await run(req("/", "US"))).headers.has("x-robots-tag"), false);
+});
 test("HTML-Adressen erkennen", () => {
   assert.ok(isHtmlPath("/") && isHtmlPath("/de/entity/x/") && isHtmlPath("/impressum") && isHtmlPath("/a.html"));
   assert.ok(!isHtmlPath("/feed.json") && !isHtmlPath("/sitemap.xml") && !isHtmlPath("/llms.txt"));

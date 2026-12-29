@@ -188,7 +188,7 @@ def _fb(h, lang, kicker):
     return h.replace("<a href=", '<a hreflang="en" href=', 1)
 
 
-def show_items(base, lang, originals, limit=24):
+def show_items(base, lang, originals, limit=24, with_images=False):
     """Use the show list's language and canonical URL rules, including dubs."""
     import json
     import i18n_overrides
@@ -197,7 +197,8 @@ def show_items(base, lang, originals, limit=24):
     names = (i18n_overrides.apply_show(lang, json.loads(localized.read_bytes()))
              if lang != "en" and localized.is_file() else {})
     out = []
-    for row in show.episode_index(base)["items"]:
+    index = show.episode_index(base)
+    for i, row in enumerate(index["items"]):
         slug = row["slug"]
         dub = originals.get(slug, {}).get(lang)
         if lang == "en":
@@ -208,7 +209,13 @@ def show_items(base, lang, originals, limit=24):
             url, title = f"{base}/{lang}/show/episodes/{slug}/", names[slug][0]
         else:
             continue
-        out.append((row["date"], url, title))
+        item = (row["date"], url, title)
+        if with_images:
+            import site_post_media as media
+            ep = index["eps"][i]
+            cover = show.thumb_of(ep, show.SNT.get("en", title=ep["name"]))
+            item += (media.episode_image(cover),)
+        out.append(item)
         if len(out) >= limit:
             break
     return out
@@ -218,8 +225,11 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
     """videos: Liste von Episoden-Items (mit "date"), vid_html(item) -> HTML-Karte. posts: Blogbeitraege inkl. Sprachfassungen (sonst die
     Datenbank-Beitraege). Rückgabe: HTML-Block."""
     C = _load(api); today = date.today().isoformat(); cards = []
-    def tag(author, topics, title):
+    import site_post_media as art
+    def tag(author, topics, title, image=""):
         dd, kk, hh = cards[-1]
+        if image:
+            hh = hh.replace(">", ">" + art.thumbnail(image), 1)
         hh = hh.replace(f'data-k="{kk}"', f'data-k="{kk}" data-a="{esc(author or "")}" data-t="{esc(" ".join(t for t in (topics or []) if t in ENTS))}" data-q="{esc((title or "").lower())}"', 1)
         cards[-1] = (dd, kk, hh)
     croot = f"{base}{pfx(lang)}/community/"
@@ -241,19 +251,19 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
         label = _kb + (" · " + esc(subject) if 0 < len(subject) < 30 else "")
         h = f'<div class="hub-card" data-k="blog"><a href="{base}{pfx(p.get("lang") or "en")}/community/u/{p["handle"]}/blog/{p["slug"]}/"><div class="kicker">{label}</div><h3>{esc(p["title"])}</h3></a><p class="mut">{esc(p["name"])} · {publication_date(d, lang)}</p></div>'
         cards.append((d, "blog", _fb(h, lang, label) if _fbk else h))
-        tag(p["name"], p.get("topics"), p["title"])
+        tag(p["name"], p.get("topics"), p["title"], art.post_image(p))
     _sel, _fbk = pick(C["eps"], lang)
     _kp = esc(T(lang, "Podcast", "Podcast"))
-    for d, url, title in episodes:
+    for d, url, title, *cover in episodes:
         h = (f'<div class="hub-card" data-k="podcast" data-show="main"><a href="{esc(url)}"><div class="kicker">{_kp} · M365.FM</div>'
              f'<h3>{esc(title)}</h3></a><p class="mut">Mirko Peters · {publication_date(d, lang)}</p></div>')
         cards.append((d, "podcast", h))
-        tag("Mirko Peters", [], title)
+        tag("Mirko Peters", [], title, cover[0] if cover else "")
     for e in _sel:
         d = __import__("datetime").datetime.fromtimestamp(e["published"]).strftime("%Y-%m-%d")
         h = f'<div class="hub-card" data-k="podcast"><a href="{base}{pfx(e["lang"])}/community/podcast/{e["slug"]}/"><div class="kicker">{_kp}</div><h3>{esc(e["title"])}</h3></a><p class="mut">{esc(e["name"])} · {publication_date(d, lang)}</p></div>'
         cards.append((d, "podcast", _fb(h, lang, _kp) if _fbk else h))
-        tag(e["name"], e.get("topics"), e["title"])
+        tag(e["name"], e.get("topics"), e["title"], art.source_image(e))
     for ev in C["events"]:
         d = (ev.get("start") or "")[:10]
         if d and d >= today:
@@ -264,7 +274,7 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
             if ev.get("mode") == "online" and lang in ("de", "en"):
                 dates += " · Online"
             cards.append((d, "event", f'<div class="hub-card" data-k="event"><a href="{croot}events/{ev["handle"]}/"><div class="kicker">{esc(T(lang, "Event", "Event"))}</div><h3>{esc(ev["title"])}</h3></a><p class="mut">{dates}</p></div>'))
-            tag("", ev.get("topics"), ev["title"])
+            tag("", ev.get("topics"), ev["title"], art.source_image(ev))
     import site_library as SL
     _sel, _fbk = pick(C["lib"], lang)
     for it in _sel:
@@ -272,7 +282,7 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
         _kl = f'{esc(T(lang, "Library", "Bibliothek"))} · {esc(SL.kl(lang, it["kind"]))}'
         h = f'<div class="hub-card" data-k="library"><a href="{base}{pfx(it["lang"])}/community/library/{it["handle"]}-{it["slug"]}/"><div class="kicker">{_kl}</div><h3>{esc(it["title"])}</h3></a><p class="mut">{esc(it.get("summary") or "")} {esc(it["name"])} · {publication_date(d, lang)}</p></div>'
         cards.append((d, "library", _fb(h, lang, _kl) if _fbk else h))
-        tag(it["name"], it.get("topics"), it["title"])
+        tag(it["name"], it.get("topics"), it["title"], art.source_image(it))
     # Linktexte F1: Plattform mit eigenem Namen (Marke oder Domain) statt der Art ("Web"), wie site_feed.plat_of
     import site_feed
     from urllib.parse import urlsplit
@@ -302,7 +312,7 @@ def hub(g, lang, base, api, videos, vid_html, root=False, posts=None, episodes=(
                  else "creatorvideo" if f.get("kind") == "youtube" or host in ("youtube.com", "youtu.be") else "")
         if media:
             cards[-1] = (d, media, cards[-1][2].replace('data-k="feed"', f'data-k="{media}"'))
-        tag(f["name"], f.get("topics"), f["title"])
+        tag(f["name"], f.get("topics"), f["title"], art.source_image(f))
     import site_updates as SU
     seen_u = set()
     for u in sorted(SU.ALL, key=lambda x: (x["modified"], x["created"]), reverse=True):

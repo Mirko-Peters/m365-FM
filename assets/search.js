@@ -32,14 +32,14 @@
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
   }
   function params(page, count) {
-    var p = new URLSearchParams({ q: st.q, pref: C.lang || "en", page: String(page), size: "20" });
+    var p = new URLSearchParams({ q: st.q, pref: C.lang || "en", page: String(page), size: "20", faceted: "1" });
     KEYS.forEach(function (k) { if (st.f[k]) p.set(k, st.f[k]); });
     if (count && st.q !== counted) { counted = st.q; p.set("c", "1"); }
     return p;
   }
   function count() {   // Tipppause oder Trefferklick ohne neue Suche: nur zaehlen (keepalive, Antwort egal)
     if (st.q.length < 2 || st.q === counted) return;
-    try { fetch(C.api + "/api/search?" + params(1, true), { credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) { /* egal */ }
+    try { fetch(C.api + "/api/search?" + params(1, true), { credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(function () {}); } catch (e) { /* egal */ }
   }
   function run(more, settled) {
     var my = ++seq;
@@ -55,7 +55,7 @@
       out.setAttribute("aria-busy", "true");
       if (!more) out.innerHTML = '<progress></progress>';
     }
-    fetch(C.api + "/api/search?" + p, { credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(C.api + "/api/search?" + p, { credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { if (my !== seq) return; st.page = page; items = items.concat(j.results || []); render(j); })
       .catch(function () {
         if (my !== seq) return;
@@ -69,7 +69,9 @@
     else h += "<ol>" + items.map(function (r) {
       var language = r.other_lang ? (C.other || "in {lang}").replace("{lang}", label("lang", r.lang)) : label("lang", r.lang);
       var meta = [label("type", r.type), language, r.date || ""].filter(Boolean).join(" · ");
-      return '<li><a href="' + esc(r.url) + '"' + (r.lang && r.lang !== C.lang ? ' hreflang="' + esc(r.lang) + '"' : "") + ">" + esc(r.title) + '</a><div class="m">' + esc(meta) + "</div>" + (r.summary ? "<p>" + esc(r.summary) + "</p>" : "") + "</li>";
+      var photo = typeof r.image === "string" && r.image.startsWith("https://img.m365.fm/")
+        ? '<img class="result-pic" width="160" height="84" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(r.image) + '">' : "";
+      return '<li><a href="' + esc(r.url) + '"' + (r.lang && r.lang !== C.lang ? ' hreflang="' + esc(r.lang) + '"' : "") + ">" + photo + esc(r.title) + '</a><div class="m">' + esc(meta) + "</div>" + (r.summary ? "<p>" + esc(r.summary) + "</p>" : "") + "</li>";
     }).join("") + "</ol>";
     if (items.length < total) h += '<p><button type="button" class="btn" data-more="1">' + esc(C.more) + "</button></p>";
     out.innerHTML = h;

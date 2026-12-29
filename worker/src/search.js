@@ -3,6 +3,7 @@ import { rawDb } from "./d1meter.js";
 import { rateLimit, sha256hex } from "./util.js";
 import { embed, queryVectors, rrf, upsertVectors, vectorId } from "./vectors.js";
 import { countSearch } from "./search_demand.js";
+import { isImpressionBot } from "./botcheck.js";
 import { cacheEnv } from "./staging.js";
 
 const TYPES = new Set(["episode", "dub_episode", "entity", "person", "glossary", "blog", "event", "show", "page"]);
@@ -105,7 +106,7 @@ function normalizeTitle(value) {
 async function currentRows(db, ids) {
   const rows = new Map();
   if (!ids.length) return rows;
-  const found = await db.prepare("SELECT id,h,gone,title_norm FROM search_doc WHERE id IN (SELECT value FROM json_each(?))")
+  const found = await db.prepare("SELECT id,h,gone,title_norm,image FROM search_doc WHERE id IN (SELECT value FROM json_each(?))")
     .bind(JSON.stringify(ids)).all();
   for (const row of found.results || []) rows.set(row.id, row);
   return rows;
@@ -153,11 +154,12 @@ async function writeSearchDocs(db, docs, { weekly, release, removals = [] }) {
     pending.push(db.prepare("DELETE FROM search_fts WHERE rowid=(SELECT rowid FROM search_doc WHERE id=? AND gone=1)").bind(id));
   }
   for (const doc of docs) {
-    if (pending.length > (release ? 95 : 96)) await flush();
-    mark(doc.id);
     const h = hash(JSON.stringify(doc));
     const titleNorm = normalizeTitle(doc.title);
     const old = existing.get(doc.id);
+    const imageOnly = old && !old.gone && old.image !== doc.image && hash(JSON.stringify({ ...doc, image: old.image })) === old.h;
+    if (pending.length + (release ? 4 : 3) + (imageOnly ? 1 : 0) > 99) await flush();
+    mark(doc.id);
     if (old?.h === h && !old.gone) {
       if (old.title_norm !== titleNorm) {
         pending.push(db.prepare("UPDATE search_doc SET title_norm=? WHERE id=? AND title_norm<>?" + condition)
@@ -173,6 +175,13 @@ async function writeSearchDocs(db, docs, { weekly, release, removals = [] }) {
     // FTS must reflect the winning row, including when a stale upsert was ignored.
     pending.push(db.prepare("DELETE FROM search_fts WHERE rowid=(SELECT rowid FROM search_doc WHERE id=?)").bind(doc.id));
     pending.push(db.prepare("INSERT INTO search_fts(rowid,title,keywords,summary) SELECT rowid,title,keywords,summary FROM search_doc WHERE id=? AND gone=0").bind(doc.id));
+    // A thumbnail changes the document fingerprint, but neither the embedding
+    // nor its metadata. Reuse an up-to-date vector only if this write won.
+    if (imageOnly) {
+      pending.push(db.prepare(
+        "UPDATE search_vector SET h=? WHERE id=? AND h=? AND EXISTS (SELECT 1 FROM search_doc WHERE id=? AND h=? AND gone=0)",
+      ).bind(h, doc.id, old.h, doc.id, h));
+    }
     changed++;
   }
   await flush();
@@ -713,6 +722,40 @@ function countEntityFacet(rows) {
   return Object.fromEntries(Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 15));
 }
 
+// Web facets narrow one bounded, query-ranked pool (including vector hits).
+// Re-running LIMIT 1000 per filter made a narrower query show *more* hits.
+// Count each translation group once per available value, even if its displayed
+// representative belongs to another language. The chosen value ignores itself.
+function webFacets(ranked, filters) {
+  const counts = { type: new Map(), lang: new Map(), entity: new Map(), year: new Map() };
+  const scopes = Object.keys(counts).map(key => [key, filtersForFacet(filters, key)]);
+  const matches = [];
+  for (const row of ranked) {
+    if (matchesFilters(row, filters)) matches.push(row);
+    const path = resultPath(row);
+    for (const [key, others] of scopes) {
+      if (!matchesFilters(row, others)) continue;
+      const values = key === "entity" ? (row.entities || "").split(",")
+        : [key === "year" ? row.date?.slice(0, 4) : row[key]];
+      for (const value of values) {
+        if (!value) continue;
+        if (!counts[key].has(value)) counts[key].set(value, new Set());
+        counts[key].get(value).add(path);
+      }
+    }
+  }
+  const facets = {};
+  for (const [key, values] of Object.entries(counts)) {
+    let pairs = [...values].map(([value, paths]) => [value, paths.size]);
+    if (key === "entity") {
+      pairs.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      pairs = pairs.filter(([value], i) => i < 15 || value === filters.entity);
+    }
+    facets[key] = Object.fromEntries(pairs);
+  }
+  return { matches, facets };
+}
+
 // ctx (nur die Suche der Website, nicht MCP): zaehlt den Begriff anonym nach der Antwort (search_demand.js countSearch, Issue #156), aber nur mit c=1:
 // assets/search.js setzt es nur, wenn die Eingabe steht (Absenden, Adresse mit q, Filter/Mehr/Trefferklick, 1,5 s Tipppause), nie fuer Zwischenstaende
 // beim Tippen. Die Zaehlung laeuft ausschliesslich in ctx.waitUntil, die Antwortzeit aendert sich nicht; hier gibt es keinen weiteren KI- oder Vectorize-Aufruf.
@@ -744,18 +787,22 @@ export async function handleSearch(env, request, url, J, ctx) {
     year,
   };
   const pref = url.searchParams.get("pref") || "";
+  const faceted = url.searchParams.get("faceted") === "1";
+  // Crawlers and speculative fetches get the same results, without influencing
+  // the public rankings. A real search is a fetch(), not a document navigation.
+  const count = ctx?.waitUntil && url.searchParams.get("c") === "1" && !isImpressionBot(request);
   // D1-Kosten: Suchen unter 3 Zeichen pruefen den Titel per instr()/LIKE ueber alle aktiven Zeilen (bis zu 5 Scans je Anfrage). Ihre Antwort
   // haengt nur von den Parametern ab (keine Vektorsuche unter 3 Zeichen, kein Cookie), deshalb liegt sie 300 s im Kanten-Cache des Rechenzentrums;
   // ein Treffer kostet weder Ratenlimit noch D1. Schluessel mit Umgebung (qa.js cacheEnv: Staging und live teilen die Zone). Ein statischer Praefix-Index waere die gruendlichere Loesung, braucht aber Seitenbau und Migration.
   const shortKey = qLength < 3 && globalThis.caches?.default
-    ? new Request(`https://dedupe.m365.fm/${cacheEnv(env)}/search-short/v1?${new URLSearchParams({ q, lang: filters.lang, type: filters.type, entity: filters.entity, year, pref, page: String(page), size: String(size) })}`)
+    ? new Request(`https://dedupe.m365.fm/${cacheEnv(env)}/search-short/v1?${new URLSearchParams({ q, lang: filters.lang, type: filters.type, entity: filters.entity, year, pref, page: String(page), size: String(size), faceted: faceted ? "1" : "0" })}`)
     : null;
   if (shortKey) {
     const hit = await globalThis.caches.default.match(shortKey).catch(() => null);
     if (hit) {
       const data = await hit.json().catch(() => null);
       if (data) {
-        if (ctx?.waitUntil && url.searchParams.get("c") === "1") ctx.waitUntil(countSearch(env, { q, lang: pref, zero: !data.total, origin: url.origin }).catch(() => 0));
+        if (count) ctx.waitUntil(countSearch(env, { q, lang: pref, zero: !data.total, origin: url.origin }).catch(() => 0));
         return J(data, 200, { "cache-control": "public, max-age=300" });
       }
     }
@@ -769,7 +816,8 @@ export async function handleSearch(env, request, url, J, ctx) {
   }
 
   const tokenizer = await ensureSearchFts(env.DB);
-  const candidates = candidateQuery(tokenizer, q, normalizedQuery, filters, pref);
+  const queryFilters = faceted ? { lang: "", type: "", entity: "", year: "" } : filters;
+  const candidates = candidateQuery(tokenizer, q, normalizedQuery, queryFilters, pref);
   const [rawRows, vectorRows] = await Promise.all([
     env.DB.prepare(candidates.sql).bind(...candidates.params).all().then((result) => result.results || []),
     vectorCandidates(env, q, 50, pref).catch((error) => {
@@ -784,8 +832,9 @@ export async function handleSearch(env, request, url, J, ctx) {
     const rows = ranked.filter((row) => row[`in_${scope}`]);
     return filters.lang && scope !== "lang" ? rows : dedupeLanguages(rows, pref);
   };
-  const resultRows = rowsFor("main");
-  if (ctx?.waitUntil && url.searchParams.get("c") === "1") {
+  const web = faceted && webFacets(ranked, filters);
+  const resultRows = web ? dedupeLanguages(web.matches, filters.lang || pref) : rowsFor("main");
+  if (count) {
     ctx.waitUntil(countSearch(env, { q, lang: pref, zero: resultRows.length === 0, origin: url.origin })
       .catch((error) => console.warn("Suchbegriff nicht gezaehlt:", String(error?.message || error))));
   }
@@ -794,7 +843,7 @@ export async function handleSearch(env, request, url, J, ctx) {
   const body = {
     q, total: resultRows.length, page,
     results,
-    facets: {
+    facets: web ? web.facets : {
       type: countFacet(rowsFor("type"), "type", "type"),
       lang: countFacet(rowsFor("lang"), "lang", "lang"),
       entity: countEntityFacet(rowsFor("entity")),

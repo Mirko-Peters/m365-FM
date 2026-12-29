@@ -19,7 +19,7 @@ VERSION = 1
 # Keep public directory fields, never HTML or editable drafts. The actual
 # article is always rendered anew from its approved source.
 LIST_FIELDS = ("id", "slug", "handle", "name", "lang", "title", "summary", "published", "updated",
-               "created", "topics", "votes", "coauthors", "tr_of", "tr_index", "legacy", "ai_tr", "src_lang", "_original_title")
+               "created", "topics", "votes", "coauthors", "tr_of", "tr_index", "legacy", "ai_tr", "src_lang", "_original_title", "post_thumb")
 EXPORTS = {"blog": "items", "entity": "items", "qa": "items", "profiles": "people", "events": "events",
            "podcast": "items", "library": "items", "feed": "items", "video": "items", "show": "items",
            "guests": "items", "notes": "notes"}
@@ -509,6 +509,14 @@ class Edition:
         return {key.split("/", 1)[1] for key in self.articles}
 
     def remember(self, posts):
+        # Fast editions omit the HTML of unchanged imports. Keep only the
+        # resolved public thumbnail so their hub cards still match a full build.
+        from site_post_media import source_image
+        for p in posts:
+            if p.get("html"):
+                p.pop("post_thumb", None)
+                if image := source_image(p):
+                    p["post_thumb"] = image
         self.state["posts"] = [{k: p[k] for k in LIST_FIELDS if k in p} for p in posts]
         if self.fast:
             keys = {(p.get("lang"), post_key(p)) for p in posts}
@@ -642,12 +650,12 @@ class Edition:
         # Rewrite the OG, Twitter and structured image together; untouched
         # titles and every hand-picked image keep their original URLs.
         prefix = b"https://img.m365.fm/"
-        pattern = re.compile(rb'https://img\.m365\.fm/(og/[^"<> \t\r\n]+?\.png)(?=["<>\s])')
+        pattern = re.compile(rb'https://img\.m365\.fm/(og/[^"<> \t\r\n]+?\.png)(?=\\"|["<>\s])')
         def image(match):
             key = match[1]
             return prefix + b"release-share/" + key[3:] if key.decode("utf-8") in active else match[0]
         for path in self.writes:
-            if path.endswith(".html"):
+            if path.endswith(".html") or re.fullmatch(r"(?:[a-z]{2}/)?hub-[\w-]+\.json", path):
                 page = self.file(roots, path)
                 body = page.read_bytes()
                 final = pattern.sub(image, body)

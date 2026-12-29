@@ -97,3 +97,57 @@ document.querySelectorAll(".yt[data-id]").forEach(function(b){b.addEventListener
   document.addEventListener("focusin",function(e){upd(e.target)});
   document.addEventListener("input",function(e){upd(e.target)});
 }catch(e){}})();
+// Keep native search links and GET forms usable while the locale module loads.
+(function (script) {
+  function discard(img) {
+    if (img.matches?.("img.hub-pic,img.result-pic")) img.remove();
+  }
+  document.addEventListener("error", event => discard(event.target), true);
+  document.querySelectorAll("img.hub-pic,img.result-pic").forEach(img => {
+    if (img.complete && !img.naturalWidth) discard(img);
+  });
+  const link = document.querySelector(".sh .srch-l");
+  if (!link || !script?.dataset.finder) return;
+  const home = document.getElementById("help-q");
+  const field = home || document.getElementById("srch-q");
+  let ready;
+  function load() {
+    if (!ready) ready = import(new URL(script.dataset.finder, script.src).href)
+      .then(module => module.mount(link, home, script.dataset.api || ""))
+      .catch(() => null);
+    return ready;
+  }
+  function launch() {
+    if (field) {
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: "center" });
+      return;
+    }
+    load().then(search => search ? search.toggle() : location.assign(link.href));
+  }
+  link.setAttribute("aria-keyshortcuts", "/ Control+k Meta+k");
+  if (!field) {
+    link.addEventListener("pointerenter", load, { once: true });
+    link.addEventListener("focus", load, { once: true });
+  }
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault();
+    launch();
+  });
+  if (home) {
+    home.form.addEventListener("focusin", load, { once: true });
+    home.form.addEventListener("pointerenter", load, { once: true });
+    home.form.addEventListener("input", load, { once: true });
+    if (home.value || home.form.contains(document.activeElement)) load();
+  }
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey ||
+        event.target.isContentEditable || event.target.closest("input,textarea,select,[role=textbox]") ||
+        document.querySelector("dialog[open]")) return;
+    const mod = event.ctrlKey || event.metaKey;
+    if (mod ? event.key.toLowerCase() !== "k" : event.key !== "/") return;
+    event.preventDefault();
+    launch();
+  });
+})(document.currentScript);

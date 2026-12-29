@@ -73,9 +73,16 @@ test("Zaehlung: ueber den echten Worker-Einstieg in waitUntil, die Antwort warte
   globalThis.caches = { default: { match: async (k) => store.get(String(k)), put: async (k, v) => { store.set(String(k), v); } } };
   try {
     const pending = [], ctx = { waitUntil: (p) => pending.push(p) };
-    const get = (qs, ip = "198.51.100.1") => worker.fetch(new Request(`https://api-dub.m365.fm/api/search?${qs}`, { headers: { "cf-connecting-ip": ip } }), env, ctx);
+    const get = (qs, ip = "198.51.100.1", headers = {}) => worker.fetch(new Request(`https://api-dub.m365.fm/api/search?${qs}`, {
+      headers: { "cf-connecting-ip": ip, "user-agent": "Mozilla/5.0", ...headers },
+    }), env, ctx);
     await get("q=copilot+stu&pref=de"); await get("q=copilot+studi&pref=de&page=1");
     assert.equal(pending.length, 0, "ohne c=1 (Zwischenstaende beim Tippen) wird nichts gezaehlt");
+    for (const headers of [{ "user-agent": "Googlebot/2.1" }, { "user-agent": "bingbot/2.0" }, { "sec-purpose": "prefetch" }]) {
+      const bot = await get("q=Copilot+Studio&pref=de&faceted=1&c=1", undefined, headers);
+      assert.equal((await bot.json()).total, 1);
+      assert.equal(pending.length, 0, "Crawler und Vorabrufe beeinflussen keine Suchlisten");
+    }
     const r = await get("q=Copilot+Studio&pref=de&c=1");
     assert.equal(r.status, 200);
     assert.equal(pending.length, 1, "Zaehlung als waitUntil angemeldet");

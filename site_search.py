@@ -9,7 +9,7 @@
 import html as _h, json, re
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode
 
 import site_sitemaps as SMAP
 
@@ -88,12 +88,27 @@ def extract(url, html, lang_default, typ, allow_noindex=False):
     own = path.rstrip("/").split("/")[-1]
     ents = [e for e, _ in Counter(x for x in _RX["ent"].findall(html) if x != own).most_common(10)]
     kw = ", ".join(dict.fromkeys(_txt(str(k), 120) for k in kw if k))
-    img = g("ogi")
+    img = _h.unescape(g("ogi"))
+    kind = _type(path, typ, types)
+    if kind == "blog":
+        from site_post_media import article_image, public_image
+        # Limit the scan to the actual article. Header flags, profile photos,
+        # recommended episodes and related cards are not the post's artwork.
+        main = re.search(r"<article\b[^>]*>(.*?)</article>", html, re.I | re.S)
+        cover = article_image(main[1]) if main else ""
+        if not cover:
+            cover = public_image(img)
+        if not cover and img in ("https://img.m365.fm/" + folder + own_path.rstrip("/") + ".png"
+                                 for folder in ("og", "release-share") for own_path in (path, _base_path(url))):
+            cover = img   # exact card of this article, including translations sharing the original
+        img = cover
+    elif not img.startswith("https://img.m365.fm/") or img.startswith(
+            ("https://img.m365.fm/og/", "https://img.m365.fm/release-share/")):
+        img = ""
     _xd = re.search(r'<link rel="alternate" hreflang="x-default" href="([^"]+)"', html[:20000])   # Cluster der Sprachfassungen (auch Dub-Folgen mit eigenen Slugs)
-    return {"id": f"{g('lang') or lang_default}:{path}", "url": url, "lang": g("lang") or lang_default, "type": _type(path, typ, types),
+    return {"id": f"{g('lang') or lang_default}:{path}", "url": url, "lang": g("lang") or lang_default, "type": kind,
             "title": title, "summary": _txt(g("desc"), 300), "keywords": kw[:500], "entities": ents,
-            "date": date, "image": img if img.startswith("https://img.m365.fm/") and not img.startswith(
-                ("https://img.m365.fm/og/", "https://img.m365.fm/release-share/")) else "", "group": _xd.group(1) if _xd else ""}
+            "date": date, "image": img, "group": _xd.group(1) if _xd else ""}
 
 
 def entity_languages(urls, langs):
@@ -159,10 +174,10 @@ def manifest(docs, parts):
 
 # ---- Suchseite -------------------------------------------------------------------------------------------------------------------
 UI = {   # Oberflaeche der Suchseite (15 Sprachen); Typ-Namen in derselben Reihenfolge wie TYPES
-    "en": ("Search", "Search episodes, topics, people, glossary …", "Search", "{n} results", "No results. Try another spelling or fewer words.", "Type", "Language", "Topic", "Year", "All languages", "Load more", "Search is not available right now.", "Clear filters",
-           ("Episode", "Dub episode", "Entity", "Person", "Glossary", "Blog", "Event", "Show", "Page")),
-    "de": ("Suche", "Folgen, Themen, Personen, Glossar durchsuchen …", "Suchen", "{n} Treffer", "Keine Treffer. Andere Schreibweise oder weniger Wörter versuchen.", "Typ", "Sprache", "Thema", "Jahr", "Alle Sprachen", "Mehr laden", "Die Suche ist gerade nicht erreichbar.", "Filter zurücksetzen",
-           ("Folge", "Dub-Folge", "Entität", "Person", "Glossar", "Blog", "Event", "Show", "Seite")),
+    "en": ("Search", "Topic, question or error code", "Search", "{n} results", "No results. Try another spelling or fewer words.", "Content type", "Language", "Topic", "Year", "All languages", "Load more", "Search is not available right now.", "Clear filters",
+           ("Episode", "Translated episode", "Topic", "Person", "Glossary", "Article", "Event", "Show", "Page")),
+    "de": ("Suche", "Thema, Frage oder Fehlercode", "Suchen", "{n} Treffer", "Keine Treffer. Andere Schreibweise oder weniger Wörter versuchen.", "Inhaltstyp", "Sprache", "Thema", "Jahr", "Alle Sprachen", "Mehr laden", "Die Suche ist gerade nicht erreichbar.", "Filter zurücksetzen",
+           ("Folge", "Übersetzte Folge", "Thema", "Person", "Glossar", "Artikel", "Event", "Show", "Seite")),
     "fr": ("Recherche", "Rechercher épisodes, sujets, personnes, glossaire …", "Rechercher", "{n} résultats", "Aucun résultat. Essayez une autre orthographe ou moins de mots.", "Type", "Langue", "Sujet", "Année", "Toutes les langues", "Plus de résultats", "La recherche n'est pas disponible pour le moment.", "Effacer les filtres",
            ("Épisode", "Épisode doublé", "Entité", "Personne", "Glossaire", "Blog", "Événement", "Émission", "Page")),
     "es": ("Buscar", "Buscar episodios, temas, personas, glosario …", "Buscar", "{n} resultados", "Sin resultados. Prueba otra ortografía o menos palabras.", "Tipo", "Idioma", "Tema", "Año", "Todos los idiomas", "Cargar más", "La búsqueda no está disponible ahora.", "Quitar filtros",
@@ -204,19 +219,126 @@ CSS = (".srch-f{display:flex;gap:8px;margin:12px 0 18px}.srch-f input{flex:1;min
        ".srch-fa button{display:flex;justify-content:space-between;width:100%;gap:8px;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:3px 0;cursor:pointer}"
        ".srch-fa button[aria-pressed=true]{font-weight:700;color:var(--ac,#2b4bee)}.srch-fa button span{color:var(--mut,#667);font-variant-numeric:tabular-nums}"
        ".srch-r ol{list-style:none;padding:0;margin:0}.srch-r li{padding:12px 0;border-bottom:1px solid var(--line,#e4e6ee)}.srch-r a{font-weight:600}"
-       ".srch-r .m{font-size:.82rem;color:var(--mut,#667);margin:2px 0}.srch-r p{margin:4px 0 0}.srch-c{font-size:.9rem;color:var(--mut,#667)}")
+       ".srch-r .m{font-size:.82rem;color:var(--mut,#667);margin:2px 0}.srch-r p{margin:4px 0 0}.srch-c{font-size:.9rem;color:var(--mut,#667)}"
+       ".srch-r li{display:flow-root}.srch-r .result-pic{float:inline-start;margin:4px 0 8px;margin-inline-end:16px;width:min(30%,160px);height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--sky2);border-radius:8px}")
 
 
 def ui(lang):
     return UI.get(lang, UI["en"])
 
 
-def page_body(lang, api, base, lang_names):
-    import site_assets
+PUBLIC_TOPICS = json.loads((Path(__file__).parent / "data/search_topics.json").read_text("utf-8"))
+_TREND_LABELS = {
+    "de": ("Zuletzt gesucht", "Häufig gesucht", "Aktuelle Themen", "Suchtipps"),
+    "en": ("Recent searches", "Top searches", "Recent topics", "Try searching for"),
+    "fr": ("Recherches récentes", "Recherches populaires", "Sujets récents", "Suggestions"),
+    "es": ("Búsquedas recientes", "Más buscado", "Temas recientes", "Sugerencias"),
+    "it": ("Ricerche recenti", "Più cercati", "Temi recenti", "Suggerimenti"),
+    "nl": ("Recent gezocht", "Vaak gezocht", "Recente onderwerpen", "Zoektips"),
+    "pt": ("Pesquisas recentes", "Mais pesquisados", "Tópicos recentes", "Sugestões"),
+    "pl": ("Ostatnie wyszukiwania", "Popularne wyszukiwania", "Najnowsze tematy", "Propozycje"),
+    "id": ("Pencarian terbaru", "Pencarian teratas", "Topik terbaru", "Saran pencarian"),
+    "ru": ("Недавно искали", "Часто ищут", "Свежие темы", "Подсказки"),
+    "uk": ("Нещодавно шукали", "Часто шукають", "Нові теми", "Підказки"),
+    "ar": ("أحدث عمليات البحث", "الأكثر بحثًا", "أحدث المواضيع", "اقتراحات البحث"),
+    "he": ("חיפושים אחרונים", "חיפושים נפוצים", "נושאים אחרונים", "הצעות לחיפוש"),
+    "ja": ("最近の検索", "人気の検索", "最近のトピック", "検索候補"),
+    "ko": ("최근 검색어", "인기 검색어", "최근 주제", "추천 검색어"),
+}
+
+
+def trend_links(base, lang, posts=()):
+    """Crawlable fallback lists. Only the edge's aggregated rankings carry a search-activity label."""
+    from site_i18n import pfx
+    latest, top, current, tips = _TREND_LABELS[lang]
+    samples = ["aadsts53003", "passkeys", "teams"]
+    recent = []
+    for post in sorted((p for p in posts if p.get("lang") == lang and p.get("published")),
+                       key=lambda p: p["published"], reverse=True):
+        for key in post.get("topics") or []:
+            if key in PUBLIC_TOPICS and key not in recent and key not in samples:
+                recent.append(key)
+                break
+        if len(recent) == 3:
+            break
+    def row(kind, label, fallback, ids):
+        anchors = []
+        for key in ids:
+            term = PUBLIC_TOPICS[key][0]
+            url = base + pfx(lang) + "/search/?" + urlencode({"q": term})
+            anchors.append(f'<a href="{_h.escape(url)}"><bdi>{_h.escape(term)}</bdi></a>')
+        return (f'<div class="often" data-search-list="{kind}" data-label="{_h.escape(label)}">'
+                f'<strong>{_h.escape(fallback)}</strong>{"".join(anchors)}</div>')
+    return ('<div class="search-hints">' + row("latest", latest, current, recent or ["copilot", "onedrive", "sharepoint"])
+            + row("top", top, tips, samples) + '</div>')
+
+
+def search_config(lang, lang_names):
     t = ui(lang)
-    data = {"api": api, "lang": lang, "count": t[3], "none": t[4], "err": t[11], "more": t[10], "clear": t[12], "all": t[9],
+    return {"lang": lang, "count": t[3], "none": t[4], "err": t[11], "more": t[10], "clear": t[12], "all": t[9],
             "h": {"type": t[5], "lang": t[6], "entity": t[7], "year": t[8]}, "types": dict(zip(TYPES, t[13])), "langs": lang_names,
             "other": OTHER_LANG.get(lang, OTHER_LANG["en"])}
+
+
+_FINDER = {
+    "en": ("Close search", "View all results", "Searching…"),
+    "de": ("Suche schließen", "Alle Treffer anzeigen", "Suche läuft…"),
+    "fr": ("Fermer la recherche", "Voir tous les résultats", "Recherche en cours…"),
+    "es": ("Cerrar la búsqueda", "Ver todos los resultados", "Buscando…"),
+    "it": ("Chiudi ricerca", "Mostra tutti i risultati", "Ricerca in corso…"),
+    "nl": ("Zoeken sluiten", "Alle resultaten bekijken", "Bezig met zoeken…"),
+    "pt": ("Fechar pesquisa", "Ver todos os resultados", "Pesquisando…"),
+    "pl": ("Zamknij wyszukiwanie", "Zobacz wszystkie wyniki", "Wyszukiwanie…"),
+    "id": ("Tutup pencarian", "Lihat semua hasil", "Mencari…"),
+    "ru": ("Закрыть поиск", "Все результаты", "Поиск…"),
+    "uk": ("Закрити пошук", "Усі результати", "Пошук…"),
+    "ar": ("إغلاق البحث", "عرض جميع النتائج", "جارٍ البحث…"),
+    "he": ("סגירת החיפוש", "הצגת כל התוצאות", "מתבצע חיפוש…"),
+    "ja": ("検索を閉じる", "すべての検索結果を表示", "検索中…"),
+    "ko": ("검색 닫기", "모든 검색 결과 보기", "검색 중…"),
+}
+
+
+def facet_choices(lang, lang_names):
+    from datetime import date
+    import site_portal as portal
+    year = date.today().year
+    return {"type": dict(zip(TYPES, ui(lang)[13])), "entity": dict(portal.TOPICS), "lang": lang_names,
+            "year": {str(n): str(n) for n in range(year + 1, year - 9, -1)}}
+
+
+def facet_controls(lang, lang_names=None):
+    """Native GET controls on the home page work even before scripts have loaded."""
+    lang_names = lang_names or {key: key.upper() for key in UI}
+    labels = search_config(lang, lang_names)["h"]
+    fields = []
+    for key, choices in facet_choices(lang, lang_names).items():
+        label = _h.escape(labels[key])
+        options = "".join(f'<option value="{_h.escape(k)}">{_h.escape(v)}</option>' for k, v in choices.items())
+        fields.append(f'<label class="find-filter"><select name="{key}" aria-label="{label}">'
+                      f'<option value="">{label}</option>{options}</select></label>')
+    return f'<div class="find-facets" role="group" aria-label="{_h.escape(FILTER_LABELS[lang])}">{"".join(fields)}</div>'
+
+
+def write_finder_assets(lang_names):
+    """One cacheable, on-demand module per locale. No translations repeated in the page HTML."""
+    import site_assets as assets
+    import site_portal as portal
+    code = (assets.SRC / "finder.js").read_text("utf-8")
+    css = assets.path("finder.css")
+    for lang in lang_names:
+        t, home = ui(lang), portal.UI[lang]
+        close, view, busy = _FINDER[lang]
+        cfg = dict(search_config(lang, lang_names), css=css, title=t[0], submit=t[2],
+                   prompt=home["prompt"], topics=dict(portal.TOPICS), years=list(facet_choices(lang, lang_names)["year"]),
+                   filters=FILTER_LABELS[lang], close=close, view=view, busy=busy)
+        assets.put(f"finder-{lang}.js", code.replace("/*CONFIG*/{}", json.dumps(cfg, ensure_ascii=False, separators=(",", ":"))))
+
+
+def page_body(lang, api, base, lang_names, posts=()):
+    import site_assets
+    t = ui(lang)
+    data = dict(search_config(lang, lang_names), api=api)
     return (f'<style>{CSS}</style><h1>{_h.escape(t[0])}</h1>'
             f'<form class="srch-f" role="search" method="get"><label class="sr-only" for="srch-q">{_h.escape(t[0])}</label>'
             f'<input id="srch-q" type="search" name="q" dir="auto" placeholder="{_h.escape(t[1])}" autocomplete="off" maxlength="100" enterkeyhint="search">'
@@ -224,4 +346,5 @@ def page_body(lang, api, base, lang_names):
             f'<div class="srch" id="srch" data-cfg="{_h.escape(json.dumps(data, ensure_ascii=False))}">'
             f'<details class="srch-panel" hidden><summary>{FILTER_LABELS.get(lang, "Filters")}</summary><div class="srch-fa"></div></details>'
             f'<div><div class="srch-active"></div><div class="srch-r" aria-live="polite"></div></div></div>'
+            f'{trend_links(base, lang, posts)}'
             f'<script defer src="{base}{site_assets.path("search.js")}"></script>')

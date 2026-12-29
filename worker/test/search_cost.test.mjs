@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { handleSearch } from "../src/search.js";
+import { handleSearch, importEditionSearch } from "../src/search.js";
 
 async function setup() {
   const { DatabaseSync } = await import("node:sqlite");
@@ -24,6 +24,32 @@ const call = (env, q, ip = "203.0.113.20", ctx) => {
   const req = new Request(`https://api-dub.m365.fm/api/search?q=${encodeURIComponent(q)}`, { headers: { "cf-connecting-ip": ip } });
   return handleSearch(env, req, new URL(req.url), (data, status = 200) => ({ data, status }), ctx);
 };
+
+test("Artikelbilder behalten nur aktuelle Vektoren bei unverändertem Text und unveränderten Metadaten", async () => {
+  const { raw, env } = await setup();
+  const doc = { id: "de:/test/", url: env.SITE + "/test/", type: "blog", lang: "de", title: "Teams verwalten" };
+  const current = () => raw.prepare("SELECT d.h, v.h vector, d.image FROM search_doc d LEFT JOIN search_vector v ON v.id=d.id WHERE d.id=?").get(doc.id);
+  const publish = async revision => {
+    const id = String(revision).repeat(24);
+    const pages = { get: async () => ({ json: async () => ({ id, rows: [{ doc, fetched: "2026-12-29T10:00:00Z" }] }) }) };
+    return importEditionSearch({ ...env, CONTENT_RELEASES: "1", PAGES: pages }, { id, revision, parts: 1 });
+  };
+  await publish(1);
+  const original = current().h;
+  raw.prepare("INSERT INTO search_vector(id,vid,h) VALUES(?,'v1',?)").run(doc.id, original);
+  doc.image = "https://img.m365.fm/i/teams.webp";
+  await publish(2);
+  assert.notEqual(current().h, original);
+  assert.equal(current().image, doc.image);
+  assert.equal(current().h, current().vector);
+  doc.image = "";
+  doc.title = "Teams freigeben";
+  await publish(3);
+  assert.notEqual(current().h, current().vector);
+  doc.image = "https://img.m365.fm/i/updates.webp";
+  await publish(4);
+  assert.notEqual(current().h, current().vector, "ein veralteter Vektor bleibt zur Aktualisierung vorgemerkt");
+});
 
 test("Ratenlimit: mit RL_SEARCH keine D1-Zeile in ratelimit; abgelehnt -> 429; Bindung gestoert -> D1 wie bisher", async () => {
   const { raw, env } = await setup();
@@ -65,4 +91,56 @@ test("Kurze Suche (< 3 Zeichen): zweiter Abruf aus dem Kanten-Cache ohne D1 und 
     await call({ ...env, ENVIRONMENT: "staging" }, "AI");
     assert.equal(store.size, 2, "Staging bekommt einen eigenen Eintrag (gleiche Zone wie live)");
   } finally { globalThis.caches = old; }
+});
+test("web facets narrow one bounded set, count translations once per option and keep semantic hits", async t => {
+  const { raw, env, sql } = await setup();
+  t.after(() => raw.close());
+  env.RL_SEARCH = { limit: async () => ({ success: true }) };
+  const doc = raw.prepare("INSERT INTO search_doc(id,url,lang,type,title,title_norm,summary,keywords,entities,date,image,h,gone,updated,grp) VALUES(?,?,?,?,?,?,'','',?,?,'',?,0,1,?)");
+  const fts = raw.prepare("INSERT INTO search_fts(rowid,title,keywords,summary) VALUES(?,?,'','')");
+  function add(id, lang, type, title, topics, year, group) {
+    const url = "https://www.m365.fm/" + (lang === "en" ? "" : lang + "/") + id + "/";
+    const result = doc.run(id, url, lang, type, title, " " + title.toLowerCase() + " ", topics, year + "-01-01", id, group);
+    fts.run(result.lastInsertRowid, title);
+  }
+  for (let i = 0; i < 1140; i++) {
+    const type = i % 3 ? "episode" : "blog";
+    add("en-" + i, "en", type, "Teams training " + i, "teams,teams", "2024", "lesson-" + i);
+    if (i % 3 === 0) add("de-" + i, "de", type, "Teams lernen " + i, "teams,azure", "2025", "lesson-" + i);
+  }
+  add("semantic", "de", "blog", "Zusammenarbeit im Büro", "teams,remote", "2026", "semantic");
+  raw.exec("INSERT INTO search_vector(id,vid,h) VALUES('semantic','v1','1')");
+  let vectors = 0;
+  env.AI = { run: async () => ({ data: [Array(1024).fill(0.1)] }) };
+  env.VEC = { query: async () => { vectors++; return { matches: [{ id: "v1", score: 0.9 }] }; } };
+  async function search(filters = {}, q = "Teams") {
+    const u = new URL("https://api-dub.m365.fm/api/search");
+    u.search = new URLSearchParams({ q, pref: "de", faceted: "1", ...filters });
+    return handleSearch(env, new Request(u), u, data => data);
+  }
+  const filters = {};
+  let data = await search();
+  assert.equal(data.facets.entity.teams, data.total);
+  assert.equal(data.facets.entity.remote, 1);
+  assert.equal(data.facets.year["2026"], 1);
+  assert.equal(vectors, 1);
+  for (const [k, v] of [["type", "blog"], ["entity", "teams"], ["lang", "de"], ["year", "2026"]]) {
+    const prev = data;
+    filters[k] = v;
+    data = await search(filters);
+    assert.ok(data.total <= prev.total);
+    assert.equal(data.total, prev.facets[k][v], k + " predicts the next result count");
+    assert.equal(data.total, data.facets[k][v]);
+  }
+  assert.equal(data.total, 1);
+  assert.equal(data.results[0].title, "Zusammenarbeit im Büro");
+  assert.equal(vectors, 5);
+  assert.equal(sql.filter(q => q.includes("candidates_1 AS MATERIALIZED")).length, 0,
+    "one candidate set plus the locale boost, never a scan per facet");
+  delete env.AI;
+  const lexical = await search();
+  assert.equal(lexical.facets.entity.remote, undefined);
+  assert.equal((await search({ lang: "en" })).total, lexical.facets.lang.en);
+  assert.equal((await search(filters)).total, 0);
+  assert.equal((await search({}, "AI")).total, 1);
 });

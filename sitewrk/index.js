@@ -1,4 +1,6 @@
 // Worker vor der Plattform (GitHub Pages): Cache- und Sicherheits-Header, Bild-Optimierung (Polish), Weiterleitungen fuer den Umzug von www.m365.fm.
+import searchTopics from "../data/search_topics.json" with { type: "json" };
+
 const SEC = {
   "strict-transport-security": "max-age=31536000; includeSubDomains",
   "x-content-type-options": "nosniff",
@@ -362,7 +364,8 @@ function finishHeaders(h, p, status = 200) {
   // T41: Schriften aendern sich unter gleichem Namen nicht (1 Jahr), Bilder 1 Tag, Skripte/Stile 1 h und danach im Hintergrund pruefen
   h.set("cache-control", imm && status !== 200 && status !== 304 ? "public, max-age=60" : imm ? "public, max-age=31536000, immutable" : isImg ? "public, max-age=86400, stale-while-revalidate=604800"
     : isStatic ? "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400" : HTML_CC);
-  if (noindexPath(p)) h.set("x-robots-tag", "noindex");
+  if (/^\/(?:[a-z]{2}\/)?search\/(?:index\.html)?$/.test(p)) h.set("x-robots-tag", "noindex, follow");
+  else if (noindexPath(p)) h.set("x-robots-tag", "noindex");
   const tm = TRANSCRIPT.exec(p);
   if (tm) { h.set("content-type", CT[tm[1]]); h.set("x-robots-tag", "noindex"); h.set("access-control-allow-origin", "*"); }   // #266
   if (isImg) h.set("vary", "accept");
@@ -1055,11 +1058,76 @@ export function expireCampaign(res, at = Date.now()) {
   return out;
 }
 
+// Search rankings are aggregates, identical for crawlers and visitors. Fetch
+// only for the two opt-in slots. Never forward cookies, URL parameters or text
+// from a search, and never render labels or URLs supplied by the API.
+const TRENDS_TTL = 600;
+async function publicTrends(env, ctx) {
+  const endpoint = COMMUNITY_API + "/api/search/trends";
+  const cache = globalThis.caches?.default;
+  const key = new Request("https://www.m365.fm/__search-topics/v1");
+  try {
+    const stored = await cache?.match(key);
+    if (stored) return await stored.json();
+  } catch { /* a cache miss does not affect the static links */ }
+  try {
+    const signal = AbortSignal.timeout(1250);
+    const res = env.COMMUNITY
+      ? await env.COMMUNITY.fetch(new Request("https://community.internal/api/search/trends", { signal }))
+      : await fetch(endpoint, { signal, redirect: "manual" });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data?.top) || !Array.isArray(data?.latest)) return null;
+    const safe = {};
+    for (const kind of ["latest", "top"]) {
+      safe[kind] = [...new Set(data[kind].filter(k => typeof k === "string" && Object.hasOwn(searchTopics, k)))].slice(0, 3);
+    }
+    if (cache && ctx?.waitUntil) {
+      ctx.waitUntil(cache.put(key, Response.json(safe, { headers: {
+        "cache-control": "public, max-age=" + TRENDS_TTL,
+      } })).catch(() => {}));
+    }
+    return safe;
+  } catch { return null; }
+}
+
+export function withSearchTrends(request, env, ctx, res) {
+  if (request.method !== "GET" || res.status !== 200 || !res.body || typeof HTMLRewriter === "undefined" ||
+      !/^text\/html\b/i.test(res.headers.get("content-type") || "")) return res;
+  const url = new URL(request.url);
+  const match = /^\/([a-z]{2}\/)?(?:search\/)?(?:index\.html)?$/.exec(url.pathname);
+  if (!match || url.hostname !== "www.m365.fm" || isStaging(env)) return res;
+  const home = "/" + (match[1] || "");
+  let rankings;
+  const rw = new HTMLRewriter().on("[data-search-list]", {
+    async element(element) {
+      const kind = element.getAttribute("data-search-list");
+      if (kind !== "top" && kind !== "latest") return;
+      const data = await (rankings ||= publicTrends(env, ctx));
+      const keys = data?.[kind];
+      if (!Array.isArray(keys) || !keys.length) return;
+      const links = keys.slice(0, 3).map(key => {
+        if (typeof key !== "string" || !Object.hasOwn(searchTopics, key)) return "";
+        const label = searchTopics[key][0];
+        const href = home + "search/?" + new URLSearchParams({ q: label });
+        return `<a href="${esc(href)}"><bdi>${esc(label)}</bdi></a>`;
+      }).join("");
+      if (links) element.setInnerContent(`<strong>${esc(element.getAttribute("data-label"))}</strong>${links}`, { html: true });
+    },
+  });
+  const out = rw.transform(res);
+  for (const h of ["etag", "last-modified", "content-length"]) out.headers.delete(h);
+  if (!/private|no-store|no-cache/i.test(out.headers.get("cache-control") || "")) {
+    out.headers.set("cache-control", "public, max-age=120, s-maxage=" + TRENDS_TTL);
+  }
+  return out;
+}
+
 const worker = {
   async fetch(request, env, ctx) {
     const t0 = Date.now(), meas = {};   // Messung dieser Anfrage (site.fetch fuellt sie, s. logPage)
     const res = withSpeculation(request, env, await withPreload(request, env, markR2All(request, env, await site.fetch(request, env, ctx, meas))));
-    return finishPage(request, meas, meas.page ? expireCampaign(res) : res, Date.now() - t0);
+    return finishPage(request, meas, meas.page ? withSearchTrends(request, env, ctx, expireCampaign(res)) : res, Date.now() - t0);
   },
 };
 // Auslieferung ohne den Vorabruf-Header (partnerRequest ruft sie direkt auf: partner.m365.fm bekommt ihn nie)

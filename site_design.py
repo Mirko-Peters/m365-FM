@@ -239,7 +239,8 @@ def _search_link(home):
     lang = (_re.search(r"/([a-z]{2})/$", home) or [None, "en"])[1]
     t = _SS.ui(lang)[0]
     return (f'<a class="srch-l" href="{_e(home)}search/" aria-label="{_e(t)}" title="{_e(t)}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-            '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>')
+            '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+            f'<span>{_e(t)}</span><kbd aria-hidden="true">/</kbd></a>')
 
 
 def site_header(home, brand_href, menu, lang_html, bar_html="", profile=None):
