@@ -22,7 +22,7 @@ faq:
   - q: "How large can the Excel file be?"
     a: "Microsoft Learn lists a maximum upload size of 5 GB. Power Apps uploads the first 20 rows immediately so you can review the table, then uploads the rest in the background."
   - q: "Is there a newer way to build an app from a prompt?"
-    a: "Microsoft Learn documents the Power Apps vibe experience at vibe.powerapps.com as a preview. It creates an app from a prompt and can attach work files, emails or chats. The page does not describe uploading an Excel file directly, so use the Start with data route for a worksheet."
+    a: "Yes. Microsoft names Copilot Studio and Copilot Cowork as the successors to the Power Apps vibe preview at vibe.powerapps.com. Editing in that preview ended on November 30, 2026, and its apps can't be accessed after December 31, 2026. For a worksheet, use the Start with data route."
 ---
 To turn an Excel spreadsheet into a Power App, sign in to the Power Apps maker portal at make.powerapps.com, select **Start with data**, then **Upload file**, and import the workbook. Copilot reads the worksheet, proposes a table and builds a first app. You review the columns, save, test and publish. This article follows Microsoft's Learn exercise and the canvas-app article, and explains the second route, which connects to a workbook that stays in Excel.
 
@@ -98,7 +98,7 @@ The pages I read do not cover delegation or row-count limits for Excel data. Che
 
 ## What about building from a prompt?
 
-Microsoft Learn also documents the Power Apps vibe experience, which is in preview. You sign in at vibe.powerapps.com, enter a prompt and review a proposed plan. With **+ Add work content** you can attach work files, emails or chats, which requires a Copilot license. Encrypted or protected files are not supported, and Learn notes that large or complex content can reduce quality. The page does not describe uploading an Excel file as a starting point, and it lists limits such as one app per plan and no coauthoring. For a worksheet, the **Start with data** route is the documented path.
+The Power Apps vibe preview at vibe.powerapps.com is not an option for new apps: [Microsoft ended editing](https://learn.microsoft.com/power-apps/vibe/migrate-apps) on November 30, 2026, and its apps can't be accessed after December 31, 2026. Microsoft points to Copilot Studio and Copilot Cowork instead, where you describe the app in a prompt. For a worksheet, the **Start with data** route is the documented path.
 
 ## Related
 
