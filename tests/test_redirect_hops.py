@@ -18,6 +18,7 @@ import site_links as SL   # noqa: E402
 import site_podpage as PP   # noqa: E402
 import site_legacy_blog as LBL   # noqa: E402
 import site_sitemaps as SM   # noqa: E402
+from site_titles import Titles   # noqa: E402
 
 LG = ("de", "es", "fr", "it", "pt", "nl", "pl", "id", "ru", "uk", "ar", "he", "ja", "ko")
 INPUTS = PP.table_inputs()
@@ -32,6 +33,23 @@ TABLE, CLASH, CHAINS, DROPPED = PP.redirect_table(*INPUTS, LG=LG, docs=Path(temp
 
 
 class CanonicalTest(unittest.TestCase):
+    def test_short_listing_titles_belong_to_the_redirect_destination(self):
+        # Die neuen Adressen haben je nach Artikel die Endung -1 oder keine Nummer.
+        csp = "why-report-only-differs-from-enforced-in-content-security-policy"
+        for old, languages, terms in (
+            (VOICEMAIL + "-1", "ar de es fr id it nl pl pt ru uk", ("Microsoft Teams",)),
+            (csp, "ar de es fr id nl pl pt uk", ("Report-Only", "Enforced", "CSP")),
+        ):
+            for lang in languages.split():
+                with self.subTest(slug=old, lang=lang):
+                    source = LBL.url_of("/" + lang, old).rstrip("/")
+                    url = BASE + BLOG_MAP[source]
+                    title = Titles().choose(lang, url, "Langer Titel…", "")
+                    self.assertLessEqual(len(title), 62)
+                    self.assertNotIn("…", title)
+                    for term in terms:
+                        self.assertIn(term, title)
+
     def test_blog_links_to_episodes_and_current_articles(self):
         # Diese zwei Ziele stammen aus dem Live-Blog, nicht aus dem Podpage-Archiv.
         current = {"connect-copilot-to-salesforce-and-servicenow", "copilot-training-for-employees-by-role"}
