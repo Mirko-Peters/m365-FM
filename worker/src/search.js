@@ -6,6 +6,7 @@ import { countSearch, searchTerm } from "./search_demand.js";
 import { isImpressionBot } from "./botcheck.js";
 import { cacheEnv } from "./staging.js";
 import duplicatePosts from "../../data/blog_duplicates.json" with { type: "json" };
+import searchTopics from "../../data/search_topics.json" with { type: "json" };
 
 const TYPES = new Set(["episode", "dub_episode", "entity", "person", "glossary", "blog", "event", "show", "page"]);
 const VECTOR_BATCH_SIZE = 200;
@@ -418,28 +419,85 @@ export async function syncSearchVectors(env) {
   return { processed: docs.length, cursor: docs.at(-1).id };
 }
 
+// Only the fixed topic catalogue can create a shared entry. Its size is
+// bounded by the number of labels in the repo, regardless of visitor input.
+const topicLabels = new Map(Object.entries(searchTopics).flatMap(([topic, labels]) =>
+  labels.map((label, index) => [label.toLowerCase(), { label, key: topic + ":" + index }])));
+
+function validRanking(data, topK) {
+  return Array.isArray(data) && data.length <= topK && data.every(m =>
+    m && typeof m.id === "string" && Number.isFinite(m.score) &&
+    (m.grp == null || typeof m.grp === "string"));
+}
+
+function freshTopicRank(raw, topK) {
+  try {
+    const data = JSON.parse(raw);
+    if (Number.isSafeInteger(data.expires) && data.expires > now() && data.expires <= now() + 300 &&
+        validRanking(data.ranked, topK)) return data.ranked;
+  } catch { /* a bad entry is replaced on the next lookup */ }
+  return null;
+}
+
+async function loadRanking(env, query, topK) {
+  const [values] = await embed(env, [query], { collectLog: false, cacheTtl: 3600, requestTimeoutMs: 1000 });
+  const matches = await queryVectors(env, values, { topK, filter: { type: { $in: [...TYPES] } } });
+  return matches.slice(0, topK).filter(m => m && typeof m.id === "string" && Number.isFinite(m.score))
+    .map(({ id, score, metadata }) => ({ id, score, grp: typeof metadata?.grp === "string" ? metadata.grp : undefined }));
+}
+
+// Cache API entries are local to an edge location. For the public topics,
+// reuse a single ranking across locations, including a brief text-only
+// fallback. No free text, client identifier or document content enters D1.
+async function topicRanking(env, topic, topK) {
+  const key = `search_topic_rank:${cacheEnv(env)}:v1:${topK}:${topic.key}`;
+  let prior;
+  try { prior = (await meta(env.DB, key))?.v || ""; }
+  catch { return loadRanking(env, topic.label, topK); }
+  const current = prior && freshTopicRank(prior, topK);
+  if (current) return current;
+  let ranked, ttl = 300;
+  try { ranked = await loadRanking(env, topic.label, topK); }
+  catch {
+    console.warn("Semantische Themensuche vorübergehend nicht verfügbar");
+    ranked = [];
+    ttl = 30;
+  }
+  const value = JSON.stringify({ expires: now() + ttl, ranked });
+  try {
+    // Two simultaneous misses must not overwrite one another. Keep the
+    // first valid result even if the second model call timed out.
+    const saved = await env.DB.prepare(
+      "INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v WHERE meta.v=?",
+    ).bind(key, value, prior).run();
+    if (saved.meta?.changes === 0) {
+      return freshTopicRank((await meta(env.DB, key))?.v, topK) || ranked;
+    }
+  } catch { /* a failed cache write never discards live results */ }
+  return ranked;
+}
+
 // Reusing the vector ranking keeps facet counts stable across a burst of
 // filters even if a later embedding call times out. Cache no query text,
 // document bodies or user metadata. D1 still checks current visibility and
 // loads the latest version of every result on each request.
 async function vectorRanking(env, query, topK, faceted) {
+  const topic = faceted && topicLabels.get(query.toLowerCase());
+  if (topic) return topicRanking(env, topic, topK);
   const cache = faceted && globalThis.caches?.default;
   let key;
   if (cache && searchTerm(query)) {
     const id = await sha256hex(JSON.stringify([env.SESSION_SECRET || "", query, topK]));
-    key = new Request("https://dedupe.m365.fm/" + cacheEnv(env) + "/search-vectors/v1/" + id);
+    key = new Request("https://api-dub.m365.fm/" + cacheEnv(env) + "/search-vectors/v1/" + id);
     try {
       const hit = await cache.match(key);
       const data = hit && await hit.json();
-      if (Array.isArray(data) && data.length <= topK &&
-          data.every(m => m && typeof m.id === "string" && Number.isFinite(m.score))) return data;
+      if (validRanking(data, topK)) return data;
     } catch { /* a cache miss or a corrupt entry is harmless */ }
   }
   let ranked, ttl = 300;
   try {
-    const [values] = await embed(env, [query], { collectLog: false, cacheTtl: 3600, requestTimeoutMs: 1000 });
-    const matches = await queryVectors(env, values, { topK, filter: { type: { $in: [...TYPES] } } });
-    ranked = matches.slice(0, topK).map(({ id, score, metadata }) => ({ id, score, grp: metadata?.grp }));
+    ranked = await loadRanking(env, query, topK);
   } catch (error) {
     if (!key) throw error;
     // Keep a consistent text-only result set for a short interaction and
@@ -477,12 +535,17 @@ async function vectorCandidates(env, query, topK = 50, pref = "", minimumScore, 
       groups.set(group, { vectorScore: match.score, vectorRank: index + 1 });
     }
   }
-  const rows = (await env.DB.prepare(
+  const lookup = env.DB.prepare(
     "SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,sv.vid " +
     "FROM json_each(?) j CROSS JOIN search_vector sv ON sv.vid=j.value CROSS JOIN search_doc d ON d.id=sv.id WHERE d.gone=0 " +
     "UNION SELECT d.id,d.url,d.lang,d.type,d.title,d.summary,d.date,d.image,d.entities,d.grp,NULL AS vid FROM search_doc d " +
     "WHERE d.gone=0 AND ?<>'' AND d.lang=? AND d.grp IN (SELECT value FROM json_each(?))",
-  ).bind(JSON.stringify(ids), pref, pref, JSON.stringify([...groups.keys()])).all()).results || [];
+  ).bind(JSON.stringify(ids), pref, pref, JSON.stringify([...groups.keys()]));
+  const rows = (await lookup.all().catch(error => {
+    // Retry only this read-only lookup once, never a rate limit, write or AI call.
+    if (!faceted || !/network connection lost|connection reset|database is locked|database was reset/i.test(String(error?.message))) throw error;
+    return lookup.all();
+  })).results || [];
   const byVectorId = new Map(topMatches.map((match, index) =>
     [match.id, { vectorScore: match.score, vectorRank: index + 1 }]));
   const candidates = new Map();

@@ -193,7 +193,7 @@ test("web facets narrow one bounded set, count translations once per option and 
   }
   assert.equal(data.total, 1);
   assert.equal(data.results[0].title, "Zusammenarbeit im Büro");
-  assert.equal(vectors, 5);
+  assert.equal(vectors, 1, "all five web searches for the same public topic share one vector ranking");
   const scans = sql.filter(q => q.includes("eligible AS"));
   assert.equal(scans.length, 5);
   assert.ok(scans.every(q => (q.match(/search_fts MATCH/g) || []).length === 1),
@@ -276,4 +276,121 @@ test("web filtering reuses only the vector IDs and ranking, checks withdrawals a
   calls = 0;
   raw.exec("UPDATE search_doc SET gone=0 WHERE id='en:azure'");
   assert.equal((await find()).total, 2, "cache failures do not block semantic matches");
+});
+
+test("public topics keep the same results across cold locations, never store free input and recover from expiry", async t => {
+  const { raw, env } = await setup();
+  const before = globalThis.caches;
+  t.after(() => { raw.close(); globalThis.caches = before; });
+  raw.exec("INSERT INTO search_vector(id,vid,h) VALUES('en:azure','v1','1')");
+  // Every request reaches a different, empty edge cache.
+  globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+  let embeddings = 0, outage = false;
+  env.RL_SEARCH = { limit: async () => ({ success: true }) };
+  env.AI = { run: async () => {
+    embeddings++;
+    if (outage) throw Error("model offline");
+    return { data: [Array(1024).fill(0.1)] };
+  } };
+  env.VEC = { query: async () => ({ matches: [
+    { id: "v1", score: 0.9, metadata: { url: "not-for-cache", doc: "not-for-cache", grp: "lesson" } },
+  ] }) };
+  const search = async (filters = {}) => {
+    const u = new URL("https://api-dub.m365.fm/api/search");
+    u.search = new URLSearchParams({ q: "Microsoft Teams", faceted: "1", pref: "de", ...filters });
+    return handleSearch(env, new Request(u), u, data => data);
+  };
+  const rows = () => raw.prepare("SELECT k,v FROM meta WHERE k GLOB 'search_topic_rank:*'").all();
+  const unfiltered = await search();
+  assert.equal(unfiltered.total, 1);
+  outage = true;
+  const next = await search({ lang: "en", q: "microsoft TEAMS" });
+  assert.equal(next.total, unfiltered.facets.lang.en);
+  assert.equal(next.withoutFacet.lang, unfiltered.total);
+  assert.equal(embeddings, 1);
+  assert.equal(rows().length, 1);
+  assert.doesNotMatch(JSON.stringify(rows()), /microsoft teams|not-for-cache|Azure basics|https:|user@/i);
+  const first = rows();
+  await search({ q: "user@example.com" });
+  await search({ q: "Microsoft Teams in my private workspace" });
+  await search({ q: "Microsoft Team" });
+  await search({ faceted: "0" });
+  assert.deepEqual(rows(), first);
+  raw.exec("UPDATE search_doc SET gone=1 WHERE id='en:azure'");
+  assert.equal((await search()).total, 0, "an old rank cannot make a withdrawn document visible");
+  raw.exec("UPDATE search_doc SET gone=0 WHERE id='en:azure'");
+  raw.exec("UPDATE meta SET v=json_set(v,'$.expires',1) WHERE k GLOB 'search_topic_rank:*'");
+  assert.equal((await search()).total, 0, "expired ranks are no longer used");
+  outage = false;
+  assert.equal((await search()).total, 0, "a short text-only period survives an edge switch");
+  const errorRank = JSON.parse(rows()[0].v);
+  assert.ok(errorRank.expires > Date.now() / 1000 && errorRank.expires <= Date.now() / 1000 + 30);
+  raw.exec("UPDATE meta SET v='invalid' WHERE k GLOB 'search_topic_rank:*'");
+  assert.equal((await search()).total, 1);
+  assert.equal(rows().length, 1);
+  raw.exec("CREATE TRIGGER fail_cached_topic BEFORE INSERT ON meta WHEN NEW.k GLOB 'search_topic_rank:*' BEGIN SELECT RAISE(ABORT,'storage unavailable'); END");
+  assert.equal((await search({ q: "Outlook" })).total, 1, "failed writes must not lose available matches");
+  assert.equal(rows().length, 1);
+});
+
+test("overlapping topic misses keep the first published ranking, even when the slower model call fails", async t => {
+  const { raw, env } = await setup();
+  t.after(() => raw.close());
+  raw.exec("INSERT INTO search_vector(id,vid,h) VALUES('en:azure','v1','1')");
+  const started = Promise.withResolvers(), release = Promise.withResolvers();
+  let embeddings = 0;
+  env.RL_SEARCH = { limit: async () => ({ success: true }) };
+  env.AI = { run: async () => {
+    if (++embeddings === 1) {
+      started.resolve();
+      await release.promise;
+      throw Error("model offline");
+    }
+    return { data: [Array(1024).fill(0.1)] };
+  } };
+  env.VEC = { query: async () => ({ matches: [{ id: "v1", score: 0.9 }] }) };
+  async function search() {
+    const url = new URL("https://api-dub.m365.fm/api/search?q=Microsoft+Teams&faceted=1&pref=de");
+    return handleSearch(env, new Request(url), url, data => data);
+  }
+  const slow = search();
+  await started.promise;
+  const fast = await search();
+  release.resolve();
+  assert.equal(fast.total, 1);
+  assert.deepEqual(await slow, fast);
+  assert.deepEqual(await search(), fast);
+  assert.equal(embeddings, 2);
+  env.ENVIRONMENT = "staging";
+  await search();
+  assert.equal(embeddings, 3, "staging cannot use the live ranking");
+});
+
+test("an interrupted document lookup cannot silently drop a cached vector hit during a filter change", async t => {
+  const { raw, env } = await setup();
+  t.after(() => raw.close());
+  raw.exec("INSERT INTO search_vector(id,vid,h) VALUES('en:azure','v1','1')");
+  env.RL_SEARCH = { limit: async () => ({ success: true }) };
+  env.AI = { run: async () => ({ data: [Array(1024).fill(0.1)] }) };
+  env.VEC = { query: async () => ({ matches: [{ id: "v1", score: 0.9 }] }) };
+  const { prepare } = env.DB;
+  let reads = 0;
+  env.DB.prepare = q => {
+    const stmt = prepare(q);
+    if (!q.includes("JOIN search_vector sv")) return stmt;
+    const all = stmt.all;
+    stmt.all = async () => {
+      if (++reads === 2) throw Error("D1_ERROR: Network connection lost");
+      return all();
+    };
+    return stmt;
+  };
+  async function search(lang) {
+    const url = new URL("https://api-dub.m365.fm/api/search?q=Microsoft+Teams&faceted=1&pref=de&lang=" + lang);
+    return handleSearch(env, new Request(url), url, data => data);
+  }
+  const first = await search("");
+  assert.equal(first.total, 1);
+  assert.equal((await search("en")).total, first.facets.lang.en);
+  assert.equal(reads, 3);
 });
