@@ -3,11 +3,13 @@
 Worker-Code) und ueber seinen Python-Nachbau (site_links.py) in hoechstens einem Schritt an einem Ziel an, das selbst nicht weiterleitet."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +22,7 @@ import site_sitemaps as SM   # noqa: E402
 LG = ("de", "es", "fr", "it", "pt", "nl", "pl", "id", "ru", "uk", "ar", "he", "ja", "ko")
 INPUTS = PP.table_inputs()
 BASE = "https://www.m365.fm"
+VOICEMAIL = "voicemail-in-teams-the-complete-guide-for-microsoft-teams-users-and-admins"
 POSTS = [{"handle": LBL.HANDLE, "lang": lang, "slug": slug, "tr_index": True, "tr_of": "en" if lang != "en" else ""}
          for lang in ("en", *LG) for pair in LBL.DUPLICATE_POSTS.items() for slug in pair]
 CURRENT, BLOG_MAP = LBL.canonical_posts(POSTS)
@@ -104,12 +107,29 @@ class CanonicalTest(unittest.TestCase):
         self.assertFalse(SL.rule_target("/show/episodes/test-original/", TABLE))
         self.assertFalse(SL.rule_target("/de/show/episodes/test-original/transcript.vtt", TABLE))
 
-    def test_explicit_pairs_are_identical_imports_and_point_to_the_newer_revision(self):
+    def test_voicemail_revised_article_keeps_the_complete_earlier_version(self):
+        slug = VOICEMAIL
+        self.assertEqual(LBL.DUPLICATE_POSTS.get(slug + "-1"), slug)
+        archive = {p["slug"]: p for p in INPUTS[3]}
+        before, after = archive[slug + "-1"], archive[slug]
+        # Nur die drei ergänzten Abschnitte aus der neueren Fassung ausblenden.
+        additions = (r'<section class="quick-answer">.*?</section>\s*'
+                     r'<section><h2>voicemail in Teams: practical checklist</h2>.*?</section>'
+                     r'|<section class="listen-to-box">.*?</section>')
+        core, removed = re.subn(additions, "", after["html"], flags=re.S)
+        self.assertEqual(removed, 2)
+        self.assertTrue(core == before["html"])
+        self.assertFalse(Counter(before["links"]) - Counter(after["links"]))
+
+    def test_explicit_pairs_preserve_content_and_point_to_the_newer_revision(self):
         archive = {p["slug"]: p for p in INPUTS[3]}
         self.assertEqual(len(CURRENT), len(BLOG_MAP))
         self.assertEqual(len(BLOG_MAP), (1 + len(LG)) * len(LBL.DUPLICATE_POSTS))
         for old, new in LBL.DUPLICATE_POSTS.items():
-            for key in ("title", "html", "faq", "links"):
+            keys = ("title", "faq")
+            if old != VOICEMAIL + "-1":
+                keys += ("html", "links")
+            for key in keys:
                 self.assertTrue(archive[old].get(key) == archive[new].get(key), (old, key))
             self.assertLess(archive[old]["modified"], archive[new]["modified"])
             dest = LBL.url_of("", new)
