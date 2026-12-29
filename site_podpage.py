@@ -521,7 +521,16 @@ def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None, *
     for sl in plist: add(f"/{sl}", f"/show/{sl}/")
     for x in guests: add(f"/guests/{x['slug']}", "/entity/mirko-peters/" if x["slug"] == "mirko-peters" else f"/show/guests/{x['slug']}/")   # T12: Mirko direkt auf die Personen-Entitaet
     for old, new in (("/episodes", "/show/episodes/"), ("/guests", "/show/guests/"), ("/hosts", "/show/hosts/"), ("/people", "/show/hosts/"), ("/sponsors", "/show/sponsors/"), ("/reviews", "/show/reviews/"), ("/podroll", "/show/listen/"), ("/videos", "/show/"), ("/blog", "/community/u/mirko-p/blog/" if bposts else "/show/")): rd.setdefault(old, new)
-    for p in bposts: rd[f"/blog/{p['slug']}"] = f"/community/u/mirko-p/blog/{p['slug']}/"; rd[f"/show/blog/{p['slug']}"] = f"/community/u/mirko-p/blog/{p['slug']}/"
+    for p in bposts:
+        slug = p["slug"]
+        target = f"/community/u/mirko-p/blog/{slug}/"
+        rd[f"/blog/{slug}"] = rd[f"/show/blog/{slug}"] = target
+        # Bei zwei Artikeln enthält schon der Original-Link den Namen der
+        # Show. Nur belegte Pfade mit passendem Slug übernehmen, nie freie URLs.
+        original = re.fullmatch(r"https?://(?:www\.)?m365\.fm/m365-fm-podcast/blog/([a-z0-9-]+)/?", p.get("url") or "")
+        if original and original[1] == slug:
+            rd[f"/m365-fm-podcast/blog/{slug}"] = target
+            rd["/m365-fm-podcast/blog"] = "/community/u/mirko-p/blog/"
     if bposts: rd["/show/blog"] = "/community/u/mirko-p/blog/"
     for a, s in blog_aliases({p["slug"] for p in bposts}).items():   # verlinkter Slug des vollen Titels -> Beitrag mit "-"-Slug (BLOG_ALIAS)
         for pre in ("/blog/", "/show/blog/", "/community/u/mirko-p/blog/"): rd[pre + a] = f"/community/u/mirko-p/blog/{s}/"
