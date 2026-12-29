@@ -65,9 +65,10 @@ async function r2Page(request, env, ctx, url, p, st = {}, all = false) {
     ctx.waitUntil(cache.put(ck, hit.clone()).catch(() => {}));
   }
   if (hit.headers.get("x-r2-miss")) return null;
-  const h = new Headers({ "content-type": "text/html; charset=utf-8", "cache-control": HTML_CC, "x-m365-cache": state });
+  const h = new Headers({ "content-type": "text/html; charset=utf-8", "x-m365-cache": state });
   for (const k of ["etag", "last-modified"]) { const v = hit.headers.get(k); if (v) h.set(k, v); }
-  for (const [k, v] of Object.entries(SEC)) h.set(k, v);
+  // Auch ohne passende Bau-Kennung gelten die gleichen Robots- und Cache-Header, einschliesslich 304.
+  finishHeaders(h, d);
   if (notModified(request, h.get("etag"), h.get("last-modified"))) return new Response(null, { status: 304, headers: h });
   return new Response(request.method === "HEAD" ? null : hit.body, { status: 200, headers: h });
 }

@@ -37,6 +37,7 @@ const B = {
   "pages/show/episodes/a/index.html": obj("<html>r2 folge</html>", "text/html; charset=utf-8", { src: "docs" }),
   "pages/entity/x/index.html": obj("<html>r2 entity x</html>", "text/html; charset=utf-8"),
   "pages/fr/blog/a/index.html": obj("<html>r2 fr blog</html>", "text/html; charset=utf-8"),
+  "pages/fr/search/index.html": obj("<html>r2 fr search</html>", "text/html; charset=utf-8"),
   "pages/fr/index.html": obj("<html>r2 fr start</html>", "text/html; charset=utf-8", { src: "docs" }),
   "pages/community/u/x/index.html": obj("<html>r2 profil</html>", "text/html; charset=utf-8", { src: "docs" }),
   "pages/de/show/episodes/a/index.html": obj("<html>r2 de folge</html>", "text/html; charset=utf-8"),   // nur im Bucket (site_podpage.py, write_r2)
@@ -61,6 +62,30 @@ const pageGets = () => r2Gets.filter((k) => k !== "pages/r2-build.txt");   // Bu
 const logs = [], log0 = console.log;
 console.log = (...a) => { if (typeof a[0] === "string" && a[0].startsWith('{"m":"r2page"')) logs.push(JSON.parse(a[0])); else log0(...a); };
 const withCf = (r, cf) => { Object.defineProperty(r, "cf", { value: cf }); return r; };
+
+for (const [mode, src] of [["1", "r2direct"], ["0", "r2fallback"]]) {
+  test("Suche behaelt noindex, follow beim Serverwechsel und aus dem Cache: " + src, async () => {
+    fresh(); ORIGIN_BUILD = "b2";
+    const e = { ...env, R2_PRIMARY: mode };
+    const path = "/fr/search/?q=Teams&type=blog";
+    const get = await run(req(path), e);
+    assert.equal(get.status, 200);
+    assert.ok(st(get).includes('src;desc="' + src + '"'), st(get));
+    assert.equal(get.headers.get("x-m365-cache"), "MISS");
+    assert.equal(get.headers.get("x-robots-tag"), "noindex, follow");
+    const head = await run(new Request(req("/fr/search/"), { method: "HEAD" }), e);
+    assert.equal(head.status, 200);
+    assert.equal(head.headers.get("x-m365-cache"), "HIT");
+    assert.equal(head.headers.get("x-robots-tag"), "noindex, follow");
+    assert.equal(head.body, null);
+    const cached = await run(req(path, { "if-none-match": get.headers.get("etag") }), e);
+    assert.equal(cached.status, 304);
+    assert.equal(cached.headers.get("x-robots-tag"), "noindex, follow");
+    const article = await run(req("/fr/blog/a/"), e);
+    assert.equal(article.status, 200);
+    assert.equal(article.headers.get("x-robots-tag"), null);
+  });
+}
 
 test("Kaltes Isolat ohne geteilte Kennung: R2-only-Seite gleich aus dem Bucket (r2direct), kein GitHub Pages; Pruefung legt die Kennung im Kanten-Cache ab", async () => {
   fresh();
