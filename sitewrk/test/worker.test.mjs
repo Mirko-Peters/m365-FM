@@ -33,12 +33,24 @@ const run = async (r) => { const w = []; const res = await W.fetch(r, env, { wai
 
 const HTML_CC = "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";
 test("search URLs including queries and facets are crawlable but noindex, follow", async () => {
-  for (const path of ["/search/", "/de/search/?q=Copilot&type=blog&lang=de", "/fr/search/?q=Teams", "/ja/search/index.html"]) {
+  for (const path of ["/search/", "/de/search/?q=Copilot&type=blog&lang=de", "/fr/search/?q=Teams", "/ja/search/"]) {
     const response = await run(req(path, "DE"));
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("x-robots-tag"), "noindex, follow");
   }
   assert.equal((await run(req("/", "US"))).headers.has("x-robots-tag"), false);
+});
+test("search aliases retain the full query on GET and HEAD and end at a crawlable noindex page", async () => {
+  const q = "?q=A%2BB+%26+C&lang=de&type=blog&type=episode&topic=teams";
+  for (const method of ["GET", "HEAD"]) {
+    const r = await run(req("/ja/search/index.html" + q, "DE", {}, method));
+    assert.equal(r.status, 301);
+    assert.equal(r.headers.get("location"), "https://www.m365.fm/ja/search/" + q);
+    const dest = await run(req("/ja/search/" + q, "DE", {}, method));
+    assert.equal(dest.status, 200);
+    assert.equal(dest.headers.get("x-robots-tag"), "noindex, follow");
+  }
+  assert.notEqual((await run(req("/ja/search/index.html", "DE", {}, "POST"))).status, 301);
 });
 test("HTML-Adressen erkennen", () => {
   assert.ok(isHtmlPath("/") && isHtmlPath("/de/entity/x/") && isHtmlPath("/impressum") && isHtmlPath("/a.html"));
@@ -180,10 +192,12 @@ test("R2 zuerst nur bei gleicher Bau-Kennung: abweichend, fehlend oder ohne Buck
   store.clear(); await warm();
   const ok = await run2(req("/", "US")); assert.equal(ok.headers.get("x-m365-src"), "r2");
 });
-test("R2 zuerst: CORS wie GitHub Pages, /a/index.html teilt den Cache-Eintrag mit /a/, Unicode-Pfade, Lesefehler -> GitHub Pages", async () => {
+test("R2 zuerst: CORS, index.html direkt zum Verzeichnis, Unicode-Pfade, Lesefehler -> GitHub Pages", async () => {
   store.clear(); globalThis.ORIGIN_BUILD = "b1"; await warm();
   const j = await run2(req("/feed.json", "DE")); assert.equal(j.headers.get("access-control-allow-origin"), "*");
-  await run2(req("/de/r2only/index.html", "DE")); assert.ok(store.has("https://www.m365.fm/__r2c/@b1/de/r2only/"), "Schluessel mit Bau-Kennung, ohne index.html");
+  const index = await run2(req("/de/r2only/index.html", "DE"));
+  assert.equal(index.status, 301); assert.equal(index.headers.get("location"), "https://www.m365.fm/de/r2only/");
+  await run2(req("/de/r2only/", "DE")); assert.ok(store.has("https://www.m365.fm/__r2c/@b1/de/r2only/"), "Schluessel mit Bau-Kennung, ohne index.html");
   assert.ok(![...store.keys()].some((k) => k.endsWith("index.html/")));
   const ru = await run2(req("/ru/tag/" + encodeURIComponent("облако") + "/", "US")); assert.equal(await ru.text(), "<html>ru tag</html>");
   const br = await run2(req("/broken.json", "US")); assert.equal(br.status, 404, "Lesefehler: weiter zu GitHub Pages (hier 404), keine Ausnahme");
@@ -203,7 +217,8 @@ test("R2-Rueckfall (R2_PRIMARY=0, Sprachseiten nur im Bucket): Unicode-Pfade, /i
   assert.equal(ru.headers.get("cache-control"), HTML_CC); assert.equal(ru.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains"); assert.equal(ru.headers.get("x-content-type-options"), "nosniff");
   assert.ok(store.has("https://www.m365.fm/__r2c/ru/tag/%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE/"), "Cache-Schluessel kodiert wie die Purge-Adressen");
   const hit = await go(req("/ru/tag/" + encodeURIComponent("облако") + "/", "US")); assert.equal(hit.headers.get("x-m365-cache"), "HIT");
-  const ix = await go(req("/fr/tag/x/index.html", "FR")); assert.equal(ix.status, 200); assert.equal(await ix.text(), "<html>r2 pages/fr/tag/x/index.html</html>");
+  const ix = await go(req("/fr/tag/x/index.html", "FR")); assert.equal(ix.status, 301); assert.equal(ix.headers.get("location"), "https://www.m365.fm/fr/tag/x/");
+  assert.equal(await (await go(req("/fr/tag/x/", "FR"))).text(), "<html>r2 pages/fr/tag/x/index.html</html>");
   const ns = await go(req("/fr/tag/x?utm_source=a", "FR")); assert.equal(ns.status, 301); assert.equal(ns.headers.get("location"), "https://www.m365.fm/fr/tag/x/?utm_source=a");
   const bad = await go(req("/ru/tag/%E0%A4%A/", "RU")); assert.equal(bad.status, 404, "ungueltige Kodierung: kein Absturz");
   const miss = await go(req("/fr/tag/fehlt", "FR")); assert.equal(miss.status, 404, "ohne Seite im Bucket kein 301");
@@ -234,7 +249,8 @@ test("Pfad-Schluessel: Schluessel ohne Bau-Kennung, kodiert wie die Purge-Adress
   store.clear(); await deployP("p1-pfad");
   const ru = await runP(req("/ru/tag/" + encodeURIComponent("облако") + "/", "US")); assert.equal(ru.headers.get("x-m365-src"), "r2");
   assert.ok(store.has("https://www.m365.fm/__r2f/ru/tag/%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE/"), "gleiche Adresse wie der Purge (tests/test_kanten_cache.py)");
-  await runP(req("/de/r2only/index.html", "DE")); assert.ok(store.has("https://www.m365.fm/__r2f/de/r2only/"), "/a/index.html und /a/ teilen den Eintrag");
+  assert.equal((await runP(req("/de/r2only/index.html", "DE"))).status, 301);
+  await runP(req("/de/r2only/", "DE")); assert.ok(store.has("https://www.m365.fm/__r2f/de/r2only/"), "nur die Verzeichnisadresse im Cache");
   await runP(req("/feed.json", "DE")); assert.ok(store.has("https://www.m365.fm/__r2f/feed.json"));
   assert.ok(![...store.keys()].some((k) => k.includes("@p1")), "keine Bau-Kennung im Schluessel");
 });

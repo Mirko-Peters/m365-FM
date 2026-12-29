@@ -63,11 +63,25 @@ def legacy_target(p0, table):
 
 
 _EN_PREFIX = re.compile(r"/en(/.*)?", re.S)
+_INDEX_FILE = re.compile(r"/(?:[\w%~-]+/)*index\.html")
+_FEED_INDEX = re.compile(r"(?:/de)?/community/feed/\d+-[a-z0-9-]*/index\.html")
+_RESERVED_DIR = re.compile(r"^/(?:[a-z]{2}/)?(?:__|(?:api|assets|og|covers|fonts|pages|meta|callback|admin|redaktion|moderation|sponsor/dashboard)(?:/|$))")
+_DIRECTORY = re.compile(r"/(?:(?:" + EP_LANGS + r"|en)/)?(?:search|community)|/de/anbieter|/providers|/(?:" + EP_LANGS + r")")
 
 
 def rule_step(p, table):
     """sitewrk/index.js ruleStep(): reine Adressregeln ohne Ursprung, ein Schritt. Ziel oder ""."""
-    to = legacy_target(p.rstrip("/") or "/", table)
+    p0 = p.rstrip("/") or "/"
+    if (p.endswith("/index.html") and _INDEX_FILE.fullmatch(p) and not _RESERVED_DIR.match(p)
+            and not _FEED_INDEX.fullmatch(p) and not re.search(r"%(?:2f|5c|2e)", p, re.I)):
+        return p[:-len("index.html")]
+    if p0 == "/de/live":
+        return "/de/podcast/"
+    if p0 == "/show/guests/mirko-peters":
+        return "/entity/mirko-peters/"
+    if not p.endswith("/") and _DIRECTORY.fullmatch(p):
+        return p + "/"
+    to = legacy_target(p0, table)
     if to:
         return to
     m = _MIRKO.fullmatch(p)   # alter Name des Blog-Profils

@@ -14,9 +14,68 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import site_links as SL   # noqa: E402
 import site_podpage as PP   # noqa: E402
+import site_legacy_blog as LBL   # noqa: E402
+import site_sitemaps as SM   # noqa: E402
 
 LG = ("de", "es", "fr", "it", "pt", "nl", "pl", "id", "ru", "uk", "ar", "he", "ja", "ko")
-TABLE, CLASH, CHAINS, DROPPED = PP.redirect_table(*PP.table_inputs(), LG=LG, docs=Path(tempfile.mkdtemp()))
+INPUTS = PP.table_inputs()
+BASE = "https://www.m365.fm"
+POSTS = [{"handle": LBL.HANDLE, "lang": lang, "slug": slug, "tr_index": True, "tr_of": "en" if lang != "en" else ""}
+         for lang in ("en", *LG) for pair in LBL.DUPLICATE_POSTS.items() for slug in pair]
+CURRENT, BLOG_MAP = LBL.canonical_posts(POSTS)
+EP_MAP = {"/de/show/episodes/test-original": "/de/test-deutsche-folge/"}
+TABLE, CLASH, CHAINS, DROPPED = PP.redirect_table(*INPUTS, LG=LG, docs=Path(tempfile.mkdtemp()),
+                                                blog_redirects=BLOG_MAP, episode_redirects=EP_MAP)
+
+
+class CanonicalTest(unittest.TestCase):
+    def test_only_localized_copies_with_a_matching_published_dub(self):
+        names = ["test-original", "foreign", "language", "params", "missing", "empty", "no-dub", "file"]
+        translations = {"de": {s: [s] for s in names if s != "missing"}, "en": {"test-original": ["Title"]}}
+        translations["de"]["empty"] = [""]
+        alts = {s: {"de": (f"{BASE}/de/{s}/", "Titel")} for s in names if s != "no-dub"}
+        alts["test-original"] = {"de": (BASE + "/de/test-deutsche-folge/", "Titel"), "en": (BASE + "/en/en/", "Title")}
+        alts["foreign"]["de"] = (BASE + ".example.org/de/title/", "Titel")
+        alts["language"]["de"] = (BASE + "/fr/titre/", "Titre")
+        alts["params"]["de"] = (BASE + "/de/folge/?utm_source=test", "Titel")
+        alts["file"]["de"] = (BASE + "/de/folge/transcript.vtt", "Titel")
+        self.assertEqual(PP.localized_episode_redirects([{"slug": s} for s in names], translations, alts, BASE), EP_MAP)
+        self.assertEqual(SL.rule_target("/de/show/episodes/test-original/index.html", TABLE), "/de/test-deutsche-folge/")
+        self.assertFalse(SL.rule_target("/show/episodes/test-original/", TABLE))
+        self.assertFalse(SL.rule_target("/de/show/episodes/test-original/transcript.vtt", TABLE))
+
+    def test_explicit_pairs_are_identical_imports_and_point_to_the_newer_revision(self):
+        archive = {p["slug"]: p for p in INPUTS[3]}
+        self.assertEqual(len(CURRENT), len(BLOG_MAP))
+        self.assertEqual(len(BLOG_MAP), (1 + len(LG)) * len(LBL.DUPLICATE_POSTS))
+        for old, new in LBL.DUPLICATE_POSTS.items():
+            for key in ("title", "html", "faq", "links"):
+                self.assertTrue(archive[old].get(key) == archive[new].get(key), (old, key))
+            self.assertLess(archive[old]["modified"], archive[new]["modified"])
+            dest = LBL.url_of("", new)
+            for src in ("/" + old, "/blog/" + old, "/show/blog/" + old, LBL.url_of("", old).rstrip("/")):
+                self.assertEqual(TABLE[src], dest)
+                self.assertEqual(SL.rule_target(src + "/index.html", TABLE), dest)
+            for lang in LG:
+                a, b = LBL.url_of("/" + lang, old), LBL.url_of("/" + lang, new)
+                self.assertEqual(SL.rule_target(a, TABLE), b)
+                self.assertFalse(SL.rule_target(b, TABLE))
+                keep, removed = SM.drop_redirected([(BASE + a, "", None), (BASE + b, "", None)], TABLE)
+                self.assertEqual([x[0] for x in keep], [BASE + b])
+                self.assertEqual(removed, [BASE + a])
+
+    def test_other_authors_numbered_posts_and_missing_translations_survive(self):
+        old, new = next(iter(LBL.DUPLICATE_POSTS.items()))
+        p = {"handle": LBL.HANDLE, "lang": "de", "slug": old}
+        others = [dict(p, slug="unrelated-1"), dict(p, handle="other"), dict(p, lang="it")]
+        unpublished = dict(p, slug=new, tr_of="en", tr_index=False)
+        rows = [p, *others, unpublished]
+        self.assertEqual(LBL.canonical_posts(rows), (rows, {}))
+        current = dict(unpublished, tr_index=True)
+        want = {LBL.url_of("/de", old).rstrip("/"): LBL.url_of("/de", new)}
+        self.assertEqual(LBL.canonical_posts([p, *others, current]), ([*others, current], want))
+        # A partial build can have metadata only for the surviving articles.
+        self.assertEqual(LBL.canonical_posts([current]), ([current], want))
 
 
 class AssumeBuilt(SL.Site):
