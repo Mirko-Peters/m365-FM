@@ -50,7 +50,9 @@ test("Sprache aus dem Praefix: de deutsch mit Profiltext auf Deutsch, andere Spr
   assert.match(t, /href="\/de\/community\/members\/"/); assert.match(t, /Firma/);
   r = await run(req("/fr/community/u/nilufer/")); assert.equal(r.status, 200); t = await r.text();
   assert.match(t, /<html lang="en"/); assert.match(t, />About</); assert.match(t, /href="\/fr\/community\/members\/"/); assert.match(t, /Copilot Trainerin/); assert.ok(!/Über mich/.test(t));
-  assert.equal((await run(req("/community/u/nilufer/index.html"))).status, 200);
+  const index = await run(req("/community/u/nilufer/index.html"));
+  assert.equal(index.status, 301);
+  assert.equal(index.headers.get("location"), "https://www.m365.fm/community/u/nilufer/");
 });
 test("noindex (Header und Meta) und kein Cache; HEAD ohne Inhalt; Sicherheits-Header wie ueberall", async () => {
   const r = await run(req("/community/u/nilufer/"));

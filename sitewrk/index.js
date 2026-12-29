@@ -531,9 +531,29 @@ const INVITE = /^\/einladung\/([a-z0-9][a-z0-9-]{1,38})\/?$/;   // Profilkuerzel
 // Eintraege mit Seite; ein Link von anderswo (Mail, Admin, Profil-Bereich) auf eine noch fehlende Seite fuehrt zur Liste der Sprache statt auf ein 404.
 export const EVENT_PAGE = /^(\/[a-z]{2})?\/community\/events\/([a-z0-9][a-z0-9-]{2,39})\/?$/;
 export const PROFILE_PAGE = /^(\/[a-z]{2})?\/community\/(u|c)\/([a-z0-9][a-z0-9-]{1,38})\/?$/;   // nur die Profilseite selbst (Unterseiten wie /blog/ nicht)
+// Öffentliche Seiten haben eine Verzeichnisadresse. Nur den Pfad ändern, nie
+// Suchbegriffe, Filter oder Tracking-Parameter. Interne R2-Pfade, Dateiordner
+// und Anmeldungen bleiben unberührt. Spiegel der Regeln in site_links.py.
+const INDEX_FILE = /^\/(?:[a-zA-Z0-9_%~-]+\/)*index\.html$/;
+const RESERVED_DIR = /^\/(?:[a-z]{2}\/)?(?:__|(?:api|assets|og|covers|fonts|pages|meta|callback|admin|redaktion|moderation|sponsor\/dashboard)(?:\/|$))/;
+function publicPageTarget(p, p0) {
+  if (p.endsWith("/index.html") && INDEX_FILE.test(p) && !RESERVED_DIR.test(p)
+    && !FEED_ITEM.test(p) && !/%(?:2f|5c|2e)/i.test(p)) {   // gelöschte Feed-Einträge behalten 410
+    return p.slice(0, -"index.html".length);
+  }
+  if (p0 === "/de/live") return "/de/podcast/";
+  if (p0 === "/show/guests/mirko-peters") return "/entity/mirko-peters/";
+  if (!p.endsWith("/")) {
+    const m = /^\/(?:([a-z]{2})\/)?(?:search|community)$/.exec(p);
+    if ((m && (!m[1] || SITE_LANGS.includes(m[1]))) || p === "/de/anbieter" || p === "/providers"
+      || (p.length === 3 && SITE_LANGS.includes(p.slice(1)) && p !== "/en")) return p + "/";
+  }
+  return "";
+}
 // Reine Adressregeln (ohne Ursprung) - ein Schritt: Ziel oder "". site_links.py rule_target() ist der Nachbau.
-async function ruleStep(p, migrated, meas) {
+async function ruleStep(p, migrated, meas, publicPages) {
   const p0 = p.replace(/\/+$/, "") || "/";
+  if (publicPages) { const to = publicPageTarget(p, p0); if (to) return to; }
   if (migrated) { const to = await legacyTarget(p0, meas); if (to) return to; }
   const mp = MIRKO.exec(p); if (mp) return (mp[1] || "") + "/community/u/mirko-p" + (mp[2] || "/");   // alter Name des Blog-Profils
   if (GONE_LANG.test(p)) return "/";   // diese Sprachen gibt es nicht mehr (Punjabi, Hindi, Malayalam, Tamil, Telugu)
@@ -541,10 +561,10 @@ async function ruleStep(p, migrated, meas) {
   return "";
 }
 // Alle Regeln hintereinander bis zum Endziel (A -> C statt A -> B -> C); "" = keine Weiterleitung. Schleife: letzter Stand vor der Wiederholung.
-export async function finalTarget(p, migrated, meas) {   // meas: optionale Messung (s. redirectMap)
+export async function finalTarget(p, migrated, meas, publicPages = migrated) {   // meas: optionale Messung (s. redirectMap)
   let cur = p, n = 0; const seen = new Set([p]);
   while (n < 6) {
-    const nx = await ruleStep(cur, migrated, meas);
+    const nx = await ruleStep(cur, migrated, meas, publicPages);
     if (!nx || seen.has(nx)) break;
     seen.add(nx); cur = nx; n++;
   }
@@ -1165,7 +1185,9 @@ const site = {
     const migrated = env.MIGRATED === "1";
     const oldHost = migrated && (url.hostname === "dub.m365.fm" || url.hostname === "m365.fm");
     {
-      let to = await finalTarget(url.pathname, migrated, meas);
+      const publicPages = migrated && WWW_HOSTS.has(url.hostname) && !request.headers.has("x-partner-rewrite")
+        && (request.method === "GET" || request.method === "HEAD");
+      let to = await finalTarget(url.pathname, migrated, meas, publicPages);
       if (oldHost && !to && /^(\/[a-z]{2})?\/show\/episodes\/[a-z0-9-]+\/?$/.test(url.pathname)) to = (await redirectMap(meas))[url.pathname.replace(/\/+$/, "")] || "";   // T12: umbenannte Folge auch vom alten Host in einem Schritt
       if (oldHost) return redirect(request, "https://www.m365.fm", to || url.pathname, url.search);
       if (url.protocol === "http:" && /(^|\.)m365\.fm$/.test(url.hostname)) return redirect(request, "https://" + url.hostname, to || url.pathname, url.search);

@@ -42,6 +42,33 @@ def url_of(BASE, slug):
     return f"{BASE}/community/u/{HANDLE}/blog/{slug}/"
 
 
+# Diese beiden Podpage-Importe haben jeweils identische Originale (inkl. HTML,
+# FAQ und Links). Die später bearbeitete Fassung hat die neuen Metadaten.
+# Kein allgemeines Entfernen von Nummern: andere "-1"-Beiträge sind eigenständig.
+DUPLICATE_POSTS = {
+    "how-to-secure-microsoft-365-copilot": "how-to-secure-microsoft-365-copilot-1",
+    "why-report-only-differs-from-enforced-in-content-security-policy": "why-report-only-differs-from-enforced-in-content-security-policy-1",
+}
+
+
+def canonical_posts(posts):
+    """Alte Kopien aus Listen, Suche und Sitemaps nehmen, wenn die neue
+    Fassung desselben Autors in derselben Sprache veröffentlicht wird.
+    Die Quelle selbst (Import, Editor) bleibt erhalten.
+    """
+    available = {(p.get("lang") or "en", p["slug"]) for p in posts if p["handle"] == HANDLE
+                 and p["slug"] in DUPLICATE_POSTS.values() and (not p.get("tr_of") or p.get("tr_index"))}
+    retired, redirects = set(), {}
+    for old, new in DUPLICATE_POSTS.items():
+        for lang, slug in sorted(available):
+            if new != slug or not re.fullmatch(r"[a-z]{2}", lang):
+                continue
+            prefix = "" if lang == "en" else f"/{lang}"
+            retired.add((lang, old))
+            redirects[url_of(prefix, old).rstrip("/")] = url_of(prefix, new)
+    return [p for p in posts if p["handle"] != HANDLE or (p.get("lang") or "en", p["slug"]) not in retired], redirects
+
+
 def tr_config():
     """data/blog_tr.json: build = Sprachen, die als Seiten entstehen; index = davon freigegebene (index + Sitemap + hreflang)."""
     import json

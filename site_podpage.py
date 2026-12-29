@@ -481,7 +481,30 @@ def make_guest_entities():
     return out
 
 
-def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None):
+def localized_episode_redirects(eps, translations, orig_alts, base):
+    """Die übersetzte Show-Seite und die vertonte Folge teilen ein Canonical.
+
+    Nur die im Bau erzeugten Sprachfassungen berücksichtigen. Auch beim Teilbau
+    die ganze Liste verwenden, da die Redirect-Tabelle komplett ersetzt wird.
+    """
+    result = {}
+    for episode in eps:
+        slug = episode["slug"]
+        for lang, (canonical, _) in (orig_alts.get(slug) or {}).items():
+            if lang == "en" or not re.fullmatch(r"[a-z]{2}", lang):
+                continue
+            translated = translations.get(lang, {}).get(slug)
+            if not translated or not translated[0]:
+                continue
+            # Ausschließlich die eigene Dub-URL derselben Sprache, nie fremde
+            # Hosts, andere Sprachen, Suchparameter oder Transkriptdateien.
+            prefix = f"{base}/{lang}/"
+            if canonical.startswith(prefix) and re.fullmatch(r"[a-z0-9-]+/", canonical[len(prefix):]):
+                result[f"/{lang}/show/episodes/{slug}"] = canonical[len(base):]
+    return result
+
+
+def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None, *, episode_redirects=None, blog_redirects=None):
     """Weiterleitungstabelle show/redirects.json (alte Adresse ohne "/" am Ende -> Ziel), die der Site-Worker liest. Eigene Funktion, damit
     tests/test_redirect_hops.py dieselbe Tabelle aus dem Datenstand bauen und jede alte Adresse durch den Worker schicken kann.
     Ketten werden am Ende auf einen Schritt gekuerzt (site_links.collapse). Rueckgabe: (Tabelle, Konflikte, gekuerzte Ketten, entfernte Eintraege)."""
@@ -511,6 +534,9 @@ def redirect_table(eps, plist, guests, bposts, gmerge, baseids, LG, docs=None):
     for _old, _new in _ren.items():   # weitere fruehere Folgenadressen mit dem alten Slug direkt auf die neue Folge (ein Schritt)
         rd.setdefault(f"/videos/{_old}", f"/show/episodes/{_new}/"); rd[f"/m365-fm-podcast/{_old}"] = f"/show/episodes/{_new}/"
     if "mirko-peters" in _ren: rd["/mirko-peters"] = "/entity/mirko-peters/"
+    # Vor collapse: auch umbenannte Folgen in einem Schritt zum aktuellen Canonical.
+    rd.update(episode_redirects or {})
+    rd.update(blog_redirects or {})
     # T8: weitere Podpage-Seiten ohne eigenen Inhalt (SKIPP), die in alten Beitraegen verlinkt sind
     # T37: ("/sponsor", "/show/sponsors/") entfernt - /sponsor/ ist jetzt die Sponsor-Seite (der Site-Worker prueft die Tabelle vor der Seite, sonst 301 auf die alte Liste)
     for old, new in (("/community-events", "/community/events/"), ("/follow", "/show/listen/"), ("/subscribe", "/show/listen/"), ("/contact", "/about/mirko-peters/"), ("/voicemail", "/about/mirko-peters/"),
@@ -616,7 +642,10 @@ def build(g):
         bposts = [p for p in json.loads(_gz.open(_bf, "rt", encoding="utf-8").read()) if p.get("title") and p.get("html")]
         bposts.sort(key=lambda p: p.get("iso") or "", reverse=True)
     eslug = {e["slug"] for e in eps}; bslug = {p["slug"] for p in bposts}
-    def bp_url(p): return f"{BASE}/community/u/mirko-p/blog/{p['slug']}/"   # Blogbeitraege sind Community-Beitraege von mirko-p (site_legacy_blog.py)
+    blog_redirects = g.get("blog_redirects") or {}
+    def bp_path(p): return f"/community/u/mirko-p/blog/{p['slug']}"
+    def bp_url(p): return BASE + blog_redirects.get(bp_path(p), bp_path(p) + "/")
+    current_posts = [p for p in bposts if bp_path(p) not in blog_redirects]
     def fixlinks(h):
         def rep(m):
             u = m.group(1); path = _re.sub(r"^https?://(www\.)?m365\.fm", "", u)
@@ -633,7 +662,7 @@ def build(g):
             if seg in eslug: return seg
         return None
     bp_by_ep = {}
-    for p in bposts:
+    for p in current_posts:
         k = bp_ep(p)
         if k: bp_by_ep.setdefault(k, []).append(p)
     pbt = g.get("posts_by_topic") or {}   # Themen -> Beitraege (Seitenbau): verwandte Artikel ueber die Entitaeten der Folge, nicht nur ueber den Folgenlink
@@ -801,7 +830,8 @@ def build(g):
             if _lment: lald["mentions"] = _lment   # im Text dieser Fassung verlinkte Entitaeten (Audit E7)
             if SPM.ld(_spr): lald["sponsor"] = SPM.ld(_spr)
             if _spr: lbody = SPM.mark(lbody, _spr, "episode")
-            # Sprachfassung (uebersetzter Titel und Teaser, bei 150 Folgen je Sprache auch Show Notes): indexierbar, in Sitemap und hreflang; liegt im R2-Bucket statt in GitHub Pages
+            # Ohne Dub ist die Sprachfassung eigenständig. Mit Dub leitet der Worker
+            # direkt dorthin. Die Kopie bleibt in R2 als Rückfall mit demselben Canonical.
             _lalts = None if l in oa else alts   # T3: Sprache mit Dub-Fassung: diese Kopie bleibt ohne hreflang (ein Vertreter je Sprache im Cluster)
             _lcan = oa[l][0] if l in oa else lu   # T42: Kopie in einer Sprache mit Dub-Folge -> kanonisch (auch og:url, Teilen, JSON-LD) die Dub-Folge, nicht in die Sitemap
             if l in oa: lald["url"] = _lcan
@@ -904,12 +934,15 @@ def build(g):
     shp = json.loads((D / "platforms.json").read_text("utf-8")).get("en", {}) if (D / "platforms.json").exists() else {}
     listen = " · ".join(f'<a href="{esc(shp[k])}" rel="noopener">{n}</a>' for k, n in (("apple_show", "Apple Podcasts"), ("spotify_show", "Spotify"), ("amazon_show", "Amazon Music"), ("deezer_show", "Deezer"), ("iheart_show", "iHeart"), ("youtube_show", "YouTube"), ("youtube_music_show", "YouTube Music"), ("castbox_show", "Castbox"), ("podcastaddict_show", "Podcast Addict"), ("podchaser_show", "Podchaser")) if shp.get(k))
     hub = (f'<h1>{esc(NAME)}</h1><p>{esc(plain(pod.get("description")))[:600]}</p>' + (f'<p><strong>Listen on:</strong> {listen}</p>' if listen else "") + f'<h2>Latest episodes</h2><ul style="list-style:none;padding:0">{"".join(card(e) for e in eps[:20])}</ul>'
-           f'<p><a href="{root}episodes/">All {len(eps)} episodes<span aria-hidden="true"> →</span></a></p>' + (f'<h2>Latest articles</h2><ul>{"".join(f"<li><a href=\"{bp_url(p)}\">{esc(p[chr(116)+chr(105)+chr(116)+chr(108)+chr(101)])}</a></li>" for p in bposts[:8])}</ul><p><a href="{BASE}/community/u/mirko-p/blog/">All {len(bposts)} articles<span aria-hidden="true"> →</span></a></p>' if bposts else "") + (f"<h2>Topics</h2><ul>{ct}</ul>" if ct else "")
+           f'<p><a href="{root}episodes/">All {len(eps)} episodes<span aria-hidden="true"> →</span></a></p>' + (f'<h2>Latest articles</h2><ul>{"".join(f"<li><a href=\"{bp_url(p)}\">{esc(p[chr(116)+chr(105)+chr(116)+chr(108)+chr(101)])}</a></li>" for p in current_posts[:8])}</ul><p><a href="{BASE}/community/u/mirko-p/blog/">All {len(current_posts)} articles<span aria-hidden="true"> →</span></a></p>' if current_posts else "") + (f"<h2>Topics</h2><ul>{ct}</ul>" if ct else "")
            + '<h2>More from the show</h2><ul>' + "".join(f'<li><a href="{p_ if p_.startswith("https://") else root + p_}">{t_}</a></li>' for p_, t_ in showlinks) + "</ul>")
     ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "@id": root + "#series", "name": NAME, "url": root, "description": plain(pod.get("description"))[:500], "inLanguage": "en", "webFeed": "https://www.spreaker.com/show/6704921/episodes/feed",
           "author": {"@id": f"{BASE}/entity/mirko-peters/#entity"}, "publisher": {"@id": f"{BASE}/#org"}, **({"image": pod["image"]} if str(pod.get("image", "")).startswith("http") else {}), **({"sameAs": [shp[k] for k in ("apple_show", "spotify_show", "amazon_show", "deezer_show", "iheart_show", "youtube_show", "youtube_music_show", "castbox_show", "podcastaddict_show", "podchaser_show") if shp.get(k)]} if shp else {})}
     pub("", NAME, plain(pod.get("description")) or NAME, hub, ld, seo=MP.show_home_meta(NAME, pod.get("description")))
-    rd, clash, _chains, _dropped = redirect_table(eps, [sl for sl, _ in plist], guests, bposts, gmerge, baseids, LG)
+    episode_redirects = localized_episode_redirects(eps, TRL, g.get("orig_alts") or {}, BASE)
+    rd, clash, _chains, _dropped = redirect_table(eps, [sl for sl, _ in plist], guests, bposts, gmerge, baseids, LG,
+                                                  episode_redirects=episode_redirects, blog_redirects=blog_redirects)
+    print(f"Show: {len(episode_redirects)} Sprachfassungen per 301 zur vertonten Folge")
     if _chains or _dropped: print(f"Weiterleitungen: {len(_chains)} Ketten auf einen Schritt gekuerzt, {len(_dropped)} Eintraege im Kreis/auf sich selbst entfernt")
     write("show/redirects.json", json.dumps(rd))
     write("show/redirect-conflicts.json", json.dumps(sorted(set(clash))))

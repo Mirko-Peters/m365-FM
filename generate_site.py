@@ -1530,6 +1530,7 @@ def build(edition=None):
     for _p in _posts:
         if _p["handle"] == "mirko-p" and _p.get("html") and _p["slug"] in LBL.TOPICS:
             _p["topics"] = LBL.TOPICS[_p["slug"]]
+    _posts, _blog_redirects = LBL.canonical_posts(_posts)
     _posts = list(GUIDES.enrich(_posts))
     _episode_langs = {str(sid): "en" for sid in _PPs.episode_index(BASE)["by_sid"]}
     _episode_langs.update({str(it["eid"]): it["lang"] for it in items.values()})
@@ -1736,6 +1737,7 @@ def build(edition=None):
 
     _ctx = dict(OGLIST=OGLIST, OG_BASE=OG_BASE, community_tags=community_tags, write=write, write_r2=write_r2, page=page, header=header, footer=footer, footer_en=footer_en, BASE=BASE, LANGS=LANGS, active=active, url_of=url_of, anchor_title=anchor_title, sitemap=sitemap, TODAY=TODAY, api=COMMUNITY_API, google_maps_key=os.environ.get("GOOGLE_MAPS_API_KEY", ""), orig_alts=ORIG_ALTS, side=sidebar, og_cover=OG_COVER)   # side: die eine Sidebar der Inhaltsseiten (Entitaeten, Blog, Videos, Bibliothek, Events, Profile, Show)
     _ctx["edition"] = edition
+    _ctx["blog_redirects"] = _blog_redirects
     _ctx["shownotes"] = SNALL
     begin("")
     phase("Folgenseiten (Dub-Sprachen), Startseiten")

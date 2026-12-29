@@ -88,8 +88,16 @@ test("Cookie geht vor: en bleibt auf /, fr leitet auch einen deutschen Browser n
   assert.equal(r.headers.get("location"), "https://www.m365.fm/de/", "ungueltiges Cookie: Browsersprache");
 });
 
-test("nur genau /: andere Pfade (auch /de/, /show/, /index.html) bleiben unberuehrt", async () => {
-  for (const p of ["/de/", "/fr/podcast/", "/show/", "/index.html", "/community/", "/x/"]) {
+test("index.html: Bot direkt zur Wurzel, menschliche Sprachwahl wie auf /", async () => {
+  const bot = await run(req("/index.html?x=1", { "user-agent": "Googlebot", "accept-language": "de" }));
+  assert.equal(bot.status, 301);
+  assert.equal(bot.headers.get("location"), "https://www.m365.fm/?x=1");
+  const human = await run(req("/index.html?x=1", { "accept-language": "de" }));
+  assert.equal(human.status, 302);
+  assert.equal(human.headers.get("location"), "https://www.m365.fm/de/?x=1");
+});
+test("nur die Wurzel: andere kanonische Pfade bleiben unberuehrt", async () => {
+  for (const p of ["/de/", "/fr/podcast/", "/show/", "/community/", "/x/"]) {
     const r = await run(req(p, { "accept-language": "de" }));
     assert.ok(r.status !== 302 && r.status !== 301, p);
     assert.notEqual(r.headers.get("vary"), "Accept-Language, Cookie", p);
