@@ -1668,6 +1668,8 @@ def build(edition=None):
         # Bereiche, sofort geladene Skripte und Nachladen der Bereichs-Skripte: site_community_page.py (Ladezeit/CLS auf dem Handy)
         _cb, _ch = CPG.build(l, esc(ct), base=BASE, api=COMMUNITY_API, cv=_cv, header=header(l, ""), footer=footer(l), community_tags=community_tags(l))
         write("community/index.html" if l == "en" else f"{l}/community/index.html", page(l, f"{ct} – M365.FM" + ("" if l == "en" else f" {LANGS[l][0]}"), ct, (f"{BASE}/community/" if l == "en" else f"{BASE}/{l}/community/"), _cb, og_type="website", extra_head=LRN.WCSS + _ch, noindex=True))
+    import site_providers as PROVIDERS
+    PROVIDERS.build(dict(BASE=BASE, api=COMMUNITY_API, write=write, page=page, header=header, footer=footer, community_tags=community_tags))
     # MVP-Tracker als eigene App "M365.FM Contributor" (PWA nur fuer /community/contributor/, eigenes Manifest und eigener Service Worker)
     import site_contributor as CONTRIB
     CONTRIB.build({"BASE": BASE, "write": write, "page": page, "header": header, "footer": footer, "community_tags": community_tags,

@@ -3,8 +3,8 @@ import { mailReady, sendMail } from "./mailer.js";
 import { esc, sign, verify, randomToken, rateLimit } from "./util.js";
 
 const now = () => Math.floor(Date.now() / 1000);
-export const KINDS = { weekly: 1, reply: 1, reply_now: 0, wish: 1, show: 1, event: 1, system: 1 };   // 1 = standardmaessig an; "system" = Test/Bestaetigung
-const LABEL = { weekly: ["Wochenübersicht und persönliche Hinweise", "Weekly overview and personal updates"], reply: ["Antworten auf meine Kommentare", "Replies to my comments"], reply_now: ["Antworten sofort statt in der Wochenmail", "Send replies immediately instead of in the weekly mail"], wish: ["Status meiner Wünsche (Roadmap)", "Status of my wishes (roadmap)"], show: ["Freigabe meiner Podcast-Shows", "Approval of my podcast shows"], event: ["Einladungen zu Events und Sessions", "Invitations to events and sessions"] };
+export const KINDS = { provider_invite: 1, weekly: 1, reply: 1, reply_now: 0, wish: 1, show: 1, event: 1, system: 1 };   // 1 = standardmaessig an; "system" = Test/Bestaetigung
+const LABEL = { provider_invite: ["Einladungen zur Pflege meines Firmenprofils", "Invitations to manage my company profile"], weekly: ["Wochenübersicht und persönliche Hinweise", "Weekly overview and personal updates"], reply: ["Antworten auf meine Kommentare", "Replies to my comments"], reply_now: ["Antworten sofort statt in der Wochenmail", "Send replies immediately instead of in the weekly mail"], wish: ["Status meiner Wünsche (Roadmap)", "Status of my wishes (roadmap)"], show: ["Freigabe meiner Podcast-Shows", "Approval of my podcast shows"], event: ["Einladungen zu Events und Sessions", "Invitations to events and sessions"] };
 let ready = false;
 async function ensure(db) {
   if (ready) return;
@@ -148,4 +148,4 @@ export async function handleMail(env, request, url, path, user, J) {
   }
   return J({ error: "not_found" }, 404);
 }
-export { LABEL as MAIL_LABEL };
+export { LABEL as MAIL_LABEL, unsubUrl };

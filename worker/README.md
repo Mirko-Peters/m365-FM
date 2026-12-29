@@ -28,6 +28,22 @@ Läuft unter `https://api-dub.m365.fm`. Schlüssel (Session, VAPID, Cron) erzeug
 
 Das Haiku-Budget beträgt standardmäßig 5 € je UTC-Tag. Preise und Wechselkurs stehen als Worker-Variablen `HAIKU_USD_PER_MTOK_IN`, `HAIKU_USD_PER_MTOK_OUT`, `AI_DAILY_EUR_HAIKU` und `USD_PER_EUR` in `wrangler.toml`; für Actions können die entsprechenden Haiku-Preis- und Kurswerte als GitHub-Variablen gesetzt werden. Der Verbrauch erscheint im Admin-Bereich unter **Schalter**.
 
+## Kostenloses Firmenprofil
+
+Der Anbieterbereich liegt auf der Website unter `/de/anbieter/` und `/providers/`. Die Anmeldung nutzt das bestehende Community-Konto. Die Buttons im Firmenverzeichnis und auf der Firmenseite führen nach dem Login direkt zum passenden Eintrag. Neue Firmen starten privat. Bei einem vorhandenen Eintrag kann ein Mitglied Teamzugang anfragen oder für eine unbeanspruchte Firma den vorhandenen Übernahmeprozess nutzen.
+
+Im Fragebogen sehen aktive Inhaber, Administratoren und Redakteure der Firma den gemeinsamen Entwurf. Die Vorschau zeigt die auf dem Server geprüften Werte. Nur Inhaber und Administratoren können die Veröffentlichung oder das Ausblenden bestätigen. Der bestehende Firmeneditor bleibt für Standorte, Team, Logo, Angebote und Kanäle zuständig. Bei einem Konflikt zuerst noch benötigte Änderungen kopieren. Dann die neue Fassung laden und den alten Entwurf nach Prüfung verwerfen. Ein Entwurf allein aktualisiert weder den öffentlichen Export noch den Suchindex.
+
+Der Domainnachweis setzt eine bestätigte Firmenzuordnung und einen aktiven Inhaber oder Administrator voraus. Die erlaubte Domain stammt aus der redaktionellen Quelldatei oder einer geprüften Kombination aus Profiladresse, Entitäts-ID und Domain in `src/provider.js`. Der Link wird innerhalb von 24 Stunden im selben Konto per Klick eingelöst. Ein erneuter Versand ersetzt den alten Link. Die Bestätigung belegt den Zugang zum Firmenpostfach. Für eine Übernahme ohne passende Domain prüft die Redaktion wie bisher den Nachweis der Zuständigkeit.
+
+### Veröffentlichung und Einladungen
+
+1. Erst die Migration `0069_provider_profiles.sql` und den Worker ausrollen, danach die Website mit beiden Sprachfassungen bauen. Die Migration für die beschleunigte Veröffentlichung trägt die Nummer 0068 und kann vor 0069 eingespielt werden. Der Anbieterbereich benötigt die Schnellveröffentlichung nicht.
+2. Beide Loginseiten, die Verknüpfungen im Verzeichnis und einen privaten Entwurf prüfen. Öffentliche Daten im Verzeichnis können bis zu fünf Minuten zwischengespeichert sein. Statische Profile und die Seitensuche folgen mit der nächsten Veröffentlichung.
+3. Als Website-Administrator im Anbieterbereich „Administration · Firmen einmalig einladen“ öffnen. „Empfänger und Text prüfen“ zeigt die zugeordneten Firmen und die Nachricht je Empfängergruppe. Die Adressen bleiben im Worker. Bereits anderweitig kontaktierte Firmen abwählen. Die Auswahl bewusst bestätigen und einmal senden.
+4. Der Versand erfasst nur öffentliche Firmen mit aktivem Inhaber und bestätigter Kontoadresse. Er berücksichtigt die Einstellungen für persönliche Hinweise und Profileinladungen sowie gesperrte Empfänger. Pro Firma wird höchstens eine zuständige Person ausgewählt. Mehrere Profile mit derselben Adresse erhalten eine gemeinsame Mail. Der Worker prüft die Auswahl nach der Vorschau erneut. Er prüft beide benötigten Zielseiten und bricht bei fehlender Seite vor dem Versand ab.
+5. Es gibt keinen automatischen Versand beim Deployment und keine Wiederholungen im Hintergrund. Bei unbestätigter Zustellung zuerst die Versandprotokolle prüfen. Ein reservierter Versand bleibt gegen weitere Versuche gesperrt. Staging unterdrückt E-Mails.
+
 ## Verzeichnis-Karte (optional)
 - Google Cloud: Maps JavaScript API und Geocoding API aktivieren. Den Browser-Schlüssel per HTTP-Referrer auf `https://m365.fm/*` und `https://*.m365.fm/*` beschränken und ein Tageskontingent setzen. Als Worker-Variable `GOOGLE_MAPS_API_KEY` hinterlegen; sie wird erst nach Klick auf „Karte laden“ ausgeliefert.
 - Den serverseitigen Geocoding-Schlüssel als Worker-Secret `GOOGLE_GEOCODING_KEY` hinterlegen. Er wird nur beim Speichern oder beim auf 50 Einträge pro Lauf begrenzten Geocode-Backfill verwendet und nie an den Browser ausgegeben.

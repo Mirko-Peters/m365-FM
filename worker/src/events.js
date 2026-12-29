@@ -785,6 +785,7 @@ export async function purgeEntityClaimReview(db) {
   const cutoff = now() - 30 * 86400;
   const result = await db.prepare("UPDATE entity_claim_review SET email='',picture='' WHERE created<? AND (email<>'' OR picture<>'')").bind(cutoff).run();
   await db.prepare("DELETE FROM entity_claim_mail WHERE expires<?").bind(now() - 7 * 86400).run().catch(() => 0);
+  await db.prepare("DELETE FROM org_provider_check WHERE confirmed_at=0 AND expires<=?").bind(now()).run();
   // Adress-Nachweise ohne offene Beanspruchung derselben Person (anders entschieden, zurueckgezogen) entfallen
   await db.prepare("DELETE FROM entity_claim_evidence WHERE NOT EXISTS (SELECT 1 FROM entity_claims c WHERE c.eid=entity_claim_evidence.eid AND c.user_id=entity_claim_evidence.user_id AND c.status IN ('pending','email_sent','forwarded'))").run().catch(() => 0);
   return { cleared: Number(result.meta?.changes || 0) };

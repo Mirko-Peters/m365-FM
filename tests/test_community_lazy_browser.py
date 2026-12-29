@@ -122,12 +122,34 @@ class CommunityLazyBrowser(unittest.TestCase):
 
     def test_deep_link_loads_only_that_tab(self):
         pg = self.open("#c-library")
+        # A visible tab loads its scripts asynchronously via IntersectionObserver.
+        pg.wait_for_function("(window.__L||[]).includes('library.js')", timeout=3000)
         got = self.loaded(pg)
         self.assertIn("library.js", got)
+        self.assertEqual([n for n in got if n in CPG.LIB or n == "library.js"], [*CPG.LIB, "library.js"])
         for n in ("podcast.js", "guests.js", "mvp-tracker.js", "events-import.js", "blog.js"):
             self.assertNotIn(n, got)
         self.assertEqual(got.count("events.js"), 1)
         pg.close()
+
+    def test_company_tab_keeps_the_requested_firm_through_sign_in(self):
+        pg = self.open("#c-orgs/first-firm")
+        try:
+            target = BASE + "/de/anbieter/"
+            entry = pg.locator("#c-orgs a.btn").first
+            entry.wait_for(state="visible", timeout=3000)
+            self.assertEqual(entry.get_attribute("href"), target + "?company=first-firm")
+            for name in ("next-firm", "../other", "first-firm"):
+                pg.evaluate("handle => location.hash = 'c-orgs/' + handle", name)
+                expected = target if name == "../other" else target + "?company=" + name
+                pg.wait_for_function("url => document.querySelector('#c-orgs a.btn').href === url", arg=expected, timeout=3000)
+            pg.locator('#c-tabs [data-t="c-page"]').click()
+            pg.locator('#c-tabs [data-t="c-orgs"]').click()
+            self.assertEqual(entry.get_attribute("href"), target)
+            self.assertFalse(pg.ents)
+            self.assertNotIn("library.js", self.loaded(pg))
+        finally:
+            pg.close()
 
     def test_empty_place_reports_intersecting_without_click_or_hashchange(self):
         # Reiter direkt per .hidden umschalten (wie ein kuenftiges Skript ohne .ctab-Klick und ohne hashchange): nur der Observer bleibt

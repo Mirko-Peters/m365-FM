@@ -1,4 +1,5 @@
 // Experten- und Firmenprofile, Programme (MVP/MCT/...), Kanaele mit Feeds, Upvotes, Bestaetigungen
+import { handleProvider, publishedProvider } from "./provider.js";
 import { acctKeys, releaseHandleOps, creatorTopicOps, invalidateProfileExport, profileExportGen, EXPORT_GEN, anonEntitySpeakerOps, forgetSearchPerson, forgetSearchEntity, forgetPublicPerson } from "./privacy.js";
 import { scopeOf, can, gate, inScope, logEdit, roleOf } from "./perm.js";
 import { decide } from "./editor.js";
@@ -203,7 +204,8 @@ async function orgView(db, oid, viewer, showPrivate = false) {
   const oer = await db.prepare("SELECT * FROM org_entity WHERE org_id=?").bind(oid).first(), oe = oer?.eid || "";   // confirmed (0026): nur bestaetigte Verknuepfung zeigt das Team auf der Entitaetsseite
   const locations = await q(`SELECT id,label,address,city,country,public,lat,lng,geo_precision FROM org_locations WHERE org_id=? ${showPrivate ? "" : "AND public=1"} ORDER BY id`, oid);
   const industries = (await q("SELECT eid FROM org_industry WHERE org_id=? ORDER BY rowid", oid).catch(() => [])).map((r) => r.eid);
-  return { type: "o", claimed: !o.unclaimed, eid: oe, industries, eid_ok: !!(oe && oer?.confirmed), img: im?.updated || 0, id: o.id, handle: o.handle, name: o.name, tagline: o.tagline, about: o.about, website: o.website, country: o.country, size: o.size, public: !!o.public, locations,
+  const provider = await publishedProvider(db, o, oer);
+  return { type: "o", ...(provider ? { provider } : {}), claimed: !o.unclaimed, eid: oe, industries, eid_ok: !!(oe && oer?.confirmed), img: im?.updated || 0, id: o.id, handle: o.handle, name: o.name, tagline: o.tagline, about: o.about, website: o.website, country: o.country, size: o.size, public: !!o.public, locations,
     expertise: (await q("SELECT eid e,level,verified FROM expertise WHERE owner_type='o' AND owner_id=?", oid)).map((e) => ({ ...e, verified: !!e.verified })),
     programs: (await q("SELECT program p,year,url,verified FROM programs WHERE owner_type='o' AND owner_id=?", oid)).map((x) => ({ ...x, verified: !!x.verified })),
     channels: await q("SELECT kind,url,feed,followers FROM channels WHERE owner_type='o' AND owner_id=?", oid),
@@ -310,6 +312,8 @@ export async function handleProfiles(env, request, url, path, user, J) {
   const db = env.DB, method = request.method; let m; await ensureCols(db); await ensureDirectoryCols(db);
   const need = () => (user ? null : J({ error: "login" }, 401));
   const body = async () => await request.json().catch(() => ({}));
+  if (path.startsWith("/api/org/provider/"))
+    return handleProvider(env, request, url, path, user, J, { cleanUrl, txt, long, sizes: SIZES });
 
   // ---- Sponsoring-Gesuch (privat) ----
   if ((m = path.match(/^\/api\/org\/sponsor\/([a-z0-9-]{2,30})$/))) {
@@ -605,7 +609,7 @@ export async function handleProfiles(env, request, url, path, user, J) {
       const team = r.status === "active" && ["owner", "admin"].includes(r.role) ? (await db.prepare("SELECT m.user_id,u.name,m.role FROM org_members m JOIN users u ON u.id=m.user_id WHERE m.org_id=? AND m.status='active'").bind(r.id).all()).results || [] : [];
       out.push({ handle: r.handle, name: r.name, role: r.role, status: r.status, org: v, pending: pend, team });
     }
-    return J({ orgs: out });
+    return J({ orgs: out }, 200, { "cache-control": "private, no-store" });
   }
   if (path === "/api/org" && method === "POST") {
     if (need()) return need();
@@ -620,7 +624,12 @@ export async function handleProfiles(env, request, url, path, user, J) {
     const locations = cleanOrgLocations(b.locations);
     const size = SIZES.includes(b.size) ? b.size : "";
     const wantEid = b.eid === undefined || b.eid === null ? undefined : String(b.eid).toLowerCase().trim();   // Firmen-Entitaet waehlen (leer = Verknuepfung loesen)
-    let o = await db.prepare("SELECT id,handle,unclaimed FROM orgs WHERE handle=?").bind(handle).first();
+    let o = await db.prepare("SELECT id,handle,unclaimed,public FROM orgs WHERE handle=?").bind(handle).first();
+    if (o && b.create_only === true) {
+      if (!o.unclaimed) return J({ error: "handle_taken" }, 409);
+      const current = await db.prepare("SELECT eid FROM org_entity WHERE org_id=?").bind(o.id).first();
+      return J({ ok:true, handle:o.handle, eid:current?.eid || "", claim_required:true });
+    }
     let link = null;   // { eid, confirmed } -> nach dem Speichern setzen
     if (wantEid) {   // vor dem Anlegen pruefen: eine ungueltige Wahl legt keine Firma an
       const cur = o ? await db.prepare("SELECT * FROM org_entity WHERE org_id=?").bind(o.id).first() : null;
@@ -638,6 +647,8 @@ export async function handleProfiles(env, request, url, path, user, J) {
       // nur freigegebene Firmen-Entitaeten: ein ungeprueftes Mitglied darf mit einem wartenden Vorschlag keine echte Firma blockieren (claim_required ohne Domain)
       try { if (!eid) eid = findOrgEntity(name, website, [...(await entityMap(env)).values()].filter((e) => e.type === "org")); } catch { /* ohne Treffer weiter */ }
       const un = eid ? await unclaimedOrgOf(db, eid) : null;   // zur Entitaet gibt es schon eine unbeanspruchte Firma: nicht verdoppeln
+      if (b.create_only && eid && !un && await db.prepare("SELECT 1 FROM org_entity WHERE eid=? AND confirmed=1").bind(eid).first())
+        return J({ error: "claimed" }, 409);
       if (un && !link) return J({ ok: true, handle: un.handle, eid, claim_required: true });   // Inhaber wird, wer die Entitaet per Firmen-E-Mail uebernimmt
       // Limit erst hier: claim_required legt nichts an (sonst meldete die Seite "limit", und nach der Mail-Bestaetigung gehoerte die Firma trotzdem dir)
       if (!user.admin && (await db.prepare("SELECT COUNT(*) n FROM org_members WHERE user_id=? AND role='owner'").bind(user.id).first()).n >= 3) return J({ error: "limit" }, 400);   // Admin: kein Limit (wie orgpair.js)
@@ -665,6 +676,9 @@ export async function handleProfiles(env, request, url, path, user, J) {
         return J({ ok: true, handle: o.handle, eid: pe?.eid || "", claim_required: true });
       }
       if (!mem || !["owner", "admin", "editor"].includes(mem.role)) return J({ error: "forbidden" }, 403);
+      if (mem.role === "editor" && !!o.public !== !!b.public &&
+          await db.prepare("SELECT 1 FROM org_provider WHERE org_id=?").bind(o.id).first())
+        return J({ error: "forbidden" }, 403);
       await db.prepare("UPDATE orgs SET name=?,tagline=?,about=?,website=?,country=?,size=?,public=? WHERE id=?").bind(name, txt(b.tagline, 120), long(b.about, 1500), website, txt(b.country, 60), size, b.public ? 1 : 0, o.id).run();
       if (wantEid === "" && ["owner", "admin"].includes(mem.role)) await db.prepare("DELETE FROM org_entity WHERE org_id=?").bind(o.id).run();   // Verknuepfung loesen
     }
@@ -672,6 +686,7 @@ export async function handleProfiles(env, request, url, path, user, J) {
     if (oind) await db.batch([db.prepare("DELETE FROM org_industry WHERE org_id=?").bind(o.id), ...oind.list.map((e) => db.prepare("INSERT INTO org_industry(org_id,eid) VALUES(?,?)").bind(o.id, e))]);
     if (Array.isArray(b.locations)) await saveOrgLocations(env, o.id, locations);
     await replaceLists(db, "o", o.id, { exp: ex.list, prog: pr.list, chan: ch.list, certs: null });
+    await invalidateProfileExport(db);
     return J({ ok: true });
   }
   if ((m = /^\/api\/org\/([a-z0-9-]{3,30})$/.exec(path)) && method === "GET") {
@@ -691,7 +706,9 @@ export async function handleProfiles(env, request, url, path, user, J) {
     if (m[2] === "leave") {
       const me = await db.prepare("SELECT role FROM org_members WHERE org_id=? AND user_id=?").bind(o.id, user.id).first();
       if (me?.role === "owner" && (await db.prepare("SELECT COUNT(*) n FROM org_members WHERE org_id=? AND role='owner' AND status='active'").bind(o.id).first()).n < 2) return J({ error: "last_owner" }, 400);
-      await db.prepare("DELETE FROM org_members WHERE org_id=? AND user_id=?").bind(o.id, user.id).run(); return J({ ok: true });
+      await db.prepare("DELETE FROM org_members WHERE org_id=? AND user_id=?").bind(o.id, user.id).run();
+      await invalidateProfileExport(db);
+      return J({ ok: true });
     }
     const me = await db.prepare("SELECT role FROM org_members WHERE org_id=? AND user_id=? AND status='active'").bind(o.id, user.id).first();
     if (!me || !["owner", "admin"].includes(me.role)) return J({ error: "forbidden" }, 403);
@@ -711,9 +728,26 @@ export async function handleProfiles(env, request, url, path, user, J) {
       await db.prepare("UPDATE org_members SET role=? WHERE org_id=? AND user_id=?").bind(role, o.id, target).run();
     }
     else return J({ error: "bad_request" }, 400);
+    await invalidateProfileExport(db);
     return J({ ok: true });
   }
   if (path === "/api/orgs/search" && method === "GET") {
+    if (url.searchParams.get("provider") === "1") {
+      if (need()) return need();
+      const eid = url.searchParams.get("eid");
+      const q = txt(url.searchParams.get("q"), 80).toLowerCase().replace(/[%_]/g,"").trim();
+      if (eid ? !ID.test(eid) : q.length < 2) return J({ items:[], entities:[] });
+      // Return the same public companies as the directory, and live org
+      // entities which may have no public account. No private handles or contacts.
+      const all = await entityMap(env);
+      const entities = [...all.values()].filter(e => e.type === "org" &&
+        (eid ? e.id === eid : [e.id,e.name,e.web].some(s => s && String(s).toLowerCase().includes(q))))
+        .slice(0,8).map(e => ({eid:e.id, name:e.name || e.id}));
+      const keys = JSON.stringify(entities.map(e => e.eid));
+      const items = (await db.prepare("SELECT o.handle,o.name,e.eid FROM orgs o LEFT JOIN org_entity e ON e.org_id=o.id AND e.confirmed=1 WHERE o.public=1 AND o.unclaimed=0 AND ((?=1 AND (o.handle LIKE ? OR lower(o.name) LIKE ? OR lower(o.website) LIKE ?)) OR e.eid IN (SELECT value FROM json_each(?))) ORDER BY o.name LIMIT 16")
+        .bind(eid?0:1,q+"%","%"+q+"%","%"+q+"%",keys).all()).results || [];
+      return J({ items, entities:entities.filter(e=>!items.some(i=>i.eid===e.eid)) }, 200, { "cache-control":"private, no-store" });
+    }
     const q = String(url.searchParams.get("q") || "").toLowerCase().replace(/[^a-z0-9 -]/g, "").trim(); if (q.length < 2) return J({ items: [] });
     const rows = (await db.prepare("SELECT handle,name FROM orgs WHERE public=1 AND unclaimed=0 AND (handle LIKE ? OR lower(name) LIKE ?) LIMIT 8").bind(q + "%", "%" + q + "%").all()).results || [];
     return J({ items: rows });

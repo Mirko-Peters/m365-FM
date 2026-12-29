@@ -235,6 +235,18 @@ class CommunityFirstView(unittest.TestCase):
         self.assertTrue(all(x is None for m, _p, x in pg.reqs if m == "GET"), pg.reqs)
         self.close(pg)
 
+    def test_company_claim_return_only_loads_supported_leaderboards(self):
+        for lang, path in (("en", "/community/"), ("de", "/de/community/")):
+            with self.subTest(lang=lang):
+                pg = self.open(path=path+"#c-expert", lang=lang, user=USER)
+                try:
+                    pg.wait_for_selector("#c-page .cprof", state="attached", timeout=4000)
+                    gets = [p for m, p, _x in pg.reqs if m == "GET"]
+                    self.assertIn("/api/me", gets)
+                    self.assertEqual("/api/curator" in gets, lang == "de")
+                finally:
+                    self.close(pg)
+
     def test_login_links_return_to_current_address(self):
         pg = self.open(path="/de/community/?claim=ev-1#c-events-import")
         hrefs = pg.evaluate("[].map.call(document.querySelectorAll('#c-login a.btn'),function(a){return a.href})")

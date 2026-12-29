@@ -13,11 +13,16 @@
     if (value) e.textContent = value;
     return e;
   }
+  function itemHref(item) {
+    if (item.type !== "company" || !/^[a-z]{2}$/.test(D.lang) || D.lang === "en") return item.url;
+    return item.url.replace(/^(https:\/\/(?:www\.)?m365\.fm)?(\/community\/c\/[a-z0-9][a-z0-9-]{2,29}\/)$/, "$1/" + D.lang + "$2");
+  }
   function unique(key) {
     var found = new Set();
     items.forEach(function (item) { if (item[key]) found.add(item[key]); });
     if (key === "topic") items.forEach(function (item) { (item.topics || []).forEach(function (x) { found.add(x); }); });
     if (key === "program") items.forEach(function (item) { (item.programs || []).forEach(function (x) { found.add(x); }); });
+    if (key === "lang") items.forEach(function (item) { ((item.provider || {}).languages || []).forEach(function (x) { found.add(x); }); });
     return Array.from(found).sort();
   }
   function options() {
@@ -36,9 +41,11 @@
   }
   function card(item) {
     var li = node("li", "dir-item"), a = node("a", "", item.name), strong = node("strong", "", item.name);
-    a.href = item.url; a.textContent = ""; a.appendChild(strong); li.appendChild(a);
+    a.href = itemHref(item); a.textContent = ""; a.appendChild(strong); li.appendChild(a);
     if (item.online) li.appendChild(node("span", "dir-badge", labels.online_badge));
     li.appendChild(node("p", "", item.headline || [item.city, item.country].filter(Boolean).join(", ")));
+    var summary = (item.provider || {}).summary;
+    if (Array.isArray(summary) && summary.length === 2) li.appendChild(node("p", "mut", summary[D.lang === "de" ? 0 : 1]));
     return li;
   }
   function render(rows, append) {
@@ -78,7 +85,7 @@
   }
   function infoContent(item) {
     var box = node("div", ""), title = node("strong", "", item.name), detail = node("p", "", [item.headline, (item.programs || []).join(", "), (item.topics || []).join(", ")].filter(Boolean).join(" · "));
-    var link = node("a", "", labels.open || "Open profile"); link.href = item.url;
+    var link = node("a", "", labels.open || "Open profile"); link.href = itemHref(item);
     box.appendChild(title); if (detail.textContent) box.appendChild(detail); box.appendChild(link);
     return box;
   }
