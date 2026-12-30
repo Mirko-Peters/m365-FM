@@ -2,6 +2,14 @@ import {verifyFirebaseToken,boundedJson,FirebaseAuthError} from './firebase_auth
 import {json,isOwnSite,makeFirebaseSession,readSessionInfo,cookie,rateLimit,sign} from './util.js';
 import {isStaging} from './staging.js';
 
+function testUserIds(value) {
+  if(value===undefined||value==='')return null;
+  if(typeof value!=='string'||value.length>2048)throw new Error('test_configuration');
+  const entries=value.split(',').map(part=>part.trim());
+  if(entries.length>100||entries.some(part=>!/^[1-9]\d*$/.test(part)||!Number.isSafeInteger(Number(part))))throw new Error('test_configuration');
+  return new Set(entries.map(Number));
+}
+
 export async function firebaseSession(env,request,{findUserByIdentity,createUser,finishSession,verifyToken=verifyFirebaseToken}={}) {
   const reply=(data,status)=>json(data,status,env,request,{'cache-control':'private, no-store','referrer-policy':'no-referrer'});
   if(env.FIREBASE_AUTH_MODE!=='firebase'||isStaging(env))return reply({error:'not_found'},404);
@@ -23,9 +31,14 @@ export async function firebaseSession(env,request,{findUserByIdentity,createUser
     const code=error instanceof FirebaseAuthError?error.code:'firebase_unavailable';
     return reply({error:code},code==='login'?401:code==='provider_not_enabled'?409:502);
   }
+  let testIds;
+  try{testIds=testUserIds(env.FIREBASE_AUTH_TEST_USER_IDS);}
+  catch{return reply({error:'firebase_test_not_configured'},503);}
   const previous=await readSessionInfo(env,request);
   if(input.renew&&!previous)return reply({error:'fresh'},409);
-  let user=await findUserByIdentity(env.DB,identity.provider,identity.sub);
+  // A test login may only read existing identities; no lazy migration/backfill.
+  let user=await findUserByIdentity(env.DB,identity.provider,identity.sub,testIds?{readOnly:true}:undefined);
+  if(testIds&&(!user||!testIds.has(user.id)))return reply({error:'firebase_test_not_allowed'},403);
   if(input.renew&&(!user||previous.uid!==user.id||previous.iat!==identity.authTime))return reply({error:'fresh'},409);
   if(!user){
     // New users use the same controller as OAuth. Linking and merging remain

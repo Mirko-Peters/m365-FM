@@ -17,9 +17,9 @@ function fixture(t) {
   const DB={prepare(sql){return {bind(...args){return {async first(){return raw.prepare(sql).get(...args)||null;},async run(){return raw.prepare(sql).run(...args);}};}};}};
   const env={DB,SESSION_SECRET:'local-fixture',SITE:'https://www.m365.fm',API:'https://api-dub.m365.fm',FIREBASE_AUTH_MODE:'firebase'};
   const identity={uid:'random-firebase-uid',provider:'google',sub:'google-sub',authTime:time()-1200,expiresAt:time()+3500,name:'Unchanged Name'};
-  const lookups=[],completions=[],created=[];
+  const lookups=[],lookupOptions=[],completions=[],created=[];
   const dependencies={
-    async findUserByIdentity(db,provider,sub){assert.equal(db,DB);lookups.push({provider,sub});
+    async findUserByIdentity(db,provider,sub,options){assert.equal(db,DB);lookups.push({provider,sub});lookupOptions.push(options);
       return raw.prepare('SELECT u.* FROM users u JOIN user_identities i ON i.user_id=u.id WHERE i.provider=? AND i.sub=?').get(provider,sub)||null;},
     async verifyToken(){return identity;},
     async finishSession(value){completions.push(value);},
@@ -29,7 +29,7 @@ function fixture(t) {
     headers:{origin:env.SITE,'content-type':'application/json','x-requested-with':'m365','cf-connecting-ip':'192.0.2.1',...overrides.headers},
     ...(overrides.method==='GET'?{}:{body:JSON.stringify(overrides.body||{idToken:'fixture.payload.signature'})})});
   const run=(overrides={})=>firebaseSession(env,request(overrides),dependencies);
-  return {raw,env,identity,dependencies,request,run,lookups,completions,created};
+  return {raw,env,identity,dependencies,request,run,lookups,lookupOptions,completions,created};
 }
 
 test('refresh preserves original auth_time; old cookies remain readable',async()=>{
@@ -129,4 +129,67 @@ test('automatic renewal requires the current same-account cookie and cannot crea
   x.env.FIREBASE_ALLOW_SIGNUP='1';x.identity.sub='new-google-sub';x.identity.authTime=time();
   const refused=await x.run({body,headers:{cookie:'m365s='+current.value}});
   assert.equal(refused.status,409);assert.equal(x.created.length,0);assert.equal(x.completions.length,1);
+});
+
+test('test mode permits only resolved allowed accounts for Google, GitHub and renewal',async t=>{
+  const x=fixture(t);x.env.FIREBASE_AUTH_TEST_USER_IDS=' 7, 12 ';
+  for(const [provider,sub] of [['google','google-sub'],['github','12345']]){
+    Object.assign(x.identity,{provider,sub});
+    const login=await x.run();assert.equal(login.status,200);assert.equal((await login.json()).userId,7);
+    assert.deepEqual(x.lookupOptions.at(-1),{readOnly:true});
+    const renewal=await x.run({body:{idToken:'fixture.payload.signature',renew:true},headers:{cookie:login.headers.get('set-cookie')}});
+    assert.equal(renewal.status,200);assert.equal((await renewal.json()).userId,7);
+  }
+  assert.equal(x.created.length,0);
+  assert.equal(x.raw.prepare('SELECT COUNT(*) n FROM users').get().n,2);
+  assert.equal(x.raw.prepare('SELECT COUNT(*) n FROM user_identities').get().n,3);
+});
+
+test('test mode rejects another D1 account and removed access before cookies or completion',async t=>{
+  const x=fixture(t);x.env.FIREBASE_AUTH_TEST_USER_IDS='7';x.identity.sub='other-sub';
+  const foreign=await x.run();assert.equal(foreign.status,403);
+  assert.deepEqual(await foreign.json(),{error:'firebase_test_not_allowed'});assert.equal(foreign.headers.get('set-cookie'),null);
+  x.identity.sub='google-sub';const current=await makeFirebaseSession(x.env,7,x.identity.authTime,time()+1800);
+  x.env.FIREBASE_AUTH_TEST_USER_IDS='8';
+  const removed=await x.run({body:{idToken:'fixture.payload.signature',renew:true},headers:{cookie:'m365s='+current.value}});
+  assert.equal(removed.status,403);assert.deepEqual(await removed.json(),{error:'firebase_test_not_allowed'});
+  assert.equal(removed.headers.get('set-cookie'),null);assert.equal(x.completions.length,0);assert.equal(x.created.length,0);
+});
+
+test('test mode never registers an unknown identity even when signup is enabled',async t=>{
+  const x=fixture(t);Object.assign(x.env,{FIREBASE_AUTH_TEST_USER_IDS:'7,9',FIREBASE_ALLOW_SIGNUP:'1'});
+  Object.assign(x.identity,{sub:'unknown-google-sub',uid:'7',authTime:time()});
+  const res=await x.run();assert.equal(res.status,403);assert.deepEqual(await res.json(),{error:'firebase_test_not_allowed'});
+  assert.equal(res.headers.get('set-cookie'),null);assert.equal(x.created.length,0);assert.equal(x.completions.length,0);
+  assert.deepEqual(x.lookupOptions,[{readOnly:true}]);
+});
+
+test('invalid configured test lists fail closed after token verification',async t=>{
+  const x=fixture(t);let verified=0;x.dependencies.verifyToken=async()=>{verified++;return x.identity;};
+  const invalid=[' ', '0', '-7', '07', '7.0', '7e0', '7,', ',7', '7,,8', '7;8', 'NaN', '9007199254740992',
+    Array.from({length:101},(_,i)=>String(i+1)).join(','),'7'.repeat(2049),null,7,['7']];
+  for(const value of invalid){
+    x.env.FIREBASE_AUTH_TEST_USER_IDS=value;
+    const res=await x.run();assert.equal(res.status,503);assert.deepEqual(await res.json(),{error:'firebase_test_not_configured'});
+    assert.equal(res.headers.get('set-cookie'),null);
+  }
+  assert.equal(verified,invalid.length);assert.equal(x.lookups.length,0);assert.equal(x.created.length,0);assert.equal(x.completions.length,0);
+});
+
+test('absent or exactly empty test list preserves the ordinary signup and lookup behavior',async t=>{
+  const x=fixture(t);x.env.FIREBASE_ALLOW_SIGNUP='1';Object.assign(x.identity,{sub:'new-google-sub',authTime:time()});
+  for(const value of [undefined,'']){
+    x.env.FIREBASE_AUTH_TEST_USER_IDS=value;const res=await x.run();assert.equal(res.status,200);
+    assert.equal((await res.json()).userId,9);assert.equal(x.lookupOptions.at(-1),undefined);
+  }
+  assert.equal(x.created.length,2);
+});
+
+test('test permission does not override invalid provider proof or D1 bans',async t=>{
+  const x=fixture(t);x.env.FIREBASE_AUTH_TEST_USER_IDS='7';
+  x.dependencies.verifyToken=async()=>{throw new FirebaseAuthError('login');};
+  const invalid=await x.run();assert.equal(invalid.status,401);assert.equal(x.lookups.length,0);
+  x.dependencies.verifyToken=async()=>x.identity;x.raw.exec('UPDATE users SET banned=1 WHERE id=7');
+  const banned=await x.run();assert.equal(banned.status,403);assert.deepEqual(await banned.json(),{error:'forbidden'});
+  assert.equal(invalid.headers.get('set-cookie'),null);assert.equal(banned.headers.get('set-cookie'),null);assert.equal(x.completions.length,0);
 });
