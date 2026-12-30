@@ -1551,6 +1551,7 @@ def build(edition=None):
             _p["topics"] = LBL.TOPICS[_p["slug"]]
     _posts, _blog_redirects = LBL.canonical_posts(_posts)
     _posts = list(GUIDES.enrich(_posts))
+    _posts = BLG.with_author_page(_posts, MEM.fetch_members(COMMUNITY_API)[0])
     _episode_langs = {str(sid): "en" for sid in _PPs.episode_index(BASE)["by_sid"]}
     _episode_langs.update({str(it["eid"]): it["lang"] for it in items.values()})
     if edition:

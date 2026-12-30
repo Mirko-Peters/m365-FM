@@ -118,6 +118,19 @@ TOPCSS = '<style>.bl-top{margin:1.5em 0}.bl-top h2{font-size:1.15rem}.bl-top .ta
 TOP_PERIODS = (("day", "Today", "Heute"), ("week", "This week", "Diese Woche"), ("month", "This month", "Dieser Monat"), ("year", "This year", "Dieses Jahr"), ("evergreen", "Evergreen", "Evergreen"))
 
 
+def with_author_page(posts, people):
+    """Nur Beitraege, deren Autor im Profil-Export steht - build() schreibt nur fuer sie eine Seite. Der Profil-Export kommt aus einem bis zu 2 h alten
+    Zwischenspeicher, der Blog-Export nicht: der erste Beitrag eines neuen Mitglieds hatte dann keine Seite, wurde aber auf Entitaets-, Start- und
+    Themenseiten verlinkt, und die Linkpruefung stoppte den Bau (30.12.2026). Er erscheint mit dem naechsten Bau. Ohne Profile (Ausfall) bleibt alles wie bisher."""
+    known = {a["handle"] for a in people or []}
+    if not known: return list(posts)
+    known.add("mirko-p")   # frueherer Blog: Autor ist auch ohne Profil-Export da (build)
+    out = [p for p in posts if p["handle"] in known]
+    late = sorted({p["handle"] for p in posts} - known)
+    if late: print(f"Blog: {len(posts) - len(out)} Beitraege warten auf das Profil im Export: {', '.join(late)}")
+    return out
+
+
 def is_translation(p):
     """Sprachfassung statt Original: uebernommene Uebersetzungen (tr_of) und die automatischen DB-Uebersetzungen aus /api/blog/export
     (worker/src/autotr.js translatedBlogItems: src_lang + ai_tr, aber kein tr_of)."""
