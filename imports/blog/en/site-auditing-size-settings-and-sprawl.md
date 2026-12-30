@@ -1,8 +1,8 @@
 ---
 title: "Site auditing: size, settings and sprawl"
 summary: "A site audit in SharePoint covers three things: how big a site is, how it is configured and whether it is part of the sprawl. Here is how to use governance, built-in reports and lifecycle rules to review it."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-30
 topics: [sharepoint-governance, sharepoint-reporting, content-lifecycle-management]
