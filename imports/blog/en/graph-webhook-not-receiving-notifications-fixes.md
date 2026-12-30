@@ -13,8 +13,8 @@ video_date: 2026-11-01
 keypoints:
   - "If the validation handshake fails, creating a Microsoft Graph subscription returns 400 Bad Request and no subscription exists."
   - "The validation response must be HTTP 200 with content type text/plain and the URL-decoded token as body, within 10 seconds."
-  - "Graph waits 3 seconds for a 2xx answer. When 10% of a host's responses take over 2,900 ms, notifications are delayed by 10 minutes."
-  - "At 15% slow responses or more, Graph drops notifications for that host, and they do not come back."
+  - "Graph waits 3 seconds for a 2xx answer. If more than 10% of responses take longer than that in a 10-minute window, new notifications are delayed by 10 minutes."
+  - "If more than 15% of responses take over 10 seconds, Graph drops notifications for a 10-minute window, and they do not come back."
   - "Subscriptions expire. Users and groups allow at most 41,760 minutes, Teams chats 4,320 minutes and presence 60 minutes."
   - "For users and groups, creation and soft-deletion fire the updated changeType, so a subscription for new users must include updated."
   - "Notifications lost during an outage, pause or removal are not replayed. Microsoft recommends delta query to fetch the missed changes."
@@ -44,8 +44,8 @@ Start with the symptom. The table maps what you see to the most likely cause and
 | `POST /subscriptions` returns 400 Bad Request | Validation handshake failed | Endpoint response to `?validationToken=` |
 | `POST /subscriptions` returns 403 Forbidden | Subscription quota exceeded or missing read permission | Quota counts and app permissions |
 | `POST /subscriptions` returns 409 Conflict | Same resource and changeType already subscribed | `GET /subscriptions` for the existing id |
-| Notifications arrive about 10 minutes late | Host flagged as slow endpoint | Response times above 2,900 ms |
-| Some notifications never arrive | Host in drop state or retries exhausted | Share of slow responses, outages over 4 hours |
+| Notifications arrive about 10 minutes late | Endpoint marked slow | Response times above 3 seconds |
+| Some notifications never arrive | Endpoint in drop state or retries exhausted | Share of responses over 10 seconds, outages over 4 hours |
 | Everything stops after hours or days | Subscription expired or paused for reauthorization | `expirationDateTime`, lifecycle events |
 | No notification for new users | Subscribed only to `created` | Include `updated` |
 
@@ -75,19 +75,19 @@ A 409 means a subscription with the same `resource` and `changeType` already exi
 
 ## Why do Graph notifications arrive late or get dropped?
 
-In most cases your endpoint is too slow. Graph waits 3 seconds for a 2xx response, counts anything over 2,900 ms as slow and starts measuring after 100 notifications per host.
+In most cases your endpoint is too slow. Graph waits 3 seconds for a 2xx response and measures the share of late responses in a 10-minute window.
 
-| Share of slow responses | What Graph does |
+| Late responses in a 10-minute window | What Graph does |
 |---|---|
-| Below 10% | Normal delivery |
-| 10% or more | Host flagged as slow, notifications get an extra 10-minute delay |
-| 15% or more | Notifications for the host are dropped |
+| Up to 10% over 3 seconds | Normal delivery |
+| More than 10% over 3 seconds | Endpoint marked slow, new notifications are delayed by 10 minutes |
+| More than 15% over 10 seconds | Notifications are dropped for a 10-minute window |
 
-Throttling applies to every subscription on that host, so one heavy handler can slow all of them. Counters reset every 10 minutes. Without a 2xx, Graph retries for about 4 hours and then drops the notification.
+Afterward, Graph tests the endpoint with a small number of notifications and returns to normal delivery once the share of late responses falls below the threshold. Without a 2xx, Graph retries for about 4 hours and then drops the notification.
 
 The fix is architectural: persist the notification to a queue such as [Azure Queue Storage](https://www.m365.fm/entity/azure-queue-storage/), return 202 Accepted, and do the real work in a background worker like [Azure Functions](https://www.m365.fm/entity/azure-functions/). If you can't persist it, return a 5xx so Graph retries.
 
-Also compare against expected latency before you blame your code. Microsoft's webhook guidance lists an average under 1 minute (maximum 5) for driveItem and under 10 seconds (maximum 1 minute) for Teams chatMessage. Some resources, such as Outlook messages, have no documented latency at all.
+Also compare against expected latency before you blame your code. Microsoft's [change notifications overview](https://learn.microsoft.com/en-us/graph/change-notifications-overview) lists an average under 1 minute for driveItem (maximum 6 hours) and Outlook messages (maximum 3 minutes), and under 10 seconds for Teams chatMessage (maximum 1 minute). For some resources, such as users, the latency is listed as unknown.
 
 ## Why did my Graph webhook stop receiving notifications after a few days?
 

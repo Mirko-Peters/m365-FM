@@ -14,7 +14,7 @@ keypoints:
   - "A Graph change notification subscription needs four properties: changeType, notificationUrl, resource and expirationDateTime."
   - "Graph validates a webhook by sending a validationToken. Your endpoint must echo it as text/plain with HTTP 200 within 10 seconds."
   - "Your endpoint must return a 2xx code within 3 seconds. Graph retries for about 4 hours, then drops the notification."
-  - "If 10% of responses are slow, the host is flagged and notifications are delayed by 10 minutes. At 15% or more, they are dropped."
+  - "If more than 10% of responses take over 3 seconds in a 10-minute window, new notifications are delayed by 10 minutes. If more than 15% take over 10 seconds, they are dropped."
   - "Subscriptions expire. Maximum lifetimes range from 60 minutes for presence to under 30 days for driveItem and SharePoint lists."
   - "Lifecycle notifications (reauthorizationRequired, subscriptionRemoved, missed) only arrive if you set lifecycleNotificationUrl at creation."
   - "Azure Event Hubs and Azure Event Grid are alternative delivery channels that need no public webhook endpoint."
@@ -85,7 +85,7 @@ Two details break most first attempts. The token must be returned decoded, becau
 
 Your endpoint must return a 2xx code within 3 seconds. If it doesn't, Graph retries for about 4 hours and then drops the notification for good.
 
-Graph also measures your endpoint as a whole. A response slower than 2,900 ms counts as slow, and Graph calculates the share of slow responses per host after 100 notifications. When slow responses reach 10%, the host is flagged and its notifications are delayed by an extra 10 minutes. At 15% or more, notifications are dropped.
+Graph also measures your endpoint as a whole. If more than 10% of responses take longer than 3 seconds in a 10-minute window, the endpoint is marked slow and new notifications are delayed by 10 minutes. If more than 15% take longer than the 10-second retry timeout, notifications are dropped for a 10-minute window.
 
 My rule of thumb: the webhook only writes the payload to a queue and returns `202 Accepted`. Microsoft recommends sending the 202 as soon as the notification arrives, even before validating it. The `clientState` check and all real work, such as fetching the item or calling other systems, run asynchronously in a separate worker such as [Azure Functions](https://www.m365.fm/entity/azure-functions/). If you can't persist the notification, return a 5xx code so Graph retries.
 
