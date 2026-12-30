@@ -1,6 +1,6 @@
-# Prüfbericht Podpage-Migration (2026-12-29T06:54Z)
+# Prüfbericht Podpage-Migration (2026-12-30T06:56Z)
 
-Geprüft gegen https://www.m365.fm: 3645 frühere Adressen in 92 s.
+Geprüft gegen https://www.m365.fm: 3645 frühere Adressen in 247 s.
 
 | Art | gesamt | genau eine 301 auf 200 | 200 ohne 301 | mehrere 301 | Fehler |
 |---|---|---|---|---|---|
