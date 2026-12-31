@@ -2,6 +2,7 @@
 // and provider callbacks stay on M365.FM. No community cookie or token leaves it.
 import { b64u, cookie, esc, randomToken, readSessionInfo, sha256hex, sign, verify } from "./util.js";
 import { isStaging } from "./staging.js";
+import { brand, theme } from "./factory_legends_brand.js";
 
 const origin = "https://api-dub.m365.fm";
 const target = "https://factorylegends.com/auth/callback/m365fm";
@@ -16,7 +17,7 @@ const fixed = (q) => q.get("client_id") === app && q.get("redirect_uri") === tar
 const headers = {
   "cache-control": "private, no-store", "referrer-policy": "no-referrer",
   "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-robots-tag": "noindex, nofollow",
-  "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://factorylegends.com https://factorylegends.app"
+  "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src https://factorylegends.com/media/; font-src https://factorylegends.com/assets/; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://factorylegends.com https://factorylegends.app"
 };
 const stop = (status = 400) => new Response("Anmeldung erneut im Spiel starten. Please restart sign-in from Factory Legends.", {
   status, headers: { ...headers, "content-type": "text/plain; charset=utf-8" }
@@ -28,20 +29,29 @@ const redirect = (to, data = "", age = 0) => new Response(null, {
 export const isFactoryReturn = (env, url) =>
   env.API === origin && !isStaging(env) && url.href === resume;
 
-async function begin(env, q) {
-  if (!fields(q, ["client_id", "response_type", "redirect_uri", "state", "code_challenge_method", "code_challenge", "ui_locales"]) ||
+const providerPath = k => "/auth/login/" + k + "?return=" + encodeURIComponent(resume);
+const screens = ["signin", "signup", "link"];
+async function begin(env, q, active) {
+  const screen = q.get("screen") ?? "signin", idp = q.get("idp");
+  const optional = ["screen","idp"].filter(k => q.has(k));
+  if (!screens.includes(screen) || (idp !== null && (!Object.hasOwn(labels, idp) || !active.includes(idp))) ||
+      !fields(q, ["client_id", "response_type", "redirect_uri", "state", "code_challenge_method", "code_challenge", "ui_locales", ...optional]) ||
       !fixed(q) || q.get("response_type") !== "code" || q.get("code_challenge_method") !== "S256" ||
-      !opaque(q.get("state")) || !opaque(q.get("code_challenge")) || !/^(de|en)$/.test(q.get("ui_locales"))) return stop();
-  const data = [q.get("state"), q.get("code_challenge"), seconds() + 600, q.get("ui_locales"), randomToken(16)].join(".");
-  return redirect(resume, data + "." + await sign(env.SESSION_SECRET, "factory:request:" + data), 600);
+      !opaque(q.get("state")) || !opaque(q.get("code_challenge")) || !/^(de|en|es)$/.test(q.get("ui_locales"))) return stop();
+  const data = [q.get("state"), q.get("code_challenge"), seconds() + 600, q.get("ui_locales"), randomToken(16), screen].join(".");
+  // A provider was selected on the game page. The explicit confirmation is still mandatory.
+  return redirect(idp ? origin + providerPath(idp) : resume, data + "." + await sign(env.SESSION_SECRET, "factory:request:" + data), 600);
 }
 async function intent(env, request) {
   const raw = /(?:^|;\s*)__Host-m365-factory=([^;]+)/.exec(request.headers.get("cookie") || "")?.[1] || "";
-  const [state, challenge, exp, lang, nonce, mac, extra] = raw.split(".");
-  if (extra != null || !opaque(state) || !opaque(challenge) || !opaque(mac) || !(+exp > seconds())) return null;
-  const data = [state, challenge, exp, lang, nonce].join(".");
+  const parts = raw.split(".");
+  // Honor previously issued 10-minute tickets during roll-out.
+  if (parts.length !== 6 && parts.length !== 7) return null;
+  const mac = parts.pop(), [state, challenge, exp, lang, nonce, screen = "signin"] = parts;
+  if (!screens.includes(screen) || !["de", "en", "es"].includes(lang) || !opaque(state) || !opaque(challenge) || !opaque(mac) || !(+exp > seconds())) return null;
+  const data = parts.join(".");
   if (!await verify(env.SESSION_SECRET, "factory:request:" + data, mac)) return null;
-  return { state, challenge, lang, data };
+  return { state, challenge, lang, data, screen };
 }
 async function form(req) {
   if (!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers.get("content-type") || "") ||
@@ -74,33 +84,50 @@ async function exchange(env, request) {
   return Response.json({ iss: origin, aud: app, sub: row.subject }, { headers });
 }
 function page(flow, user, proof, active) {
-  const de = flow.lang === "de";
-  const t = (g, e) => de ? g : e;
-  const start = active.filter(k => Object.hasOwn(labels, k)).map(k =>
-    `<a class="idp" href="/auth/login/${k}?return=${encodeURIComponent(resume)}">${labels[k]} <span aria-hidden="true">›</span></a>`).join("");
-  const options = user ? `<p class="who">${t("Angemeldet bei M365.FM als", "Signed in to M365.FM as")}<b>${esc(String(user.name || "M365.FM"))}</b></p>
-    <button name="decision" value="allow">${t("Bestätigen und zum Spiel", "Approve and return to game")} →</button>
-    <details><summary>${t("Anderes Konto verwenden", "Use a different account")}</summary>${start}</details>` :
-    `<p>${t("Wähle deinen Zugang bei M365.FM. Danach kannst du die Verbindung bestätigen.", "Choose your M365.FM sign-in method. You will be asked to approve the connection.")}</p>
-    ${start || t("Anmeldung zurzeit nicht verfügbar.", "Sign-in currently unavailable.")}`;
-  return new Response(`<!doctype html><html lang="${flow.lang}"><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Factory Legends · M365.FM</title>
-  <style>*{box-sizing:border-box}body{background:#102331;color:#122733;font:16px/1.5 system-ui;margin:0;display:grid;justify-items:center;align-items:center;min-height:100svh}
-  main{width:min(94%,480px);padding:clamp(22px,5vw,38px);margin:22px auto;background:#fafaf7;border-radius:16px}
-  header{font-weight:800;letter-spacing:.07em;font-size:14px;color:#185d57}h1{line-height:1.1;letter-spacing:-.04em;margin:.6em 0;font-size:clamp(25px,6vw,34px)}
-  p{color:#364d59}button,.idp{cursor:pointer;border:0;border-radius:8px;text-decoration:none;width:100%;background:#ffc251;color:#102331;font:inherit;font-weight:690;padding:13px 16px}
-  .idp{display:flex;justify-content:space-between;background:#fff;border:1px solid #9aacb6;margin:8px 0}
-  .who{padding:13px 16px;background:#e7efeb;border-radius:8px;font-size:14px}.who b{display:block;font-size:17px;overflow-wrap:anywhere}
-  .cancel{background:none;font-size:15px;text-decoration:underline}summary{cursor:pointer;color:#234752;font-size:15px;text-align:center;margin:18px 0}
-  small{display:block;margin:14px 0;color:#4b606d}a{color:#11645b}:focus-visible{outline:3px solid #056fa1;outline-offset:3px}</style>
-  <main><header>M365.FM &nbsp; → &nbsp; FACTORY LEGENDS</header>
-  <h1>${t("Mit M365.FM im Spiel anmelden", "Sign in to the game with M365.FM")}</h1>
-  <p>${t("Factory Legends erhält eine zufällige Kennung für dein Spielkonto. Dein Name, deine E-Mail-Adresse und deine Beiträge bleiben bei M365.FM.",
-    "Factory Legends receives a random identifier specific to your game account. Your name, email address and posts stay with M365.FM.")}</p>
+  const t = (de, en, es) => flow.lang === "es" ? es : flow.lang === "en" ? en : de;
+  const create = flow.screen === "signup", link = flow.screen === "link";
+  const headline = link ? t("Zugang verbinden", "Link sign-in", "Vincula tu acceso")
+      : create ? t("Dein Spielkonto", "Your game account", "Tu cuenta de juego")
+      : t("Willkommen zurück", "Welcome back", "Te damos la bienvenida");
+  const start = active.filter(k => Object.hasOwn(labels,k)).map(k =>
+    `<a class="fa-action idp" data-method="${k}" href="${providerPath(k)}">${brand.row(k, labels[k])}</a>`).join("");
+  const allow = link ? t("Zugang bestätigen", "Confirm sign-in", "Confirmar acceso")
+      : create ? t("Konto erstellen", "Create account", "Crear cuenta")
+      : t("Anmelden und spielen", "Sign in and play", "Entrar y jugar");
+  const options = user ? `<div class="who"><span>${t("Angemeldet als", "Signed in as", "Sesión iniciada como")}</span><b>${esc(String(user.name || "M365.FM"))}</b></div>
+    <p class="fa-lead">${t("Das Spiel erhält nur eine zufällige Kennung. Dein Name, deine E-Mail-Adresse und deine Beiträge bleiben bei M365.FM.",
+    "The game receives only a random identifier. Your name, email address and posts stay with M365.FM.",
+    "El juego solo recibe un identificador aleatorio. Tu nombre, correo y publicaciones se quedan en M365.FM.")}</p>
+    ${create ? `<p class="hint">${t("Ein vorhandenes Werk öffnet sich automatisch.", "An existing factory opens automatically.", "Si ya tienes una fábrica, se abrirá automáticamente.")}</p>` : ""}
+    <button class="fa-action fa-gold" name="decision" value="allow">${allow} ${brand.arrow}</button>
+    <details><summary>${t("Anderes Konto verwenden", "Use another account", "Usar otra cuenta")}</summary><div class="fa-actions">${start}</div></details>` :
+    `<p class="fa-lead">${t("Wähle deinen Zugang. Anschließend bestätigst du die Verbindung zum Spiel.", "Choose how to sign in, then confirm your connection to the game.", "Elige cómo entrar y confirma la conexión con el juego.")}</p>
+    <div class="fa-actions">${start || t("Anmeldung zurzeit nicht verfügbar.", "Sign-in currently unavailable.", "Acceso temporalmente no disponible.")}</div>`;
+  const shift = create ? t("Tagschicht", "Day shift", "Turno de día") : t("Nachtschicht", "Night shift", "Turno de noche");
+  return new Response(`<!doctype html><html lang="${flow.lang}"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>${headline} · Factory Legends</title>
+  <meta name="theme-color" content="#10202d">
+  <style>${theme}
+  body{background-color:#081621;background-image:radial-gradient(ellipse at 33% 24%,#173040,transparent 74%);margin:0;display:grid;justify-items:center;align-items:center;min-height:100svh}
+  main{width:min(94%,920px);border-radius:17px;border:1px solid #425464;overflow:hidden;box-shadow:0 32px 90px #0005;margin:20px auto}
+  .fa-frame .fa-main{padding-block:36px}.fa-main h1{padding:0 0 7px}
+  .who{display:grid;gap:3px;margin:16px 0;color:#bfd3df;padding:13px 16px;background:#1b3040;border-left:3px solid #6ce4bb;border-radius:6px;font-size:13px}.who b{color:#fff;font-size:17px}
+  summary,.fa-frame button.cancel{cursor:pointer;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#d4dfe7}
+  details{margin:16px 0 2px}details[open] summary{margin-bottom:14px}
+  button.cancel{padding-block:10px;margin:7px 0 0;text-decoration:underline;text-underline-offset:3px}
+  .hint{font-size:13px;line-height:1.45;color:#c5d8e1;margin:-8px 0 16px}
+  .fa-note{border-top:1px solid #344c5e;margin-top:10px;padding-top:13px}
+  .fa-note a{display:inline-block;margin-top:8px}
+  @media(max-width:685px){main{width:min(94%,460px);margin:12px auto}.fa-frame .fa-main{padding-block:24px 20px}.fa-hero{max-height:158px}}
+  </style></head><body><main class="fa-frame">${brand.photo(create, "Stuttgart · " + shift, "https://factorylegends.com")}
+  <div class="fa-main"><h1 class="fa-title">${headline}<em>.</em></h1>
   <form method="post" action="${path}"><input type="hidden" name="proof" value="${proof}">${options}
-  <button class="cancel" name="decision" value="cancel">${t("Abbrechen", "Cancel")}</button></form>
-  <small>${t("Das Spiel hat eine eigene Sitzung. Melde dich an gemeinsam genutzten Geräten bei beiden Diensten ab.", "The game has a separate session. On shared devices, sign out of both services.")}</small>
-  <a href="https://factorylegends.app/datenschutz/" target="_blank" rel="noopener noreferrer">${t("Datenschutz im Spiel", "Game privacy information")} ›</a></main></html>`,
+  <button class="cancel" name="decision" value="cancel">${t("Abbrechen", "Cancel", "Cancelar")}</button></form>
+  <div class="fa-note">${t("Auf gemeinsam genutzten Geräten bei beiden Diensten abmelden.",
+    "On shared devices, sign out of both services.", "En dispositivos compartidos, cierra sesión en ambos servicios.")}
+  <br><a href="https://factorylegends.app/datenschutz/" target="_blank" rel="noopener noreferrer">${t("Datenschutz im Spiel", "Game privacy", "Privacidad en el juego")} ↗</a></div>
+  <small class="fa-publisher">${t("Factory Legends ist Teil von M365.FM und M365 Show.", "Factory Legends is part of M365.FM and M365 Show.", "Factory Legends forma parte de M365.FM y M365 Show.")}</small></div>
+  </main></body></html>`,
   // Preserve Origin on the same-site approval form. Provider navigations get no referrer.
   { headers: { ...headers, "referrer-policy": "same-origin", "content-type": "text/html; charset=utf-8" } });
 }
@@ -108,7 +135,7 @@ function page(flow, user, proof, active) {
 export async function factoryLegends(env, request, active) {
   const url = new URL(request.url), method = request.method;
   if (isStaging(env) || env.API !== origin || url.origin !== origin || !env.SESSION_SECRET) return stop(404);
-  if (url.pathname === path + "/authorize" && method === "GET") return begin(env, url.searchParams);
+  if (url.pathname === path + "/authorize" && method === "GET") return begin(env, url.searchParams, active);
   if (url.pathname === path + "/token" && method === "POST" && !url.search &&
       !request.headers.has("origin") && !request.headers.has("cookie")) return exchange(env, request);
   if (url.pathname !== path || url.search || !["GET", "POST"].includes(method)) return stop(404);

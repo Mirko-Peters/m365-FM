@@ -101,3 +101,29 @@ test("Factory Legends requires valid time and active membership on redemption", 
     raw.close();
   }
 });
+
+test("Factory Legends supports direct provider selection, sign-up and Spanish without bypassing consent", async () => {
+  const { begin, screen, cookie, raw, call, params, env } = await sample();
+  for (const change of [{idp:"not-available"},{idp:"__proto__"},{idp:"https://example.org"},{idp:"google/.."},{screen:"approve"},{screen:""},{ui_locales:"html"}])
+    assert.equal((await begin(change)).status,400);
+  assert.equal((await call(path + "/authorize?" + new URLSearchParams(params) + "&idp=google&idp=github")).status,400);
+  assert.equal((await factoryLegends(env, new Request(path+"/authorize?"+new URLSearchParams({...params,idp:"google"})),["github"])).status,400);
+  for (const [idp, screenName, lang, title] of [["google","signup","es","Crear cuenta"],["linkedin","signin","en","Sign in and play"],["github","link","de","Zugang bestätigen"]]) {
+    const first = await begin({idp,screen:screenName,ui_locales:lang});
+    assert.equal(first.status,303);
+    assert.equal(first.headers.get("location"),issuer+"/auth/login/"+idp+"?return="+encodeURIComponent(path));
+    const ticket = first.headers.get("set-cookie").split(";")[0];
+    const {html,res} = await screen(ticket+"; "+cookie.split("; ")[1]);
+    assert.equal(res.status,200);
+    assert.ok(html.includes(title));
+    assert.ok(html.includes('lang="'+lang+'"'));
+    assert.ok(html.includes("Mein &lt;Profil&gt;"));
+    assert.ok(!html.includes(params.state));
+    assert.ok(!html.includes(params.code_challenge));
+    assert.doesNotMatch((await screen(ticket)).html,/value="allow"/);
+    assert.equal((await screen(ticket.replace("."+screenName+".",".tamper."))).res.status,400);
+  }
+  assert.equal(raw.prepare("SELECT COUNT(*) AS n FROM factory_legends_identity").get().n, 0);
+  raw.close();
+});
+
