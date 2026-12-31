@@ -1,8 +1,8 @@
 ---
 title: "PnP PowerShell for permission reports: the basics"
 summary: "PnP PowerShell can help you build repeatable SharePoint permission reports, but you need to know what the built-in reports already cover and how to run read-only scripts safely."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2026-12-31
 topics: [pnp-powershell, sharepoint-permissions, sharepoint-reporting]
