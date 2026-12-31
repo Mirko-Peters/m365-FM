@@ -9,7 +9,7 @@ topics: [entra-id, admin-consent]
 keypoints:
   - "Turn the workflow on in Entra ID > Enterprise apps > Consent and permissions > Admin consent settings. Learn says a Global Administrator is required."
   - "Set Users can request admin consent to apps they are unable to consent to to Yes, then choose reviewers, notifications, reminders and the expiry period."
-  - "Reviewers can view, block or deny requests. Only Global Administrators can approve requests for Microsoft Graph application permissions."
+  - "Reviewers can view, block or deny requests. Approving Microsoft Graph application permissions takes at least the Privileged Role Administrator role, or a suitable custom role."
   - "Designating a reviewer does not elevate their privileges. They need the permissions required to grant admin consent for the requested app."
   - "Enabling the workflow can take up to an hour. New reviewers cannot act on requests created before they were added."
 faq:
@@ -18,7 +18,7 @@ faq:
   - q: "Where is the setting?"
     a: "In the Microsoft Entra admin center go to Entra ID > Enterprise apps > Consent and permissions > Admin consent settings. Under Admin consent requests select Yes for Users can request admin consent to apps they are unable to consent to."
   - q: "What can reviewers do?"
-    a: "Reviewers can view, block or deny requests and see incoming requests in the My Pending tab. Only Global Administrators can approve requests for apps that ask for Microsoft Graph application permissions."
+    a: "Reviewers can view, block or deny requests and see incoming requests in the My Pending tab. Approving Microsoft Graph application permissions takes at least the Privileged Role Administrator role, or a suitable custom role. Cloud Application Administrator isn't enough."
   - q: "How do expiry reminders work?"
     a: "Per Learn, the first reminder is likely sent in the middle of the expiry period. With a three-day expiry, the first reminder is sent on the second day. The last one goes out almost immediately at expiry."
   - q: "How long does it take to take effect?"
@@ -30,7 +30,7 @@ The admin consent workflow gives users a way to ask for approval when they canno
 ## Before you start
 
 - **Role to turn it on:** Global Administrator. Learn advises limiting that role to emergencies or cases where no existing role works.
-- **Reviewers:** a reviewer must already have the permissions needed to grant admin consent for the requested app. Naming someone as a reviewer does not elevate their privileges. The prerequisites are on the separate Learn page for granting admin consent, which was not read for this guide.
+- **Reviewers:** a reviewer must already have the permissions needed to grant admin consent for the requested app. Naming someone as a reviewer does not elevate their privileges. Cloud Application Administrator covers any permission except Microsoft Graph application permissions. Those need at least Privileged Role Administrator or a suitable custom role.
 
 ## Turn on the workflow
 
@@ -58,7 +58,7 @@ Reminder timing: Learn says the first reminder is likely sent in the middle of t
 3. A reviewer acts on it. Reviewers can view, block or deny.
 4. The user is notified of the action.
 
-Only Global Administrators can approve requests for apps that ask for Microsoft Graph application permissions (app roles). Other reviewers can handle the request in the ways listed above.
+Microsoft Learn is inconsistent on who can approve Microsoft Graph application permissions (app roles). The workflow page says only Global Administrators can. The page on granting admin consent names Privileged Role Administrator for any permission on any API. Test which role is sufficient in your tenant. Other reviewers can handle the request in the ways listed above.
 
 ## Caveats about reviewers
 
@@ -84,7 +84,7 @@ Learn points to the Microsoft Graph Update adminConsentRequestPolicy API for set
 This outline is my own suggestion built on the page.
 
 1. Choose a reviewer group, and check that its members hold a role that can grant admin consent.
-2. Decide who approves Graph application permissions. Since only Global Administrators can, plan for that step.
+2. Decide who approves Graph application permissions. Plan for a reviewer with at least the Privileged Role Administrator role.
 3. Set an expiry period that matches how quickly reviewers can respond.
 4. Turn on notifications and reminders, so requests do not sit unread.
 5. Test with a nonadmin account that tries to sign in to an app that needs consent.
@@ -93,7 +93,7 @@ This outline is my own suggestion built on the page.
 ## Typical mistakes (my advice)
 
 - Naming reviewers who lack the permissions to grant consent.
-- Expecting a non-Global-Administrator reviewer to approve Graph application permissions.
+- Expecting a Cloud Application Administrator to approve Graph application permissions.
 - Turning off email notifications and forgetting that requester emails stop too.
 - Adding a reviewer and expecting them to handle requests that existed before.
 
@@ -106,3 +106,4 @@ This outline is my own suggestion built on the page.
 ## Sources
 
 - [Configure the admin consent workflow (Microsoft Learn)](https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow)
+- [Grant tenant-wide admin consent to an application (Microsoft Learn)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent)
