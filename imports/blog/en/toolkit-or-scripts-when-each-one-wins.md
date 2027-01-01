@@ -1,8 +1,8 @@
 ---
 title: "Toolkit or scripts? When each one wins"
 summary: "Scripts and a packaged toolkit solve different problems in SharePoint administration. This article compares PnP PowerShell and the SharePoint Essentials Toolkit and shows where each approach fits, so you can choose by task, team and risk."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2027-01-01
 topics: [sharepoint-essentials-toolkit, pnp-powershell, cognillo]
