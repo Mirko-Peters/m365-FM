@@ -19,7 +19,7 @@ keypoints:
   - "Tables linked to Fabric consume Dataverse storage, so link only the tables your reports need."
 faq:
   - q: "Do I need Azure Synapse Link to get Dynamics 365 data into Fabric?"
-    a: "No. Link to Fabric works without a storage account or Synapse workspace. Existing Azure Synapse Link profiles can be connected to Fabric only if they use Delta parquet output. The Delta parquet conversion option isn't available for profiles that use the CSV output format."
+    a: "No. Link to Fabric works without a storage account or Synapse workspace. Existing Azure Synapse Link profiles can be connected to Fabric only if they use Delta parquet output. The Delta parquet conversion option isn't available for profiles that use the CSV output format. Microsoft has deprecated the Delta Lake (Parquet) export: it closed to new customers on October 15, 2026, and existing customers must move to CSV output or Link to Fabric by December 2027."
   - q: "Does Fabric link pick up new columns automatically?"
     a: "No. Microsoft's troubleshooting page says a column added to a Dataverse table isn't added to the Fabric-linked workspace automatically. Use Refresh Fabric tables on the link to bring the new column across."
   - q: "What happens if I unlink Fabric from my environment?"
@@ -27,7 +27,7 @@ faq:
   - q: "Do users need a Power BI license to see reports embedded in Dynamics 365?"
     a: "Yes. Microsoft states that users need the relevant Power BI license and authorization to consume the embedded content. They sign in to Power BI with the same account they use in Power Apps."
   - q: "What breaks Fabric link if the person who created it leaves?"
-    a: "The data connection uses the creator's credentials. If that account is disabled or deleted, access errors follow, and a deleted creator account means you must unlink and recreate the link. Microsoft recommends workspace identity as the connection option."
+    a: "The data connection uses the creator's credentials. If that account is disabled or deleted, access errors follow. To fix it, open the Fabric link details page in Power Apps, select Update connection and choose or create another connection. You don't need to unlink and recreate the link. Microsoft recommends workspace identity where available, so the link doesn't depend on one person's account."
 ---
 
 The Dynamics 365 Fabric link (Link to Microsoft Fabric) copies Dataverse tables into a Fabric lakehouse automatically, so you build Power BI reports on synced data instead of Excel exports. You enable it in Power Apps under **Link data**, model the data in Fabric, then embed the report in a model-driven form or dashboard where users already work.
@@ -109,6 +109,7 @@ My recommendation: give report consumers Viewer access only and test each role w
 - https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-view-in-fabric
 - https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-link-to-data-platform
 - https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-troubleshoot
+- https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-delta-lake
 - https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/embed-powerbi-report-in-system-form
 - https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-powerbi-embedded-page
 - https://learn.microsoft.com/en-us/power-bi/service-admin-rls

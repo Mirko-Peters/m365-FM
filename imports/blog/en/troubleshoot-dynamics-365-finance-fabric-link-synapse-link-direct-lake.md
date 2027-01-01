@@ -41,6 +41,8 @@ The Fabric troubleshooting page explains that a new Fabric link auto-selects onl
 
 For Azure Synapse Link, Learn lists extra prerequisites. You need a finance and operations sandbox (Tier-2) or higher environment, or one built from an ERP template. Supported versions include 10.0.38 (PU62) with cumulative update 7.0.7120.59 or later. You must enable the Delta lake feature in the Synapse Link profile, and you cannot add finance and operations tables to an existing profile that contained Dataverse tables, so you create a new profile.
 
+**Deprecation note:** Microsoft has deprecated the Delta Lake (Parquet) export in Azure Synapse Link. It closed to new customers on October 15, 2026, and existing customers must move to CSV output or Link to Microsoft Fabric by December 2027. Learn says incremental CSV exports aren't affected, and points to Link to Fabric for Delta Parquet output.
+
 ## Step 2: Change tracking and unsupported tables
 
 Learn's Synapse Link page says custom finance and operations tables need change tracking enabled. For finance and operations entities (virtual tables), enabling change tracking can fail, or the **Track changes** checkbox can be disabled. For those entities the page points to the **Data entity row version change tracking validation report** in finance and operations apps. The same page also says you do not have to enable change tracking for each standard finance and operations table.
@@ -62,7 +64,7 @@ If users see **Unauthorized. Access to target location ... denied**, or **Refres
 - The creator's password changed or expired.
 - The creator's account is inactive.
 - The user lacks access to the data connection.
-- The connection was deleted or its creator no longer exists. It cannot be repaired in that case. Unlink the Fabric link and create it again.
+- The connection was deleted, or its creator's account was deleted or left the organization. Open the Fabric link details page in Power Apps, select **Update connection**, choose or create another connection, and save. You don't need to unlink and recreate the link, and the existing sync doesn't change. Where available, use workspace identity.
 
 Other creation errors have tenant-setting causes. For example, workspace creation needs the Power BI admin setting **Create workspaces**, and you need the Dataverse **system administrator** role. Power BI Premium Per User is not sufficient, so a Fabric or Premium capacity is required.
 
@@ -93,6 +95,7 @@ The Learn pages I read do not describe a dedicated Direct Lake setup for finance
 - [Troubleshoot Link to Microsoft Fabric](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-troubleshoot)
 - [Fabric link FAQ](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-link-faq)
 - [Select finance and operations tables in Azure Synapse Link](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-select-fno-data)
+- [Export Dataverse data in Delta Lake format](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-delta-lake)
 - [Azure Synapse Link transition FAQ](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-transition-faq)
 - [Direct Lake overview](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)
 - [Understand Direct Lake query performance](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage)
