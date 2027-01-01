@@ -1,0 +1,154 @@
+{
+ "en": {
+  "html": "<p>Exchange Online is the email engine inside Microsoft 365, and it comes wrapped in terminology that rarely gets explained. It is the service that manages your mailbox, calendar and contacts, running on Microsoft's servers instead of on a machine in your office. Most people run into it by accident, usually when someone hands them a support address and assumes they know what a shared mailbox is.</p>\n<p>This guide walks through the service from the mailbox in front of you to the security records that decide whether your messages are trusted. By the end, the terms that used to make your eyes glaze over should be things you can explain to someone else.</p>\n\n<h2>What Is Exchange Online? Email in the Microsoft Cloud</h2>\n<p>Many of us assume email lives on a computer in some building. For many companies today, that assumption is wrong. Their mail sits in a data center that Microsoft operates and maintains on their behalf. Exchange Online is Microsoft's implementation of that idea: a cloud service that stores email, calendars, contacts and tasks for an organization.</p>\n<p>\"Cloud\" can sound vague, so here is the simple version: the cloud is someone else's computer, and in this case that someone is Microsoft.</p>\n<p>When you sign in to Outlook on your laptop, open your mail in a browser and check messages on your phone, you are reaching one single mailbox through three different doors. Nothing is copied in between. A message you open on your phone already shows as read on your desktop. A meeting you accept in the browser appears in your calendar a moment later. This synchronization is why Exchange Online feels less like a program and more like a place where your work happens.</p>\n\n<h2>Plans, Storage and What You Actually Buy</h2>\n<p>You probably already have access without realizing it. Exchange Online is included in the Microsoft 365 Business and Enterprise plans that most companies already pay for, the same subscriptions that include Teams and the Office apps. If a company wants email and nothing else, Microsoft sells standalone Exchange Online plans that start smaller and cost less.</p>\n<p>Storage is more generous than most people expect. A standard business mailbox today holds around 100 GB of email, which is more than a typical person fills in a decade of work. The standalone plans come in two tiers, one with 50 GB and one with 100 GB. The larger tier adds archiving and a way to preserve email for legal cases.</p>\n<p>What you are really buying is the absence of a chore. Nobody on your team has to patch the mail server, replace a failing drive or plan for the day it fills up and stops accepting mail. Microsoft handles all of that, along with updates and keeping your mailbox available.</p>\n\n<h2>Your Mailbox: Folders, Rules and the Deletion Safety Net</h2>\n<p>Your mailbox is your personal space in the system, with an address that belongs only to you. Inside you find an inbox, a sent items folder, a calendar, your contacts and a task list. Everything stays reachable from any device you sign in on, which is why you can start a reply on your laptop and finish it on your phone. You can also set rules that sort incoming mail, so a message from a particular client lands straight in the right folder.</p>\n\n<h3>The deletion safety net</h3>\n<p>The safety net for deleted mail gets used more often than most people realize. When you delete a message, it moves to the deleted items folder instead of vanishing. Even after you empty that folder, Exchange keeps a recoverable copy for roughly two weeks before the message is gone for good. That window has rescued plenty of people who deleted the wrong thread on a Friday afternoon and worried about it all weekend.</p>\n\n<h3>Sending limits</h3>\n<p>There are also ceilings meant to stop a single account from overloading the system. One mailbox can send about 30 messages per minute and reach around 10,000 recipients in a day. Everyday work comes nowhere near those numbers. The limits matter if someone tries to push bulk mail through a personal mailbox, which is exactly what they are designed to prevent.</p>\n\n<h2>Shared Mailboxes: One Address for a Whole Team</h2>\n<p>Everything in a personal mailbox belongs to one person, which works well until you need an address for an entire team. A shared mailbox is an address managed jointly by a group. Think of the last time you wrote to a support or general info address and the reply came from the company name rather than a person. That reply came from a shared address where several people divide the work of reading and answering the same stream of messages.</p>\n<p>What separates it from simple forwarding is that the mailbox has its own identity. When someone on the team replies, the message appears to come from the shared mailbox, not from the individual. The customer never learns which team member was on duty.</p>\n\n<h3>The three permissions</h3>\n<p>Setup takes only a few clicks. The interesting part is deciding who may do what. Three permissions cover almost every situation, and they do fundamentally different things:</p>\n<ul>\n<li><strong>Full Access</strong> lets a person open the mailbox and work in it: read, reply to and manage messages as if the mailbox were their own.</li>\n<li><strong>Send As</strong> lets a person send in the mailbox's name, so the message appears to come directly from the shared address.</li>\n<li><strong>Send on Behalf</strong> is the more discreet variant and labels the message with both names, for example \"Jordan on behalf of Support.\"</li>\n</ul>\n\n<h3>Limits of shared mailboxes</h3>\n<p>A shared mailbox holds up to 50 GB without needing a license, which makes it very economical for small teams, and it is designed for a maximum of 25 people. You cannot give external people access, and emails from a shared mailbox cannot be encrypted, because the mailbox has no password or identity of its own.</p>\n\n<h2>How Email Finds Its Way: MX Records and Mail Flow</h2>\n<p>Every message needs an address, and on the internet that address lives in a public entry called an MX record. Think of it as the postal address of an entire domain, telling the rest of the world where to deliver mail for your company. If your company uses Microsoft 365, the record points to a name ending in mail.protection.outlook.com. It looks complicated but does a simple job.</p>\n<p>This record matters more than it appears. When someone sends you a message, it does not land directly in your inbox. It first reaches Microsoft's protection layer, where it is checked for spam, malware and phishing before it gets to a person. The spam check happens right at the entrance, and pointing your domain record at Microsoft is what lets that filter do its job well. If the record is wrong, messages are either rejected or end up somewhere nobody is watching.</p>\n\n<h2>SPF, DKIM and DMARC: Proving Your Email Is Really Yours</h2>\n<p>That entrance reveals an old problem. The protocol email is built on was designed decades ago and never offered a way to prove that a sender is who they claim to be. A message simply states its origin, and the receiving server has no built-in method to verify the claim. That one design gap is why spoofing exists, why phishing works, and why a message can look like it came from your boss when it came from a stranger.</p>\n<p>The industry's answer comes down to three kinds of records that work together.</p>\n\n<h3>SPF: the list of authorized senders</h3>\n<p>SPF stands for Sender Policy Framework. An SPF record is a public list stored with your domain that names the servers authorized to send email on its behalf. When a message arrives claiming to come from your company, the receiving server checks that list, and if the sender is not on it, the message is flagged as suspicious. A domain can have only a single SPF record. Adding a second makes both unusable in ways that are hard to diagnose.</p>\n\n<h3>DKIM: a digital signature on the message</h3>\n<p>DKIM, short for DomainKeys Identified Mail, works directly on the message itself. Your outgoing email is signed with a key only your domain holds, and the receiving system uses a public copy of that key to confirm the message was not altered in transit. If someone changes the content along the way, the signature no longer matches and the message fails the test.</p>\n\n<h3>DMARC: the referee</h3>\n<p>DMARC, or Domain-based Message Authentication, Reporting and Conformance, acts more like a referee than a simple check. Its job is what matters: it reads the results of SPF and DKIM and checks whether the domain that passed belongs to the address the recipient actually sees in their inbox. If not, DMARC decides what happens to the message and collects reports so you can see who is sending email in your name.</p>\n\n<h3>More than security work</h3>\n<p>Most people file all of this under security and move on. The surprise is that these records are also a deliverability feature, because email that fails these checks is treated as suspicious by recipients. It lands in spam folders or disappears entirely. Making sure your own legitimate email is trusted is the same job as preventing strangers from impersonating you.</p>\n<p>The three are designed as a set, and Microsoft's own documentation says so plainly. Using fewer than all three leaves a gap an attacker can slip through. SPF alone can be fooled, DKIM alone can be fooled, and only when DMARC ties them together does faking authenticity become difficult. Microsoft adds its own checks on top, watching signals such as sender reputation, the sender's history and how a recipient has interacted with that sender before, then combining the results into a single score attached to the message.</p>\n\n<h2>Mail Flow Rules: Shaping Messages in Transit</h2>\n<p>Mail flow rules, which Microsoft also calls transport rules, act on messages as they move through the organization, before anyone receives them. That timing is the key point. A rule you create in Outlook runs only after a message has already landed in your mailbox. A transport rule acts during transit, so it can intercept a message that never reaches the recipient at all.</p>\n<p>Every rule has three parts, and once you know them the feature loses its mystery:</p>\n<ol>\n<li>A <strong>condition</strong> defines what to match, such as a message from a certain sender or with a certain word in the subject.</li>\n<li>An <strong>exception</strong> marks what to ignore, so you can exclude cases that should not be handled.</li>\n<li>An <strong>action</strong> is what actually happens to the message.</li>\n</ol>\n<p>Picture a company that wants a standard confidentiality notice on every message leaving the building. An administrator creates a rule with a condition matching all outgoing email and an action that appends the notice. From then on, the disclaimer goes out automatically. The same mechanism can route a message to a manager for review, block certain file types from being sent, or add a word to the subject line so a team can sort alerts into one place.</p>\n<p>A few practical details are worth knowing. An organization can manage up to 300 of these rules, and a new or changed rule can take up to half an hour to apply to live mail. Order matters too: rules run from top to bottom, and each can be set to stop the ones below it from running. With that last setting, an administrator ensures a message hits exactly one rule instead of five.</p>\n<p>The difference in scope bears repeating: inbox rules belong to one person, while transport rules belong to the whole company. A company cannot rely on every employee setting up their own protection, which is why the most important rules live at the organization level.</p>\n\n<h2>Hybrid vs. Cloud-Only: Where Should Mailboxes Live?</h2>\n<p>So far everything has assumed email lives in the cloud, and for a growing number of companies that is the whole story. The simplest setup is called cloud-only: every mailbox sits with Microsoft, and Microsoft handles the entire path of each message. There is one environment to manage, one central contact point when problems arise, and no hardware to maintain.</p>\n<p>Not every company can start there, and that is where hybrid comes in. In a hybrid setup, some mailboxes stay on the company's own servers while others move to the cloud. Both sides are linked so that they present themselves as a single organization, and from the outside, and mostly from the inside, employees notice no difference.</p>\n<p>That unified experience is the main point. In a hybrid environment, both sides share one domain, so everyone keeps their familiar email address. They use a shared address book, so you can find colleagues whether they work on-premises or in the cloud. Calendars are synchronized for scheduling, and mailboxes can move in both directions, so a company can shift employees gradually to the cloud or even bring them back if needed.</p>\n<p>The setup is less glamorous than it sounds. Exchange includes a tool called the Hybrid Configuration Wizard that guides administrators step by step, while a directory synchronization service reconciles the on-premises lists with the cloud every half hour. Keeping that list current is what allows identical sign-in in both places.</p>\n<p>Companies choose hybrid for practical reasons. Some are bound by rules about where data is stored, others run older applications that depend on local servers, and some cannot migrate thousands of mailboxes overnight. For many, hybrid is a way station rather than a destination, a way to migrate carefully without an abrupt cut. The honest trade-off is that hybrid brings extra overhead: two environments need attention instead of one, and the connection between them must work at all times. That demands a lot from a small team without dedicated IT staff. If a company can go cloud-only, it is the simpler path.</p>\n\n<h2>The Admin Centers: Where Exchange Is Managed</h2>\n<p>Whichever path a company chooses, someone has to run the system, and that person signs in to one of two consoles. The Microsoft 365 admin center manages users, groups and licenses. That is where accounts are created and subscriptions assigned. The Exchange admin center handles everything related to email and lives at admin.exchange.microsoft.com.</p>\n<p>Access is not open to everyone. To use the Exchange admin center, an account needs the Exchange Administrator role, a permission granted by an existing administrator. If you ever wondered why a colleague could change email settings and you could not, this role is usually the reason.</p>\n<p>The daily tasks there are far more ordinary than the name suggests. An admin adds a mailbox for a new employee, creates a shared mailbox for the support team, sets up a mail flow rule when the company needs a disclaimer on every outgoing message, and runs a message trace when a message seems to have vanished. A message trace answers the question behind most email panic: whether the message was actually sent anywhere, and if so, where it was stopped. When a task affects hundreds of mailboxes at once, administrators switch from clicking to typing and use PowerShell commands to make the same change everywhere. That is a skill for later; a beginner does not need it yet. What matters is recognizing the two consoles and knowing which one handles which job.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Exchange Online stores your email, calendar and contacts in Microsoft's cloud, and every device connects to the same single mailbox.</li>\n<li>It is included in most Microsoft 365 Business and Enterprise plans, and standalone plans exist for companies that only need email.</li>\n<li>Deleted items remain recoverable for roughly two weeks, even after you empty the deleted items folder.</li>\n<li>A shared mailbox lets a team answer from one address. If you can read messages but not reply from the shared address, you are probably missing the Send As permission.</li>\n<li>Remember the limits: up to 50 GB without a license, up to 25 people, no external access and no encryption.</li>\n<li>The MX record tells the world where to deliver your mail, and an incorrect one means messages get rejected or land where nobody looks.</li>\n<li>Use SPF, DKIM and DMARC together, and keep to a single SPF record per domain.</li>\n<li>Transport rules act on mail in transit and apply to the whole organization, unlike personal inbox rules. Order matters, and changes can take up to half an hour to take effect.</li>\n<li>Choose cloud-only when you can; choose hybrid when regulations, legacy applications or a gradual migration require it.</li>\n<li>Know the two consoles: the Microsoft 365 admin center for users and licenses, the Exchange admin center for email.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Exchange Online is Microsoft's email service, storing your mail, calendar and contacts in the cloud instead of on a server in your building. Shared mailboxes let a team answer together from one address, with permissions that control who can open, who can send and in what name. Mail finds its way through MX records and is checked at the door, while SPF, DKIM and DMARC work together to prove your email really comes from you. Mail flow rules shape messages in transit, hybrid keeps one foot in both worlds, and the admin centers are where the settings live. None of it is as complicated as the vocabulary makes it sound.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Exchange Online at a Glance",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Cloud mailbox",
+     "text": "Email, calendar and contacts live at Microsoft and sync across laptop, browser and phone."
+    },
+    {
+     "kopf": "Shared mailboxes",
+     "text": "One team address with Full Access, Send As and Send on Behalf permissions."
+    },
+    {
+     "kopf": "MX record routing",
+     "text": "The MX record tells the world where to deliver mail, and Microsoft filters it at the door."
+    },
+    {
+     "kopf": "SPF, DKIM, DMARC",
+     "text": "Three records working together prove your email is genuinely yours and improve deliverability."
+    },
+    {
+     "kopf": "Mail flow rules",
+     "text": "Condition, exception and action shape messages in transit for the whole organization."
+    },
+    {
+     "kopf": "Cloud-only or hybrid",
+     "text": "Choose full cloud, or hybrid when regulations or legacy applications require local servers."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is the difference between Full Access, Send As and Send on Behalf permissions in a shared mailbox?",
+    "a": "Full Access lets a person open and manage the mailbox as if it were their own. Send As sends messages so they appear to come directly from the shared address. Send on Behalf labels the message with both names, for example \"Jordan on behalf of Support.\""
+   },
+   {
+    "q": "What are the limits of a shared mailbox in Exchange Online?",
+    "a": "A shared mailbox holds up to 50 GB without needing a license and is designed for a maximum of 25 people. External people cannot be given access, and emails sent from it cannot be encrypted because the mailbox has no password or identity of its own."
+   },
+   {
+    "q": "How do SPF, DKIM and DMARC work together to protect email?",
+    "a": "SPF lists the servers authorized to send for your domain. DKIM signs each message so tampering in transit can be detected. DMARC reads both results, checks that the passing domain matches the visible sender address, decides what happens to failures and reports who sends in your name."
+   },
+   {
+    "q": "What is the difference between an Outlook inbox rule and an Exchange mail flow (transport) rule?",
+    "a": "An inbox rule belongs to one person and runs only after a message has landed in their mailbox. A transport rule applies to the whole organization and acts while the message is in transit, so it can intercept, modify or block mail before anyone receives it."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Hybrid vs. Cloud-Only",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Cloud-Only",
+     "punkte": [
+      "Every mailbox sits with Microsoft",
+      "One environment to manage",
+      "One central contact point when problems arise",
+      "No hardware to maintain",
+      "Simpler path if the company can go cloud-only"
+     ]
+    },
+    "rechts": {
+     "titel": "Hybrid",
+     "punkte": [
+      "Some mailboxes stay on company servers, others in the cloud",
+      "Shared domain, address book and synchronized calendars",
+      "Mailboxes can move in both directions",
+      "Two environments need attention instead of one",
+      "Useful for data-storage rules, legacy apps, gradual migration"
+     ]
+    }
+   },
+   {
+    "titel": "Exchange Online Key Limits",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "100 GB",
+      "text": "Typical storage of a standard business mailbox"
+     },
+     {
+      "wert": "~2 weeks",
+      "text": "Recoverable copy of deleted mail kept after emptying deleted items"
+     },
+     {
+      "wert": "30 per minute",
+      "text": "Messages one mailbox can send, up to about 10,000 recipients daily"
+     },
+     {
+      "wert": "50 GB / 25 people",
+      "text": "Shared mailbox size without a license and maximum team size"
+     },
+     {
+      "wert": "300 rules",
+      "text": "Mail flow rules an organization can manage; changes may take 30 minutes"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How long does Exchange keep a recoverable copy after you empty the deleted items folder?",
+    "opts": [
+     "About two weeks",
+     "About two days",
+     "About six months",
+     "It is removed immediately"
+    ],
+    "a": 0,
+    "why": "Even after the deleted items folder is emptied, Exchange keeps a recoverable copy for roughly two weeks before the message is permanently gone."
+   },
+   {
+    "q": "Which shared mailbox permission labels a message with both names, like \"Jordan on behalf of Support\"?",
+    "opts": [
+     "Full Access",
+     "Send As",
+     "Send on Behalf",
+     "Delegate Review"
+    ],
+    "a": 2,
+    "why": "Send on Behalf is the discreet variant that shows both the sender's name and the shared mailbox; Send As shows only the shared address."
+   },
+   {
+    "q": "What is the role of DMARC in the SPF, DKIM and DMARC trio?",
+    "opts": [
+     "It lists the servers allowed to send email for the domain",
+     "It digitally signs outgoing messages with a private domain key",
+     "It encrypts message content while it travels between mail servers",
+     "It checks SPF and DKIM results against the visible sender and sets handling"
+    ],
+    "a": 3,
+    "why": "DMARC acts as a referee: it reads SPF and DKIM results, checks alignment with the visible address, decides what happens, and collects reports."
+   },
+   {
+    "q": "What distinguishes a transport rule from a rule created in Outlook?",
+    "opts": [
+     "Transport rules act during transit and apply organization-wide",
+     "Transport rules only run after mail reaches the inbox",
+     "Transport rules belong to one person and are private",
+     "Transport rules can only be used in hybrid environments"
+    ],
+    "a": 0,
+    "why": "Transport rules act on messages in transit, before delivery, and belong to the whole organization, while Outlook rules run only after mail lands in a mailbox."
+   }
+  ],
+  "h": "1feb270729c6d480"
+ }
+}

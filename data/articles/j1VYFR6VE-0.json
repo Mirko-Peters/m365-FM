@@ -1,0 +1,152 @@
+{
+ "en": {
+  "html": "<h2>Why SharePoint Premium Matters for AI-Ready Knowledge in Microsoft 365</h2>\n<p>Most organizations are not drowning in documents. They are drowning in content that has no meaning attached to it. Invoices, contracts and images pile up in libraries, and without structure they drift toward entropy. SharePoint Premium turns that raw material into something Copilot and compliance teams can actually work with.</p>\n<p>Think of SharePoint Premium as the AI layer for content services: extraction, classification, tagging and assembly. It works like a semantic refinery that prepares content for Copilot and for governance. This article walks through the guardrails you need first, three practical scenarios (invoices, contracts, images), a readiness check with SharePoint Advanced Management, and a rollout plan.</p>\n\n<h2>Licensing, Prerequisites and the Right Order of Operations</h2>\n<p>Power without limits turns into noise, so start with the basics. Here is what each component is for:</p>\n<ul>\n<li><strong>SharePoint Premium:</strong> required for the AI models and content assembly.</li>\n<li><strong>SharePoint Advanced Management:</strong> provides tenant-level controls.</li>\n<li><strong>Microsoft Purview:</strong> needed if you want to apply sensitivity labels or data loss prevention (DLP).</li>\n<li><strong>Optional Copilot add-ons:</strong> improve retrieval, but the preparation work done by Premium is what matters most.</li>\n</ul>\n<p>Before you build anything, check a few prerequisites. You should be a SharePoint administrator or site administrator for the demo libraries. Create or identify three libraries: finance receipts, legal contracts and an image library. Enable versioning and make sure site storage is healthy. If you want to use taxonomies, create term sets for contract types and product categories. Keep sample files on hand: invoices, receipts, service agreements and images.</p>\n<p>If you remember only one thing, remember this sequence: restrict access, define labels, activate the Premium models, and measure the difference. Throughout, keep a human in the approval loop. The AI proposes, people decide. That keeps the knowledge engine aligned with legal, finance and facts.</p>\n\n<h2>Guardrails First: Preventing Oversharing Before Copilot Finds It</h2>\n<p>Many teams treat oversharing as harmless until retrieval becomes semantic and every vague query surfaces content it should not. The answer is to solve it by design, not by hope. Four guardrails do the heavy lifting.</p>\n<h3>Restricted Access Control (RAC)</h3>\n<p>RAC is a hard lock at site level. You define a group, and only its members get access, regardless of old sharing links. Use it on sensitive sites to stop exposure immediately. Treat it as a temporary control, not a lifestyle: replace it within an agreed time window with proper group-based permissions.</p>\n<h3>Restricted Content Discovery (RCD)</h3>\n<p>RCD makes a site invisible to Copilot until a user has already opened files there. This buys time and reduces surprises in search. It does not replace proper access control or Purview labels, but it limits the blast radius while you standardize. Communicate it to affected teams so expectations are set before tickets arrive.</p>\n<h3>Sensitivity labels and DLP</h3>\n<p>Labels protect, DLP prevents leakage. Use automatic classification where confidence is high and require human confirmation for nuanced risks. Labels travel with the content, so consistent labeling brings order across Teams, OneDrive and SharePoint.</p>\n<h3>Advanced Management visibility</h3>\n<p>Use the dashboards to detect overshared sites, list every-user links and identify anonymous legacy sharing. This gives you your baseline metrics and, later, your success story.</p>\n\n<h2>Invoice and Receipt Processing with an Unstructured Document Model</h2>\n<p>Invoices arrive in endless variety, and typing totals and dates by hand is a burden nobody needs. Wrong totals lead to bad forecasts, delayed approvals block cash flow, and missed tax details create audit risk. An unstructured document model extracts fields, classifies document types and routes them by rules.</p>\n<h3>Library setup</h3>\n<p>Create a library called Finance Intake, enable versioning, and add these columns: vendor (text), invoice number (text), invoice date (date), due date (date), subtotal, tax and total (currency), currency (choice), document type (choice: invoice, receipt), confidence score, and status (choice: pending, needs review, posted). Keep the names simple.</p>\n<h3>Building the model</h3>\n<ol>\n<li>In SharePoint Premium, create an unstructured model and select the fields to extract so they match your columns.</li>\n<li>Upload five to ten representative samples from your finance archive, varying layouts and vendors. The model learns patterns, not templates.</li>\n<li>Label fields visually by drawing anchors around invoice number, totals and dates, using several examples per field.</li>\n<li>Add a noisy or rotated scan so the model generalizes better.</li>\n<li>Set a global confidence threshold. Below it, the status becomes \"needs review\" and a human verifies. Above it, fields are filled automatically and the status is \"pending\". Consider stricter thresholds for totals and invoice numbers.</li>\n<li>Add a classifier: if totals and invoice tokens appear near a vendor block, mark it as an invoice; if it is a receipt, has totals under a threshold and no invoice number pattern, mark it as a receipt. Keep rules transparent and testable.</li>\n</ol>\n<h3>Routing with Power Automate</h3>\n<p>Create a flow triggered on file creation. If the document type is invoice and confidence is above the threshold, route it to the incoming-invoice review queue and notify the finance channel. Low confidence goes to exception handling, and receipts go to expense receipts with simplified checks. For low-confidence items, show the extracted values in an approval card, let the reviewer correct the fields, and benefit from retraining later. The AI never posts to the ledger without human oversight.</p>\n<p>In practice, when five invoices and three receipts are uploaded, totals, dates and vendor names fill in within seconds and document types separate cleanly. Items with unusual formatting fall below the confidence threshold and go to exceptions; the rest land in \"pending\" for a short human review before posting.</p>\n\n<h2>Contract Classification: Free-Form Models, Clause Detection and Taxonomy Tagging</h2>\n<p>Contracts are promises wrapped in dates, duties and risk, written in language that shifts across vendors and years. Missed renewals strain the budget, untagged agreements vanish from search, and ambiguous clauses create legal risk. Classifying and tagging them precisely lets Copilot answer hard questions on demand.</p>\n<h3>Library and taxonomy setup</h3>\n<p>Create a legal contracts library with versioning (and check-in/check-out if your legal team prefers controlled editing). Add columns for contract type, counterparty, effective date, expiry date, renewal type (automatic, manual, none), governing law, renewal clause found (yes/no), risk level, confidentiality level and confidence. In the term store, create a contract type collection (MSA, NDA, SOW, DPA, order form, amendment) and a risk level collection (low, medium, high) with clear definitions your legal counsel agrees on.</p>\n<h3>Training the free-form model</h3>\n<p>Create a free-form model in SharePoint Premium that extracts counterparty, effective date, expiry date, renewal type and governing law, and classifies contract types based on patterns. Upload 15 to 20 representative samples across vendors, years and file types, including at least three with amendments and three without an explicit end date. Highlight examples that distinguish effective date from signing date, mark automatic renewal language, and annotate where the expiry date is derived from term sections when no explicit date exists. Include both a long contract with embedded attachments and short one-time NDAs: diversity builds resilience.</p>\n<h3>Clause detection and thresholds</h3>\n<p>Add two clause detectors, renewal clause and termination clause, using label spans for renewal, renewal term, automatic renewal and ordinary termination. Each outputs yes or no and can store the clause text in an internal field for legal sampling. Set a global confidence minimum of 0.8 and raise it to 0.90 for expiry date and renewal type. Anything below triggers review, where humans approve, correct or escalate.</p>\n<h3>Risk tagging and reminders</h3>\n<p>Bind the model to the library, map extracted fields to columns, and connect contract type and risk level to the term store through the taxonomy tagger. A sensible default rule: assign high risk when ordinary termination is not possible and automatic renewal exceeds twelve months. Publish a simple matrix for legal counsel. In Power Automate, send documents with low confidence or high risk to legal review, and for automatic renewals with an expiry date, create reminders at 90, 60 or 30 days before expiry and add the counterparty to the notification list.</p>\n\n<h2>Image Library Automation with Image Tagger and Content Assembly</h2>\n<p>Images carry dense information about product lines, field conditions and brand context that search usually misses. Untagged images slow every downstream process: marketing hunts for assets, field teams resend photos, and Copilot answers vaguely because the visual signal has no labels.</p>\n<h3>Library and term store</h3>\n<p>Create an image library with versioning and columns for product (term), collection (choice), location, people count, logo present, safety flag, usage rights, alt text and confidence. Build a product taxonomy that matches your SKU or marketing hierarchy. A generic \"sneaker\" detection only becomes the specific product name when you maintain a canonical vocabulary.</p>\n<h3>Configuring Image Tagger</h3>\n<p>Enable the Image Tagger for the library and map detections to columns: brand or logo presence, faces to people count, environment cues such as outdoor, studio or retail, and recognized landmarks to location where available. Use a custom mapping table to translate generic tags into your product range. Set confidence thresholds of 0.8 for logos and 0.85 for products; anything lower goes to manual review. If a safety flag fires, the item is quarantined in a moderation view automatically.</p>\n<p>Alt text is not decoration. It matters for accessibility, SEO and Copilot context, so editors should validate product and alt text in a review view filtered by low confidence or safety flags.</p>\n<h3>Content Assembly</h3>\n<p>Create a content template named \"image card\" with product, collection, location, people count, logo flag, alt text, usage rights and a generated caption, plus a short narrative description built from product and collection. Add a license notice from the usage rights to prevent downstream misuse. A flow can then generate an image card page when a new image meets the confidence threshold, store a link to the original, and set a publish-ready flag once validation is complete.</p>\n<p>Uploading 20 mixed photos illustrates the effect: shoe models are identified, logos marked, faces detected and outdoor locations suggested. Five assets fall below the threshold and appear in the review view, editors correct ambiguous products, and content assembly produces 20 clean, consistent, licensed image cards.</p>\n\n<h2>Mission Control: SharePoint Advanced Management for Copilot Readiness</h2>\n<p>Copilot does not invent access rights; it makes existing access visible. Overshared content that once hid behind weak search terms now surfaces. Your job is to decide what belongs in the light and what goes back in the vault.</p>\n<h3>The practical workflow</h3>\n<ol>\n<li><strong>Visibility:</strong> in the SharePoint Admin Center, open reports on sharing links and inventory every-user links, organization-wide links and stale anonymous shares. Export the report as your baseline. Site owners are your change agents: inform them with context and a deadline rather than fixing things silently.</li>\n<li><strong>Oversharing dashboard:</strong> identify sites with broad access patterns, many guests or unusually high external sharing, and pick your top 10 by risk indicators, aligned with business owners, not just IT urgency.</li>\n<li><strong>RAC:</strong> for high-risk sites, edit restricted site access and add a security group that truly represents the intended audience. It is like a second key on the door and buys time while you review sharing.</li>\n<li><strong>RCD:</strong> enable it only for sites that must stay invisible to Copilot until content is reviewed.</li>\n<li><strong>Label coverage:</strong> confirm label policies in Purview for finance, legal and image libraries, use the label coverage report to find gaps, and create auto-classification policies where patterns are deterministic (contract numbers, tax IDs, known headers). Ask for user justification on ambiguous content.</li>\n<li><strong>Link hygiene:</strong> filter for links older than 90 days, revoke where appropriate while preserving business continuity, and convert approved public resources into authenticated company links with expiry dates.</li>\n</ol>\n<p>Close the loop with owners: send each top-site owner a short briefing covering oversharing indicators, planned RAC activation, RCD status and a window for link cleanup, plus a one-click exception request form. Governance becomes a partnership, not a punishment.</p>\n<p>Two advanced controls help at scale. Site policy comparison scans thousands of sites for deviations from a model site, such as legal contracts with strict sharing and labels, and produces a work queue. Access insights analyze who actually opens files, not just who could, so you can remove stale access where recency is low and sensitivity is high.</p>\n\n<h2>Common Mistakes and Stumbling Blocks</h2>\n<ul>\n<li><strong>Training only on perfect PDFs:</strong> include scans and layout variants. Real data is messy.</li>\n<li><strong>Confusing invoice date with due date:</strong> teach both with distinct anchors, and if vendors use net 30, add a rule to derive the due date when it is missing.</li>\n<li><strong>Omitting a confidence column:</strong> without it, reviewers cannot act quickly.</li>\n<li><strong>Over-automating postings:</strong> keep a human in the loop for totals and invoice numbers until the metrics prove stable.</li>\n<li><strong>Letting the model guess jurisdiction:</strong> restrict governing law to known values and map synonyms such as \"State of New York\" and \"New York\".</li>\n<li><strong>Ignoring amendments:</strong> teach the model to look for amended versions and capture the latest state.</li>\n<li><strong>Mixing term sets with free text:</strong> use terms for contract type and risk level so search stays consistent across hubs and sites.</li>\n<li><strong>Trusting generic image tags as absolute truth:</strong> always reconcile them with your product taxonomy, and don't ignore usage rights or omit alt text.</li>\n<li><strong>Enabling RCD everywhere:</strong> it confuses users and stifles adoption. Apply it only to sensitive repositories.</li>\n<li><strong>Keeping RAC permanently:</strong> replace it with proper permissions within an agreed window.</li>\n<li><strong>Mass-revoking links without communication:</strong> offer authenticated, expiring alternatives.</li>\n<li><strong>Measuring only counts:</strong> track trend velocity, because speed of risk reduction proves operational control.</li>\n</ul>\n\n<h2>Rollout Plan, Metrics and Practical Takeaways</h2>\n<p>Start small, then scale rhythmically. Week 0: align stakeholders from finance, legal and marketing, define success metrics, review RAC and RCD usage and confirm Purview label sets. Weeks 1 to 2: pilot the finance model, legal free-form model and image tagger, apply RAC to pilot sites, clean up links older than 90 days, and measure classification time and label coverage daily. Weeks 3 to 4: stabilize by retraining with pilot corrections, raising confidence thresholds as reviewers agree, converting to permanent group-based permissions, enabling auto-labeling for deterministic patterns and launching contract renewal reminders. Weeks 5 to 6: replicate libraries through site templates, standardize columns and term sets with a central schema, use site policy comparison to find similar sites, and publish a tenant dashboard covering oversharing trends, label coverage, exception aging and classification speed.</p>\n<p>Adoption is choreography. Offer role-based five-minute micro-trainings for reviewers and content editors, embed explanatory hints next to RAC, RCD and content assembly actions, keep humans in the loop with approval cards and clear SLAs, and communicate every two weeks with wins, deviations and next goals.</p>\n<p>Four metrics to track from the start, plus one operational measure:</p>\n<ul>\n<li>Percentage reduction of overshared sites after cleanup.</li>\n<li>Number of sites excluded from Copilot by policy.</li>\n<li>Increased sensitivity label coverage in key libraries.</li>\n<li>Reduction in anonymous and every-user links per site.</li>\n<li>Operational: time spent classifying documents before and after SharePoint Premium.</li>\n</ul>\n<p>Quick wins you can implement today:</p>\n<ul>\n<li>Build the finance library with a three-field model (invoice number, invoice date, total) and route low confidence to exceptions.</li>\n<li>Extract contract type, counterparty and expiry date with an 85% confidence threshold and 90, 60 and 30-day reminders.</li>\n<li>Enable Image Tagger, add product and alt text columns, and create one image card template.</li>\n<li>Pick five sites from the oversharing dashboard, apply RAC, remove links older than 90 days and raise label coverage on finance documents to 90%.</li>\n<li>Pair every new model field with a governance review of label scope and RAC for the affected department: as capability grows, guardrails must tighten.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>SharePoint Premium works best when control comes first and intelligence second. Restrict access, define your labels, extract meaning with models for invoices, contracts and images, then measure speed, safety and pace together. With structured, labeled content, Copilot can answer questions such as \"show all MSAs with automatic renewal in EMEA expiring this quarter\" from verified facts rather than guesses. You do not make search better by hoping; you make meaning visible, and keep a human in charge of the final decision.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "From Unstructured Content to AI-Ready Knowledge",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Restrict access",
+     "text": "Apply RAC and RCD to sensitive sites and clean up oversharing before Copilot surfaces it."
+    },
+    {
+     "kopf": "Define labels",
+     "text": "Set sensitivity labels and DLP, with auto-classification at high confidence and human review otherwise."
+    },
+    {
+     "kopf": "Activate Premium models",
+     "text": "Build models for invoices, contracts and images that extract fields, classify and tag content."
+    },
+    {
+     "kopf": "Keep humans in loop",
+     "text": "Route low-confidence results to reviewers; the AI proposes, people decide."
+    },
+    {
+     "kopf": "Measure the difference",
+     "text": "Track oversharing, label coverage, link reduction and classification time before and after."
+    },
+    {
+     "kopf": "Scale the rollout",
+     "text": "Pilot, stabilize, then replicate libraries via site templates and publish a tenant dashboard."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is SharePoint Premium and how does it prepare content for Copilot?",
+    "a": "SharePoint Premium is an AI layer for content services that handles extraction, classification, tagging and assembly. It acts like a semantic refinery, turning unstructured invoices, contracts and images into structured, meaningful content that Copilot and compliance teams can actually use."
+   },
+   {
+    "q": "What should you do before enabling SharePoint Premium AI models?",
+    "a": "Follow the sequence: restrict access, define labels, activate the Premium models, and measure the difference. Guardrails such as Restricted Access Control, sensitivity labels and Advanced Management visibility come first, and a human should stay in the approval loop because the AI proposes and people decide."
+   },
+   {
+    "q": "What is the difference between Restricted Access Control and Restricted Content Discovery in SharePoint?",
+    "a": "Restricted Access Control is a site-level lock where only members of a defined group get access, regardless of old sharing links. Restricted Content Discovery hides a site from Copilot until a user has already opened files there. Neither replaces proper permissions or Purview labels."
+   },
+   {
+    "q": "How do you handle low-confidence results when extracting data from invoices and contracts?",
+    "a": "Set a confidence threshold and route anything below it to human review. In the article's examples, contracts use a 0.8 minimum, raised to 0.90 for expiry date and renewal type. Invoices below the threshold get a \"needs review\" status, and AI never posts to the ledger without human oversight."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Restricted Access vs. Restricted Content Discovery",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Restricted Access Control (RAC)",
+     "punkte": [
+      "Hard lock at site level for a defined group",
+      "Only group members get access, regardless of old sharing links",
+      "Stops exposure immediately on sensitive sites",
+      "Temporary control, replaced by proper group-based permissions"
+     ]
+    },
+    "rechts": {
+     "titel": "Restricted Content Discovery (RCD)",
+     "punkte": [
+      "Hides a site from Copilot until a user has opened files there",
+      "Buys time and reduces surprises in search",
+      "Does not replace access control or Purview labels",
+      "Limits the blast radius while you standardize"
+     ]
+    }
+   },
+   {
+    "titel": "Confidence Thresholds Across the Three Scenarios",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "0.8",
+      "text": "Global confidence minimum for contract extraction and clause detection"
+     },
+     {
+      "wert": "0.90",
+      "text": "Stricter threshold for contract expiry date and renewal type"
+     },
+     {
+      "wert": "0.8",
+      "text": "Image Tagger threshold for logos"
+     },
+     {
+      "wert": "0.85",
+      "text": "Image Tagger threshold for products; lower goes to manual review"
+     },
+     {
+      "wert": "5–10",
+      "text": "Representative invoice samples needed to train the unstructured model"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does Restricted Content Discovery (RCD) do for a SharePoint site?",
+    "opts": [
+     "It hides the site from Copilot until a user has already opened files there",
+     "It permanently deletes all legacy sharing links on the site",
+     "It locks the site so only members of one defined group have access",
+     "It automatically applies sensitivity labels to every file on the site"
+    ],
+    "a": 0,
+    "why": "RCD limits the blast radius by keeping a site invisible to Copilot until users have opened its files; it does not replace access control or labels."
+   },
+   {
+    "q": "In the invoice model, what happens when extraction confidence falls below the threshold?",
+    "opts": [
+     "The invoice is posted to the ledger and flagged for later audit",
+     "The status becomes \"needs review\" and a human verifies the fields",
+     "The file is deleted and the vendor is asked to resubmit",
+     "The model automatically lowers its own threshold and retries extraction"
+    ],
+    "a": 1,
+    "why": "Below the threshold, the status becomes \"needs review\" and a human verifies; the AI never posts to the ledger without human oversight."
+   },
+   {
+    "q": "Which default rule does the article suggest for assigning high risk to a contract?",
+    "opts": [
+     "Governing law is outside the company's home country",
+     "The counterparty has more than three amendments on file",
+     "Ordinary termination is not possible and automatic renewal exceeds twelve months",
+     "The contract has no explicit effective date or signature page"
+    ],
+    "a": 2,
+    "why": "The article's sensible default assigns high risk when ordinary termination is not possible and automatic renewal exceeds twelve months."
+   },
+   {
+    "q": "Why does the article say a canonical product vocabulary is needed for Image Tagger?",
+    "opts": [
+     "It speeds up image uploads by compressing files in the library",
+     "It replaces the need for alt text and usage rights columns",
+     "It lets the tagger detect faces and count people more accurately",
+     "It turns a generic \"sneaker\" detection into the specific product name"
+    ],
+    "a": 3,
+    "why": "A generic detection like \"sneaker\" only becomes the specific product name when you maintain a canonical vocabulary, such as a taxonomy matching your SKUs."
+   }
+  ],
+  "h": "a6b6277924f86e7a"
+ }
+}

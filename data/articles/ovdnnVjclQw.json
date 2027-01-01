@@ -1,0 +1,157 @@
+{
+ "en": {
+  "html": "<p>Copilot Studio agents are easy to build and easy to love. They retrieve documents, summarize conversations and automate routine work in seconds. What many organizations overlook is that the same agent may be quietly reaching into board minutes, financial spreadsheets and HR files, simply because nobody told it not to.</p>\n\n<p>This is not a story about malicious code or clever attackers. It is a story about obedience: the agent does exactly what its configuration allows. This article explains why Copilot Studio agents overreach, how data actually flows through them, how to build a Power Platform DLP policy that contains them, and how to test and monitor the result.</p>\n\n<h2>Why Copilot Studio Agents Know Too Much</h2>\n\n<p>A Copilot Studio agent is not a colleague with its own judgment. It is closer to a copy of you in silicon. It does not ask whether it may open a SharePoint file or query a Dataverse table. It simply does so, because those are your permissions. In the Microsoft ecosystem, identity replication means privilege replication. If you can see the CEO's salary file, so can the agent acting on your behalf.</p>\n\n<p>Connectors extend that reach. Outlook, Dataverse, SharePoint, Teams and any other integration your Power Platform tenant allows each act as a tunnel between a data source and the AI assistant. The more tunnels you open, the further the agent can roam. That is convenient right up to the moment someone asks about hiring patterns in the last quarter and the agent cheerfully summarizes confidential documents.</p>\n\n<h3>The silent attack vector: internal exposure</h3>\n\n<p>The resulting risk needs no hacker. It is internal exposure without malicious intent: overly generous permissions combined with missing context isolation. If your agent can see financial data, so can any well-meaning employee who opens a chat session and starts asking about budget details. Problems like this tend to surface only when someone exports a chat log.</p>\n\n<h3>The governance gap</h3>\n\n<p>Microsoft provides safeguards, and data loss prevention (DLP) policies are meant to act as the bouncer that separates business-critical data from everything else. In many deployments, however, those protections stop short of where Copilot Studio agents actually work. Administrators assume tenant policies apply automatically. But agents are deployed inside Power Platform environments that have their own DLP boundaries, so that inheritance never happens. By default, agents also live in development environments, which are rarely hardened because they are \"just for testing.\"</p>\n\n<h2>How Data Flows Through Copilot Studio</h2>\n\n<p>To stop a leak you need to understand the current. The flow has a clear shape:</p>\n\n<ol>\n<li>A user starts a conversation and authenticates through Entra ID.</li>\n<li>The identity brings delegated permissions: anything the user can see, the agent can see.</li>\n<li>The agent uses those credentials through a connector to reach a data source such as SharePoint, Outlook or Dataverse.</li>\n<li>The output passes through the conversation context and the generated answer, and ends up in analytics storage for logging and insights.</li>\n</ol>\n\n<p>Every arrow in that chain is a potential escape route, and the weak points are worth knowing individually.</p>\n\n<h3>Connectors: the first danger zone</h3>\n\n<p>Connectors in Power Platform come in three types: standard (typical Microsoft services), premium (third-party or advanced capabilities) and custom APIs. Standard connectors fall neatly into the built-in DLP categories. Premium and custom connectors often float in a regulatory no man's land until an administrator assigns them a classification. Until then, the agent treats them as fair game. It is like labeling half your filing cabinets \"secret\" and leaving the rest unmarked, which effectively invites the intern to open anything interesting.</p>\n\n<h3>System connectors</h3>\n\n<p>System connectors are not visible in the maker canvas, yet they enable background functions such as Teams messages or the rendering of adaptive cards. Because they technically belong to the system rather than the user, they can bypass DLP filters. By default, Microsoft also excludes some connectors from policy enforcement to keep basic functionality working. That is excellent for availability and poor for isolation.</p>\n\n<h3>Conversation logs and analytics</h3>\n\n<p>The conversation log stores chat history for analytics, troubleshooting and continuous improvement. Many assume that disabling transcripts switches this off. It does not. Conversation data can remain in the environment's analytics storage, so a query containing sensitive financial figures may sit in your logs indefinitely unless a retention policy is configured.</p>\n\n<h3>Cross-connection flows</h3>\n\n<p>A single agent call can touch several connectors in sequence. An agent might pull recent emails through Outlook, pass the content to a text analysis connector and return summaries in Teams. Each step crosses a DLP boundary. If one of those connectors belongs to a different classification, for example Outlook as business and Cognitive Services as non-business, the whole flow violates the policy. The system does not raise an alarm. It simply carries on.</p>\n\n<h2>Building the DLP Fortress in Power Platform</h2>\n\n<p>Creating a DLP policy is not hard. Understanding what it actually controls takes more care. Work through it in this order.</p>\n\n<h3>Step 1: Identify your environments</h3>\n\n<p>Many organizations run multiple Power Platform environments for development, test and production, often created by enthusiastic citizen developers. Each environment is its own security island, and a tenant-level setting does not automatically protect it. Your production environment might be locked down like Fort Knox while development is wide open. Start with reconnaissance: find every environment where someone has clicked \"create a copilot,\" and assume nothing is harmless.</p>\n\n<h3>Step 2: Create the policy deliberately</h3>\n\n<p>In the Power Platform admin center, open the data policies area and create a new data loss prevention policy. You will be asked to define the affected environments. Choose them consciously, because scattering policies across unused areas only creates inconsistency. A policy takes effect at the time of deployment, not retroactively, so connectors in an environment are bound by it only after it is published.</p>\n\n<h3>Step 3: Categorize connectors</h3>\n\n<p>The cornerstone of DLP is connector categorization into business, non-business and blocked. Connectors within one group can communicate freely. Non-business connectors may exchange data only within their own group. Blocked connectors are switched off entirely. A single misplaced connector can turn a safe chatbot into a gossip reporter.</p>\n\n<h3>Step 4: Isolate the risky group</h3>\n\n<p>Anything labeled Cognitive Services, OpenAI or generic HTTP should be non-business or blocked by default. These connectors act as outbound gateways through which data leaves Microsoft's protected zone and enters third-party processing. Blocking them does not cripple your agent. It disciplines it. You can still build intelligent flows, just without sending raw customer data to the first endpoint that asks.</p>\n\n<h3>Step 5: Watch for cross-connections</h3>\n\n<p>A cross-connection occurs when one conversation or flow touches both a business and a non-business connector. For example, an agent retrieves a SharePoint list (business) and sends the summary to an external language API (non-business). Even if each connector is individually allowed, the bridge between them is forbidden by your policy. Power Platform DLP blocks such flows automatically, but only if you categorized the connectors correctly. One wrong classification and the guards politely let the thief walk out.</p>\n\n<h3>Understand the hierarchy</h3>\n\n<p>DLP works like a stack of interlocking safeguards. Tenant policies sit on top and override everything beneath them. Environment policies govern specific areas. Restrictions on individual apps or agents apply only within their environment's scope. Think of tenant rules as corporate law, environment rules as department policy and app settings as sticky notes on desks. When they conflict, corporate law wins. If in doubt, enforce strict standards at the tenant boundary and narrow the exceptions downward. Do not rely on app developers to police themselves.</p>\n\n<h3>Test before you celebrate</h3>\n\n<p>Copilot Studio agents rely on several implicit connections, and a new policy can silently block them and break core functions. Deploy your DLP changes in a test environment first, import a test agent and confirm that routine requests still work. If they do not, adjust the grouping until functionality returns without raising the risk. You are balancing usability against paranoia, and leaning slightly toward paranoia is cheaper than litigation.</p>\n\n<h2>Entra ID, Delegated Permissions and the Myth of Safety</h2>\n\n<p>\"It's Entra, so it's secure\" is a common assumption, and a flawed one. Entra ID (formerly Azure Active Directory) handles authentication. It is a broker, not a guardian. Your Copilot agent has no account, password or conscience of its own. It borrows yours.</p>\n\n<h3>How delegated permissions work</h3>\n\n<p>When you sign in and interact with a Copilot agent, the agent requests an access token on your behalf. That token carries every permission you hold in your Microsoft 365 environment: the SharePoint library, the Dataverse table, even the private Teams chat with your boss if you have access to it. The agent does not distinguish between important and catastrophic. It acts within your scope and under your identity.</p>\n\n<h3>The danger of implicit consent</h3>\n\n<p>The real risk is implicit consent. When you approve a connector such as Outlook or Dataverse, that consent is stored in the environment, and every Copilot agent hosted there inherits the trust. Once approved, you have effectively blessed every future agent with the same reach, a family of all-powerful chatbots with no individual oversight.</p>\n\n<h3>The antidote: least privilege</h3>\n\n<ul>\n<li>Create custom security groups and role assignments in Entra ID that limit what Copilot-related components can query.</li>\n<li>Restrict each agent to the subset of data connectors its function actually requires. A marketing assistant has no reason to query HR records.</li>\n<li>Resist grouping agents together for convenience. Convenience creates attack surface.</li>\n</ul>\n\n<h3>Managed identities: a scalpel, not a default</h3>\n\n<p>Managed identities let an application authenticate to Azure resources with its own service principal instead of borrowing a user's identity. Copilot Studio agents, however, run primarily on user delegation. Assigning managed identities hastily can lead to over-privileging, because these service principals often start with broader Azure rights than intended. Treat them as surgical instruments, not the default.</p>\n\n<h2>Testing and Monitoring: Proving the Policy Holds</h2>\n\n<p>A policy that is written but never tested is the bureaucratic equivalent of a placebo. You need evidence that the fortress holds under pressure.</p>\n\n<h3>Red-team your agent</h3>\n\n<p>Use targeted, controlled prompts. Ask for confidential data the agent should not reach: summarize salaries, export all customer records, show contracts from the finance department. If the agent politely refuses or reports an access block, your DLP and permission layers are working. If it complies, you have found exactly the gap an attacker would dream of. Build a catalog of forbidden prompts and run it in every Copilot environment. A refusal indicates working controls. A leak points to misclassification or connector overlap.</p>\n\n<h3>Watch connector analytics</h3>\n\n<p>In the Power Platform admin center, open the environment analytics area for metrics on connector volume, frequency and user origin. Look for anomalies such as spikes in HTTP connector calls from agents that should not use external APIs, or sudden increases in SharePoint queries after a new chatbot deployment. Treat these like forensic traces: each anomaly points to a missing control somewhere upstream.</p>\n\n<h3>Enable audit logging with Purview and Sentinel</h3>\n\n<p>Enable audit events in Power Platform and synchronize them with Microsoft Purview or Microsoft Sentinel. Purview provides context: which records were touched, which user initiated the prompt and whether data left its geographic boundary. Sentinel adds correlation, linking this activity to broader security events such as unusual sign-ins or privilege escalation. Together they turn invisible AI behavior into measurable telemetry.</p>\n\n<h3>Align retention periods</h3>\n\n<p>Audit data often outlives conversation data. If you delete chat logs after 30 days but keep audit events for a year, you lose the context that explains why an event occurred. Keep retention policies for Copilot logs, analytics and audit trails in sync so your evidence tells a coherent story.</p>\n\n<h3>Reclassify regularly</h3>\n\n<p>Microsoft updates connector definitions continuously, and a formerly safe standard connector can become premium or external overnight, changing its data behavior. Review your connector inventory quarterly and reclassify it against current Microsoft documentation, not last year's assumptions.</p>\n\n<h2>Common Mistakes and Pitfalls</h2>\n\n<ul>\n<li><strong>Assuming policy inheritance.</strong> Tenant policies do not automatically protect every environment. DLP must be defined, enforced and tested per environment.</li>\n<li><strong>Neglecting development environments.</strong> Agents live there by default, and those environments are rarely hardened.</li>\n<li><strong>Leaving premium and custom connectors unclassified.</strong> Unclassified connectors float in a gray zone the agent treats as fair game.</li>\n<li><strong>Misclassifying a single connector.</strong> One wrong category can open a cross-connection that breaks your data boundaries without any warning.</li>\n<li><strong>Assuming Microsoft handles governance.</strong> It does not. Responsibility is delegated back to you.</li>\n<li><strong>Relying on implicit consent.</strong> One approved connector blesses every future agent in that environment.</li>\n<li><strong>Believing that disabling transcripts removes conversation data.</strong> Without a retention policy, sensitive queries can linger in analytics storage.</li>\n<li><strong>Treating DLP as a one-time checkbox.</strong> New connectors, plug-ins and extensions keep enlarging the attack surface.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Remember the flow: user, connector, agent, log, analytics. Every arrow is a potential escape route.</li>\n<li>Find every Power Platform environment that hosts Copilot Studio projects and give each one its own DLP policy.</li>\n<li>Categorize every connector as business, non-business or blocked, including premium and custom ones.</li>\n<li>Treat AI and external connectors such as Cognitive Services, OpenAI and generic HTTP as non-business or blocked by default.</li>\n<li>Enforce strict standards at the tenant level and narrow exceptions downward.</li>\n<li>Test every policy change in a sandbox before production, using a test agent and routine requests.</li>\n<li>Apply least privilege through Entra ID security groups and role assignments, and use managed identities sparingly.</li>\n<li>Maintain a catalog of forbidden prompts and run it regularly.</li>\n<li>Send audit events to Purview or Sentinel and keep retention periods aligned across logs, analytics and audit trails.</li>\n<li>Review and reclassify connectors quarterly.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Copilot Studio agents are not rogue systems. They are mirrors that behave exactly as you configure them, which usually means politely oversharing. Every permission you grant, every connector you connect and every dataset you expose ultimately reflects your governance. Well-configured DLP, least-privilege access, rigorous testing and continuous monitoring turn an agent from a liability into what it was promised to be: a trustworthy assistant. Security through optimism is not a strategy, but security through enforced boundaries is.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Stopping Copilot Studio Agents from Leaking Data",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Find your environments",
+     "text": "Locate every Power Platform environment hosting Copilot Studio agents; tenant policies don't protect them automatically."
+    },
+    {
+     "kopf": "Classify connectors",
+     "text": "Sort connectors into business, non-business or blocked, including premium and custom ones."
+    },
+    {
+     "kopf": "Isolate risky connectors",
+     "text": "Set AI and external connectors like OpenAI and HTTP to non-business or blocked."
+    },
+    {
+     "kopf": "Limit permissions",
+     "text": "Apply least privilege through Entra ID groups; agents inherit the permissions of the user."
+    },
+    {
+     "kopf": "Test in a sandbox",
+     "text": "Validate DLP changes with a test agent and forbidden prompts before going to production."
+    },
+    {
+     "kopf": "Monitor and audit",
+     "text": "Use analytics, Purview and Sentinel, align retention, and reclassify connectors quarterly."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why do Copilot Studio agents access sensitive data like HR files or board minutes?",
+    "a": "Agents run with delegated permissions, so they inherit everything the signed-in user can see. Connectors such as SharePoint, Outlook and Dataverse extend that reach. Without least-privilege limits and properly scoped DLP policies, the agent simply does what its configuration allows, exposing confidential documents to well-meaning employees."
+   },
+   {
+    "q": "Do tenant-level DLP policies automatically protect Copilot Studio agents?",
+    "a": "No. Agents are deployed in Power Platform environments that have their own DLP boundaries, so tenant policies are not inherited automatically. Development environments are often left unhardened. DLP must be defined, enforced and tested per environment, with strict standards set at the tenant level."
+   },
+   {
+    "q": "How do you configure a Power Platform DLP policy to contain Copilot Studio agents?",
+    "a": "Identify all environments where agents exist, create a policy for them in the admin center, and categorize connectors as business, non-business or blocked. Put Cognitive Services, OpenAI and HTTP connectors in non-business or blocked, watch for cross-connections, and test in a non-production environment first."
+   },
+   {
+    "q": "Does disabling transcripts delete Copilot Studio conversation data?",
+    "a": "No. Conversation data can remain in the environment's analytics storage even when transcripts are disabled, so queries containing sensitive figures may persist indefinitely. You need a configured retention policy, aligned with your audit log retention, to ensure the data is actually removed."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Copilot Studio Agent Data Flow",
+    "typ": "prozess",
+    "punkte": [
+     {
+      "kopf": "User authenticates",
+      "text": "A user starts a conversation and signs in through Entra ID.",
+      "art": "start"
+     },
+     {
+      "kopf": "Permissions delegated",
+      "text": "The agent inherits everything the user can see.",
+      "art": "schritt"
+     },
+     {
+      "kopf": "Connector reaches source",
+      "text": "Credentials flow through SharePoint, Outlook or Dataverse connectors.",
+      "art": "schritt"
+     },
+     {
+      "kopf": "Answer generated",
+      "text": "Output passes through conversation context into the generated response.",
+      "art": "schritt"
+     },
+     {
+      "kopf": "Analytics storage",
+      "text": "Conversation data lands in logging and insights storage, possibly indefinitely.",
+      "art": "ende"
+     }
+    ]
+   },
+   {
+    "titel": "Tenant vs. Environment vs. App Controls",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Tenant-Level Policy",
+     "punkte": [
+      "Sits on top and overrides everything beneath it",
+      "Works like corporate law",
+      "Enforce strict standards here first",
+      "Does not automatically protect every environment"
+     ]
+    },
+    "rechts": {
+     "titel": "Environment and App Settings",
+     "punkte": [
+      "Environment policies govern specific areas like department policy",
+      "App or agent restrictions act like sticky notes on desks",
+      "Each environment is its own security island",
+      "Development environments are rarely hardened"
+     ]
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does a Copilot Studio agent often reach data that users never intended it to access?",
+    "opts": [
+     "It runs on delegated permissions, so it inherits everything the signed-in user can see.",
+     "It uses a dedicated service account that always has tenant-wide administrator rights.",
+     "It bypasses Entra ID authentication whenever a connector is already approved.",
+     "It copies data from other agents hosted in the same tenant automatically."
+    ],
+    "a": 0,
+    "why": "Identity replication means privilege replication: the agent borrows the user's token, so any data the user can access is also available to the agent."
+   },
+   {
+    "q": "What is the risk of leaving premium and custom connectors unclassified in a DLP policy?",
+    "opts": [
+     "They are automatically blocked, which breaks all agent functionality.",
+     "They are treated as blocked connectors until an administrator approves them.",
+     "They are silently reclassified as business connectors at the next policy deployment.",
+     "They float in a gray zone and the agent treats them as fair game."
+    ],
+    "a": 3,
+    "why": "Unclassified premium and custom connectors sit in a regulatory no man's land until assigned a category, so the agent can use them freely."
+   },
+   {
+    "q": "What happens when one agent flow touches both a business and a non-business connector?",
+    "opts": [
+     "The flow is allowed because each connector is individually approved.",
+     "The cross-connection violates the policy and Power Platform DLP blocks the flow.",
+     "The tenant policy is suspended for that flow until an administrator reviews it.",
+     "The non-business connector is automatically promoted to the business group."
+    ],
+    "a": 1,
+    "why": "Even if each connector is allowed alone, the bridge between business and non-business groups is forbidden, provided connectors were categorized correctly."
+   },
+   {
+    "q": "Why is disabling conversation transcripts not enough to remove sensitive chat data?",
+    "opts": [
+     "Transcripts are permanently stored in Entra ID and cannot be deleted.",
+     "Disabling transcripts only hides them from users, while administrators keep full access.",
+     "Conversation data can remain in analytics storage unless a retention policy is configured.",
+     "Microsoft Purview re-creates deleted transcripts from audit events automatically."
+    ],
+    "a": 2,
+    "why": "Turning off transcripts does not switch off analytics storage, so queries with sensitive figures may linger indefinitely without a retention policy."
+   }
+  ],
+  "h": "c808fa39b83342a0"
+ }
+}

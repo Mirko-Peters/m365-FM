@@ -1,0 +1,148 @@
+{
+ "en": {
+  "html": "<p>Windows updates seem to arrive at the worst possible moment: mid-meeting, right before a deadline, or all at once across the whole company. Windows Update for Business exists to end that. It is not a product you buy and not a server you run. It is a free set of controls already built into Windows, and on most company laptops those controls sit unused.</p>\n<p>The idea behind it is simple: you decide what gets installed and when, instead of updating every machine at the same time. This guide explains what it is, the three settings that do the real work, how to test updates safely, and where the limits are.</p>\n\n<h2>What Is Windows Update for Business?</h2>\n<p>Start with the name, because it confuses almost everyone. Microsoft's own documentation now says the feature was formerly known as Windows Update for Business and lists it as Windows Update client policies. Many people still call it WUfB, and both names point to the same thing. If you search for it one day and the wording has changed, that is why.</p>\n<p>In plain terms, it is a free set of controls built into Windows that tells computers what to install and when, directly from Microsoft's cloud. There is nothing to install and no server in a cupboard to keep alive.</p>\n<h3>From WSUS to the cloud</h3>\n<p>For years, companies ran a server called Windows Server Update Services (WSUS), and every computer had to check in with it. Microsoft deprecated WSUS in September 2024. It still runs and still receives updates, but it gets no new features. The direction is clearly toward the cloud.</p>\n<p>Imagine an office with 30 laptops. With Windows Update for Business, you host nothing. Each laptop talks directly to Windows Update, and you set rules for what it may run and when. The rules are the whole product. With the old model, a computer that could not reach your server simply stopped getting patches. With the cloud model, a laptop in a café on the other side of the world still gets its updates, because the update service belongs to Microsoft, not to you.</p>\n<h3>What \"Business\" really means</h3>\n<p>The word \"Business\" does not mean there is a separate Business edition of Windows that you have to buy. It describes who the controls are for: anyone looking after more than a handful of computers. They are included in Windows Pro, Pro for Workstations, Education and Enterprise, including long-term servicing versions, and the controls themselves cost nothing. You may pay only for related tools. No certification is required. If you can describe how updates should behave in your organization, you can turn that into a policy.</p>\n\n<h2>Feature Updates vs. Quality Updates</h2>\n<p>Two kinds of updates matter most here. Once you can tell them apart, everything else falls into place.</p>\n<h3>Quality updates</h3>\n<p>Quality updates are the monthly security patches, released on the second Tuesday of each month, widely known as Patch Tuesday. They fix security holes or repair things that broke. They are also cumulative: each one contains all fixes from the previous one, so a device that missed a month can catch up with a single install. Sometimes an optional preview release follows a few weeks later for anyone who wants to test early.</p>\n<h3>Feature updates</h3>\n<p>Feature updates are the larger annual releases that change the current version of Windows. Moving from 24H2 to 25H2 is a feature update. It brings new features on top of the usual security fixes and arrives once a year, in the second half of the calendar year.</p>\n<h3>Why the difference matters</h3>\n<p>Feature updates carry the risk. A monthly security patch is usually a quiet fix in the background. A feature update can change how things look and behave, so you should test it before it reaches everyone. One is about security, the other about change, which is exactly why you handle them differently.</p>\n<p>Feature updates also come with a support clock. Windows 11 receives 24 months of support for Home and Pro and 36 months for Enterprise and Education. When that window closes, the updates stop. That is the real deadline hiding behind all the version numbers.</p>\n<p>The service can also manage two smaller things. Driver updates, which look after your hardware, are on by default. Microsoft product updates, such as those for older, traditionally installed versions of Office, are off by default, so you only enable them if you need them.</p>\n\n<h2>Deployment Rings: Test Updates Before Everyone Gets Them</h2>\n<p>If you take one idea from this guide, make it this one. A deployment ring is simply a group of computers that receives an update at a set time. That is all. The word sounds technical, but it is really a planning decision with a technical backbone.</p>\n<h3>The classic three-ring pattern</h3>\n<ul>\n<li><strong>Ring 1:</strong> the IT team, perhaps five people, who take the update on day zero.</li>\n<li><strong>Ring 2:</strong> a friendly pilot group, perhaps 25 people who do not mind an occasional hiccup, who get it a week later.</li>\n<li><strong>Ring 3:</strong> everyone else, who receive it only once the first two rings have gone through cleanly.</li>\n</ul>\n<p>The point is not to stop updates but to make your mistakes small. If a patch breaks something, you want to find out with five people on that Tuesday, not with 500 people at nine in the morning. Some organizations add a fourth ring for a department that depends on fussy software, so that if a patch breaks that one app, five people tell you before the rest of the company does.</p>\n<h3>How rings work in Intune</h3>\n<p>In Intune, Microsoft's cloud tool for managing devices, you create a group and assign it an update ring policy. The timing controls live inside that policy. The update itself is the same download for everyone; the ring only changes when it is offered to each group.</p>\n<p>This is not only for large enterprises. A company with ten employees can run the same three rings with fewer people and get the same benefit. A pilot ring is a promise you make to yourself: no update reaches the whole company before it has survived contact with a small group of real employees doing real work. That promise turns patching from a gamble into a routine.</p>\n\n<h2>The Three Dials: Deferrals, Deadlines and Grace Periods</h2>\n<p>Three settings do most of the work. Understand these and you understand Windows Update for Business.</p>\n<h3>Deferrals</h3>\n<p>A deferral is how long after Microsoft releases an update before your computers even see it. Feature updates can be deferred by up to 365 days and quality updates by up to 30 days. This gives you time to test a release before the rest of the company receives it.</p>\n<h3>Deadlines</h3>\n<p>The deadline is the point by which the update must be installed. Microsoft's recommended default is one day for quality updates and two days for feature updates. Once you cross that line, Windows stops waiting for a convenient moment and finishes the job.</p>\n<h3>Grace periods</h3>\n<p>The grace period is the extra time Windows gets to find a quiet moment for a restart. Microsoft recommends two days for quality updates and seven for feature updates. This way, someone returning from vacation is not ambushed the moment they open their laptop.</p>\n<p>Windows also does not restart blindly. It watches how a device is used, learns the hours when someone actually works, and tries to restart outside them. That built-in habit is why administrators are advised to set the deadline and then step back rather than forcing a specific time.</p>\n<h3>The seven-day guardrail</h3>\n<p>Here is the honest warning, straight from Microsoft's guidance: keep the total window between a quality update's release and its completion to seven days or less. Stretch it longer and your devices are exposed to a known security hole the whole time. That figure is not a suggestion; it is the line between a device that is patched on schedule and one that stays open while everyone assumes all is well.</p>\n<h3>The pause button</h3>\n<p>There is also an emergency brake called pause. If an update causes problems, you can pause it for up to 35 days from a start date you choose. Pausing a feature update still allows security updates through, so you are not leaving the door open while you wait for a fix. Treat pause as a short-term tool, not a plan. It expires on its own, so use it to buy time while you investigate what caused the problem.</p>\n<h3>Two examples of the dials in action</h3>\n<p>A finance team runs its month-end close in the last week of the month. It defers quality updates by a few days and sets a deadline so devices are patched before the next close, without anyone chasing people to restart. A school district has devices on carts that only wake up during lessons, so it sets generous deadlines that still end within the week and uses the grace period to catch devices that were switched off over the holidays. Same three dials, completely different settings, and the goal is the same in both cases: predictability.</p>\n\n<h2>Where to Manage It: Intune, Microsoft Entra and Azure Reporting</h2>\n<p>Mostly in Intune, the cloud console where devices are managed. It is the same place where you set up your rings, and it is where deferrals, deadlines and grace periods are attached to each group.</p>\n<p>One detail surprises people: Intune stores the policies, not the updates themselves. Your device still downloads the update from Windows Update. Intune just tells it what it is allowed to run, which keeps the whole arrangement lean.</p>\n<p>Underneath sits an identity layer called Microsoft Entra, formerly Azure Active Directory. For cloud update policies to apply, your devices need to be joined to it. It is the sign-in layer that proves a device belongs to your organization.</p>\n<h3>Reporting in Azure</h3>\n<p>Reporting happens in Azure. Windows Update for Business reports show which devices are up to date, which have fallen behind and which have hit errors. The data is stored in a Log Analytics workspace, a Microsoft tool for storing and querying large amounts of data. Microsoft states that the cost of storing and retaining this data does not show up on your Azure bill.</p>\n<p>A device stuck on an old patch for weeks appears in the report, and you can see the actual error instead of guessing why it refuses to update. The report also shows which devices are approaching the end of support, which matters more than it sounds: a machine three months behind on feature updates may be nearing the end of its support window, and catching that early is far cheaper than dealing with it later.</p>\n<p>The catch is licensing and setup. You need an Azure subscription to enable reporting, and your devices must send a minimum level of diagnostic data. None of it is hard, but none of it happens automatically, and that is the difference between free and effortless. For beginners, it helps to know that control and reporting live in two different places: you set the rules in Intune and watch the results in Azure.</p>\n\n<h2>Windows Autopatch: Let Microsoft Drive</h2>\n<p>Everything so far has been control you set up yourself. On top of it sits a paid layer called Windows Autopatch, where Microsoft takes over the steering. Autopatch is a cloud service that automates updates for Windows, Microsoft 365 Apps, Microsoft Edge and Microsoft Teams. Instead of approving and scheduling every release yourself, the service handles the rollout in rings, aims to keep at least 95% of your devices on the latest quality update, and reports what is done.</p>\n<p>Many people assume this kind of automation is reserved for the biggest enterprise licenses. In April 2025, Microsoft removed the so-called feature activation and made Autopatch available beyond the top tiers, including Business Premium and A3 and above. Automation that many thought out of reach now comes with a mid-tier license that many small businesses already own. Autopatch also groups your devices for you: rather than building groups manually, you define the audience and the service spreads devices across the rings. The main difference from doing it manually is who watches the rollout at 2 a.m.</p>\n<h3>Hotpatch</h3>\n<p>There is also a feature called Hotpatch. On eligible devices, some monthly security fixes are installed without any restart, which means no surprise reboot in the middle of a meeting. It is not magic, though: the quarterly baseline update still requires a restart. Hotpatch covers Windows 11 versions 26H2, 25H2 and 24H2, and Microsoft now enables it by default for eligible devices.</p>\n<h3>The trade-off</h3>\n<p>Picture a small business on Business Premium with no dedicated IT person. Autopatch can keep Windows, Edge, Teams and Office current and deliver some security fixes without interrupting anyone. One thing to hold on to: Autopatch builds on the free controls and does not replace them. If you do not know what a ring is, you will not understand why Autopatch behaves the way it does. The honest trade-off is control for convenience. When Microsoft drives, you give up some fine timing in exchange for not having to supervise the process. For a small team without a dedicated administrator, that trade usually makes sense; for a large team with strict rules, often it does not.</p>\n\n<h2>Limits and Common Pitfalls</h2>\n<p>Now the honest part. None of this makes updates painless. What it makes them is predictable, and that is a different promise.</p>\n<h3>Limits of the controls</h3>\n<ul>\n<li><strong>A device that is never on cannot update.</strong> According to Microsoft's guidance, a device needs roughly six hours of activity per month, including two hours in one stretch, and about 10 GB of free storage. A laptop that is switched off, full or never on long enough will not finish its update, whatever policy you set.</li>\n<li><strong>A device that is never online cannot be held to a deadline.</strong> Windows must check in to learn that an update has been released, so an offline computer cannot run the clock. That is why some always-off laptops show as permanently out of date, and no tweak fixes it.</li>\n<li><strong>Scope is limited.</strong> These controls apply to Windows client devices, not servers. The reports do not cover Windows Server and are not available in some government cloud environments, including GCC High and the US Department of Defense. If you work in those worlds, you need a different path.</li>\n<li><strong>Patching is not a security strategy by itself.</strong> It is one layer alongside everything else you do to protect a device. No control makes a slow old laptop faster, and none replaces basics like backups and secure sign-in. They solve a scheduling problem, and they solve it well, but that is all they solve.</li>\n</ul>\n<h3>The most common mistake</h3>\n<p>There is one mistake almost everyone makes at least once: stacking old settings that say \"never restart\" on top of the new deadlines, so the two fight each other. Microsoft warns that conflicting policies can delay updates indefinitely, and when Group Policy and Intune disagree, Group Policy wins. The fix is fewer policies. Set the deadline, let Windows find a good moment, and stop adding rules that cancel each other out.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Windows Update for Business, now listed as Windows Update client policies, is a free set of controls built into Windows Pro, Pro for Workstations, Education and Enterprise.</li>\n<li>Treat quality updates (monthly security patches) and feature updates (the annual release) differently; feature updates carry the risk and deserve testing first.</li>\n<li>Build deployment rings, such as IT, a pilot group and everyone else, so mistakes stay small.</li>\n<li>Master the three dials: deferral (up to 30 days for quality updates, up to 365 for feature updates), deadline and grace period.</li>\n<li>Keep the window between release and completion of a quality update to seven days or less.</li>\n<li>Use pause (up to 35 days) only as a short-term emergency brake while you investigate.</li>\n<li>Set rules in Intune, make sure devices are joined to Microsoft Entra, and watch results in the Azure reports.</li>\n<li>Consider Windows Autopatch if you would rather have Microsoft run the rollout, and remember it builds on, rather than replaces, the basic controls.</li>\n<li>Avoid conflicting policies: fewer, clearer rules beat layers of old settings.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Windows Update for Business is a free, cloud-configured set of controls that decides which updates are installed and when. The real work comes down to three dials (deferral, deadline and grace period) plus rings that let you catch problems in small groups instead of across the whole company. It may look like a topic about updates, but it is really about control, and here control is a planning decision rather than a technical one. Decide what should happen, build a small pilot group, keep your deadlines tight, and updates stop being a gamble and become a routine.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Windows Update for Business in Five Steps",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Know the basics",
+     "text": "Free controls built into Windows, configured through the cloud, deciding what installs and when."
+    },
+    {
+     "kopf": "Separate update types",
+     "text": "Quality updates are monthly security patches; feature updates are annual releases that carry the risk."
+    },
+    {
+     "kopf": "Build deployment rings",
+     "text": "IT team first, a pilot group next, everyone else last, so mistakes stay small."
+    },
+    {
+     "kopf": "Set the three dials",
+     "text": "Deferral, deadline and grace period control timing; keep quality updates within seven days."
+    },
+    {
+     "kopf": "Manage and monitor",
+     "text": "Set policies in Intune, track results in Azure reports, and consider Windows Autopatch."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Windows Update for Business and does it cost anything?",
+    "a": "Windows Update for Business, now documented as Windows Update client policies, is a free set of controls built into Windows Pro, Pro for Workstations, Education and Enterprise. It tells devices what to install and when, directly from Microsoft's cloud. No server or separate purchase is required."
+   },
+   {
+    "q": "What is the difference between feature updates and quality updates in Windows?",
+    "a": "Quality updates are monthly, cumulative security and bug-fix patches released on Patch Tuesday. Feature updates are larger annual releases, such as 24H2 to 25H2, that change how Windows looks and behaves. Feature updates carry more risk, so they should be tested before wide rollout."
+   },
+   {
+    "q": "What are deferrals, deadlines and grace periods in Windows Update for Business?",
+    "a": "Deferrals delay when devices see an update: up to 365 days for feature updates and 30 days for quality updates. Deadlines set when installation must finish, and grace periods give extra time to restart at a convenient moment. Keep the total window for quality updates to seven days or less."
+   },
+   {
+    "q": "What are deployment rings and how do they work?",
+    "a": "A deployment ring is a group of computers that receives an update at a set time. A common pattern is the IT team first, a pilot group a week later, then everyone else. This limits the damage if an update causes problems. In Intune, rings are assigned through update ring policies."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Feature vs. Quality Updates",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Quality Updates",
+     "punkte": [
+      "Monthly security patches on Patch Tuesday",
+      "Cumulative: one install catches up missed months",
+      "Usually quiet fixes in the background",
+      "Can be deferred by up to 30 days"
+     ]
+    },
+    "rechts": {
+     "titel": "Feature Updates",
+     "punkte": [
+      "Larger annual releases, e.g. 24H2 to 25H2",
+      "Can change how things look and behave",
+      "Should be tested before reaching everyone",
+      "Can be deferred by up to 365 days"
+     ]
+    }
+   },
+   {
+    "titel": "Update Timing Dials and Limits",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "30 / 365 days",
+      "text": "Maximum deferral for quality and feature updates"
+     },
+     {
+      "wert": "1 / 2 days",
+      "text": "Recommended deadline for quality and feature updates"
+     },
+     {
+      "wert": "2 / 7 days",
+      "text": "Recommended grace period for quality and feature updates"
+     },
+     {
+      "wert": "7 days",
+      "text": "Maximum window from quality update release to completion"
+     },
+     {
+      "wert": "35 days",
+      "text": "Longest pause, starting from a date you choose"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does Microsoft recommend as the maximum total window between a quality update's release and its completion?",
+    "opts": [
+     "Seven days or less",
+     "Fourteen days or less",
+     "Thirty days or less",
+     "Three days or less"
+    ],
+    "a": 0,
+    "why": "Microsoft advises keeping the window to seven days or less; longer exposes devices to known security holes."
+   },
+   {
+    "q": "What is the purpose of a deployment ring?",
+    "opts": [
+     "To encrypt update files during download",
+     "To give each department its own separate Windows version",
+     "To deliver updates to groups at set times, keeping mistakes small",
+     "To permanently block feature updates for critical devices"
+    ],
+    "a": 2,
+    "why": "A ring is a group that gets an update at a set time, so problems affect few people first."
+   },
+   {
+    "q": "Which statement about the pause feature is correct?",
+    "opts": [
+     "It permanently disables all updates on the device",
+     "It works for up to 35 days and expires on its own",
+     "It also blocks security updates during a feature update pause",
+     "It can last up to 365 days like feature deferrals"
+    ],
+    "a": 1,
+    "why": "Pause lasts up to 35 days from a chosen start date, expires automatically, and still allows security updates."
+   },
+   {
+    "q": "What does Hotpatch do on eligible devices?",
+    "opts": [
+     "It installs some monthly security fixes without requiring a restart",
+     "It removes the need for any quarterly baseline update",
+     "It delays all updates until devices are joined to Microsoft Entra",
+     "It replaces Windows Update for Business policies entirely"
+    ],
+    "a": 0,
+    "why": "Hotpatch installs some monthly security fixes without a restart, though the quarterly baseline update still requires one."
+   }
+  ],
+  "h": "9c5c627adae3d2e4"
+ }
+}

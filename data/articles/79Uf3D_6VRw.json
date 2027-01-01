@@ -2035,5 +2035,144 @@
     "why": "Умова «більше або дорівнює» з порогом 150 у гілці «істина» додає ручний етап погодження адміністратором."
    }
   ]
+ },
+ "en": {
+  "html": "<p>Approvals have a way of eating the working day. Someone is on vacation, someone else missed the email, and by the time a decision finally arrives, the context of the original request has gone stale. Traditional approval chains don't manage work; they produce latency.</p>\n<p>Agent Flows in Microsoft Copilot Studio take a different approach. An AI stage acts as the first reviewer, checking each request against your policies and deciding instantly. Only borderline cases reach a manager's inbox. This article walks through how to build a multi-stage, conditional approval system with an AI stage, targeted human review, dynamic routing, and real document validation.</p>\n\n<h2>Why Traditional Approval Workflows Break Down</h2>\n<p>A typical approval chain starts with a form. Emails fly back and forth, spreadsheets drift apart, and nobody is sure which version is final. Every participant adds delay rather than value.</p>\n<p>Standard Power Automate approval flows try to fix this but hit their limits once things get nuanced. A single approval path works when you only need a yes or no. Add management levels, spending thresholds, or special rules, and the design starts to fragment. You end up nesting conditions like Russian dolls: clever, fragile, and nearly impossible to debug six months later. One broken connector and the whole system fails silently.</p>\n<p>People also become bottlenecks. Using email as an approval mechanism is like using carrier pigeons in a fiber-optic world: technically it works, but it shouldn't.</p>\n\n<h2>How Agent Flows in Microsoft Copilot Studio Change the Model</h2>\n<p>Agent Flows are approval systems driven by AI and fully integrated with your organization's data sources, roles, and logic structures. They bridge deterministic policy enforcement and adaptive decision-making. Where you need speed, the process is automated. Where validation is required, a human steps in.</p>\n<p>The AI stage evaluates fixed rules such as amount limits, categories, and date ranges. If a decision is ambiguous, the process escalates to a human reviewer, so trivial cases never clog the queue. Instead of ten people reviewing in sequence, the AI handles the bulk of requests immediately and forwards only the exceptions.</p>\n<p>Copilot Studio also tracks everything through its Dataverse backbone, creating verifiable logs so your team never has to dig through email archives. Earlier workflows were designed for people; agent flows are built around them and involve humans only when interpretation, rather than repetition, is needed.</p>\n\n<h2>Building the AI Stage: Training Your First Approver</h2>\n<p>The AI stage is the logical gatekeeper of your approval process. Its job is not to think like a human but to apply structured reasoning with superhuman consistency. It reads instructions, checks them against inputs, and returns one of two verdicts: approved or rejected.</p>\n\n<h3>Setting Up the Trigger and Instructions</h3>\n<p>Start by defining a new agent flow. The trigger usually comes from Dataverse: a record added or modified in your claims or expenses table. Once a claim is created, the AI stage activates, evaluates the data, and decides accordingly.</p>\n<p>The most important field is the instruction prompt, the brain of the operation. Describe the approval logic in plain but precise language, as if instructing a lawyer who never improvises. For example: approve the claim if the amount is under 500, the description supports physical or mental health, and the purchase date falls within 30 days before submission. Reject if any rule is not met. That is binary clarity.</p>\n\n<h3>Defining Dynamic Inputs</h3>\n<p>Next, define your dynamic inputs. Think of them as variables that feed real data into your logic. You will most likely include an amount, a description, and a purchase date. Copilot Studio classifies inputs by type (text, number, or image/document), so choose correctly. Mixing types, such as a number stored as text, confuses both people and machines.</p>\n<p>Provide sample data under each input for testing, for instance a yoga mat, an amount of 300, and a specific purchase date. When you click Test, Copilot Studio runs the reasoning model in the background and returns a decision along with an explanation.</p>\n\n<h3>Testing for Consistency</h3>\n<p>If the result doesn't match your expectations, your instructions lack determinism. This is where most beginners go wrong: vague wording like \"reasonable expense\" or \"recent purchase\" is poison for an AI. The system can't read company sentiment; it needs precise definitions. Refine your instructions until test results are consistent. The pattern you want is identical input producing identical output every time.</p>\n<p>Once the prompt delivers reliable decisions across several test cases, replace the test values with real dynamic data from Dataverse, such as the claim amount and purchase date. Then test iteratively:</p>\n<ul>\n<li>Change the amount to 600. Does it reject?</li>\n<li>Set the date to three months ago. Is it flagged as invalid?</li>\n<li>Submit an irrelevant item like an iPad. Does it spot the mismatch?</li>\n</ul>\n<p>If the answers fluctuate, the problem lies in your prompt's clarity, not the AI model. Also establish a naming convention for your content variables, with prefixes such as STR for strings and NUM for numeric values. This small discipline prevents chaos when you expand to multi-stage logic later.</p>\n\n<h2>Adding Human Oversight and Multi-Level Conditional Logic</h2>\n<p>Automation is delegation, not dictatorship. Machines provide speed and precision; humans provide judgment. In Copilot Studio, human oversight means a manual stage: a checkpoint where a real person makes a decision. Think of it as a safety valve. Everything predictable flows through automatically, and everything nuanced lands on a manager's desk.</p>\n\n<h3>Adding the Manager Approval Stage</h3>\n<p>In the approval designer, add a manual stage directly after the AI stage. The handoff is conditional: only if the AI's verdict is \"approved\" does the flow move to the human stage. If the AI says \"rejected,\" the process ends immediately. Why waste a manager's time on something the policy already ruled out?</p>\n<p>Consider an employee submitting an expense claim for a gym membership that meets all policy criteria. That verdict triggers a manager-level manual stage. Configure it with a title such as \"Claim approval from [requester]\", pulling variables dynamically from Dataverse.</p>\n\n<h3>Routing Dynamically to the Right Manager</h3>\n<p>In the assignment field, you define who receives the task, typically the requester's manager. To automate this routing, integrate the Office 365 Users connector:</p>\n<ol>\n<li>Use the \"Get a row by ID\" action on the Users table in Dataverse to retrieve the requester's record.</li>\n<li>Use the \"Get manager\" action to look up that user's manager via their primary email address.</li>\n<li>Return the result as a variable, such as STR-Manager-Email, and use it in your manual stage.</li>\n</ol>\n<p>The result: no hardcoding and no outdated hierarchies. When managers change, the flow updates itself.</p>\n\n<h3>Conditional Branching for Higher-Value Claims</h3>\n<p>Now comes conditional branching, the real reason multi-level approval exists. If the claim amount is greater than or equal to 150, add an additional stage for admin approval. Otherwise, end the process. This turns a simple two-step routine into a decision tree that adapts to context: low-value requests are handled by one person, while higher-value or riskier requests are escalated for additional checks.</p>\n<p>In the designer, insert a Condition action before closing the flow. Reference your numeric amount variable, choose \"greater than or equal to,\" and set the threshold to 150. In the true branch, add another manual stage for admin approval, assigned to a fixed approver such as a compliance administrator. End the false branch with \"approved.\"</p>\n<p>The workflow then behaves like a rational organization instead of a universal bottleneck. Delegation still requires trust, though: don't hand out broad security roles that can approve everything. Restrict permissions to relevant users or groups through Dataverse role-based access control. Otherwise, you are just automating chaos.</p>\n\n<h2>Document Validation: Letting AI Check the Receipt</h2>\n<p>Sometimes a form field lies but the receipt doesn't. In manual processes, people verify receipts by eyeballing them. In an agent flow, the AI performs the same check without the investigative squint.</p>\n\n<h3>Adding a Document Input</h3>\n<p>Within your AI stage, add a new input type called image or document, and label it clearly, for example \"Receipt file.\" Upload a sample receipt for testing; this only trains the logic layout and doesn't run live. Then extend your instruction prompt with cross-validation. Approve the claim only if all of the following are true:</p>\n<ul>\n<li>The amount is under 500.</li>\n<li>The claim details support physical or mental health.</li>\n<li>The purchase date is within 30 days.</li>\n<li>The receipt matches the declared item, amount, and date.</li>\n</ul>\n<p>That fourth condition turns your AI approver from a policy enforcer into a forensic accountant. The model extracts readable text from the document and compares it to your structured inputs. If the receipt shows a fitness mat for 300 on a given date and your claim says otherwise, the result is a rejection, and the reasoning log can state exactly why, for instance that the claimed amount of 305 differs from the document total of 300.</p>\n\n<h3>Retrieving the File Correctly</h3>\n<p>To implement this, retrieve the document before the approval step. Use the \"Download a file or an image\" action from Dataverse:</p>\n<ul>\n<li>Select the table that holds the claim record, likely Claims.</li>\n<li>Under file column, choose the attachment field, often named something like \"Receipt.\"</li>\n<li>Pass the row ID dynamically from the trigger, the unique identifier of the claim.</li>\n</ul>\n<p>This action returns file metadata and content, but there is a small trap. The content output needs a slight adjustment so the AI can interpret it. When mapping the file content to your document input, open the expression editor and append \"Content\" to the body reference. This delivers the actual file bytes instead of the metadata wrapper. Skip it, and your AI will cheerfully report an empty receipt.</p>\n\n<h2>Common Pitfalls and How to Avoid Them</h2>\n<h3>Vague Instructions</h3>\n<p>Fuzzy language like \"reasonable expense\" or \"recent purchase\" produces inconsistent verdicts. Replace it with precise thresholds, exact date ranges, and explicit conditions.</p>\n<h3>Mismatched Input Types</h3>\n<p>A number stored as text confuses both humans and the model. Assign the correct type to every input from the start.</p>\n<h3>The Attachment Timing Problem</h3>\n<p>Most Dataverse tables store attachments only after the record is first saved. If your flow triggers on creation, it fires before the file exists. The symptom: the flow fails or the receipt content is empty. The fix is to change the trigger to \"When a row is modified\" and limit it to fire only when the receipt column changes. In the trigger settings, select changed columns and enter the logical name of your receipt column, which you can find in the advanced Dataverse column details. Validation then begins exactly when someone uploads or replaces a file.</p>\n<h3>Over-Privileged Approvers</h3>\n<p>Broad security roles that can approve everything undermine the entire design. Scope permissions tightly using role-based access control.</p>\n<h3>Over-Engineering</h3>\n<p>Sometimes a flaky flow points to overly complex rules rather than technical errors. Simplify logic wherever possible: fewer stages, clearer instructions, minimal ambiguity.</p>\n\n<h2>Testing, Versioning, and Publishing for Reliability</h2>\n<p>Every automation looks perfect until it actually runs. Reliability is a discipline, not a phase, and Copilot Studio supports it through versioning, testing, and publishing controls built into agent flows.</p>\n\n<h3>Test Like a Scientist</h3>\n<p>Treat testing as a scientific process: isolate changes, apply data, observe results. In the flow editor, you can simulate sample data without deploying production triggers. Feed in deviant scenarios such as excessive amounts, outdated dates, and irrelevant item names, and confirm each produces the correct verdict. Then test edge cases as an incompetent user would: upload no receipt, set a date in the future, type 500 instead of 5.0. Confirm the AI explains and rejects without crashing.</p>\n\n<h3>Naming Conventions and Versions</h3>\n<p>Prefix variables by type (STR for strings, NUM for numbers, DOC for files) and label actions explicitly, such as \"Download receipt file,\" \"Check manager approval,\" and \"Update claim status.\" Three months from now, clear labels beat archaeology.</p>\n<p>Each time you save a significant change, Copilot Studio creates a new version in the background, so you can always roll back. Use this to separate experimental logic from production, for example with one flow named \"Claim Approval-Dev\" and another \"Claim Approval-Prod.\" Test in Dev and publish only when stable.</p>\n\n<h3>Close the Loop in Dataverse</h3>\n<p>At the end of each branch, update the Dataverse record with an explicit status, such as claim status equals approved or rejected. This visible endpoint builds trust: users see decisions directly in their own table views, with no separate tracking tables and no phantom approvals. After publishing, review the activity logs regularly. They hold timestamps, approver identities, and reasoning summaries, and patterns emerge: which rules trigger the most rejections, which managers override the AI, and how often compliance steps kick in.</p>\n\n<h2>Business Impact: Faster, Fairer, Auditable</h2>\n<p>An AI-powered, multi-stage agent flow shortens processing time from days to minutes, because decisions no longer depend on calendar availability. Every request that meets objective policy criteria is approved immediately. Every exception lands in a manager's queue with context already attached. People make value judgments, not bureaucratic confirmations.</p>\n<p>Error reduction follows. Enforcing deterministic rules through AI removes the subjective variance of manual approvals; the AI interprets criteria the same way every time. Managers deal only with anomalies, and even those arrive with an audit trail: data inputs, decision history, and model explanation. Audits shift from panic drills to polite verifications.</p>\n<p>Compliance also gets stronger. The Dataverse logs show who approved what, when, and why, and that transparency discourages a culture of shortcuts. The workflow philosophy shifts from human-first with AI assistance to AI-first with human correction: AI enforces rules, people exercise judgment.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Write AI instructions with exact thresholds, date ranges, and conditions; avoid vague phrases.</li>\n<li>Test with multiple scenarios until identical inputs always produce identical outputs.</li>\n<li>Use a manual stage only when the AI approves, and end the flow immediately on rejection.</li>\n<li>Route approvals dynamically with the Office 365 Users connector instead of hardcoding managers.</li>\n<li>Use conditional branching, such as an extra admin stage at 150 or more, to match oversight to risk.</li>\n<li>Validate receipts by passing documents to the AI stage, and append \"Content\" to the file body reference.</li>\n<li>Trigger on \"When a row is modified\" with the receipt column as the changed column, so the file exists before validation.</li>\n<li>Adopt naming conventions, separate Dev and Prod flows, and write final statuses back to Dataverse.</li>\n<li>Review activity logs regularly to refine policies and design.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Agent Flows in Microsoft Copilot Studio turn approvals from a waiting game into a governed, self-documenting process. An AI stage enforces your rules consistently, human reviewers handle only genuine exceptions, conditional logic scales oversight to risk, and document validation checks claims against physical evidence. With disciplined testing, versioning, and logging, the result is a system that is fast, fair, and audit-ready. Let logic handle the routine so people can focus on the exceptions that actually need them.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building an AI-Powered Approval Flow in Copilot Studio",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Define the AI stage",
+     "text": "Trigger from Dataverse and write precise, unambiguous instructions with typed dynamic inputs."
+    },
+    {
+     "kopf": "Test for consistency",
+     "text": "Run varied test cases until identical inputs always produce identical verdicts."
+    },
+    {
+     "kopf": "Add human oversight",
+     "text": "Route approved claims to the requester's manager via the Office 365 Users connector."
+    },
+    {
+     "kopf": "Branch conditionally",
+     "text": "Add an admin approval stage when the claim amount reaches the defined threshold."
+    },
+    {
+     "kopf": "Validate receipts",
+     "text": "Pass the uploaded document to the AI and compare it with the declared data."
+    },
+    {
+     "kopf": "Publish and monitor",
+     "text": "Version, publish, write status back to Dataverse, and review the activity logs."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What are Agent Flows in Microsoft Copilot Studio and how do they differ from traditional approval workflows?",
+    "a": "Agent Flows are AI-driven approval systems integrated with your organization's data, roles, and logic. An AI stage reviews each request against your policies instantly, and only borderline cases reach a human. Traditional chains route everything through people, creating latency."
+   },
+   {
+    "q": "How do you write instructions for the AI stage so it makes consistent approval decisions?",
+    "a": "Write precise, binary rules with exact thresholds, such as amount under 500 and purchase date within 30 days. Avoid vague terms like \"reasonable expense.\" Test repeatedly with varied inputs until identical input always produces identical output, then swap in dynamic Dataverse data."
+   },
+   {
+    "q": "How can an agent flow route approvals dynamically to the right manager?",
+    "a": "Use the Dataverse \"Get a row by ID\" action on the Users table to retrieve the requester, then the Office 365 Users \"Get manager\" action using their email. Store the result in a variable and assign it in the manual stage, avoiding hardcoded approvers."
+   },
+   {
+    "q": "How does AI validate a receipt in a Copilot Studio approval flow, and what is the common attachment timing problem?",
+    "a": "Add a document input, download the file with Dataverse's \"Download a file or an image\" action, and have the AI compare receipt details to the claim. Because attachments save after record creation, trigger on \"When a row is modified\" for the receipt column."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Traditional Approvals vs. Agent Flows",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Traditional Approval Chains",
+     "punkte": [
+      "Email-based routing creates latency and missed requests",
+      "Nested conditions become fragile and hard to debug",
+      "Spreadsheets drift apart; final version unclear",
+      "Broken connectors can fail silently",
+      "Every participant adds delay, not value"
+     ]
+    },
+    "rechts": {
+     "titel": "Agent Flows in Copilot Studio",
+     "punkte": [
+      "AI stage reviews requests instantly against policy",
+      "Only borderline cases reach a manager's inbox",
+      "Dataverse keeps verifiable logs of every decision",
+      "Manager routing updates itself when hierarchies change",
+      "Humans step in only where judgment is needed"
+     ]
+    }
+   },
+   {
+    "titel": "Common Pitfalls to Avoid",
+    "typ": "checkliste",
+    "punkte": [
+     "Replace vague wording like \"reasonable expense\" with precise thresholds and dates",
+     "Assign the correct input type to every variable from the start",
+     "Trigger on \"When a row is modified\" so the receipt exists before validation",
+     "Scope approver permissions tightly with Dataverse role-based access control",
+     "Simplify logic: fewer stages, clearer instructions, minimal ambiguity",
+     "Append \"Content\" to the file body reference so the AI sees real file bytes",
+     "Test edge cases: missing receipt, future date, wrong amount format"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What happens when the AI stage rejects a claim in the described flow?",
+    "opts": [
+     "The process ends immediately without involving a manager",
+     "The claim is forwarded to the manager for a second opinion",
+     "The claim is sent to an administrator for override",
+     "The claim is paused until the requester resubmits it"
+    ],
+    "a": 0,
+    "why": "The manual stage only runs if the AI approves. A rejection ends the process, so managers are not wasted on cases policy already ruled out."
+   },
+   {
+    "q": "How does the flow automatically find the right manager for a claim?",
+    "opts": [
+     "It reads a hardcoded list of managers stored in the flow",
+     "It retrieves the requester's user record, then uses the Get manager action",
+     "It asks the requester to type their manager's email address",
+     "It sends the claim to every user with an approver role"
+    ],
+    "a": 1,
+    "why": "The flow fetches the requester's Dataverse user row, then uses the Office 365 Users connector's Get manager action, avoiding hardcoded hierarchies."
+   },
+   {
+    "q": "Why should the trigger be changed to 'When a row is modified' for receipt validation?",
+    "opts": [
+     "Modified triggers run faster than creation triggers in Dataverse",
+     "Modified triggers allow the AI to skip the manager stage",
+     "Attachments are usually stored only after the record is first saved",
+     "Creation triggers cannot read numeric values like claim amounts"
+    ],
+    "a": 2,
+    "why": "A creation trigger fires before the file exists. Triggering on a changed receipt column ensures validation starts when a file is uploaded or replaced."
+   },
+   {
+    "q": "Which instruction wording is most likely to produce inconsistent AI verdicts?",
+    "opts": [
+     "Approve only if the amount is under 500",
+     "Approve only if the purchase date is within 30 days",
+     "Approve only if the receipt matches the declared item and amount",
+     "Approve only if the expense seems reasonable and recent"
+    ],
+    "a": 3,
+    "why": "Vague terms like 'reasonable' or 'recent' lack precise definitions, so the AI cannot apply them consistently. Exact thresholds and date ranges are needed."
+   }
+  ],
+  "h": "4d5e9d92a441adef"
  }
 }

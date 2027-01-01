@@ -1,0 +1,138 @@
+{
+ "en": {
+  "html": "<p>Most AI agents don't fail because the underlying model is weak. They fail because they are asked to do too much. Microsoft's own guidance notes that a single agent's performance starts to slip once it has to juggle roughly 30 or 40 tasks. The fix isn't a smarter brain. It's a smaller job description, spread across a team of specialists.</p>\n\n<p>That idea is called multi-agent orchestration, and in Copilot Studio you can build it without writing a single line of code. This article explains how the handoff between agents works, what it looks like in practice, and the honest limitations that rarely get mentioned.</p>\n\n<h2>What Is Multi-Agent Orchestration?</h2>\n\n<p>An AI agent is a helper you talk to. It answers questions and can act on your behalf. In Copilot Studio you create one by describing what it should do, giving it documents to read, and connecting it to the systems it needs. That part is usually easy, which is exactly why things get out of hand.</p>\n\n<p>The problems creep in gradually. Picture an agent that answers questions about vacation policy. Then someone asks it to help with laptop problems. Then accounting wants it to check invoices. Each request seems small on its own, but together they turn a helpful assistant into a generalist that only half-masters six different jobs.</p>\n\n<p>Multi-agent orchestration is the answer to that drift. Instead of letting one agent do everything, you build a small team. One main agent sits at the front, and behind it stand specialists, each of whom handles a narrow task well. When you ask a question, the main agent works out which specialist should handle it, hands over the work, and then writes a single response that combines the results.</p>\n\n<p>Microsoft calls the main agent the parent agent, or sometimes the orchestrator. The specialists are the other agents it calls on. Put simply: one agent manages the conversation while several more focused agents do the actual work. You keep the friendly central interface and push the hard, specific tasks behind it.</p>\n\n<h2>Why a Smaller Job Description Beats a Bigger Model</h2>\n\n<p>It's tempting to think an overwhelmed agent needs a larger model. In reality, a more precise task description is the better remedy. A single agent can handle a surprising amount before trouble starts, but once its list of responsibilities grows too long, it begins choosing the wrong actions. A smarter model doesn't fix an unclear job description.</p>\n\n<p>There is a second benefit that has nothing to do with intelligence. When one agent does everything, every change carries risk: editing the invoice rules can quietly break the answers to laptop questions. Splitting the work reduces the blast radius, because changes to one specialist stay confined to that specialist.</p>\n\n<p>For users, nothing changes. They still talk to one agent. All the routing happens in the background, and the person asking the question never sees the team, only the finished answer.</p>\n\n<h2>How the Parent Agent Hands Work to a Specialist</h2>\n\n<p>Here is what actually happens when you type a question:</p>\n\n<ol>\n<li>You send a message.</li>\n<li>The parent agent reads it and works out what you really want.</li>\n<li>It reviews the available specialists and picks the one whose description fits best.</li>\n<li>It hands over the task, waits for the result, and merges it into one message.</li>\n</ol>\n\n<p>What surprises many people is how the parent chooses. It no longer matches your exact words against scripts, as older chatbots did. Instead, it reads a short description of each specialist's job and makes a decision. If one specialist checks for duplicate expenses and another handles accounting codes, the agent can tell them apart and assign the work correctly.</p>\n\n<h3>Splitting a Single Request</h3>\n\n<p>Imagine you write that you can't log in and, in the same breath, ask how many vacation days you have left. The parent agent splits that request. The IT specialist gets the login problem, the HR specialist gets the vacation question, and you receive one combined answer instead of two separate conversations.</p>\n\n<h3>Generative vs. Classic Orchestration</h3>\n\n<p>This behavior is called generative orchestration, and it is the default for new agents in Copilot Studio. In this mode, the agent can use a mix of topics, tools, knowledge sources, and other agents in a single pass. There is also an older mode called classic orchestration, where the agent picks a single topic by matching trigger phrases. In that mode, other agents aren't used at all. If someone tells you their agents never hand tasks to each other, this setting is usually the reason, and it's quick to check.</p>\n\n<h3>Descriptions Decide Everything</h3>\n\n<p>Because selection is based on descriptions, those descriptions carry enormous weight. If two specialists have similar-sounding descriptions, the parent agent can't reliably tell them apart, and routing turns into guesswork. The fix is simple: write descriptions that state exactly what each specialist does and what it doesn't do. After the specialists report back, the parent also writes the final message, which is why the answer feels like it came from one source even when three agents did the work.</p>\n\n<p>One caveat deserves mention: the parent agent makes the decisions, and it can decide wrong. A vague description or two overlapping specialists can throw routing off course, making the system seem broken when it is merely poorly labeled.</p>\n\n<h2>Child Agents vs. Connected Agents</h2>\n\n<p>When you decide to distribute the work, Copilot Studio offers two kinds of specialists that behave very differently. Choosing correctly is almost more important than anything else in the design.</p>\n\n<h3>Child Agents</h3>\n\n<p>A child agent lives inside the parent agent. It shares the parent's tools, knowledge, and sign-in, and it isn't published separately. Use one when you simply want to break a big task into smaller pieces within a single agent. Think of a helper who sits at the same desk, uses the same files, and answers only to you.</p>\n\n<h3>Connected Agents</h3>\n\n<p>A connected agent is a standalone agent in its own right. It has its own tools, its own knowledge, its own owner, and its own sign-in, and it can even be set to use a different underlying model. The parent calls it much like an action. A useful mental picture is a separate department you phone when you need its expertise, and which manages its own affairs.</p>\n\n<h3>A Rule of Thumb</h3>\n\n<p>The rule comes down to ownership and reuse. If the specialist exists only to tidy up one parent agent, keep it as a child. If another team owns it, or several different agents need to call it, make it a connected agent.</p>\n\n<p>Connected agents are also the gateway to the wider Microsoft world. They can reach other Copilot Studio agents, and Microsoft is adding connections to agents in Foundry, to Fabric data agents, and to agents built with the Microsoft 365 Agents SDK, though some of these are still in preview. You can also connect to any agent that supports an open standard called the Agent-to-Agent protocol, which became generally available in April 2026. That means an agent built elsewhere can join your team.</p>\n\n<h3>The Real Costs</h3>\n\n<p>The costs show up in two places. Every handoff adds a small delay, because a connected agent runs its own planning on top of the parent's. Splitting also widens your testing and management surface, since you now look after several moving parts instead of one. Child agents keep things compact, while connected agents offer reusability at the price of more moving parts.</p>\n\n<p>You can also combine both in one solution, and most teams start this way. A parent can keep a few child agents for its own housekeeping while still calling one or two connected agents owned by other teams. One restriction often catches people off guard: an agent that already has its own connected agents cannot also serve as a connected agent for a second parent. It has to stay in one role, so plan your team's structure before wiring everything together.</p>\n\n<h2>A Worked Example: Expense Report Review</h2>\n\n<p>A small example makes all of this concrete. Consider an agent built as a teaching example for reviewing expense reports, and follow what happens when an employee drags a spreadsheet into a chat window.</p>\n\n<p>The parent agent runs the process. It reads the spreadsheet and converts the rows into something the specialists can work with. Then it hands parts of the job to two child agents, each with a narrow task:</p>\n\n<ul>\n<li><strong>Duplicate checker:</strong> flags the same taxi ride if it appears twice.</li>\n<li><strong>Accounting-code checker:</strong> verifies that each row uses the right code, so a restaurant bill coded as hotel accommodation is flagged with the correct code beside it.</li>\n</ul>\n\n<p>The setup also includes a connected agent, and it proves the point. It answers questions about the travel policy from a separate policy document. That agent can be used on its own by anyone, or called by the parent when an employee asks whether a particular expense is even allowed.</p>\n\n<p>The employee sees a single message. Duplicates, wrong codes, and policy answers arrive in one place instead of three separate conversations that would have to be pieced together by hand. The employee corrects the flagged items and resubmits. A review that used to mean a slow back-and-forth by email now takes about a minute.</p>\n\n<h3>Why Separate Knowledge Sources Matter</h3>\n\n<p>One design decision holds the whole thing together: each specialist has its own knowledge source, and those sources don't overlap. The duplicate checker doesn't read the policy handbook, and the policy agent doesn't read the spreadsheet rules. When two specialists search the same documents, one finds the answer first and the second either repeats it or quietly adds nothing.</p>\n\n<p>Compare that with a single-agent version. In theory, one agent could do all three jobs, but it would have to juggle duplicate logic, accounting codes, and the policy document at once. Beyond a certain size, that load leads to wrong answers, which is where this whole topic began. Keeping specialists narrowly focused also makes each one easy to test and fix on its own.</p>\n\n<h2>When Not to Split Your Agent</h2>\n\n<p>Here is the part that can save you weeks of work. Microsoft's own advice is direct: start with one agent, and split only when you see a clear reason. Multi-agent orchestration is powerful but not always necessary, and the documentation recommends considering it carefully.</p>\n\n<h3>Three Good Reasons to Split</h3>\n\n<ul>\n<li><strong>Size:</strong> an agent with more than 30 or 40 functions loses the thread, and splitting helps.</li>\n<li><strong>Ownership:</strong> HR, IT, and finance get in each other's way when they must all edit the same agent. Separate agents with their own owners solve that.</li>\n<li><strong>Knowledge pulling in two directions:</strong> a document collection that keeps producing answers meant for a different audience.</li>\n</ul>\n\n<h3>Problems That Only Look Like They Need More Agents</h3>\n\n<p>Some problems look like they call for more agents but don't. An outdated document usually needs an update, not a new agent. Muddled instructions need rewriting. A one-off task someone used to do by hand belongs in a simple automation rather than a brand-new agent.</p>\n\n<p>The clearest case is this: if you only have one document to search, keep a single agent. Splitting into two specialists who read the same pages gains nothing, because the second can't find what the first missed. Multi-agent work pays off only when the sources are genuinely different.</p>\n\n<p>So the order of steps stays simple. Try the cheapest fix first: clean up the knowledge, rewrite the instructions, or move an overloaded task into a process. Only when those measures fail, and a clear dividing line exists, turn to a second agent.</p>\n\n<p>There is a deeper reason for restraint. More agents mean more moving parts, more delay, and more monitoring effort. Beginners who split too early often spend their first month debugging connections instead of improving answers. One habit helps more than any rule: before creating a second agent, write down the single task it will own and the one person who answers for it. If you can't fill in both, you probably don't need that agent yet. The gap shows you what to fix instead.</p>\n\n<h2>Common Mistakes That Break Multi-Agent Systems</h2>\n\n<p>Once you split a system, the same errors keep turning up. Most are visible right in the chat window if you know what to look for, and each has a fix you can apply the same day.</p>\n\n<ul>\n<li><strong>Letting every specialist talk to the user.</strong> You ask one question and three agents each send a partial answer, which is worse than one untidy reply. Set a rule: only the parent agent speaks to the user, and each specialist is told its job is to deliver results and otherwise stay quiet.</li>\n<li><strong>Giving two specialists the same knowledge source.</strong> As explained above, this fails quietly. Duplicate sources are common and stay invisible until an answer comes back incomplete. A telltale sign is a specialist that keeps merely agreeing with another instead of contributing something of its own.</li>\n<li><strong>Writing vague descriptions.</strong> Because the parent chooses based on descriptions, a fuzzy label such as \"this agent helps with questions\" turns routing into a gamble. Define exactly what each specialist handles and what it should ignore.</li>\n<li><strong>Forgetting permissions.</strong> A connected agent may be able to do things the parent isn't allowed to do, so a handoff can bypass a protective boundary. Microsoft recommends treating the call to a connected agent like any other consequential action and adding a review or confirmation step for sensitive operations.</li>\n<li><strong>Testing only the questions that fit.</strong> Microsoft suggests testing questions that match none of your specialists, to see whether the system admits it doesn't know or invents an answer. That single test reveals more problems than a week of clicking through the happy path.</li>\n</ul>\n\n<p>Notice what these have in common: none is a model problem. Each is a problem of instructions or boundaries, which is good news, because you can fix them in an afternoon without retraining anything.</p>\n\n<p>A quieter failure also costs teams time. If nobody records who owns which connection, two teams end up editing the same wiring, and one team's change disrupts the other's workflow. Record the owner when you add the agent, not three months later when something has silently broken and nobody can say who changed what or why.</p>\n\n<h2>How This Fits Into Microsoft 365 and Azure</h2>\n\n<p>Where agents live is part of what makes this matter. Copilot Studio is Microsoft's low-code environment for building agents that can appear in Microsoft 365, Copilot, and Teams, right where people already work. Connected agents form the bridge to the rest of the stack: a parent can call a Fabric data agent to reach governed business data, an agent running in Microsoft Foundry, or one that another team built with the Microsoft 365 Agents SDK. Some of these connections are still in preview, so check the current status before you rely on them. Any agent that speaks the Agent-to-Agent protocol can join as well.</p>\n\n<p>Keep one related idea separate, because the two are often mixed up. The Model Context Protocol is a standard for connecting tools and data to an agent, which is about linking to systems. You will hear both mentioned in the same breath, but they solve different problems.</p>\n\n<p>The real limits fall into two areas: money and control. Usage is measured in units called Copilot Credits, which are pooled across the organization, so more agents and more handoffs mean higher consumption. On the control side, from July 2026 every new agent in Copilot Studio receives its own Microsoft Entra identity, which lets administrators see who owns an agent and what it may do. That is the point where a multi-agent setup stops being a developer's hobby and becomes something IT has to manage.</p>\n\n<p>For beginners, the practical lesson is that you rarely work alone here. Building a single agent is something you can do yourself, but once agents start calling one another, administrators, data owners, or IT teams usually get involved, because identity, cost, and access suddenly matter. Microsoft has built ways to inventory agents, give them their own identities, and monitor their activity, because a team of agents is a team that needs managing.</p>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Start with one agent and split it only when you see a clear reason.</li>\n<li>Try the cheapest fixes first: update documents, rewrite instructions, or move a task into a simple process.</li>\n<li>Consider splitting when an agent passes roughly 30 to 40 functions, when different teams need to own different parts, or when knowledge pulls in two directions.</li>\n<li>Use child agents to tidy up inside one agent; use connected agents when another team owns the specialist or several agents need to reuse it.</li>\n<li>Write descriptions that say exactly what each specialist does and what it doesn't.</li>\n<li>Give each specialist its own, non-overlapping knowledge source.</li>\n<li>Let only the parent agent talk to the user.</li>\n<li>Check that generative orchestration is enabled if agents never hand work to each other.</li>\n<li>Treat calls to connected agents as consequential actions and add confirmation for sensitive operations.</li>\n<li>Test questions that match none of your specialists, and record who owns each connection from the start.</li>\n<li>Before adding an agent, write down its single task and its one accountable owner.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>A single agent is a single employee, and multi-agent orchestration gives that employee a small team. The parent agent steers the work and merges the answers. Child agents stay inside the parent, while connected agents stand on their own and can be reused. Splitting is worth it only when the knowledge or the owners are genuinely different, and the cheapest fix always comes first.</p>\n\n<p>The bigger idea is to stop expecting one assistant to do everything and instead ask several assistants to each do one thing well. That is a smaller, more honest job description: easier to test, simpler to fix, and easier to trust. None of it requires coding or a larger model.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Building a Multi-Agent Team in Copilot Studio",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Start with one agent",
+     "text": "Split only when you see a clear reason, and try cheaper fixes first."
+    },
+    {
+     "kopf": "Spot the signs",
+     "text": "Too many tasks, clashing owners, or knowledge pulling in two directions."
+    },
+    {
+     "kopf": "Choose agent types",
+     "text": "Child agents for tidying inside one agent; connected agents for separate owners or reuse."
+    },
+    {
+     "kopf": "Write clear descriptions",
+     "text": "State exactly what each specialist does and doesn't, so routing stays reliable."
+    },
+    {
+     "kopf": "Separate knowledge sources",
+     "text": "Give every specialist its own sources; only the parent agent talks to the user."
+    },
+    {
+     "kopf": "Test and assign owners",
+     "text": "Test questions matching no specialist, check permissions, and record who owns each connection."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is multi-agent orchestration in Copilot Studio?",
+    "a": "Multi-agent orchestration splits work across a team instead of one overloaded agent. A parent agent handles the conversation, picks the specialist whose description fits best, hands over the task, and merges the results into one response. You can build it without writing code."
+   },
+   {
+    "q": "What is the difference between child agents and connected agents in Copilot Studio?",
+    "a": "A child agent lives inside the parent, shares its tools, knowledge, and sign-in, and isn't published separately. A connected agent is standalone, with its own tools, knowledge, owner, and sign-in. Use child agents for internal tidiness and connected agents when other teams own or reuse the specialist."
+   },
+   {
+    "q": "How does the parent agent decide which specialist agent to use?",
+    "a": "The parent agent reads a short description of each specialist's job and chooses the best fit, rather than matching exact words against scripts. This is called generative orchestration. Vague or overlapping descriptions make routing unreliable, so each description should state what the specialist does and doesn't do."
+   },
+   {
+    "q": "When should you not split an AI agent into multiple agents?",
+    "a": "Start with one agent and split only for a clear reason, such as more than 30 or 40 functions, separate team ownership, or knowledge pulling in different directions. If the problem is outdated documents, muddled instructions, or a single document source, fix those first. A second agent adds delay and maintenance."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Child Agents vs. Connected Agents",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Child Agent",
+     "punkte": [
+      "Lives inside the parent agent",
+      "Shares the parent's tools, knowledge, and sign-in",
+      "Is not published separately",
+      "Best for breaking one big task into smaller pieces"
+     ]
+    },
+    "rechts": {
+     "titel": "Connected Agent",
+     "punkte": [
+      "Standalone agent with its own owner and sign-in",
+      "Has its own tools and knowledge",
+      "Can use a different underlying model",
+      "Best when other teams own it or many agents call it"
+     ]
+    }
+   },
+   {
+    "titel": "Common Mistakes in Multi-Agent Systems",
+    "typ": "checkliste",
+    "punkte": [
+     "Only the parent agent speaks to the user",
+     "Give each specialist its own, non-overlapping knowledge source",
+     "Write descriptions stating what each specialist does and ignores",
+     "Add a confirmation step for sensitive connected-agent calls",
+     "Test questions that match none of your specialists",
+     "Record who owns which connection"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, why do most AI agents fail?",
+    "opts": [
+     "The underlying model is too weak to reason",
+     "They are asked to do too many different tasks",
+     "They lack access to enough documents",
+     "They cannot connect to external systems"
+    ],
+    "a": 1,
+    "why": "The article states agents fail mainly because their job is too broad, with performance slipping around 30 to 40 tasks, not because the model is weak."
+   },
+   {
+    "q": "How does the parent agent choose which specialist should handle a request?",
+    "opts": [
+     "It matches exact trigger phrases against scripts",
+     "It picks specialists randomly and retries on failure",
+     "It reads each specialist's description and decides which fits best",
+     "It asks the user to select a specialist manually"
+    ],
+    "a": 2,
+    "why": "Generative orchestration relies on specialist descriptions, so vague or overlapping descriptions make routing unreliable."
+   },
+   {
+    "q": "When should you make a specialist a connected agent rather than a child agent?",
+    "opts": [
+     "When it only tidies up one parent agent",
+     "When it must share the parent's sign-in and tools",
+     "When it should never be published or reused",
+     "When another team owns it or several agents need to call it"
+    ],
+    "a": 3,
+    "why": "Connected agents are standalone with their own owner, tools, and sign-in, making them suitable for shared or externally owned specialists."
+   },
+   {
+    "q": "What does the article recommend before splitting one agent into several?",
+    "opts": [
+     "Start with one agent and split only for a clear reason",
+     "Always begin with at least three specialists",
+     "Switch to a larger and smarter underlying model",
+     "Enable classic orchestration to reduce handoff delays"
+    ],
+    "a": 0,
+    "why": "Microsoft's advice is to start with one agent and split only when size, ownership, or conflicting knowledge clearly justifies it."
+   }
+  ],
+  "h": "ac5d65ea04945599"
+ }
+}

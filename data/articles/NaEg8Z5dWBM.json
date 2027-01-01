@@ -1,0 +1,146 @@
+{
+ "en": {
+  "html": "<p>Most enterprise copilots look impressive in a demo and then fall apart on the first real business question. Ask one to summarize last quarter's revenue by region, and it answers with whatever happens to fit into its limited context window: fluent, confident, and often wrong. The cause is architectural, not a lack of model power.</p>\n\n<p>The fix is agentic RAG: retrieval that plans, cross-checks, and reasons like a small research team instead of fetching a few text snippets and hoping for the best. This article explains why classic retrieval augmented generation breaks down in enterprises, how multi-agent orchestration changes the picture, and how SharePoint and Microsoft Fabric fit into a secure, auditable design.</p>\n\n<h2>Why Classic RAG Fails in Enterprise Environments</h2>\n\n<p>Retrieval augmented generation (RAG) sounds sophisticated, but under the hood it is strictly linear:</p>\n\n<ol>\n<li>Retrieve a few text chunks based on vector similarity.</li>\n<li>Stuff those chunks into the prompt.</li>\n<li>Generate an answer and call it done.</li>\n</ol>\n\n<p>There is no memory of earlier searches, no reflection on contradictions, and no awareness of user context. It is a straight line from query to answer: one query, one retrieval, one chance to be wrong.</p>\n\n<p>Real business decisions rarely depend on a single source. You may need a spreadsheet from finance, a research report in SharePoint, a metrics warehouse in Microsoft Fabric, and external market data that does not live in your tenant at all. The moment your truth exists in more than one place, classic RAG breaks down. It cannot plan multiple searches, validate contradictions, or grasp that \"quarterly performance\" means something different to marketing than to manufacturing.</p>\n\n<h3>The librarian problem</h3>\n\n<p>Think of a single librarian asked about the global economy. She runs to one shelf, grabs a book on currency conversion from 2012, and declares the question answered. Real intelligence would consult several specialists, one for finance, one for history, one for politics, and merge their findings. That is the difference between retrieval and reasoning.</p>\n\n<h3>What this costs you</h3>\n\n<p>When a single executive question touches SharePoint documents, Power BI datasets, Azure SQL tables, and email threads, classic RAG flattens all of that complexity into one step. The results are:</p>\n\n<ul>\n<li>inconsistent outputs and shallow summaries,</li>\n<li>hallucinated figures phrased with total confidence,</li>\n<li>lost provenance, because text is pulled in simply because it produced a vector match, which is hard to defend in front of an audit committee.</li>\n</ul>\n\n<p>Projects then pivot on fiction, compliance teams chase ghosts, and the blame falls on the limits of the AI rather than on the architecture that guaranteed the failure. The core problem is simple: enterprise data is distributed, context-dependent, and often contradictory, and a rigid single query cannot adapt to that.</p>\n\n<h2>What Is Agentic RAG? From Retrieval to Reasoning</h2>\n\n<p>Agentic RAG adds what classic RAG lacks: executive function. Think of it as RAG that has grown a prefrontal cortex. Instead of firing off one query and hoping, it breaks a problem into parts, assigns tasks to specialized agents, checks their work, and merges the results. In short, it turns a language model from a parrot into a planner.</p>\n\n<p>The approach rests on multi-agent orchestration built on the Azure AI Agent Service, with three roles working together:</p>\n\n<ul>\n<li><strong>The planner</strong> acts like a digital project manager. It reads your request and decides which tools and data sources are relevant.</li>\n<li><strong>The retrieval agents</strong> are domain specialists, trained to access structured or unstructured data.</li>\n<li><strong>The verification or analysis agent</strong> works like a managing editor. It checks consistency, validates citations, and assembles the final answer.</li>\n</ul>\n\n<h3>The adaptive reasoning loop</h3>\n\n<p>Together, these agents form an adaptive reasoning loop: query, retrieve, validate, refine, and act. The key word is adaptive. Unlike standard RAG, the cycle does not end at the first result. It reroutes when it finds contradictions.</p>\n\n<p>A newsroom is a useful comparison. The planner is the editor who assigns stories. One agent searches SharePoint for internal reports, another pulls sensor metrics from Fabric, a third scans the web for competitor data. The verifier fact-checks the combined draft, re-runs queries when citations conflict, and only then publishes the summary. The result is not a block of plausible-sounding text but a coherent, evidence-backed insight. The progress here comes from structured logic, not bigger models.</p>\n\n<h3>How the planner works</h3>\n\n<p>The planner translates your simple question into a task map: which retrievers to use, in what order they run, and how results are merged. The Azure AI Agent Service provides the orchestration layer that lets the agents communicate, essentially microservices talking over APIs protected by Microsoft Entra authentication.</p>\n\n<h2>Security and Compliance by Design</h2>\n\n<p>Autonomous retrieval makes compliance officers nervous, and rightly so. Agentic RAG answers this with on-behalf-of authentication: your identity travels with the request. The system does not impersonate you; it uses your verified token to retrieve only what you are allowed to see. Row-level security (RLS) and column-level security (CLS) are built in, so the AI cannot accidentally reveal the CFO's forecast to an intern.</p>\n\n<p>This matters because static RAG has no concept of user context. It accesses whatever the search layer permits and can bypass the organization's permission structure. Agentic RAG restores that discipline:</p>\n\n<ul>\n<li>When the Fabric retriever queries a lakehouse table, it enforces the same RLS rules your BI reports follow.</li>\n<li>When the SharePoint agent searches document libraries, it respects site-level permissions and Microsoft Purview labels.</li>\n<li>Every retrieval call is logged, auditable, and traceable.</li>\n</ul>\n\n<p>The policies that protect your human users now protect your AI users too. The assistant's intelligence never exceeds your authorization. Regulatory frameworks such as ISO 27001 and GDPR demand accountability, and this design delivers it automatically. The agent can even attach metadata listing the file path and access timestamp for each generated statement, so every claim traces back to a specific file version.</p>\n\n<h2>SharePoint Integration: Turning Document Chaos into Knowledge</h2>\n\n<p>SharePoint is where much enterprise knowledge hides: presentations, meeting notes, outdated specs, and files with names like \"Final V12 really final.\" For humans it is clutter. For a naive RAG system it is unreadable. Keyword search returns a thousand mostly irrelevant hits, and the copilot then summarizes the wrong decade.</p>\n\n<p>Agentic RAG treats SharePoint not as a library but as a knowledge foundation. These folders contain qualitative insight that structured tables never capture: context, decisions, and reasoning. The SharePoint retriever agent uses semantic embeddings and vector search to map meaning, not just text. Ask about product reliability in humid environments, and it does not fixate on those exact words. It recognizes documents about failure modes, condensation resistance, and adhesive performance. It recognizes intent.</p>\n\n<h3>Permissions and security trimming</h3>\n\n<p>Every SharePoint site has its own tangle of permissions, teams, subsites, and confidential folders. A simple crawler ignores this and might surface an HR complaint in a marketing report. The agentic model instead authenticates on your behalf and inherits exactly your security context. Security trimming through Microsoft Entra and Purview labels filters the output automatically.</p>\n\n<h3>A practical scenario</h3>\n\n<p>An R&amp;D manager asks for a summary of performance differences for Product A in coastal climates. The planner splits this into subtasks. A Fabric retriever prepares the analysis of numeric sensor data, while the SharePoint agent searches internal research papers, maintenance logs, and technical notes tagged with moisture-related terms. It finds a field test report from 2023, a discussion thread about material corrosion, and a summary document from the reliability team. Each is scored for semantic relevance and passed to the verifier.</p>\n\n<p>The verifier reconciles the qualitative findings with the Fabric numbers. If a contradiction appears, for instance an outdated document claiming minimal corrosion, it flags the inconsistency and requests newer data. The final answer tells the manager which assemblies degrade under high humidity and cites the validated sources. What once took hours of manual work collapses into one continuous reasoning cycle.</p>\n\n<h2>Microsoft Fabric: The Structured Counterpart</h2>\n\n<p>If SharePoint holds your experiential knowledge, Microsoft Fabric holds your empirical truth. It is the unified analytics backbone where numbers, models, and event streams converge. Under agentic RAG it becomes a reasoning substrate that supplies precision: telemetry, transactions, and time series rather than anecdotes.</p>\n\n<p>Fabric's lakehouse, warehouse, and semantic model each speak their own dialect of structure. A Fabric data agent built on the Azure AI Agent Service translates natural language into structured queries that traverse these layers safely. Ask for quarterly revenue variance for Product A by region, and the system builds an optimized SQL-like query against the right tables and partitions. It runs directly in your authenticated context.</p>\n\n<h3>Security is architecture, not an option</h3>\n\n<p>Every interaction is encrypted and authenticated through Microsoft Entra ID, so the agent acts under your verified user token. Service-principal shortcuts that ignore row-level security are ruled out. The on-behalf-of flow carries your identity end to end and automatically enforces RLS and column-level security. If finance marks a column confidential, the AI never sees it, and every execution leaves traces in the Fabric audit logs.</p>\n\n<p>Purview governance sits on top. Sensitivity labels travel with the data, such as confidential, internal only, or export-restricted. When the Fabric data agent builds a query touching such fields, policies apply immediately, and violation attempts trigger DLP actions before a single byte escapes.</p>\n\n<h3>Structured and unstructured data working together</h3>\n\n<p>Picture a courtroom. The Fabric agent presents the hard evidence: charts, numbers, sensor averages. The SharePoint agent contributes the witness statements. The verifier conducts the cross-examination, making sure numbers and narrative agree before presenting the verdict as a grounded, evidence-backed answer.</p>\n\n<p>Take an operations manager asking whether packaging defects are costing efficiency. The planner sends the Fabric agent to pull yield rates per production line from the warehouse, while the SharePoint agent combs maintenance logs and supplier correspondence. Fabric returns data showing slight dips that correlate with humidity spikes; SharePoint surfaces an email thread mentioning warped packaging material in the same period. The verifier confirms both, rates the correlation as credible, and the system produces a concise insight with quantitative charts and reference documents.</p>\n\n<p>The retrieval order matters too. The planner can query Fabric first to define numeric boundaries, then use them to narrow the SharePoint search. Instead of drowning in 10,000 documents, the system knows which 10 matter. Because each agent publishes a schema describing its access, you can swap or extend agents as new data domains appear without rewriting the whole copilot.</p>\n\n<h2>Business Impact: From Months to Minutes</h2>\n\n<p>When you move from passive RAG to agentic RAG across Fabric and SharePoint, the timeline of your business changes. What once took months of reporting becomes a validated summary in minutes, because the AI handles the translation, validation, and synthesis that people used to do by hand.</p>\n\n<ul>\n<li><strong>R&amp;D:</strong> Teams no longer assemble cross-functional committees to reconcile data. The planner directs agents that simultaneously pull Fabric performance tables and SharePoint design notes, merge them, and produce a validated draft with citations and security labels.</li>\n<li><strong>Compliance and audit:</strong> Instead of weeks of evidence packages sent by email, the AI that wrote the report can recreate its reasoning path on demand. Every retrieval call, query string, file path, and timestamp is recorded, turning due diligence into a simple checklist.</li>\n<li><strong>Manufacturing:</strong> Fabric's quantitative streams reveal process deviations, while SharePoint's qualitative notes explain causes. The agentic loop correlates them before alarms escalate.</li>\n</ul>\n\n<p>Automation only counts if it is accountable. Agentic RAG preserves every layer of enterprise control, including permissions, sensitivity labels, and audit logs, so organizations can scale intelligence without scaling risk. Every insight is traceable to the user identity and the governed repository that produced it, like a ledger for reasoning: transparent and tamper-evident.</p>\n\n<p>There is a human benefit as well. Professionals stop copy-pasting from exports and start interpreting synthesized findings. Meetings get shorter because the AI arrives with pre-validated evidence. Speed is not reckless when the reasoning is documented; what is reckless is continuing to build context-free parrots posing as strategists.</p>\n\n<h2>Common Pitfalls and Misconceptions</h2>\n\n<ul>\n<li><strong>Assuming the copilot has omniscient access.</strong> It does not. Without explicit connectors and reasoning tools, it works blindfolded, and context fragmentation leads to decisions based on incomplete data.</li>\n<li><strong>Mistaking fluency for understanding.</strong> Executives assume comprehension where there is only correlation. Confident phrasing can paper over uncertainty and invented insights.</li>\n<li><strong>Relying on a single query and a single source.</strong> Any question that spans structured and unstructured data will defeat static RAG.</li>\n<li><strong>Using service-principal shortcuts.</strong> They bypass row-level and column-level security; on-behalf-of authentication is the safer path.</li>\n<li><strong>Ignoring provenance.</strong> Without traceable sources, you cannot explain an answer to auditors.</li>\n<li><strong>Believing bigger models are the answer.</strong> The gain comes from planning, specialization, and verification, not from larger prompts.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n\n<ul>\n<li>Stop treating RAG as a single retrieve-and-generate step; add planning, specialized retrievers, and a verification loop.</li>\n<li>Use a planner agent to decide which sources to query, in what order, and how to merge results.</li>\n<li>Connect SharePoint with semantic embeddings and vector search so retrieval follows meaning, not keywords.</li>\n<li>Connect Microsoft Fabric through a data agent that translates natural language into structured queries.</li>\n<li>Use Fabric results to narrow SharePoint searches and cut noise.</li>\n<li>Authenticate on behalf of the user so RLS, CLS, Purview labels, and site permissions apply automatically.</li>\n<li>Log every agent call so each answer can be traced to a file version, query, and user token.</li>\n<li>Design the system modularly so agents can be swapped or added as new data domains appear.</li>\n<li>Experiment with multi-agent planning and test authentication flows until the copilot can defend its answers.</li>\n</ul>\n\n<h2>Conclusion</h2>\n\n<p>Classic RAG gives you fluent text without real understanding, and enterprise data is too distributed, contradictory, and permission-bound for that. Agentic RAG closes the gap with a planner, specialized retrievers for SharePoint and Microsoft Fabric, and a verifier, all orchestrated through the Azure AI Agent Service and secured with on-behalf-of authentication and Purview governance. The result is faster decisions that are also traceable and defensible. A copilot that cannot plan its own queries, validate references, or explain its reasoning is merely decorative. Intelligence means intent, verification, and accountability, and that is what agentic RAG delivers.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Agentic RAG: From Retrieval to Reasoning",
+   "typ": "prozess",
+   "punkte": [
+    {
+     "kopf": "User question",
+     "text": "A complex business question arrives, often spanning several data sources.",
+     "art": "start"
+    },
+    {
+     "kopf": "Planner agent",
+     "text": "Breaks the question into subtasks and chooses the relevant tools and data sources.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Retrieval agents",
+     "text": "Specialists fetch evidence from SharePoint, Microsoft Fabric and the web under the user's identity.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Contradictions found?",
+     "text": "The verifier cross-checks sources and validates citations.",
+     "art": "entscheidung"
+    },
+    {
+     "kopf": "Refine and re-query",
+     "text": "If sources conflict, queries are rerouted and repeated until the evidence is consistent.",
+     "art": "schritt"
+    },
+    {
+     "kopf": "Verified answer",
+     "text": "A coherent, cited and auditable insight is delivered.",
+     "art": "ende"
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why does classic RAG fail in enterprise environments?",
+    "a": "Classic RAG is strictly linear: it retrieves a few chunks by vector similarity, stuffs them into the prompt, and generates an answer. It cannot plan multiple searches, validate contradictions, or reconcile sources across SharePoint, Fabric, and external data, so it produces shallow, sometimes hallucinated answers."
+   },
+   {
+    "q": "What is agentic RAG and how does it differ from standard RAG?",
+    "a": "Agentic RAG adds executive function to retrieval. Instead of one query and one retrieval, a planner breaks the problem into tasks, specialized retrieval agents fetch data, and a verification agent cross-checks results, re-running queries when contradictions appear, in an adaptive loop of query, retrieve, validate, refine, and act."
+   },
+   {
+    "q": "What roles do the agents play in a multi-agent agentic RAG system?",
+    "a": "Three roles work together on the Azure AI Agent Service: the planner reads the request and decides which tools and data sources to use, retrieval agents access structured or unstructured data as domain specialists, and the verification agent checks consistency, validates citations, and assembles the final answer."
+   },
+   {
+    "q": "How does agentic RAG keep enterprise data secure and compliant?",
+    "a": "It uses on-behalf-of authentication via Microsoft Entra, so the user's verified token travels with each request. Row-level and column-level security, SharePoint permissions, and Purview labels are enforced, and every retrieval call is logged. The AI never sees more than the user is authorized to access."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Classic RAG vs. Agentic RAG",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Classic RAG",
+     "punkte": [
+      "Linear flow: one query, one retrieval, one answer",
+      "No memory of earlier searches or contradictions",
+      "No awareness of user context or permissions",
+      "Hallucinated figures phrased with total confidence",
+      "Lost provenance that is hard to defend in audits"
+     ]
+    },
+    "rechts": {
+     "titel": "Agentic RAG",
+     "punkte": [
+      "Planner splits questions into subtasks for specialized agents",
+      "Adaptive loop reroutes when contradictions appear",
+      "On-behalf-of authentication carries the user's identity",
+      "Verifier checks consistency and validates citations",
+      "Every retrieval call is logged, auditable, and traceable"
+     ]
+    }
+   },
+   {
+    "titel": "Common Pitfalls in Enterprise Copilots",
+    "typ": "checkliste",
+    "punkte": [
+     "Do not assume the copilot has omniscient access to all data",
+     "Do not mistake fluent answers for real understanding",
+     "Avoid relying on a single query and a single source",
+     "Avoid service-principal shortcuts that bypass row-level and column-level security",
+     "Use on-behalf-of authentication so the AI never exceeds your authorization",
+     "Log every retrieval call with file path, query, and timestamp"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "According to the article, what is the core reason classic RAG fails in enterprise settings?",
+    "opts": [
+     "Language models are too small to handle business questions",
+     "Its linear design offers one retrieval and no cross-checking or planning",
+     "It cannot connect to any vector search technology",
+     "It requires users to write structured SQL queries manually"
+    ],
+    "a": 1,
+    "why": "Classic RAG is strictly linear: one query, one retrieval, one chance to be wrong, with no planning, memory, or contradiction checking."
+   },
+   {
+    "q": "What role does the verification or analysis agent play in agentic RAG?",
+    "opts": [
+     "It decides which data sources are relevant to the request",
+     "It translates natural language into SQL for Fabric tables",
+     "It checks consistency, validates citations, and assembles the final answer",
+     "It manages Microsoft Entra authentication tokens for all users"
+    ],
+    "a": 2,
+    "why": "The verifier works like a managing editor: it checks consistency, validates citations, and assembles the final answer, rerunning queries when conflicts appear."
+   },
+   {
+    "q": "How does agentic RAG make sure the AI never exposes data a user may not see?",
+    "opts": [
+     "On-behalf-of authentication carries the user's identity and enforces RLS and CLS",
+     "A service principal with broad access filters results after retrieval",
+     "Administrators manually review every answer before it is shown",
+     "All confidential columns are permanently deleted from Fabric lakehouses"
+    ],
+    "a": 0,
+    "why": "Using the user's verified token, the system retrieves only permitted data, and row- and column-level security rules apply automatically."
+   },
+   {
+    "q": "In the article's example, how can the planner make the SharePoint search more efficient?",
+    "opts": [
+     "By searching SharePoint first and ignoring structured data",
+     "By indexing all 10,000 documents into a single prompt",
+     "By disabling security trimming to speed up retrieval",
+     "By querying Fabric first to set numeric boundaries that narrow the search"
+    ],
+    "a": 3,
+    "why": "The planner can query Fabric first to define numeric boundaries, then use them to narrow the SharePoint search to the few documents that matter."
+   }
+  ],
+  "h": "8f2fbf0c9f850da9"
+ }
+}

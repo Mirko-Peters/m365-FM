@@ -1,0 +1,141 @@
+{
+ "en": {
+  "html": "<p>Many organizations still run business-critical Java 8 applications that are modernized by hand, if at all. The result is familiar: slow progress, error-prone changes, and a backlog that never shrinks. AI agents now take over the repetitive parts of this work, and they do it in a way that is traceable, reviewable, and measurable.</p>\n<p>This article walks through a realistic modernization scenario: a Java 8 Spring application on AWS that moves to Java 21 and Azure. It covers the assessment, the automated upgrade, the cloud migration, the results, and the governance that keeps humans in control.</p>\n\n<h2>The Starting Point: A Typical Legacy Java 8 Spring Stack</h2>\n<p>The baseline is a classic Spring MVC application with a few scheduled jobs, built with Maven and running on AWS. Governance is conservative, and alerts are noisy: everyone insists the app is stable while PagerDuty says otherwise.</p>\n<p>The stack has drifted over the years. Forked parent POMs, pinned dependency versions, and a CI pipeline that only works on a good day are common symptoms. Typical user behavior makes it worse: ignore the red error messages, silence the scanner, and hope the next sprint includes tech-debt tasks.</p>\n<h3>The pain points in detail</h3>\n<ul>\n<li><strong>Version drift:</strong> modern libraries can't be resolved without exclusions, which leads to dependency hell.</li>\n<li><strong>Transitive roulette:</strong> a logging update can break your HTTP client.</li>\n<li><strong>Unpatched CVEs:</strong> known vulnerabilities sit waiting for an exploit kit.</li>\n<li><strong>Wasted compute:</strong> autoscaling that never scales down, with instances idling at around 8% CPU.</li>\n<li><strong>Brittle configuration:</strong> hard-coded environment variables in user data, stateful writes to local disk, and secrets in places they don't belong.</li>\n</ul>\n\n<h2>Why Upgrade to Java 21?</h2>\n<p>Upgrades are often dismissed as cosmetic. Java 21 proves otherwise. Virtual threads turn concurrency from a scarce resource into a commodity: thousands of lightweight threads with minimal overhead. Throughput goes up and tail latency goes down.</p>\n<p>Garbage collection improvements, including optimizations for G1 and ZGC, reduce pause times. The Foreign Function and Memory API is stable, which matters if you call into native code or work with off-heap buffers. The net effect is measurable gains in performance and maintainability, and you see them directly in your service-level graphs.</p>\n\n<h2>Migration Scope: From AWS to Azure</h2>\n<p>The migration also aligns the application with enterprise standards, consolidates costs, and connects it to the platform where identity policies and observability already exist. The target depends on the workload profile:</p>\n<ul>\n<li><strong>Azure App Service</strong> for a simple application.</li>\n<li><strong>Azure Spring Apps</strong> for Spring microservices with scaling nuances.</li>\n<li><strong>Azure SQL Database</strong> as the default data target. PostgreSQL can stay on Azure, but the organization wants consolidation, so the path is planned and the trade-offs are laid out.</li>\n</ul>\n<h3>The governance model</h3>\n<p>Every action lands in Git, so changes are diffable, reversible, and attributable. The agent creates a plan, opens issues, and proposes commits. You approve; it resolves builds, patches dependencies, applies code transformations using known recipes, regenerates the SBOM, and reruns the scanners. If something fails, the loop starts again. If it gets stuck, it asks for input and documents why. The work becomes traceable instead of anecdotal.</p>\n\n<h2>Assessment First: AI-Driven Technical Debt Analysis</h2>\n<p>Before an agent touches anything, it assesses. It inventories code, build files, plugins, transitive dependencies, Docker parts, environment variables, and startup scripts, even shell wrappers someone pasted in years ago. It builds a dependency graph, annotates it with CVE data, and scores risk by severity, exploitability, and reachability rather than gut feeling.</p>\n<p>Most teams believe they know their stack. They often don't. The agent surfaces problems such as:</p>\n<ul>\n<li>a forked parent POM with a pinned logging version that blocks every downstream patch,</li>\n<li>duplicate SLF4J bridges that fight each other,</li>\n<li>a servlet container quietly several versions behind because CI only tests the happy path,</li>\n<li>deprecated APIs in the job scheduler that nobody wanted to touch.</li>\n</ul>\n<h3>CVEs, reachability, and upgrade readiness</h3>\n<p>The CVE analysis breaks findings down by severity and affected library, with direct references to security advisories. Reachability is the key concept: if a transitive library has a vulnerability but your code never calls the vulnerable class, it is flagged, yet the agent prioritizes fixes that reduce real risk first. Remediation options include bumping versions, adding exclusions, or replacing artifacts entirely.</p>\n<p>For Java 21 readiness, the agent runs OpenRewrite recipes in dry-run mode. It shows which APIs are deprecated, which imports must change, and where behavior changes lurk, including illegal reflective access and small landmines in XML configurations. It also notes which frameworks are ready, including Spring versions and plugin compatibility. Every proposed change links to documentation and migration notes.</p>\n<h3>Cloud readiness and cost baselines</h3>\n<p>The cloud readiness check catalogs stateful traps: temporary files on local disk, in-memory session caching across instances, and secrets stored in text files. It flags environment variables that assume EC2 metadata patterns and service bindings that would not survive container restarts. It then proposes Azure-native bindings, with connection strings in configuration, secrets in Key Vault, and authentication through Managed Identities.</p>\n<p>Cost baselines come from telemetry and infrastructure definitions: compute hours, instance sizes, scaling patterns, idle shares, and egress patterns. Even that one nightly batch job shuffling data across regions gets its own line item. The result is a monthly figure that doesn't care about anecdotes.</p>\n\n<h2>Evidence Over Assumptions: Plans, Artifacts, and Traceability</h2>\n<p>The agent produces a plan file with sections for CVE remediation steps, Java upgrade recipes, build changes, code transformations, containerization steps, and cloud target mappings. It opens issues per workstream, tags owners where needed, and creates commits in a separate branch: small diffs with rationale in the messages. The SBOM is generated, signed, and versioned, and vulnerability scanner output is attached. The result is audit-ready from the start.</p>\n<p>Every finding links back to a recommendation or source document, such as NVD entries, project release notes, OpenRewrite recipe documentation, and Azure migration guides. If it suggests replacing a library, it cites a compatibility matrix. If it recommends moving a secret, it references platform guidance on Key Vault and Managed Identities.</p>\n<p>Control stays with people. The plan sits in Git awaiting approval. You can adjust priorities, reject a remediation strategy, or request a different target service, for example Azure App Service instead of Azure Spring Apps, with pros and cons listed clearly. The agent adapts, reruns the assessment delta, and updates the artifacts. Once the evidence is visible, the debate shifts from whether modernization is worth it to how to schedule the work.</p>\n\n<h2>Automated Upgrade from Java 8 to Java 21</h2>\n<p>Once the plan is approved, the loop is simple: apply recipe, build, test, patch, repeat until green. The agent uses OpenRewrite recipes for API rewrites, Maven Enforcer for version normalization, and the unit and integration test suite to prove nothing broke. When a build fails, it analyzes the failure, proposes a targeted change, and reruns.</p>\n<h3>Dependencies, code, and security</h3>\n<ul>\n<li><strong>Dependencies:</strong> the agent adopts the official Spring BOM and related ecosystems, centralizes versions, and ends version sprawl across child POMs. It tightens version ranges, removes redundant exclusions, and adds one only where it matters, such as when two logging backends collide.</li>\n<li><strong>Code:</strong> deprecated classes and methods are replaced with supported equivalents, imports are updated, and method signatures are adjusted where the platform evolved. Optional refactorings such as records, pattern usage, and sequenced collections can be proposed behind a feature flag to keep the diff minimal. Illegal reflective access is replaced with supported alternatives.</li>\n<li><strong>Security:</strong> when dependencies change, the agent rechecks CVEs, closes remaining findings, and regenerates the SBOM. The vulnerability scanner runs in the pipeline and fails the build if something regresses.</li>\n</ul>\n<h3>Tests and benchmarks</h3>\n<p>Compiling is not the same as working. The agent runs unit tests, integration tests, and, if configured, contract tests against stubbed services. For flaky tests, it creates issues with precise failure messages and recommended fixes. If an unreliable test blocks progress, it can suggest isolating it with a tag, document the risk, and continue on risk-free areas.</p>\n<p>After the upgrade stabilizes, targeted throughput and latency tests run with the same workloads used for the baseline. Java 21 can show its value here: more concurrent requests on the same CPU budget thanks to virtual threads, lower tail latency from GC improvements, and less overhead from context switching. The report attributes improvements to virtual threads or GC tuning, so you credit the right feature.</p>\n<p>Build hygiene matters too. The agent normalizes the Maven Wrapper, pins the toolchain to a Java 21 distribution you control, removes obsolete plugins, unifies compiler flags, and adds static analysis where the signal is high. The goal isn't perfection; it is repeatability and boring builds.</p>\n\n<h2>Cloud Migration: Containers, Infrastructure as Code, and CI/CD</h2>\n<p>With a sane runtime in place, the topology changes. The agent evaluates the workload by features, state dependency, and traffic, then recommends an option. You approve; it executes.</p>\n<h3>Data, containers, and pipelines</h3>\n<ul>\n<li><strong>Database:</strong> the agent inventories JDBC usage, connection pools, and driver assumptions. It swaps the driver, updates the JDBC URL, adds retry logic for transient faults, and fixes SQL differences in dialect-specific queries. If migration friction is high, it can propose an interim step on Azure Database for PostgreSQL, including a future cutover plan with defined timelines.</li>\n<li><strong>Containerization:</strong> it generates a multi-stage Dockerfile with a minimal base image, a non-root user, and health checks, plus JVM flags tuned for Java 21 and your memory budget.</li>\n<li><strong>Infrastructure as Code:</strong> Bicep or ARM templates provision the App Service or Azure Spring Apps, plans, Key Vault, identities, and networking, with one environment definition per stage (dev, test, prod): same shape, different sizes.</li>\n<li><strong>CI/CD:</strong> GitHub Actions workflows build with the pinned Java 21 toolchain, run tests and scanners, build and scan container images, and deploy through environments that require approvals. Rollbacks use earlier image tags, slots, or templates. Smoke tests after deployment make the release depend on success.</li>\n</ul>\n<h3>Secrets, cost, and cutover</h3>\n<p>Secrets move into Key Vault and the app switches to Managed Identity: no embedded keys and no accidental config commits. Conditional approvals add security review on SBOM changes and cost review on plan expansions, with emergency access logged for overrides.</p>\n<p>Cost reduction is architecture plus policy. The agent sizes plans based on measured CPU and memory use, recommends scale-to-zero or consumption-based options for non-production, and sets autoscaling rules for production based on real signals such as requests per second, CPU, and queue depth, with capped instance counts and a documented exception process. Egress is reduced by co-locating services and keeping data-heavy nightly jobs on region-internal paths. The before-and-after estimate lands in the repository as numbers finance can read.</p>\n<p>Templates also add health probes, readiness checks, and connection draining so deployments go unnoticed by users. Where compliance requires private endpoints, the agent sets them up and routes traffic through Application Gateway or Front Door. Logging goes to Azure Monitor with structured fields, and dashboards for latency, error rate, and utilization come prebuilt.</p>\n<p>The cutover follows a script: deploy to a new slot or instance, warm it with synthetic traffic, run contract tests, then switch using a slot swap for App Service or traffic splitting for Spring Apps. The rollback plan stays ready until real user traffic confirms success.</p>\n\n<h2>Results: Time, CVEs, Cost, and Developer Hours</h2>\n<p>The upgrade and migration sequence that once consumed a quarter shrinks from months to days. Assessment and planning take hours, the Java 21 upgrade takes a few working days, and cloud migration preparation and pipelines fit within the same sprint.</p>\n<ul>\n<li><strong>Security:</strong> critical and high vulnerabilities move from present and exploitable to fixed. The SBOM is regenerated and scan reports match reality. Remaining medium and low items are documented with reachability notes and remediation timelines. The risk trend stays low because the pipeline rescans on every change.</li>\n<li><strong>Cost:</strong> compute hours match actual load, non-production environments scale to zero when idle, and data transfer costs drop by co-locating chatty services. Instance counts follow demand curves, batch jobs stay inside the region, and storage classes match access patterns.</li>\n<li><strong>The combined signal:</strong> monthly run costs went down while the CVE count went down too. Fewer costs, fewer vulnerabilities: the metric that embarrassed finance and delighted security.</li>\n<li><strong>Developer hours:</strong> senior engineers no longer play dependency roulette or babysit unstable builds. The hours go into performance work, optimizing endpoints, deleting dead features, and improving observability. Once the playbook exists in Git, other applications reuse it and the upgrade tax shrinks.</li>\n<li><strong>Reliability:</strong> build success rates rise, test results stabilize once flaky tests are quarantined, rollbacks become a button press, and deployment frequency rises without a higher error rate because dev, test, and prod configurations no longer drift.</li>\n</ul>\n\n<h2>Governance, Audit Trail, and Explainability</h2>\n<p>Traceability is the foundation, not an extra. Every action lands in Git with a rationale and a link to a recommendation, recipe, or migration note. You don't approve AI magic; you approve specific, documented changes. Rollback means a Git revert, not a crisis meeting.</p>\n<p>Each fix carries its justification: which CVE, which API deprecation, which policy. If a proposal deviates from standards, the difference is flagged and waits for a human.</p>\n<h3>Layered controls and reporting</h3>\n<ul>\n<li>Human checkpoints at plan approvals, security-relevant changes, and environment promotions.</li>\n<li>Conditional gates that trigger on large SBOM deltas, rising plan costs, or network changes.</li>\n<li>Emergency access that exists, is logged, and is reviewed afterwards.</li>\n<li>Power BI dashboards fed by Git, scanners, and pipeline runs, showing time saved, CVE trend, cost curve, and deployment status, filterable by repo, team, or environment.</li>\n<li>Evidence packs assembled automatically from commit history, SBOMs, scanner results, pipeline logs, and approvals, so compliance is repeatable.</li>\n</ul>\n\n<h2>Common Pitfalls to Avoid</h2>\n<ul>\n<li><strong>Assuming you know your stack.</strong> Forked parent POMs, duplicate logging bridges, and outdated servlet containers hide in plain sight.</li>\n<li><strong>Treating \"it compiles\" as success.</strong> Without unit, integration, and contract tests, a green compile proves little.</li>\n<li><strong>Ignoring reachability.</strong> Treating every CVE equally wastes effort; prioritize what your code can actually reach.</li>\n<li><strong>Shipping secrets as plain environment variables.</strong> Use Key Vault and Managed Identities.</li>\n<li><strong>Skipping the assessment.</strong> Guessing is not a strategy; start with evidence.</li>\n<li><strong>Ignoring stateful traps.</strong> Local disk writes and in-memory sessions break when containers come and go.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Assess before you change anything: inventory, dependency graph, CVEs with reachability, Java 21 readiness, cloud readiness, and cost baselines.</li>\n<li>Keep every change in Git with small commits, rationale, and source references so rollbacks and audits are simple.</li>\n<li>Use the loop of apply recipe, build, test, patch, and repeat until everything is green.</li>\n<li>Centralize dependency versions with the official Spring BOM and remove redundant exclusions.</li>\n<li>Choose the target by workload: Azure App Service for simple apps, Azure Spring Apps for Spring microservices.</li>\n<li>Move secrets to Key Vault and authenticate via Managed Identity.</li>\n<li>Rescan and regenerate the SBOM on every change, and fail the build on regressions.</li>\n<li>Benchmark against the baseline to attribute gains to virtual threads or GC improvements.</li>\n<li>Right-size based on measured usage and document the before-and-after cost in the repository.</li>\n<li>Keep human approval gates for plans, security-relevant changes, and promotions.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Manual modernization of legacy Java systems is slow, error-prone, and hard to audit. Agent-assisted automation changes the economics: assessments take hours, the Java 8 to 21 upgrade takes days, and the move to Azure comes with pipelines, policies, and a cost baseline that finance can verify. Because every change lands in Git with a rationale, the process stays transparent and reversible, and people keep control. The outcome is a faster, more secure, and cheaper runtime, with fewer vulnerabilities and fewer late-night pages.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Java 8 to 21 Modernization with AI Agents",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Assess with evidence",
+     "text": "Inventory dependencies, score CVEs by reachability, check Java 21 and cloud readiness, and baseline costs."
+    },
+    {
+     "kopf": "Approve the plan",
+     "text": "The agent opens issues and proposes commits in Git; humans review and approve before changes begin."
+    },
+    {
+     "kopf": "Automated upgrade loop",
+     "text": "Apply recipes, build, test, patch, and repeat until green, with SBOM regenerated and rescanned."
+    },
+    {
+     "kopf": "Containerize and migrate",
+     "text": "Dockerfile, Bicep or ARM templates, and GitHub Actions move the app to Azure with Key Vault secrets."
+    },
+    {
+     "kopf": "Controlled cutover",
+     "text": "Deploy to a new slot, warm up, run contract tests, switch traffic, and keep rollback ready."
+    },
+    {
+     "kopf": "Measure and audit",
+     "text": "Dashboards track time saved, CVE trend, and cost, backed by an auditable Git trail."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why should you upgrade a Java 8 application to Java 21?",
+    "a": "Java 21 brings virtual threads, which make thousands of lightweight threads cheap and raise throughput while lowering tail latency. Improved G1 and ZGC garbage collection shortens pause times, and the stable Foreign Function and Memory API helps with native code and off-heap buffers."
+   },
+   {
+    "q": "How does an AI agent assess a legacy Java 8 Spring application before modernization?",
+    "a": "The agent inventories code, build files, plugins, transitive dependencies, Docker parts, environment variables, and startup scripts. It builds a dependency graph, annotates it with CVE data, and scores risk by severity, exploitability, and reachability, surfacing issues like forked parent POMs and duplicate SLF4J bridges."
+   },
+   {
+    "q": "How is the automated Java 8 to Java 21 upgrade carried out?",
+    "a": "After the plan is approved, the agent loops: apply OpenRewrite recipes, build, test, patch, and repeat until green. It normalizes versions with Maven Enforcer, adopts the official Spring BOM, replaces deprecated APIs, and uses the unit and integration test suite to prove nothing broke."
+   },
+   {
+    "q": "How do humans stay in control when AI agents modernize an application?",
+    "a": "Every action lands in Git, so changes are diffable, reversible, and attributable. The agent proposes a plan, opens issues, and commits small diffs with rationale, but people approve it first. They can adjust priorities, reject remediation strategies, or request a different Azure target service."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Legacy Java 8 Stack vs. Modernized Java 21 on Azure",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Legacy Java 8 on AWS",
+     "punkte": [
+      "Version drift, forked parent POMs, and pinned dependency versions",
+      "Unpatched CVEs waiting for an exploit kit",
+      "Instances idling at around 8% CPU with autoscaling that never scales down",
+      "Hard-coded environment variables and secrets in the wrong places",
+      "Fragile CI pipeline that only works on a good day"
+     ]
+    },
+    "rechts": {
+     "titel": "Modernized Java 21 on Azure",
+     "punkte": [
+      "Central Spring BOM ends version sprawl across child POMs",
+      "Critical and high vulnerabilities fixed, SBOM regenerated and rescanned on every change",
+      "Compute sized to measured load, non-production scales to zero when idle",
+      "Secrets in Key Vault with Managed Identity, no embedded keys",
+      "Repeatable builds, button-press rollbacks, higher deployment frequency"
+     ]
+    }
+   },
+   {
+    "titel": "Governance: Keeping Humans in Control",
+    "typ": "checkliste",
+    "punkte": [
+     "Every action lands in Git, so changes are diffable, reversible, and attributable",
+     "Agent creates a plan and opens issues per workstream before changing anything",
+     "Small commits on a separate branch, with rationale in the messages",
+     "Plan awaits human approval; priorities and target services can be overridden",
+     "SBOM is generated, signed, and versioned with scanner output attached",
+     "Every finding links to sources like NVD entries, release notes, and migration guides",
+     "Conditional approvals add security review on SBOM changes and cost review on plan expansions"
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How does the agent prioritize CVE fixes during the assessment phase?",
+    "opts": [
+     "By the age of each vulnerability advisory",
+     "By severity, exploitability, and reachability in the application's code",
+     "By the number of libraries affected",
+     "By alphabetical order of dependency names"
+    ],
+    "a": 1,
+    "why": "The agent scores risk by severity, exploitability, and reachability rather than gut feeling, prioritizing fixes that reduce real risk first."
+   },
+   {
+    "q": "Which Java 21 feature is credited with handling more concurrent requests on the same CPU budget?",
+    "opts": [
+     "Sequenced collections",
+     "Virtual threads",
+     "Foreign Function and Memory API",
+     "Records"
+    ],
+    "a": 1,
+    "why": "Virtual threads make thousands of lightweight threads possible with minimal overhead, raising throughput and lowering tail latency."
+   },
+   {
+    "q": "How does the migrated application handle secrets on Azure?",
+    "opts": [
+     "Secrets stay in text files on local disk",
+     "Secrets are stored in Key Vault with Managed Identity authentication",
+     "Secrets are hard-coded in environment variables",
+     "Secrets are embedded in the container image"
+    ],
+    "a": 1,
+    "why": "Secrets move into Key Vault and the app switches to Managed Identity, so no embedded keys or accidental config commits remain."
+   },
+   {
+    "q": "What role do humans play in the agent-driven modernization process?",
+    "opts": [
+     "They only review the final results after deployment",
+     "They write all code transformations manually",
+     "They approve the plan in Git and can adjust priorities or targets",
+     "They have no influence once the assessment starts"
+    ],
+    "a": 2,
+    "why": "The plan sits in Git awaiting approval; people can adjust priorities, reject strategies, or request a different target service."
+   }
+  ],
+  "h": "9c96587f18811c6b"
+ }
+}

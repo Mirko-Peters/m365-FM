@@ -27,6 +27,111 @@
     ]
    }
   },
-  "h": "92deef90f572c8f8"
+  "h": "92deef90f572c8f8",
+  "faq": [
+   {
+    "q": "What is the main difference between Windows 365 and Azure Virtual Desktop?",
+    "a": "The difference is the operating model, not the desktop. Windows 365 is a per-user product: one Cloud PC per person, with Microsoft managing the machine lifecycle. Azure Virtual Desktop is a platform where you build and run host pools, images, scaling and networking yourself."
+   },
+   {
+    "q": "How does pricing differ between Windows 365 and Azure Virtual Desktop?",
+    "a": "Windows 365 charges a flat monthly price per user for a fixed Cloud PC size, with no separate storage or network lines. Azure Virtual Desktop bills consumption: compute, storage, networking and licensing separately. Machines that are off cost no compute, but unmanaged idle machines still cost full price."
+   },
+   {
+    "q": "When is Azure Virtual Desktop cheaper than Windows 365?",
+    "a": "Usually when many users with similar workloads share pooled multi-session hosts, and a scaling plan cuts runtime. Utilization and concurrency decide it. For one always-on desktop per person, Windows 365 is often simpler and sometimes cheaper. Labor costs for running the platform must be included."
+   },
+   {
+    "q": "Which team should manage Windows 365 versus Azure Virtual Desktop?",
+    "a": "Windows 365 suits endpoint teams that already manage devices with Intune and Entra ID and want less effort. Azure Virtual Desktop suits infrastructure teams with Azure networking skills who automate with tools like Bicep or Terraform and want full control over every component."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Hidden Costs and Pitfalls to Watch",
+    "typ": "checkliste",
+    "punkte": [
+     "Check licensing prerequisites before drawing the architecture, not after",
+     "Watch data egress: large downloads and cross-region replication add up quietly",
+     "Monitor profile storage growth from Outlook caches, Teams data and browser history",
+     "Limit Log Analytics diagnostics, since telemetry ingestion is charged per gigabyte",
+     "Reserve only your baseline capacity and let peaks run on consumption pricing",
+     "Review Cloud PC usage data regularly to reclaim idle licenses",
+     "Budget for labor: building, patching and monitoring a pooled design takes engineer time"
+    ]
+   },
+   {
+    "titel": "Who Owns What: The Responsibility Line",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "3",
+      "text": "Azure Virtual Desktop: Microsoft runs broker, gateway and web access layer"
+     },
+     {
+      "wert": "Yours",
+      "text": "Azure Virtual Desktop: host pools, images, scaling, network, profiles and monitoring"
+     },
+     {
+      "wert": "Microsoft",
+      "text": "Windows 365: Microsoft operates the platform including the VM lifecycle"
+     },
+     {
+      "wert": "Settings",
+      "text": "Windows 365: you own image choice, Intune policies and user assignments"
+     },
+     {
+      "wert": "Network",
+      "text": "Windows 365: your responsibility only if you bring your own virtual network"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the decisive difference between Windows 365 and Azure Virtual Desktop according to the article?",
+    "opts": [
+     "The operating model: who runs and owns the environment after day one",
+     "The desktop experience users see after signing in",
+     "The remote protocol family used to deliver the desktop",
+     "The identity layer that both products can sit behind"
+    ],
+    "a": 0,
+    "why": "Both products look identical to users; the real difference lies in the operating model and who is responsible for running it."
+   },
+   {
+    "q": "In Azure Virtual Desktop, which components does Microsoft operate for the customer?",
+    "opts": [
+     "Golden image, scaling plans, and FSLogix profile storage",
+     "Broker, gateway, and web access layer",
+     "Session hosts, virtual network, and monitoring",
+     "Host pools, patching, and the Intune policies"
+    ],
+    "a": 1,
+    "why": "Microsoft runs the broker, gateway, and web access layer; everything else, including images, scaling, network, and profiles, is the customer's."
+   },
+   {
+    "q": "Why does Windows 365 cost the same for a user who signs in twice a month?",
+    "opts": [
+     "Cloud PCs cannot be powered off by administrators",
+     "Idle sessions are billed at a higher consumption rate",
+     "The price is tied to the person, not to the session",
+     "Storage and network traffic are billed separately per login"
+    ],
+    "a": 2,
+    "why": "Windows 365 charges a flat monthly price per assigned user, so rarely used Cloud PCs cost the same as daily-used ones."
+   },
+   {
+    "q": "What makes pooled multi-session Azure Virtual Desktop potentially cheaper than Windows 365 for many similar users?",
+    "opts": [
+     "Several users share one VM, so fewer machines are paid for",
+     "Microsoft waives compute charges for pooled session hosts",
+     "Profile storage is included at no extra cost",
+     "Cloud PCs cannot be assigned to more than thirty users"
+    ],
+    "a": 0,
+    "why": "Multi-session Windows lets several users share a VM, while a Cloud PC is strictly one PC per person."
+   }
+  ]
  }
 }

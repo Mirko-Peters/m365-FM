@@ -1,0 +1,143 @@
+{
+ "en": {
+  "html": "<p>Most of us spend a surprising share of the workweek on small, repetitive steps: copying an answer into a channel, chasing a colleague for sign-off, moving a file and renaming it. The tool that can take over these chores is probably already sitting inside your Microsoft Teams app. Power Automate is the part of Microsoft 365 that performs tedious steps for you, without requiring you to write a single line of code.</p>\n<p>This guide explains what Power Automate is, how it fits into Teams, and walks through a complete approval example. It also covers the limits that catch people off guard and the beginner mistakes worth avoiding.</p>\n\n<h2>What Is Power Automate?</h2>\n<p>Power Automate is a service within Microsoft 365 that connects your apps so that a small event can trigger a whole chain of steps on its own. These chains are called <strong>flows</strong>. A flow is simply a list of steps you would otherwise do by hand. You define it once, and it runs automatically every time after that.</p>\n\n<h3>Triggers and actions</h3>\n<p>Every flow has two parts worth knowing:</p>\n<ul>\n<li><strong>Trigger:</strong> the event that starts the flow, such as a new file appearing in a folder or a message arriving in an active channel.</li>\n<li><strong>Actions:</strong> one or more tasks the flow carries out afterwards, such as sending a reply, saving a record or asking someone for approval.</li>\n</ul>\n<p>The easiest mental model is a rule: when this happens, do that.</p>\n\n<h3>Connectors and low-code</h3>\n<p>A <strong>connector</strong> is the bridge between Power Automate and one of your apps. Microsoft provides hundreds of them ready to use. Teams, Outlook and SharePoint work from day one, as do many tools outside the Microsoft ecosystem. You describe the steps in plain language and drag them into place, which is why the approach is often called low-code. The tool is built for people who have never written code. If you like, you can dig deeper later with expressions, but nobody forces you to.</p>\n\n<h3>The three types of cloud flows</h3>\n<ul>\n<li><strong>Automated flows</strong> start when something happens, such as an email from a specific person or a submitted form.</li>\n<li><strong>Instant flows</strong> wait for you to press a button, which suits tasks you only need now and then.</li>\n<li><strong>Scheduled flows</strong> run on a timetable, for example every morning at 8 a.m. or every Friday afternoon.</li>\n</ul>\n<p>There is also a larger sibling built on the same foundation and the same long list of connectors: Azure Logic Apps. Copilot can even draft a flow for you if you describe what you want in an ordinary sentence. Because Power Automate is part of Microsoft 365, there is nothing to install.</p>\n\n<h2>How Teams and Power Automate Work Together</h2>\n<p>Many people assume they have to leave Teams to set up automation. They don't. Much of Power Automate lives directly inside Microsoft Teams, the app you probably have open from morning to evening anyway. Teams is the front door, and flows show up where the work already happens.</p>\n\n<h3>Start with the Workflows app</h3>\n<p>The simplest entry point is an app in Teams called Workflows. Open it and you get a gallery of ready-made automations, each described in plain language. One might send you a reminder; another might post something in a channel when a form is submitted. You pick one, fill in a few blanks, and it runs, with no designer, no code and no separate website.</p>\n<p>The shortest path looks like this:</p>\n<ol>\n<li>Open Teams and find Workflows in the app list.</li>\n<li>Choose a template for a task you recognize.</li>\n<li>Connect the required account and let Teams guide you through the blanks.</li>\n<li>Test it right away with a message of your own.</li>\n</ol>\n<p>The first run takes only a few minutes.</p>\n\n<h3>Create a flow from a message</h3>\n<p>You can also start a flow directly from a message. Hover over something someone wrote, choose the option to create a flow from it, and Teams offers you a handful of useful things to do with that message. This is the quickest first win, because the trigger is right in front of you.</p>\n\n<h3>Flows that talk back</h3>\n<p>Once a flow is running, it can communicate back into Teams by posting a message or a formatted card in a chat or channel. The whole team sees the update exactly where it is already reading. A flow can also mention a specific person, which helps when it needs a human decision rather than just an announcement.</p>\n<p>Approvals deserve special mention, since they are the most common important use case. The request appears as a card with approve and reject buttons that can be handled right there, sparing you a trip to your email client or a search through a portal.</p>\n<p>On the budget side, using Power Automate with Teams causes no additional licensing costs if your workplace already has Microsoft 365. You can start today with what you have.</p>\n\n<h2>A Real Example: The Approval That Runs Itself</h2>\n<p>Imagine a designer who finishes a logo and needs a manager's sign-off before it goes public. Today that means a message, then an email, and two days later a gentle reminder. Somewhere in the mess, the file sits untouched for a week.</p>\n<p>Now picture the same task with a flow:</p>\n<ol>\n<li>The trigger fires the moment the request arrives, whether as a new list item or a form response.</li>\n<li>The flow posts an approval card in the manager's Teams, right where they already check dozens of times a day.</li>\n<li>The manager approves or rejects with one click, and the flow logs the decision.</li>\n<li>The designer is notified, which closes the process without a single follow-up message.</li>\n</ol>\n<p>A rejection works the same way in reverse. The flow can send the work back with a note and record why it was rejected. Every decision stays in one place instead of being scattered across chats. The same pattern applies to expense claims, leave requests and any content that needs a second pair of eyes before publication.</p>\n<p>The biggest time saver comes next. If the manager hasn't replied by the following morning, the flow can send a reminder by itself, and repeat it the next day if needed. The nagging that used to fall to people now happens automatically, and nobody has to feel awkward about pushing a colleague. This entire flow consists of one trigger and three actions. Your own version may look slightly different, but the principle is the same.</p>\n<p>One caveat is worth mentioning now: an approval left unanswered for 30 days causes the flow to time out, and the run simply stops waiting. For a normal sign-off this never matters, since most approvals are handled within hours. It becomes a real problem for slow, months-long processes.</p>\n\n<h2>Small Tasks People Automate Every Day</h2>\n<p>Approvals are the serious end of the scale, and many people start with something much smaller. Here are some popular starting points:</p>\n<ul>\n<li><strong>Keyword alert:</strong> point a flow at a busy channel and tell it to watch for a word, such as a product or customer name. It notifies you only when that word appears, so you hear about the few messages that really matter instead of reading everything.</li>\n<li><strong>Form to channel:</strong> someone answers a short form, and the flow posts the answers neatly into the right team's channel. The copy-and-paste step disappears, along with the risk of pasting the wrong thing.</li>\n<li><strong>Daily digest:</strong> each morning, a flow gathers what changed overnight, such as new files, new list items and new requests, and posts a short summary. The same trick works for a shift handover, where a flow collects the day's notes for the next team.</li>\n<li><strong>Filing documents:</strong> when a new document arrives, a flow moves it to the right folder, renames it according to your team's convention and notifies the responsible person.</li>\n<li><strong>Onboarding, meetings and expenses:</strong> a new team member joins and the flow posts a welcome checklist in the right channel. When a meeting ends, the notes and recording link land in the project channel. An expense comes in and the flow routes it to the right approver based on the amount.</li>\n<li><strong>Reminders:</strong> a weekly time-tracking nudge, or a check for tasks that have been sitting for three days.</li>\n</ul>\n<p>None of these requires code, and each replaces a small, easily forgotten manual step. Individually they sound trivial, but these repetitive steps swallow an hour here and 20 minutes there over a working week.</p>\n<p>The trick is to pick the task you complain about most, because that's the one you'll actually finish building. You don't need a plan for everything at once. Choose one, build it and let it run for a week before tackling something else.</p>\n\n<h2>The Limits Nobody Mentions Until Something Breaks</h2>\n<p>Every tool has its boundaries. Knowing them before you build something your team relies on explains odd behavior you might otherwise hit later.</p>\n<ul>\n<li><strong>Time:</strong> a single flow run may not last longer than 30 days. Anything still waiting, such as an approval, is cancelled when the clock runs out. If your process genuinely takes months, don't try to stretch the runtime. Redesign it so the waiting state is stored in a list and a new flow picks it up.</li>\n<li><strong>Size:</strong> a single flow can contain up to 500 actions and can be nested only 8 levels deep. That sounds like plenty until you build something ambitious and notice how sluggish it becomes to edit. The fix in both cases is to split the work into smaller flows that hand over to each other.</li>\n<li><strong>Patience:</strong> when a flow contacts another service and waits for an answer, it gives up after two minutes. Most everyday actions respond within a second or two, so you will rarely hit this. A slow external system can exceed the limit and make an apparently fine step fail.</li>\n<li><strong>Inactivity and failure:</strong> a flow that fails constantly is switched off automatically after 14 days, and one that nobody has triggered for 90 days can also be deactivated. Busy flows can run into request and throughput limits, and one that is overloaded for too long may also be shut off. The lesson is that an automation you forget about can stop without telling you.</li>\n</ul>\n<p>The 30-day rule and the two-minute timeout surprise people most. None of this should worry you. Think of it as a checklist for when something you built stops working. The flow history in Power Automate shows every run, so a quick look tells you whether a step failed, timed out or never ran at all.</p>\n<p>It helps to see these limits as guardrails rather than obstacles. Microsoft enforces them so that a runaway flow doesn't block the service for everyone else. For the small everyday tasks beginners usually automate, the 30-day rule is the one you'll bump into long before anything else.</p>\n\n<h2>Common Beginner Mistakes and How to Avoid Them</h2>\n<p>Knowing the limits is one thing; knowing the traps people fall into is another. These mistakes appear in the first few weeks, and each is easy to avoid once you've seen it.</p>\n<ul>\n<li><strong>Building on a personal account and treating the flow as a company asset.</strong> A flow runs under its owner's identity. If that person changes roles or leaves, the flow can falter or fail entirely. Decide early who is responsible for an important team flow.</li>\n<li><strong>Broken connections.</strong> Flows connect to apps through links that can expire or fail. When that happens, the flow simply stops working until someone notices. Important flows deserve regular checks, because a silent failure is worse than an obvious one.</li>\n<li><strong>Sharing problems.</strong> You can share a flow with colleagues, but they often need their own connections to the apps. That's why a shared flow works for one person and fails for another. Clarify who owns the connections before rolling a flow out across the team.</li>\n<li><strong>Testing only the happy path.</strong> You test with perfect data, it works, and you declare it finished. Then reality delivers an empty field, a missing file or an unexpected name, and the flow stumbles. Test the awkward cases deliberately before trusting a flow with real work.</li>\n<li><strong>Building too much at once.</strong> It's tempting to plan a flow with dozens of branches and every conceivable edge case. Such flows break in confusing ways and are painful to repair. A tiny flow that reliably sends one message beats a complex one nobody trusts.</li>\n<li><strong>Vague names and missing descriptions.</strong> A list of twelve flows called \"Flow 1\" is useless after six months. Give flows clear names and describe in plain words what each one does, so others can understand it without opening every step.</li>\n<li><strong>Automating a process you've never done manually.</strong> You end up automating the wrong steps. Run the task by hand first, write down the real steps, and automate only once the small version has proven itself.</li>\n</ul>\n\n<h2>Where Power Automate Fits: Microsoft 365 Today, Azure Tomorrow</h2>\n<p>Power Automate is one piece of what Microsoft calls the Power Platform. The family also includes Power Apps for simple apps, Power BI for data analysis and Copilot Studio for AI helpers. Skills you pick up in one area transfer to the others. The three are often combined: a form or app captures the data, a flow moves it where it needs to go, and a report shows the result. You don't need to master all of them, but it helps to see that they are parts of a whole.</p>\n<p>Power Automate is integrated into Microsoft 365. The tools it connects are ones you already use daily, such as Teams, SharePoint, Outlook, Lists and Forms. That's why you can build something useful without ever touching a server. Your existing Microsoft 365 plan already includes enough Power Automate to get started.</p>\n<p>The bigger sibling, Azure Logic Apps, does the same work but is aimed at IT professionals and developers. It is built on Azure and shares the same connectors and the same basic principle. The usual path goes like this: you build a small flow in Teams, it proves useful, more colleagues start using it, and at some point IT moves the logic to Azure, where it can scale and be managed professionally.</p>\n<p>For you, that means a small start carries no risk. You're not learning a dead-end tool or committing your company to a big project. You're learning the basic structure of automation, and that structure is the same whether the flow runs in your team channel or deep inside Azure.</p>\n<p>One honest caveat concerns cost. The basics are included in your work account, but some premium connectors and higher limits require paid plans. For a first flow, you will almost certainly stay within what you already have.</p>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Open the Workflows app in Teams and pick a template for a task you already know.</li>\n<li>Choose the one task you complain about most, build it, and let it run for a week before adding more.</li>\n<li>Remember the structure: one trigger plus one or more actions, following the rule \"when this happens, do that\".</li>\n<li>Use approvals in Teams to replace email chains, with approve and reject buttons right in the card.</li>\n<li>Keep the limits in mind: 30 days maximum run time, two-minute timeout for external responses, and automatic shutdown of flows that fail constantly or sit unused.</li>\n<li>Decide early who owns an important team flow and who maintains its connections.</li>\n<li>Test awkward cases such as empty fields and missing files, not just the perfect scenario.</li>\n<li>Give every flow a clear name and a plain-language description.</li>\n<li>Run a process manually first and write down the real steps before you automate it.</li>\n<li>Check the flow history whenever something stops working.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Power Automate lets you hand repetitive team tasks over to automated steps, right inside the apps you already use. You can build a real flow in minutes, and approvals are the classic first example. Limits like the 30-day run time are worth knowing before you depend on a flow, but they are guardrails rather than dealbreakers. Start small and let the flow prove itself. The point was never to turn you into a developer; it's to stop doing the same small chore by hand, one task at a time. So ask yourself: if you could hand just one weekly task to a flow this week, which would it be, and what would you do with the time you gain?</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Power Automate in Teams: From Busy Work to Automation",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Open Workflows",
+     "text": "Find the Workflows app in Teams and browse the gallery of ready-made templates."
+    },
+    {
+     "kopf": "Pick one task",
+     "text": "Choose the repetitive task you complain about most and select a matching template."
+    },
+    {
+     "kopf": "Connect and fill blanks",
+     "text": "Connect the required account and complete the few blanks Teams guides you through."
+    },
+    {
+     "kopf": "Test the edge cases",
+     "text": "Try it with a message of your own, including empty fields and missing files."
+    },
+    {
+     "kopf": "Name and own it",
+     "text": "Give the flow a clear name and decide who is responsible for it."
+    },
+    {
+     "kopf": "Run it, then expand",
+     "text": "Let it run for a week and check the flow history before building more."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "What is Power Automate and how does it work in Microsoft Teams?",
+    "a": "Power Automate is a Microsoft 365 service that connects your apps so one event can trigger a chain of automatic steps, called a flow. In Teams, you can start with the Workflows app, choose a template, and run it without writing code."
+   },
+   {
+    "q": "What are triggers and actions in a Power Automate flow?",
+    "a": "A trigger is the event that starts a flow, such as a new file or an incoming message. Actions are the tasks the flow then carries out, like sending a reply, saving a record or requesting approval. Think of it as: when this happens, do that."
+   },
+   {
+    "q": "How long can a Power Automate flow wait for an approval?",
+    "a": "A single flow run can last at most 30 days. If an approval remains unanswered for 30 days, the flow times out and stops waiting. This rarely matters for normal sign-offs, but long, months-long processes need to be redesigned, for example by storing the waiting state in a list."
+   },
+   {
+    "q": "Does using Power Automate with Teams cost extra?",
+    "a": "If your workplace already has Microsoft 365, using Power Automate with Teams causes no additional licensing costs, so you can start with what you have. Some premium connectors and higher limits require paid plans, but a first flow will almost certainly stay within the included features."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Power Automate Limits at a Glance",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "30 days",
+      "text": "Maximum duration of a single flow run; waiting approvals are cancelled afterwards."
+     },
+     {
+      "wert": "500 actions",
+      "text": "Maximum actions per flow, nested only 8 levels deep."
+     },
+     {
+      "wert": "2 minutes",
+      "text": "Flow gives up when an external service does not answer in time."
+     },
+     {
+      "wert": "14 days",
+      "text": "A constantly failing flow is switched off automatically."
+     },
+     {
+      "wert": "90 days",
+      "text": "A flow nobody has triggered can be deactivated."
+     }
+    ]
+   },
+   {
+    "titel": "Avoiding Common Beginner Mistakes",
+    "typ": "checkliste",
+    "punkte": [
+     "Decide early who owns an important team flow.",
+     "Check important flows regularly for expired or broken connections.",
+     "Clarify who owns the app connections before sharing a flow.",
+     "Test awkward cases like empty fields and missing files, not only perfect data.",
+     "Start with a tiny flow instead of building everything at once.",
+     "Give flows clear names and plain-language descriptions.",
+     "Run the task by hand first, then automate it."
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What happens to an approval that receives no answer for 30 days?",
+    "opts": [
+     "The flow times out and stops waiting",
+     "It is automatically approved by the system",
+     "It is escalated to the manager's supervisor",
+     "It restarts and sends a new approval card"
+    ],
+    "a": 0,
+    "why": "A single flow run may not last longer than 30 days, so an unanswered approval is cancelled when the time runs out."
+   },
+   {
+    "q": "What is the name of the Teams app that offers ready-made automation templates?",
+    "opts": [
+     "Flow Studio",
+     "Automate Hub",
+     "Workflows",
+     "Connector Gallery"
+    ],
+    "a": 2,
+    "why": "The Workflows app in Teams provides a gallery of ready-made automations, described in plain language, that you can fill in and run."
+   },
+   {
+    "q": "Which type of cloud flow runs on a timetable, such as every morning at 8 a.m.?",
+    "opts": [
+     "Instant flow",
+     "Scheduled flow",
+     "Automated flow",
+     "Approval flow"
+    ],
+    "a": 1,
+    "why": "Scheduled flows run at set times, for example every morning or every Friday afternoon, unlike automated or instant flows."
+   },
+   {
+    "q": "Why can a shared flow work for one colleague but fail for another?",
+    "opts": [
+     "Flows can only be run by their original creator",
+     "Shared flows expire automatically after exactly seven days",
+     "The second colleague lacks the Teams desktop app installed",
+     "Colleagues often need their own connections to the apps"
+    ],
+    "a": 3,
+    "why": "Sharing a flow often requires each colleague to have their own connections to the apps, so ownership of connections should be clarified first."
+   }
+  ],
+  "h": "1f3c9b11ab229e63"
+ }
+}

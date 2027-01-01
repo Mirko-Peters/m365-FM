@@ -665,5 +665,153 @@
     "why": "लेख कहता है कि Copilot तेज़ ड्राफ़्ट के लिए अच्छा है, पर पहले जनरेट करें और फिर पैटर्न के विरुद्ध समीक्षा करें।"
    }
   ]
+ },
+ "en": {
+  "html": "<p>Python is a fantastic language, but inside the Microsoft stack it is often the wrong tool for the job of gluing things together. Teams that wedge Python into Power Automate and Power BI tend to end up with flows that wobble like a three-legged stool: extra services, extra credentials, extra failure points. A better pattern is emerging, built on Copilot, type-based agent orchestration, and TypeScript-style Office Scripts that let AI write the glue for you.</p>\n<p>This article explains why Python struggles as glue inside the Power Platform, where it still belongs, and how to combine Copilot, agents, and typed interfaces into a single, controlled loop for building, debugging, and deploying automation.</p>\n\n<h2>Why Python Creates Friction Inside the Power Platform</h2>\n<p>Power Automate does not run arbitrary Python. The native scripting surface for Microsoft 365 is Office Scripts, which use a TypeScript flavor and are hosted by Excel Online. If you insist on Python, you have to bolt on Azure Functions, Logic Apps, or custom connectors. Suddenly you are running external compute and managing deployment pipelines, authentication, and a bundle of runtime surprises.</p>\n<p>The economics are simple. External setups mean more services to configure, more credentials to rotate, and more running costs, even while you sleep. Dynamic typing adds a probability problem on top: the code \"compiles\" because there is no compile step, then crashes at runtime because a field looked different than assumed. In a flow, that means a broken approval, a missed SLA, and another urgent ticket.</p>\n\n<h2>Where Python Glue Hurts Most: Power BI, Power Automate, and Fabric</h2>\n<h3>Power BI Dataflows</h3>\n<p>Copilot can now generate Power Query M or Python for you in a Dataflow Gen2, which is great. The trouble starts when you mix this with a separate Python service for glue tasks that Power Automate could have handled natively. Your data lineage then spans several products, and tracing an error from a flow through a function into a dataflow becomes a slow detective job.</p>\n<h3>Power Automate Flows</h3>\n<p>The whole point of Power Automate is native connectors and Office Scripts. Yet people still put Python behind a custom connector just to unhide columns in Excel. Every extra hop adds fragility: connector schemas drift, function dependencies go stale, and permissions sprawl across Entra roles, resource groups, and mysterious storage accounts nobody admits to creating.</p>\n<h3>Fabric Notebooks</h3>\n<p>Notebooks are exactly where Python belongs for data science, ML, and serious compute. But using a notebook as orchestration glue welds business logic to a compute kernel. Scheduling, validation, and I/O become special-case engineering. One environment update later, a new pandas minor version turns a simple piece of glue into an archaeological layer.</p>\n\n<h2>Office Scripts: The Underrated Native Glue</h2>\n<p>Office Scripts are not toy TypeScript. They are the official interface for automating Excel and Microsoft 365 tasks without infrastructure overhead. This is different from full Node TypeScript in Azure Functions, which you would use for robust APIs when you genuinely need them.</p>\n<p>Inside the Power Platform, Python is indirect by design. You can do it, but you should not buy it for glue. Typed boundaries matter here: object models, method signatures, and connector schemas enforce structure before the runtime mixes everything up. Python can have types too, but most teams do not enforce them inside flows.</p>\n\n<h2>The Real Cost of Python Glue</h2>\n<p>Simple flows are cheap because they stay inside the platform. Connectors, triggers, and Office Scripts use your existing licensing. Add Python through Functions and you pay in two currencies: money and attention.</p>\n<ul>\n<li><strong>Money:</strong> execution, storage, and networking.</li>\n<li><strong>Attention:</strong> versioning, image management, secrets, retries, cold starts, and the weekly \"why did it fail at 2 a.m.\" drama.</li>\n</ul>\n<p>At small scale that is manageable. At enterprise scale it becomes a budget line full of predictable regret.</p>\n\n<h2>Common Pitfalls and Mistakes</h2>\n<p>The same failure patterns show up again and again:</p>\n<ul>\n<li><strong>Brittle connectors:</strong> the Swagger specification lags reality by one field.</li>\n<li><strong>Version drift:</strong> library updates without pinning, because someone always wants the latest version.</li>\n<li><strong>Permission sprawl:</strong> service principals with \"temporary\" rights that live forever.</li>\n<li><strong>Cross-service debugging:</strong> hunting through Power Automate, Azure Functions, and dataflow logs like a true-crime investigation.</li>\n<li><strong>Silent data errors:</strong> an optional field changes from string to number, your function keeps running happily, and a branch expecting text throws at runtime or quietly misclassifies a transaction.</li>\n</ul>\n<p>A cautionary story: one team saved hours on monthly reporting by consolidating a transformation into a single Python function. It worked until dependency conflicts returned. A small pandas update changed a default, the function silently converted values to nulls, and two weeks later the variance reports were off by just enough to be dangerous. They fixed it, and it happened again, because pinning versions was still on the backlog. Repeated failure is not a mystery; it is a process flaw.</p>\n<p>Manual coding loops and static playbooks make this worse. The classic cycle of requirement, code, deploy, test, fix, and redeploy looks heroic on a whiteboard but behaves like slow-motion whack-a-mole when business rules change mid-sprint. Static runbooks break when sales invents a new discount, finance adjusts revenue recognition, or legal adds a four-step approval. Your glue does not bend; it breaks. Meanwhile, custom connectors age badly, OpenAPI specs drift from reality, tokens expire, and service principals accumulate excess rights. Every quick fix becomes a future outage.</p>\n\n<h2>The Better Approach: Typed Agents Plus Copilot as Orchestrator</h2>\n<p>Instead of hand-writing glue, use a model that works with the platform. Agents generate, call tools, observe results, and correct themselves. This is not uncontrolled code output but tool calls with guardrails. You give the agent a bounded toolbox: Office Scripts for Microsoft 365 actions, Dataflow Gen2 for transformations, connectors for data transfer, and strictly typed interfaces in between.</p>\n<h3>Start with Office Scripts and Copilot</h3>\n<p>Describe the outcome in plain language: when a new row lands in this table, normalize date formats, fill gaps, and email a summary to the approvers. Copilot translates that into TypeScript-style Office Scripts and flow steps. There is no external runtime, no container to secure, and no secret store to maintain. The code lives where the data lives: Excel Online, SharePoint, and OneDrive, connected by native connectors. Fewer moving parts mean fewer failure points.</p>\n<h3>Move to Dataflow Gen2 with Copilot</h3>\n<p>Prompts become Power Query M or Python, but with context. Copilot is aware of the semantic model, so it knows your tables, columns, measures, and synonyms. Generation is anchored in your reality rather than a hallucinated schema. Copilot can also draft a report page with visuals in seconds, not through magic but because it uses metadata you have already curated. You validate the diffs, lock in the pattern, and keep orchestration out of Python.</p>\n<h3>Add an agent framework for multi-step reasoning</h3>\n<p>An agent does not replace your governance; it enforces it. It remembers earlier mistakes, picks the right tool, and retrieves intelligently. Tool-call accuracy and context retention are what matter: if the agent consistently chooses between \"update worksheet\" and \"send email,\" you avoid human wiring errors. Name tools unambiguously, for example \"update worksheet table\" rather than \"do something.\"</p>\n<h3>Why this works</h3>\n<p>The architecture limits the code surface. You set statically typed boundaries at the interfaces: OpenAPI schemas for connectors, Office Script object models, and semantic models in Power BI. Inside those boundaries, the AI generates code according to the specs. Errors drop because of pre-validation: you catch shape mismatches before they become outages. And because the agent has memory, you stop repeat failures caused by fixing the file but not the pattern.</p>\n<p>You are not losing control; you are moving it up a level. You define the contracts, the tools, the guardrails, and the review gates. The agent handles the stitching faster and with fewer mistakes than a manual loop.</p>\n\n<h2>The Hybrid Model: Keep Python Where It Shines</h2>\n<p>Python is not dead. It is being moved back to its strengths. Inside Fabric notebooks or dataflows, it is the right choice for advanced analytics and ML, where Copilot can help with exploratory data analysis, vectorization patterns, and visualization code. Around it, the agent handles the periphery: scheduling, validation, I/O, and policy. Agents can start notebooks, validate outputs, and pass results on without you inventing custom orchestration in Python.</p>\n<p>The rule of thumb is simple: Python for analytical kernels, M or platform-native steps for plumbing. Use Dataverse or OneLake for inputs and outputs that the rest of the platform understands. Python computes; the platform orchestrates.</p>\n<p>A common objection is that Python dominates data science. It does, and that is exactly why it stays in notebooks and analytics kernels. It is the engine, but engines do not run the traffic lights. When you do need custom logic, put it behind a typed boundary: a Fabric notebook job or ML endpoint exposed through a clean API, with the flow orchestrating via contracts rather than vibes. You get the power of Python without hand-wiring every approval, rename, or file move through a forgotten Flask app.</p>\n\n<h2>Practical Workflows: Dataflows, Flows, and Notebooks</h2>\n<h3>Power BI and Dataflow Gen2</h3>\n<p>You are not paid to hand-write M or bespoke Python; you are paid to deliver clean data and working reports. Describe the transformation in English, for example: load sales data, filter to the last twelve months, normalize, left-join the customer master, and calculate gross margin. Copilot proposes M or Python, you check the result on a sample, validate column names against the semantic model, and lock the step. Treat code like a template with variables, not a diary of your keystrokes. Data lineage and Copilot's suggested steps form a readable chain, so failures can be fixed in one central place.</p>\n<h3>Power Automate</h3>\n<p>The right move here is deliberately boring: native connectors and Office Scripts. Excel operations such as cleaning columns, removing duplicates, and splitting fields are handled natively by Office Scripts. Approvals, notifications, Dataverse, and SharePoint updates use metadata-aware connectors instead of raw HTTP calls. Cost drops because you are not paying for always-on compute just to rename columns, and your security team relaxes because an unknown API endpoint marked \"temporary\" is gone.</p>\n<h3>Fabric Notebooks</h3>\n<p>Let the notebook do analytics, modeling, and complex transformations. The agent calls it via a clean job API, passes typed inputs, and expects typed outputs. If the shape deviates, it fails immediately at the edge, not halfway through a 20-minute run. Version-control notebooks like code, store the prompts that generated helper functions, and test outputs, metrics, and distributions.</p>\n<p>As a concrete case, imagine a weekly report that cleans CSV files, enriches them with Dataverse, refreshes a semantic model, and notifies approvers. The agent uses Copilot to generate the Dataflow Gen2 transformations, checks columns against the model, uses Office Scripts for Excel exports, triggers a flow for notifications, and logs the lineage. When the business changes, you update a prompt, not a container image.</p>\n\n<h2>Pitfalls to Avoid in the New Model</h2>\n<ul>\n<li>Letting Copilot-generated Python sprawl: once it renames columns, calls external endpoints, or embeds workflow logic, you are back to brittle glue.</li>\n<li>Skipping code review because AI wrote it. Use standardized review prompts, checklists, explicit null handling, and deterministic joins.</li>\n<li>Mixing orchestration and analytics: approval logic inside a Python transformation guarantees the next schema change breaks your workflow.</li>\n<li>Forcing Python into a custom connector for trivial tasks. If the job is reshaping a table, use Office Scripts.</li>\n<li>Ignoring governance: scripts need versioning, review steps, and naming standards. Treat them as code, because they are.</li>\n<li>Spreading business logic across five flows without type contracts. Define input and output schemas up front.</li>\n<li>Hiding approvals or renames in a notebook, or storing the only definition of a KPI in a cell comment.</li>\n</ul>\n\n<h2>Practical Takeaways</h2>\n<ul>\n<li>Use Office Scripts and native connectors as your default glue inside Power Automate and Microsoft 365.</li>\n<li>Reserve Python for analytical kernels in Fabric notebooks or dataflows, not for renaming columns or triggering approvals.</li>\n<li>Define typed contracts (input and output schemas) for every agent tool and validate before anything runs in production.</li>\n<li>Treat prompts as assets: save the successful prompt and the expected output shape, and reuse them like templates with variables and acceptance criteria.</li>\n<li>Keep the agent's toolbox small and unambiguously named to improve tool-call accuracy.</li>\n<li>Validate Copilot output against your semantic model, review the diff, and lock the pattern.</li>\n<li>Centralize observability with Power Automate run history, dataflow lineage, and agent traces instead of five disconnected log dashboards.</li>\n<li>Keep rollback plans: previous script versions, last known working dataflows, and notebook job snapshots.</li>\n<li>Track resolution time per incident, tool-call success rate, and lead time for changes.</li>\n<li>Follow a 30-day path: audit glue workflows in week one, migrate trivial glue to Office Scripts in week two, refactor dataflows in week three, and introduce an agent with a bounded toolbox in week four.</li>\n</ul>\n\n<h2>Conclusion</h2>\n<p>Inside the Microsoft ecosystem, the winning pattern is to let AI write the glue while you define the contracts. Agents plus TypeScript-style scripts orchestrate cleanly at the edges, with typed interfaces catching mistakes before they reach production. Python stays where its libraries deliver real value: in analysis. The result is a single conversational loop for building, debugging, and deploying, with fewer moving parts, lower running costs, and fewer failures. Keep orchestration native, keep analytics in Python, and stop using duct tape where the platform already offers a proper fastener.</p>",
+  "model": "claude-sonnet-5-5",
+  "src": "sonnet",
+  "info": {
+   "titel": "Stop Using Python as Power Platform Glue",
+   "typ": "schritte",
+   "punkte": [
+    {
+     "kopf": "Audit your glue",
+     "text": "Mark every workflow and dataflow used as glue; document inputs, outputs, and error hotspots."
+    },
+    {
+     "kopf": "Migrate trivial glue",
+     "text": "Replace Python endpoints for Excel or SharePoint tasks with Office Scripts and native connectors."
+    },
+    {
+     "kopf": "Refactor dataflows",
+     "text": "Use Copilot in Dataflow Gen2, validate against the semantic model, keep orchestration out of Python."
+    },
+    {
+     "kopf": "Introduce an agent",
+     "text": "Give it a bounded toolbox with typed contracts and pre-validation against examples."
+    },
+    {
+     "kopf": "Keep Python analytical",
+     "text": "Run Python in Fabric notebooks for analytics and ML, connected via typed APIs."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Why is Python a poor fit for glue tasks inside Power Automate?",
+    "a": "Power Automate doesn't run arbitrary Python. Its native scripting surface is Office Scripts, a TypeScript flavor hosted by Excel Online. Using Python requires Azure Functions, Logic Apps, or custom connectors, which add external compute, credentials, deployment pipelines, and failure points."
+   },
+   {
+    "q": "What are Office Scripts and why use them instead of Python in Microsoft 365?",
+    "a": "Office Scripts are the official TypeScript-style interface for automating Excel and Microsoft 365 tasks without infrastructure overhead. They run where the data lives, use existing licensing, and enforce typed object models, so errors are caught earlier than with dynamically typed Python glue."
+   },
+   {
+    "q": "Where should Python still be used in the Microsoft Power Platform and Fabric?",
+    "a": "Python belongs in analytical kernels such as Fabric notebooks and dataflows, for data science, ML, and heavy compute. Keep orchestration, scheduling, validation, and I/O in platform-native steps. The rule of thumb: Python computes, the platform orchestrates."
+   },
+   {
+    "q": "How do Copilot and typed agents reduce errors in Power Platform automation?",
+    "a": "Agents work with a small, clearly named toolbox and strictly typed interfaces, such as OpenAPI schemas, Office Script object models, and Power BI semantic models. Copilot generates code anchored in your real schema, and shape mismatches are caught before production, so failures don't repeat."
+   }
+  ],
+  "infos": [
+   {
+    "titel": "Python Glue vs. Native Glue in Power Platform",
+    "typ": "vergleich",
+    "links": {
+     "titel": "Python as Glue",
+     "punkte": [
+      "Needs Azure Functions, Logic Apps, or custom connectors",
+      "Extra credentials, secrets, and service principals to manage",
+      "Dynamic typing crashes at runtime, not before",
+      "Debugging spans flows, functions, and dataflow logs",
+      "Ongoing compute, storage, and networking costs"
+     ]
+    },
+    "rechts": {
+     "titel": "Office Scripts + Copilot",
+     "punkte": [
+      "Runs natively inside Excel Online and Microsoft 365",
+      "No external runtime, container, or secret store",
+      "Typed boundaries catch shape mismatches before runtime",
+      "Uses existing licensing, connectors, and triggers",
+      "Fewer moving parts mean fewer failure points"
+     ]
+    }
+   },
+   {
+    "titel": "Where Each Tool Belongs",
+    "typ": "fakten",
+    "punkte": [
+     {
+      "wert": "Office Scripts",
+      "text": "Default glue for Power Automate and Microsoft 365 tasks like cleaning columns."
+     },
+     {
+      "wert": "Dataflow Gen2",
+      "text": "Copilot drafts Power Query M or Python, anchored in your semantic model."
+     },
+     {
+      "wert": "Fabric Notebooks",
+      "text": "Python for analytics, ML, and complex transformations, called via typed job APIs."
+     },
+     {
+      "wert": "Agents",
+      "text": "Handle scheduling, validation, I/O, and policy with a small, clearly named toolbox."
+     },
+     {
+      "wert": "Typed contracts",
+      "text": "OpenAPI schemas and object models enforce structure at every interface."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which scripting surface is native to Power Automate and Microsoft 365 automation?",
+    "opts": [
+     "Office Scripts using a TypeScript flavor",
+     "Native Python scripts hosted by Excel Online",
+     "PowerShell scripts running inside Dataverse",
+     "Node.js modules hosted directly by Power BI"
+    ],
+    "a": 0,
+    "why": "Power Automate does not run arbitrary Python; Office Scripts, a TypeScript flavor hosted by Excel Online, are the native scripting surface."
+   },
+   {
+    "q": "According to the article, where does Python still belong in the Microsoft stack?",
+    "opts": [
+     "Unhiding Excel columns through custom connectors",
+     "Approval logic embedded in Power Automate flows",
+     "Analytical kernels such as data science and ML in Fabric notebooks",
+     "Scheduling and file movement between SharePoint libraries"
+    ],
+    "a": 2,
+    "why": "The rule of thumb: Python for analytical kernels in notebooks or dataflows, platform-native steps for plumbing and orchestration."
+   },
+   {
+    "q": "Why does Copilot generate more reliable code in Dataflow Gen2 than unanchored generation?",
+    "opts": [
+     "It skips validation and deploys directly to production",
+     "It runs all generated code on external Azure compute",
+     "It replaces the semantic model with its own schema",
+     "It is aware of the semantic model's tables, columns, and measures"
+    ],
+    "a": 3,
+    "why": "Copilot knows your semantic model, so generation is anchored in your real schema rather than a hallucinated one."
+   },
+   {
+    "q": "What does the article recommend for naming tools in an agent's toolbox?",
+    "opts": [
+     "Use short generic names like \"do something\" for flexibility",
+     "Use unambiguous names like \"update worksheet table\" to improve tool-call accuracy",
+     "Give every tool the same name with different versions",
+     "Avoid naming tools so the agent chooses freely"
+    ],
+    "a": 1,
+    "why": "Small toolboxes with unambiguously named tools improve tool-call accuracy, helping the agent consistently choose between actions like updating a worksheet or sending email."
+   }
+  ],
+  "h": "53047a0e3ef1d2ef"
  }
 }
