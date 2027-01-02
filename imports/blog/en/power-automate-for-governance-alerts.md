@@ -1,8 +1,8 @@
 ---
 title: "Power Automate for governance alerts"
 summary: "Governance policies only work if someone notices when they are broken. This article shows how Power Automate can turn SharePoint governance rules into alerts, reviews and approvals, and where the limits are."
-status: review
-publish: false
+status: approved
+publish: true
 author: mirko-p
 date: 2027-01-02
 topics: [power-automate, sharepoint-governance]
